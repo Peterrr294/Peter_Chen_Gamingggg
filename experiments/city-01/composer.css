@@ -1,0 +1,27 @@
+@import '../play-01e/play.css';
+/* CITY-01: compact composer panel over the map (setup), then the growth log (world). */
+#composer { position: absolute; left: 14px; top: 14px; width: 300px; max-height: calc(100% - 120px); overflow: auto; background: #fbfaf7f2; border: 1px solid var(--line); border-radius: 8px; padding: 14px; display: grid; gap: 10px; box-shadow: 0 8px 28px #22252b1c; z-index: 1; }
+#composer section { display: grid; gap: 10px; }
+#composer h2 { margin: 0; font-size: 16px; }
+#composer p { margin: 0; font-size: 12px; line-height: 1.5; }
+#composer fieldset { border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px 8px; display: flex; gap: 16px; }
+#composer legend { font-size: 12px; font-weight: 600; padding: 0 4px; }
+#composer fieldset label { display: flex; align-items: center; gap: 6px; font-size: 13px; min-height: 36px; }
+#composer fieldset input { width: auto; min-height: 0; }
+#composer .seed-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+#composer .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+#originList, #growthLog { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+#originList li { display: grid; grid-template-columns: 12px 1fr auto; gap: 8px; align-items: center; font-size: 12px; }
+#originList small { color: #5e6268; }
+#originList button { min-height: 32px; padding: 4px 8px; font-size: 12px; }
+.dot { width: 12px; height: 12px; border-radius: 50%; }
+#placementMsg.bad { color: #9a403f; }
+#generate { background: #22252b; color: #fff; border-color: #22252b; }
+#growthLog li { font-size: 12px; line-height: 1.45; border-left: 3px solid #999; padding-left: 8px; }
+#composer .row { display: flex; gap: 8px; }
+#hint { left: 328px; }
+@media (max-width: 760px) {
+  #composer { left: 8px; right: 8px; top: auto; bottom: 8px; width: auto; max-height: 46%; }
+  #hint { left: 14px; }
+  #commitCount { display: none; }
+}

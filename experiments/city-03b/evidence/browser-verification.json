@@ -1,0 +1,238 @@
+{
+  "task": "CITY-03B browser verification",
+  "testedAt": "2026-11-23T06:54:54.784Z",
+  "checks": [
+    {
+      "id": "frontier-visible",
+      "text": "the page lists the complete Venice frontier with world states, including at least one TERRAIN_GENESIS_ELIGIBLE chunk that CITY-03A refused before generation, and the preferred label is the planner's",
+      "pass": true,
+      "detail": {
+        "list": [
+          {
+            "gx": -3,
+            "gy": 1,
+            "state": "URBAN_GROWTH_ELIGIBLE",
+            "preferred": true,
+            "label": "preferred · cities already adjacent (no encounter target)"
+          },
+          {
+            "gx": -1,
+            "gy": 1,
+            "state": "URBAN_GROWTH_ELIGIBLE",
+            "preferred": false,
+            "label": null
+          },
+          {
+            "gx": 0,
+            "gy": 0,
+            "state": "URBAN_GROWTH_ELIGIBLE",
+            "preferred": false,
+            "label": null
+          },
+          {
+            "gx": -2,
+            "gy": -1,
+            "state": "URBAN_GROWTH_ELIGIBLE",
+            "preferred": false,
+            "label": null
+          },
+          {
+            "gx": -3,
+            "gy": 0,
+            "state": "TERRAIN_GENESIS_ELIGIBLE",
+            "preferred": false,
+            "label": null
+          },
+          {
+            "gx": -1,
+            "gy": -1,
+            "state": "TERRAIN_GENESIS_ELIGIBLE",
+            "preferred": false,
+            "label": null
+          }
+        ],
+        "blocked": [
+          [
+            -2,
+            2,
+            "occupied by Manhattan"
+          ]
+        ],
+        "corridor": "already adjacent",
+        "preferredLabel": "preferred · cities already adjacent (no encounter target)",
+        "tile": "Venice: 6 candidate chunk(s) · 1 blocked"
+      }
+    },
+    {
+      "id": "genesis-click",
+      "text": "clicking a TERRAIN_GENESIS_ELIGIBLE chunk shows TERRAIN_GENERATING → URBANIZING and commits exactly one event: a terrain-genesis city region or an explicit terrain-only commit (never a silent refusal)",
+      "pass": true,
+      "detail": {
+        "pend": [
+          "TERRAIN_GENERATING → URBANIZING · Venice into chunk (-3, 0): terrain genesis, then the real network, block, parcel and building validators…",
+          "TERRAIN_GENESIS_ELIGIBLE"
+        ],
+        "res": {
+          "last": {
+            "index": 10,
+            "kind": "grow",
+            "city": "veniceWaterNetwork",
+            "gx": -3,
+            "gy": 0,
+            "parentHash": "bdfbc1f1",
+            "resultHash": "e49ec5f4",
+            "id": "d2b140be",
+            "summary": "terrain committed in (-3, 0) by Venice terrain genesis; urban growth not possible yet: Candidate refused by the growth validator: The 1 street(s) that lead here belong to land your city cannot reach: water already separates them from your city in c_-2_0."
+          },
+          "status": "grow committed · terrain committed in (-3, 0) by Venice terrain genesis; urban growth not possible yet: Candidate refused by the growth validator: The 1 street(s) that lead here belong to land your city cannot reach: water already separates them from your city in c_-2_0.",
+          "terrainOnly": [
+            {
+              "gx": -3,
+              "gy": 0,
+              "city": "veniceWaterNetwork",
+              "event": "e9cb622a"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ranking-label",
+      "text": "for both cities exactly one preferred chunk, its label is the planner label, and when a corridor exists the preferred chunk is its first step",
+      "pass": true,
+      "detail": [
+        {
+          "city": "manhattanGrid",
+          "n": 1,
+          "label": "preferred · cities already adjacent (no encounter target)",
+          "first": null,
+          "pref": [
+            -1,
+            2
+          ]
+        },
+        {
+          "city": "veniceWaterNetwork",
+          "n": 1,
+          "label": "preferred · cities already adjacent (no encounter target)",
+          "first": null,
+          "pref": [
+            -3,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "replay",
+      "text": "the exported browser world (nine events + genesis growth) replays in Node to the identical hash",
+      "pass": true,
+      "detail": {
+        "exported": "e49ec5f4",
+        "replay": "e49ec5f4"
+      }
+    },
+    {
+      "id": "no-errors",
+      "text": "no page errors during the run",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "performance": {
+    "genesisGrowMs": 8950,
+    "heapMB": 187
+  },
+  "captures": [
+    {
+      "file": "city-03b-a-frontier-states-after.png",
+      "seed": 6202,
+      "state": "A. nine-event world, Venice selected: complete frontier with states (urban growth eligible, \"terrain genesis first\"); preferred label from the corridor planner",
+      "venice": {
+        "list": [
+          {
+            "gx": -3,
+            "gy": 1,
+            "state": "URBAN_GROWTH_ELIGIBLE",
+            "preferred": true,
+            "label": "preferred · cities already adjacent (no encounter target)"
+          },
+          {
+            "gx": -1,
+            "gy": 1,
+            "state": "URBAN_GROWTH_ELIGIBLE",
+            "preferred": false,
+            "label": null
+          },
+          {
+            "gx": 0,
+            "gy": 0,
+            "state": "URBAN_GROWTH_ELIGIBLE",
+            "preferred": false,
+            "label": null
+          },
+          {
+            "gx": -2,
+            "gy": -1,
+            "state": "URBAN_GROWTH_ELIGIBLE",
+            "preferred": false,
+            "label": null
+          },
+          {
+            "gx": -3,
+            "gy": 0,
+            "state": "TERRAIN_GENESIS_ELIGIBLE",
+            "preferred": false,
+            "label": null
+          },
+          {
+            "gx": -1,
+            "gy": -1,
+            "state": "TERRAIN_GENESIS_ELIGIBLE",
+            "preferred": false,
+            "label": null
+          }
+        ],
+        "blocked": [
+          [
+            -2,
+            2,
+            "occupied by Manhattan"
+          ]
+        ],
+        "corridor": "already adjacent",
+        "preferredLabel": "preferred · cities already adjacent (no encounter target)",
+        "tile": "Venice: 6 candidate chunk(s) · 1 blocked"
+      }
+    },
+    {
+      "file": "city-03b-b-genesis-in-progress-after.png",
+      "seed": 6202,
+      "state": "B. Venice grows into chunk (-3, 0): TERRAIN_GENERATING → URBANIZING while the worker runs terrain genesis and the real validators",
+      "chunk": [
+        -3,
+        0
+      ]
+    },
+    {
+      "file": "city-03b-c-genesis-result-after.png",
+      "seed": 6202,
+      "state": "C. result of the genesis growth of (-3, 0): grow committed · terrain committed in (-3, 0) by Venice terrain genesis; urban growth not possible yet: Candidate refused by the growth validator: The 1 street(s) that lead here belong to land your city cannot reach: water already separates them from your city in c_-2_0.",
+      "chunk": [
+        -3,
+        0
+      ]
+    },
+    {
+      "file": "city-03b-d-genesis-city-view-after.png",
+      "seed": 6202,
+      "state": "D. City View of the genesis region (-3, 0) beside the existing cities",
+      "chunk": [
+        -3,
+        0
+      ]
+    }
+  ],
+  "errors": [],
+  "hashes": {}
+}

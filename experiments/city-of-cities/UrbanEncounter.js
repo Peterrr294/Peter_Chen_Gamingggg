@@ -231,7 +231,7 @@ export class UrbanEncounter {
     }
     if (!hit) return { reachable: false, crossings, lengthM: null, chunks: [], invalidJoins: invalid, joinsUsed: seen.size };
     const route = [hit]; while (prev.has(route[0])) route.unshift(prev.get(route[0]));
-    return { reachable: true, crossings, lengthM: Math.round(dist.get(hit)), from: route[0], to: hit, nodes: route.length, chunks: [...new Set(route.map(n => n.split(':')[0]))], invalidJoins: invalid, joinsUsed: seen.size };
+    return { reachable: true, crossings, lengthM: Math.round(dist.get(hit)), from: route[0], to: hit, nodes: route.length, chunks: [...new Set(route.map(n => n.split(':')[0]))], invalidJoins: invalid, joinsUsed: seen.size, route }; // TWIN-04: route = node ids 'chunkId:nodeId' (debug path view)
   }
 
   // ---------- Negotiation: newcomer `cityId` wants to grow into `target` ----------

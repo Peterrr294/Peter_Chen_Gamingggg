@@ -1,0 +1,36 @@
+{
+  "purpose": "read-only diagnosis of the plain-baseline network-signature difference (browser vs Node)",
+  "engines": {
+    "node": "v24.20.0",
+    "v8": "13.6.233.17-node.53",
+    "chrome": "Chrome/157.0.0.0"
+  },
+  "signatures": {
+    "node": "83597867",
+    "browser": "48E935B5"
+  },
+  "hashedJsonLength": [
+    45916,
+    45916
+  ],
+  "nodes": 127,
+  "edges": 141,
+  "differingFields": [
+    {
+      "kind": "edge",
+      "index": 22,
+      "id": 22,
+      "field": "axisDeg",
+      "node": 147.17145820858747,
+      "browser": 147.17145820858752
+    }
+  ],
+  "reproduction": {
+    "expression": "Math.atan2(80, -124)",
+    "node": 2.568626510701087,
+    "browser": 2.5686265107010873,
+    "equal": false,
+    "field": "edge.axisDeg = ((atan2(dz, dx) · 180 / π) mod 180 + 180) mod 180 over the edge chord (NetworkGraph.js line 17 / 160)"
+  },
+  "impact": "axisDeg is an informational edge attribute included in the network signature hash; geometry, render edges, blocks, lots, buildings, geometry hash and metrics are unaffected (identical)"
+}

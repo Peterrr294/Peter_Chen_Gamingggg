@@ -1,0 +1,263 @@
+{
+  "task": "TWIN-02 terrain look and vegetation",
+  "testedAt": "2026-11-11T04:19:48.592Z",
+  "node": "v24.20.0",
+  "rules": {
+    "vegetation": {
+      "spacingM": 12,
+      "riparianM": 45,
+      "riparian": 0.6,
+      "woodlandDeg": [
+        5,
+        22
+      ],
+      "woodland": 0.28,
+      "edgeM": 140,
+      "edge": 0.12,
+      "meadow": 0.03,
+      "bareDeg": 30,
+      "roadClearM": 2,
+      "maxPerChunk": 2600
+    },
+    "look": {
+      "bankM": 40,
+      "rockFromDeg": 12,
+      "rockFullDeg": 32,
+      "bareDeg": 35,
+      "lowM": -10,
+      "highM": 140,
+      "sun": [
+        -0.45,
+        0.8,
+        -0.4
+      ]
+    }
+  },
+  "checks": [
+    {
+      "name": "vegetation is render only: the terrain, water, road, block, parcel, building and ramp signatures of every chunk equal the saved showcase",
+      "pass": true,
+      "detail": "36 chunks"
+    },
+    {
+      "name": "no tree on water, on a road (within half its width) or inside a building footprint; same positions on a second run",
+      "pass": true,
+      "detail": "21144 instances (woodland 14047, riparian 4539, meadow 543, edge 2015), capped 0; overlaps water 0, road 0, building 0; built in 1537 ms"
+    },
+    {
+      "name": "a river bank and a slope continue across chunk edges (riparian trees on both sides of an edge crossed by water; woodland on both sides of a sloping edge)",
+      "pass": true,
+      "detail": "riparian edges: c_-1_-4|c_-1_-3 16/15, c_0_-3|c_1_-3 20/13, c_0_-3|c_0_-2 35/30, c_-5_1|c_-4_1 5/6 (+12); woodland edges: c_-1_-3|c_0_-3 56/39, c_-1_-4|c_0_-4 18/28, c_-1_-4|c_-1_-3 66/80, c_-3_0|c_-2_0 3/5 (+21)"
+    },
+    {
+      "name": "landscape colours continue across chunk edges (same world point, colour from each side)",
+      "pass": true,
+      "detail": "23 east-west edges, mean colour difference 0.0005, max 0.0885 (0-1 per channel; the max comes from one-sided slope at the edge)"
+    },
+    {
+      "name": "browser: the same snapshot and camera before and after; geometry signatures unchanged (render-only change; network signature: known axisDeg rounding)",
+      "pass": true,
+      "detail": "36 regions; load before 97.8 s, after 98.8 s"
+    },
+    {
+      "name": "browser: vegetation instances match Node and the Vegetation switch (real click) hides them",
+      "pass": true,
+      "detail": "21144 instances (riparian 4539, woodland 14047, meadow 543, edge 2015), built in 665 ms; render 2.62 ms/frame before, 1.26 ms with vegetation, 1.27 ms with it off"
+    },
+    {
+      "name": "browser: one Grow in the showcase still works with landscape colours and vegetation (timing recorded)",
+      "pass": true,
+      "detail": "READY · 2 CITIES · 37 CHUNKS · GROWTH STEP 35; {\"step\":35,\"chunkId\":\"c_-4_5\",\"cityId\":\"manhattanGrid\",\"evaluateMs\":2,\"generateMs\":3468,\"refreshMs\":697,\"renderMs\":403,\"animationMs\":null,\"totalMs\":4570,\"heapMB\":643}"
+    },
+    {
+      "name": "browser: reloading the same snapshot gives the same vegetation (instance count and position hash) and the same geometry",
+      "pass": true,
+      "detail": "hash 2389144611 / 2389144611; reload 98 s"
+    },
+    {
+      "name": "no browser errors",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "nodeEvidenceReusedFrom": "2026-11-10T18:10:33.174Z",
+  "vegetation": {
+    "instances": 21144,
+    "byKind": {
+      "woodland": 14047,
+      "riparian": 4539,
+      "meadow": 543,
+      "edge": 2015
+    },
+    "capped": 0,
+    "buildMs": 1537,
+    "perChunk": {
+      "c_-1_-3": 1379,
+      "c_-4_0": 378,
+      "c_-4_1": 146,
+      "c_-1_-4": 1482,
+      "c_-3_0": 59,
+      "c_0_-3": 1278,
+      "c_-3_1": 67,
+      "c_-3_2": 63,
+      "c_-5_1": 235,
+      "c_-2_-3": 1381,
+      "c_-2_1": 35,
+      "c_0_-4": 900,
+      "c_-1_1": 47,
+      "c_0_1": 39,
+      "c_0_-2": 1469,
+      "c_-2_2": 19,
+      "c_1_1": 139,
+      "c_1_-3": 643,
+      "c_2_1": 309,
+      "c_-1_2": 38,
+      "c_-2_-2": 1429,
+      "c_0_0": 417,
+      "c_1_0": 134,
+      "c_1_-4": 976,
+      "c_-2_-1": 1154,
+      "c_-4_2": 168,
+      "c_1_-1": 561,
+      "c_-1_-1": 1500,
+      "c_-2_0": 1071,
+      "c_-4_3": 49,
+      "c_0_-5": 1339,
+      "c_2_0": 130,
+      "c_3_0": 70,
+      "c_-4_4": 410,
+      "c_2_-1": 622,
+      "c_-3_-1": 1008
+    }
+  },
+  "continuity": {
+    "riparian": [
+      "c_-1_-4|c_-1_-3 16/15",
+      "c_0_-3|c_1_-3 20/13",
+      "c_0_-3|c_0_-2 35/30",
+      "c_-5_1|c_-4_1 5/6",
+      "c_-2_-3|c_-1_-3 13/18",
+      "c_-2_-3|c_-2_-2 8/13",
+      "c_1_1|c_2_1 7/17",
+      "c_-2_-2|c_-2_-1 6/2",
+      "c_0_0|c_1_0 1/5",
+      "c_1_0|c_2_0 3/1",
+      "c_1_-4|c_1_-3 38/30",
+      "c_-2_-1|c_-1_-1 2/14",
+      "c_-2_-1|c_-2_0 16/15",
+      "c_2_0|c_2_1 21/9",
+      "c_-3_-1|c_-2_-1 16/15",
+      "c_-3_-1|c_-3_0 27/14"
+    ],
+    "woodland": [
+      "c_-1_-3|c_0_-3 56/39",
+      "c_-1_-4|c_0_-4 18/28",
+      "c_-1_-4|c_-1_-3 66/80",
+      "c_-3_0|c_-2_0 3/5",
+      "c_0_-3|c_1_-3 74/73",
+      "c_0_-3|c_0_-2 22/21",
+      "c_-2_-3|c_-1_-3 64/81",
+      "c_-2_-3|c_-2_-2 36/55",
+      "c_0_-4|c_1_-4 39/37",
+      "c_0_-4|c_0_-3 36/24",
+      "c_1_1|c_2_1 12/19",
+      "c_-2_-2|c_-2_-1 33/35",
+      "c_0_0|c_1_0 23/31",
+      "c_1_-4|c_1_-3 8/1",
+      "c_-2_-1|c_-1_-1 88/66",
+      "c_-2_-1|c_-2_0 70/51",
+      "c_-4_2|c_-3_2 5/2",
+      "c_1_-1|c_2_-1 28/36",
+      "c_1_-1|c_1_0 48/21",
+      "c_-4_3|c_-4_4 3/19",
+      "c_0_-5|c_0_-4 37/64",
+      "c_2_0|c_3_0 1/2",
+      "c_2_0|c_2_1 6/3",
+      "c_2_-1|c_2_0 29/6",
+      "c_-3_-1|c_-2_-1 19/28"
+    ]
+  },
+  "edgeColour": {
+    "edges": 23,
+    "meanDiff": 0.0005,
+    "maxDiff": 0.0885
+  },
+  "screenshots": {
+    "twin-02-overview-before.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/twin-02-overview-before.png",
+      "caption": "Seed 6202, Manhattan x Fez showcase, after contact (step 34), 36 regions; BEFORE: analysis colours, no vegetation"
+    },
+    "twin-02-observe-before.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/twin-02-observe-before.png",
+      "caption": "Seed 6202, Manhattan x Fez showcase, after contact (step 34), 36 regions; BEFORE: observation area"
+    },
+    "twin-02-closeup-before.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/twin-02-closeup-before.png",
+      "caption": "Seed 6202, Manhattan x Fez showcase, after contact (step 34), 36 regions; BEFORE: close-up of Fez c_-2_0 (slope and river bend at the meeting edge)"
+    },
+    "twin-02-overview-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/twin-02-overview-after.png",
+      "caption": "Seed 6202, Manhattan x Fez showcase, after contact (step 34), 36 regions; AFTER: landscape colours and vegetation"
+    },
+    "twin-02-observe-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/twin-02-observe-after.png",
+      "caption": "Seed 6202, Manhattan x Fez showcase, after contact (step 34), 36 regions; AFTER: observation area"
+    },
+    "twin-02-closeup-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/twin-02-closeup-after.png",
+      "caption": "Seed 6202, Manhattan x Fez showcase, after contact (step 34), 36 regions; AFTER: close-up of Fez c_-2_0: riparian trees on the river bend, woodland on the gentle slope, bare steep ground"
+    },
+    "twin-02-closeup-vegetation-off.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/twin-02-closeup-vegetation-off.png",
+      "caption": "Seed 6202, Manhattan x Fez showcase, after contact (step 34), 36 regions; AFTER, Vegetation switched off by a real click (same camera as the close-up)"
+    }
+  },
+  "browser": {
+    "beforeLoadS": 97.8,
+    "renderMsBefore": 2.62,
+    "afterLoadS": 98.8,
+    "vegetation": {
+      "instances": 21144,
+      "byKind": {
+        "riparian": 4539,
+        "woodland": 14047,
+        "meadow": 543,
+        "edge": 2015
+      },
+      "hash": 2389144611,
+      "chunks": 36,
+      "buildMs": 665,
+      "visible": true
+    },
+    "renderMsVegetationOn": 1.26,
+    "renderMsVegetationOff": 1.27,
+    "grow": {
+      "timing": {
+        "step": 35,
+        "chunkId": "c_-4_5",
+        "cityId": "manhattanGrid",
+        "evaluateMs": 2,
+        "generateMs": 3468,
+        "refreshMs": 697,
+        "renderMs": 403,
+        "animationMs": null,
+        "totalMs": 4570,
+        "heapMB": 643
+      },
+      "vegetation": {
+        "instances": 21294,
+        "byKind": {
+          "riparian": 4539,
+          "woodland": 14162,
+          "meadow": 543,
+          "edge": 2050
+        },
+        "hash": 983962149,
+        "chunks": 37,
+        "buildMs": 687,
+        "visible": true
+      },
+      "status": "READY · 2 CITIES · 37 CHUNKS · GROWTH STEP 35"
+    }
+  }
+}

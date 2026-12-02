@@ -1,0 +1,24 @@
+:root { --bg: #e6e1d5; --panel: rgba(251, 250, 247, .94); --ink: #22252b; --muted: #6b6f78; --line: #d6d1c6; --intent: #c4501a; --grown: #1f6fb2; --refused: #b3261e; --change: #b0168a; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); }
+#map { position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair; touch-action: none; }
+#map.panning { cursor: grabbing; }
+.card { position: fixed; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.4; box-shadow: 0 2px 10px rgba(0, 0, 0, .06); }
+.intro { top: 12px; left: 12px; max-width: 360px; }
+.intro h1 { font-size: 16px; margin: 0 0 4px; font-weight: 650; }
+.intro p { margin: 0 0 4px; }
+.keys { color: var(--muted); font-size: 12px; }
+.tools { position: fixed; top: 12px; right: 12px; display: flex; gap: 6px; }
+.tools button { font: inherit; font-size: 13px; padding: 6px 12px; border: 1px solid var(--line); background: #fff; border-radius: 6px; cursor: pointer; color: var(--ink); }
+.tools button:disabled { opacity: .45; cursor: default; }
+.tools button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.event { top: 54px; right: 12px; width: 380px; max-height: calc(100% - 120px); overflow-y: auto; }
+.event h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; margin: 0 0 6px; }
+.event ul { margin: 4px 0; padding-left: 16px; }
+.event li { margin-bottom: 3px; }
+.event .muted { color: var(--muted); font-size: 12px; }
+.event .ok { color: var(--grown); font-weight: 600; }
+.event .no { color: var(--refused); font-weight: 600; }
+.status { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); background: var(--ink); color: #fff; border-radius: 18px; padding: 7px 16px; font-size: 13px; max-width: calc(100% - 24px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.status.busy::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: #f0b429; animation: pulse 1s infinite alternate; }
+@keyframes pulse { from { opacity: .3; } to { opacity: 1; } }

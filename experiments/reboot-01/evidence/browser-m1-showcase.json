@@ -1,0 +1,170 @@
+{
+ "task": "REBOOT-01-M1 Chrome re-record and showcase",
+ "testedAt": "2026-11-26T22:46:28.785Z",
+ "port": 4487,
+ "runs": [
+  {
+   "seed": 6202,
+   "loadMs": 1043,
+   "shots": [
+    {
+     "file": "reboot-01-m1-12-city-world-after.png",
+     "cam": "world centre (2304, 2304), dist 6400, top-down"
+    },
+    {
+     "file": "reboot-01-m1-flora-fez-palms-after.png",
+     "dna": "fez",
+     "style": "enclosed-courts",
+     "treesInWindow": 8,
+     "cam": {
+      "target": {
+       "x": 1931.3,
+       "z": 1310
+      },
+      "yaw": -0.6,
+      "pitch": -0.62,
+      "dist": 62
+     }
+    },
+    {
+     "file": "reboot-01-m1-flora-amsterdam-willows-after.png",
+     "dna": "amsterdam",
+     "style": "tree-lined-quays",
+     "treesInWindow": 13,
+     "cam": {
+      "target": {
+       "x": 4197.5,
+       "z": 1857.3
+      },
+      "yaw": -0.6,
+      "pitch": -0.62,
+      "dist": 62
+     }
+    }
+   ],
+   "perf": {
+    "init": null,
+    "camera": {
+     "x": 2304,
+     "z": 2304,
+     "dist": 6400
+    }
+   },
+   "cities": [
+    {
+     "dna": "venice",
+     "gx": 16,
+     "gy": 1
+    },
+    {
+     "dna": "santorini",
+     "gx": 16,
+     "gy": 4
+    },
+    {
+     "dna": "amsterdam",
+     "gx": 15,
+     "gy": 7
+    },
+    {
+     "dna": "lisbon",
+     "gx": 12,
+     "gy": 6
+    },
+    {
+     "dna": "manhattan",
+     "gx": 13,
+     "gy": 2
+    },
+    {
+     "dna": "chicago",
+     "gx": 10,
+     "gy": 1
+    },
+    {
+     "dna": "paris",
+     "gx": 7,
+     "gy": 2
+    },
+    {
+     "dna": "barcelona",
+     "gx": 4,
+     "gy": 1
+    },
+    {
+     "dna": "tokyo",
+     "gx": 1,
+     "gy": 2
+    },
+    {
+     "dna": "kyoto",
+     "gx": 2,
+     "gy": 5
+    },
+    {
+     "dna": "fez",
+     "gx": 6,
+     "gy": 5
+    },
+    {
+     "dna": "singapore",
+     "gx": 7,
+     "gy": 8
+    }
+   ],
+   "events": 14,
+   "hash": "591e0178",
+   "nodeReplayHash": "591e0178",
+   "origins": 12,
+   "committed": 607,
+   "scatter": {
+    "candidates": 147456,
+    "land": 135866,
+    "rejectedSlope": 0,
+    "maxSlopeDeg": 13.8,
+    "rocks": 1127,
+    "bushes": 7170,
+    "reeds": 394,
+    "trees": 3159,
+    "windmills": 2,
+    "visible": 11852,
+    "visibleMaxSlopeDeg": 13.8
+   },
+   "gl": {
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "error": 0,
+    "lost": false
+   },
+   "errors": []
+  },
+  {
+   "seed": 6203,
+   "loadMs": 407,
+   "shots": [],
+   "perf": {
+    "init": null,
+    "camera": {
+     "x": 2304,
+     "z": 2304,
+     "dist": 6400
+    }
+   },
+   "pair": {
+    "m": [
+     7,
+     1
+    ],
+    "v": [
+     10,
+     4
+    ]
+   },
+   "events": 22,
+   "hash": "92d6a121",
+   "nodeReplayHash": "92d6a121",
+   "origins": 2,
+   "committed": 161,
+   "errors": []
+  }
+ ]
+}

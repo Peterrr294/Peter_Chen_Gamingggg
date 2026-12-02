@@ -1,0 +1,387 @@
+{
+ "task": "REBOOT-01-G2 browser showcase",
+ "testedAt": "2026-11-25T07:43:43.611Z",
+ "seed": 6202,
+ "port": 4483,
+ "steps": [
+  {
+   "ghost": {
+    "gx": 1,
+    "gy": 1,
+    "ok": true,
+    "reason": null
+   }
+  },
+  {
+   "found": "chicago",
+   "gx": 1,
+   "gy": 1
+  },
+  {
+   "ghost": {
+    "gx": 2,
+    "gy": 5,
+    "ok": true,
+    "reason": null
+   }
+  },
+  {
+   "found": "venice",
+   "gx": 2,
+   "gy": 5
+  },
+  {
+   "ghost": {
+    "gx": 6,
+    "gy": 5,
+    "ok": true,
+    "reason": null
+   }
+  },
+  {
+   "found": "santorini",
+   "gx": 6,
+   "gy": 5
+  },
+  {
+   "grown": {
+    "blocks": 144,
+    "hash": "0c427fc8",
+    "scatter": {
+     "candidates": 65536,
+     "land": 57712,
+     "rejectedSlope": 0,
+     "maxSlopeDeg": 20.13,
+     "rocks": 302,
+     "bushes": 2148,
+     "visible": 2450,
+     "visibleMaxSlopeDeg": 20.11
+    }
+   }
+  }
+ ],
+ "checks": [
+  {
+   "id": "g2-browser-three-cities",
+   "text": "Chicago, Venice and Santorini founded on seed 6202 through card drag + double-click",
+   "pass": true,
+   "detail": [
+    "chicago",
+    "venice",
+    "santorini"
+   ]
+  },
+  {
+   "id": "g2-browser-replay",
+   "text": "Chrome export reproduces the same hash in Node",
+   "pass": true,
+   "detail": {
+    "replayHash": "0c427fc8",
+    "browserHash": "0c427fc8"
+   }
+  },
+  {
+   "id": "g1-browser-zoning-fitness",
+   "text": "Z shows four zone labels and each frontier block has four bounded directive scores",
+   "pass": true,
+   "detail": {
+    "legend": [
+     "Commercial",
+     "Mixed",
+     "Residential",
+     "Civic/Green"
+    ],
+    "frontier": 60,
+    "example": {
+     "zone": "commercial",
+     "fit": {
+      "balanced": 73,
+      "core": 85,
+      "corridor": 32,
+      "green": 5
+     }
+    }
+   }
+  },
+  {
+   "id": "g2-browser-agents-toggle",
+   "text": "A hides and restores the instanced agents in World or City view",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "id": "g1-browser-fitted-windows",
+   "text": "rendered wall buffers fit multiple whole floor and bay counts with no opening extent crossing the eave or corner",
+   "pass": true,
+   "detail": {
+    "walls": 5898,
+    "invalid": 0,
+    "openingGrids": 7316,
+    "clips": 0,
+    "floorCounts": 41,
+    "bayCounts": 17,
+    "mode": "explore",
+    "pose": {
+     "x": 725.2533984626691,
+     "y": 3.140979804735423,
+     "z": 1358.794498018659,
+     "yaw": -1.5829409832689372,
+     "pitch": 0.19231317007977322
+    },
+    "eyeHeight": 1.7000000000000208
+   }
+  },
+  {
+   "id": "g2-browser-live-hud",
+   "text": "live agent telemetry is visible in the scrolled city panel",
+   "pass": true,
+   "detail": {
+    "visible": true,
+    "text": "1840 planned · 174 generated · 144 committed · 139 visible\nlast: 6 block(s) 4 ms cached (worker 1 ms)\nframe p95 7.4 ms · look-ahead queue 40 max\nagents 229 (156 ped · 57 veh · 16 boat) · commute 84 · gather 0 · wander 129 · canal 16 · yields 35 · step p95 0.2 ms\nworld 0c427fc8"
+   }
+  },
+  {
+   "id": "g2-browser-agents",
+   "text": "agents move on the committed graph and telemetry changes between frames",
+   "pass": true,
+   "detail": {
+    "s0": {
+     "total": 229,
+     "pedestrian": 156,
+     "vehicle": 57,
+     "boat": 16,
+     "states": {
+      "commute": 93,
+      "gather": 0,
+      "wander": 120,
+      "canal": 16
+     },
+     "moving": 228,
+     "yieldingNow": 4,
+     "yields": 18,
+     "yieldBy": {
+      "follow": 3,
+      "junction": 8,
+      "bridge": 7
+     },
+     "forcedPass": 4,
+     "arrivals": 0,
+     "nodes": 374,
+     "edges": 509,
+     "hubs": 26,
+     "fieldsBuilt": 31,
+     "stepMs": {
+      "p50": 0.1,
+      "p95": 0.2,
+      "n": 350
+     }
+    },
+    "t1": {
+     "total": 229,
+     "states": {
+      "commute": 86,
+      "gather": 0,
+      "wander": 127,
+      "canal": 16
+     }
+    },
+    "t2": {
+     "total": 229,
+     "pedestrian": 156,
+     "vehicle": 57,
+     "boat": 16,
+     "states": {
+      "commute": 84,
+      "gather": 0,
+      "wander": 129,
+      "canal": 16
+     },
+     "moving": 227,
+     "yieldingNow": 4,
+     "yields": 36,
+     "yieldBy": {
+      "follow": 3,
+      "junction": 22,
+      "bridge": 11
+     },
+     "forcedPass": 7,
+     "arrivals": 0,
+     "nodes": 374,
+     "edges": 509,
+     "hubs": 26,
+     "fieldsBuilt": 34,
+     "stepMs": {
+      "p50": 0.1,
+      "p95": 0.2,
+      "n": 395
+     }
+    }
+   }
+  },
+  {
+   "id": "g2-browser-flow",
+   "text": "Debug Flow toggles ON with P and draws slope, DNA-gradient and frontier-pull particles",
+   "pass": true,
+   "detail": {
+    "pressed": "true",
+    "stats": {
+     "particles": 3544,
+     "slope": 144,
+     "steep": 0,
+     "dna": 3160,
+     "frontier": 240,
+     "buildMs": 12.9
+    }
+   }
+  },
+  {
+   "id": "g2-browser-scatter",
+   "text": "scatter shows rocks / bushes on revealed non-urban land, none above 33 deg",
+   "pass": true,
+   "detail": {
+    "candidates": 65536,
+    "land": 57712,
+    "rejectedSlope": 0,
+    "maxSlopeDeg": 20.13,
+    "rocks": 302,
+    "bushes": 2148,
+    "visible": 2450,
+    "visibleMaxSlopeDeg": 20.11
+   }
+  },
+  {
+   "id": "g2-browser-flow-directive",
+   "text": "the active particle layer uses the selected directive without another growth wave",
+   "pass": true,
+   "detail": {
+    "count": 95,
+    "expected": 95
+   }
+  },
+  {
+   "id": "g2-browser-flow-off",
+   "text": "P again turns the Debug Particle Layer off (default map stays pure)",
+   "pass": true,
+   "detail": {
+    "pressed": "false",
+    "flow": false
+   }
+  },
+  {
+   "id": "g2-browser-responsive",
+   "text": "canvas and Debug Flow stay usable at narrower viewport widths",
+   "pass": true,
+   "detail": [
+    {
+     "viewport": 1024,
+     "width": 1024,
+     "height": 737.96875,
+     "documentWidth": 1024,
+     "flow": true
+    },
+    {
+     "viewport": 768,
+     "width": 768,
+     "height": 720.578125,
+     "documentWidth": 768,
+     "flow": true
+    },
+    {
+     "viewport": 390,
+     "width": 390,
+     "height": 543.390625,
+     "documentWidth": 390,
+     "flow": true
+    }
+   ]
+  },
+  {
+   "id": "g2-browser-flow-reset",
+   "text": "a new unknown world clears old particles and keeps the enabled toggle in sync",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "id": "g2-browser-errors",
+   "text": "0 console, page or WebGL errors",
+   "pass": true,
+   "detail": {
+    "errors": [],
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "error": 0,
+    "contextLost": false,
+    "programs": 16,
+    "failedPrograms": 0
+   }
+  }
+ ],
+ "captures": [
+  {
+   "file": "reboot-01-g2-adaptive-windows-explore.png",
+   "seed": 6202,
+   "dna": "chicago + venice + santorini",
+   "view": "explore",
+   "subject": "G1 fitted facade grid close-up (Venice), agents on, Debug Flow off"
+  },
+  {
+   "file": "reboot-01-g2-agents-and-debug-particles.png",
+   "seed": 6202,
+   "dna": "chicago + venice + santorini",
+   "view": "city",
+   "subject": "agents on the built street / canal graph + Debug Particle Layer (P) ON",
+   "agents": {
+    "total": 229,
+    "pedestrian": 156,
+    "vehicle": 57,
+    "boat": 16,
+    "states": {
+     "commute": 84,
+     "gather": 0,
+     "wander": 129,
+     "canal": 16
+    },
+    "moving": 227,
+    "yieldingNow": 4,
+    "yields": 36,
+    "yieldBy": {
+     "follow": 3,
+     "junction": 22,
+     "bridge": 11
+    },
+    "forcedPass": 7,
+    "arrivals": 0,
+    "nodes": 374,
+    "edges": 509,
+    "hubs": 26,
+    "fieldsBuilt": 34,
+    "stepMs": {
+     "p50": 0.1,
+     "p95": 0.2,
+     "n": 395
+    }
+   },
+   "flow": {
+    "particles": 3544,
+    "slope": 144,
+    "steep": 0,
+    "dna": 3160,
+    "frontier": 240,
+    "buildMs": 12.9
+   }
+  }
+ ],
+ "errors": [],
+ "frame": {
+  "n": 300,
+  "p50": 6.900000000001455,
+  "p95": 7.400000000001455
+ },
+ "webgl": {
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "error": 0,
+  "contextLost": false,
+  "programs": 16,
+  "failedPrograms": 0
+ },
+ "summary": "14/14"
+}

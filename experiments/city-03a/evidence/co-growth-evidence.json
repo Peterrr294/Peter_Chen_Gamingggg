@@ -1,0 +1,848 @@
+{
+  "task": "CITY-03A co-growth world (Node evidence)",
+  "node": "v24.19.0",
+  "checks": [
+    {
+      "id": "unique-placement",
+      "text": "a CITY-03A world accepts one origin per DNA; a second Venice or Manhattan plant is refused atomically (hash unchanged) with the policy reason, while the existing origin can still be moved",
+      "pass": true,
+      "detail": {
+        "plants": [
+          true,
+          true
+        ],
+        "duplicateVenice": "Venice is already used in this world by origin-2 (one origin per DNA, CITY-03A/unique-dna/v1).",
+        "duplicateManhattan": "Manhattan is already used in this world by origin-1 (one origin per DNA, CITY-03A/unique-dna/v1).",
+        "validate": [
+          "Venice is already used in this world by origin-2 (one origin per DNA, CITY-03A/unique-dna/v1)."
+        ],
+        "unchangedAfterRefusals": true,
+        "moveOwnOrigin": [
+          true,
+          true
+        ],
+        "slots": [
+          {
+            "dna": "manhattanGrid",
+            "name": "Manhattan",
+            "used": true,
+            "originId": "origin-1",
+            "founded": false
+          },
+          {
+            "dna": "veniceWaterNetwork",
+            "name": "Venice",
+            "used": true,
+            "originId": "origin-2",
+            "founded": false
+          }
+        ],
+        "capacity": {
+          "maxOrigins": 2
+        },
+        "undo": [
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            false
+          ]
+        ],
+        "replayDuplicate": "Replay mismatch at event 5 (plant): Venice is already used in this world by origin-2 (one origin per DNA, CITY-03A/unique-dna/v1).",
+        "branch": [
+          "manhattanGrid",
+          "veniceWaterNetwork"
+        ]
+      }
+    },
+    {
+      "id": "slots-from-registry",
+      "text": "capacity and card slots derive from the authoritative DNA registry (2 supported DNA -> 2 slots, both used here); the page mirror of the registry matches it",
+      "pass": true,
+      "detail": {
+        "slots": [
+          {
+            "dna": "manhattanGrid",
+            "name": "Manhattan",
+            "used": true,
+            "originId": "origin-1",
+            "founded": false
+          },
+          {
+            "dna": "veniceWaterNetwork",
+            "name": "Venice",
+            "used": true,
+            "originId": "origin-2",
+            "founded": false
+          }
+        ],
+        "configPolicy": {
+          "version": "CITY-03A/unique-dna/v1",
+          "oneOriginPerDNA": true,
+          "capacity": "one origin per supported DNA",
+          "supportedDNA": [
+            "manhattanGrid",
+            "veniceWaterNetwork"
+          ]
+        }
+      }
+    },
+    {
+      "id": "undo-restores-slot",
+      "text": "undoing the placement of the Venice origin frees the Venice slot (card available again); the Manhattan slot stays used",
+      "pass": true,
+      "detail": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          false
+        ]
+      ]
+    },
+    {
+      "id": "unique-replay-branch",
+      "text": "replaying a CITY-03A history that contains a duplicate-DNA plant fails at that event (no silent replacement); branching keeps exactly one origin per DNA",
+      "pass": true,
+      "detail": {
+        "replayError": "Replay mismatch at event 5 (plant): Venice is already used in this world by origin-2 (one origin per DNA, CITY-03A/unique-dna/v1).",
+        "branch": [
+          "manhattanGrid",
+          "veniceWaterNetwork"
+        ]
+      }
+    },
+    {
+      "id": "founded-growable",
+      "text": "a founded city remains growable (its used card only blocks new origins)",
+      "pass": true,
+      "detail": {
+        "chunk": {
+          "gx": -4,
+          "gy": 2,
+          "parentChunkId": "c_-5_2",
+          "direction": "east",
+          "status": "eligible",
+          "reason": null,
+          "buildable": 0.994,
+          "water": 0,
+          "progressM": 0,
+          "labels": [
+            "Road network can continue",
+            "Available buildable terrain (99 %)"
+          ],
+          "heading": {
+            "x": 1,
+            "z": 0
+          },
+          "rank": 1,
+          "preferred": true,
+          "why": "Preferred: the previously preferred chunk was refused by the growth validator; next-best eligible chunk",
+          "influence": {
+            "absolute": {
+              "manhattanGrid": 1
+            },
+            "strength": 1,
+            "relative": {
+              "manhattanGrid": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "legacy-reproducible",
+      "text": "the legacy three-origin world (two Venice origins) replays under its recorded CITY-02F policy to its recorded hash; CITY-03A refuses a new duplicate on it; nothing is deleted",
+      "pass": true,
+      "detail": {
+        "version": "CITY-02F/founding-world/v1",
+        "recordedHash": "393d723a",
+        "reproduced": "393d723a",
+        "duplicates": [
+          {
+            "index": 3,
+            "dna": "veniceWaterNetwork",
+            "gx": 0,
+            "gy": -3,
+            "firstIndex": 2
+          }
+        ],
+        "policy": "legacy (CITY-02F/founding-world/v1): duplicate origins kept as recorded; new duplicates refused",
+        "newDuplicate": "Manhattan is already used in this legacy world: CITY-03A refuses new duplicate origins (CITY-03A/unique-dna/v1).",
+        "branch": {
+          "hash": "52541ef4",
+          "dropped": [
+            {
+              "id": "origin-3",
+              "dna": "veniceWaterNetwork",
+              "index": 3
+            }
+          ],
+          "skipped": [
+            {
+              "index": 3,
+              "skipped": "duplicate Venice origin origin-3"
+            },
+            {
+              "index": 12,
+              "kind": "grow",
+              "accepted": false,
+              "reason": "(-5, 1) is not an eligible growth candidate of Manhattan: nothing is generated."
+            },
+            {
+              "index": 16,
+              "kind": "grow",
+              "accepted": false,
+              "reason": "(-4, 0) is not an eligible growth candidate of Manhattan: nothing is generated."
+            }
+          ],
+          "origins": [
+            [
+              "origin-1",
+              "manhattanGrid",
+              true
+            ],
+            [
+              "origin-2",
+              "veniceWaterNetwork",
+              true
+            ]
+          ]
+        },
+        "legacyUnchanged": true
+      }
+    },
+    {
+      "id": "legacy-branch",
+      "text": "conversion is an explicit new CITY-03A branch: the duplicate Venice is dropped and listed, events that no longer apply are listed, the branch has its own hash and the legacy world still reproduces its hash",
+      "pass": true,
+      "detail": {
+        "hash": "52541ef4",
+        "dropped": [
+          {
+            "id": "origin-3",
+            "dna": "veniceWaterNetwork",
+            "index": 3
+          }
+        ],
+        "skipped": [
+          {
+            "index": 3,
+            "skipped": "duplicate Venice origin origin-3"
+          },
+          {
+            "index": 12,
+            "kind": "grow",
+            "accepted": false,
+            "reason": "(-5, 1) is not an eligible growth candidate of Manhattan: nothing is generated."
+          },
+          {
+            "index": 16,
+            "kind": "grow",
+            "accepted": false,
+            "reason": "(-4, 0) is not an eligible growth candidate of Manhattan: nothing is generated."
+          }
+        ],
+        "origins": [
+          [
+            "origin-1",
+            "manhattanGrid",
+            true
+          ],
+          [
+            "origin-2",
+            "veniceWaterNetwork",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "id": "encounter-transaction",
+      "text": "an exception inside a transition-region growth (labelled test fault) is traced to its stage with the stack, leaves hash, history and chunks unchanged, keeps other candidates available, and the same chunk can then be grown (one retry allowed)",
+      "pass": true,
+      "detail": {
+        "chunk": [
+          -3,
+          1
+        ],
+        "influence": {
+          "manhattanGrid": 0.63060411981455,
+          "veniceWaterNetwork": 0.63060411981455
+        },
+        "failure": "Candidate refused by the growth validator: generator error: Invalid array length (injected test fault)",
+        "failMs": 21,
+        "before": {
+          "hash": "dc5ae07e",
+          "history": 7,
+          "chunks": 5
+        },
+        "after": {
+          "hash": "dc5ae07e",
+          "history": 7,
+          "chunks": 5
+        },
+        "failedStage": {
+          "stage": "growth-front build",
+          "error": "Invalid array length (injected test fault)",
+          "stackTop": [
+            "RangeError: Invalid array length (injected test fault)",
+            "    at m.buildFront (file:///D:/Documents/GitHub/Gameeeeeeee%EF%BC%81/experiments/city-02e/StudioWorld.js:31:100)"
+          ]
+        },
+        "stagesRun": [
+          [
+            "growth-front build",
+            0.7,
+            false
+          ]
+        ],
+        "lastFailure": {
+          "retryable": true,
+          "attempts": 1
+        },
+        "alternativeAvailable": true,
+        "retry": {
+          "accepted": true,
+          "ms": 9235,
+          "policy": "hybrid"
+        },
+        "encounterOrders": {
+          "alternate-manhattan-first": {
+            "hash": "283aca9d",
+            "encounter": "MORPHOLOGICALLY_NEGOTIATED",
+            "negotiated": 3,
+            "exceptions": 0,
+            "refusals": [
+              [
+                "veniceWaterNetwork",
+                [
+                  -3,
+                  1
+                ],
+                "invalid topology (network validator)",
+                "Candidate refused by the growth validator: The 3 street(s) that lead here belong to land your city cannot reach: water already separates them from your city in c_-2_1."
+              ],
+              [
+                "manhattanGrid",
+                [
+                  -1,
+                  2
+                ],
+                "other refusal",
+                "Candidate refused by the growth validator: No street of the new land joins your city: no parent road joined a child road (0 usable entries unmatched)."
+              ]
+            ]
+          },
+          "alternate-venice-first": {
+            "hash": "cfbea8e2",
+            "encounter": "MORPHOLOGICALLY_NEGOTIATED",
+            "negotiated": 4,
+            "exceptions": 0,
+            "refusals": [
+              [
+                "manhattanGrid",
+                [
+                  -1,
+                  2
+                ],
+                "other refusal",
+                "Candidate refused by the growth validator: No street of the new land joins your city: no parent road joined a child road (0 usable entries unmatched)."
+              ]
+            ]
+          },
+          "encounter-first": {
+            "hash": "1c2a5240",
+            "encounter": "MORPHOLOGICALLY_NEGOTIATED",
+            "negotiated": 4,
+            "exceptions": 0,
+            "refusals": [
+              [
+                "veniceWaterNetwork",
+                [
+                  -2,
+                  -1
+                ],
+                "invalid topology (network validator)",
+                "Candidate refused by the growth validator: The 6 street(s) that lead here belong to land your city cannot reach: water already separates them from your city in c_-2_0."
+              ]
+            ]
+          }
+        },
+        "repeatedPreferredRefusals": {
+          "before": 2,
+          "after": 0
+        }
+      }
+    },
+    {
+      "id": "no-repeated-failure",
+      "text": "across three growth orders toward the encounter: no exception; every refusal is classified and leaves the world unchanged; the same refused chunk is never suggested (and regenerated) again while alternatives exist; growth always continues",
+      "pass": true,
+      "detail": {
+        "chunk": [
+          -3,
+          1
+        ],
+        "influence": {
+          "manhattanGrid": 0.63060411981455,
+          "veniceWaterNetwork": 0.63060411981455
+        },
+        "failure": "Candidate refused by the growth validator: generator error: Invalid array length (injected test fault)",
+        "failMs": 21,
+        "before": {
+          "hash": "dc5ae07e",
+          "history": 7,
+          "chunks": 5
+        },
+        "after": {
+          "hash": "dc5ae07e",
+          "history": 7,
+          "chunks": 5
+        },
+        "failedStage": {
+          "stage": "growth-front build",
+          "error": "Invalid array length (injected test fault)",
+          "stackTop": [
+            "RangeError: Invalid array length (injected test fault)",
+            "    at m.buildFront (file:///D:/Documents/GitHub/Gameeeeeeee%EF%BC%81/experiments/city-02e/StudioWorld.js:31:100)"
+          ]
+        },
+        "stagesRun": [
+          [
+            "growth-front build",
+            0.7,
+            false
+          ]
+        ],
+        "lastFailure": {
+          "retryable": true,
+          "attempts": 1
+        },
+        "alternativeAvailable": true,
+        "retry": {
+          "accepted": true,
+          "ms": 9235,
+          "policy": "hybrid"
+        },
+        "encounterOrders": {
+          "alternate-manhattan-first": {
+            "hash": "283aca9d",
+            "encounter": "MORPHOLOGICALLY_NEGOTIATED",
+            "negotiated": 3,
+            "exceptions": 0,
+            "refusals": [
+              [
+                "veniceWaterNetwork",
+                [
+                  -3,
+                  1
+                ],
+                "invalid topology (network validator)",
+                "Candidate refused by the growth validator: The 3 street(s) that lead here belong to land your city cannot reach: water already separates them from your city in c_-2_1."
+              ],
+              [
+                "manhattanGrid",
+                [
+                  -1,
+                  2
+                ],
+                "other refusal",
+                "Candidate refused by the growth validator: No street of the new land joins your city: no parent road joined a child road (0 usable entries unmatched)."
+              ]
+            ]
+          },
+          "alternate-venice-first": {
+            "hash": "cfbea8e2",
+            "encounter": "MORPHOLOGICALLY_NEGOTIATED",
+            "negotiated": 4,
+            "exceptions": 0,
+            "refusals": [
+              [
+                "manhattanGrid",
+                [
+                  -1,
+                  2
+                ],
+                "other refusal",
+                "Candidate refused by the growth validator: No street of the new land joins your city: no parent road joined a child road (0 usable entries unmatched)."
+              ]
+            ]
+          },
+          "encounter-first": {
+            "hash": "1c2a5240",
+            "encounter": "MORPHOLOGICALLY_NEGOTIATED",
+            "negotiated": 4,
+            "exceptions": 0,
+            "refusals": [
+              [
+                "veniceWaterNetwork",
+                [
+                  -2,
+                  -1
+                ],
+                "invalid topology (network validator)",
+                "Candidate refused by the growth validator: The 6 street(s) that lead here belong to land your city cannot reach: water already separates them from your city in c_-2_0."
+              ]
+            ]
+          }
+        },
+        "repeatedPreferredRefusals": {
+          "before": 2,
+          "after": 0
+        }
+      }
+    },
+    {
+      "id": "seam-classes",
+      "text": "every seam outcome of the co-growth world is explicit: compatible fragments healed, genuine boundaries, base-DNA boundaries, unsupported mixed topology (reproduction gate kept) or invalid fragments; no seam passes without the gate",
+      "pass": true,
+      "detail": {
+        "total": 15,
+        "classes": {
+          "unsupported mixed topology (hybrid rule not reproducible by the public seam generators)": 10,
+          "genuine urban boundary (different cities)": 4,
+          "compatible fragments healed": 1
+        },
+        "examples": [
+          {
+            "edge": "c_-3_-1|c_-2_-1",
+            "status": "refused",
+            "class": "unsupported mixed topology (hybrid rule not reproducible by the public seam generators)",
+            "reason": "reproduction gate: parcels and buildings of c_-3_-1 need a rule that is not public (Local DNA {\"manhattan\":0.06979744849807261,\"venice\":0.9302025515019274})"
+          },
+          {
+            "edge": "c_-3_-1|c_-3_0",
+            "status": "refused",
+            "class": "genuine urban boundary (different cities)",
+            "reason": "different cities: a city boundary is a real urban boundary"
+          },
+          {
+            "edge": "c_-1_0|c_-1_1",
+            "status": "healed",
+            "class": "compatible fragments healed",
+            "reason": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "replay-deterministic",
+      "text": "the co-growth world (plants, foundings, transition growth) replays to the identical hash; undo returns the previous event hash",
+      "pass": true,
+      "detail": {
+        "hash": "1c2a5240"
+      }
+    },
+    {
+      "id": "committed-unchanged",
+      "text": "founding Venice (a new influence source) leaves every committed Manhattan chunk geometrically identical (all signatures); influence only applies to regions generated afterwards",
+      "pass": true,
+      "detail": {
+        "chunks": [
+          "c_-5_2",
+          "c_-4_2",
+          "c_-3_2"
+        ]
+      }
+    },
+    {
+      "id": "regression",
+      "text": "earlier worlds are unchanged: PLAY-01E aa1a5d19, CITY-01 6b657cc9, CITY-02A d584373f, CITY-02B 5cba09d4, CITY-02C ebeab1d2, CITY-02D 2978ecb4, CITY-02E be02a65e, CITY-02F 30c3567f",
+      "pass": true,
+      "detail": {
+        "playE": "aa1a5d19",
+        "city01": "6b657cc9",
+        "city02a": "d584373f",
+        "city02b": "5cba09d4",
+        "city02c": "ebeab1d2",
+        "city02d": "2978ecb4",
+        "city02e": "be02a65e",
+        "city02f": "30c3567f"
+      }
+    }
+  ],
+  "uniqueness": {
+    "plants": [
+      true,
+      true
+    ],
+    "duplicateVenice": "Venice is already used in this world by origin-2 (one origin per DNA, CITY-03A/unique-dna/v1).",
+    "duplicateManhattan": "Manhattan is already used in this world by origin-1 (one origin per DNA, CITY-03A/unique-dna/v1).",
+    "validate": [
+      "Venice is already used in this world by origin-2 (one origin per DNA, CITY-03A/unique-dna/v1)."
+    ],
+    "unchangedAfterRefusals": true,
+    "moveOwnOrigin": [
+      true,
+      true
+    ],
+    "slots": [
+      {
+        "dna": "manhattanGrid",
+        "name": "Manhattan",
+        "used": true,
+        "originId": "origin-1",
+        "founded": false
+      },
+      {
+        "dna": "veniceWaterNetwork",
+        "name": "Venice",
+        "used": true,
+        "originId": "origin-2",
+        "founded": false
+      }
+    ],
+    "capacity": {
+      "maxOrigins": 2
+    },
+    "undo": [
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        false
+      ]
+    ],
+    "replayDuplicate": "Replay mismatch at event 5 (plant): Venice is already used in this world by origin-2 (one origin per DNA, CITY-03A/unique-dna/v1).",
+    "branch": [
+      "manhattanGrid",
+      "veniceWaterNetwork"
+    ]
+  },
+  "legacy": {
+    "version": "CITY-02F/founding-world/v1",
+    "recordedHash": "393d723a",
+    "reproduced": "393d723a",
+    "duplicates": [
+      {
+        "index": 3,
+        "dna": "veniceWaterNetwork",
+        "gx": 0,
+        "gy": -3,
+        "firstIndex": 2
+      }
+    ],
+    "policy": "legacy (CITY-02F/founding-world/v1): duplicate origins kept as recorded; new duplicates refused",
+    "newDuplicate": "Manhattan is already used in this legacy world: CITY-03A refuses new duplicate origins (CITY-03A/unique-dna/v1).",
+    "branch": {
+      "hash": "52541ef4",
+      "dropped": [
+        {
+          "id": "origin-3",
+          "dna": "veniceWaterNetwork",
+          "index": 3
+        }
+      ],
+      "skipped": [
+        {
+          "index": 3,
+          "skipped": "duplicate Venice origin origin-3"
+        },
+        {
+          "index": 12,
+          "kind": "grow",
+          "accepted": false,
+          "reason": "(-5, 1) is not an eligible growth candidate of Manhattan: nothing is generated."
+        },
+        {
+          "index": 16,
+          "kind": "grow",
+          "accepted": false,
+          "reason": "(-4, 0) is not an eligible growth candidate of Manhattan: nothing is generated."
+        }
+      ],
+      "origins": [
+        [
+          "origin-1",
+          "manhattanGrid",
+          true
+        ],
+        [
+          "origin-2",
+          "veniceWaterNetwork",
+          true
+        ]
+      ]
+    },
+    "legacyUnchanged": true
+  },
+  "transactions": {
+    "chunk": [
+      -3,
+      1
+    ],
+    "influence": {
+      "manhattanGrid": 0.63060411981455,
+      "veniceWaterNetwork": 0.63060411981455
+    },
+    "failure": "Candidate refused by the growth validator: generator error: Invalid array length (injected test fault)",
+    "failMs": 21,
+    "before": {
+      "hash": "dc5ae07e",
+      "history": 7,
+      "chunks": 5
+    },
+    "after": {
+      "hash": "dc5ae07e",
+      "history": 7,
+      "chunks": 5
+    },
+    "failedStage": {
+      "stage": "growth-front build",
+      "error": "Invalid array length (injected test fault)",
+      "stackTop": [
+        "RangeError: Invalid array length (injected test fault)",
+        "    at m.buildFront (file:///D:/Documents/GitHub/Gameeeeeeee%EF%BC%81/experiments/city-02e/StudioWorld.js:31:100)"
+      ]
+    },
+    "stagesRun": [
+      [
+        "growth-front build",
+        0.7,
+        false
+      ]
+    ],
+    "lastFailure": {
+      "retryable": true,
+      "attempts": 1
+    },
+    "alternativeAvailable": true,
+    "retry": {
+      "accepted": true,
+      "ms": 9235,
+      "policy": "hybrid"
+    },
+    "encounterOrders": {
+      "alternate-manhattan-first": {
+        "hash": "283aca9d",
+        "encounter": "MORPHOLOGICALLY_NEGOTIATED",
+        "negotiated": 3,
+        "exceptions": 0,
+        "refusals": [
+          [
+            "veniceWaterNetwork",
+            [
+              -3,
+              1
+            ],
+            "invalid topology (network validator)",
+            "Candidate refused by the growth validator: The 3 street(s) that lead here belong to land your city cannot reach: water already separates them from your city in c_-2_1."
+          ],
+          [
+            "manhattanGrid",
+            [
+              -1,
+              2
+            ],
+            "other refusal",
+            "Candidate refused by the growth validator: No street of the new land joins your city: no parent road joined a child road (0 usable entries unmatched)."
+          ]
+        ]
+      },
+      "alternate-venice-first": {
+        "hash": "cfbea8e2",
+        "encounter": "MORPHOLOGICALLY_NEGOTIATED",
+        "negotiated": 4,
+        "exceptions": 0,
+        "refusals": [
+          [
+            "manhattanGrid",
+            [
+              -1,
+              2
+            ],
+            "other refusal",
+            "Candidate refused by the growth validator: No street of the new land joins your city: no parent road joined a child road (0 usable entries unmatched)."
+          ]
+        ]
+      },
+      "encounter-first": {
+        "hash": "1c2a5240",
+        "encounter": "MORPHOLOGICALLY_NEGOTIATED",
+        "negotiated": 4,
+        "exceptions": 0,
+        "refusals": [
+          [
+            "veniceWaterNetwork",
+            [
+              -2,
+              -1
+            ],
+            "invalid topology (network validator)",
+            "Candidate refused by the growth validator: The 6 street(s) that lead here belong to land your city cannot reach: water already separates them from your city in c_-2_0."
+          ]
+        ]
+      }
+    },
+    "repeatedPreferredRefusals": {
+      "before": 2,
+      "after": 0
+    }
+  },
+  "seams": {
+    "total": 15,
+    "classes": {
+      "unsupported mixed topology (hybrid rule not reproducible by the public seam generators)": 10,
+      "genuine urban boundary (different cities)": 4,
+      "compatible fragments healed": 1
+    },
+    "examples": [
+      {
+        "edge": "c_-3_-1|c_-2_-1",
+        "status": "refused",
+        "class": "unsupported mixed topology (hybrid rule not reproducible by the public seam generators)",
+        "reason": "reproduction gate: parcels and buildings of c_-3_-1 need a rule that is not public (Local DNA {\"manhattan\":0.06979744849807261,\"venice\":0.9302025515019274})"
+      },
+      {
+        "edge": "c_-3_-1|c_-3_0",
+        "status": "refused",
+        "class": "genuine urban boundary (different cities)",
+        "reason": "different cities: a city boundary is a real urban boundary"
+      },
+      {
+        "edge": "c_-1_0|c_-1_1",
+        "status": "healed",
+        "class": "compatible fragments healed",
+        "reason": null
+      }
+    ]
+  },
+  "performance": {
+    "growManhattanMs": 9530,
+    "legacyReplayMs": 94964,
+    "legacyBranchMs": 70317,
+    "encounterReplayMs": 35266,
+    "replayEvents": 14,
+    "influenceSampleUs": 0.828,
+    "heapMB": 92
+  },
+  "regression": {
+    "playE": "aa1a5d19",
+    "city01": "6b657cc9",
+    "city02a": "d584373f",
+    "city02b": "5cba09d4",
+    "city02c": "ebeab1d2",
+    "city02d": "2978ecb4",
+    "city02e": "be02a65e",
+    "city02f": "30c3567f"
+  }
+}

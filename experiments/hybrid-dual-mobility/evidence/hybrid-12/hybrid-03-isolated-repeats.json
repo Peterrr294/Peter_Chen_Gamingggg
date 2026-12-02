@@ -1,0 +1,76 @@
+{
+  "purpose": "HYBRID-03 B7 interactive performance, three sequential isolated runs after the HYBRID-12 consequence-worker fix (nothing else running)",
+  "limitMs": {
+    "canalPreview": 200,
+    "dragFrame": 50,
+    "apply": 4000
+  },
+  "before": {
+    "runs": [
+      {
+        "canalPreviewMaxMs": 256,
+        "mainPreviewMaxMs": 432,
+        "pass": false
+      },
+      {
+        "canalPreviewMaxMs": 275,
+        "mainPreviewMaxMs": 428,
+        "pass": false
+      }
+    ],
+    "history": "13-20 ms (canal) through HYBRID-08; 177-191 ms after HYBRID-09-11"
+  },
+  "after": [
+    {
+      "run": 1,
+      "pass": true,
+      "detail": {
+        "canalPreviewMaxMs": 13,
+        "canalPreviewMedianMs": 3,
+        "canalCheckWorkerMaxMs": 0.3,
+        "mainPreviewMaxMs": 39,
+        "maxDragFrameMs": 3,
+        "applies": {
+          "A": 2236,
+          "B": 2342,
+          "C": 2173,
+          "load": 2117
+        }
+      }
+    },
+    {
+      "run": 2,
+      "pass": true,
+      "detail": {
+        "canalPreviewMaxMs": 17,
+        "canalPreviewMedianMs": 4,
+        "canalCheckWorkerMaxMs": 0.9,
+        "mainPreviewMaxMs": 67,
+        "maxDragFrameMs": 5.5,
+        "applies": {
+          "A": 3106,
+          "B": 3477,
+          "C": 2839,
+          "load": 2771
+        }
+      }
+    },
+    {
+      "run": 3,
+      "pass": true,
+      "detail": {
+        "canalPreviewMaxMs": 18,
+        "canalPreviewMedianMs": 3,
+        "canalCheckWorkerMaxMs": 0.3,
+        "mainPreviewMaxMs": 64,
+        "maxDragFrameMs": 6.2,
+        "applies": {
+          "A": 2941,
+          "B": 3103,
+          "C": 2723,
+          "load": 2794
+        }
+      }
+    }
+  ]
+}

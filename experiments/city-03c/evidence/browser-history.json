@@ -1,0 +1,345 @@
+{
+  "version": "CITY-03C/pocket-world/v1",
+  "config": {
+    "version": "CITY-03C/pocket-world/v1",
+    "base": "CITY-02C/origin-world/v1",
+    "worldSeed": 6202,
+    "grid": {
+      "version": "CITY-02B/canonical-grid/v1",
+      "dna": "manhattanGrid",
+      "axisDeg": 0
+    },
+    "placement": {
+      "version": "CITY-02C/chunk-placement/v1",
+      "chunkM": 1024,
+      "anchor": "chunk centre",
+      "exclusionChebyshev": 2,
+      "differentDNASpacingM": 4096,
+      "sameDNASpacingM": 3072,
+      "maxOrigins": 4
+    },
+    "extent": {
+      "gx0": -11,
+      "gx1": 6,
+      "gy0": -9,
+      "gy1": 8
+    },
+    "ranking": "CITY-02C/convergent-ranking/v1",
+    "policies": {
+      "network": "g01b",
+      "geometry": "g02b",
+      "transition": "off (CITY-02B: no cross-DNA negotiation)"
+    },
+    "spacing": {
+      "differentDNAM": 4096,
+      "sameDNAM": 3072
+    },
+    "terrain": "CITY-02D/origin-terrain/v1",
+    "influence": {
+      "version": "CITY-03A/dna-influence/v1",
+      "coreM": 1024,
+      "outerM": 4096,
+      "minStrength": 0.05,
+      "baseline": "no significant influence: the growing city keeps its own DNA (growth provenance), no other DNA is assumed"
+    },
+    "placementTerrainRules": "none (latent terrain never blocks an origin)",
+    "studyWorld": {
+      "version": "CITY-02E/study-world/v1",
+      "gx0": -10,
+      "gx1": 5,
+      "gy0": -8,
+      "gy1": 7,
+      "chunkM": 1024
+    },
+    "capacity": {
+      "maxOrigins": 2,
+      "supportedDNA": 2,
+      "designCapacityOrigins": 8,
+      "designCapacityNote": "eight origins is a design investigation only; at most one founded city per DNA is supported"
+    },
+    "originPolicy": {
+      "version": "CITY-03A/unique-dna/v1",
+      "oneOriginPerDNA": true,
+      "capacity": "one origin per supported DNA",
+      "supportedDNA": [
+        "manhattanGrid",
+        "veniceWaterNetwork"
+      ]
+    },
+    "growthPolicy": {
+      "version": "CITY-03A/co-growth/v1",
+      "crossInfluence": "evaluate and negotiate (no chunk-centre DNA refusal)",
+      "mixedTrigger": "both DNAs reach 0.05 absolute somewhere in the region (CITY-02D policyFor)"
+    },
+    "frontier": {
+      "states": [
+        "UNKNOWN",
+        "TERRAIN_GENESIS_ELIGIBLE",
+        "TERRAIN_GENERATING",
+        "TERRAIN_COMMITTED",
+        "URBAN_GROWTH_ELIGIBLE",
+        "URBANIZING",
+        "URBANIZED",
+        "BLOCKED_WITH_REASON"
+      ],
+      "genesis": {
+        "version": "CITY-03B/growth-genesis/v1",
+        "event": "CITY-02D origin-first terrain event (square mask, flatten, adaptive dry lift, Venice canals, taper around committed chunks)",
+        "dna": "the growing city (growth provenance)",
+        "when": "a frontier chunk refused before generation by its latent terrain"
+      },
+      "corridor": {
+        "version": "CITY-03B/encounter-corridor/v1",
+        "marginChunks": 2,
+        "maxNodes": 1024,
+        "cost": {
+          "urban": 1,
+          "terrainCommitted": 1.5,
+          "genesis": 2,
+          "unknown": 3,
+          "refusedBefore": 6
+        }
+      }
+    },
+    "grammar": {
+      "version": "CITY-03C/pocket-grammar/v1",
+      "policy": {
+        "manhattanGrid": {
+          "priority": [
+            "perimeterCourt",
+            "streetWall"
+          ],
+          "waterfront": true,
+          "frontDepthM": 24,
+          "minRearYardM": 5,
+          "ringDepthM": 14,
+          "minCourtWidthM": 14,
+          "minCourtParcels": 8,
+          "courtIntensityMax": 0.5,
+          "wallFloors": [
+            7,
+            30
+          ],
+          "courtFloors": [
+            8,
+            12
+          ],
+          "waterFloors": [
+            6,
+            10
+          ],
+          "waterDepthM": 16,
+          "waterSetbackM": 3,
+          "cornerAccentFloors": 3,
+          "corniceJitterFloors": 1,
+          "floorM": 3.6,
+          "intensityRadiusM": 1100
+        },
+        "veniceWaterNetwork": {
+          "priority": [
+            "waterfront",
+            "perimeterCourt",
+            "streetWall"
+          ],
+          "waterfront": true,
+          "frontDepthM": 12,
+          "minRearYardM": 3,
+          "ringDepthM": 9,
+          "minCourtWidthM": 8,
+          "minCourtParcels": 6,
+          "courtIntensityMax": 1,
+          "wallFloors": [
+            3,
+            5
+          ],
+          "courtFloors": [
+            3,
+            4
+          ],
+          "waterFloors": [
+            4,
+            5
+          ],
+          "waterDepthM": 12,
+          "waterSetbackM": 1.5,
+          "cornerAccentFloors": 1,
+          "corniceJitterFloors": 1,
+          "floorM": 3.3,
+          "intensityRadiusM": 700
+        }
+      },
+      "pocket": {
+        "maxRadiusM": 150,
+        "defaultRadiusM": 110
+      }
+    },
+    "configId": "57c1b7ff"
+  },
+  "history": [
+    {
+      "index": 1,
+      "kind": "plant",
+      "dna": "manhattanGrid",
+      "gx": -5,
+      "gy": 2,
+      "parentHash": "4ef8c96a",
+      "resultHash": "3ba6329b",
+      "id": "29916ce9"
+    },
+    {
+      "index": 2,
+      "kind": "plant",
+      "dna": "veniceWaterNetwork",
+      "gx": -1,
+      "gy": 0,
+      "parentHash": "3ba6329b",
+      "resultHash": "0eae1c86",
+      "id": "f549e1e6"
+    },
+    {
+      "index": 3,
+      "kind": "found",
+      "originId": "origin-1",
+      "parentHash": "0eae1c86",
+      "resultHash": "e89aff01",
+      "id": "21008678"
+    },
+    {
+      "index": 4,
+      "kind": "found",
+      "originId": "origin-2",
+      "parentHash": "e89aff01",
+      "resultHash": "cb77dd1f",
+      "id": "43e53f4f"
+    },
+    {
+      "index": 5,
+      "kind": "grow",
+      "city": "manhattanGrid",
+      "gx": -4,
+      "gy": 2,
+      "parentHash": "cb77dd1f",
+      "resultHash": "3414281b",
+      "id": "16ce4651"
+    },
+    {
+      "index": 6,
+      "kind": "grow",
+      "city": "veniceWaterNetwork",
+      "gx": -2,
+      "gy": 0,
+      "parentHash": "3414281b",
+      "resultHash": "20b96e03",
+      "id": "a0432fba"
+    },
+    {
+      "index": 7,
+      "kind": "grow",
+      "city": "manhattanGrid",
+      "gx": -4,
+      "gy": 1,
+      "parentHash": "20b96e03",
+      "resultHash": "9b4de3d9",
+      "id": "d0d0bcb4"
+    },
+    {
+      "index": 8,
+      "kind": "grow",
+      "city": "manhattanGrid",
+      "gx": -3,
+      "gy": 1,
+      "parentHash": "9b4de3d9",
+      "resultHash": "0d8af71d",
+      "id": "5e2f4cf4"
+    },
+    {
+      "index": 9,
+      "kind": "grow",
+      "city": "manhattanGrid",
+      "gx": -2,
+      "gy": 1,
+      "parentHash": "0d8af71d",
+      "resultHash": "9fcda722",
+      "id": "a9f2a45e"
+    },
+    {
+      "index": 10,
+      "kind": "pocket",
+      "x": -5120,
+      "z": 2048,
+      "r": 100,
+      "parentHash": "9fcda722",
+      "resultHash": "9b746360",
+      "id": "95199f6d"
+    },
+    {
+      "index": 11,
+      "kind": "pocket",
+      "x": -4490,
+      "z": 2134,
+      "r": 110,
+      "parentHash": "9b746360",
+      "resultHash": "d224148d",
+      "id": "c9aab17b"
+    },
+    {
+      "index": 12,
+      "kind": "pocket",
+      "x": -1184,
+      "z": -49,
+      "r": 110,
+      "parentHash": "d224148d",
+      "resultHash": "eafe558e",
+      "id": "77313994"
+    },
+    {
+      "index": 13,
+      "kind": "pocket",
+      "x": -3072,
+      "z": 1024,
+      "r": 100,
+      "parentHash": "eafe558e",
+      "resultHash": "ee7cfb71",
+      "id": "2b21b3e0"
+    }
+  ],
+  "resultHash": "ee7cfb71",
+  "terrainEvents": [
+    {
+      "version": "CITY-02D/origin-terrain/v1",
+      "kind": "genesis",
+      "ordinal": 1,
+      "originId": "origin-1",
+      "dna": "manhattanGrid",
+      "chunk": {
+        "gx": -5,
+        "gy": 2
+      },
+      "dryM": 4,
+      "canalWidth": null,
+      "committed": [],
+      "id": "d13c00c3"
+    },
+    {
+      "version": "CITY-02D/origin-terrain/v1",
+      "kind": "genesis",
+      "ordinal": 2,
+      "originId": "origin-2",
+      "dna": "veniceWaterNetwork",
+      "chunk": {
+        "gx": -1,
+        "gy": 0
+      },
+      "dryM": 3,
+      "canalWidth": 0.102,
+      "committed": [
+        [
+          -5,
+          2
+        ]
+      ],
+      "id": "eb35bb3f"
+    }
+  ],
+  "previousVersions": []
+}

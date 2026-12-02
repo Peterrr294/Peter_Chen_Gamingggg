@@ -1,0 +1,298 @@
+{
+  "task": "HYBRID-11 Interactive Design Showcase",
+  "testedAt": "2026-11-16T03:48:30.331Z",
+  "checks": [
+    {
+      "name": "P1 · shared generators, rule files, Twin World, Procedural Film, environment.js and hybrid-core unchanged (sha256 vs the snapshot before HYBRID-11)",
+      "pass": true,
+      "detail": "95 files; changed []"
+    },
+    {
+      "name": "N1 · every narrative stage is a reproducible generated city: regenerated from its saved inputs in Node it gives the same signatures, geometry hash, final metrics and O → D route (S1 original, S2 + K1, S3 + C2, S4 + DNA / density, S5 + 16 Waterfront Commons). Known, pre-existing exception (recorded in the HYBRID-01.5 evidence since HYBRID-05.1, checks 10 / 11): for the plain baseline only, the NETWORK signature differs between the browser worker (48E935B5) and Node (83597867) while blocks, lots, buildings, geometry hash and metrics are identical",
+      "pass": true,
+      "detail": "[{\"id\":\"S1\",\"sig\":false,\"sigNoNetwork\":true,\"network\":[\"48E935B5\",\"83597867\"],\"hash\":true,\"metrics\":true,\"route\":true},{\"id\":\"S2\",\"sig\":true,\"sigNoNetwork\":true,\"network\":[\"98294835\",\"98294835\"],\"hash\":true,\"metrics\":true,\"route\":true},{\"id\":\"S3\",\"sig\":true,\"sigNoNetwork\":true,\"network\":[\"35D48E1E\",\"35D48E1E\"],\"hash\":true,\"metrics\":true,\"route\":true},{\"id\":\"S4\",\"sig\":true,\"sigNoNetwork\":true,\"network\":[\"35D48E1E\",\"35D48E1E\"],\"hash\":true,\"metrics\":true,\"route\":true},{\"id\":\"S5\",\"sig\":true,\"sigNoNetwork\":true,\"network\":[\"35D48E1E\",\"35D48E1E\"],\"hash\":true,\"metrics\":true,\"route\":true}]"
+    },
+    {
+      "name": "B1 · Presentation Mode: large visualization, the editor panel hidden, the presentation panel shown with the stage, its intention, intervention, measured consequence and metrics; the city shown is the committed stage S1 (generated city, no overlay)",
+      "pass": true,
+      "detail": "{\"startupMs\":8936,\"buildMs\":[551,2538,2455,1860,675],\"state\":\"S1 · The procedural hybrid city · generated city · seed 6202 · buildings signature 41F20900 · geometry hash f96d4dec\"}"
+    },
+    {
+      "name": "B2 · scenario replay: Next / Previous step through S1 → S5 and back, each step shows exactly that stage's committed city (Compare shows the stage scenario; no regeneration, no interpolation)",
+      "pass": true,
+      "detail": "{\"replay\":[{\"stage\":\"S2\",\"shown\":\"S2\",\"ms\":162,\"sig\":\"E9E37075\"},{\"stage\":\"S3\",\"shown\":\"S3\",\"ms\":310,\"sig\":\"FE22D452\"},{\"stage\":\"S4\",\"shown\":\"S4\",\"ms\":194,\"sig\":\"DB3788FF\"},{\"stage\":\"S5\",\"shown\":\"S5\",\"ms\":186,\"sig\":\"93A806F1\"}],\"back\":\"S3\"}"
+    },
+    {
+      "name": "B3 · camera presets: six presets (full city, Manhattan grid, Venice waterfront, K1 + crossing, Waterfront Commons, massing comparison) give distinct views; the same preset gives the identical camera on another stage; its world target projects to the centre of the 3D view; the 2D plan keeps the same world-to-screen mapping across stages",
+      "pass": true,
+      "detail": "{\"centre\":{\"ndcX\":0,\"ndcY\":0},\"frames\":{\"overview\":\"cell\",\"manhattan\":\"study\",\"venice\":\"study\",\"k1\":\"study\",\"commons\":\"study\",\"massing\":\"study\"}}"
+    },
+    {
+      "name": "B4 · comparison uses final generated cities: S5 against S4 removes exactly the buildings Node finds (commons lots), all direct, 0 secondary, 0 unexpected; the panel names the overlay and the claims it does not make (frontage ≠ commerce, adjacency ≠ access)",
+      "pass": true,
+      "detail": "{\"removed\":[13,13],\"totals\":{\"direct\":13,\"secondary\":0,\"unexpected\":0}}"
+    },
+    {
+      "name": "B5 · export: one click saves a 1920 × 1080 PNG of the actual rendered view plus its metrics JSON; the sheet names stage, comparison, seed, generator version, buildings signature and geometry hash of the committed S5 city (= Node), and its final metrics",
+      "pass": true,
+      "detail": "{\"size\":[1920,1080],\"file\":\"city-of-cities-S5-vs-S1-3d.png\",\"lines\":[\"E · Waterfront public space  —  comparison overlay against A · The procedural hybrid city\",\"A City of Cities · HYBRID · seed 6202 · cell (2, 1) · 3D Massing · Massing comparison · ge\",\"Study area: water 37,104 m² · bridges 9 (cell) · buildings 357 · lots 420 · route O → D 12\"],\"exportMs\":336,\"q51\":{\"direct\":3156,\"secondary\":15,\"unexpected\":0}}"
+    },
+    {
+      "name": "B6 · free design preserved: Back to the design editor restores the editor panel, the DNA mode, the 2D view and the unapplied DNA draft (same draft key), the applied city and the user's scenarios untouched; Apply then commits that draft; every editing mode opens; re-entering Presentation reuses the generated stages (no rebuild)",
+      "pass": true,
+      "detail": "{\"before\":{\"key\":\"[[[1830,1180],[1990,1110],[2210,1050],[2240,820]],\\\"grid\\\",{},null,[],[\\\"dna\\\",[[1925,960,60,0.6,\\\"a\\\"]]]]\",\"mode\":\"dna\",\"view\":\"2d\",\"scenarios\":0,\"state\":\"draft\"},\"after\":{\"key\":true,\"mode\":\"dna\",\"view\":\"2d\",\"state\":\"draft\"},\"applyMs\":2602,\"reEnterMs\":696}"
+    },
+    {
+      "name": "B7 · performance: first startup generates the five stages once (≤ 15 s, progress shown) and re-entering takes < 1 s; stage switches and camera presets < 100 ms; the first view of a new comparison pair ≤ 1.5 s (HYBRID-05 difference + consequences + 3D comparison meshes, cached afterwards); 2D / 3D switch ≤ 1 s; export ≤ 2 s; 3D mesh cache bounded (≤ 6 cities); no browser errors",
+      "pass": true,
+      "detail": "{\"startup\":8936,\"build\":[551,2538,2455,1860,675],\"reEnter\":696,\"stage\":{\"max\":37.7},\"compareFirst\":[1056.1,695.3],\"camera\":{\"max\":70.5},\"export\":[74,25],\"switch\":{\"max\":125.2},\"cache\":6,\"longTasks\":10,\"longest\":1057,\"errors\":[]}"
+    }
+  ],
+  "screenshots": {
+    "hybrid-11-a-presentation-overview-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-11-a-presentation-overview-after.png",
+      "caption": "HYBRID-11, world seed 6202, cell (2, 1), Presentation Mode, desktop 1500 × 960; A · Presentation overview: stage A (procedural city) in 3D Massing, preset \"Full hybrid city\", narrative panel with measured metrics"
+    },
+    "hybrid-11-b-original-city-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-11-b-original-city-after.png",
+      "caption": "HYBRID-11, world seed 6202, cell (2, 1), Presentation Mode, desktop 1500 × 960; B · stage A, the original procedural hybrid city, 2D Plan"
+    },
+    "hybrid-11-c-canal-crossing-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-11-c-canal-crossing-after.png",
+      "caption": "HYBRID-11, world seed 6202, cell (2, 1), Presentation Mode, desktop 1500 × 960; C · stage C: K1 canal + designer-selected crossing C2, 2D Plan | 3D Massing side by side, preset \"K1 canal + crossing\""
+    },
+    "hybrid-11-d-dna-density-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-11-d-dna-density-after.png",
+      "caption": "HYBRID-11, world seed 6202, cell (2, 1), Presentation Mode, desktop 1500 × 960; D · stage D: Manhattan-DNA strokes north-west of the river + denser K1 edge, 2D | 3D, preset \"Venice waterfront\" (the DNA area at the district edge)"
+    },
+    "hybrid-11-e-waterfront-commons-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-11-e-waterfront-commons-after.png",
+      "caption": "HYBRID-11, world seed 6202, cell (2, 1), Presentation Mode, desktop 1500 × 960; E · stage E: Waterfront Commons on the 16 K1 lots (green open space), 2D | 3D, preset \"Waterfront Commons\""
+    },
+    "hybrid-11-f-synchronized-2d-3d-compare.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-11-f-synchronized-2d-3d-compare.png",
+      "caption": "HYBRID-11, world seed 6202, cell (2, 1), Presentation Mode, desktop 1500 × 960; F · synchronized comparison, stage E against D: 2D Plan (difference overlay) and 3D Massing (green new, red ghosts removed) with identical world coordinates; the panel separates direct and same-block secondary changes"
+    },
+    "hybrid-11-g-final-comparison-export.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-11-g-final-comparison-export.png",
+      "caption": "G · Export view (1920 × 1080): stage E against A in 3D Massing, preset \"Massing comparison\", with the scenario identity (seed, generator version, signatures, geometry hash) and the key final metrics"
+    }
+  },
+  "performance": {
+    "firstStartupMs": 8936,
+    "stageBuildMs": [
+      551,
+      2538,
+      2455,
+      1860,
+      675
+    ],
+    "reEnterMs": 696,
+    "stageSwitchMs": [
+      34.7,
+      7,
+      5.9,
+      32.3,
+      26.6,
+      4.2,
+      8.4,
+      7,
+      37.7,
+      11.8,
+      21.3,
+      5.4
+    ],
+    "cameraMs": [
+      18.6,
+      0.5,
+      0.5,
+      0,
+      0,
+      0.1,
+      11.1,
+      0.3,
+      0.6,
+      0.3,
+      70.5,
+      0.2,
+      0.3,
+      26.9,
+      14.5,
+      0.6,
+      0.6,
+      0.4,
+      0.4,
+      0.3,
+      0.4,
+      0.2,
+      0.4,
+      0.2,
+      0.8,
+      0.8,
+      0.6,
+      0.2,
+      0,
+      0
+    ],
+    "exportMs": [
+      74,
+      25
+    ],
+    "switch2d3dMs": [
+      113.6,
+      22,
+      51.1,
+      125.2,
+      8,
+      7.9
+    ],
+    "prep3dMs": [
+      30,
+      22,
+      18,
+      17,
+      27,
+      39,
+      27
+    ],
+    "meshCache": 6,
+    "gpu": {
+      "geometries": 32,
+      "textures": 0
+    },
+    "longTasksInPresentation": [
+      {
+        "start": 6481,
+        "ms": 446
+      },
+      {
+        "start": 9375,
+        "ms": 69
+      },
+      {
+        "start": 11298,
+        "ms": 102
+      },
+      {
+        "start": 12067,
+        "ms": 89
+      },
+      {
+        "start": 25430,
+        "ms": 114
+      },
+      {
+        "start": 27770,
+        "ms": 51
+      },
+      {
+        "start": 31280,
+        "ms": 1057
+      },
+      {
+        "start": 38374,
+        "ms": 695
+      },
+      {
+        "start": 39423,
+        "ms": 126
+      },
+      {
+        "start": 40068,
+        "ms": 74
+      }
+    ]
+  },
+  "stages": [
+    {
+      "id": "S1",
+      "label": "A · The procedural hybrid city",
+      "signatures": {
+        "network": "48E935B5",
+        "blocks": "90379F81",
+        "parcels": "EB8C0EF0",
+        "buildings": "41F20900"
+      },
+      "geometryHash": "f96d4dec",
+      "routeM": 395.1,
+      "buildingsStudy": 399,
+      "water": 34480,
+      "bridges": 8,
+      "landUse": 0,
+      "dna": 0,
+      "canal": false
+    },
+    {
+      "id": "S2",
+      "label": "B · Canal intervention",
+      "signatures": {
+        "network": "98294835",
+        "blocks": "608D5028",
+        "parcels": "94591511",
+        "buildings": "E9E37075"
+      },
+      "geometryHash": "d3915449",
+      "routeM": 398.7,
+      "buildingsStudy": 395,
+      "water": 37104,
+      "bridges": 8,
+      "landUse": 0,
+      "dna": 0,
+      "canal": true
+    },
+    {
+      "id": "S3",
+      "label": "C · Designer-selected crossing",
+      "signatures": {
+        "network": "35D48E1E",
+        "blocks": "E0B88C02",
+        "parcels": "2021E170",
+        "buildings": "FE22D452"
+      },
+      "geometryHash": "48da3ea9",
+      "routeM": 126.4,
+      "buildingsStudy": 395,
+      "water": 37104,
+      "bridges": 9,
+      "landUse": 0,
+      "dna": 0,
+      "canal": true
+    },
+    {
+      "id": "S4",
+      "label": "D · DNA and density",
+      "signatures": {
+        "network": "35D48E1E",
+        "blocks": "E0B88C02",
+        "parcels": "7C9CCED1",
+        "buildings": "DB3788FF"
+      },
+      "geometryHash": "3279e0ea",
+      "routeM": 126.4,
+      "buildingsStudy": 370,
+      "water": 37104,
+      "bridges": 9,
+      "landUse": 0,
+      "dna": 9,
+      "canal": true
+    },
+    {
+      "id": "S5",
+      "label": "E · Waterfront public space",
+      "signatures": {
+        "network": "35D48E1E",
+        "blocks": "E0B88C02",
+        "parcels": "7C9CCED1",
+        "buildings": "93A806F1"
+      },
+      "geometryHash": "2edb6c59",
+      "routeM": 126.4,
+      "buildingsStudy": 357,
+      "water": 37104,
+      "bridges": 9,
+      "landUse": 16,
+      "dna": 9,
+      "canal": true
+    }
+  ]
+}

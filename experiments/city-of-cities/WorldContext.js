@@ -16,6 +16,12 @@ import { generateNetwork } from '../seed-terrain/NetworkGenerator.js';
 import { generateBlocks } from '../seed-terrain/BlockGenerator.js';
 import { generateParcels } from '../seed-terrain/ParcelGenerator.js';
 import { generateBuildings } from '../seed-terrain/BuildingGenerator.js';
+import { BUILDING_RULES } from '../seed-terrain/buildingRules.js';
+import { LAND_USE_PROFILES, createLandUse } from './LandUse.js';
+import { frontierRoads } from './FrontierGrowth.js';
+import { DNA_STRATEGY } from '../seed-terrain/networkStrategies.js';
+import { cityInstanceIdOf, effectiveTraits, prototypeOfEngine } from './urbanDNA.js';
+import { edgeConditions, frozenSides, reviseNeighbours, transitionBuildings, transitionContext, transitionRoads } from './BoundaryTransition.js';
 import { cellOf, landformAt } from '../growing-world/growthConfig.js';
 import { networkOf, terrainOf } from '../growing-world/WorldGrowthController.js';
 import { CHUNK_SIZE, CITY_IDS, ORIGIN_PROFILES, SCHEMA_VERSION, STATE_KIND, chunkIdOf, citySeedOf, cityLabel, growthOf, morphologyOf, normaliseParams, urbanSeedOf } from './originConfig.js';
@@ -32,6 +38,12 @@ const NEIGHBOURS = [[1, 0, '+x'], [-1, 0, '−x'], [0, 1, '+z'], [0, -1, '−z']
 export class WorldContext {
   constructor(params = {}) {
     this.params = normaliseParams(params);
+    this.urbanDNA = Array.isArray(params.urbanDNA) && params.urbanDNA.length ? [...params.urbanDNA].sort() : null; // ORIGIN-04: enabled prototype ids (opt-in); each growth region resolves its Local DNA before generation
+    this.originGrowth = params.originGrowth === true; // ORIGIN-01: one origin city; growth order follows the origin distance (opt-in)
+    this.zoningProfile = LAND_USE_PROFILES[params.zoningProfile] ? params.zoningProfile : null; // TWIN-06 evaluation override; otherwise frontier worlds use 'frontier'
+    this.zoning = params.zoning === true; // TWIN-05: procedural land use on building outcomes (opt-in; roads, blocks, parcels unchanged)
+    this.boundaryTransition = params.boundaryTransition === true; // WORLD-04b: soft band along edges shared with committed neighbours (opt-in)
+    this.terrainSource = params.terrainSource === 'continuous' ? 'continuous' : 'landform'; // WORLD-01: one continuous terrain function (no seams) or the landform templates (default)
     this.growthParams = normaliseGrowthParams(params); // G02 (wTerrain, wWater, wInfra, wUrban, jitter)
     this.chunkSize = CHUNK_SIZE;
     this.probes = new Map(); // cellKey → compact terrain probe (cache, derivable)
@@ -62,7 +74,7 @@ export class WorldContext {
     if (this.probes.has(key)) return this.probes.get(key);
     const started = now();
     const cell = this.cell(gx, gy);
-    const terrain = terrainOf(cell);
+    const terrain = terrainOf(cell, this.terrainSource === 'continuous' ? this.worldSeed : null);
     const m = computeMatchMetrics(terrain.analysis);
     const match = matchCity(terrain.analysis);
     const probe = {
@@ -108,6 +120,7 @@ export class WorldContext {
       worldCoordinate: { gx, gy }, worldPosition: cell.worldOrigin, citySeed,
       morphologyDNA: morphologyOf(cityId), growthDNA: growthOf(cityId), originProfile: ORIGIN_PROFILES[cityId],
       placementReason: p.reason, generationStatus: 'placed', growthGeneration: 0,
+      ...(this.urbanDNA ? { prototypeId: prototypeOfEngine(cityId)?.prototypeId ?? null, cityInstanceId: cityInstanceIdOf(prototypeOfEngine(cityId)?.prototypeId ?? cityId, this.worldSeed, gx, gy) } : {}), // ORIGIN-03 / 04
     };
     const chunk = {
       chunkId, cityId, role: 'core', parentChunkId: null, coreChunkId: chunkId, generation: 0, growthStep: 0,
@@ -125,17 +138,26 @@ export class WorldContext {
   // Terrain → analysis → City Match (City ID forced) → network → blocks → parcels → buildings. Every call builds
   // from the chunk's own seeds; no state is shared between chunks, so the call order cannot change a result.
   generateChunk(chunkId) {
-    const chunk = this.chunks.get(chunkId);
+    let chunk = this.chunks.get(chunkId);
+    if (this.boundaryTransition && !chunk.transitionSides) chunk = { ...chunk, transitionSides: frozenSides(this, chunk) }; // WORLD-04b: frozen at first generation
     const t0 = now();
     const cell = this.cell(chunk.worldCoordinate.gx, chunk.worldCoordinate.gy);
-    const terrain = terrainOf(cell);
+    const terrain = terrainOf(cell, this.terrainSource === 'continuous' ? this.worldSeed : null);
     const t1 = now();
     // G02b: a chunk with a growthContext continues its parent's road skeleton (grid anchor) and city height centre
     // through the generators' optional arguments; without it the G01 / G02 path below is unchanged.
     const ctx = chunk.generationParameters.growthContext ?? null;
-    const net = ctx ? growthNetwork(cell, chunk.cityId, terrain, ctx) : networkOf(cell, chunk.cityId, terrain);
+    // WORLD-04b: neighbours committed before this chunk shape a soft band along the shared edges (roads, then buildings).
+    const band = this.boundaryTransition ? transitionContext(this, chunk, chunk.transitionSides) : null;
+    const transition = band && ctx ? builder => transitionRoads(builder, band, [...(ctx.entryPorts ?? []), ...(ctx.crossCityEntries ?? [])].map(e => e.point).filter(Boolean)) : null;
+    // ORIGIN-04: the Local DNA (resolved before generation, stored in the growth context) picks the existing generator.
+    const engine = ctx?.localDNA?.engineDNA ?? chunk.cityId;
+    const net = ctx ? growthNetwork(cell, engine, terrain, { ...ctx, startAtEntry: this.terrainSource === 'continuous', transition, linkToEntries: this.originGrowth, frontierSeed: this.worldSeed }) : networkOf(cell, chunk.cityId, terrain); // WORLD-02: growing world only
     const t2 = now();
-    const city = ctx ? growthUrban(terrain, net, chunk.generationParameters.urbanSeed, ctx) : generateUrbanLayer(terrain, net, net.network, null, { worldSeed: chunk.generationParameters.urbanSeed });
+    // TWIN-05 (opt-in): land use per parcel from this chunk's terrain and network, through the building generator's ruleAt hook.
+    const landUse = this.zoning ? createLandUse({ fields: terrain.fields, network: net.network, dnaId: net.cityMatch.selectedDNA.id, baseRule: BUILDING_RULES.byDNA[net.cityMatch.selectedDNA.id], strategy: net.network.strategy, slopeLimitDeg: net.network.params.maxSlopeDeg, origin: this.cities.get(chunk.cityId).worldPosition, seed: this.worldSeed }, LAND_USE_PROFILES[this.zoningProfile ?? (this.growth.frontier ? 'frontier' : 'twin05')]) : null;
+    const city = ctx ? growthUrban(terrain, net, chunk.generationParameters.urbanSeed, ctx, landUse) : generateUrbanLayer(terrain, net, net.network, landUse ? { key: 'twin-05-zoning', rules: { building: { ruleAt: landUse.ruleAt } } } : null, { worldSeed: chunk.generationParameters.urbanSeed });
+    const bandBuildings = band ? transitionBuildings(city, terrain.fields.grid, band) : null;
     const t3 = now();
     // G02c-02: vertical alignment of this uncommitted chunk. Plan geometry, blocks and parcels stay those of the generated network.
     const vertical = ctx?.vertical ? planVertical(net.network, terrain.fields, createSampler(terrain.fields), { ...ctx.vertical, chunkId }) : null;
@@ -148,6 +170,7 @@ export class WorldContext {
     }
     const outputs = {
       resolvedDNA: city.cityMatch.selectedDNA.id, fitScore: city.cityMatch.selectedDNA.fitScore,
+      ...(landUse ? { landUse: landUse.summary() } : {}), // TWIN-05: parcels per land-use category
       signatures: { height: terrain.fields.stats.heightSignature, water: terrain.fields.stats.waterSignature, network: city.network.signature, blocks: city.blocks.signature, parcels: city.parcels.signature, buildings: city.buildings.signature, ...(vertical ? { ramps: rampSignature(vertical.records, vacated) } : {}) },
       counts: { roadKm: round(city.network.stats.roadLength / 1000, 2), networkEdges: city.network.edges.length, blocks: city.blocks.stats.blocks, parcels: city.parcels.stats.parcels, buildings: city.buildings.stats.buildings },
       ms: { terrain: Math.round(t1 - t0), network: Math.round(t2 - t1), urban: Math.round(t3 - t2), total: Math.round(t3 - t0) },
@@ -158,6 +181,8 @@ export class WorldContext {
       boundaryBlocks: boundaryBlocks(city.blocks, terrain.fields.grid),
       roadGraph: city.network.edges.filter(e => e.kind !== 'canal').map(e => [e.from, e.to, Math.round(e.length), e.roadClass]), // G02b: city-level reachability
       morph: morphologyMetrics(city, terrain.fields.grid),
+      ...(this.urbanDNA ? { localDNA: ctx?.localDNA ? { ...ctx.localDNA, cityInstanceId: this.cities.get(chunk.cityId).cityInstanceId } : { dominantPrototype: prototypeOfEngine(chunk.cityId)?.prototypeId, engineDNA: chunk.cityId, weights: { [prototypeOfEngine(chunk.cityId)?.prototypeId]: 1 }, outcome: 'origin', cityInstanceId: this.cities.get(chunk.cityId).cityInstanceId } } : {}), // ORIGIN-04
+      ...(this.boundaryTransition ? { edgeConditions: edgeConditions(city, terrain.fields.grid), ...(band ? { transition: { roads: net.network.boundaryTransition ?? [], buildings: bandBuildings } } : {}) } : {}), // WORLD-04b
       ...(vertical ? { ramps: { profile: ctx.vertical.profile, records: vertical.records, vacatedBuildings: vacated, impact: vertical.impact, corridorCells: vertical.corridorCells.size } } : {}),
       areas: { builtFootprintM2: Math.round((city.buildings.buildings ?? []).reduce((s, x) => s + (x.footprintArea ?? 0), 0)), parcelM2: Math.round((city.parcels.parcels ?? []).reduce((s, x) => s + (x.area ?? 0), 0)) },
     };
@@ -166,7 +191,7 @@ export class WorldContext {
     if (chunk.role === 'core') this.cities.set(chunk.cityId, { ...origin, generationStatus: 'core generated' });
     // The page draws the corridor; every measurement above keeps the world terrain.
     const shown = vertical ? { ...terrain, fields: { ...terrain.fields, height: vertical.height } } : terrain;
-    return { chunk: this.chunks.get(chunkId), layers: { terrain: shown, worldTerrain: terrain, net, city } };
+    return { chunk: this.chunks.get(chunkId), layers: { terrain: shown, worldTerrain: terrain, net, city, ...(landUse ? { landUse: [...landUse.decisions.values()] } : {}) } }; // TWIN-05: decisions (debug view, vegetation)
   }
 
   // ---------- G02: growth chunks ----------
@@ -200,6 +225,15 @@ export class WorldContext {
     this.occupancy.delete(cellKey(chunk.worldCoordinate.gx, chunk.worldCoordinate.gy));
   }
 
+  // WORLD-04b: after a commit, committed neighbours whose band facing the newcomer is denser record one band revision and
+  // are regenerated (their band only changes: no road is removed, graph ids stay). Returns the regenerated chunks.
+  reviseBands(newChunkId) {
+    if (!this.boundaryTransition) return [];
+    return reviseNeighbours(this, this.chunks.get(newChunkId)).map(({ chunkId, revision }) => {
+      const c = this.chunks.get(chunkId); this.chunks.set(chunkId, { ...c, bandRevisions: [...(c.bandRevisions ?? []), revision] });
+      return this.generateChunk(chunkId);
+    });
+  }
   chunkAt(gx, gy) { const id = this.occupancy.get(cellKey(gx, gy)); return id ? this.chunks.get(id) : null; }
 
   // ---------- Growth interface (G01 read-only query; the G02 frontier lives in WorldGrowthController) ----------
@@ -230,27 +264,28 @@ export class WorldContext {
   // ---------- World State ----------
   serialise() {
     return {
-      kind: STATE_KIND, schemaVersion: SCHEMA_VERSION, worldSeed: this.worldSeed, params: { ...this.params },
+      kind: STATE_KIND, schemaVersion: SCHEMA_VERSION, worldSeed: this.worldSeed, params: { ...this.params }, terrainSource: this.terrainSource, ...(this.boundaryTransition ? { boundaryTransition: true } : {}), ...(this.zoning ? { zoning: true } : {}), ...(this.originGrowth ? { originGrowth: true } : {}), ...(this.urbanDNA ? { urbanDNA: this.urbanDNA } : {}),
       coordinateSystem: { chunkSize: this.chunkSize, cell: 'integer (gx, gy); world x = gx · chunkSize, world z = gy · chunkSize; unbounded' },
       cities: [...this.cities.values()].sort((a, b) => a.cityId.localeCompare(b.cityId)).map(o => ({
         cityId: o.cityId, originChunkId: o.originChunkId, worldCoordinate: o.worldCoordinate, worldPosition: o.worldPosition, citySeed: o.citySeed,
-        growthGeneration: o.growthGeneration, placementReason: o.placementReason,
+        growthGeneration: o.growthGeneration, placementReason: o.placementReason, ...(o.cityInstanceId ? { prototypeId: o.prototypeId, cityInstanceId: o.cityInstanceId } : {}),
       })),
       growthParams: { ...this.growthParams },
       chunks: [...this.chunks.values()].sort((a, b) => a.growthStep - b.growthStep || a.chunkId.localeCompare(b.chunkId)).map(c => ({
         chunkId: c.chunkId, cityId: c.cityId, role: c.role, parentChunkId: c.parentChunkId, coreChunkId: c.coreChunkId, generation: c.generation, growthStep: c.growthStep,
         worldCoordinate: c.worldCoordinate, terrainSeed: c.terrainSeed, terrainType: c.terrainType, generationParameters: c.generationParameters,
         expectedSignatures: c.outputs?.signatures ?? c.expectedSignatures ?? null,
+        ...(c.transitionSides ? { transitionSides: c.transitionSides } : {}), ...(c.bandRevisions?.length ? { bandRevisions: c.bandRevisions } : {}), // WORLD-04b
       })),
       placement: this.placement ? { placementVersion: this.placement.placementVersion ?? 1, order: this.placement.order, failures: this.placement.failures } : null,
-      growth: { generation: this.growth.generation, step: this.growth.step, stalled: this.growth.stalled, history: this.growth.history, encounterDecisions: this.growth.encounterDecisions ?? [], morphFailures: this.growth.morphFailures ?? [], ...(this.growth.mode ? { mode: this.growth.mode, roadAttempts: this.growth.roadAttempts ?? [] } : {}), ...(this.growth.gradeProfile ? { gradeProfile: this.growth.gradeProfile, candidateCache: this.growth.candidateCache ?? {} } : {}), ...(this.growth.encounters ? { encounters: this.growth.encounters } : {}), ...(this.growth.interCity ? { interCity: true, interCityConnections: this.growth.interCityConnections ?? [] } : {}), ...(this.growth.junctionRamps ? { junctionRamps: true } : {}), ...(this.growth.networkIntegrity ? { networkIntegrity: true } : {}), historySchema: '{ step, cityId, parentChunkId, newChunkId, targetCoordinate, selectionScore, selectionWeight, growthReason, worldSeed, generationParameters, conflicts }' },
+      growth: { generation: this.growth.generation, step: this.growth.step, stalled: this.growth.stalled, history: this.growth.history, encounterDecisions: this.growth.encounterDecisions ?? [], morphFailures: this.growth.morphFailures ?? [], ...(this.growth.mode ? { mode: this.growth.mode, roadAttempts: this.growth.roadAttempts ?? [] } : {}), ...(this.growth.gradeProfile ? { gradeProfile: this.growth.gradeProfile, candidateCache: this.growth.candidateCache ?? {} } : {}), ...(this.growth.encounters ? { encounters: this.growth.encounters } : {}), ...(this.growth.interCity ? { interCity: true, interCityConnections: this.growth.interCityConnections ?? [] } : {}), ...(this.growth.junctionRamps ? { junctionRamps: true } : {}), ...(this.growth.networkIntegrity ? { networkIntegrity: true } : {}), ...(this.growth.entryBridges ? { entryBridges: true } : {}), ...(this.growth.frontier ? { frontier: true } : {}), ...(this.growth.gridGates ? { gridGates: true } : {}), ...(this.growth.frontierPorts ? { frontierPorts: true } : {}), historySchema: '{ step, cityId, parentChunkId, newChunkId, targetCoordinate, selectionScore, selectionWeight, growthReason, worldSeed, generationParameters, conflicts }' },
     };
   }
 
   // Restore from a saved state: seeds, landforms and parameters are re-derived and must match (nothing is guessed).
   static restore(saved) {
     if (saved?.kind !== STATE_KIND || ![1, SCHEMA_VERSION].includes(saved.schemaVersion)) throw new Error(`Unsupported world state ${saved?.kind} v${saved?.schemaVersion}`);
-    const world = new WorldContext({ ...saved.params, ...(saved.growthParams ?? {}) });
+    const world = new WorldContext({ ...saved.params, ...(saved.growthParams ?? {}), terrainSource: saved.terrainSource, boundaryTransition: saved.boundaryTransition === true, zoning: saved.zoning === true, zoningProfile: saved.zoningProfile, originGrowth: saved.originGrowth === true, urbanDNA: saved.urbanDNA ?? null });
     for (const c of saved.cities) {
       const chunk = saved.chunks.find(k => k.chunkId === c.originChunkId);
       if (!chunk) throw new Error(`Origin chunk ${c.originChunkId} of ${c.cityId} missing`);
@@ -266,11 +301,12 @@ export class WorldContext {
       if (!event || event.step !== chunk.growthStep || event.parentChunkId !== chunk.parentChunkId) throw new Error(`Growth chunk ${chunk.chunkId} has no matching history event`);
       const rebuilt = world.addGrowthChunk({ cityId: chunk.cityId, gx: chunk.worldCoordinate.gx, gy: chunk.worldCoordinate.gy, parentChunkId: chunk.parentChunkId, step: chunk.growthStep, reason: event.growthReason, growthContext: chunk.generationParameters.growthContext ?? null });
       if (rebuilt.terrainSeed !== chunk.terrainSeed || rebuilt.generation !== chunk.generation || JSON.stringify(rebuilt.generationParameters) !== JSON.stringify(chunk.generationParameters)) throw new Error(`Growth chunk ${chunk.chunkId} does not match the world rules`);
-      world.chunks.set(chunk.chunkId, { ...rebuilt, expectedSignatures: chunk.expectedSignatures });
+      world.chunks.set(chunk.chunkId, { ...rebuilt, expectedSignatures: chunk.expectedSignatures, ...(chunk.transitionSides ? { transitionSides: chunk.transitionSides } : {}) });
     }
+    for (const c of saved.chunks.filter(k => k.bandRevisions?.length)) world.chunks.set(c.chunkId, { ...world.chunks.get(c.chunkId), bandRevisions: c.bandRevisions }); // WORLD-04b
     // States saved before placement v2 keep their stored origins (cells are restored, never re-placed).
     world.placement = saved.placement ? { placementVersion: 1, ...saved.placement, placed: [], candidates: null } : null;
-    world.growth = { generation: saved.growth.generation, step: saved.growth.step ?? 0, stalled: saved.growth.stalled ?? null, history: [...saved.growth.history], encounterDecisions: [...(saved.growth.encounterDecisions ?? [])], morphFailures: [...(saved.growth.morphFailures ?? [])], ...(saved.growth.mode ? { mode: saved.growth.mode, roadAttempts: [...(saved.growth.roadAttempts ?? [])] } : {}), ...(saved.growth.gradeProfile ? { gradeProfile: saved.growth.gradeProfile, candidateCache: { ...(saved.growth.candidateCache ?? {}) } } : {}), ...(saved.growth.encounters ? { encounters: JSON.parse(JSON.stringify(saved.growth.encounters)) } : {}), ...(saved.growth.interCity ? { interCity: true, interCityConnections: JSON.parse(JSON.stringify(saved.growth.interCityConnections ?? [])) } : {}), ...(saved.growth.junctionRamps ? { junctionRamps: true } : {}), ...(saved.growth.networkIntegrity ? { networkIntegrity: true } : {}) };
+    world.growth = { generation: saved.growth.generation, step: saved.growth.step ?? 0, stalled: saved.growth.stalled ?? null, history: [...saved.growth.history], encounterDecisions: [...(saved.growth.encounterDecisions ?? [])], morphFailures: [...(saved.growth.morphFailures ?? [])], ...(saved.growth.mode ? { mode: saved.growth.mode, roadAttempts: [...(saved.growth.roadAttempts ?? [])] } : {}), ...(saved.growth.gradeProfile ? { gradeProfile: saved.growth.gradeProfile, candidateCache: { ...(saved.growth.candidateCache ?? {}) } } : {}), ...(saved.growth.encounters ? { encounters: JSON.parse(JSON.stringify(saved.growth.encounters)) } : {}), ...(saved.growth.interCity ? { interCity: true, interCityConnections: JSON.parse(JSON.stringify(saved.growth.interCityConnections ?? [])) } : {}), ...(saved.growth.junctionRamps ? { junctionRamps: true } : {}), ...(saved.growth.networkIntegrity ? { networkIntegrity: true } : {}), ...(saved.growth.entryBridges ? { entryBridges: true } : {}), ...(saved.growth.frontier ? { frontier: true } : {}), ...(saved.growth.gridGates ? { gridGates: true } : {}), ...(saved.growth.frontierPorts ? { frontierPorts: true } : {}) };
     return world;
   }
 }
@@ -338,16 +374,36 @@ function waterfrontBuildable(fields) {
 function growthNetwork(cell, cityId, terrain, ctx) {
   const t0 = now();
   const cityMatch = matchCity(terrain.analysis, { override: cityId });
-  const network = generateNetwork(terrain.fields, terrain.analysis, cityMatch, terrain.config, { loops: true, growth: { grid: ctx.grid ?? null, entryPorts: [...(ctx.entryPorts ?? []), ...(ctx.crossCityEntries ?? [])], side: ctx.side } });
+  const network = generateNetwork(terrain.fields, terrain.analysis, cityMatch, terrain.config, { loops: true, growth: { grid: ctx.grid ?? null, entryPorts: [...(ctx.entryPorts ?? []), ...(ctx.crossCityEntries ?? [])], side: ctx.side, startAtEntry: ctx.startAtEntry === true, ...(ctx.transition ? { transition: ctx.transition } : {}), ...(ctx.linkToEntries ? { linkToEntries: true } : {}), ...(ctx.entryBridges ? { entryBridges: true } : {}), ...(ctx.gridGates ? { gridGates: true } : {}), ...(ctx.frontier ? { frontier: builder => frontierRoads(builder, { entries: [...(ctx.entryPorts ?? []), ...(ctx.crossCityEntries ?? [])].map(e => e.point).filter(Boolean), seed: ctx.frontierSeed, keepSidePorts: ctx.frontierPorts === true }, undefined, DNA_STRATEGY[cityId]) } : {}) } }); // TWIN-06: frontier (saved per chunk) // TWIN-04: entryBridges (saved per chunk)
   return { key: `${terrain.key}|${cityId}|growth`, empty: false, cityMatch, network, ms: now() - t0, stageMs: {} };
 }
-function growthUrban(terrain, net, urbanSeed, ctx) {
+function growthUrban(terrain, net, urbanSeed, ctx, landUse = null) {
   const { config, fields, analysis } = terrain;
   const id = { identity: { worldSeed: urbanSeed } };
   const blocks = generateBlocks(fields, analysis, net.network, net.cityMatch, config, id);
-  const parcels = generateParcels(blocks, fields, net.network, net.cityMatch, config, id);
-  const buildings = generateBuildings(parcels, fields, net.cityMatch, config, { ...id, ...(ctx.centre ? { centre: ctx.centre } : {}) });
+  const field = ctx.localDNA ? traitField(ctx.localDNA, ctx.side, fields.grid) : null; // ORIGIN-04: effective traits through the existing per-position hooks
+  const parcels = generateParcels(blocks, fields, net.network, net.cityMatch, config, { ...id, ...(field ? { targetAt: field.parcelAt, maxDepthBound: field.maxDepth } : {}) });
+  const buildings = generateBuildings(parcels, fields, net.cityMatch, config, { ...id, ...(ctx.centre ? { centre: ctx.centre } : {}), ...(field && landUse ? { ruleAt: (x, z) => landUse.ruleAt(x, z, field.buildingAt(x, z)) } : field ? { ruleAt: field.buildingAt } : landUse ? { ruleAt: landUse.ruleAt } : {}) }); // TWIN-05: land use on top of the base rule
   return { cityMatch: net.cityMatch, network: net.network, rawNetwork: net.network, blocks, parcels, buildings };
+}
+// ORIGIN-04: effective traits of a region as a field: from the parent's traits at the shared edge (side = the side that faces
+// the parent) to the region's own traits at its centre, in 8 bounded levels (rule objects are reused per level). Numbers only;
+// the generator type of the region's dominant DNA is kept.
+// PLAY-01A: narrow read-only rule resolver for deterministic building regeneration. Generation itself still uses
+// traitField directly. No mutable global policy, new RNG stream, or change to legacy callers is introduced.
+export function buildingRulesV1({ localDNA = null, side = null, grid, dna }) {
+  if (!BUILDING_RULES.byDNA[dna]) throw new Error(`unknown building DNA: ${dna}`);
+  const field = localDNA ? traitField(localDNA, side, grid) : null;
+  return Object.freeze({ version: 'building-rules/v1', ruleAt: field?.buildingAt ?? (() => BUILDING_RULES.byDNA[dna]) });
+}
+function traitField(local, side, grid) {
+  const own = effectiveTraits(local); const parent = local.parentWeights ? effectiveTraits({ weights: local.parentWeights, engineDNA: local.engineDNA }) : own;
+  const lerp = (a, b, t) => { if (typeof a === 'number' && typeof b === 'number') return +(a + (b - a) * t).toFixed(3); if (Array.isArray(a)) return a.map((x, i) => lerp(x, b[i], t)); if (a && typeof a === 'object') return Object.fromEntries(Object.entries(a).map(([k, v]) => [k, lerp(v, b?.[k], t)])); return b ?? a; };
+  const levels = 8; const parcels = []; const buildings = [];
+  for (let i = 0; i <= levels; i += 1) { const t = i / levels; parcels.push(lerp(parent.parcel, own.parcel, t)); buildings.push(lerp(parent.building, own.building, t)); }
+  const h = grid.size / 2; const dist = (x, z) => (side === 'minX' ? x - (grid.originX - h) : side === 'maxX' ? grid.originX + h - x : side === 'minZ' ? z - (grid.originZ - h) : grid.originZ + h - z);
+  const level = (x, z) => { const t = Math.min(1, Math.max(0, dist(x, z) / h)); return Math.round(t * t * (3 - 2 * t) * levels); };
+  return { parcelAt: (x, z) => parcels[level(x, z)], buildingAt: (x, z) => buildings[level(x, z)], maxDepth: Math.max(...parcels.map(p => p.maxDepth)) };
 }
 // Blocks that touch each chunk side (within 2 m): the block growth front of that side.
 function boundaryBlocks(blocks, grid) {

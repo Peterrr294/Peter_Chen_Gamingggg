@@ -1,0 +1,122 @@
+{
+  "task": "FUSION-01 browser captures",
+  "testedAt": "2026-11-24T05:08:27.740Z",
+  "checks": [
+    {
+      "id": "same-pre-world",
+      "text": "the page rebuilds the pre-growth world to the Node hash",
+      "pass": true,
+      "detail": {
+        "page": "21deb16a",
+        "node": "21deb16a"
+      }
+    },
+    {
+      "id": "venice-request",
+      "text": "Venice requests the contested chunk (refused in CITY-03B / 03C worlds); the page commits it and reaches the same hash as the Node Manhattan-initiated and Venice-initiated runs",
+      "pass": true,
+      "detail": {
+        "r": {
+          "accepted": true,
+          "reason": null,
+          "steward": "manhattanGrid"
+        },
+        "h1": "3dc20350",
+        "node": "3dc20350",
+        "summary": "c_-3_1 requested by Venice; generated from the spatial DNA field (Venice share 0.5), stored by Manhattan",
+        "ms": 18004
+      }
+    },
+    {
+      "id": "no-errors",
+      "text": "no page errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "captures": [
+    {
+      "file": "fusion-01-dna-a-compare.png",
+      "seed": 6202,
+      "chunk": "c_-3_1",
+      "case": "Manhattan-only",
+      "composition": {
+        "veniceMin": 0,
+        "veniceMax": 0,
+        "veniceMean": 0
+      }
+    },
+    {
+      "file": "fusion-01-dna-b-compare.png",
+      "seed": 6202,
+      "chunk": "c_-3_1",
+      "case": "Manhattan-dominant mixed",
+      "composition": {
+        "veniceMin": 0.05,
+        "veniceMax": 0.727,
+        "veniceMean": 0.293
+      }
+    },
+    {
+      "file": "fusion-01-dna-c-compare.png",
+      "seed": 6202,
+      "chunk": "c_-3_1",
+      "case": "balanced mixed",
+      "composition": {
+        "veniceMin": 0.3,
+        "veniceMax": 0.881,
+        "veniceMean": 0.543
+      }
+    },
+    {
+      "file": "fusion-01-dna-d-compare.png",
+      "seed": 6202,
+      "chunk": "c_-3_1",
+      "case": "Venice-dominant mixed",
+      "composition": {
+        "veniceMin": 0.55,
+        "veniceMax": 0.972,
+        "veniceMean": 0.775
+      }
+    },
+    {
+      "file": "fusion-01-dna-e-compare.png",
+      "seed": 6202,
+      "chunk": "c_-3_1",
+      "case": "Venice-only",
+      "composition": {
+        "veniceMin": 1,
+        "veniceMax": 1,
+        "veniceMean": 1
+      }
+    },
+    {
+      "file": "fusion-01-intermediate-before.png",
+      "seed": 6202,
+      "state": "pre-growth world; chunk (-3, 1) between Manhattan (-3, 2) and Venice (-2, 1) is empty",
+      "camera": "top-down, centre (-3072, 1024), span 2200 m"
+    },
+    {
+      "file": "fusion-01-intermediate-after.png",
+      "seed": 6202,
+      "state": "chunk (-3, 1) requested by Venice, generated from the spatial DNA field: c_-3_1 requested by Venice; generated from the spatial DNA field (Venice share 0.5), stored by Manhattan",
+      "camera": "top-down, centre (-3072, 1024), span 2200 m (identical to before)"
+    },
+    {
+      "file": "fusion-01-world-after.png",
+      "seed": 6202,
+      "state": "full transition: Manhattan (-5, 2) to Venice (-1, 0), every grown chunk generated from the spatial DNA field",
+      "camera": "top-down, centre (-3072, 1024), span 5600 m"
+    },
+    {
+      "file": "fusion-01-intermediate-oblique-after.png",
+      "seed": 6202,
+      "state": "City View of the fused region and both neighbours",
+      "camera": "orbit yaw 35, pitch -34, distance 1500 m"
+    }
+  ],
+  "errors": [],
+  "performance": {
+    "veniceRequestMs": 18004
+  }
+}

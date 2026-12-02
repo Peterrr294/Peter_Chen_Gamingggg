@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A City of Cities, EXPLORE-01: grow one city into an unknown procedural world, region by region; meet real water and terrain obstacles and decide where to bridge." />
+    <title>Explore the Growing City</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./explore.css" />
+  </head>
+  <body>
+    <canvas id="world" aria-label="The growing city and the land around it"></canvas>
+    <aside id="panel">
+      <header>
+        <p class="eyebrow">A CITY OF CITIES · EXPLORE-01 PROTOTYPE</p>
+        <h1>Grow the city</h1>
+        <p id="meta" class="meta">Seed 6202 · Manhattan origin</p>
+      </header>
+      <section id="status" class="status" aria-live="polite">Preparing the origin…</section>
+      <section id="card" class="card" hidden></section>
+      <section id="choices" class="choices"></section>
+      <details id="journalBox" open>
+        <summary>Journal</summary>
+        <ol id="journal"></ol>
+      </details>
+      <footer>
+        <button id="summaryBtn" type="button">Summary</button>
+        <button id="restartBtn" type="button">Restart</button>
+      </footer>
+    </aside>
+    <div id="legend">
+      <span><i class="sw land"></i>Land your roads can reach</span>
+      <span><i class="sw beyond"></i>Land beyond water</span>
+      <span><i class="sw water"></i>Water</span>
+      <span><i class="sw bridge"></i>Your bridge</span>
+    </div>
+    <div id="hint">Drag to pan · right-drag to rotate · wheel to zoom · click a highlighted region to choose it</div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

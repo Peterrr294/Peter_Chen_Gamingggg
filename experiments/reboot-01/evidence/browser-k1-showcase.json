@@ -1,0 +1,263 @@
+{
+ "task": "REBOOT-01-K1 bridge abutment entry + waterfront close-up + expanded Corridor Expand crossover",
+ "testedAt": "2026-11-26T07:55:44.833Z",
+ "port": 4488,
+ "seed": 6202,
+ "bridgeWorld": {
+  "dnas": [
+   "chicago",
+   "venice",
+   "kyoto"
+  ],
+  "cells": [
+   [
+    3,
+    2
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    8,
+    4
+   ]
+  ],
+  "waves": 6,
+  "directive": "balanced",
+  "events": 9,
+  "hash": "bc0bebfe",
+  "committed": 146,
+  "bridges": 3,
+  "allEntries": {
+   "entries": 2,
+   "legacyBlockedEntries": 0,
+   "k1BlockedEntries": 0,
+   "legacyWaterPoints": 0,
+   "k1WaterPoints": 0,
+   "legacyMaxStepPer025m": 2.026,
+   "k1MaxStepPer025m": 0.465,
+   "angles": [
+    2,
+    89
+   ]
+  },
+  "sideStreetEntry": {
+   "bridge": [
+    2694.4,
+    1135.7,
+    2733.9,
+    1135.5,
+    7,
+    7
+   ],
+   "bridgeLenM": 39.5,
+   "end": [
+    2733.9,
+    1135.5
+   ],
+   "sideStreetClass": 2,
+   "sideStreetAngleDeg": 89,
+   "start": [
+    2734.1,
+    1119.5
+   ],
+   "corner": [
+    2733.9,
+    1132.5
+   ],
+   "deckTarget": [
+    2696.4,
+    1135.7
+   ],
+   "path": {
+    "points": 206,
+    "legacyWaterBlocks": 0,
+    "k1WaterBlocks": 0,
+    "k1MaxSurfaceStepPer025m": 0.465,
+    "legacyMaxSurfaceStepPer025m": 1.808
+   },
+   "samples": 90,
+   "reachedDeckTarget": true,
+   "snags": 0,
+   "overWater": 13,
+   "minYOverWater": 4.64,
+   "maxPoseDyPerSample": 0.682,
+   "firstOnBridge": {
+    "x": 2733.94,
+    "z": 1131.21,
+    "y": 2.865,
+    "ground": 1.14,
+    "surf": 1.278,
+    "onBridge": true
+   },
+   "last": {
+    "x": 2697.25,
+    "z": 1136.15,
+    "y": 4.64,
+    "ground": -0.35,
+    "surf": 2.94,
+    "onBridge": true
+   },
+   "pass": true
+  },
+  "waterfront": {
+   "file": "reboot-01-k1-waterfront-reeds-embankment.png",
+   "search": {
+    "visibleReeds": 270,
+    "clusters": 189,
+    "bankPoints": 54
+   },
+   "reedsWithin25m": 8,
+   "reed": [
+    1916.1,
+    1808.5
+   ],
+   "bank": [
+    1872.1,
+    1702.3
+   ],
+   "reedToBankM": 115,
+   "canalWithin60m": false,
+   "pose": {
+    "x": 1918.8,
+    "y": 2.95,
+    "z": 1815,
+    "yaw": -0.093,
+    "pitch": -0.05
+   }
+  },
+  "scatter": {
+   "candidates": 65536,
+   "land": 57712,
+   "rejectedSlope": 0,
+   "maxSlopeDeg": 20.13,
+   "rocks": 835,
+   "bushes": 3408,
+   "reeds": 270,
+   "trees": 1800,
+   "windmills": 3,
+   "visible": 6316,
+   "visibleMaxSlopeDeg": 20.12
+  },
+  "gl": {
+   "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "error": 0,
+   "lost": false
+  },
+  "errors": []
+ },
+ "crossWorld": {
+  "dnas": [
+   "chicago",
+   "kyoto"
+  ],
+  "cells": [
+   [
+    2,
+    1
+   ],
+   [
+    9,
+    1
+   ]
+  ],
+  "originDistanceM": 1792,
+  "origins": [
+   {
+    "dna": "chicago",
+    "x": 640,
+    "z": 384
+   },
+   {
+    "dna": "kyoto",
+    "x": 2432,
+    "z": 384
+   }
+  ],
+  "directive": "corridor",
+  "waves": 6,
+  "events": 8,
+  "hash": "9ff7a7dd",
+  "corridorEvents": 6,
+  "committed": 83,
+  "sharedJunctions": 8,
+  "junctions": [
+   {
+    "x": 1536.2,
+    "z": 336,
+    "deg": 4
+   },
+   {
+    "x": 1536.3,
+    "z": 375.9,
+    "deg": 3
+   },
+   {
+    "x": 1536,
+    "z": 416.1,
+    "deg": 4
+   },
+   {
+    "x": 1536.4,
+    "z": 455.7,
+    "deg": 4
+   },
+   {
+    "x": 1535.9,
+    "z": 255.9,
+    "deg": 4
+   },
+   {
+    "x": 1535.8,
+    "z": 495.6,
+    "deg": 4
+   },
+   {
+    "x": 1535.7,
+    "z": 216.4,
+    "deg": 4
+   },
+   {
+    "x": 1535.8,
+    "z": 575.7,
+    "deg": 4
+   }
+  ],
+  "framedJunction": {
+   "x": 1536.3,
+   "z": 375.9,
+   "deg": 3
+  },
+  "crossoverParts": 983,
+  "crossoverPartsWithin300mOfJunction": 608,
+  "crossoverRoofTypes": [
+   "eaved",
+   "flat"
+  ],
+  "crossoverFacadeDnas": [
+   "chicago",
+   "kyoto"
+  ],
+  "mixedRoofFacade": 387,
+  "shot": {
+   "file": "reboot-01-k1-expanded-crossover-junction.png",
+   "cam": {
+    "target": {
+     "x": 1536.3,
+     "z": 375.9
+    },
+    "yaw": 3.142,
+    "pitch": -0.55,
+    "dist": 760
+   }
+  },
+  "gl": {
+   "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "error": 0,
+   "lost": false
+  },
+  "errors": []
+ },
+ "pass": true
+}

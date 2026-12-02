@@ -1,0 +1,808 @@
+{
+  "task": "CITY-02F browser verification",
+  "testedAt": "2026-11-23T04:19:22.057Z",
+  "checks": [
+    {
+      "id": "card-drag-ghost",
+      "text": "dropping the Manhattan card plants origin-1 in chunk (-5, 2); its ghost stays on the map after release (verified preview) in state PREVIEWING",
+      "pass": true,
+      "detail": {
+        "I": {
+          "hash": "26533d6c",
+          "history": [
+            "plant"
+          ],
+          "acts": [
+            "plant"
+          ],
+          "mode": "world",
+          "status": "Manhattan placed in chunk (-5, 2) · double-click its ghost to found the city, or drag the ghost to move it.",
+          "origins": [
+            {
+              "id": "origin-1",
+              "dna": "manhattanGrid",
+              "cell": {
+                "gx": -5,
+                "gy": 2
+              },
+              "founded": false
+            }
+          ]
+        },
+        "ph1": "PREVIEWING"
+      }
+    },
+    {
+      "id": "no-found-button",
+      "text": "there is no Found or Generate button anywhere; the origin list shows the founding state instead",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "ghost-editable",
+      "text": "the planted, unfounded ghost is moved by dragging inside its chunk (two move events, same origin id)",
+      "pass": true,
+      "detail": [
+        "plant",
+        "move",
+        "move"
+      ]
+    },
+    {
+      "id": "drag-and-dblclick-guards",
+      "text": "during a card drag the camera-mode key is refused (mode stays World); in Grow mode a double-click on an empty chunk does nothing (no event, no zoom); in Plant mode it may plant through the click alternative but never founds the origin it just placed",
+      "pass": true,
+      "detail": {
+        "m": [
+          "world",
+          "Finish the drag first: the camera does not move during a city-card drag."
+        ],
+        "v0": {
+          "s": 0.046406249999999996,
+          "ox": -18075.151515151516
+        },
+        "v1": {
+          "s": 0.046406249999999996,
+          "ox": -18075.151515151516
+        },
+        "grow": [],
+        "plant": [
+          "plant"
+        ],
+        "history": [
+          "plant",
+          "move",
+          "move",
+          "plant"
+        ]
+      }
+    },
+    {
+      "id": "one-founding-per-dblclick",
+      "text": "one double-click produced exactly one found event (no grow, no second found); a second double-click during generation was ignored",
+      "pass": true,
+      "detail": {
+        "history": [
+          "plant",
+          "move",
+          "move",
+          "found"
+        ],
+        "acts": [
+          "plant",
+          "move",
+          "move",
+          "plant",
+          "found"
+        ],
+        "dup": 1
+      }
+    },
+    {
+      "id": "founding-states",
+      "text": "states follow DRAGGING -> PREVIEWING -> CONFIRMING -> GENERATING -> ESTABLISHED; the founding used the verified ghost and the committed city equals it (six signatures, same runtime)",
+      "pass": true,
+      "detail": {
+        "log": [
+          "DRAGGING",
+          "PREVIEWING",
+          "CONFIRMING",
+          "GENERATING",
+          "ESTABLISHED"
+        ],
+        "rec": {
+          "origin": "origin-1",
+          "dna": "manhattanGrid",
+          "cell": {
+            "gx": -5,
+            "gy": 2
+          },
+          "via": "double-click",
+          "preview": "verified",
+          "hashBefore": "26533d6c",
+          "waitMs": 0,
+          "ackFrameMs": 4,
+          "resultMs": 9899,
+          "workerMs": 9787,
+          "accepted": true,
+          "hashAfter": "877c4180",
+          "chunkId": "c_-5_2",
+          "previewMatches": true,
+          "firstConstructionFrameMs": 9903
+        }
+      }
+    },
+    {
+      "id": "city-view-default",
+      "text": "after the construction stages the view changes to City View on its own (automatic, never during a drag) and reveals the founded chunk in 3D",
+      "pass": true,
+      "detail": "city"
+    },
+    {
+      "id": "city-view",
+      "text": "City View is an oblique 3D view (pitch between -80 and -20 deg) with orbit and zoom; the minimap draws the camera footprint containing the orbit target, and the compass follows the camera heading",
+      "pass": true,
+      "detail": {
+        "c0": {
+          "target": {
+            "x": -5120,
+            "y": 62.35516357421875,
+            "z": 2048
+          },
+          "yaw": 0.3490658503988659,
+          "pitch": -0.7330382858376184,
+          "dist": 1500
+        },
+        "c1": {
+          "yaw": 0.9490658503988663,
+          "pitch": -0.8830382858376186,
+          "dist": 1046.5144891065465,
+          "compass": -0.9490658503988663,
+          "poseYaw": 0.9490658503988663,
+          "footprintHasTarget": true,
+          "miniKeyHasPose": true
+        }
+      }
+    },
+    {
+      "id": "explore-view",
+      "text": "Explore View is real 3D at eye level (1.7 m above the committed surface); W moves along the street at most 6 m/s (Shift at most 18 m/s); walking into a building is stopped by collision and the eye never enters a footprint",
+      "pass": true,
+      "detail": {
+        "e0": {
+          "x": -5144.05029296875,
+          "y": 64.44508342737947,
+          "z": 2095.737060546875,
+          "yaw": 1.5707963267948966,
+          "pitch": -0.05235987755982985,
+          "eye": 1.7000000000000597
+        },
+        "e1": {
+          "x": -5132.021406852932,
+          "z": 2095.737060546875,
+          "max": 5.9999999947037095
+        },
+        "e2": {
+          "max": 17.999940128931055
+        },
+        "col": {
+          "collisions": 336,
+          "inside": 0
+        }
+      }
+    },
+    {
+      "id": "world-view",
+      "text": "World View returns centred on the City View target (focus kept within 1 m); wheel zoom, right-drag pan and minimap clicks navigate without any world action",
+      "pass": true,
+      "detail": {
+        "t0": {
+          "x": -5120,
+          "y": 62.35516357421875,
+          "z": 2048
+        },
+        "c": {
+          "x": -5120,
+          "z": 2048
+        },
+        "acts": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "id": "transition-interrupt",
+      "text": "a running World -> City transition is interrupted by a press on the 3D view: the camera stays where it is, in City View with a valid orbit",
+      "pass": true,
+      "detail": {
+        "interrupted": 1,
+        "mode": "city",
+        "tween": false,
+        "orbit": true
+      }
+    },
+    {
+      "id": "camera-invariance",
+      "text": "two cycles City -> Explore -> City -> World -> City leave the World State hash and every chunk geometry key and signature unchanged, and send no world action",
+      "pass": true,
+      "detail": {
+        "before": {
+          "hash": "877c4180",
+          "keys": [
+            [
+              "c_-5_2",
+              "f04b5361",
+              "{\"height\":\"A60A444D\",\"water\":\"B6CBA1B5\",\"network\":\"2A5BAF92\",\"blocks\":\"5EA1781F\",\"parcels\":\"67BBB779\",\"buildings\":\"0E007C35\"}"
+            ]
+          ]
+        },
+        "after": {
+          "hash": "877c4180",
+          "keys": [
+            [
+              "c_-5_2",
+              "f04b5361",
+              "{\"height\":\"A60A444D\",\"water\":\"B6CBA1B5\",\"network\":\"2A5BAF92\",\"blocks\":\"5EA1781F\",\"parcels\":\"67BBB779\",\"buildings\":\"0E007C35\"}"
+            ]
+          ]
+        },
+        "acts": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "id": "founding-rollback",
+      "text": "a founding that fails after the chunk was generated is refused: hash and history unchanged, the session snapshot removed the residue, and the Venice ghost returns to PREVIEWING",
+      "pass": true,
+      "detail": {
+        "armed": {
+          "armed": true
+        },
+        "failure": {
+          "action": {
+            "kind": "found",
+            "originId": "origin-2"
+          },
+          "reason": "City generation failed on the new terrain: injected founding fault (after core-chunk generation)",
+          "residueBeforeRestore": true,
+          "restored": true,
+          "worldHash": "1db8cb8e"
+        },
+        "status": "Founding failed: City generation failed on the new terrain: injected founding fault (after core-chunk generation) Existing world preserved; the ghost is still editable."
+      }
+    },
+    {
+      "id": "founding-after-rollback",
+      "text": "double-clicking the ghost again founds Venice once",
+      "pass": true,
+      "detail": [
+        "plant",
+        "move",
+        "move",
+        "found",
+        "plant",
+        "found"
+      ]
+    },
+    {
+      "id": "undo-replay",
+      "text": "Undo removes the Venice founding exactly (previous hash) and its ghost is editable again (PREVIEWING); the exported browser history replays in Node to the identical hash",
+      "pass": true,
+      "detail": {
+        "undo": "1db8cb8e",
+        "expected": "1db8cb8e",
+        "ph": "PREVIEWING",
+        "replay": "30c3567f",
+        "exported": "30c3567f"
+      }
+    },
+    {
+      "id": "no-accidental-growth",
+      "text": "across the whole session (drags, double-clicks, camera modes, minimap) the only world actions were plant, move and found (plus the requested undo): no grow or Touch/Pull event",
+      "pass": true,
+      "detail": [
+        "plant",
+        "move",
+        "move",
+        "plant",
+        "found",
+        "plant",
+        "found",
+        "found"
+      ]
+    },
+    {
+      "id": "smooth-transitions",
+      "text": "camera transitions are animated (planned 800-1300 ms) with frame intervals p95 under 25 ms",
+      "pass": true,
+      "detail": {
+        "world→city": {
+          "n": 4,
+          "plannedMs": 1000,
+          "ms": {
+            "n": 4,
+            "p50": 1017,
+            "p95": 1025,
+            "max": 1025
+          },
+          "frames": {
+            "n": 398,
+            "p50": 7,
+            "p95": 28,
+            "max": 132
+          }
+        },
+        "city→explore": {
+          "n": 3,
+          "plannedMs": 1300,
+          "ms": {
+            "n": 3,
+            "p50": 1303,
+            "p95": 1305,
+            "max": 1305
+          },
+          "frames": {
+            "n": 553,
+            "p50": 7,
+            "p95": 7.5,
+            "max": 33.9
+          }
+        },
+        "explore→city": {
+          "n": 3,
+          "plannedMs": 1000,
+          "ms": {
+            "n": 3,
+            "p50": 1003,
+            "p95": 1003,
+            "max": 1003
+          },
+          "frames": {
+            "n": 428,
+            "p50": 6.9,
+            "p95": 7.4,
+            "max": 17.6
+          }
+        },
+        "city→world": {
+          "n": 5,
+          "plannedMs": 800,
+          "ms": {
+            "n": 5,
+            "p50": 803,
+            "p95": 806,
+            "max": 806
+          },
+          "frames": {
+            "n": 557,
+            "p50": 7,
+            "p95": 8,
+            "max": 35.4
+          }
+        }
+      }
+    },
+    {
+      "id": "no-errors",
+      "text": "no page errors during the run",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "performance": {
+    "exploreFrames": {
+      "n": 1165,
+      "p50": 7,
+      "p95": 7.3,
+      "max": 21
+    },
+    "exploreFps": 143,
+    "transitions": {
+      "world→city": {
+        "n": 4,
+        "plannedMs": 1000,
+        "ms": {
+          "n": 4,
+          "p50": 1017,
+          "p95": 1025,
+          "max": 1025
+        },
+        "frames": {
+          "n": 398,
+          "p50": 7,
+          "p95": 28,
+          "max": 132
+        }
+      },
+      "city→explore": {
+        "n": 3,
+        "plannedMs": 1300,
+        "ms": {
+          "n": 3,
+          "p50": 1303,
+          "p95": 1305,
+          "max": 1305
+        },
+        "frames": {
+          "n": 553,
+          "p50": 7,
+          "p95": 7.5,
+          "max": 33.9
+        }
+      },
+      "explore→city": {
+        "n": 3,
+        "plannedMs": 1000,
+        "ms": {
+          "n": 3,
+          "p50": 1003,
+          "p95": 1003,
+          "max": 1003
+        },
+        "frames": {
+          "n": 428,
+          "p50": 6.9,
+          "p95": 7.4,
+          "max": 17.6
+        }
+      },
+      "city→world": {
+        "n": 5,
+        "plannedMs": 800,
+        "ms": {
+          "n": 5,
+          "p50": 803,
+          "p95": 806,
+          "max": 806
+        },
+        "frames": {
+          "n": 557,
+          "p50": 7,
+          "p95": 8,
+          "max": 35.4
+        }
+      }
+    },
+    "switches": [
+      {
+        "from": "world",
+        "to": "city",
+        "reason": "after founding",
+        "prepareMs": 128,
+        "firstFrameMs": 162,
+        "totalMs": 1163,
+        "fetched": true
+      },
+      {
+        "from": "city",
+        "to": "explore",
+        "reason": "user",
+        "prepareMs": 1,
+        "firstFrameMs": null,
+        "totalMs": 1303,
+        "fetched": null
+      },
+      {
+        "from": "explore",
+        "to": "city",
+        "reason": "user",
+        "prepareMs": null,
+        "firstFrameMs": null,
+        "totalMs": 1002,
+        "fetched": null
+      },
+      {
+        "from": "city",
+        "to": "world",
+        "reason": "user",
+        "prepareMs": null,
+        "firstFrameMs": null,
+        "totalMs": 804,
+        "fetched": null
+      },
+      {
+        "from": "world",
+        "to": "city",
+        "reason": "user",
+        "prepareMs": 0,
+        "firstFrameMs": 2,
+        "totalMs": 266,
+        "fetched": false
+      },
+      {
+        "from": "city",
+        "to": "explore",
+        "reason": "user",
+        "prepareMs": 0,
+        "firstFrameMs": null,
+        "totalMs": 1306,
+        "fetched": null
+      },
+      {
+        "from": "explore",
+        "to": "city",
+        "reason": "user",
+        "prepareMs": null,
+        "firstFrameMs": null,
+        "totalMs": 1004,
+        "fetched": null
+      },
+      {
+        "from": "city",
+        "to": "world",
+        "reason": "user",
+        "prepareMs": null,
+        "firstFrameMs": null,
+        "totalMs": 804,
+        "fetched": null
+      },
+      {
+        "from": "world",
+        "to": "city",
+        "reason": "user",
+        "prepareMs": 0,
+        "firstFrameMs": 5,
+        "totalMs": 1004,
+        "fetched": false
+      },
+      {
+        "from": "city",
+        "to": "explore",
+        "reason": "user",
+        "prepareMs": 0,
+        "firstFrameMs": null,
+        "totalMs": 1304,
+        "fetched": null
+      },
+      {
+        "from": "explore",
+        "to": "city",
+        "reason": "user",
+        "prepareMs": null,
+        "firstFrameMs": null,
+        "totalMs": 1004,
+        "fetched": null
+      },
+      {
+        "from": "city",
+        "to": "world",
+        "reason": "user",
+        "prepareMs": null,
+        "firstFrameMs": null,
+        "totalMs": 803,
+        "fetched": null
+      },
+      {
+        "from": "world",
+        "to": "city",
+        "reason": "user",
+        "prepareMs": 0,
+        "firstFrameMs": 4,
+        "totalMs": 1005,
+        "fetched": false
+      },
+      {
+        "from": "city",
+        "to": "world",
+        "reason": "user",
+        "prepareMs": null,
+        "firstFrameMs": null,
+        "totalMs": 802,
+        "fetched": null
+      },
+      {
+        "from": "world",
+        "to": "city",
+        "reason": "after founding",
+        "prepareMs": 57,
+        "firstFrameMs": 63,
+        "totalMs": 1093,
+        "fetched": true
+      },
+      {
+        "from": "city",
+        "to": "world",
+        "reason": "user",
+        "prepareMs": null,
+        "firstFrameMs": null,
+        "totalMs": 807,
+        "fetched": null
+      }
+    ],
+    "chunkBuildMs": [
+      {
+        "id": "c_-5_2",
+        "ms": 97.6,
+        "buildings": 1721,
+        "vertices": 226476
+      },
+      {
+        "id": "c_0_-1",
+        "ms": 53.2,
+        "buildings": 737,
+        "vertices": 120954
+      }
+    ],
+    "renderMs": {
+      "n": 3239,
+      "p50": 0.1,
+      "p95": 0.2,
+      "max": 29.5
+    },
+    "memory": {
+      "geometries": 4,
+      "textures": 0,
+      "chunks": 1,
+      "vertices": 120954,
+      "triangles": 94760,
+      "heapMB": 26
+    },
+    "founding": [
+      {
+        "origin": "origin-1",
+        "dna": "manhattanGrid",
+        "cell": {
+          "gx": -5,
+          "gy": 2
+        },
+        "via": "double-click",
+        "preview": "verified",
+        "hashBefore": "26533d6c",
+        "waitMs": 0,
+        "ackFrameMs": 4,
+        "resultMs": 9899,
+        "workerMs": 9787,
+        "accepted": true,
+        "hashAfter": "877c4180",
+        "chunkId": "c_-5_2",
+        "previewMatches": true,
+        "firstConstructionFrameMs": 9903
+      },
+      {
+        "origin": "origin-2",
+        "dna": "veniceWaterNetwork",
+        "cell": {
+          "gx": 0,
+          "gy": -1
+        },
+        "via": "double-click",
+        "preview": "verified",
+        "hashBefore": "1db8cb8e",
+        "waitMs": 0,
+        "ackFrameMs": 3,
+        "resultMs": 3193,
+        "workerMs": 3192,
+        "accepted": false,
+        "hashAfter": "1db8cb8e",
+        "reason": "City generation failed on the new terrain: injected founding fault (after core-chunk generation)"
+      },
+      {
+        "origin": "origin-2",
+        "dna": "veniceWaterNetwork",
+        "cell": {
+          "gx": 0,
+          "gy": -1
+        },
+        "via": "double-click",
+        "preview": "verified",
+        "hashBefore": "1db8cb8e",
+        "waitMs": 0,
+        "ackFrameMs": 7,
+        "resultMs": 5975,
+        "workerMs": 5869,
+        "accepted": true,
+        "hashAfter": "30c3567f",
+        "chunkId": "c_0_-1",
+        "previewMatches": true,
+        "firstConstructionFrameMs": 5979
+      }
+    ],
+    "packet": {
+      "ms": 4,
+      "workerMs": 1,
+      "unchanged": true,
+      "chunks": 1,
+      "worldHash": "30c3567f"
+    }
+  },
+  "captures": [
+    {
+      "file": "city-02f-double-click-founding.webm",
+      "seed": 6202,
+      "state": "recording: drag the Manhattan card to chunk (-5, 2), wait for the verified ghost, double-click it; founding, construction stages, automatic City View"
+    },
+    {
+      "file": "city-02f-a-ghost-placed-after.png",
+      "seed": 6202,
+      "state": "A. Manhattan card dropped on chunk (-5, 2): persistent verified ghost, \"double-click to found · drag to move\"; no Found button"
+    },
+    {
+      "file": "city-02f-b-generating-after.png",
+      "seed": 6202,
+      "state": "B. double-click accepted: the ghost shows \"founding · terrain event and city generation…\" while the world worker founds the city"
+    },
+    {
+      "file": "city-02f-d-city-view-after.png",
+      "seed": 6202,
+      "state": "D. City View: oblique 3D model of the founded Manhattan chunk (committed terrain, streets and 1,721 extruded buildings)",
+      "chunk": "c_-5_2"
+    },
+    {
+      "file": "city-02f-e-explore-view-after.png",
+      "seed": 6202,
+      "state": "E. Explore View: eye level (1.7 m) on a Manhattan street between the extruded buildings; W A S D to walk, drag to look",
+      "pose": {
+        "x": -5132.021406852932,
+        "y": 64.44977933331687,
+        "z": 2095.737060546875,
+        "yaw": 1.5707963267948966,
+        "pitch": -0.05235987755982985,
+        "max": 5.9999999947037095
+      }
+    },
+    {
+      "file": "city-02f-c-world-view-after.png",
+      "seed": 6202,
+      "state": "C. World View: north-up cartographic map with the founded Manhattan city, growth candidates, minimap viewport and compass"
+    },
+    {
+      "file": "city-02f-f-rollback-debug.png",
+      "seed": 6202,
+      "state": "F. injected founding fault (labelled test hook) after core-chunk generation: founding refused, world unchanged, Venice ghost still editable",
+      "failure": {
+        "action": {
+          "kind": "found",
+          "originId": "origin-2"
+        },
+        "reason": "City generation failed on the new terrain: injected founding fault (after core-chunk generation)",
+        "residueBeforeRestore": true,
+        "restored": true,
+        "worldHash": "1db8cb8e"
+      }
+    }
+  ],
+  "errors": [],
+  "hashes": {
+    "afterManhattan": "877c4180",
+    "cameraCycle": "877c4180",
+    "chunks": [
+      [
+        "c_-5_2",
+        "f04b5361",
+        "{\"height\":\"A60A444D\",\"water\":\"B6CBA1B5\",\"network\":\"2A5BAF92\",\"blocks\":\"5EA1781F\",\"parcels\":\"67BBB779\",\"buildings\":\"0E007C35\"}"
+      ]
+    ],
+    "afterVenice": "30c3567f",
+    "exported": "30c3567f"
+  },
+  "recording": {
+    "frames": 1779,
+    "seconds": 20.7,
+    "bytes": 5004581,
+    "method": "DevTools screencast (JPEG) -> MediaRecorder WebM (VP8), original frame timing, long idle gaps capped at 1.5 s"
+  },
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "founding": {
+    "origin": "origin-1",
+    "dna": "manhattanGrid",
+    "cell": {
+      "gx": -5,
+      "gy": 2
+    },
+    "via": "double-click",
+    "preview": "verified",
+    "hashBefore": "26533d6c",
+    "waitMs": 0,
+    "ackFrameMs": 4,
+    "resultMs": 9899,
+    "workerMs": 9787,
+    "accepted": true,
+    "hashAfter": "877c4180",
+    "chunkId": "c_-5_2",
+    "previewMatches": true,
+    "firstConstructionFrameMs": 9903
+  }
+}

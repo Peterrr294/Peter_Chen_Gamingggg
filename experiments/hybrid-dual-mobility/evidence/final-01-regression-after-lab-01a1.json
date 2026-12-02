@@ -1,0 +1,135 @@
+{
+  "task": "FINAL-01 Interactive Architectural Exhibition",
+  "testedAt": "2026-11-17T02:50:56.970Z",
+  "checks": [
+    {
+      "name": "Q1 · production build contains the exhibition route, the sandbox route and the landing page, and the landing page links to the exhibition",
+      "pass": true,
+      "detail": "{\"need\":[\"dist/exhibition/index.html\",\"dist/experiments/hybrid-dual-mobility/index.html\",\"dist/index.html\"],\"have\":[true,true,true]}"
+    },
+    {
+      "name": "Q2 · exhibition (dev): three sections + limits; the headline numbers and the 83-building analysis are read from the verified evidence (32 / 25 / 26); every figure (incl. all experiment tabs) loads; no horizontal overflow at 1920 × 1080",
+      "pass": true,
+      "detail": "{\"numbers\":{\"coexist\":\"FAR 14.38 vs 5.00\",\"interact\":\"398.7 → 126.4 m\",\"hybrid\":\"51 of 83 buildings\",\"stack\":[32,25,26]},\"figures\":6,\"tabFigures\":17,\"broken\":[],\"uncaptioned\":[]}"
+    },
+    {
+      "name": "Q3 · production build (vite preview of dist/): the exhibition renders the same numbers and every figure asset resolves (no broken relative URL)",
+      "pass": true,
+      "detail": "{\"figures\":6,\"tabFigures\":17,\"broken\":[]}"
+    },
+    {
+      "name": "Q4 · sandbox entry and return: \"Start designing\" opens the working editor (generated city, editing modes, nothing preloaded) and its \"Exhibition\" link returns to the exhibition",
+      "pass": true,
+      "detail": "{\"mode\":\"roads\",\"chips\":[\"City: generated\",\"Draft: none\",\"Scenario: not saved\"],\"intent\":{\"load\":null,\"present\":false,\"from\":\"exhibition\",\"status\":\"none\"},\"back\":true,\"applies\":0}"
+    },
+    {
+      "name": "Q5 · real scenario loading: \"Open the final design F\" generates exactly the exported scenario F (signatures = export = Node); its 3D view shows the same buildings (records = Node render) and bridges; switching 2D / 3D and modes does not regenerate (Apply count unchanged)",
+      "pass": true,
+      "detail": "{\"sig\":{\"network\":\"35D48E1E\",\"blocks\":\"E0B88C02\",\"parcels\":\"9471CF14\",\"buildings\":\"7B211C07\"},\"buildings3d\":1207,\"node\":1207,\"applies\":[0,0]}"
+    },
+    {
+      "name": "Q6 · Presentation from the exhibition: all 20 stage pairs (Compare difference + consequences) are precomputed in the consequences worker; the first view of a comparison pair then takes < 100 ms (was 0.7–1.1 s) with no main-thread long task ≥ 200 ms; numbers unchanged (same functions)",
+      "pass": true,
+      "detail": "{\"warm\":{\"asked\":20,\"done\":20,\"totalMs\":6025,\"maxPairMs\":710},\"firstComparisonMs\":[29.8,11.7,12.2,7.9],\"compareFirstMs\":[29.8,11.7,12.2,7.9],\"longTasksDuringComparisons\":[]}"
+    },
+    {
+      "name": "Q7 · desktop layouts: at 1920 × 1080 and 1440 × 900 the sandbox map is entirely in view, the mode selector is visible and the panel scrolls (no clipped tool panel), no horizontal overflow; the exhibition has no horizontal overflow and its navigation fits at 1440 × 900",
+      "pass": true,
+      "detail": "{\"sandbox\":{\"1920x1080\":{\"mapInView\":true,\"mapSize\":978,\"overflowX\":false,\"panelScrollable\":true,\"modesVisible\":true,\"applyReachable\":true},\"1440x900\":{\"mapInView\":true,\"mapSize\":798,\"overflowX\":false,\"panelScrollable\":true,\"modesVisible\":true,\"applyReachable\":true}},\"exhibition1440\":{\"overflowX\":false,\"nav\":true}}"
+    },
+    {
+      "name": "P1 · shared generators, rule files, Twin World, Procedural Film, environment.js and hybrid-core unchanged (sha256 vs the snapshot before FINAL-01); no browser errors on any route",
+      "pass": true,
+      "detail": "{\"files\":95,\"changed\":[],\"errors\":[]}"
+    }
+  ],
+  "screenshots": {
+    "final-01-exhibition-hero-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/final-01-exhibition-hero-after.png",
+      "caption": "FINAL-01 · exhibition opening view at 1920 × 1080 (production build): research question and the procedural baseline in 3D (seed 6202, scenario O)"
+    },
+    "final-01-exhibition-research-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/final-01-exhibition-research-after.png",
+      "caption": "FINAL-01 · 01 Explore the Research: findings on three levels and the 83-building analysis of the mixed DNA area (scenario B-C vs B-A / B-B, evidence hybrid-12.json)"
+    },
+    "final-01-exhibition-design-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/final-01-exhibition-design-after.png",
+      "caption": "FINAL-01 · 02 Design Your City: entry points into the working sandbox"
+    },
+    "final-01-exhibition-compare-dna-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/final-01-exhibition-compare-dna-after.png",
+      "caption": "FINAL-01 · 03 Compare the Outcomes: experiment B (Urban DNA), same-camera 3D views and verified metrics"
+    },
+    "final-01-exhibition-compare-final-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/final-01-exhibition-compare-final-after.png",
+      "caption": "FINAL-01 · 03 Compare the Outcomes: the integrated final design F against O, with the P1 / P2 trade-off"
+    },
+    "final-01-exhibition-1440-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/final-01-exhibition-1440-after.png",
+      "caption": "FINAL-01 · experiment A (infrastructure) at 1440 × 900"
+    },
+    "final-01-sandbox-final-3d-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/final-01-sandbox-final-3d-after.png",
+      "caption": "FINAL-01 · the sandbox opened from the exhibition with \"Open the final design F\": scenario F generated from its export (evidence/hybrid-12/final-design.json), 3D massing (production build)"
+    },
+    "final-01-presentation-compare-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/final-01-presentation-compare-after.png",
+      "caption": "FINAL-01 · Presentation opened from the exhibition: stage E (Waterfront Commons) against D, 2D | 3D, with the comparison precomputed in the worker (production build)"
+    },
+    "final-01-sandbox-1440-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/final-01-sandbox-1440-after.png",
+      "caption": "FINAL-01 · the working sandbox at 1440 × 900 (production build, opened from the exhibition)"
+    }
+  },
+  "performance": {
+    "presentation": {
+      "warm": {
+        "asked": 20,
+        "done": 20,
+        "totalMs": 6025,
+        "maxPairMs": 710
+      },
+      "firstComparisonMs": [
+        29.8,
+        11.7,
+        12.2,
+        7.9
+      ],
+      "compareFirstMs": [
+        29.8,
+        11.7,
+        12.2,
+        7.9
+      ],
+      "longTasksDuringComparisons": []
+    }
+  },
+  "viewport1440": {
+    "overflowX": false,
+    "nav": true
+  },
+  "layout": {
+    "sandbox": {
+      "1920x1080": {
+        "mapInView": true,
+        "mapSize": 978,
+        "overflowX": false,
+        "panelScrollable": true,
+        "modesVisible": true,
+        "applyReachable": true
+      },
+      "1440x900": {
+        "mapInView": true,
+        "mapSize": 798,
+        "overflowX": false,
+        "panelScrollable": true,
+        "modesVisible": true,
+        "applyReachable": true
+      }
+    },
+    "exhibition1440": {
+      "overflowX": false,
+      "nav": true
+    }
+  }
+}

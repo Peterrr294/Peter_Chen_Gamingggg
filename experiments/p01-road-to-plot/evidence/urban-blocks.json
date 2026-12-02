@@ -1,0 +1,2298 @@
+{
+  "task": "P01-01a road-derived urban blocks",
+  "testedAt": "2026-11-08T03:56:27.825Z",
+  "node": "v24.20.0",
+  "rules": {
+    "roadWidthByOrderM": [
+      12,
+      8
+    ],
+    "validity": {
+      "rasterToleranceM": 1,
+      "idRoundingM": 0.5,
+      "waterSampleM": 10,
+      "shoreToleranceM": 2,
+      "frontageClosure": 0.02
+    }
+  },
+  "checks": [
+    {
+      "name": "road width is stored on every committed road (order 0: 12 m, order ≥ 1: 8 m; split halves inherit)",
+      "pass": true,
+      "detail": "252 roads in 6 runs, 0 without the rule's width"
+    },
+    {
+      "name": "6201: faces = cycle rank; every block passes all nine validity checks; no overlap",
+      "pass": true,
+      "detail": "7 cycles = 7 faces → 7 valid blocks (140702, 12543, 28416, 5651, 5418, 4602, 5338 m²); refused regions: none"
+    },
+    {
+      "name": "6201: frontage traces to real road ids; every block knows its source growth events",
+      "pass": true,
+      "detail": "37 frontage records"
+    },
+    {
+      "name": "6201: ledger follows the growth history (final ids = derived ids; every superseded block entered by a road of that step); deterministic ids",
+      "pass": true,
+      "detail": "events 17:+1/-0 27:+1/-0 35:+1/-0 37:+2/-1 38:+1/-0 39:+1/-0 40:+1/-0; 8 blocks ever recorded, 0 unexplained supersessions"
+    },
+    {
+      "name": "6202: faces = cycle rank; every block passes all nine validity checks; no overlap",
+      "pass": true,
+      "detail": "6 cycles = 6 faces → 6 valid blocks (8292, 40192, 32076, 5636, 15302, 16531 m²); refused regions: buildable area 0.143 m² < 100 m²"
+    },
+    {
+      "name": "6202: frontage traces to real road ids; every block knows its source growth events",
+      "pass": true,
+      "detail": "34 frontage records"
+    },
+    {
+      "name": "6202: ledger follows the growth history (final ids = derived ids; every superseded block entered by a road of that step); deterministic ids",
+      "pass": true,
+      "detail": "events 10:+1/-0 18:+1/-0 28:+1/-0 31:+2/-1 32:+2/-1 36:+1/-0; 8 blocks ever recorded, 0 unexplained supersessions"
+    },
+    {
+      "name": "6203: faces = cycle rank; every block passes all nine validity checks; no overlap",
+      "pass": true,
+      "detail": "6 cycles = 6 faces → 6 valid blocks (14550, 5106, 26563, 2806, 8367, 5338 m²); refused regions: none"
+    },
+    {
+      "name": "6203: frontage traces to real road ids; every block knows its source growth events",
+      "pass": true,
+      "detail": "26 frontage records"
+    },
+    {
+      "name": "6203: ledger follows the growth history (final ids = derived ids; every superseded block entered by a road of that step); deterministic ids",
+      "pass": true,
+      "detail": "events 14:+1/-0 15:+2/-1 19:+1/-0 28:+1/-0 38:+1/-0 39:+2/-1; 8 blocks ever recorded, 0 unexplained supersessions"
+    },
+    {
+      "name": "fixtures: real tree 0 blocks; square loop 1 valid block; irregular loop 1 valid irregular block",
+      "pass": true,
+      "detail": "square 22493.94 m²; irregular 46841.47 m² (20 vertices)"
+    },
+    {
+      "name": "chunk independence: the square loop across a 1024 m storage-cell edge gives one valid block of the same area",
+      "pass": true,
+      "detail": "spans 2 cells; 22493.94 vs 22493.94 m²"
+    },
+    {
+      "name": "water fixture: the lake is a hole of the block, water boundary not counted as frontage, no wet sample away from the shore, island without road refused",
+      "pass": true,
+      "detail": "99776 m² net of 1 hole(s); water boundary 1560 m; shoreline samples 8 (≤ 2 m from the traced shore); refused: no street frontage"
+    },
+    {
+      "name": "27-run matrix (junctions on): faces = cycle rank in every run; every block valid; no overlap",
+      "pass": true,
+      "detail": "185 cycles → 185 valid blocks of 185; runs with 0 blocks: 5"
+    },
+    {
+      "name": "Chrome derives the same final block ids as Node on all three seeds",
+      "pass": true,
+      "detail": "6201: 7, 6202: 6, 6203: 6"
+    },
+    {
+      "name": "real click on the step slider shows the ledger state of that step (seed 6202)",
+      "pass": true,
+      "detail": "step 20: 2 block(s) shown, 2 in the ledger"
+    },
+    {
+      "name": "real click on a block opens its record (id, area, frontage with order and width, validity, creation step)",
+      "pass": true,
+      "detail": "blk:p00b-city-1:DE40CF48 · city p00b-city-1 / buildable area 40192 m² (face between centrelines 44942 m²)"
+    },
+    {
+      "name": "no browser errors",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "seeds": {
+    "6201": {
+      "graphCycles": 7,
+      "planarFaces": 7,
+      "blocks": [
+        {
+          "blockId": "blk:p00b-city-1:74F5E561",
+          "buildableArea": 140701.891,
+          "facePolygonArea": 147896.902,
+          "holes": 0,
+          "sourceRoadIds": [
+            0,
+            1,
+            4,
+            5,
+            6,
+            8,
+            9,
+            10,
+            11,
+            12,
+            14,
+            15,
+            16,
+            18
+          ],
+          "frontage": [
+            {
+              "roadId": 0,
+              "lengthM": 120.108,
+              "order": 0,
+              "widthM": 12
+            },
+            {
+              "roadId": 1,
+              "lengthM": 119.201,
+              "order": 0,
+              "widthM": 12
+            },
+            {
+              "roadId": 4,
+              "lengthM": 120.145,
+              "order": 0,
+              "widthM": 12
+            },
+            {
+              "roadId": 5,
+              "lengthM": 115.181,
+              "order": 1,
+              "widthM": 8
+            },
+            {
+              "roadId": 6,
+              "lengthM": 116.364,
+              "order": 1,
+              "widthM": 8
+            },
+            {
+              "roadId": 8,
+              "lengthM": 114.51,
+              "order": 2,
+              "widthM": 8
+            },
+            {
+              "roadId": 9,
+              "lengthM": 119.133,
+              "order": 2,
+              "widthM": 8
+            },
+            {
+              "roadId": 10,
+              "lengthM": 120.114,
+              "order": 2,
+              "widthM": 8
+            },
+            {
+              "roadId": 11,
+              "lengthM": 119.113,
+              "order": 2,
+              "widthM": 8
+            },
+            {
+              "roadId": 12,
+              "lengthM": 115.187,
+              "order": 2,
+              "widthM": 8
+            },
+            {
+              "roadId": 14,
+              "lengthM": 118.499,
+              "order": 3,
+              "widthM": 8
+            },
+            {
+              "roadId": 15,
+              "lengthM": 120.122,
+              "order": 3,
+              "widthM": 8
+            },
+            {
+              "roadId": 16,
+              "lengthM": 61.695,
+              "order": 3,
+              "widthM": 8
+            },
+            {
+              "roadId": 18,
+              "lengthM": 73.261,
+              "order": 0,
+              "widthM": 12
+            }
+          ],
+          "waterBoundaryM": 0,
+          "sourceGrowthEvents": [
+            0,
+            1,
+            4,
+            5,
+            6,
+            8,
+            9,
+            10,
+            11,
+            12,
+            14,
+            15,
+            16,
+            17
+          ],
+          "createdAtStep": null,
+          "supersededAtStep": null,
+          "validation": {
+            "valid": true,
+            "checks": {
+              "simplePolygon": true,
+              "minimumArea": true,
+              "enclosedByRoadsAndWater": true,
+              "frontageOnRealRoads": true,
+              "frontageAccountsForBoundary": true,
+              "insideItsFace": true,
+              "clearOfRoadBands": true,
+              "dryLand": true
+            },
+            "minRoadBandClearanceM": -0.002,
+            "closestRoadId": 14,
+            "tracedBoundaryM": 1552.634,
+            "accountedBoundaryM": 1552.633,
+            "drySamples": 1404,
+            "wetSamples": 0,
+            "shorelineSamples": 0
+          }
+        },
+        {
+          "blockId": "blk:p00b-city-1:E63F2AC4",
+          "buildableArea": 12543.413,
+          "facePolygonArea": 14400.048,
+          "holes": 0,
+          "sourceRoadIds": [
+            10,
+            30,
+            35,
+            37
+          ],
+          "frontage": [
+            {
+              "roadId": 10,
+              "lengthM": 111.682,
+              "order": 2,
+              "widthM": 8
+            },
+            {
+              "roadId": 30,
+              "lengthM": 111.682,
+              "order": 3,
+              "widthM": 8
+            },
+            {
+              "roadId": 35,
+              "lengthM": 111.682,
+              "order": 4,
+              "widthM": 8
+            },
+            {
+              "roadId": 37,
+              "lengthM": 111.682,
+              "order": 5,
+              "widthM": 8
+            }
+          ],
+          "waterBoundaryM": 0,
+          "sourceGrowthEvents": [
+            10,
+            28,
+            33,
+            35
+          ],
+          "createdAtStep": null,
+          "supersededAtStep": null,
+          "validation": {
+            "valid": true,
+            "checks": {
+              "simplePolygon": true,
+              "minimumArea": true,
+              "enclosedByRoadsAndWater": true,
+              "frontageOnRealRoads": true,
+              "frontageAccountsForBoundary": true,
+              "insideItsFace": true,
+              "clearOfRoadBands": true,
+              "dryLand": true
+            },
+            "minRoadBandClearanceM": 0,
+            "closestRoadId": 35,
+            "tracedBoundaryM": 446.727,
+            "accountedBoundaryM": 446.728,
+            "drySamples": 121,
+            "wetSamples": 0,
+            "shorelineSamples": 0
+          }
+        },
+        {
+          "blockId": "blk:p00b-city-1:C86C9FAE",
+          "buildableArea": 28415.517,
+          "facePolygonArea": 31485.298,
+          "holes": 0,
+          "sourceRoadIds": [
+            17,
+            19,
+            20,
+            21,
+            25,
+            28,
+            39
+          ],
+          "frontage": [
+            {
+              "roadId": 17,
+              "lengthM": 44.527,
+              "order": 3,
+              "widthM": 8
+            },
+            {
+              "roadId": 19,
+              "lengthM": 39.995,
+              "order": 0,
+              "widthM": 12
+            },
+            {
+              "roadId": 20,
+              "lengthM": 115.781,
+              "order": 3,
+              "widthM": 8
+            },
+            {
+              "roadId": 21,
+              "lengthM": 117.136,
+              "order": 0,
+              "widthM": 12
+            },
+            {
+              "roadId": 25,
+              "lengthM": 114.076,
+              "order": 4,
+              "widthM": 8
+            },
+            {
+              "roadId": 28,
+              "lengthM": 111.422,
+              "order": 1,
+              "widthM": 8
+            },
+            {
+              "roadId": 39,
+              "lengthM": 120.658,
+              "order": 2,
+              "widthM": 8
+            }
+          ],
+          "waterBoundaryM": 0,
+          "sourceGrowthEvents": [
+            17,
+            18,
+            19,
+            23,
+            26,
+            37
+          ],
+          "createdAtStep": null,
+          "supersededAtStep": null,
+          "validation": {
+            "valid": true,
+            "checks": {
+              "simplePolygon": true,
+              "minimumArea": true,
+              "enclosedByRoadsAndWater": true,
+              "frontageOnRealRoads": true,
+              "frontageAccountsForBoundary": true,
+              "insideItsFace": true,
+              "clearOfRoadBands": true,
+              "dryLand": true
+            },
+            "minRoadBandClearanceM": 0,
+            "closestRoadId": 25,
+            "tracedBoundaryM": 663.595,
+            "accountedBoundaryM": 663.595,
+            "drySamples": 285,
+            "wetSamples": 0,
+            "shorelineSamples": 0
+          }
+        },
+        {
+          "blockId": "blk:p00b-city-1:7F45CC2C",
+          "buildableArea": 5651.492,
+          "facePolygonArea": 7199.939,
+          "holes": 0,
+          "sourceRoadIds": [
+            24,
+            25,
+            40
+          ],
+          "frontage": [
+            {
+              "roadId": 24,
+              "lengthM": 105.957,
+              "order": 3,
+              "widthM": 8
+            },
+            {
+              "roadId": 25,
+              "lengthM": 104.871,
+              "order": 4,
+              "widthM": 8
+            },
+            {
+              "roadId": 40,
+              "lengthM": 148.965,
+              "order": 2,
+              "widthM": 8
+            }
+          ],
+          "waterBoundaryM": 0,
+          "sourceGrowthEvents": [
+            22,
+            23,
+            38
+          ],
+          "createdAtStep": null,
+          "supersededAtStep": null,
+          "validation": {
+            "valid": true,
+            "checks": {
+              "simplePolygon": true,
+              "minimumArea": true,
+              "enclosedByRoadsAndWater": true,
+              "frontageOnRealRoads": true,
+              "frontageAccountsForBoundary": true,
+              "insideItsFace": true,
+              "clearOfRoadBands": true,
+              "dryLand": true
+            },
+            "minRoadBandClearanceM": 0,
+            "closestRoadId": 40,
+            "tracedBoundaryM": 359.795,
+            "accountedBoundaryM": 359.793,
+            "drySamples": 57,
+            "wetSamples": 0,
+            "shorelineSamples": 0
+          }
+        },
+        {
+          "blockId": "blk:p00b-city-1:9F528976",
+          "buildableArea": 5417.521,
+          "facePolygonArea": 7200.024,
+          "holes": 0,
+          "sourceRoadIds": [
+            22,
+            28,
+            42
+          ],
+          "frontage": [
+            {
+              "roadId": 22,
+              "lengthM": 104.046,
+              "order": 0,
+              "widthM": 12
+            },
+            {
+              "roadId": 28,
+              "lengthM": 103.333,
+              "order": 1,
+              "widthM": 8
+            },
+            {
+              "roadId": 42,
+              "lengthM": 147.396,
+              "order": 2,
+              "widthM": 8
+            }
+          ],
+          "waterBoundaryM": 0,
+          "sourceGrowthEvents": [
+            20,
+            26,
+            40
+          ],
+          "createdAtStep": null,
+          "supersededAtStep": null,
+          "validation": {
+            "valid": true,
+            "checks": {
+              "simplePolygon": true,
+              "minimumArea": true,
+              "enclosedByRoadsAndWater": true,
+              "frontageOnRealRoads": true,
+              "frontageAccountsForBoundary": true,
+              "insideItsFace": true,
+              "clearOfRoadBands": true,
+              "dryLand": true
+            },
+            "minRoadBandClearanceM": 0,
+            "closestRoadId": 22,
+            "tracedBoundaryM": 354.773,
+            "accountedBoundaryM": 354.775,
+            "drySamples": 50,
+            "wetSamples": 0,
+            "shorelineSamples": 0
+          }
+        },
+        {
+          "blockId": "blk:p00b-city-1:42C94DFA",
+          "buildableArea": 4602.362,
+          "facePolygonArea": 5940.908,
+          "holes": 0,
+          "sourceRoadIds": [
+            26,
+            29,
+            39
+          ],
+          "frontage": [
+            {
+              "roadId": 26,
+              "lengthM": 104.774,
+              "order": 4,
+              "widthM": 8
+            },
+            {
+              "roadId": 29,
+              "lengthM": 94.033,
+              "order": 1,
+              "widthM": 8
+            },
+            {
+              "roadId": 39,
+              "lengthM": 109.771,
+              "order": 2,
+              "widthM": 8
+            }
+          ],
+          "waterBoundaryM": 0,
+          "sourceGrowthEvents": [
+            24,
+            27,
+            37
+          ],
+          "createdAtStep": null,
+          "supersededAtStep": null,
+          "validation": {
+            "valid": true,
+            "checks": {
+              "simplePolygon": true,
+              "minimumArea": true,
+              "enclosedByRoadsAndWater": true,
+              "frontageOnRealRoads": true,
+              "frontageAccountsForBoundary": true,
+              "insideItsFace": true,
+              "clearOfRoadBands": true,
+              "dryLand": true
+            },
+            "minRoadBandClearanceM": 0,
+            "closestRoadId": 29,
+            "tracedBoundaryM": 308.577,
+            "accountedBoundaryM": 308.578,
+            "drySamples": 42,
+            "wetSamples": 0,
+            "shorelineSamples": 0
+          }
+        },
+        {
+          "blockId": "blk:p00b-city-1:9D5660FA",
+          "buildableArea": 5338.16,
+          "facePolygonArea": 6765.785,
+          "holes": 0,
+          "sourceRoadIds": [
+            33,
+            38,
+            41
+          ],
+          "frontage": [
+            {
+              "roadId": 33,
+              "lengthM": 105.382,
+              "order": 3,
+              "widthM": 8
+            },
+            {
+              "roadId": 38,
+              "lengthM": 106.386,
+              "order": 4,
+              "widthM": 8
+            },
+            {
+              "roadId": 41,
+              "lengthM": 121.315,
+              "order": 4,
+              "widthM": 8
+            }
+          ],
+          "waterBoundaryM": 0,
+          "sourceGrowthEvents": [
+            31,
+            36,
+            39
+          ],
+          "createdAtStep": null,
+          "supersededAtStep": null,
+          "validation": {
+            "valid": true,
+            "checks": {
+              "simplePolygon": true,
+              "minimumArea": true,
+              "enclosedByRoadsAndWater": true,
+              "frontageOnRealRoads": true,
+              "frontageAccountsForBoundary": true,
+              "insideItsFace": true,
+              "clearOfRoadBands": true,
+              "dryLand": true
+            },
+            "minRoadBandClearanceM": 0,
+            "closestRoadId": 33,
+            "tracedBoundaryM": 333.084,
+            "accountedBoundaryM": 333.083,
+            "drySamples": 53,
+            "wetSamples": 0,
+            "shorelineSamples": 0
+          }
+        }
+      ],
+      "rejected": [],
+      "overlaps": 0,
+      "ledger": [
+        {
+          "step": 17,
+          "created": [
+            "blk:p00b-city-1:74F5E561"
+          ],
+          "superseded": [],
+          "by": {
+            "selected": "cand:17:front:5:tip:0:X",
+            "edgeIds": [
+              18,
+              19
+            ],
+            "split": {
+              "edgeId": 16,
+              "newEdgeId": 17,
+              "junctionNodeId": 18,
+              "atM": 69.264,
+              "junctionHeightM": 18.615,
+              "lengthBefore": 120,
+              "lengthsAfter": [
+                69.3,
+                50.7
+              ],
+              "existingPointsKept": true
+            }
+          }
+        },
+        {
+          "step": 27,
+          "created": [
+            "blk:p00b-city-1:134652BC"
+          ],
+          "superseded": [],
+          "by": {
+            "selected": "cand:27:front:28:tip:0",
+            "edgeIds": [
+              29
+            ],
+            "split": null
+          }
+        },
+        {
+          "step": 35,
+          "created": [
+            "blk:p00b-city-1:E63F2AC4"
+          ],
+          "superseded": [],
+          "by": {
+            "selected": "cand:35:front:34:side:4",
+            "edgeIds": [
+              37
+            ],
+            "split": null
+          }
+        },
+        {
+          "step": 37,
+          "created": [
+            "blk:p00b-city-1:C86C9FAE",
+            "blk:p00b-city-1:42C94DFA"
+          ],
+          "superseded": [
+            "blk:p00b-city-1:134652BC"
+          ],
+          "by": {
+            "selected": "cand:37:front:28:side:3",
+            "edgeIds": [
+              39
+            ],
+            "split": null
+          }
+        },
+        {
+          "step": 38,
+          "created": [
+            "blk:p00b-city-1:7F45CC2C"
+          ],
+          "superseded": [],
+          "by": {
+            "selected": "cand:38:front:25:arm:0",
+            "edgeIds": [
+              40
+            ],
+            "split": null
+          }
+        },
+        {
+          "step": 39,
+          "created": [
+            "blk:p00b-city-1:9D5660FA"
+          ],
+          "superseded": [],
+          "by": {
+            "selected": "cand:39:front:32:side:5",
+            "edgeIds": [
+              41
+            ],
+            "split": null
+          }
+        },
+        {
+          "step": 40,
+          "created": [
+            "blk:p00b-city-1:9F528976"
+          ],
+          "superseded": [],
+          "by": {
+            "selected": "cand:40:front:28:arm:2",
+            "edgeIds": [
+              42
+            ],
+            "split": null
+          }
+        }
+      ],
+      "storageCellsSpanned": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    "6202": {
+      "graphCycles": 6,
+      "planarFaces": 6,
+      "blocks": [
+        {
+          "blockId": "blk:p00b-city-1:92763911",
+          "buildableArea": 8292.401,
+          "facePolygonArea": 10083.003,
+          "holes": 0,
+          "sourceRoadIds": [
+            0,
+            3,
+            9,
+            11
+          ],
+          "frontage": [
+            {
+              "roadId": 0,
+              "lengthM": 109.07,
+              "order": 0,
+              "widthM": 12
+            },
+            {
+              "roadId": 3,
+              "lengthM": 108.327,
+              "order": 1,
+              "widthM": 8
+            },
+            {
+              "roadId": 9,
+              "lengthM": 76.294,
+              "order": 2,
+              "widthM": 8
+            },
+            {
+              "roadId": 11,
+              "lengthM": 75.09,
+              "order": 1,
+              "widthM": 8
+            }
+          ],
+          "waterBoundaryM": 0,
+          "sourceGrowthEvents": [
+            0,
+            3,
+            9,
+            10
+          ],
+          "createdAtStep": null,
+          "supersededAtStep": null,
+          "validation": {
+            "valid": true,
+            "checks": {
+              "simplePolygon": true,
+              "minimumArea": true,
+              "enclosedByRoadsAndWater": true,
+              "frontageOnRealRoads": true,
+              "frontageAccountsForBoundary": true,
+              "insideItsFace": true,
+              "clearOfRoadBands": true,
+              "dryLand": true
+            },
+            "minRoadBandClearanceM": 0,
+            "closestRoadId": 9,
+            "tracedBoundaryM": 368.78,
+            "accountedBoundaryM": 368.781,
+            "drySamples": 91,
+            "wetSamples": 0,
+            "shorelineSamples": 0
+          }
+        },
+        {
+          "blockId": "blk:p00b-city-1:DE40CF48",
+          "buildableArea": 40192.448,
+          "facePolygonArea": 44942.178,
+          "holes": 0,
+          "sourceRoadIds": [
+            4,
+            5,
+            6,
+            9,
+            10,
+            12,
+            20,
+            21,
+            28,
+            29,
+            33
+          ],
+          "frontage": [
+            {
+              "roadId": 4,
+              "lengthM": 117.817,
+              "order": 1,
+              "widthM": 8
+            },
+            {
+              "roadId": 5,
+              "lengthM": 120,
+              "order": 1,
+              "widthM": 8
+            },
+            {
+              "roadId": 6,
+              "lengthM": 111.667,
+              "order": 1,
+              "widthM": 8
+            },
+            {
+              "roadId": 9,
+              "lengthM": 80.877,
+              "order": 2,
+              "widthM": 8
+            },
+            {
+              "roadId": 10,
+              "lengthM": 35.078,
+              "order": 2,
+              "widthM": 8
+            },
+            {
+              "roadId": 12,
+              "lengthM": 108.809,
+              "order": 2,
+              "widthM": 8
+            },
+            {
+              "roadId": 20,
+              "lengthM": 109.38,
+              "order": 3,
+              "widthM": 8
+            },
+            {
+              "roadId": 21,
+              "lengthM": 124.357,
+              "order": 3,
+              "widthM": 8
+            },
+            {
+              "roadId": 28,
+              "lengthM": 115.187,
+              "order": 4,
+              "widthM": 8
+            },
+            {
+              "roadId": 29,
+              "lengthM": 92.466,
+              "order": 4,
+              "widthM": 8
+            },
+            {
+              "roadId": 33,
+              "lengthM": 137.7,
+              "order": 5,
+              "widthM": 8
+            }
+          ],
+          "waterBoundaryM": 0,
+          "sourceGrowthEvents": [
+            4,
+            5,
+            6,
+            9,
+            10,
+            11,
+            19,
+            20,
+            27,
+            28,
+            32
+          ],
+          "createdAtStep": null,
+          "supersededAtStep": null,
+          "validation": {
+            "valid": true,
+            "checks": {
+              "simplePolygon": true,
+              "minimumArea": true,
+              "enclosedByRoadsAndWater": true,
+              "frontageOnRealRoads": true,
+              "frontageAccountsForBoundary": true,
+              "insideItsFace": true,
+              "clearOfRoadBands": true,
+              "dryLand": true
+            },
+            "minRoadBandClearanceM": -0.003,
+            "closestRoadId": 21,
+            "tracedBoundaryM": 1153.339,
+            "accountedBoundaryM": 1153.338,
+            "drySamples": 396,
+            "wetSamples": 0,
+            "shorelineSamples": 0
+          }
+        },
+        {
+          "blockId": "blk:p00b-city-1:32D761F9",
+          "buildableArea": 32075.525,
+          "facePolygonArea": 35051.22,
+          "holes": 0,
+          "sourceRoadIds": [
+            13,
+            20,
+            22,
+            25,
+            26,
+            32
+          ],
+          "frontage": [
+            {
+              "roadId": 13,
+              "lengthM": 116.376,
+              "order": 2,
+              "widthM": 8
+            },
+            {
+              "roadId": 20,
+              "lengthM": 115.713,
+              "order": 3,
+              "widthM": 8
+            },
+            {
+              "roadId": 22,
+              "lengthM": 113.286,
+              "order": 3,
+              "widthM": 8
+            },
+            {
+              "roadId": 25,
+              "lengthM": 116.214,
+              "order": 4,
+              "widthM": 8
+            },
+            {
+              "roadId": 26,
+              "lengthM": 114.67,
+              "order": 4,
+              "widthM": 8
+            },
+            {
+              "roadId": 32,
+              "lengthM": 142.851,
+              "order": 5,
+              "widthM": 8
+            }
+          ],
+          "waterBoundaryM": 0,
+          "sourceGrowthEvents": [
+            12,
+            19,
+            21,
+            24,
+            25,
+            31
+          ],
+          "createdAtStep": null,
+          "supersededAtStep": null,
+          "validation": {
+            "valid": true,
+            "checks": {
+              "simplePolygon": true,
+              "minimumArea": true,
+              "enclosedByRoadsAndWater": true,
+              "frontageOnRealRoads": true,
+              "frontageAccountsForBoundary": true,
+              "insideItsFace": true,
+              "clearOfRoadBands": true,
+              "dryLand": true
+            },
+            "minRoadBandClearanceM": 0,
+            "closestRoadId": 22,
+            "tracedBoundaryM": 719.11,
+            "accountedBoundaryM": 719.11,
+            "drySamples": 323,
+            "wetSamples": 0,
+            "shorelineSamples": 0
+          }
+        },
+        {
+          "blockId": "blk:p00b-city-1:A5E74B8F",
+          "buildableArea": 5635.751,
+          "facePolygonArea": 7199.97,
+          "holes": 0,
+          "sourceRoadIds": [
+            13,
+            15,
+            19
+          ],
+          "frontage": [
+            {
+              "roadId": 13,
+              "lengthM": 105.992,
+              "order": 2,
+              "widthM": 8
+            },
+            {
+              "roadId": 15,
+              "lengthM": 105.683,
+              "order": 3,
+              "widthM": 8
+            },
+            {
+              "roadId": 19,
+              "lengthM": 149.241,
+              "order": 3,
+              "widthM": 8
+            }
+          ],
+          "waterBoundaryM": 0,
+          "sourceGrowthEvents": [
+            12,
+            14,
+            18
+          ],
+          "createdAtStep": null,
+          "supersededAtStep": null,
+          "validation": {
+            "valid": true,
+            "checks": {
+              "simplePolygon": true,
+              "minimumArea": true,
+              "enclosedByRoadsAndWater": true,
+              "frontageOnRealRoads": true,
+              "frontageAccountsForBoundary": true,
+              "insideItsFace": true,
+              "clearOfRoadBands": true,
+              "dryLand": true
+            },
+            "minRoadBandClearanceM": 0,
+            "closestRoadId": 13,
+            "tracedBoundaryM": 360.914,
+            "accountedBoundaryM": 360.916,
+            "drySamples": 56,
+            "wetSamples": 0,
+            "shorelineSamples": 0
+          }
+        },
+        {
+          "blockId": "blk:p00b-city-1:E6E21210",
+          "buildableArea": 15302.388,
+          "facePolygonArea": 17367.743,
+          "holes": 0,
+          "sourceRoadIds": [
+            21,
+            27,
+            32,
+            33
+          ],
+          "frontage": [
+            {
+              "roadId": 21,
+              "lengthM": 111.425,
+              "order": 3,
+              "widthM": 8
+            },
+            {
+              "roadId": 27,
+              "lengthM": 112.089,
+              "order": 4,
+              "widthM": 8
+            },
+            {
+              "roadId": 32,
+              "lengthM": 142.077,
+              "order": 5,
+              "widthM": 8
+            },
+            {
+              "roadId": 33,
+              "lengthM": 132.031,
+              "order": 5,
+              "widthM": 8
+            }
+          ],
+          "waterBoundaryM": 0,
+          "sourceGrowthEvents": [
+            20,
+            26,
+            31,
+            32
+          ],
+          "createdAtStep": null,
+          "supersededAtStep": null,
+          "validation": {
+            "valid": true,
+            "checks": {
+              "simplePolygon": true,
+              "minimumArea": true,
+              "enclosedByRoadsAndWater": true,
+              "frontageOnRealRoads": true,
+              "frontageAccountsForBoundary": true,
+              "insideItsFace": true,
+              "clearOfRoadBands": true,
+              "dryLand": true
+            },
+            "minRoadBandClearanceM": -0.001,
+            "closestRoadId": 21,
+            "tracedBoundaryM": 497.624,
+            "accountedBoundaryM": 497.622,
+            "drySamples": 151,
+            "wetSamples": 0,
+            "shorelineSamples": 0
+          }
+        },
+        {
+          "blockId": "blk:p00b-city-1:EF6C4EB5",
+          "buildableArea": 16531.387,
+          "facePolygonArea": 19028.984,
+          "holes": 0,
+          "sourceRoadIds": [
+            23,
+            25,
+            26,
+            34,
+            36,
+            38
+          ],
+          "frontage": [
+            {
+              "roadId": 23,
+              "lengthM": 108.842,
+              "order": 3,
+              "widthM": 8
+            },
+            {
+              "roadId": 25,
+              "lengthM": 114.672,
+              "order": 4,
+              "widthM": 8
+            },
+            {
+              "roadId": 26,
+              "lengthM": 115.969,
+              "order": 4,
+              "widthM": 8
+            },
+            {
+              "roadId": 34,
+              "lengthM": 62.994,
+              "order": 5,
+              "widthM": 8
+            },
+            {
+              "roadId": 36,
+              "lengthM": 117.43,
+              "order": 4,
+              "widthM": 8
+            },
+            {
+              "roadId": 38,
+              "lengthM": 85.88,
+              "order": 4,
+              "widthM": 8
+            }
+          ],
+          "waterBoundaryM": 0,
+          "sourceGrowthEvents": [
+            22,
+            24,
+            25,
+            33,
+            35,
+            36
+          ],
+          "createdAtStep": null,
+          "supersededAtStep": null,
+          "validation": {
+            "valid": true,
+            "checks": {
+              "simplePolygon": true,
+              "minimumArea": true,
+              "enclosedByRoadsAndWater": true,
+              "frontageOnRealRoads": true,
+              "frontageAccountsForBoundary": true,
+              "insideItsFace": true,
+              "clearOfRoadBands": true,
+              "dryLand": true
+            },
+            "minRoadBandClearanceM": -0.006,
+            "closestRoadId": 36,
+            "tracedBoundaryM": 605.787,
+            "accountedBoundaryM": 605.787,
+            "drySamples": 165,
+            "wetSamples": 0,
+            "shorelineSamples": 0
+          }
+        }
+      ],
+      "rejected": [
+        {
+          "faceId": "face:4-5-6-9-10-12-20-21-28-29-33",
+          "area": 0.143,
+          "reason": "buildable area 0.143 m² < 100 m²"
+        }
+      ],
+      "overlaps": 0,
+      "ledger": [
+        {
+          "step": 10,
+          "created": [
+            "blk:p00b-city-1:92763911"
+          ],
+          "superseded": [],
+          "by": {
+            "selected": "cand:10:front:0:side:0:T",
+            "edgeIds": [
+              11
+            ],
+            "split": {
+              "edgeId": 9,
+              "newEdgeId": 10,
+              "junctionNodeId": 11,
+              "atM": 84.025,
+              "junctionHeightM": 16.767,
+              "lengthBefore": 120,
+              "lengthsAfter": [
+                84,
+                36
+              ],
+              "existingPointsKept": true
+            }
+          }
+        },
+        {
+          "step": 18,
+          "created": [
+            "blk:p00b-city-1:A5E74B8F"
+          ],
+          "superseded": [],
+          "by": {
+            "selected": "cand:18:front:12:side:3",
+            "edgeIds": [
+              19
+            ],
+            "split": null
+          }
+        },
+        {
+          "step": 28,
+          "created": [
+            "blk:p00b-city-1:76129B6E"
+          ],
+          "superseded": [],
+          "by": {
+            "selected": "cand:28:front:27:tip:4",
+            "edgeIds": [
+              29
+            ],
+            "split": null
+          }
+        },
+        {
+          "step": 31,
+          "created": [
+            "blk:p00b-city-1:BA1B828F",
+            "blk:p00b-city-1:32D761F9"
+          ],
+          "superseded": [
+            "blk:p00b-city-1:76129B6E"
+          ],
+          "by": {
+            "selected": "cand:31:front:25:side:0",
+            "edgeIds": [
+              32
+            ],
+            "split": null
+          }
+        },
+        {
+          "step": 32,
+          "created": [
+            "blk:p00b-city-1:DE40CF48",
+            "blk:p00b-city-1:E6E21210"
+          ],
+          "superseded": [
+            "blk:p00b-city-1:BA1B828F"
+          ],
+          "by": {
+            "selected": "cand:32:front:26:side:4",
+            "edgeIds": [
+              33
+            ],
+            "split": null
+          }
+        },
+        {
+          "step": 36,
+          "created": [
+            "blk:p00b-city-1:EF6C4EB5"
+          ],
+          "superseded": [],
+          "by": {
+            "selected": "cand:36:front:32:tip:1:X",
+            "edgeIds": [
+              38,
+              39
+            ],
+            "split": {
+              "edgeId": 34,
+              "newEdgeId": 37,
+              "junctionNodeId": 33,
+              "atM": 71.815,
+              "junctionHeightM": 18.52,
+              "lengthBefore": 120,
+              "lengthsAfter": [
+                71.8,
+                48.2
+              ],
+              "existingPointsKept": true
+            }
+          }
+        }
+      ],
+      "storageCellsSpanned": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "6203": {
+      "graphCycles": 6,
+      "planarFaces": 6,
+      "blocks": [
+        {
+          "blockId": "blk:p00b-city-1:918DDD0B",
+          "buildableArea": 14549.555,
+          "facePolygonArea": 16816.677,
+          "holes": 0,
+          "sourceRoadIds": [
+            0,
+            3,
+            13,
+            14,
+            16
+          ],
+          "frontage": [
+            {
+              "roadId": 0,
+              "lengthM": 110.494,
+              "order": 0,
+              "widthM": 12
+            },
+            {
+              "roadId": 3,
+              "lengthM": 112.46,
+              "order": 1,
+              "widthM": 8
+            },
+            {
+              "roadId": 13,
+              "lengthM": 110.802,
+              "order": 1,
+              "widthM": 8
+            },
+            {
+              "roadId": 14,
+              "lengthM": 73.073,
+              "order": 1,
+              "widthM": 8
+            },
+            {
+              "roadId": 16,
+              "lengthM": 78.403,
+              "order": 2,
+              "widthM": 8
+            }
+          ],
+          "waterBoundaryM": 0,
+          "sourceGrowthEvents": [
+            0,
+            3,
+            13,
+            14,
+            15
+          ],
+          "createdAtStep": null,
+          "supersededAtStep": null,
+          "validation": {
+            "valid": true,
+            "checks": {
+              "simplePolygon": true,
+              "minimumArea": true,
+              "enclosedByRoadsAndWater": true,
+              "frontageOnRealRoads": true,
+              "frontageAccountsForBoundary": true,
+              "insideItsFace": true,
+              "clearOfRoadBands": true,
+              "dryLand": true
+            },
+            "minRoadBandClearanceM": 0,
+            "closestRoadId": 0,
+            "tracedBoundaryM": 485.233,
+            "accountedBoundaryM": 485.232,
+            "drySamples": 140,
+            "wetSamples": 0,
+            "shorelineSamples": 0
+          }
+        },
+        {
+          "blockId": "blk:p00b-city-1:175A113F",
+          "buildableArea": 5106.306,
+          "facePolygonArea": 6765.753,
+          "holes": 0,
+          "sourceRoadIds": [
+            1,
+            17,
+            20
+          ],
+          "frontage": [
+            {
+              "roadId": 1,
+              "lengthM": 103.324,
+              "order": 0,
+              "widthM": 12
+            },
+            {
+              "roadId": 17,
+              "lengthM": 103.137,
+              "order": 1,
+              "widthM": 8
+            },
+            {
+              "roadId": 20,
+              "lengthM": 119.059,
+              "order": 2,
+              "widthM": 8
+            }
+          ],
+          "waterBoundaryM": 0,
+          "sourceGrowthEvents": [
+            1,
+            16,
+            19
+          ],
+          "createdAtStep": null,
+          "supersededAtStep": null,
+          "validation": {
+            "valid": true,
+            "checks": {
+              "simplePolygon": true,
+              "minimumArea": true,
+              "enclosedByRoadsAndWater": true,
+              "frontageOnRealRoads": true,
+              "frontageAccountsForBoundary": true,
+              "insideItsFace": true,
+              "clearOfRoadBands": true,
+              "dryLand": true
+            },
+            "minRoadBandClearanceM": 0,
+            "closestRoadId": 20,
+            "tracedBoundaryM": 325.52,
+            "accountedBoundaryM": 325.52,
+            "drySamples": 50,
+            "wetSamples": 0,
+            "shorelineSamples": 0
+          }
+        },
+        {
+          "blockId": "blk:p00b-city-1:99E796FE",
+          "buildableArea": 26562.773,
+          "facePolygonArea": 29966.385,
+          "holes": 0,
+          "sourceRoadIds": [
+            1,
+            7,
+            13,
+            14,
+            37,
+            38,
+            40,
+            41
+          ],
+          "frontage": [
+            {
+              "roadId": 1,
+              "lengthM": 113.191,
+              "order": 0,
+              "widthM": 12
+            },
+            {
+              "roadId": 7,
+              "lengthM": 111.528,
+              "order": 0,
+              "widthM": 12
+            },
+            {
+              "roadId": 13,
+              "lengthM": 115.713,
+              "order": 1,
+              "widthM": 8
+            },
+            {
+              "roadId": 14,
+              "lengthM": 73.954,
+              "order": 1,
+              "widthM": 8
+            },
+            {
+              "roadId": 37,
+              "lengthM": 111.512,
+              "order": 1,
+              "widthM": 8
+            },
+            {
+              "roadId": 38,
+              "lengthM": 117.082,
+              "order": 1,
+              "widthM": 8
+            },
+            {
+              "roadId": 40,
+              "lengthM": 66.822,
+              "order": 2,
+              "widthM": 8
+            },
+            {
+              "roadId": 41,
+              "lengthM": 1.183,
+              "order": 2,
+              "widthM": 8
+            }
+          ],
+          "waterBoundaryM": 0,
+          "sourceGrowthEvents": [
+            1,
+            7,
+            13,
+            14,
+            36,
+            37,
+            39,
+            40
+          ],
+          "createdAtStep": null,
+          "supersededAtStep": null,
+          "validation": {
+            "valid": true,
+            "checks": {
+              "simplePolygon": true,
+              "minimumArea": true,
+              "enclosedByRoadsAndWater": true,
+              "frontageOnRealRoads": true,
+              "frontageAccountsForBoundary": true,
+              "insideItsFace": true,
+              "clearOfRoadBands": true,
+              "dryLand": true
+            },
+            "minRoadBandClearanceM": -0.002,
+            "closestRoadId": 37,
+            "tracedBoundaryM": 710.986,
+            "accountedBoundaryM": 710.985,
+            "drySamples": 266,
+            "wetSamples": 0,
+            "shorelineSamples": 0
+          }
+        },
+        {
+          "blockId": "blk:p00b-city-1:8ACA3634",
+          "buildableArea": 2805.926,
+          "facePolygonArea": 3914.948,
+          "holes": 0,
+          "sourceRoadIds": [
+            4,
+            15,
+            16
+          ],
+          "frontage": [
+            {
+              "roadId": 4,
+              "lengthM": 100.57,
+              "order": 1,
+              "widthM": 8
+            },
+            {
+              "roadId": 15,
+              "lengthM": 77.815,
+              "order": 1,
+              "widthM": 8
+            },
+            {
+              "roadId": 16,
+              "lengthM": 71.492,
+              "order": 2,
+              "widthM": 8
+            }
+          ],
+          "waterBoundaryM": 0,
+          "sourceGrowthEvents": [
+            4,
+            15
+          ],
+          "createdAtStep": null,
+          "supersededAtStep": null,
+          "validation": {
+            "valid": true,
+            "checks": {
+              "simplePolygon": true,
+              "minimumArea": true,
+              "enclosedByRoadsAndWater": true,
+              "frontageOnRealRoads": true,
+              "frontageAccountsForBoundary": true,
+              "insideItsFace": true,
+              "clearOfRoadBands": true,
+              "dryLand": true
+            },
+            "minRoadBandClearanceM": -0.001,
+            "closestRoadId": 4,
+            "tracedBoundaryM": 249.877,
+            "accountedBoundaryM": 249.877,
+            "drySamples": 35,
+            "wetSamples": 0,
+            "shorelineSamples": 0
+          }
+        },
+        {
+          "blockId": "blk:p00b-city-1:5610BAFC",
+          "buildableArea": 8366.943,
+          "facePolygonArea": 10119.714,
+          "holes": 0,
+          "sourceRoadIds": [
+            5,
+            15,
+            39,
+            40
+          ],
+          "frontage": [
+            {
+              "roadId": 5,
+              "lengthM": 106.771,
+              "order": 1,
+              "widthM": 8
+            },
+            {
+              "roadId": 15,
+              "lengthM": 86.674,
+              "order": 1,
+              "widthM": 8
+            },
+            {
+              "roadId": 39,
+              "lengthM": 154.436,
+              "order": 1,
+              "widthM": 8
+            },
+            {
+              "roadId": 40,
+              "lengthM": 65.488,
+              "order": 2,
+              "widthM": 8
+            }
+          ],
+          "waterBoundaryM": 0,
+          "sourceGrowthEvents": [
+            5,
+            15,
+            38,
+            39
+          ],
+          "createdAtStep": null,
+          "supersededAtStep": null,
+          "validation": {
+            "valid": true,
+            "checks": {
+              "simplePolygon": true,
+              "minimumArea": true,
+              "enclosedByRoadsAndWater": true,
+              "frontageOnRealRoads": true,
+              "frontageAccountsForBoundary": true,
+              "insideItsFace": true,
+              "clearOfRoadBands": true,
+              "dryLand": true
+            },
+            "minRoadBandClearanceM": -0.001,
+            "closestRoadId": 5,
+            "tracedBoundaryM": 413.37,
+            "accountedBoundaryM": 413.369,
+            "drySamples": 85,
+            "wetSamples": 0,
+            "shorelineSamples": 0
+          }
+        },
+        {
+          "blockId": "blk:p00b-city-1:9370F093",
+          "buildableArea": 5337.732,
+          "facePolygonArea": 6765.753,
+          "holes": 0,
+          "sourceRoadIds": [
+            10,
+            28,
+            29
+          ],
+          "frontage": [
+            {
+              "roadId": 10,
+              "lengthM": 105.681,
+              "order": 2,
+              "widthM": 8
+            },
+            {
+              "roadId": 28,
+              "lengthM": 105.141,
+              "order": 3,
+              "widthM": 8
+            },
+            {
+              "roadId": 29,
+              "lengthM": 121.606,
+              "order": 3,
+              "widthM": 8
+            }
+          ],
+          "waterBoundaryM": 0,
+          "sourceGrowthEvents": [
+            10,
+            27,
+            28
+          ],
+          "createdAtStep": null,
+          "supersededAtStep": null,
+          "validation": {
+            "valid": true,
+            "checks": {
+              "simplePolygon": true,
+              "minimumArea": true,
+              "enclosedByRoadsAndWater": true,
+              "frontageOnRealRoads": true,
+              "frontageAccountsForBoundary": true,
+              "insideItsFace": true,
+              "clearOfRoadBands": true,
+              "dryLand": true
+            },
+            "minRoadBandClearanceM": 0,
+            "closestRoadId": 28,
+            "tracedBoundaryM": 332.428,
+            "accountedBoundaryM": 332.428,
+            "drySamples": 53,
+            "wetSamples": 0,
+            "shorelineSamples": 0
+          }
+        }
+      ],
+      "rejected": [],
+      "overlaps": 0,
+      "ledger": [
+        {
+          "step": 14,
+          "created": [
+            "blk:p00b-city-1:B27B6A6D"
+          ],
+          "superseded": [],
+          "by": {
+            "selected": "cand:14:front:14:tip:1",
+            "edgeIds": [
+              14
+            ],
+            "split": null
+          }
+        },
+        {
+          "step": 15,
+          "created": [
+            "blk:p00b-city-1:918DDD0B",
+            "blk:p00b-city-1:8ACA3634"
+          ],
+          "superseded": [
+            "blk:p00b-city-1:B27B6A6D"
+          ],
+          "by": {
+            "selected": "cand:15:front:4:side:2:T",
+            "edgeIds": [
+              16
+            ],
+            "split": {
+              "edgeId": 14,
+              "newEdgeId": 15,
+              "junctionNodeId": 15,
+              "atM": 77.43,
+              "junctionHeightM": 28.937,
+              "lengthBefore": 169.7,
+              "lengthsAfter": [
+                77.4,
+                92.3
+              ],
+              "existingPointsKept": true
+            }
+          }
+        },
+        {
+          "step": 19,
+          "created": [
+            "blk:p00b-city-1:175A113F"
+          ],
+          "superseded": [],
+          "by": {
+            "selected": "cand:19:front:16:side:5",
+            "edgeIds": [
+              20
+            ],
+            "split": null
+          }
+        },
+        {
+          "step": 28,
+          "created": [
+            "blk:p00b-city-1:9370F093"
+          ],
+          "superseded": [],
+          "by": {
+            "selected": "cand:28:front:10:side:3",
+            "edgeIds": [
+              29
+            ],
+            "split": null
+          }
+        },
+        {
+          "step": 38,
+          "created": [
+            "blk:p00b-city-1:E832CFB5"
+          ],
+          "superseded": [],
+          "by": {
+            "selected": "cand:38:front:35:tip:2",
+            "edgeIds": [
+              39
+            ],
+            "split": null
+          }
+        },
+        {
+          "step": 39,
+          "created": [
+            "blk:p00b-city-1:99E796FE",
+            "blk:p00b-city-1:5610BAFC"
+          ],
+          "superseded": [
+            "blk:p00b-city-1:E832CFB5"
+          ],
+          "by": {
+            "selected": "cand:39:front:15:arm:1",
+            "edgeIds": [
+              40
+            ],
+            "split": null
+          }
+        }
+      ],
+      "storageCellsSpanned": [
+        1,
+        3,
+        2,
+        1,
+        2,
+        1
+      ]
+    }
+  },
+  "waterFixture": {
+    "label": "square road loop around a lake of about 66000 m² (20 m search grid), 40 m margin",
+    "lake": {
+      "x0": 4460,
+      "x1": 4760,
+      "z0": -5260,
+      "z1": -4880,
+      "cells": 165,
+      "d": 1112.2050170719426
+    },
+    "blocks": [
+      {
+        "blockId": "blk:fixture-water-loop:CAE07197",
+        "buildableArea": 99775.656,
+        "facePolygonArea": 174800,
+        "holes": 1,
+        "sourceRoadIds": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "frontage": [
+          {
+            "roadId": 0,
+            "lengthM": 367.414,
+            "order": 0,
+            "widthM": 12
+          },
+          {
+            "roadId": 1,
+            "lengthM": 447.414,
+            "order": 0,
+            "widthM": 12
+          },
+          {
+            "roadId": 2,
+            "lengthM": 367.414,
+            "order": 0,
+            "widthM": 12
+          },
+          {
+            "roadId": 3,
+            "lengthM": 447.414,
+            "order": 0,
+            "widthM": 12
+          }
+        ],
+        "waterBoundaryM": 1560.349,
+        "sourceGrowthEvents": [
+          null
+        ],
+        "createdAtStep": null,
+        "supersededAtStep": null,
+        "validation": {
+          "valid": true,
+          "checks": {
+            "simplePolygon": true,
+            "minimumArea": true,
+            "enclosedByRoadsAndWater": true,
+            "frontageOnRealRoads": true,
+            "frontageAccountsForBoundary": true,
+            "insideItsFace": true,
+            "clearOfRoadBands": true,
+            "dryLand": true
+          },
+          "minRoadBandClearanceM": 0,
+          "closestRoadId": 0,
+          "tracedBoundaryM": 3190.022,
+          "accountedBoundaryM": 3190.005,
+          "drySamples": 1011,
+          "wetSamples": 0,
+          "shorelineSamples": 8
+        }
+      }
+    ],
+    "rejected": [
+      {
+        "faceId": "face:0-1-2-3",
+        "area": 1082.668,
+        "reason": "no street frontage"
+      }
+    ]
+  },
+  "matrix": [
+    {
+      "id": "6201-P0.1-B0.1",
+      "cycles": 5,
+      "faces": 5,
+      "blocks": 5,
+      "valid": 5,
+      "overlaps": 0,
+      "failed": []
+    },
+    {
+      "id": "6201-P0.1-B0.5",
+      "cycles": 10,
+      "faces": 10,
+      "blocks": 10,
+      "valid": 10,
+      "overlaps": 0,
+      "failed": []
+    },
+    {
+      "id": "6201-P0.1-B0.9",
+      "cycles": 7,
+      "faces": 7,
+      "blocks": 7,
+      "valid": 7,
+      "overlaps": 0,
+      "failed": []
+    },
+    {
+      "id": "6201-P0.5-B0.1",
+      "cycles": 1,
+      "faces": 1,
+      "blocks": 1,
+      "valid": 1,
+      "overlaps": 0,
+      "failed": []
+    },
+    {
+      "id": "6201-P0.5-B0.5",
+      "cycles": 10,
+      "faces": 10,
+      "blocks": 10,
+      "valid": 10,
+      "overlaps": 0,
+      "failed": []
+    },
+    {
+      "id": "6201-P0.5-B0.9",
+      "cycles": 12,
+      "faces": 12,
+      "blocks": 12,
+      "valid": 12,
+      "overlaps": 0,
+      "failed": []
+    },
+    {
+      "id": "6201-P0.9-B0.1",
+      "cycles": 0,
+      "faces": 0,
+      "blocks": 0,
+      "valid": 0,
+      "overlaps": 0,
+      "failed": []
+    },
+    {
+      "id": "6201-P0.9-B0.5",
+      "cycles": 12,
+      "faces": 12,
+      "blocks": 12,
+      "valid": 12,
+      "overlaps": 0,
+      "failed": []
+    },
+    {
+      "id": "6201-P0.9-B0.9",
+      "cycles": 11,
+      "faces": 11,
+      "blocks": 11,
+      "valid": 11,
+      "overlaps": 0,
+      "failed": []
+    },
+    {
+      "id": "6202-P0.1-B0.1",
+      "cycles": 0,
+      "faces": 0,
+      "blocks": 0,
+      "valid": 0,
+      "overlaps": 0,
+      "failed": []
+    },
+    {
+      "id": "6202-P0.1-B0.5",
+      "cycles": 8,
+      "faces": 8,
+      "blocks": 8,
+      "valid": 8,
+      "overlaps": 0,
+      "failed": []
+    },
+    {
+      "id": "6202-P0.1-B0.9",
+      "cycles": 11,
+      "faces": 11,
+      "blocks": 11,
+      "valid": 11,
+      "overlaps": 0,
+      "failed": []
+    },
+    {
+      "id": "6202-P0.5-B0.1",
+      "cycles": 0,
+      "faces": 0,
+      "blocks": 0,
+      "valid": 0,
+      "overlaps": 0,
+      "failed": []
+    },
+    {
+      "id": "6202-P0.5-B0.5",
+      "cycles": 10,
+      "faces": 10,
+      "blocks": 10,
+      "valid": 10,
+      "overlaps": 0,
+      "failed": []
+    },
+    {
+      "id": "6202-P0.5-B0.9",
+      "cycles": 6,
+      "faces": 6,
+      "blocks": 6,
+      "valid": 6,
+      "overlaps": 0,
+      "failed": []
+    },
+    {
+      "id": "6202-P0.9-B0.1",
+      "cycles": 0,
+      "faces": 0,
+      "blocks": 0,
+      "valid": 0,
+      "overlaps": 0,
+      "failed": []
+    },
+    {
+      "id": "6202-P0.9-B0.5",
+      "cycles": 8,
+      "faces": 8,
+      "blocks": 8,
+      "valid": 8,
+      "overlaps": 0,
+      "failed": []
+    },
+    {
+      "id": "6202-P0.9-B0.9",
+      "cycles": 9,
+      "faces": 9,
+      "blocks": 9,
+      "valid": 9,
+      "overlaps": 0,
+      "failed": []
+    },
+    {
+      "id": "6203-P0.1-B0.1",
+      "cycles": 1,
+      "faces": 1,
+      "blocks": 1,
+      "valid": 1,
+      "overlaps": 0,
+      "failed": []
+    },
+    {
+      "id": "6203-P0.1-B0.5",
+      "cycles": 11,
+      "faces": 11,
+      "blocks": 11,
+      "valid": 11,
+      "overlaps": 0,
+      "failed": []
+    },
+    {
+      "id": "6203-P0.1-B0.9",
+      "cycles": 7,
+      "faces": 7,
+      "blocks": 7,
+      "valid": 7,
+      "overlaps": 0,
+      "failed": []
+    },
+    {
+      "id": "6203-P0.5-B0.1",
+      "cycles": 0,
+      "faces": 0,
+      "blocks": 0,
+      "valid": 0,
+      "overlaps": 0,
+      "failed": []
+    },
+    {
+      "id": "6203-P0.5-B0.5",
+      "cycles": 13,
+      "faces": 13,
+      "blocks": 13,
+      "valid": 13,
+      "overlaps": 0,
+      "failed": []
+    },
+    {
+      "id": "6203-P0.5-B0.9",
+      "cycles": 12,
+      "faces": 12,
+      "blocks": 12,
+      "valid": 12,
+      "overlaps": 0,
+      "failed": []
+    },
+    {
+      "id": "6203-P0.9-B0.1",
+      "cycles": 2,
+      "faces": 2,
+      "blocks": 2,
+      "valid": 2,
+      "overlaps": 0,
+      "failed": []
+    },
+    {
+      "id": "6203-P0.9-B0.5",
+      "cycles": 10,
+      "faces": 10,
+      "blocks": 10,
+      "valid": 10,
+      "overlaps": 0,
+      "failed": []
+    },
+    {
+      "id": "6203-P0.9-B0.9",
+      "cycles": 9,
+      "faces": 9,
+      "blocks": 9,
+      "valid": 9,
+      "overlaps": 0,
+      "failed": []
+    }
+  ],
+  "screenshots": {
+    "p01-01a-seed6201-blocks.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/p01-01a-seed6201-blocks.png",
+      "caption": "seed 6201, P00b growth with junctions, 40 decisions; blocks coloured by the growth step that closed them (light = early, dark = late); roads at stored width"
+    },
+    "p01-01a-seed6202-blocks.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/p01-01a-seed6202-blocks.png",
+      "caption": "seed 6202, P00b growth with junctions, 40 decisions; blocks coloured by the growth step that closed them (light = early, dark = late); roads at stored width"
+    },
+    "p01-01a-seed6203-blocks.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/p01-01a-seed6203-blocks.png",
+      "caption": "seed 6203, P00b growth with junctions, 40 decisions; blocks coloured by the growth step that closed them (light = early, dark = late); roads at stored width"
+    },
+    "p01-01a-water-fixture.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/p01-01a-water-fixture.png",
+      "caption": "controlled geometry fixture: square road loop around a lake (seed 6202 terrain); the lake is a hole of the block"
+    },
+    "p01-01a-seed6202-timeline.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/p01-01a-seed6202-timeline.png",
+      "caption": "seed 6202 at growth step 20 (slider): only the blocks closed by then"
+    },
+    "p01-01a-block-inspector.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/p01-01a-block-inspector.png",
+      "caption": "seed 6202, final step: real click on block blk:p00b-city-1:DE40CF48"
+    }
+  }
+}

@@ -16,8 +16,9 @@ export class BuildingView {
     this.mesh = null;
   }
 
-  update(result) {
+  update(result, { progressive = false } = {}) {
     if (this.mesh) { this.mesh.geometry.dispose(); this.mesh.removeFromParent(); this.mesh = null; }
+    this.buildingEnds = null;
     if (!result.buildings.length) return;
     const maxHeight = Math.max(...result.buildings.map(building => building.height));
     const color = new THREE.Color();
@@ -37,6 +38,11 @@ export class BuildingView {
       return geometry;
     });
     const merged = mergeGeometries(geometries, false);
+    if (progressive) {
+      let vertices = 0;
+      this.buildingEnds = geometries.map(geometry => vertices += geometry.attributes.position.count);
+      merged.setDrawRange(0, 0);
+    }
     geometries.forEach(geometry => geometry.dispose());
     this.mesh = new THREE.Mesh(merged, this.material);
     this.mesh.name = `Buildings (${result.buildings.length})`;
@@ -44,4 +50,10 @@ export class BuildingView {
   }
 
   setVisible(value) { this.root.visible = value; }
+
+  reveal(fraction) {
+    if (!this.buildingEnds) return;
+    const count = Math.floor(fraction * this.buildingEnds.length);
+    this.mesh.geometry.setDrawRange(0, this.buildingEnds[count - 1] ?? 0);
+  }
 }

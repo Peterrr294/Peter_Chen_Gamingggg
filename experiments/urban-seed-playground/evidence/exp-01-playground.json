@@ -1,0 +1,318 @@
+{
+  "task": "EXP-01 Urban Seed Playground",
+  "testedAt": "2026-11-12T16:14:24.276Z",
+  "checks": [
+    {
+      "name": "fezOrganicCore: the same inputs reproduce the same output (signatures and road geometry)",
+      "pass": true,
+      "detail": "{\"network\":\"23ADE572\",\"blocks\":\"579939EE\",\"parcels\":\"00AD4F39\",\"buildings\":\"4D90B8EC\"}"
+    },
+    {
+      "name": "fezOrganicCore: moving the origin by (150, −110) m changes the real generated geometry, and not as a rigid move",
+      "pass": true,
+      "detail": "B roads on A moved by the same offset: 3 %; on A unmoved: 26 %; roads 2.1 → 2.08 km, parcels 304 → 282, buildings 239 → 234, mean height 7 → 6.6 m"
+    },
+    {
+      "name": "manhattanGrid: the same inputs reproduce the same output (signatures and road geometry)",
+      "pass": true,
+      "detail": "{\"network\":\"2DF13C07\",\"blocks\":\"A437C0EB\",\"parcels\":\"F45E3E11\",\"buildings\":\"C72036FD\"}"
+    },
+    {
+      "name": "manhattanGrid: moving the origin by (150, −110) m changes the real generated geometry, and not as a rigid move",
+      "pass": true,
+      "detail": "B roads on A moved by the same offset: 74 %; on A unmoved: 0 %; roads 3.25 → 3.58 km, parcels 355 → 349, buildings 332 → 324, mean height 83.4 → 77.5 m"
+    },
+    {
+      "name": "results respond to local terrain: suitability at the two origins differs and comes from the real fields",
+      "pass": true,
+      "detail": "centre {\"score\":0.398,\"buildableShare\":0.677,\"meanSlopeDeg\":7.5,\"waterShare\":0.056,\"slopeLimitDeg\":20,\"radiusM\":160}; moved {\"score\":0.802,\"buildableShare\":0.998,\"meanSlopeDeg\":3.9,\"waterShare\":0,\"slopeLimitDeg\":20,\"radiusM\":160}"
+    },
+    {
+      "name": "the page opens and generates the initial city in the worker",
+      "pass": true,
+      "detail": "first result after 2222 ms; origin {\"x\":0,\"z\":0}"
+    },
+    {
+      "name": "dragging the marker changes the origin coordinates",
+      "pass": true,
+      "detail": "{\"x\":0,\"z\":0} → mid-drag {\"x\":75,\"z\":-55} → {\"x\":150,\"z\":-110}"
+    },
+    {
+      "name": "suitability preview updates during the drag without regenerating (no new geometry until Apply)",
+      "pass": true,
+      "detail": "score 0.398 → 0.578 → 0.802; drag frames 24, mean 1.1 ms, max 2.7 ms"
+    },
+    {
+      "name": "Apply regenerates real geometry at the new origin (new signatures and metrics)",
+      "pass": true,
+      "detail": "1541 ms click to result (generators 1419 ms); roads 2.1 → 2.08 km, parcels 304 → 282, buildings 239 → 234"
+    },
+    {
+      "name": "the page result equals the Node generation for the same inputs (blocks, parcels, buildings signatures and all metrics; network signature excluded: known axisDeg rounding)",
+      "pass": true,
+      "detail": "network signature browser 0543079D / Node 738AD03B"
+    },
+    {
+      "name": "A / B comparison uses the two real results and is not a rigid move",
+      "pass": true,
+      "detail": "B roads on A moved by B − A: 3 %"
+    },
+    {
+      "name": "quick successive Applies: the newest request wins, older ones are queued or discarded",
+      "pass": true,
+      "detail": "shown origin {\"x\":-40,\"z\":160}; discarded 1"
+    },
+    {
+      "name": "Reset returns the origin to the start and reproduces the initial city exactly",
+      "pass": true,
+      "detail": "{\"network\":\"88ABB01C\",\"blocks\":\"579939EE\",\"parcels\":\"00AD4F39\",\"buildings\":\"4D90B8EC\"}"
+    },
+    {
+      "name": "Manhattan rules regenerate from the same origin (grid anchored at the origin); equal to Node (network signature excluded: known axisDeg rounding)",
+      "pass": true,
+      "detail": "3.25 km roads, 332 buildings, mean height 83.4 m; 2895 ms"
+    },
+    {
+      "name": "no long main-thread stall: drag frames stay short (generation runs in the worker)",
+      "pass": true,
+      "detail": "mean 1.1 ms, max 2.7 ms over 24 frames"
+    },
+    {
+      "name": "no browser errors",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "study": {
+    "worldSeed": 6202,
+    "cell": {
+      "gx": 0,
+      "gy": 0
+    },
+    "windowM": 512,
+    "window": {
+      "minX": -256,
+      "maxX": 256,
+      "minZ": -256,
+      "maxZ": 256,
+      "centre": {
+        "x": 0,
+        "z": 0
+      }
+    },
+    "version": "EXP-01 v1 · terrainOf continuous · NetworkGenerator 03.3 (growth grid anchor / entry start) · Blocks 04.1b · Parcels 04.2 · Buildings 05.1 (centre)"
+  },
+  "node": {
+    "fezOrganicCore": {
+      "A": {
+        "origin": {
+          "x": 0,
+          "z": 0
+        },
+        "metrics": {
+          "roadKm": 2.1,
+          "roadDensityKmPerKm2": 8,
+          "parcels": 304,
+          "buildings": 239,
+          "builtFootprintM2": 30213,
+          "meanHeightM": 7,
+          "buildableShare": 0.802,
+          "buildableM2": 210333,
+          "suitability": {
+            "score": 0.398,
+            "buildableShare": 0.677,
+            "meanSlopeDeg": 7.5,
+            "waterShare": 0.056,
+            "slopeLimitDeg": 20,
+            "radiusM": 160
+          }
+        },
+        "signatures": {
+          "network": "23ADE572",
+          "blocks": "579939EE",
+          "parcels": "00AD4F39",
+          "buildings": "4D90B8EC"
+        },
+        "ms": {
+          "setup": 6,
+          "network": 481,
+          "urban": 1193,
+          "total": 1680
+        }
+      },
+      "B": {
+        "origin": {
+          "x": 150,
+          "z": -110
+        },
+        "metrics": {
+          "roadKm": 2.08,
+          "roadDensityKmPerKm2": 7.9,
+          "parcels": 282,
+          "buildings": 234,
+          "builtFootprintM2": 30973,
+          "meanHeightM": 6.6,
+          "buildableShare": 0.802,
+          "buildableM2": 210333,
+          "suitability": {
+            "score": 0.802,
+            "buildableShare": 0.998,
+            "meanSlopeDeg": 3.9,
+            "waterShare": 0,
+            "slopeLimitDeg": 20,
+            "radiusM": 160
+          }
+        },
+        "signatures": {
+          "network": "738AD03B",
+          "blocks": "459906C8",
+          "parcels": "BD5207BB",
+          "buildings": "F5A20FF8"
+        },
+        "ms": {
+          "setup": 9,
+          "network": 408,
+          "urban": 1104,
+          "total": 1520
+        }
+      },
+      "reproducible": true,
+      "matchShifted": 0.029,
+      "matchUnshifted": 0.257
+    },
+    "manhattanGrid": {
+      "A": {
+        "origin": {
+          "x": 0,
+          "z": 0
+        },
+        "metrics": {
+          "roadKm": 3.25,
+          "roadDensityKmPerKm2": 12.4,
+          "parcels": 355,
+          "buildings": 332,
+          "builtFootprintM2": 92803,
+          "meanHeightM": 83.4,
+          "buildableShare": 0.802,
+          "buildableM2": 210333,
+          "suitability": {
+            "score": 0.158,
+            "buildableShare": 0.677,
+            "meanSlopeDeg": 7.5,
+            "waterShare": 0.056,
+            "slopeLimitDeg": 10,
+            "radiusM": 160
+          }
+        },
+        "signatures": {
+          "network": "2DF13C07",
+          "blocks": "A437C0EB",
+          "parcels": "F45E3E11",
+          "buildings": "C72036FD"
+        },
+        "ms": {
+          "setup": 148,
+          "network": 8,
+          "urban": 3118,
+          "total": 3274
+        }
+      },
+      "B": {
+        "origin": {
+          "x": 150,
+          "z": -110
+        },
+        "metrics": {
+          "roadKm": 3.58,
+          "roadDensityKmPerKm2": 13.6,
+          "parcels": 349,
+          "buildings": 324,
+          "builtFootprintM2": 93672,
+          "meanHeightM": 77.5,
+          "buildableShare": 0.802,
+          "buildableM2": 210333,
+          "suitability": {
+            "score": 0.607,
+            "buildableShare": 0.998,
+            "meanSlopeDeg": 3.9,
+            "waterShare": 0,
+            "slopeLimitDeg": 10,
+            "radiusM": 160
+          }
+        },
+        "signatures": {
+          "network": "8CC06AE3",
+          "blocks": "65D361A2",
+          "parcels": "00A8FB24",
+          "buildings": "5567308D"
+        },
+        "ms": {
+          "setup": 2,
+          "network": 105,
+          "urban": 2963,
+          "total": 3069
+        }
+      },
+      "reproducible": true,
+      "matchShifted": 0.742,
+      "matchUnshifted": 0
+    }
+  },
+  "screenshots": {
+    "exp-01-playground-before.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/exp-01-playground-before.png",
+      "caption": "EXP-01, world seed 6202, cell (0, 0); Fez rules, origin at the window centre (applied)"
+    },
+    "exp-01-playground-preview.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/exp-01-playground-preview.png",
+      "caption": "EXP-01, world seed 6202, cell (0, 0); origin dragged, preview before Apply (applied city still shown, suitability radius at the new origin)"
+    },
+    "exp-01-playground-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/exp-01-playground-after.png",
+      "caption": "EXP-01, world seed 6202, cell (0, 0); after Apply: the city regenerated from the moved origin"
+    },
+    "exp-01-playground-ab.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/exp-01-playground-ab.png",
+      "caption": "EXP-01, world seed 6202, cell (0, 0); A (orange) and B (blue) overlaid"
+    },
+    "exp-01-playground-manhattan.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/exp-01-playground-manhattan.png",
+      "caption": "EXP-01, world seed 6202, cell (0, 0); Manhattan rules, grid anchored at the origin"
+    }
+  },
+  "firstResultMs": 2222,
+  "applyClickToResultMs": 1541,
+  "timing": {
+    "lastApplyMs": 2895,
+    "applies": [
+      {
+        "dna": "fezOrganicCore",
+        "ms": 1526,
+        "workerMs": 1515
+      },
+      {
+        "dna": "fezOrganicCore",
+        "ms": 1427,
+        "workerMs": 1419
+      },
+      {
+        "dna": "fezOrganicCore",
+        "ms": 1538,
+        "workerMs": 1531
+      },
+      {
+        "dna": "fezOrganicCore",
+        "ms": 1485,
+        "workerMs": 1476
+      },
+      {
+        "dna": "manhattanGrid",
+        "ms": 2895,
+        "workerMs": 2875
+      }
+    ],
+    "dragFrames": 24,
+    "maxDragFrameMs": 2.7,
+    "meanDragFrameMs": 1.1
+  }
+}

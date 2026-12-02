@@ -1,0 +1,1121 @@
+{
+  "task": "GROWTH-01E verification",
+  "testedAt": "2026-11-18T15:34:18.593Z",
+  "node": "v24.20.0",
+  "checks": [
+    {
+      "id": "T1",
+      "what": "G01B network behaviour: under G01E the same regions grow with the same integrity results, and every road network equals G01C",
+      "pass": true,
+      "detail": {
+        "g01e": [
+          [
+            "c_-3_0",
+            "connected"
+          ],
+          [
+            "c_-2_0",
+            "acceptedWithGeographicIsolation"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "T2",
+      "what": "G01C parcel reservation: G01C alone still gives c004efb3; under G01E the frontier strips of c_-2_0 (not on a healed edge) stay reserve",
+      "pass": true,
+      "detail": {
+        "g01c": "c004efb3",
+        "frontierStrips": 4
+      }
+    },
+    {
+      "id": "T3",
+      "what": "G01D seam healing unchanged: G01D still gives 69da108c, and G01E gives the same world hash and the same seam signatures",
+      "pass": true,
+      "detail": {
+        "g01d": "69da108c",
+        "g01e": "69da108c"
+      }
+    },
+    {
+      "id": "T4",
+      "what": "cached / reduced versus full computation: G01D, G01E cold and G01E warm give identical world hashes, seam signatures and seam statuses in all four worlds (seeds 6202 ×2, 1009, 4242); the block-restricted parcel run equals the full run on the selected blocks (complete objects)",
+      "pass": true,
+      "detail": {
+        "worlds": [
+          [
+            6202,
+            "east+south+north",
+            {
+              "g01d": "7d60df5b",
+              "g01eCold": "7d60df5b",
+              "g01eWarm": "7d60df5b"
+            },
+            true,
+            true
+          ],
+          [
+            6202,
+            "diagonal",
+            {
+              "g01d": "d0bbc2e6",
+              "g01eCold": "d0bbc2e6",
+              "g01eWarm": "d0bbc2e6"
+            },
+            true,
+            true
+          ],
+          [
+            1009,
+            "east+south+diagonal",
+            {
+              "g01d": "43c5a52b",
+              "g01eCold": "43c5a52b",
+              "g01eWarm": "43c5a52b"
+            },
+            true,
+            true
+          ],
+          [
+            4242,
+            "east+south+diagonal",
+            {
+              "g01d": "f89582b2",
+              "g01eCold": "f89582b2",
+              "g01eWarm": "f89582b2"
+            },
+            true,
+            true
+          ]
+        ],
+        "parcelSubsets": [
+          [
+            "c_-4_0",
+            28,
+            true
+          ],
+          [
+            "c_-3_0",
+            47,
+            true
+          ],
+          [
+            "c_-2_0",
+            35,
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "id": "T5",
+      "what": "cold and warm performance recorded separately: G01E cold seam time is at most half of G01D in every world; every warm seam is a plan-cache hit; seed 6202 east seam overhead (cold) is reported against the 5 s aspiration",
+      "pass": true,
+      "detail": {
+        "seamMs": [
+          [
+            6202,
+            {
+              "g01d": 62834,
+              "g01eCold": 10920,
+              "g01eWarm": 0
+            }
+          ],
+          [
+            6202,
+            {
+              "g01d": 38280,
+              "g01eCold": 8059,
+              "g01eWarm": 0
+            }
+          ],
+          [
+            1009,
+            {
+              "g01d": 74121,
+              "g01eCold": 10718,
+              "g01eWarm": 0
+            }
+          ],
+          [
+            4242,
+            {
+              "g01d": 28242,
+              "g01eCold": 2485,
+              "g01eWarm": 0
+            }
+          ]
+        ],
+        "eastSeamColdMs": 5885,
+        "eventMs": {
+          "g01c": 11484,
+          "g01d": 28494,
+          "g01eCold": 15286
+        }
+      }
+    },
+    {
+      "id": "T6",
+      "what": "seam healing followed by building-only regeneration: the seam-owned block is regenerated (reproduction-first check passed), every changed or added building lies inside the field, and the change is recorded with provenance (event, owner, rule, changed parcel ids)",
+      "pass": true,
+      "detail": {
+        "owners": [
+          [
+            "c_-2_0",
+            "region",
+            "not supported",
+            "growth region: building rule comes from the Local DNA trait field inside WorldContext (not exported)",
+            null,
+            null
+          ],
+          [
+            "seam:c_-3_0|c_-2_0",
+            "seam",
+            "regenerated",
+            null,
+            {
+              "unchanged": 186,
+              "changed": {
+                "n": 102,
+                "inField": 102
+              },
+              "added": {
+                "n": 1,
+                "inField": 1
+              },
+              "removed": {
+                "n": 0,
+                "inField": 0
+              }
+            },
+            {
+              "before": 954839,
+              "after": 1038654
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "T7",
+      "what": "roads and parcel geometry exactly preserved during building-only regeneration: every road centreline and every region and seam parcel (id and polygon) is identical before and after",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "id": "T8",
+      "what": "stable unaffected objects: every building not listed in the provenance keeps its id, footprint and height; the region-owned lots of the growth regions are reported \"not supported\" and left unchanged",
+      "pass": true,
+      "detail": {
+        "unaffectedChecked": 4046,
+        "moved": 0,
+        "regionOwners": [
+          [
+            "c_-2_0",
+            "not supported"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "T9",
+      "what": "atomic transactions: a seam that fails validation is refused with no change; an exception inside a building-only event that had already regenerated the origin restores the exact state before the event (no override left, same hash, nothing stacked)",
+      "pass": true,
+      "detail": {
+        "failed": [
+          [
+            "c_-3_0|c_-2_0",
+            "refused"
+          ],
+          [
+            "c_-4_0|c_-3_0",
+            "refused"
+          ]
+        ],
+        "threw": true,
+        "hash": [
+          "69da108c",
+          "69da108c"
+        ],
+        "overrides": []
+      }
+    },
+    {
+      "id": "T10",
+      "what": "growth → seam healing → building regeneration → undo → replay: undo restores the exact prior state (hash and every building); replaying the history reproduces the regenerated state exactly",
+      "pass": true,
+      "detail": {
+        "undo": "69da108c",
+        "before": "69da108c",
+        "replay": "c1987415",
+        "regenerated": "c1987415"
+      }
+    },
+    {
+      "id": "T11",
+      "what": "save and reload: seed + policies + events saved as JSON and reloaded by replay give the same hash, seams and overrides",
+      "pass": true,
+      "detail": {
+        "reload": "c1987415"
+      }
+    },
+    {
+      "id": "T6b",
+      "what": "reverse order (building regeneration of the origin → growth east → seam healing): the seam touching the regenerated origin is refused explicitly, the earlier regeneration is preserved unchanged, and the other seam heals",
+      "pass": true,
+      "detail": {
+        "seams": [
+          [
+            "c_-3_0|c_-2_0",
+            "healed",
+            null
+          ],
+          [
+            "c_-4_0|c_-3_0",
+            "refused",
+            "a region has intensified buildings: healing would discard them"
+          ]
+        ],
+        "originOverrideKept": true
+      }
+    },
+    {
+      "id": "T6c",
+      "what": "a region with healed seams composes with building-only regeneration: the origin c_-4_0 regenerates its visible lots (reproduced exactly first) without recreating any fragment building a seam replaced; every owner the field reaches (here also the seam block on c_-4_0 | c_-3_0) changes only inside the field; no footprint is shown twice",
+      "pass": true,
+      "detail": {
+        "owners": [
+          [
+            "c_-4_0",
+            "region",
+            {
+              "unchanged": 854,
+              "changed": {
+                "n": 255,
+                "inField": 255
+              },
+              "added": {
+                "n": 3,
+                "inField": 3
+              },
+              "removed": {
+                "n": 2,
+                "inField": 2
+              }
+            }
+          ],
+          [
+            "seam:c_-4_0|c_-3_0",
+            "seam",
+            {
+              "unchanged": 189,
+              "changed": {
+                "n": 69,
+                "inField": 69
+              },
+              "added": {
+                "n": 1,
+                "inField": 1
+              },
+              "removed": {
+                "n": 0,
+                "inField": 0
+              }
+            }
+          ]
+        ],
+        "recreatedFragmentBuildings": 0,
+        "duplicateFootprints": 0
+      }
+    },
+    {
+      "id": "T12",
+      "what": "additional seeds 1009 and 4242: G01E equals G01D (hash, seam signatures, statuses), cold and warm",
+      "pass": true,
+      "detail": [
+        [
+          1009,
+          {
+            "g01d": "43c5a52b",
+            "g01eCold": "43c5a52b",
+            "g01eWarm": "43c5a52b"
+          },
+          true
+        ],
+        [
+          4242,
+          {
+            "g01d": "f89582b2",
+            "g01eCold": "f89582b2",
+            "g01eWarm": "f89582b2"
+          },
+          true
+        ]
+      ]
+    },
+    {
+      "id": "T13",
+      "what": "unsupported mixed-DNA seam handled safely: seed 4242 c_-3_2 | c_-3_3 (Local DNA Manhattan 0.87 / Venice 0.13) is refused under G01E with the Local DNA reason, as under G01D",
+      "pass": true,
+      "detail": [
+        "c_-3_2|c_-3_3",
+        "refused",
+        "reproduction gate: parcels and buildings of c_-3_3 need a rule that is not public (Local DNA {\"manhattan\":0.8672,\"venice\":0.1328})"
+      ]
+    },
+    {
+      "id": "T14",
+      "what": "protected legacy behaviour: the default-policy battery (G01 worlds for seeds 6202 and 1009, HYBRID study network, five GROWTH-01 drags) is identical to the pre-GROWTH-01B baseline",
+      "pass": true,
+      "detail": {
+        "east": "e6d2869a",
+        "north": "71826a8f",
+        "south": "75dcceaa",
+        "west": "53a1fe4b",
+        "diagonal": "280531d6"
+      }
+    },
+    {
+      "id": "T4b",
+      "what": "G01E seams pass every GROWTH-01D geometric check (approved area, frontage, overlaps, shoreline, roads, fragments)",
+      "pass": true,
+      "detail": [
+        [
+          "seam:c_-3_0|c_-2_0",
+          true
+        ],
+        [
+          "seam:c_-4_0|c_-3_0",
+          true
+        ]
+      ]
+    },
+    {
+      "id": "B1",
+      "what": "responsiveness and page = Node: the page uses G01E, reaches the Node hash after growth (69da108c) and after the building-only drag (c1987415); interaction feedback (preview) stays well under one frame; main-thread frame gaps ≤ 100 ms and no long task while the worker computes; first region, seam stage and settlement are reported separately",
+      "pass": true,
+      "detail": {
+        "previewMsMax": 0.3,
+        "event": {
+          "id": "g01-001",
+          "kind": "grow",
+          "releaseToFirstRegionMs": 4370,
+          "releaseToSeamStageMs": 10346,
+          "seamMs": 4370,
+          "releaseToSettledMs": 14977,
+          "workerMs": 14715,
+          "changed": true
+        },
+        "frames": 1851,
+        "maxFrameGapMs": 38,
+        "longTasks": 0,
+        "production": {
+          "id": "g01-001",
+          "kind": "grow",
+          "releaseToFirstRegionMs": 4892,
+          "releaseToSeamStageMs": 11639,
+          "seamMs": 3981,
+          "releaseToSettledMs": 15910,
+          "workerMs": 15620,
+          "changed": true
+        }
+      }
+    },
+    {
+      "id": "T15",
+      "what": "production build: the built page uses G01E and reaches the Node hash",
+      "pass": true,
+      "detail": {
+        "hash": "69da108c",
+        "event": {
+          "id": "g01-001",
+          "kind": "grow",
+          "releaseToFirstRegionMs": 4892,
+          "releaseToSeamStageMs": 11639,
+          "seamMs": 3981,
+          "releaseToSettledMs": 15910,
+          "workerMs": 15620,
+          "changed": true
+        }
+      }
+    },
+    {
+      "id": "B2",
+      "what": "no page errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "screenshots": {
+    "growth-01e-a-seam-before-regeneration.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-01e-a-seam-before-regeneration.png",
+      "caption": "GROWTH-01E · seed 6202 · G01B + G01E · ?debug=seams · after the east drag: completed seam blocks (green) across x = -2560, as committed"
+    },
+    "growth-01e-b-seam-after-regeneration.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-01e-b-seam-after-regeneration.png",
+      "caption": "GROWTH-01E · same view after a building-only drag (-2620,-80)→(-2500,-80): seam-owned buildings regenerated at higher density; roads, block outlines and lots unchanged"
+    },
+    "growth-01e-c-regeneration-context.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-01e-c-regeneration-context.png",
+      "caption": "GROWTH-01E · wider view: only the seam-owned block buildings inside the field changed"
+    }
+  },
+  "performance": {
+    "verifierEast": {
+      "g01cMs": 11484,
+      "g01dMs": 28494,
+      "g01eColdMs": 15286
+    },
+    "evidence": [
+      {
+        "seed": 6202,
+        "drags": [
+          "east",
+          "south",
+          "north"
+        ],
+        "seamMs": {
+          "g01d": 62834,
+          "g01eCold": 10920,
+          "g01eWarm": 0
+        },
+        "eventMs": {
+          "g01d": [
+            36589,
+            32505,
+            35926
+          ],
+          "g01eCold": [
+            23479,
+            20082,
+            18032
+          ],
+          "g01eWarm": [
+            18776,
+            16200,
+            15612
+          ]
+        },
+        "warmHits": "6/6"
+      },
+      {
+        "seed": 6202,
+        "drags": [
+          "diagonal"
+        ],
+        "seamMs": {
+          "g01d": 38280,
+          "g01eCold": 8059,
+          "g01eWarm": 0
+        },
+        "eventMs": {
+          "g01d": [
+            62585
+          ],
+          "g01eCold": [
+            32419
+          ],
+          "g01eWarm": [
+            23771
+          ]
+        },
+        "warmHits": "4/4"
+      },
+      {
+        "seed": 1009,
+        "drags": [
+          "east",
+          "south",
+          "diagonal"
+        ],
+        "seamMs": {
+          "g01d": 74121,
+          "g01eCold": 10718,
+          "g01eWarm": 0
+        },
+        "eventMs": {
+          "g01d": [
+            43069,
+            15765,
+            57237
+          ],
+          "g01eCold": [
+            20544,
+            7082,
+            23221
+          ],
+          "g01eWarm": [
+            16698,
+            6154,
+            17700
+          ]
+        },
+        "warmHits": "8/8"
+      },
+      {
+        "seed": 4242,
+        "drags": [
+          "east",
+          "south",
+          "diagonal"
+        ],
+        "seamMs": {
+          "g01d": 28242,
+          "g01eCold": 2485,
+          "g01eWarm": 0
+        },
+        "eventMs": {
+          "g01d": [
+            30174,
+            23867,
+            14438
+          ],
+          "g01eCold": [
+            16327,
+            14383,
+            11491
+          ],
+          "g01eWarm": [
+            14219,
+            13709,
+            11306
+          ]
+        },
+        "warmHits": "4/4"
+      }
+    ],
+    "memory": [
+      {
+        "label": "start",
+        "heapMB": 10,
+        "cache": {
+          "plans": 0,
+          "gates": 0
+        }
+      },
+      {
+        "label": "after seed 6202 east,south,north",
+        "heapMB": 19,
+        "cache": {
+          "plans": 6,
+          "gates": 12
+        }
+      },
+      {
+        "label": "after seed 6202 diagonal",
+        "heapMB": 18,
+        "cache": {
+          "plans": 4,
+          "gates": 8
+        }
+      },
+      {
+        "label": "after seed 1009 east,south,diagonal",
+        "heapMB": 20,
+        "cache": {
+          "plans": 8,
+          "gates": 14
+        }
+      },
+      {
+        "label": "after seed 4242 east,south,diagonal",
+        "heapMB": 16,
+        "cache": {
+          "plans": 4,
+          "gates": 4
+        }
+      }
+    ]
+  },
+  "regeneration": {
+    "hashBefore": "69da108c",
+    "hashAfter": "c1987415",
+    "seam": {
+      "changes": {
+        "unchanged": 186,
+        "changed": {
+          "n": 102,
+          "inField": 102
+        },
+        "added": {
+          "n": 1,
+          "inField": 1
+        },
+        "removed": {
+          "n": 0,
+          "inField": 0
+        }
+      },
+      "floorAreaM2": {
+        "before": 954839,
+        "after": 1038654
+      },
+      "floors": {
+        "before": 3031,
+        "after": 3182
+      },
+      "ms": 315
+    }
+  },
+  "capacity": {
+    "seamHealing": [
+      {
+        "seed": 6202,
+        "edge": "c_-3_0|c_-2_0",
+        "parcelAreaM2": [
+          119378.3,
+          124109.1
+        ],
+        "parcels": [
+          305,
+          317
+        ],
+        "buildings": [
+          274,
+          288
+        ],
+        "floorAreaM2": [
+          873396,
+          954839
+        ],
+        "reserveStripAreaBeforeM2": 3830
+      },
+      {
+        "seed": 6202,
+        "edge": "c_-4_0|c_-3_0",
+        "parcelAreaM2": [
+          113804.9,
+          113716.3
+        ],
+        "parcels": [
+          303,
+          281
+        ],
+        "buildings": [
+          273,
+          258
+        ],
+        "floorAreaM2": [
+          1135043,
+          1058257
+        ],
+        "reserveStripAreaBeforeM2": 0
+      },
+      {
+        "seed": 6202,
+        "edge": "c_-4_0|c_-4_1",
+        "parcelAreaM2": [
+          21583.1,
+          34543.3
+        ],
+        "parcels": [
+          73,
+          87
+        ],
+        "buildings": [
+          68,
+          82
+        ],
+        "floorAreaM2": [
+          200575,
+          291046
+        ],
+        "reserveStripAreaBeforeM2": 0
+      },
+      {
+        "seed": 6202,
+        "edge": "c_-4_1|c_-4_2",
+        "parcelAreaM2": [
+          7081.4,
+          10305.3
+        ],
+        "parcels": [
+          19,
+          28
+        ],
+        "buildings": [
+          16,
+          25
+        ],
+        "floorAreaM2": [
+          48991,
+          79008
+        ],
+        "reserveStripAreaBeforeM2": 0
+      },
+      {
+        "seed": 6202,
+        "edge": "c_-4_-1|c_-4_0",
+        "parcelAreaM2": [
+          38590.2,
+          39026.4
+        ],
+        "parcels": [
+          107,
+          103
+        ],
+        "buildings": [
+          98,
+          93
+        ],
+        "floorAreaM2": [
+          413865,
+          371924
+        ],
+        "reserveStripAreaBeforeM2": 0
+      },
+      {
+        "seed": 6202,
+        "edge": "c_-4_-2|c_-4_-1",
+        "parcelAreaM2": [
+          37889.3,
+          39684.7
+        ],
+        "parcels": [
+          110,
+          102
+        ],
+        "buildings": [
+          101,
+          95
+        ],
+        "floorAreaM2": [
+          292773,
+          276365
+        ],
+        "reserveStripAreaBeforeM2": 0
+      },
+      {
+        "seed": 6202,
+        "edge": "c_-3_0|c_-3_1",
+        "parcelAreaM2": [
+          40333.2,
+          41491.4
+        ],
+        "parcels": [
+          114,
+          106
+        ],
+        "buildings": [
+          102,
+          100
+        ],
+        "floorAreaM2": [
+          309755,
+          293497
+        ],
+        "reserveStripAreaBeforeM2": 0
+      },
+      {
+        "seed": 6202,
+        "edge": "c_-4_0|c_-3_0",
+        "parcelAreaM2": [
+          113804.9,
+          113716.3
+        ],
+        "parcels": [
+          303,
+          281
+        ],
+        "buildings": [
+          273,
+          258
+        ],
+        "floorAreaM2": [
+          1135043,
+          1058257
+        ],
+        "reserveStripAreaBeforeM2": 0
+      },
+      {
+        "seed": 6202,
+        "edge": "c_-4_0|c_-4_1",
+        "parcelAreaM2": [
+          21583.1,
+          34543.3
+        ],
+        "parcels": [
+          73,
+          87
+        ],
+        "buildings": [
+          68,
+          82
+        ],
+        "floorAreaM2": [
+          200575,
+          291046
+        ],
+        "reserveStripAreaBeforeM2": 0
+      },
+      {
+        "seed": 6202,
+        "edge": "c_-4_1|c_-3_1",
+        "parcelAreaM2": [
+          104438.7,
+          106911.8
+        ],
+        "parcels": [
+          280,
+          261
+        ],
+        "buildings": [
+          257,
+          232
+        ],
+        "floorAreaM2": [
+          792387,
+          689905
+        ],
+        "reserveStripAreaBeforeM2": 0
+      },
+      {
+        "seed": 1009,
+        "edge": "c_0_-1|c_1_-1",
+        "parcelAreaM2": [
+          25050.2,
+          39511.9
+        ],
+        "parcels": [
+          63,
+          98
+        ],
+        "buildings": [
+          61,
+          88
+        ],
+        "floorAreaM2": [
+          286338,
+          387016
+        ],
+        "reserveStripAreaBeforeM2": 8122
+      },
+      {
+        "seed": 1009,
+        "edge": "c_1_-1|c_2_-1",
+        "parcelAreaM2": [
+          41135.7,
+          41728.1
+        ],
+        "parcels": [
+          112,
+          104
+        ],
+        "buildings": [
+          104,
+          99
+        ],
+        "floorAreaM2": [
+          320681,
+          292275
+        ],
+        "reserveStripAreaBeforeM2": 0
+      },
+      {
+        "seed": 1009,
+        "edge": "c_0_-1|c_0_0",
+        "parcelAreaM2": [
+          124870.6,
+          125126.2
+        ],
+        "parcels": [
+          336,
+          312
+        ],
+        "buildings": [
+          313,
+          292
+        ],
+        "floorAreaM2": [
+          1703096,
+          1648111
+        ],
+        "reserveStripAreaBeforeM2": 0
+      },
+      {
+        "seed": 1009,
+        "edge": "c_0_0|c_1_0",
+        "parcelAreaM2": [
+          22983.9,
+          37752.9
+        ],
+        "parcels": [
+          57,
+          93
+        ],
+        "buildings": [
+          55,
+          86
+        ],
+        "floorAreaM2": [
+          194115,
+          288189
+        ],
+        "reserveStripAreaBeforeM2": 8257.5
+      },
+      {
+        "seed": 1009,
+        "edge": "c_1_-1|c_1_0",
+        "parcelAreaM2": [
+          124863.1,
+          125120.3
+        ],
+        "parcels": [
+          336,
+          312
+        ],
+        "buildings": [
+          308,
+          277
+        ],
+        "floorAreaM2": [
+          983560,
+          905347
+        ],
+        "reserveStripAreaBeforeM2": 0
+      },
+      {
+        "seed": 1009,
+        "edge": "c_1_0|c_2_0",
+        "parcelAreaM2": [
+          35384.8,
+          36202.8
+        ],
+        "parcels": [
+          87,
+          83
+        ],
+        "buildings": [
+          82,
+          78
+        ],
+        "floorAreaM2": [
+          252230,
+          245466
+        ],
+        "reserveStripAreaBeforeM2": 0
+      },
+      {
+        "seed": 1009,
+        "edge": "c_2_-1|c_2_0",
+        "parcelAreaM2": [
+          39531.3,
+          39582.4
+        ],
+        "parcels": [
+          102,
+          97
+        ],
+        "buildings": [
+          98,
+          93
+        ],
+        "floorAreaM2": [
+          296994,
+          275550
+        ],
+        "reserveStripAreaBeforeM2": 0
+      },
+      {
+        "seed": 4242,
+        "edge": "c_-4_2|c_-3_2",
+        "parcelAreaM2": [
+          6230.9,
+          10801.1
+        ],
+        "parcels": [
+          14,
+          25
+        ],
+        "buildings": [
+          14,
+          22
+        ],
+        "floorAreaM2": [
+          45576,
+          65002
+        ],
+        "reserveStripAreaBeforeM2": 0
+      },
+      {
+        "seed": 4242,
+        "edge": "c_-5_2|c_-4_2",
+        "parcelAreaM2": [
+          45881.9,
+          50352.8
+        ],
+        "parcels": [
+          136,
+          128
+        ],
+        "buildings": [
+          127,
+          115
+        ],
+        "floorAreaM2": [
+          401265,
+          349445
+        ],
+        "reserveStripAreaBeforeM2": 0
+      }
+    ],
+    "regeneration": {
+      "hashBefore": "69da108c",
+      "hashAfter": "c1987415",
+      "seam": {
+        "changes": {
+          "unchanged": 186,
+          "changed": {
+            "n": 102,
+            "inField": 102
+          },
+          "added": {
+            "n": 1,
+            "inField": 1
+          },
+          "removed": {
+            "n": 0,
+            "inField": 0
+          }
+        },
+        "floorAreaM2": {
+          "before": 954839,
+          "after": 1038654
+        },
+        "floors": {
+          "before": 3031,
+          "after": 3182
+        },
+        "ms": 315
+      }
+    },
+    "outsideChanges": 0
+  },
+  "responsiveness": {
+    "previewMsMax": 0.3,
+    "event": {
+      "id": "g01-001",
+      "kind": "grow",
+      "releaseToFirstRegionMs": 4370,
+      "releaseToSeamStageMs": 10346,
+      "seamMs": 4370,
+      "releaseToSettledMs": 14977,
+      "workerMs": 14715,
+      "changed": true
+    },
+    "frames": 1851,
+    "maxFrameGapMs": 38,
+    "longTasks": 0,
+    "production": {
+      "id": "g01-001",
+      "kind": "grow",
+      "releaseToFirstRegionMs": 4892,
+      "releaseToSeamStageMs": 11639,
+      "seamMs": 3981,
+      "releaseToSettledMs": 15910,
+      "workerMs": 15620,
+      "changed": true
+    }
+  }
+}

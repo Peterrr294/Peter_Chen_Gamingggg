@@ -1,0 +1,1047 @@
+{
+  "task": "HYBRID-08 Spatial Land Use",
+  "testedAt": "2026-11-16T03:26:29.873Z",
+  "checks": [
+    {
+      "name": "N1 · no land use = the earlier cities exactly: HYBRID-05.1 scenario A and HYBRID-07 experiment C unchanged; an empty override list is the same input; land use does not enter earlier draft keys",
+      "pass": true,
+      "detail": "{\"P0\":{\"network\":\"F3FF553F\",\"blocks\":\"94D36D77\",\"parcels\":\"1A5A6F4D\",\"buildings\":\"77825712\"},\"A\":{\"network\":\"F3FF553F\",\"blocks\":\"94D36D77\",\"parcels\":\"1A5A6F4D\",\"buildings\":\"DA8F41FA\"}}"
+    },
+    {
+      "name": "N2 · roads, canals, water, bridges, blocks AND lots identical to A in B and C (programs act on buildings only); every city valid (no building in water or on a road, no invalid lot); open spaces are the selected lots themselves",
+      "pass": true,
+      "detail": "{\"buildings\":[\"DA8F41FA\",\"9C4C7141\",\"818CA52D\"],\"parcels\":[\"1A5A6F4D\",\"1A5A6F4D\",\"1A5A6F4D\"]}"
+    },
+    {
+      "name": "N3 · B Residential (south bank): every lot whose footprint is feasible is built (no random vacancy): more built lots than A, and every lot built in A keeps its building with the same footprint",
+      "pass": true,
+      "detail": "{\"A\":{\"lots\":8,\"lotAreaM2\":1244,\"landAreaByProgramM2\":{\"procedural\":1244,\"R\":0,\"M\":0,\"W\":0},\"buildings\":6,\"builtLots\":6,\"footprintM2\":811,\"siteCoverage\":0.652,\"unbuiltM2\":432,\"floorAreaM2\":15847,\"far\":12.74,\"commons\":{\"spaces\":0,\"areaM2\":0,\"waterEdgeM\":0,\"connected\":0,\"connectedAreaM2\":0},\"mixedUse\":{\"buildings\":0,\"activeFrontageM\":0,\"lotFrontageM\":0}},\"B\":{\"lots\":8,\"lotAreaM2\":1244,\"landAreaByProgramM2\":{\"procedural\":0,\"R\":1244,\"M\":0,\"W\":0},\"buildings\":8,\"builtLots\":8,\"footprintM2\":1069,\"siteCoverage\":0.86,\"unbuiltM2\":175,\"floorAreaM2\":20865,\"far\":16.78,\"commons\":{\"spaces\":0,\"areaM2\":0,\"waterEdgeM\":0,\"connected\":0,\"connectedAreaM2\":0},\"mixedUse\":{\"buildings\":0,\"activeFrontageM\":0,\"lotFrontageM\":0}}}"
+    },
+    {
+      "name": "N4 · B Mixed Use (north bank): every lot built, footprints at least as wide as in A (side setback 0.15 m instead of 0.4 m), and each building has a measured active frontage on its land-road frontage line; all applied (no conflict)",
+      "pass": true,
+      "detail": "{\"A\":{\"lots\":8,\"lotAreaM2\":967,\"landAreaByProgramM2\":{\"procedural\":966,\"R\":0,\"M\":0,\"W\":0},\"buildings\":6,\"builtLots\":6,\"footprintM2\":560,\"siteCoverage\":0.58,\"unbuiltM2\":406,\"floorAreaM2\":11242,\"far\":11.63,\"commons\":{\"spaces\":0,\"areaM2\":0,\"waterEdgeM\":0,\"connected\":0,\"connectedAreaM2\":0},\"mixedUse\":{\"buildings\":0,\"activeFrontageM\":0,\"lotFrontageM\":0}},\"B\":{\"lots\":8,\"lotAreaM2\":967,\"landAreaByProgramM2\":{\"procedural\":0,\"R\":0,\"M\":966,\"W\":0},\"buildings\":8,\"builtLots\":8,\"footprintM2\":901,\"siteCoverage\":0.932,\"unbuiltM2\":65,\"floorAreaM2\":17159,\"far\":17.75,\"commons\":{\"spaces\":0,\"areaM2\":0,\"waterEdgeM\":0,\"connected\":0,\"connectedAreaM2\":0},\"mixedUse\":{\"buildings\":8,\"activeFrontageM\":56.9,\"lotFrontageM\":81.4}},\"mixed\":[{\"lot\":\"BA466_301-P1ecroeh17o6m1o\",\"activeFrontageM\":5.9,\"lotFrontageM\":7.7,\"share\":0.767},{\"lot\":\"BA466_301-P17xgmrn1c2muhu\",\"activeFrontageM\":7.7,\"lotFrontageM\":11.1,\"share\":0.692},{\"lot\":\"BA466_301-P1ajam4b15xz4zi\",\"activeFrontageM\":4.8,\"lotFrontageM\":10.6,\"share\":0.458},{\"lot\":\"BA466_301-P1mkwiv00iz9nj1\",\"activeFrontageM\":5.5,\"lotFrontageM\":7.5,\"share\":0.734},{\"lot\":\"BA466_301-P1pbfw1i0iie723\",\"activeFrontageM\":3.9,\"lotFrontageM\":7.4,\"share\":0.524},{\"lot\":\"BA466_301-P17c19d61rv4lo7\",\"activeFrontageM\":8.3,\"lotFrontageM\":10.8,\"share\":0.77},{\"lot\":\"BA466_301-P1n3cacv1qrhvo6\",\"activeFrontageM\":2.5,\"lotFrontageM\":8.3,\"share\":0.299},{\"lot\":\"BA466_301-P1kqsszh1dpb6rc\",\"activeFrontageM\":18.3,\"lotFrontageM\":18,\"share\":1}]}"
+    },
+    {
+      "name": "N5 · C Waterfront Commons: no building on the 16 lots, 16 open spaces = the lots (area = lot area), all with a water edge and connected to the main land network; realised FAR 0 although the density target there is > 0 (reported, not hidden)",
+      "pass": true,
+      "detail": "{\"C\":{\"lots\":16,\"lotAreaM2\":2210,\"landAreaByProgramM2\":{\"procedural\":0,\"R\":0,\"M\":0,\"W\":2210},\"buildings\":0,\"builtLots\":0,\"footprintM2\":0,\"siteCoverage\":0,\"unbuiltM2\":2210,\"floorAreaM2\":0,\"far\":0,\"commons\":{\"spaces\":16,\"areaM2\":2210,\"waterEdgeM\":190.6,\"connected\":16,\"connectedAreaM2\":2210},\"mixedUse\":{\"buildings\":0,\"activeFrontageM\":0,\"lotFrontageM\":0}},\"densityTarget\":{\"min\":0.05,\"max\":0.3}}"
+    },
+    {
+      "name": "N6 · locality and identity: B and C change buildings only on the selected lots (0 changes, incl. heights, anywhere else in the cell); every lot keeps its id",
+      "pass": true,
+      "detail": "{\"B\":{\"changed\":16,\"outside\":0,\"lotIdsSame\":true},\"C\":{\"changed\":12,\"outside\":0,\"lotIdsSame\":true}}"
+    },
+    {
+      "name": "N7 · an invalid assignment is rejected and reported, never faked: Waterfront Commons on an inland lot → conflict \"not a waterfront lot\", the lot keeps its building; the 16 valid commons still apply",
+      "pass": true,
+      "detail": "[{\"id\":\"BA499_264-P0fzivdz1j28a18\",\"program\":\"W\",\"reason\":\"not a waterfront lot (no boundary within 20 m of water)\"}]"
+    },
+    {
+      "name": "N8 · Program, density and DNA stay independent controls: B and C carry the exact density and DNA inputs of A; the same programs under another DNA field (toward Manhattan) apply to the same lots (8 M + 8 R) but the morphology follows the DNA (storey height changes)",
+      "pass": true,
+      "detail": "{\"densitySame\":true,\"dnaSame\":true,\"programsUnderManhattanDna\":{\"M\":8,\"R\":8},\"storeyB\":3.537,\"storeyB2\":3.6,\"activeFrontageB2\":{\"buildings\":8,\"activeFrontageM\":56.9,\"lotFrontageM\":81.4}}"
+    },
+    {
+      "name": "N9 · reconciliation: after a K1 crossing (C2) re-cuts the south-bank lots, 8 overrides match by id and 8 move to the re-cut lot that contains their anchor in the same block (lineage), 0 conflicts; an override whose anchor is in another block, or whose lot was re-cut beyond 2× area, is a reported conflict and is not applied",
+      "pass": true,
+      "detail": "{\"afterC2\":{\"byId\":8,\"byAnchor\":8,\"conflicts\":[]},\"fake\":[\"anchor now in another block (BA499_264)\",\"lot re-cut beyond the lineage limit (5 → 83 m²)\"]}"
+    },
+    {
+      "name": "N10 · deterministic: overrides in another order, a repeated Apply and the reused path vs a full generation give identical signatures and render geometry",
+      "pass": true,
+      "detail": "{\"B\":\"9C4C7141\",\"C\":\"818CA52D\"}"
+    },
+    {
+      "name": "N11 · scenario snapshot carries the effective program overrides (Save State `landUse` and the effective input); a from-scratch regeneration is identical; HYBRID-05 scenario files without land use keep their key",
+      "pass": true,
+      "detail": "{\"overrides\":16}"
+    },
+    {
+      "name": "N12 · Apply duration: a land-use Apply reuses blocks AND lots (programs act on buildings only), well under half a full generation",
+      "pass": true,
+      "detail": "{\"fullMs\":[2608,2663],\"landUseApplyMs\":[498,520],\"lotsReused\":[true,true]}"
+    },
+    {
+      "name": "P1 · shared generators, rule files, Twin World, film, environment.js and hybrid-core unchanged (sha256 vs the snapshot before HYBRID-08)",
+      "pass": true,
+      "detail": "95 files; changed []"
+    },
+    {
+      "name": "B1 · page A = Node A (density + DNA, no land use), saved as scenario A",
+      "pass": true,
+      "detail": "{\"network\":\"F3FF553F\",\"blocks\":\"94D36D77\",\"parcels\":\"1A5A6F4D\",\"buildings\":\"DA8F41FA\"}"
+    },
+    {
+      "name": "B2 · clicking real lots selects them (click toggles; ids = Node lots); assigning programs stores parcel-id overrides with lineage anchors; preview only: nothing generated, worker idle",
+      "pass": true,
+      "detail": "{\"selected\":8,\"draft\":16,\"pickMs\":[0.3,0.1,0]}"
+    },
+    {
+      "name": "B3 · Apply regenerates through the worker (blocks + lots reused) = Node B; density, DNA, roads and lots unchanged",
+      "pass": true,
+      "detail": "Apply 813 ms (worker 446 ms)"
+    },
+    {
+      "name": "B4 · Restore Procedural removes the overrides of the selected lots from the draft; Waterfront Commons on the 16 lots → Apply = Node C",
+      "pass": true,
+      "detail": "Apply 900 ms"
+    },
+    {
+      "name": "B5 · density and DNA edits do not touch the programs: after painting both, the land-use draft is C's; after Apply the overrides are still C's and all 16 commons remain",
+      "pass": true,
+      "detail": "Apply 2213 ms"
+    },
+    {
+      "name": "B6 · Compare: B and C against A show building changes only (no road, bridge, canal or lot difference); counts = Node",
+      "pass": true,
+      "detail": "{\"BA\":{\"added\":{\"cell\":10,\"study\":10},\"removed\":{\"cell\":6,\"study\":6},\"perturbedWithin5cm\":0,\"heightChanged\":{\"cell\":0,\"study\":0}},\"CA\":{\"added\":{\"cell\":0,\"study\":0},\"removed\":{\"cell\":12,\"study\":12},\"perturbedWithin5cm\":0,\"heightChanged\":{\"cell\":0,\"study\":0}}}"
+    },
+    {
+      "name": "B7 · Restore B (programs restored in the draft, nothing to Apply); Verify regenerates C from scratch identically; Save state carries `landUse` and Load state + Apply reproduces C in a new page",
+      "pass": true,
+      "detail": "{\"verify\":true,\"saved\":16,\"load\":\"818CA52D\"}"
+    },
+    {
+      "name": "B8 · Undo returns to C after the density / DNA edit; Edit Roads still previews; Reset clears programs, DNA, density, canal and edits",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "B9 · performance: land-use Apply ≤ 1.5 s in the page; picking a lot ≤ 10 ms; drag frames ≤ 50 ms; no browser errors",
+      "pass": true,
+      "detail": "{\"applyB\":813,\"applyC\":900,\"applyDensityDnaHoldingPrograms\":2213,\"applies\":[2018,2464,598,667,1998,2054],\"maxDragFrameMs\":3.7,\"pickMs\":{\"max\":0.3,\"n\":34},\"errors\":[]}"
+    }
+  ],
+  "inputs": {
+    "worldSeed": 6202,
+    "canal": {
+      "points": [
+        {
+          "x": 2090,
+          "z": 1212
+        },
+        {
+          "x": 1990,
+          "z": 1215
+        },
+        {
+          "x": 1860,
+          "z": 1225
+        }
+      ]
+    },
+    "bridgeEdits": {
+      "C1": {
+        "anchor": {
+          "x": 1950,
+          "z": 925
+        }
+      }
+    },
+    "density": [
+      {
+        "x": 1990,
+        "z": 1195,
+        "r": 110,
+        "s": 0.3
+      }
+    ],
+    "dna": [
+      {
+        "x": 1990,
+        "z": 1195,
+        "r": 90,
+        "s": -0.5,
+        "t": "b"
+      }
+    ],
+    "selection": [
+      "BA466_301-P1ecroeh17o6m1o",
+      "BA466_301-P17xgmrn1c2muhu",
+      "BA466_301-P1ajam4b15xz4zi",
+      "BA466_301-P1mkwiv00iz9nj1",
+      "BA466_301-P1pbfw1i0iie723",
+      "BA466_301-P17c19d61rv4lo7",
+      "BA466_301-P1n3cacv1qrhvo6",
+      "BA466_301-P1kqsszh1dpb6rc",
+      "BA483_378-P1kvy8cr1i8ame2",
+      "BA483_378-P089zegw1p1k4sh",
+      "BA483_378-P1ierds30in0v0a",
+      "BA483_378-P1vqezpt0lp2v3s",
+      "BA483_378-P1o2xgv413s8jyt",
+      "BA483_378-P0f7r0tz1r06swi",
+      "BA483_378-P1tzowb30agwopm",
+      "BA483_378-P1clggj502rf2ww"
+    ],
+    "north": [
+      "BA466_301-P1ecroeh17o6m1o",
+      "BA466_301-P17xgmrn1c2muhu",
+      "BA466_301-P1ajam4b15xz4zi",
+      "BA466_301-P1mkwiv00iz9nj1",
+      "BA466_301-P1pbfw1i0iie723",
+      "BA466_301-P17c19d61rv4lo7",
+      "BA466_301-P1n3cacv1qrhvo6",
+      "BA466_301-P1kqsszh1dpb6rc"
+    ],
+    "south": [
+      "BA483_378-P1kvy8cr1i8ame2",
+      "BA483_378-P089zegw1p1k4sh",
+      "BA483_378-P1ierds30in0v0a",
+      "BA483_378-P1vqezpt0lp2v3s",
+      "BA483_378-P1o2xgv413s8jyt",
+      "BA483_378-P0f7r0tz1r06swi",
+      "BA483_378-P1tzowb30agwopm",
+      "BA483_378-P1clggj502rf2ww"
+    ],
+    "landUse": {
+      "B": [
+        {
+          "id": "BA466_301-P17c19d61rv4lo7",
+          "p": "M",
+          "ax": 1962.9,
+          "az": 1190.1,
+          "a": 170
+        },
+        {
+          "id": "BA466_301-P17xgmrn1c2muhu",
+          "p": "M",
+          "ax": 1925.8,
+          "az": 1197.1,
+          "a": 123
+        },
+        {
+          "id": "BA466_301-P1ajam4b15xz4zi",
+          "p": "M",
+          "ax": 1935.9,
+          "az": 1197.3,
+          "a": 118
+        },
+        {
+          "id": "BA466_301-P1ecroeh17o6m1o",
+          "p": "M",
+          "ax": 1916.1,
+          "az": 1197.7,
+          "a": 83
+        },
+        {
+          "id": "BA466_301-P1kqsszh1dpb6rc",
+          "p": "M",
+          "ax": 1975.1,
+          "az": 1188.1,
+          "a": 214
+        },
+        {
+          "id": "BA466_301-P1mkwiv00iz9nj1",
+          "p": "M",
+          "ax": 1945.7,
+          "az": 1195.5,
+          "a": 84
+        },
+        {
+          "id": "BA466_301-P1n3cacv1qrhvo6",
+          "p": "M",
+          "ax": 1971.1,
+          "az": 1194.8,
+          "a": 83
+        },
+        {
+          "id": "BA466_301-P1pbfw1i0iie723",
+          "p": "M",
+          "ax": 1952.7,
+          "az": 1196,
+          "a": 91
+        },
+        {
+          "id": "BA483_378-P089zegw1p1k4sh",
+          "p": "R",
+          "ax": 1926.9,
+          "az": 1246.6,
+          "a": 145
+        },
+        {
+          "id": "BA483_378-P0f7r0tz1r06swi",
+          "p": "R",
+          "ax": 1964.4,
+          "az": 1245.6,
+          "a": 156
+        },
+        {
+          "id": "BA483_378-P1clggj502rf2ww",
+          "p": "R",
+          "ax": 1982.7,
+          "az": 1245.2,
+          "a": 175
+        },
+        {
+          "id": "BA483_378-P1ierds30in0v0a",
+          "p": "R",
+          "ax": 1936.9,
+          "az": 1242.9,
+          "a": 148
+        },
+        {
+          "id": "BA483_378-P1kvy8cr1i8ame2",
+          "p": "R",
+          "ax": 1918.8,
+          "az": 1243.9,
+          "a": 154
+        },
+        {
+          "id": "BA483_378-P1o2xgv413s8jyt",
+          "p": "R",
+          "ax": 1957,
+          "az": 1241.8,
+          "a": 139
+        },
+        {
+          "id": "BA483_378-P1tzowb30agwopm",
+          "p": "R",
+          "ax": 1975.1,
+          "az": 1240.8,
+          "a": 142
+        },
+        {
+          "id": "BA483_378-P1vqezpt0lp2v3s",
+          "p": "R",
+          "ax": 1945.7,
+          "az": 1245.6,
+          "a": 185
+        }
+      ],
+      "C": [
+        {
+          "id": "BA466_301-P17c19d61rv4lo7",
+          "p": "W",
+          "ax": 1962.9,
+          "az": 1190.1,
+          "a": 170
+        },
+        {
+          "id": "BA466_301-P17xgmrn1c2muhu",
+          "p": "W",
+          "ax": 1925.8,
+          "az": 1197.1,
+          "a": 123
+        },
+        {
+          "id": "BA466_301-P1ajam4b15xz4zi",
+          "p": "W",
+          "ax": 1935.9,
+          "az": 1197.3,
+          "a": 118
+        },
+        {
+          "id": "BA466_301-P1ecroeh17o6m1o",
+          "p": "W",
+          "ax": 1916.1,
+          "az": 1197.7,
+          "a": 83
+        },
+        {
+          "id": "BA466_301-P1kqsszh1dpb6rc",
+          "p": "W",
+          "ax": 1975.1,
+          "az": 1188.1,
+          "a": 214
+        },
+        {
+          "id": "BA466_301-P1mkwiv00iz9nj1",
+          "p": "W",
+          "ax": 1945.7,
+          "az": 1195.5,
+          "a": 84
+        },
+        {
+          "id": "BA466_301-P1n3cacv1qrhvo6",
+          "p": "W",
+          "ax": 1971.1,
+          "az": 1194.8,
+          "a": 83
+        },
+        {
+          "id": "BA466_301-P1pbfw1i0iie723",
+          "p": "W",
+          "ax": 1952.7,
+          "az": 1196,
+          "a": 91
+        },
+        {
+          "id": "BA483_378-P089zegw1p1k4sh",
+          "p": "W",
+          "ax": 1926.9,
+          "az": 1246.6,
+          "a": 145
+        },
+        {
+          "id": "BA483_378-P0f7r0tz1r06swi",
+          "p": "W",
+          "ax": 1964.4,
+          "az": 1245.6,
+          "a": 156
+        },
+        {
+          "id": "BA483_378-P1clggj502rf2ww",
+          "p": "W",
+          "ax": 1982.7,
+          "az": 1245.2,
+          "a": 175
+        },
+        {
+          "id": "BA483_378-P1ierds30in0v0a",
+          "p": "W",
+          "ax": 1936.9,
+          "az": 1242.9,
+          "a": 148
+        },
+        {
+          "id": "BA483_378-P1kvy8cr1i8ame2",
+          "p": "W",
+          "ax": 1918.8,
+          "az": 1243.9,
+          "a": 154
+        },
+        {
+          "id": "BA483_378-P1o2xgv413s8jyt",
+          "p": "W",
+          "ax": 1957,
+          "az": 1241.8,
+          "a": 139
+        },
+        {
+          "id": "BA483_378-P1tzowb30agwopm",
+          "p": "W",
+          "ax": 1975.1,
+          "az": 1240.8,
+          "a": 142
+        },
+        {
+          "id": "BA483_378-P1vqezpt0lp2v3s",
+          "p": "W",
+          "ax": 1945.7,
+          "az": 1245.6,
+          "a": 185
+        }
+      ]
+    },
+    "rules": {
+      "programs": {
+        "R": "Residential",
+        "M": "Mixed Use",
+        "W": "Waterfront Commons"
+      },
+      "maxOverrides": 400,
+      "waterfrontM": 20,
+      "waterEdgeM": 12,
+      "accessExtraM": 3,
+      "frontageTolM": 1.5,
+      "mixedSideSetbackM": 0.15,
+      "lineageAreaRatio": 2
+    }
+  },
+  "experiments": {
+    "A": {
+      "metrics": {
+        "lots": 16,
+        "lotAreaM2": 2210,
+        "landAreaByProgramM2": {
+          "procedural": 2210,
+          "R": 0,
+          "M": 0,
+          "W": 0
+        },
+        "buildings": 12,
+        "builtLots": 12,
+        "footprintM2": 1372,
+        "siteCoverage": 0.621,
+        "unbuiltM2": 839,
+        "floorAreaM2": 27090,
+        "far": 12.26,
+        "commons": {
+          "spaces": 0,
+          "areaM2": 0,
+          "waterEdgeM": 0,
+          "connected": 0,
+          "connectedAreaM2": 0
+        },
+        "mixedUse": {
+          "buildings": 0,
+          "activeFrontageM": 0,
+          "lotFrontageM": 0
+        }
+      },
+      "north": {
+        "lots": 8,
+        "lotAreaM2": 967,
+        "landAreaByProgramM2": {
+          "procedural": 966,
+          "R": 0,
+          "M": 0,
+          "W": 0
+        },
+        "buildings": 6,
+        "builtLots": 6,
+        "footprintM2": 560,
+        "siteCoverage": 0.58,
+        "unbuiltM2": 406,
+        "floorAreaM2": 11242,
+        "far": 11.63,
+        "commons": {
+          "spaces": 0,
+          "areaM2": 0,
+          "waterEdgeM": 0,
+          "connected": 0,
+          "connectedAreaM2": 0
+        },
+        "mixedUse": {
+          "buildings": 0,
+          "activeFrontageM": 0,
+          "lotFrontageM": 0
+        }
+      },
+      "south": {
+        "lots": 8,
+        "lotAreaM2": 1244,
+        "landAreaByProgramM2": {
+          "procedural": 1244,
+          "R": 0,
+          "M": 0,
+          "W": 0
+        },
+        "buildings": 6,
+        "builtLots": 6,
+        "footprintM2": 811,
+        "siteCoverage": 0.652,
+        "unbuiltM2": 432,
+        "floorAreaM2": 15847,
+        "far": 12.74,
+        "commons": {
+          "spaces": 0,
+          "areaM2": 0,
+          "waterEdgeM": 0,
+          "connected": 0,
+          "connectedAreaM2": 0
+        },
+        "mixedUse": {
+          "buildings": 0,
+          "activeFrontageM": 0,
+          "lotFrontageM": 0
+        }
+      },
+      "ms": {
+        "route": 0,
+        "grid": 0,
+        "network": 0,
+        "urban": 1379,
+        "buildings": 1379,
+        "total": 1418,
+        "reusedUrban": true
+      }
+    },
+    "B": {
+      "metrics": {
+        "lots": 16,
+        "lotAreaM2": 2210,
+        "landAreaByProgramM2": {
+          "procedural": 0,
+          "R": 1244,
+          "M": 966,
+          "W": 0
+        },
+        "buildings": 16,
+        "builtLots": 16,
+        "footprintM2": 1970,
+        "siteCoverage": 0.891,
+        "unbuiltM2": 240,
+        "floorAreaM2": 38024,
+        "far": 17.2,
+        "commons": {
+          "spaces": 0,
+          "areaM2": 0,
+          "waterEdgeM": 0,
+          "connected": 0,
+          "connectedAreaM2": 0
+        },
+        "mixedUse": {
+          "buildings": 8,
+          "activeFrontageM": 56.9,
+          "lotFrontageM": 81.4
+        }
+      },
+      "north": {
+        "lots": 8,
+        "lotAreaM2": 967,
+        "landAreaByProgramM2": {
+          "procedural": 0,
+          "R": 0,
+          "M": 966,
+          "W": 0
+        },
+        "buildings": 8,
+        "builtLots": 8,
+        "footprintM2": 901,
+        "siteCoverage": 0.932,
+        "unbuiltM2": 65,
+        "floorAreaM2": 17159,
+        "far": 17.75,
+        "commons": {
+          "spaces": 0,
+          "areaM2": 0,
+          "waterEdgeM": 0,
+          "connected": 0,
+          "connectedAreaM2": 0
+        },
+        "mixedUse": {
+          "buildings": 8,
+          "activeFrontageM": 56.9,
+          "lotFrontageM": 81.4
+        }
+      },
+      "south": {
+        "lots": 8,
+        "lotAreaM2": 1244,
+        "landAreaByProgramM2": {
+          "procedural": 0,
+          "R": 1244,
+          "M": 0,
+          "W": 0
+        },
+        "buildings": 8,
+        "builtLots": 8,
+        "footprintM2": 1069,
+        "siteCoverage": 0.86,
+        "unbuiltM2": 175,
+        "floorAreaM2": 20865,
+        "far": 16.78,
+        "commons": {
+          "spaces": 0,
+          "areaM2": 0,
+          "waterEdgeM": 0,
+          "connected": 0,
+          "connectedAreaM2": 0
+        },
+        "mixedUse": {
+          "buildings": 0,
+          "activeFrontageM": 0,
+          "lotFrontageM": 0
+        }
+      },
+      "report": {
+        "overrides": 16,
+        "byId": 16,
+        "byAnchor": [],
+        "conflicts": [],
+        "applied": 16,
+        "programs": {
+          "M": 8,
+          "R": 8
+        }
+      },
+      "ms": {
+        "route": 0,
+        "grid": 0,
+        "network": 0,
+        "urban": 472,
+        "buildings": 472,
+        "total": 498,
+        "reusedUrban": true,
+        "lotsReused": true
+      },
+      "fullWallMs": 2608,
+      "mixed": [
+        {
+          "lot": "BA466_301-P1ecroeh17o6m1o",
+          "activeFrontageM": 5.9,
+          "lotFrontageM": 7.7,
+          "share": 0.767
+        },
+        {
+          "lot": "BA466_301-P17xgmrn1c2muhu",
+          "activeFrontageM": 7.7,
+          "lotFrontageM": 11.1,
+          "share": 0.692
+        },
+        {
+          "lot": "BA466_301-P1ajam4b15xz4zi",
+          "activeFrontageM": 4.8,
+          "lotFrontageM": 10.6,
+          "share": 0.458
+        },
+        {
+          "lot": "BA466_301-P1mkwiv00iz9nj1",
+          "activeFrontageM": 5.5,
+          "lotFrontageM": 7.5,
+          "share": 0.734
+        },
+        {
+          "lot": "BA466_301-P1pbfw1i0iie723",
+          "activeFrontageM": 3.9,
+          "lotFrontageM": 7.4,
+          "share": 0.524
+        },
+        {
+          "lot": "BA466_301-P17c19d61rv4lo7",
+          "activeFrontageM": 8.3,
+          "lotFrontageM": 10.8,
+          "share": 0.77
+        },
+        {
+          "lot": "BA466_301-P1n3cacv1qrhvo6",
+          "activeFrontageM": 2.5,
+          "lotFrontageM": 8.3,
+          "share": 0.299
+        },
+        {
+          "lot": "BA466_301-P1kqsszh1dpb6rc",
+          "activeFrontageM": 18.3,
+          "lotFrontageM": 18,
+          "share": 1
+        }
+      ],
+      "changes": {
+        "changed": 16,
+        "outside": 0,
+        "lotIdsSame": true
+      }
+    },
+    "C": {
+      "metrics": {
+        "lots": 16,
+        "lotAreaM2": 2210,
+        "landAreaByProgramM2": {
+          "procedural": 0,
+          "R": 0,
+          "M": 0,
+          "W": 2210
+        },
+        "buildings": 0,
+        "builtLots": 0,
+        "footprintM2": 0,
+        "siteCoverage": 0,
+        "unbuiltM2": 2210,
+        "floorAreaM2": 0,
+        "far": 0,
+        "commons": {
+          "spaces": 16,
+          "areaM2": 2210,
+          "waterEdgeM": 190.6,
+          "connected": 16,
+          "connectedAreaM2": 2210
+        },
+        "mixedUse": {
+          "buildings": 0,
+          "activeFrontageM": 0,
+          "lotFrontageM": 0
+        }
+      },
+      "report": {
+        "overrides": 16,
+        "byId": 16,
+        "byAnchor": [],
+        "conflicts": [],
+        "applied": 16,
+        "programs": {
+          "W": 16
+        }
+      },
+      "ms": {
+        "route": 0,
+        "grid": 0,
+        "network": 0,
+        "urban": 494,
+        "buildings": 494,
+        "total": 520,
+        "reusedUrban": true,
+        "lotsReused": true
+      },
+      "fullWallMs": 2663,
+      "openSpaces": [
+        {
+          "lot": "BA466_301-P17c19d61rv4lo7",
+          "areaM2": 170,
+          "waterEdgeM": 14.1,
+          "connected": true,
+          "via": "primary"
+        },
+        {
+          "lot": "BA466_301-P17xgmrn1c2muhu",
+          "areaM2": 123,
+          "waterEdgeM": 14.6,
+          "connected": true,
+          "via": "primary"
+        },
+        {
+          "lot": "BA466_301-P1ajam4b15xz4zi",
+          "areaM2": 118,
+          "waterEdgeM": 14.2,
+          "connected": true,
+          "via": "primary"
+        },
+        {
+          "lot": "BA466_301-P1ecroeh17o6m1o",
+          "areaM2": 83,
+          "waterEdgeM": 10.5,
+          "connected": true,
+          "via": "primary"
+        },
+        {
+          "lot": "BA466_301-P1kqsszh1dpb6rc",
+          "areaM2": 214,
+          "waterEdgeM": 12.5,
+          "connected": true,
+          "via": "primary"
+        },
+        {
+          "lot": "BA466_301-P1mkwiv00iz9nj1",
+          "areaM2": 84,
+          "waterEdgeM": 10.8,
+          "connected": true,
+          "via": "primary"
+        },
+        {
+          "lot": "BA466_301-P1n3cacv1qrhvo6",
+          "areaM2": 83,
+          "waterEdgeM": 12.9,
+          "connected": true,
+          "via": "primary"
+        },
+        {
+          "lot": "BA466_301-P1pbfw1i0iie723",
+          "areaM2": 91,
+          "waterEdgeM": 10.9,
+          "connected": true,
+          "via": "primary"
+        },
+        {
+          "lot": "BA483_378-P089zegw1p1k4sh",
+          "areaM2": 145,
+          "waterEdgeM": 11.3,
+          "connected": true,
+          "via": "primary"
+        },
+        {
+          "lot": "BA483_378-P0f7r0tz1r06swi",
+          "areaM2": 156,
+          "waterEdgeM": 11.2,
+          "connected": true,
+          "via": "primary"
+        },
+        {
+          "lot": "BA483_378-P1clggj502rf2ww",
+          "areaM2": 175,
+          "waterEdgeM": 11.4,
+          "connected": true,
+          "via": "primary"
+        },
+        {
+          "lot": "BA483_378-P1ierds30in0v0a",
+          "areaM2": 148,
+          "waterEdgeM": 11.6,
+          "connected": true,
+          "via": "primary"
+        },
+        {
+          "lot": "BA483_378-P1kvy8cr1i8ame2",
+          "areaM2": 154,
+          "waterEdgeM": 11.8,
+          "connected": true,
+          "via": "primary"
+        },
+        {
+          "lot": "BA483_378-P1o2xgv413s8jyt",
+          "areaM2": 139,
+          "waterEdgeM": 10.5,
+          "connected": true,
+          "via": "primary"
+        },
+        {
+          "lot": "BA483_378-P1tzowb30agwopm",
+          "areaM2": 142,
+          "waterEdgeM": 9.6,
+          "connected": true,
+          "via": "primary"
+        },
+        {
+          "lot": "BA483_378-P1vqezpt0lp2v3s",
+          "areaM2": 185,
+          "waterEdgeM": 12.7,
+          "connected": true,
+          "via": "primary"
+        }
+      ],
+      "densityTarget": {
+        "min": 0.05,
+        "max": 0.3
+      },
+      "changes": {
+        "changed": 12,
+        "outside": 0,
+        "lotIdsSame": true
+      }
+    }
+  },
+  "rejected": {
+    "overrides": 17,
+    "byId": 17,
+    "byAnchor": [],
+    "conflicts": [
+      {
+        "id": "BA499_264-P0fzivdz1j28a18",
+        "program": "W",
+        "reason": "not a waterfront lot (no boundary within 20 m of water)"
+      }
+    ],
+    "applied": 16,
+    "programs": {
+      "W": 16
+    }
+  },
+  "independence": {
+    "densitySame": true,
+    "dnaSame": true,
+    "programsUnderManhattanDna": {
+      "M": 8,
+      "R": 8
+    },
+    "storeyB": 3.537,
+    "storeyB2": 3.6,
+    "activeFrontageB2": {
+      "buildings": 8,
+      "activeFrontageM": 56.9,
+      "lotFrontageM": 81.4
+    }
+  },
+  "reconcile": {
+    "afterC2": {
+      "overrides": 16,
+      "byId": 8,
+      "byAnchor": [
+        {
+          "from": "BA483_378-P089zegw1p1k4sh",
+          "to": "BA483_378-P03aa9py0vmhcvz",
+          "program": "W"
+        },
+        {
+          "from": "BA483_378-P0f7r0tz1r06swi",
+          "to": "BA483_378-P0bbutf80ucx8xd",
+          "program": "W"
+        },
+        {
+          "from": "BA483_378-P1clggj502rf2ww",
+          "to": "BA483_378-P0h3c8qy0oawwwz",
+          "program": "W"
+        },
+        {
+          "from": "BA483_378-P1ierds30in0v0a",
+          "to": "BA483_378-P0qfnaae0e7w4xr",
+          "program": "W"
+        },
+        {
+          "from": "BA483_378-P1kvy8cr1i8ame2",
+          "to": "BA483_378-P0yomrke140eotj",
+          "program": "W"
+        },
+        {
+          "from": "BA483_378-P1o2xgv413s8jyt",
+          "to": "BA483_378-P02vykr608ybfon",
+          "program": "W"
+        },
+        {
+          "from": "BA483_378-P1tzowb30agwopm",
+          "to": "BA483_378-P1igmquz0cb8oui",
+          "program": "W"
+        },
+        {
+          "from": "BA483_378-P1vqezpt0lp2v3s",
+          "to": "BA483_378-P1ei1r6801knp3x",
+          "program": "W"
+        }
+      ],
+      "conflicts": [],
+      "applied": 16,
+      "programs": {
+        "W": 16
+      }
+    },
+    "fake": {
+      "overrides": 2,
+      "byId": 0,
+      "byAnchor": [],
+      "conflicts": [
+        {
+          "id": "BA466_301-Pmissing",
+          "program": "W",
+          "reason": "anchor now in another block (BA499_264)"
+        },
+        {
+          "id": "BA466_301-Pmissing2",
+          "program": "W",
+          "reason": "lot re-cut beyond the lineage limit (5 → 83 m²)"
+        }
+      ]
+    },
+    "xValid": true
+  },
+  "performance": {
+    "fullMs": [
+      2608,
+      2663
+    ],
+    "landUseApplyMs": [
+      498,
+      520
+    ],
+    "lotsReused": [
+      true,
+      true
+    ]
+  },
+  "screenshots": {
+    "hybrid-08-a-procedural-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-08-a-procedural-after.png",
+      "caption": "HYBRID-08, world seed 6202, cell (2, 1), canal K1, C1 at (1950, 925), density (1990, 1195) r 110 m +0.3 and DNA (1990, 1195) r 90 m −0.5 buildings-only in every scenario; A · procedural program, close-up of the K1 lots (same camera in every image)"
+    },
+    "hybrid-08-selection-debug.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-08-selection-debug.png",
+      "caption": "HYBRID-08, world seed 6202, cell (2, 1), canal K1, C1 at (1950, 925), density (1990, 1195) r 110 m +0.3 and DNA (1990, 1195) r 90 m −0.5 buildings-only in every scenario; Edit Land Use · draft: north-bank lots Mixed Use (purple), south-bank lots selected (teal) and Residential (amber); nothing generated yet"
+    },
+    "hybrid-08-b-residential-mixed-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-08-b-residential-mixed-after.png",
+      "caption": "HYBRID-08, world seed 6202, cell (2, 1), canal K1, C1 at (1950, 925), density (1990, 1195) r 110 m +0.3 and DNA (1990, 1195) r 90 m −0.5 buildings-only in every scenario; B · north bank Mixed Use (purple = active frontage street edge), south bank Residential"
+    },
+    "hybrid-08-c-commons-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-08-c-commons-after.png",
+      "caption": "HYBRID-08, world seed 6202, cell (2, 1), canal K1, C1 at (1950, 925), density (1990, 1195) r 110 m +0.3 and DNA (1990, 1195) r 90 m −0.5 buildings-only in every scenario; C · Waterfront Commons: the 16 lots unbuilt, open-space geometry (green), all connected to the land network"
+    },
+    "hybrid-08-b-vs-a-compare.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-08-b-vs-a-compare.png",
+      "caption": "HYBRID-08, world seed 6202, cell (2, 1), canal K1, C1 at (1950, 925), density (1990, 1195) r 110 m +0.3 and DNA (1990, 1195) r 90 m −0.5 buildings-only in every scenario; Compare · B against A (green new / red removed / amber new height): changes only on the selected lots; no road, bridge or water difference"
+    },
+    "hybrid-08-c-vs-a-compare.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-08-c-vs-a-compare.png",
+      "caption": "HYBRID-08, world seed 6202, cell (2, 1), canal K1, C1 at (1950, 925), density (1990, 1195) r 110 m +0.3 and DNA (1990, 1195) r 90 m −0.5 buildings-only in every scenario; Compare · C against A: buildings removed only on the 16 commons lots"
+    },
+    "hybrid-08-metrics-debug.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-08-metrics-debug.png",
+      "caption": "HYBRID-08, world seed 6202, cell (2, 1), canal K1, C1 at (1950, 925), density (1990, 1195) r 110 m +0.3 and DNA (1990, 1195) r 90 m −0.5 buildings-only in every scenario; Scenario table: A / B / C incl. land-use overrides and open commons"
+    }
+  },
+  "browser": {
+    "applyB": 813,
+    "applyC": 900,
+    "applyDensityDnaHoldingPrograms": 2213,
+    "applies": [
+      2018,
+      2464,
+      598,
+      667,
+      1998,
+      2054
+    ],
+    "maxDragFrameMs": 3.7,
+    "pickMs": {
+      "max": 0.3,
+      "n": 34
+    }
+  }
+}

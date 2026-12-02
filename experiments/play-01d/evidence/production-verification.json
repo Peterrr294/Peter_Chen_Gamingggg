@@ -1,0 +1,45 @@
+{
+  "testedAt": "2026-11-22T03:38:37.327Z",
+  "errors": [],
+  "checks": [
+    {
+      "name": "built HybridSession worker, two-city world and coverage mask initialize",
+      "pass": true,
+      "detail": {
+        "hash": "d3e12187",
+        "regions": 2,
+        "maskRegions": 2,
+        "fog": "d",
+        "frontierLots": 161
+      }
+    },
+    {
+      "name": "production Touch commits actual geometry; prediction equals committed lot",
+      "pass": true
+    },
+    {
+      "name": "production Undo restores exact state",
+      "pass": true
+    },
+    {
+      "name": "production survey of c_-3_0 runs the transition policy (recorded rules)",
+      "pass": true,
+      "detail": {
+        "chunkId": "c_-3_0",
+        "status": "transition",
+        "primary": "manhattanGrid",
+        "secondary": "veniceWaterNetwork",
+        "parentSide": "minX",
+        "rules": {
+          "keep-base": 147
+        },
+        "ms": 3569
+      }
+    },
+    {
+      "name": "no production runtime errors",
+      "pass": true,
+      "detail": []
+    }
+  ]
+}

@@ -1,0 +1,438 @@
+{
+  "task": "HYBRID-09 Integrated Design Experience",
+  "testedAt": "2026-11-16T04:26:26.244Z",
+  "checks": [
+    {
+      "name": "N1 · consequences reuse the HYBRID-05 diff and classify every changed building / lot: a DNA edit = direct + block-local secondary (HYBRID-07 N6) and 0 unexpected; a land-use edit = direct only; a K1 crossing = direct only and a shorter land route; each in ≤ 300 ms",
+      "pass": true,
+      "detail": "{\"dna\":{\"inputs\":[\"dna\"],\"totals\":{\"direct\":289,\"secondary\":88,\"unexpected\":0},\"ms\":64},\"landUse\":{\"inputs\":[\"landUse\"],\"totals\":{\"direct\":12,\"secondary\":0,\"unexpected\":0},\"coverage\":[0.621,0],\"ms\":24},\"crossing\":{\"inputs\":[\"bridges\"],\"totals\":{\"direct\":6,\"secondary\":0,\"unexpected\":0},\"access\":[398.7,126.4],\"ms\":27}}"
+    },
+    {
+      "name": "P1 · shared generators, rule files, Twin World, Procedural Film, environment.js and hybrid-core unchanged (sha256 vs the snapshot before HYBRID-09; Twin World / Film files included)",
+      "pass": true,
+      "detail": "95 files (14 Twin World / Film); changed []"
+    },
+    {
+      "name": "B1 · initial workspace: the procedural city is generated and committed (badge / chips \"generated\", no draft, not saved), Roads mode open with only its contextual panel; the 512 m study frame is the measurement boundary",
+      "pass": true,
+      "detail": "{\"panels\":[\"Candidate\"],\"chips\":[\"City: generated\",\"Draft: none\",\"Scenario: not saved\"],\"loadMs\":2639}"
+    },
+    {
+      "name": "B2 · every editing mode opens with its own contextual panel (others hidden; View / Compare show the metrics), and the same committed city and draft persist across all mode changes (no regeneration, no draft change)",
+      "pass": true,
+      "detail": "[\"bridges:Bridge\",\"canal:Canal\",\"density:densityGroup\",\"dna:dnaGroup\",\"land:landGroup\",\"view:Generated+Networks\",\"compare:Generated+Networks\",\"roads:Candidate\"]"
+    },
+    {
+      "name": "B3 · invalid operation: a main-road point in the river makes the draft INVALID (route rejected, reasons shown), Apply is disabled and the committed city is unchanged; the unapplied draft is never committed by switching modes",
+      "pass": true,
+      "detail": "{\"state\":\"Draft (roads) is INVALID: main road rejected; Apply is disabled, the generated city is unchanged.\",\"reasons\":[\"leg 2 (point 2 → 3): control point on water\",\"leg 3 (point 3 → 4): control point on water\"]}"
+    },
+    {
+      "name": "B4 · canal, then crossing (the HYBRID-04 workflow): the K1 drag is a canal draft, Apply adds the water (consequences: canal, water area); the crossing proposal is a bridges draft, Apply = Node with bridge C2 and the changed land route",
+      "pass": true,
+      "detail": "{\"canalDims\":[\"canal\"],\"water\":[34480,37104],\"dims\":[\"bridges\"],\"bridges\":{\"added\":[\"C2\"],\"removed\":[],\"moved\":[]},\"route\":[398.7,126.4],\"totals\":{\"direct\":6,\"secondary\":0,\"unexpected\":0},\"applyMs\":3312}"
+    },
+    {
+      "name": "B5 · DNA + density in one Apply = Node; the infrastructure override (K1, C2) is preserved; the consequences give the DNA morphology change, the realised density, and classify the block-wide secondary changes (none unexpected)",
+      "pass": true,
+      "detail": "{\"morph\":{\"storeyM\":[3.46,3.52],\"aspect\":[1.79,1.48],\"meanFootprintM2\":[90,162]},\"far\":{\"before\":18.49,\"after\":19.46},\"totals\":{\"direct\":340,\"secondary\":75,\"unexpected\":0},\"applyMs\":2751}"
+    },
+    {
+      "name": "B6 · land use after DNA + density = Node; density and DNA inputs untouched; the commons are open space connected to the network; the consequences report the realised outcome on those lots (0 buildings) although the density target there is positive, and only direct changes",
+      "pass": true,
+      "detail": "{\"programs\":{\"W\":16},\"conflicts\":0,\"lu\":{\"lots\":16,\"buildings\":[13,0],\"coverage\":[0.651,0]},\"open\":[0,2210],\"totals\":{\"direct\":13,\"secondary\":0,\"unexpected\":0},\"applyMs\":937}"
+    },
+    {
+      "name": "B7 · parcel identity reconciliation after an infrastructure edit: every override is either applied (by id or by lineage anchor) or reported as a conflict, the panel shows the counts, and the city = Node; nothing is silently moved",
+      "pass": true,
+      "detail": "{\"byId\":0,\"byAnchor\":13,\"conflicts\":[{\"id\":\"BA466_301-P1pbfw1i0iie723\",\"program\":\"W\",\"reason\":\"its lineage lot BA466_301-P1r83zr21v1u44r already has a program\"},{\"id\":\"BA483_378-P0h3c8qy0oawwwz\",\"program\":\"W\",\"reason\":\"lot no longer exists (anchor not inside any lot)\"},{\"id\":\"BA483_378-P1igmquz0cb8oui\",\"program\":\"W\",\"reason\":\"lot no longer exists (anchor not inside any lot)\"}]}"
+    },
+    {
+      "name": "B8 · scenarios hold all six design dimensions (roads, bridges, canal, density, DNA, land use) of a generated city; the chip shows \"saved as B\"; Compare uses the same camera, scale and coordinates for both scenarios and switches without regeneration",
+      "pass": true,
+      "detail": "{\"scenarioChip\":\"B\",\"inputs\":{\"canal\":true,\"bridges\":[\"C2\"],\"density\":1,\"dna\":9,\"landUse\":16},\"sameView\":true,\"samePoint\":true,\"view\":{\"scale\":1.5321428571428573,\"vx0\":1768,\"vz0\":744,\"size\":858,\"framing\":\"study\"},\"bridges\":{\"added\":[\"C2\"],\"removed\":[],\"moved\":[]},\"switchMs\":{\"max\":14.7,\"n\":3}}"
+    },
+    {
+      "name": "B9 · Save / Restore / Verify: Restore A gives the procedural city, Verify regenerates B from scratch identically, Save state carries all six dimensions and Load + Apply in a new page reproduces B; a historical HYBRID-05 scenario file (no density / DNA / land use) loads and generates the same city as Node, with its draft key unchanged",
+      "pass": true,
+      "detail": "{\"verify\":true,\"load\":\"CDA09A2D\",\"old\":{\"network\":\"28B1176C\",\"blocks\":\"09F5E08D\",\"parcels\":\"EA5432A4\",\"buildings\":\"06DFD569\"}}"
+    },
+    {
+      "name": "B10 · Undo swaps back and forth deterministically (Undo, Undo = the same city again); Reset regenerates exactly the initial procedural city and clears every design dimension; scenarios are kept",
+      "pass": true,
+      "detail": "{\"u1\":\"41F20900\",\"u2\":\"CDA09A2D\",\"reset\":\"41F20900\"}"
+    },
+    {
+      "name": "B11 · guided demonstration: five steps on real inputs (procedural city saved; K1 + crossing; DNA + density; Waterfront Commons; Compare), each generated with the normal Apply; Exit returns to free editing",
+      "pass": true,
+      "detail": "{\"steps\":[\"1 · The procedural city\",\"2 · Change the infrastructure\",\"3 · Urban character: DNA and density\",\"4 · Program the space\",\"5 · Compare alternatives\"],\"canal\":true,\"crossing\":[\"C2\"],\"dna\":9,\"density\":1,\"landUse\":33,\"luApplied\":32,\"scenarios\":2,\"compareShown\":\"B\",\"exited\":true}"
+    },
+    {
+      "name": "B12 · performance: initial load ≤ 15 s; mode switch < 100 ms; lot pick ≤ 10 ms; drag frames ≤ 50 ms; every Apply ≤ 4 s (land use ≤ 1.5 s); consequences ≤ 600 ms per Apply (deferred until the generated city is drawn; dominated by the reused HYBRID-05 geometry diff); scenario switch < 50 ms; no browser errors",
+      "pass": true,
+      "detail": "{\"initialLoadMs\":2639,\"modeSwitchMs\":{\"max\":32.1,\"n\":8},\"applyCanalMs\":3032,\"scenarioSwitchMs\":{\"max\":14.7,\"n\":3},\"applyMs\":{\"infrastructure\":3312,\"densityAndDna\":2751,\"landUse\":937,\"reconcile\":3624},\"applies\":[1976,2972,3277,2720,875,3594,2753],\"maxDragFrameMs\":13.2,\"meanDragFrameMs\":4,\"maxPreviewMs\":15.6,\"bridgePreviewMs\":[38,1136,42,42,43],\"conseqMs\":[213,23,51,24,49,199,202,252],\"pickMs\":0.4,\"errors\":[]}"
+    }
+  ],
+  "session": [
+    {
+      "step": "initial procedural city",
+      "at": "2026-11-16T04:26:44.521Z",
+      "mode": "roads",
+      "state": "committed",
+      "chips": [
+        "City: generated",
+        "Draft: none",
+        "Scenario: not saved"
+      ],
+      "signatures": {
+        "network": "48E935B5",
+        "blocks": "90379F81",
+        "parcels": "EB8C0EF0",
+        "buildings": "41F20900"
+      },
+      "inputs": {
+        "canal": false,
+        "bridges": [],
+        "density": 0,
+        "dna": 0,
+        "landUse": 0
+      },
+      "conseq": null
+    },
+    {
+      "step": "invalid road edit rejected, then undone in the draft",
+      "state": "invalid",
+      "reasons": [
+        "leg 2 (point 2 → 3): control point on water",
+        "leg 3 (point 3 → 4): control point on water"
+      ]
+    },
+    {
+      "step": "canal K1 applied",
+      "at": "2026-11-16T04:26:51.345Z",
+      "mode": "canal",
+      "state": "committed",
+      "chips": [
+        "City: generated",
+        "Draft: none",
+        "Scenario: not saved"
+      ],
+      "signatures": {
+        "network": "98294835",
+        "blocks": "608D5028",
+        "parcels": "94591511",
+        "buildings": "E9E37075"
+      },
+      "inputs": {
+        "canal": true,
+        "bridges": [],
+        "density": 0,
+        "dna": 0,
+        "landUse": 0
+      },
+      "conseq": {
+        "edited": [
+          "canal"
+        ],
+        "totals": {
+          "direct": 3052,
+          "secondary": 2,
+          "unexpected": 0
+        }
+      },
+      "applyMs": 3032
+    },
+    {
+      "step": "canal K1 + crossing applied",
+      "at": "2026-11-16T04:26:55.682Z",
+      "mode": "canal",
+      "state": "committed",
+      "chips": [
+        "City: generated",
+        "Draft: none",
+        "Scenario: not saved"
+      ],
+      "signatures": {
+        "network": "35D48E1E",
+        "blocks": "E0B88C02",
+        "parcels": "2021E170",
+        "buildings": "FE22D452"
+      },
+      "inputs": {
+        "canal": true,
+        "bridges": [
+          "C2"
+        ],
+        "density": 0,
+        "dna": 0,
+        "landUse": 0
+      },
+      "conseq": {
+        "edited": [
+          "bridges"
+        ],
+        "totals": {
+          "direct": 6,
+          "secondary": 0,
+          "unexpected": 0
+        }
+      },
+      "applyMs": 3312,
+      "proposal": "P1"
+    },
+    {
+      "step": "DNA + density applied",
+      "at": "2026-11-16T04:27:03.555Z",
+      "mode": "dna",
+      "state": "committed",
+      "chips": [
+        "City: generated",
+        "Draft: none",
+        "Scenario: not saved"
+      ],
+      "signatures": {
+        "network": "35D48E1E",
+        "blocks": "E0B88C02",
+        "parcels": "7C9CCED1",
+        "buildings": "DB3788FF"
+      },
+      "inputs": {
+        "canal": true,
+        "bridges": [
+          "C2"
+        ],
+        "density": 1,
+        "dna": 9,
+        "landUse": 0
+      },
+      "conseq": {
+        "edited": [
+          "density",
+          "dna"
+        ],
+        "totals": {
+          "direct": 340,
+          "secondary": 75,
+          "unexpected": 0
+        }
+      },
+      "applyMs": 2751
+    },
+    {
+      "step": "Waterfront Commons applied",
+      "at": "2026-11-16T04:27:09.696Z",
+      "mode": "land",
+      "state": "committed",
+      "chips": [
+        "City: generated",
+        "Draft: none",
+        "Scenario: not saved"
+      ],
+      "signatures": {
+        "network": "35D48E1E",
+        "blocks": "E0B88C02",
+        "parcels": "7C9CCED1",
+        "buildings": "93A806F1"
+      },
+      "inputs": {
+        "canal": true,
+        "bridges": [
+          "C2"
+        ],
+        "density": 1,
+        "dna": 9,
+        "landUse": 16
+      },
+      "conseq": {
+        "edited": [
+          "landUse"
+        ],
+        "totals": {
+          "direct": 13,
+          "secondary": 0,
+          "unexpected": 0
+        }
+      },
+      "applyMs": 937,
+      "lots": 16
+    },
+    {
+      "step": "K1 adjusted after programming: overrides reconciled",
+      "at": "2026-11-16T04:27:19.212Z",
+      "mode": "canal",
+      "state": "committed",
+      "chips": [
+        "City: generated",
+        "Draft: none",
+        "Scenario: not saved"
+      ],
+      "signatures": {
+        "network": "972939F8",
+        "blocks": "5AE78CCF",
+        "parcels": "EF58A9D2",
+        "buildings": "CDA09A2D"
+      },
+      "inputs": {
+        "canal": true,
+        "bridges": [
+          "C2"
+        ],
+        "density": 1,
+        "dna": 9,
+        "landUse": 16
+      },
+      "conseq": {
+        "edited": [
+          "canal"
+        ],
+        "totals": {
+          "direct": 652,
+          "secondary": 0,
+          "unexpected": 0
+        }
+      },
+      "applyMs": 3624
+    }
+  ],
+  "consequenceCases": {
+    "dna": {
+      "inputs": [
+        "dna"
+      ],
+      "totals": {
+        "direct": 289,
+        "secondary": 88,
+        "unexpected": 0
+      },
+      "ms": 64
+    },
+    "landUse": {
+      "inputs": [
+        "landUse"
+      ],
+      "totals": {
+        "direct": 12,
+        "secondary": 0,
+        "unexpected": 0
+      },
+      "coverage": [
+        0.621,
+        0
+      ],
+      "ms": 24
+    },
+    "crossing": {
+      "inputs": [
+        "bridges"
+      ],
+      "totals": {
+        "direct": 6,
+        "secondary": 0,
+        "unexpected": 0
+      },
+      "access": [
+        398.7,
+        126.4
+      ],
+      "ms": 27
+    }
+  },
+  "screenshots": {
+    "hybrid-09-a-initial-workspace-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-09-a-initial-workspace-after.png",
+      "caption": "HYBRID-09, world seed 6202, cell (2, 1), full workspace (1500 × 960); A · initial workspace: grouped modes (1 Shape · 2 Character · 3 Program · 4 Evaluate), state chips, map badge GENERATED CITY, only the Roads panel open"
+    },
+    "hybrid-09-b-road-bridge-editing-debug.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-09-b-road-bridge-editing-debug.png",
+      "caption": "HYBRID-09, world seed 6202, cell (2, 1), full workspace (1500 × 960); B · Edit Roads: main-road point 3 dragged into the river: preview INVALID (red frame and badge), Apply disabled, the generated city unchanged"
+    },
+    "hybrid-09-c-canal-crossing-debug.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-09-c-canal-crossing-debug.png",
+      "caption": "HYBRID-09, world seed 6202, cell (2, 1), full workspace (1500 × 960); C · Edit Canal: K1 moved by dragging two handles, crossing proposal P1 chosen; draft preview (orange frame / badge) before Apply"
+    },
+    "hybrid-09-d-density-dna-debug.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-09-d-density-dna-debug.png",
+      "caption": "HYBRID-09, world seed 6202, cell (2, 1), full workspace (1500 × 960); D · Define urban character: nine strokes toward Manhattan (blue preview) and one denser stroke along K1 drafted together; draft preview before Apply"
+    },
+    "hybrid-09-e-land-use-debug.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-09-e-land-use-debug.png",
+      "caption": "HYBRID-09, world seed 6202, cell (2, 1), full workspace (1500 × 960); E · Program the space: 16 K1 lots selected (teal) and assigned Waterfront Commons (green preview) before Apply"
+    },
+    "hybrid-09-g-integrated-result-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-09-g-integrated-result-after.png",
+      "caption": "HYBRID-09, world seed 6202, cell (2, 1), full workspace (1500 × 960); G · integrated design result (K1 + C2 crossing, Manhattan DNA, denser K1 edge, Waterfront Commons), View mode; chips: generated, no draft, saved as B"
+    },
+    "hybrid-09-f-scenario-compare.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-09-f-scenario-compare.png",
+      "caption": "HYBRID-09, world seed 6202, cell (2, 1), full workspace (1500 × 960); F · Compare: integrated design B against the procedural city A, same camera and scale, difference legend in the caption (green new, red removed, amber new height)"
+    }
+  },
+  "performance": {
+    "initialLoadMs": 2639,
+    "modeSwitchMs": {
+      "max": 32.1,
+      "n": 8
+    },
+    "applyCanalMs": 3032,
+    "scenarioSwitchMs": {
+      "max": 14.7,
+      "n": 3
+    },
+    "applyMs": {
+      "infrastructure": 3312,
+      "densityAndDna": 2751,
+      "landUse": 937,
+      "reconcile": 3624
+    },
+    "applies": [
+      1976,
+      2972,
+      3277,
+      2720,
+      875,
+      3594,
+      2753
+    ],
+    "maxDragFrameMs": 13.2,
+    "meanDragFrameMs": 4,
+    "maxPreviewMs": 15.6,
+    "bridgePreviewMs": [
+      38,
+      1136,
+      42,
+      42,
+      43
+    ],
+    "conseqMs": [
+      213,
+      23,
+      51,
+      24,
+      49,
+      199,
+      202,
+      252
+    ],
+    "pickMs": 0.4
+  },
+  "demo": {
+    "steps": [
+      "1 · The procedural city",
+      "2 · Change the infrastructure",
+      "3 · Urban character: DNA and density",
+      "4 · Program the space",
+      "5 · Compare alternatives"
+    ],
+    "canal": true,
+    "crossing": [
+      "C2"
+    ],
+    "dna": 9,
+    "density": 1,
+    "landUse": 33,
+    "luApplied": 32,
+    "scenarios": 2,
+    "compareShown": "B",
+    "exited": true
+  }
+}

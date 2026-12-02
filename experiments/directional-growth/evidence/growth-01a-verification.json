@@ -1,0 +1,103 @@
+{
+  "task": "GROWTH-01A verification",
+  "testedAt": "2026-11-18T04:33:34.955Z",
+  "node": "v24.20.0",
+  "checks": [
+    {
+      "id": "A1",
+      "what": "world unchanged by GROWTH-01A: initial and east hashes equal the GROWTH-01 values, with and without the debug capture; undo in debug mode restores the initial state",
+      "pass": true,
+      "detail": "{\"plain\":[\"53a1fe4b\",\"e6d2869a\"],\"debug\":[\"53a1fe4b\",\"e6d2869a\",\"53a1fe4b\"]}"
+    },
+    {
+      "id": "A2",
+      "what": "deterministic replay: the diagonal drag gives the GROWTH-01 state hash",
+      "pass": true,
+      "detail": "280531d6"
+    },
+    {
+      "id": "A3",
+      "what": "debug capture of the refused east candidate c_-2_0 equals the gate: 3 orphan pieces totalling 841 m (+ 1 geographic-water piece), each with drawable geometry",
+      "pass": true,
+      "detail": "[[\"c_-2_0:n26\",\"geographicWater\",758,7],[\"c_-2_0:n29\",\"orphan\",489,5],[\"c_-2_0:n44\",\"orphan\",188,4],[\"c_-2_0:n47\",\"orphan\",164,3]]"
+    },
+    {
+      "id": "A4",
+      "what": "cross-region ports consistent in both refusals: every expected join to a same-city neighbour exists at 0 m offset (no tolerance or snapping fault)",
+      "pass": true,
+      "detail": "{\"east\":[13,13],\"north\":[5,5]}"
+    },
+    {
+      "id": "A5",
+      "what": "east orphans are genuinely disconnected: no shared node with the root network, an independent passable-land search finds a path to root roads for each (generator gap, not validator error)",
+      "pass": true,
+      "detail": "[[\"c_-2_0:n29\",489,40,false],[\"c_-2_0:n44\",188,312,true],[\"c_-2_0:n47\",164,208,true]]"
+    },
+    {
+      "id": "A6",
+      "what": "north refusal is a misclassification: the piece has no passable path to a root road inside c_-4_-2, and its land across the shared edge reaches no root road in c_-4_-1 (the edge rule assumed it did)",
+      "pass": true,
+      "detail": "{\"side\":\"maxZ\",\"neighbour\":\"c_-4_-1\",\"edgeCells\":73,\"reachesRootRoadInNeighbour\":false,\"correctedClass\":\"geographicWater or geographicSlope (not orphan)\"}"
+    },
+    {
+      "id": "A7",
+      "what": "parcels have valid street access: every parcel has a frontage line on the road edge; frontage axis equals the road axis (p90 0°); in grown regions every frontage road reaches the city root",
+      "pass": true,
+      "detail": "[[\"c_-4_0\",0,1379,66],[\"c_-4_1\",0,1678,0],[\"c_-4_2\",0,1658,0]]"
+    },
+    {
+      "id": "A8",
+      "what": "buildings inside permitted geometry: none outside its parcel, no overlaps, none below the generator shoreline; footprint axis follows frontage (median ≤ 0.2°)",
+      "pass": true,
+      "detail": "[[\"c_-4_0\",0,0,0,3],[\"c_-4_1\",0,0,0,23],[\"c_-4_2\",0,0,0,0]]"
+    },
+    {
+      "id": "A9",
+      "what": "protected experiments and shared generators unchanged (same 360-file baseline as GROWTH-01; only the GROWTH-01 build input in vite.config.js differs)",
+      "pass": true,
+      "detail": "{\"files\":360,\"changed\":[\"vite.config.js\"]}"
+    },
+    {
+      "id": "B1",
+      "what": "debug layer in the page: components and refused pieces are drawn; the east and north refusals show the same pieces as Node; the world hash after east equals GROWTH-01",
+      "pass": true,
+      "detail": "{\"east\":{\"hash\":\"e6d2869a\",\"regions\":[\"c_-3_0\",\"c_-4_0\"],\"pieces\":[[-2,0,\"geographicWater\",758],[-2,0,\"orphan\",489],[-2,0,\"orphan\",188],[-2,0,\"orphan\",164]]},\"north\":{\"hash\":\"71826a8f\",\"regions\":[\"c_-4_-1\",\"c_-4_0\"],\"pieces\":[[-4,-2,\"orphan\",3692]]}}"
+    },
+    {
+      "id": "B2",
+      "what": "waterfront drawing fix changes only the picture: both pages reach the same world state after the south drag",
+      "pass": true,
+      "detail": "{\"before\":\"ef18c511\",\"after\":\"ef18c511\"}"
+    },
+    {
+      "id": "B3",
+      "what": "production build: the page loads, the east drag grows c_-3_0 and the world hash equals GROWTH-01 / Node",
+      "pass": true,
+      "detail": "{\"hash\":\"e6d2869a\",\"regions\":[\"c_-3_0\",\"c_-4_0\"],\"pieces\":[]}"
+    },
+    {
+      "id": "B4",
+      "what": "no page errors",
+      "pass": true,
+      "detail": "[]"
+    }
+  ],
+  "screenshots": {
+    "growth-01a-east-refusal-debug.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-01a-east-refusal-debug.png",
+      "caption": "GROWTH-01A · seed 6202 · ?debug=network · after the east drag (-4096,0)→(-2048,0): the refused candidate c_-2_0 drawn dashed (3 orphan pieces, 841 m; 1 geographic-water piece, 758 m); blue = roads that reach the city root"
+    },
+    "growth-01a-north-refusal-debug.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-01a-north-refusal-debug.png",
+      "caption": "GROWTH-01A · seed 6202 · ?debug=network · after the north drag (-4096,0)→(-4096,-2048): c_-4_-1 grown, c_-4_-2 refused; its 3.7 km piece (dashed) is cut off by water, joined only to a piece of c_-4_-1 that is itself water-isolated"
+    },
+    "growth-01a-waterfront-before.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-01a-waterfront-before.png",
+      "caption": "GROWTH-01A · seed 6202 · south drag · c_-4_1 shore, GROWTH-01 drawing: water painted from the 4 m nearest-node mask (shore up to one node off the line the blocks were cut against)"
+    },
+    "growth-01a-waterfront-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-01a-waterfront-after.png",
+      "caption": "GROWTH-01A · seed 6202 · south drag · same view: water painted at 2 m from the generator shoreline (bilinear height − water surface < 0); no building lies below it"
+    }
+  }
+}

@@ -383,17 +383,35 @@ function growLanes(sampler, network, params, passable, random) {
 }
 
 // ---------- strategies ----------
+// GROWTH-02A: versioned grid policy (opt-in, scoped to one synchronous call; the 03.1 path is the default).
+// 'G02A' — cardinal survey snap: a grid axis derived from terrain direction evidence (not inherited, not DNA-fixed) that
+// lies within cardinalSnapDeg of the world frame (0° / 90°) is snapped to it. Inherited grids follow their parent; larger
+// terrain-driven rotations (a real shoreline or valley direction) are kept. Spacing, phases and RNG order are unchanged.
+export const GRID_G02A = Object.freeze({ cardinalSnapDeg: 3 });
+let activeGridPolicy = null;
+export function withGridPolicy(policy, fn) { const before = activeGridPolicy; activeGridPolicy = policy; try { return fn(); } finally { activeGridPolicy = before; } }
+// CITY-02B (opt-in, additive): canonical world-north grid for one DNA, scoped to a synchronous call tree. Unlike G02A it is
+// an explicit DNA policy, not a tolerance snap: the DNA's primary grid axis is fixed (0 deg = streets along world x / z),
+// whatever the terrain direction evidence. It survives nested withGridPolicy calls. Without a scope nothing changes.
+let canonicalGrid = null;
+export const CANONICAL_GRID_C02B = Object.freeze({ version: 'CITY-02B/canonical-grid/v1', dna: 'manhattanGrid', axisDeg: 0 });
+export function withCanonicalGrid(policy, fn) { const before = canonicalGrid; canonicalGrid = policy; try { return fn(); } finally { canonicalGrid = before; } }
+const cardinalSnap = (deg, tol) => { const r = ((deg % 90) + 90) % 90; const off = Math.min(r, 90 - r); return off > 0 && off <= tol ? (r < 45 ? deg - r : deg + (90 - r)) : deg; };
+
 function gridStrategy(context) {
   const { sampler, builder, params, random, cityMatch, warnings } = context;
   const { originX, originZ, size } = sampler.grid;
   const half = size / 2;
-  const fixed = params.fixedAxisDeg ?? null; // 06.1: DNA-fixed axis (e.g. cardinal survey grid) overrides terrain direction
+  const canonical = canonicalGrid && cityMatch?.selectedDNA?.id === canonicalGrid.dna ? canonicalGrid : null; // CITY-02B (opt-in)
+  const fixed = params.fixedAxisDeg ?? (canonical ? canonical.axisDeg : null); // 06.1: DNA-fixed axis (e.g. cardinal survey grid) overrides terrain direction
   // G02b (optional): a growth chunk continues its parent's grid — same axis, and phases re-anchored so that the
   // parent's lines continue across the shared edge. Without options.growth the 03.1 path is unchanged.
   const inherited = context.options.growth?.grid ?? null;
-  const orientation = inherited ? inherited.axisDeg : fixed ?? cityMatch.networkHints?.orientation?.axisDeg;
+  const evidence = inherited ? null : fixed ?? cityMatch.networkHints?.orientation?.axisDeg;
+  const snapped = !inherited && fixed === null && activeGridPolicy === 'G02A' && Number.isFinite(evidence) ? cardinalSnap(evidence, GRID_G02A.cardinalSnapDeg) : evidence;
+  const orientation = inherited ? inherited.axisDeg : snapped;
   const theta = ((orientation ?? 0) * Math.PI) / 180;
-  context.meta.orientation = { axisDeg: orientation ?? 0, source: inherited ? `inherited from ${inherited.fromChunkId ?? 'parent chunk'}` : fixed !== null ? 'DNA config fixedAxisDeg' : orientation === null || orientation === undefined ? 'default 0° (no direction evidence)' : cityMatch.networkHints.orientation.source };
+  context.meta.orientation = { axisDeg: orientation ?? 0, ...(snapped !== evidence ? { snappedFromDeg: evidence, gridPolicy: 'G02A' } : {}), source: inherited ? `inherited from ${inherited.fromChunkId ?? 'parent chunk'}` : canonical ? canonical.version : fixed !== null ? 'DNA config fixedAxisDeg' : orientation === null || orientation === undefined ? 'default 0° (no direction evidence)' : cityMatch.networkHints.orientation.source };
   const u = { x: Math.cos(theta), z: Math.sin(theta) };
   const v = { x: -Math.sin(theta), z: Math.cos(theta) };
   const drawnA = random.next() * params.primarySpacing; // drawn in both paths: the random stream stays identical
@@ -608,29 +626,113 @@ function closeLoops(context, network) {
   return stats;
 }
 
+// TWIN-04 (opt-in, growth.entryBridges): a cross-city gate that no land path joins to this network (a river between) may be
+// joined by one bridge, under the rules the grid already uses: one continuous water run of at most maxBridgeSpan m, both
+// abutments on passable interior land, no too-steep ground under the deck line, deck grade at most maxBridgeGrade. The land
+// legs are least-cost paths on passable land; the bridge is a bridgeCandidate edge added after emission (as canalStreet does).
+// Joins stay few: at most one per shared edge, and after the region's first join a further gate joins only if its new road
+// is at most laneMaxLength (no trunk traced between gates along the city edge). A gate that fails any rule stays unjoined, with its reason. Draws no random
+// number, so the lanes that follow are unchanged.
+function bridgeEntries(context, network, gates, passable) {
+  const { sampler, params } = context;
+  const { waterMask, height, slope } = sampler.fields;
+  const spacing = sampler.grid.spacing;
+  const span = params.entryBridges.maxBridgeSpan; const grade = params.entryBridges.maxBridgeGrade;
+  const land = landCost(sampler, params, network);
+  const cost = (from, to) => (waterMask[to] ? spacing * params.entryBridges.waterCostFactor : land(from, to));
+  const records = []; let joined = 0; const joinedSides = new Set();
+  for (const gate of gates) {
+    const at = sampler.toWorld(gate.cell); const record = { connectionId: gate.inherited, gate: { x: at.x, z: at.z } };
+    records.push(record);
+    if (network.has(gate.cell)) { record.status = 'joined by land'; joined += 1; joinedSides.add(gate.side); continue; }
+    const path = searchPath(sampler, { sources: [gate.cell], passable: interior(sampler, index => passable(index) || waterMask[index] === 1, new Set([gate.cell])), stepCost: cost, isGoal: index => network.has(index) });
+    if (!path) { record.status = 'refused'; record.reason = 'no path over land and water'; continue; }
+    record.linkM = (path.length - 1) * spacing;
+    if (joinedSides.has(gate.side)) { record.status = 'refused'; record.reason = `one join per shared edge (${gate.side} already joined)`; continue; }
+    if (joined > 0 && record.linkM > params.laneMaxLength) { record.status = 'refused'; record.reason = `further join: new road ${record.linkM} m > ${params.laneMaxLength} m (laneMaxLength)`; continue; }
+    const wet = path.map(index => waterMask[index] === 1);
+    const first = wet.indexOf(true); const last = wet.lastIndexOf(true);
+    if (first < 0) { network.addPath(path, 'primary'); record.status = 'joined by land'; joined += 1; joinedSides.add(gate.side); continue; }
+    if (wet.slice(first, last + 1).some(w => !w)) { record.status = 'refused'; record.reason = 'more than one water crossing'; continue; }
+    if (first === 0 || last === path.length - 1) { record.status = 'refused'; record.reason = 'no land abutment'; continue; }
+    const a = path[first - 1]; const b = path[last + 1]; const pa = sampler.toWorld(a); const pb = sampler.toWorld(b);
+    const length = Math.hypot(pb.x - pa.x, pb.z - pa.z); const rise = Math.abs(height[b] - height[a]);
+    Object.assign(record, { bridge: { from: pa, to: pb, spanM: +length.toFixed(1), riseM: +rise.toFixed(2), grade: +(rise / Math.max(length, 1e-6)).toFixed(4) } });
+    if (length > span) { record.status = 'refused'; record.reason = `bridge span ${length.toFixed(0)} m > ${span} m`; continue; }
+    if (rise / Math.max(length, 1e-6) > grade) { record.status = 'refused'; record.reason = `bridge grade ${(100 * rise / length).toFixed(1)} % > ${100 * grade} %`; continue; }
+    const steps = Math.max(2, Math.ceil(length / spacing)); let steep = false;
+    for (let k = 1; k < steps; k += 1) { const i = sampler.indexAt(pa.x + ((pb.x - pa.x) * k) / steps, pa.z + ((pb.z - pa.z) * k) / steps); if (!waterMask[i] && slope[i] > params.maxSlopeDeg) steep = true; }
+    if (steep) { record.status = 'refused'; record.reason = 'too-steep ground under the deck line'; continue; }
+    network.addPath(path.slice(0, first), 'primary'); network.addPath(path.slice(last + 1), 'primary');
+    (context.entryBridgePairs ??= []).push([a, b]);
+    record.status = 'bridge'; joined += 1; joinedSides.add(gate.side);
+  }
+  return records;
+}
+
+// TWIN-07 (opt-in, growth.gridGates): the grid counterpart of an organic newcomer's cross-city gates. A grid keeps its own lines;
+// an accepted gate of the other city that no line of this grid meets is joined by one short street: a least-cost path on
+// passable land (no water, slope within the grid's limit) from the gate to the nearest grid road, never through another road
+// cell (so it crosses nothing), at most gateLinkMaxM long, one per shared edge. The grid edge it reaches is split there, so the
+// join is a real graph node. A gate that fails a rule stays unjoined, with its reason.
+function connectGridGates(context, gates) {
+  const { sampler, params, builder } = context; const { waterMask, slope } = sampler.fields; const spacing = sampler.grid.spacing;
+  const maxLink = params.gateLinkMaxM ?? params.primarySpacing;
+  const raster = () => { const owner = new Map(); for (const e of builder.edges.values()) { if (e.kind === 'canal') continue;
+    for (let k = 1; k < e.points.length; k += 1) { const a = e.points[k - 1]; const b = e.points[k]; const steps = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / (spacing / 2)));
+      for (let s = 0; s <= steps; s += 1) { const i = sampler.indexAt(a.x + ((b.x - a.x) * s) / steps, a.z + ((b.z - a.z) * s) / steps); if (i >= 0 && !owner.has(i)) owner.set(i, [e.id, k - 1]); } } } return owner; };
+  const land = i => !waterMask[i] && slope[i] <= params.maxSlopeDeg;
+  const cost = (from, to) => spacing * (1 + 3 * (slope[to] / params.maxSlopeDeg) ** 2);
+  const records = []; const joinedSides = new Set();
+  for (const g of gates) {
+    const record = { connectionId: g.connectionId, side: g.side }; records.push(record);
+    if (joinedSides.has(g.side)) { record.status = 'refused'; record.reason = `one join per shared edge (${g.side} already joined)`; continue; }
+    const owner = raster(); const start = sampler.indexAt(g.point.x, g.point.z);
+    if (start < 0 || !land(start)) { record.status = 'refused'; record.reason = 'gate on water or too steep for the grid'; continue; }
+    if ([...builder.nodes.values()].some(n => n.edges.size && Math.hypot(n.x - g.point.x, n.z - g.point.z) < 1)) { record.status = 'grid line meets the gate'; joinedSides.add(g.side); continue; }
+    const path = searchPath(sampler, { sources: [start], passable: i => owner.has(i) || (land(i) && !sampler.onBoundary(i)), stepCost: cost, isGoal: i => owner.has(i), maxCost: maxLink * 3 });
+    if (!path) { record.status = 'refused'; record.reason = 'no land path to the grid'; continue; }
+    record.linkM = (path.length - 1) * spacing;
+    if (record.linkM > maxLink) { record.status = 'refused'; record.reason = `connector ${record.linkM} m > ${maxLink} m`; continue; }
+    const [edgeId, seg] = owner.get(path.at(-1)); const e = builder.edges.get(edgeId); const a = e.points[seg]; const b = e.points[seg + 1]; const q = sampler.toWorld(path.at(-1));
+    const L2 = (b.x - a.x) ** 2 + (b.z - a.z) ** 2 || 1; const t = Math.max(0, Math.min(1, ((q.x - a.x) * (b.x - a.x) + (q.z - a.z) * (b.z - a.z)) / L2)); const join = { x: a.x + (b.x - a.x) * t, z: a.z + (b.z - a.z) * t };
+    builder.splitEdgeAt(edgeId, seg, join);
+    const pts = [{ x: g.point.x, z: g.point.z }, ...path.slice(1, -1).map(i => sampler.toWorld(i)), join].filter((p, k, list) => k === 0 || k === list.length - 1 || !(Math.abs((list[k - 1].x - p.x) * (list[k + 1].z - p.z) - (list[k - 1].z - p.z) * (list[k + 1].x - p.x)) < 1e-6));
+    builder.edge(pts, { kind: 'road', roadClass: 'secondary', width: params.widths.secondary, source: 'cross-city gate connector (TWIN-07)' });
+    record.status = 'connector'; joinedSides.add(g.side);
+  }
+  return records;
+}
+
 function organicStrategy(context, network = new CellNetwork(context.sampler, 'road')) {
   const { sampler, analysis, params, random, warnings } = context;
   const passable = index => !sampler.fields.waterMask[index] && sampler.fields.slope[index] <= params.maxSlopeDeg;
   const centres = centreCells(sampler, analysis, params, passable);
   let gates = gateCells(sampler, analysis, params, passable);
+  let start = null; // WORLD-02 (growth.startAtEntry): the network starts at the parent's road entry, not at the terrain centre
   // G02b (optional): on the side that faces the parent chunk, the parent's real road entries replace the proxy gate,
   // so the new lanes start where the parent's roads end. G03b: entries may carry their own side (accepted
   // interfaces of a neighbouring city); every side with entries uses them instead of its proxy gate.
   // Without options.growth the 03.1 path is unchanged.
   const growth = context.options.growth;
   if (growth?.entryPorts?.length && (growth.side || growth.entryPorts.some(e => e.side))) {
-    const entries = growth.entryPorts.filter(e => e.type === 'road').map(e => ({ side: e.side ?? growth.side, cell: sampler.indexAt(e.point.x, e.point.z), inherited: e.connectionId })).filter(e => e.cell >= 0 && passable(e.cell));
+    const entries = growth.entryPorts.filter(e => e.type === 'road').map(e => ({ side: e.side ?? growth.side, cell: sampler.indexAt(e.point.x, e.point.z), inherited: e.connectionId, crossCity: Boolean(e.otherCityId) })).filter(e => e.cell >= 0 && passable(e.cell));
     const sides = new Set(growth.entryPorts.map(e => e.side ?? growth.side));
     gates = [...gates.filter(g => !sides.has(g.side)), ...entries];
+    if (growth.startAtEntry && entries[0]) { // so the parent road continues even where water or slope separates its entry from the centre
+      const cols = sampler.fields.grid.columns; const cell = entries[0].cell + { minX: 1, maxX: -1, minZ: cols, maxZ: -cols }[entries[0].side]; // one cell inside: paths may not end on the boundary
+      if (cell >= 0 && passable(cell)) start = { cell };
+    }
     context.meta.inheritedEntries = { requested: growth.entryPorts.length, passable: entries.length, sides: [...sides] };
   }
   context.meta.targets = {
     centres: centres.map(item => ({ ...sampler.toWorld(item.cell), regionId: item.regionId, kind: 'terrain centroid (proxy; markets / gates TBD)' })),
     gates: gates.map(item => ({ ...sampler.toWorld(item.cell), side: item.side, kind: item.inherited ? `inherited road entry ${item.inherited}` : 'longest buildable boundary run (proxy for a gate)' })),
   };
-  if (!centres.length && !network.adjacency.size) { warnings.push('organic: no buildable centre found'); return network; }
-  if (!network.adjacency.size) network.addPath([centres[0].cell], 'primary');
-  connectTargets(sampler, network, [...gates.map(item => item.cell), ...centres.slice(1).map(item => item.cell)], params, passable, 'primary');
+  if (!centres.length && !start && !network.adjacency.size) { warnings.push('organic: no buildable centre found'); return network; }
+  if (!network.adjacency.size) network.addPath([(start ?? centres[0]).cell], 'primary');
+  connectTargets(sampler, network, [...gates.map(item => item.cell), ...centres.slice(start ? 0 : 1).map(item => item.cell)], params, passable, 'primary'); // from an entry start, every centre is a target
+  if (growth?.entryBridges) context.meta.entryBridges = bridgeEntries(context, network, gates.filter(g => g.crossCity && !network.has(g.cell)), passable); // TWIN-04 (opt-in)
   context.meta.lanes = growLanes(sampler, network, params, passable, random);
   if (params.loops && context.options.loops !== false) context.meta.loops = closeLoops(context, network);
   return network;
@@ -791,10 +893,14 @@ export function generateNetwork(fields, analysis, cityMatch, config, options = {
   if (strategy === 'grid') gridStrategy(context);
   else if (strategy === 'organic') context.created = emitCellNetwork(builder, organicStrategy(context), sampler, { ...params, source: 'least-cost path' });
   else canalStreetStrategy(context);
+  if (strategy === 'grid' && options.growth?.gridGates) context.meta.gateConnectors = connectGridGates(context, (options.growth.entryPorts ?? []).filter(e => e.otherCityId && e.type === 'road' && e.side)); // TWIN-07 (opt-in)
+  for (const [a, b] of context.entryBridgePairs ?? []) builder.edge([sampler.toWorld(a), sampler.toWorld(b)], { kind: 'bridgeCandidate', roadClass: 'bridge', width: params.widths.bridge ?? params.widths.primary, source: 'cross-city entry bridge (TWIN-04)' }); // TWIN-04
   context.meta.unresolvedCrossings = context.created.length ? resolveCrossings(builder, context.created) : 0;
   builder.pruneShortComponents(NETWORK_COMMON.minComponentLength);
   // 03.2: link steep-terrain-separated components and missing edge ports (surface first, tunnel if justified).
-  context.meta.connectivity = planConnectivity(builder, sampler, config.transitionWidth);
+  context.meta.connectivity = planConnectivity(builder, sampler, config.transitionWidth, options.growth?.linkToEntries ? (options.growth.entryPorts ?? []).map(e => e.point).filter(Boolean) : null); // ORIGIN-01: link pieces to the inherited roads
+  if (typeof options.growth?.frontier === 'function') { context.meta.frontier = options.growth.frontier(builder); builder.pruneShortComponents(NETWORK_COMMON.minComponentLength); } // TWIN-06: frontier-based continuation (growth chunks, opt-in)
+  if (typeof options.growth?.transition === 'function') { context.meta.boundaryTransition = options.growth.transition(builder); builder.pruneShortComponents(NETWORK_COMMON.minComponentLength); } // WORLD-04b: growing world only
   context.meta.warnings = warnings;
   return builder.finalize(sampler, { transitionWidth: config.transitionWidth, meta: context.meta });
 }

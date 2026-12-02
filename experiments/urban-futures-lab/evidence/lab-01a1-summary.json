@@ -1,0 +1,205 @@
+{
+  "source": {
+    "lab01a": "docs/procedural-mini-world/A-City-of-Cities/LAB-01A-SCENARIO-MATRIX.json",
+    "lab01a1": "docs/procedural-mini-world/A-City-of-Cities/LAB-01A1-OD-DATASET.json",
+    "testedAt": "2026-11-17T02:59:47.011Z"
+  },
+  "waterfront": {
+    "southLotsGeometricallyUnchanged": {
+      "X0-S0": "8 of 8",
+      "X0-S1": "8 of 8",
+      "P1-S0": "8 of 8",
+      "P1-S1": "8 of 8",
+      "P2-S0": "8 of 8",
+      "P2-S1": "8 of 8"
+    },
+    "southLotsReidentifiedByAnchor": {
+      "X0-S1": 8,
+      "P1-S1": 0,
+      "P2-S1": 8
+    },
+    "programLotOverlapM2": {
+      "P1vsX0-S0": 0,
+      "P2vsX0-S0": 0,
+      "P1vsX0-S1": 0,
+      "P2vsX0-S1": 0
+    }
+  },
+  "geometryVsX0": {
+    "P1vsX0": {
+      "lotsMeaningful": 1,
+      "buildingsMeaningful": 2,
+      "lot": {
+        "centroid": {
+          "x": 2042.4,
+          "z": 1238.8
+        },
+        "areaM2": 119,
+        "maxVertexShiftM": null,
+        "vertexCount": [
+          8,
+          9
+        ],
+        "areaChangeM2": 0.75
+      },
+      "roadAddedM": 8,
+      "deckAddedM": 15
+    },
+    "P2vsX0": {
+      "lotsMeaningful": 0,
+      "buildingsMeaningful": 0,
+      "lot": null,
+      "roadAddedM": 9,
+      "deckAddedM": 15
+    }
+  },
+  "od": {
+    "pairs": [
+      {
+        "id": "N-E>S-E",
+        "networkM": {
+          "X0": 441.9,
+          "P1": 83.2,
+          "P2": 167.6
+        },
+        "convention": "P1 shorter",
+        "usesC2": {
+          "P1": true,
+          "P2": true
+        },
+        "historical": false
+      },
+      {
+        "id": "N-E>S-C",
+        "networkM": {
+          "X0": 365.1,
+          "P1": 159.9,
+          "P2": 154.6
+        },
+        "convention": "no meaningful difference",
+        "usesC2": {
+          "P1": true,
+          "P2": true
+        },
+        "historical": false
+      },
+      {
+        "id": "N-E>S-W",
+        "networkM": {
+          "X0": 288.3,
+          "P1": 236.7,
+          "P2": 231.4
+        },
+        "convention": "no meaningful difference",
+        "usesC2": {
+          "P1": true,
+          "P2": true
+        },
+        "historical": false
+      },
+      {
+        "id": "N-C>S-E",
+        "networkM": {
+          "X0": 374.1,
+          "P1": 121.8,
+          "P2": 99.8
+        },
+        "convention": "P2 shorter",
+        "usesC2": {
+          "P1": true,
+          "P2": true
+        },
+        "historical": false
+      },
+      {
+        "id": "N-C>S-C",
+        "networkM": {
+          "X0": 297.3,
+          "P1": 198.5,
+          "P2": 86.8
+        },
+        "convention": "P2 shorter",
+        "usesC2": {
+          "P1": true,
+          "P2": true
+        },
+        "historical": false
+      },
+      {
+        "id": "N-C>S-W",
+        "networkM": {
+          "X0": 220.5,
+          "P1": 220.5,
+          "P2": 163.6
+        },
+        "convention": "P2 shorter",
+        "usesC2": {
+          "P1": false,
+          "P2": true
+        },
+        "historical": false
+      },
+      {
+        "id": "N-W>S-E",
+        "networkM": {
+          "X0": 293.6,
+          "P1": 293.6,
+          "P2": 279.7
+        },
+        "convention": "no meaningful difference",
+        "usesC2": {
+          "P1": false,
+          "P2": true
+        },
+        "historical": false
+      },
+      {
+        "id": "N-W>S-C",
+        "networkM": {
+          "X0": 216.8,
+          "P1": 216.8,
+          "P2": 216.8
+        },
+        "convention": "no meaningful difference",
+        "usesC2": {
+          "P1": false,
+          "P2": false
+        },
+        "historical": false
+      },
+      {
+        "id": "N-W>S-W",
+        "networkM": {
+          "X0": 140,
+          "P1": 140,
+          "P2": 140
+        },
+        "convention": "no meaningful difference",
+        "usesC2": {
+          "P1": false,
+          "P2": false
+        },
+        "historical": false
+      },
+      {
+        "id": "H",
+        "networkM": {
+          "X0": 398.7,
+          "P1": 126.4,
+          "P2": 124.4
+        },
+        "convention": "no meaningful difference",
+        "usesC2": {
+          "P1": true,
+          "P2": true
+        },
+        "historical": true
+      }
+    ],
+    "nine": {
+      "P1 shorter": 1,
+      "P2 shorter": 3,
+      "no meaningful difference": 5
+    }
+  }
+}

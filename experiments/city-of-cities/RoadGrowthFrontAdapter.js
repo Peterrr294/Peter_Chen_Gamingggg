@@ -13,6 +13,8 @@ import { MORPH_RULES, MorphologicalGrowth } from './MorphologicalGrowth.js';
 import { RAMP_RULES } from './RoadRampPlanner.js';
 import { interCityPlan } from './InterCityConnectionPlanner.js';
 import { cityRoot, integrityOfCandidate } from './NetworkIntegrity.js';
+import { growablePrototypes, prototypeOf, prototypeOfEngine, resolveLocalDNA } from './urbanDNA.js';
+import { GROWTH_DNA as LIBRARY_GROWTH_DNA, GROWTH_RULES as LIBRARY_GROWTH_RULES } from './growthDNA.js';
 
 export const FAILURE = Object.freeze({ candidate: 'candidateRejected', terrain: 'terrainConflict', network: 'networkConflict', generation: 'generationFailure', stalled: 'growthStalled' });
 // Strategies whose generator takes parent road entries. canalStreet ignores them while a canal region exists, so a
@@ -134,7 +136,9 @@ export class RoadGrowthFrontAdapter {
     }
     for (const { gx, gy, occupant } of occupied.values()) out.push({ ...base(gx, gy), parentChunkId: null, status: 'rejected', failureClass: FAILURE.candidate, rejectionReason: `occupied by ${occupant.chunkId} (${occupant.cityId})` });
     const fronts = this.morph.fronts(cityId, step);
-    if (!ROAD_DRIVEN_STRATEGIES.includes(strategy)) {
+    // WORLD-03: in the growing world (continuous terrain) canal cities grow from their road fronts too; their strategy
+    // continues canals and quays across chunk edges by itself (shared water runs). Legacy worlds unchanged.
+    if (!ROAD_DRIVEN_STRATEGIES.includes(strategy) && !(strategy === 'canalStreet' && w.terrainSource === 'continuous')) {
       const cells = new Map(fronts.map(f => [`${f.target.gx},${f.target.gy}`, f]));
       for (const f of cells.values()) out.push({ ...base(f.target.gx, f.target.gy), parentChunkId: f.sourceChunkId, status: 'rejected', failureClass: FAILURE.candidate, rejectionReason: `${strategy} city: waterfront growth mode not implemented (G02c-01 grows road-led cities only)` });
       return out.sort((a, b) => a.gy - b.gy || a.gx - b.gx);
@@ -166,6 +170,17 @@ export class RoadGrowthFrontAdapter {
         roadFronts: records, refusedFronts: list.filter(f => f.status !== 'eligible').map(x => ({ growthFrontId: x.growthFrontId, reason: x.reason })),
         ...e, status: e.rejectionReason ? 'rejected' : 'eligible', failureClass: e.rejectionReason ? failureClassOf(`terrain: ${e.rejectionReason}`) : null,
       };
+      // ORIGIN-01 (world grown from one origin): the distance to the city origin orders the candidates (priority = score /
+      // (1 + distance in cells)); it never rejects one, so it is an order, not a radius.
+      if (w.originGrowth && record.status === 'eligible') { const o = w.cities.get(cityId).worldCoordinate; record.originDistance = +Math.hypot(gx - o.gx, gy - o.gy).toFixed(3); record.priority = +(record.score / (1 + record.originDistance)).toFixed(4); }
+      // ORIGIN-04: the Local DNA of the cell, from its committed neighbours (stable order), the existing growth evaluation of
+      // the cell per enabled Verified prototype (environment), and the parent strategy (supported transitions only).
+      if (w.urbanDNA && record.status === 'eligible') {
+        const growable = growablePrototypes(w.urbanDNA); const weightsOf = c => c.outputs?.localDNA?.weights ?? { [prototypeOfEngine(c.cityId)?.prototypeId]: 1 };
+        const neighbours = Object.values(DIRECTIONS).map(([dx, dy]) => w.chunkAt(gx + dx, gy + dy)).filter(c => c?.outputs && c.cityId === cityId).map(c => ({ regionId: c.chunkId, weights: weightsOf(c) }));
+        const suitability = Object.fromEntries(growable.map(id => { const engine = prototypeOf(id).engine; const s = evaluateCandidate(w, { ...cand, cityId: engine }, step, LIBRARY_GROWTH_DNA[engine]); return [id, { base: s.base, valid: !s.rejectionReason, ...(s.rejectionReason ? { reason: s.rejectionReason } : {}) }]; }));
+        record.localDNA = resolveLocalDNA({ neighbours, parent: { regionId: parent.chunkId, dominant: parent.outputs.localDNA?.dominantPrototype ?? prototypeOfEngine(parent.cityId)?.prototypeId }, suitability, growable, sharpness: LIBRARY_GROWTH_RULES.selectionSharpness });
+      }
       // Working references for the attempt; not part of any saved or copied record.
       Object.defineProperties(record, { front: { value: front }, allFronts: { value: fronts } });
       out.push(record);
@@ -178,7 +193,7 @@ export class RoadGrowthFrontAdapter {
     const w = this.world;
     const chunkId = `c_${candidate.gx}_${candidate.gy}`;
     let built;
-    try { built = this.morph.buildFront(candidate.front, candidate.allFronts, step, { vertical: this.gradeProfile, ...(this.throughJunction ? { throughJunction: true } : {}), ...(this.interCity ? { interCityPlan: interCityPlan(w, this.morph, candidate.cityId, candidate.targetCoordinate) } : {}) }); } catch (error) {
+    try { built = this.morph.buildFront(candidate.front, candidate.allFronts, step, { vertical: this.gradeProfile, ...(this.throughJunction ? { throughJunction: true } : {}), ...(this.interCity ? { interCityPlan: interCityPlan(w, this.morph, candidate.cityId, candidate.targetCoordinate) } : {}), ...(candidate.localDNA ? { localDNA: candidate.localDNA } : {}) }); } catch (error) {
       if (w.chunks.get(chunkId)?.growthStep === step) w.removeGrowthChunk(chunkId);
       return { failure: { failureClass: FAILURE.generation, reason: `generator error: ${error.message}` } };
     }
@@ -191,7 +206,7 @@ export class RoadGrowthFrontAdapter {
   candidateSignature(candidate) {
     const w = this.world; const { gx, gy } = candidate;
     const neighbours = Object.values(DIRECTIONS).map(([dx, dy, , otherSide]) => { const c = w.chunkAt(gx + dx, gy + dy); return c ? `${c.chunkId}:${c.cityId}:${c.cityId === candidate.cityId ? c.outputs.signatures.network : ''}:${otherSide}` : '-'; });
-    return JSON.stringify({ front: candidate.sourceGrowthFrontId, parent: w.chunks.get(candidate.sourceChunkId).outputs.signatures.network, terrain: w.cell(gx, gy).terrainSeed, neighbours, profile: this.gradeProfile, rules: RAMP_RULES, ...(this.networkIntegrity ? { rootPorts: this.rootPorts(candidate) } : {}) });
+    return JSON.stringify({ front: candidate.sourceGrowthFrontId, parent: w.chunks.get(candidate.sourceChunkId).outputs.signatures.network, terrain: w.cell(gx, gy).terrainSeed, neighbours, profile: this.gradeProfile, rules: RAMP_RULES, ...(w.growth.entryBridges ? { entryBridges: true } : {}), ...(w.growth.frontier ? { frontier: true } : {}), ...(w.growth.gridGates ? { gridGates: true } : {}), ...(w.growth.frontierPorts ? { frontierPorts: true } : {}), ...(this.networkIntegrity ? { rootPorts: this.rootPorts(candidate) } : {}) });
   }
 
   // G02c-R1: which road ends of the parent and same-city neighbours the city root reaches (part of the cache signature).

@@ -1,0 +1,379 @@
+{
+  "task": "P03-00 Lite two-city coexistence",
+  "testedAt": "2026-11-08T03:53:47.101Z",
+  "node": "v24.20.0",
+  "rules": {
+    "minOriginSpacingM": 2000,
+    "budgetPerCity": 40
+  },
+  "checks": [
+    {
+      "name": "one shared engine: the world module only imports the existing engine, environment, block, parcel and DNA modules; no city name in the world module or any generator",
+      "pass": true,
+      "detail": "../p00b-road-front/roadGrowth.js, ../p00b-road-front/environment.js, ../p01-road-to-plot/urbanBlocks.js, ../p01-road-to-plot/parcels.js, ../p02-city-dna/cityDNA.js"
+    },
+    {
+      "name": "single-city mode unchanged: the six P02-02a runs reproduce every recorded metric after the engine change",
+      "pass": true,
+      "detail": "6 rows compared"
+    },
+    {
+      "name": "6201: origins by the engine rule (traversable, level), at least 2000 m apart, same on a re-run; one shared environment object",
+      "pass": true,
+      "detail": "Chicago (-5000, -4000), Fez (6500, -4500), 11511 m; Fez rule: most level site with every sample dry and slope ≤ 30°, mean slope ≤ 5°, on a 500 m lattice within 8000 m of (0, 0), at least 2000 m from 1 existing origin(s)"
+    },
+    {
+      "name": "6201: identity: distinct city ids; every block and parcel id carries its own city id; no duplicate object id",
+      "pass": true,
+      "detail": "442 object ids"
+    },
+    {
+      "name": "6201 chicago: own network root-reachable, grade ≤ 8 % (dense check), no crossing without a junction, valid blocks and parcels without overlap",
+      "pass": true,
+      "detail": "growing, 40 decisions, 6.512 km, 9 blocks, 278 parcels, conflicts 0"
+    },
+    {
+      "name": "6201 fez: own network root-reachable, grade ≤ 8 % (dense check), no crossing without a junction, valid blocks and parcels without overlap",
+      "pass": true,
+      "detail": "growing, 40 decisions, 2.899 km, 10 blocks, 142 parcels, conflicts 0"
+    },
+    {
+      "name": "6201: cities stay apart in space: no crossing, centreline distance ≥ the smaller clearance (28 m), no shared node, no parcel under the other city's road, no parcel overlap across cities",
+      "pass": true,
+      "detail": "nearest roads 10741 m apart; cross-city conflicts recorded 0 / 0"
+    },
+    {
+      "name": "6201 chicago: independent growth state: with no cross-city refusal, the city in the world equals the same city grown alone",
+      "pass": true,
+      "detail": "5CAA8115"
+    },
+    {
+      "name": "6201 fez: independent growth state: with no cross-city refusal, the city in the world equals the same city grown alone",
+      "pass": true,
+      "detail": "731027FC"
+    },
+    {
+      "name": "6201: determinism: the whole world (both cities, roads, blocks, parcels, conflicts) is identical on a re-run",
+      "pass": true,
+      "detail": "80 interleaved steps (chicago:1, fez:1, chicago:2, fez:2, ...)"
+    },
+    {
+      "name": "6202: origins by the engine rule (traversable, level), at least 2000 m apart, same on a re-run; one shared environment object",
+      "pass": true,
+      "detail": "Chicago (4000, -6000), Fez (1500, -3000), 3905 m; Fez rule: most level site with every sample dry and slope ≤ 30°, mean slope ≤ 5°, on a 500 m lattice within 8000 m of (0, 0), at least 2000 m from 1 existing origin(s)"
+    },
+    {
+      "name": "6202: identity: distinct city ids; every block and parcel id carries its own city id; no duplicate object id",
+      "pass": true,
+      "detail": "302 object ids"
+    },
+    {
+      "name": "6202 chicago: own network root-reachable, grade ≤ 8 % (dense check), no crossing without a junction, valid blocks and parcels without overlap",
+      "pass": true,
+      "detail": "growing, 40 decisions, 6.709 km, 7 blocks, 158 parcels, conflicts 0"
+    },
+    {
+      "name": "6202 fez: own network root-reachable, grade ≤ 8 % (dense check), no crossing without a junction, valid blocks and parcels without overlap",
+      "pass": true,
+      "detail": "growing, 40 decisions, 2.898 km, 7 blocks, 126 parcels, conflicts 0"
+    },
+    {
+      "name": "6202: cities stay apart in space: no crossing, centreline distance ≥ the smaller clearance (28 m), no shared node, no parcel under the other city's road, no parcel overlap across cities",
+      "pass": true,
+      "detail": "nearest roads 3562 m apart; cross-city conflicts recorded 0 / 0"
+    },
+    {
+      "name": "6202 chicago: independent growth state: with no cross-city refusal, the city in the world equals the same city grown alone",
+      "pass": true,
+      "detail": "065E6B28"
+    },
+    {
+      "name": "6202 fez: independent growth state: with no cross-city refusal, the city in the world equals the same city grown alone",
+      "pass": true,
+      "detail": "C979DE03"
+    },
+    {
+      "name": "6202: determinism: the whole world (both cities, roads, blocks, parcels, conflicts) is identical on a re-run",
+      "pass": true,
+      "detail": "80 interleaved steps (chicago:1, fez:1, chicago:2, fez:2, ...)"
+    },
+    {
+      "name": "6203: origins by the engine rule (traversable, level), at least 2000 m apart, same on a re-run; one shared environment object",
+      "pass": true,
+      "detail": "Chicago (3500, -2500), Fez (-2500, 7500), 11662 m; Fez rule: most level site with every sample dry and slope ≤ 30°, mean slope ≤ 5°, on a 500 m lattice within 8000 m of (0, 0), at least 2000 m from 1 existing origin(s)"
+    },
+    {
+      "name": "6203: identity: distinct city ids; every block and parcel id carries its own city id; no duplicate object id",
+      "pass": true,
+      "detail": "337 object ids"
+    },
+    {
+      "name": "6203 chicago: own network root-reachable, grade ≤ 8 % (dense check), no crossing without a junction, valid blocks and parcels without overlap",
+      "pass": true,
+      "detail": "growing, 40 decisions, 6.67 km, 10 blocks, 231 parcels, conflicts 0"
+    },
+    {
+      "name": "6203 fez: own network root-reachable, grade ≤ 8 % (dense check), no crossing without a junction, valid blocks and parcels without overlap",
+      "pass": true,
+      "detail": "growing, 40 decisions, 2.854 km, 4 blocks, 89 parcels, conflicts 0"
+    },
+    {
+      "name": "6203: cities stay apart in space: no crossing, centreline distance ≥ the smaller clearance (28 m), no shared node, no parcel under the other city's road, no parcel overlap across cities",
+      "pass": true,
+      "detail": "nearest roads 10929 m apart; cross-city conflicts recorded 0 / 0"
+    },
+    {
+      "name": "6203 chicago: independent growth state: with no cross-city refusal, the city in the world equals the same city grown alone",
+      "pass": true,
+      "detail": "6DD9503D"
+    },
+    {
+      "name": "6203 fez: independent growth state: with no cross-city refusal, the city in the world equals the same city grown alone",
+      "pass": true,
+      "detail": "3D1921A0"
+    },
+    {
+      "name": "6203: determinism: the whole world (both cities, roads, blocks, parcels, conflicts) is identical on a re-run",
+      "pass": true,
+      "detail": "80 interleaved steps (chicago:1, fez:1, chicago:2, fez:2, ...)"
+    },
+    {
+      "name": "controlled conflict test (TEST ONLY obstacle road 150 m from the Chicago origin): candidates are refused as CrossCitySpatialConflict; no Chicago road crosses it or comes within clearance; the obstacle is not moved; growth differs from the run without it",
+      "pass": true,
+      "detail": "140 refusals (e.g. step 1: crossCity: CrossCitySpatialConflict, 63.9 m from road e0 of test-obstacle < 64 m at 133.99991940368645 m); nearest Chicago road 102 m (clearance 64 m)"
+    },
+    {
+      "name": "Chrome builds the same three worlds as Node (origins, roads, blocks, parcels, conflicts of both cities)",
+      "pass": true,
+      "detail": "3 of 3 identical"
+    },
+    {
+      "name": "real clicks on the All / Chicago / Fez filter",
+      "pass": true,
+      "detail": "chicago → fez → all"
+    },
+    {
+      "name": "real click on a road in the world view opens the inspector with its city id, origin, conflicts and growth decision (step slider at 20)",
+      "pass": true,
+      "detail": "Fez (exploratory) · status Hypothesis · seed 6202 · city id fez · origin (1500, -3000) · cross-city conflicts 0"
+    },
+    {
+      "name": "no browser errors",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "seeds": {
+    "6201-chicago": {
+      "origin": {
+        "x": -5000,
+        "z": -4000,
+        "flatShare": 1,
+        "meanSlope": 2.2822084440140777,
+        "distance": 6403.1242374328485
+      },
+      "originDistanceM": 11511,
+      "status": "growing",
+      "decisions": 40,
+      "lengthKm": 6.512,
+      "roads": 42,
+      "crossCityConflicts": 0,
+      "rootReach": 1,
+      "maxGrade": 0.078,
+      "blocks": 9,
+      "parcels": 278,
+      "buildings": "Pending (P02-01a)",
+      "stalled": null
+    },
+    "6201-fez": {
+      "origin": {
+        "x": 6500,
+        "z": -4500,
+        "flatShare": 0.96,
+        "meanSlope": 2.2020961915461363,
+        "distance": 7905.694150420948
+      },
+      "originDistanceM": 11511,
+      "status": "growing",
+      "decisions": 40,
+      "lengthKm": 2.899,
+      "roads": 42,
+      "crossCityConflicts": 0,
+      "rootReach": 1,
+      "maxGrade": 0.067,
+      "blocks": 10,
+      "parcels": 142,
+      "buildings": "Pending (P02-01a)",
+      "stalled": null
+    },
+    "6202-chicago": {
+      "origin": {
+        "x": 4000,
+        "z": -6000,
+        "flatShare": 0.96,
+        "meanSlope": 2.1894082709930474,
+        "distance": 7211.102550927979
+      },
+      "originDistanceM": 3905,
+      "status": "growing",
+      "decisions": 40,
+      "lengthKm": 6.709,
+      "roads": 41,
+      "crossCityConflicts": 0,
+      "rootReach": 1,
+      "maxGrade": 0.079,
+      "blocks": 7,
+      "parcels": 158,
+      "buildings": "Pending (P02-01a)",
+      "stalled": null
+    },
+    "6202-fez": {
+      "origin": {
+        "x": 1500,
+        "z": -3000,
+        "flatShare": 0.96,
+        "meanSlope": 2.278583836058045,
+        "distance": 3354.1019662496847
+      },
+      "originDistanceM": 3905,
+      "status": "growing",
+      "decisions": 40,
+      "lengthKm": 2.898,
+      "roads": 41,
+      "crossCityConflicts": 0,
+      "rootReach": 1,
+      "maxGrade": 0.074,
+      "blocks": 7,
+      "parcels": 126,
+      "buildings": "Pending (P02-01a)",
+      "stalled": null
+    },
+    "6203-chicago": {
+      "origin": {
+        "x": 3500,
+        "z": -2500,
+        "flatShare": 0.96,
+        "meanSlope": 2.1937657623323203,
+        "distance": 4301.162633521313
+      },
+      "originDistanceM": 11662,
+      "status": "growing",
+      "decisions": 40,
+      "lengthKm": 6.67,
+      "roads": 41,
+      "crossCityConflicts": 0,
+      "rootReach": 1,
+      "maxGrade": 0.079,
+      "blocks": 10,
+      "parcels": 231,
+      "buildings": "Pending (P02-01a)",
+      "stalled": null
+    },
+    "6203-fez": {
+      "origin": {
+        "x": -2500,
+        "z": 7500,
+        "flatShare": 0.96,
+        "meanSlope": 2.255766757316996,
+        "distance": 7905.694150420949
+      },
+      "originDistanceM": 11662,
+      "status": "growing",
+      "decisions": 40,
+      "lengthKm": 2.854,
+      "roads": 42,
+      "crossCityConflicts": 0,
+      "rootReach": 1,
+      "maxGrade": 0.08,
+      "blocks": 4,
+      "parcels": 89,
+      "buildings": "Pending (P02-01a)",
+      "stalled": null
+    }
+  },
+  "conflictTest": {
+    "obstacle": [
+      {
+        "x": 4150,
+        "z": -6600
+      },
+      {
+        "x": 4150,
+        "z": -5400
+      }
+    ],
+    "conflicts": 140,
+    "firstConflicts": [
+      {
+        "step": 1,
+        "candidateId": "cand:1:front:0:tip:4",
+        "reason": "crossCity: CrossCitySpatialConflict, 63.9 m from road e0 of test-obstacle < 64 m at 133.99991940368645 m",
+        "polyline": [
+          {
+            "x": 4000,
+            "z": -6000
+          },
+          {
+            "x": 4102.846,
+            "z": -6122.567
+          }
+        ]
+      },
+      {
+        "step": 1,
+        "candidateId": "cand:1:front:1:tip:3",
+        "reason": "crossCity: CrossCitySpatialConflict, 63.9 m from road e0 of test-obstacle < 64 m at 133.99991940368645 m",
+        "polyline": [
+          {
+            "x": 4000,
+            "z": -5840
+          },
+          {
+            "x": 4102.846,
+            "z": -5717.433
+          }
+        ]
+      },
+      {
+        "step": 2,
+        "candidateId": "cand:2:front:0:side:0",
+        "reason": "crossCity: CrossCitySpatialConflict, crosses road e0 of test-obstacle",
+        "polyline": [
+          {
+            "x": 4000,
+            "z": -6000
+          },
+          {
+            "x": 4160,
+            "z": -6000
+          }
+        ]
+      }
+    ],
+    "minDistanceM": 102.5,
+    "rootReach": 1,
+    "differsFromWithout": true
+  },
+  "screenshots": {
+    "p03-00-world-6201-all.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/p03-00-world-6201-all.png",
+      "caption": "world seed 6201: Chicago (blue) and Fez (orange) in one world, terrain layer, 40 steps each; origins labelled"
+    },
+    "p03-00-world-6202-all.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/p03-00-world-6202-all.png",
+      "caption": "world seed 6202: Chicago (blue) and Fez (orange) in one world, terrain layer, 40 steps each; origins labelled"
+    },
+    "p03-00-world-6203-all.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/p03-00-world-6203-all.png",
+      "caption": "world seed 6203: Chicago (blue) and Fez (orange) in one world, terrain layer, 40 steps each; origins labelled"
+    },
+    "p03-00-world-6202-fez-parcels.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/p03-00-world-6202-fez-parcels.png",
+      "caption": "world seed 6202, filter Fez: blocks and parcels of the Fez city in the shared world"
+    },
+    "p03-00-world-inspector.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/p03-00-world-inspector.png",
+      "caption": "world seed 6202 at step 20: real click on Fez road e4"
+    }
+  }
+}

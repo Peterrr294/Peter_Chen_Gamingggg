@@ -1,0 +1,58 @@
+{
+  "veniceWaterNetwork": {
+    "frontier": {
+      "state": "URBAN_GROWTH_ELIGIBLE",
+      "urban": "eligible",
+      "reason": null
+    },
+    "influence": {
+      "abs": {
+        "manhattanGrid": 0.63060411981455,
+        "veniceWaterNetwork": 0.63060411981455
+      },
+      "rel": {
+        "manhattanGrid": 0.5,
+        "veniceWaterNetwork": 0.5
+      }
+    },
+    "accepted": false,
+    "reason": "Candidate refused by the growth validator: The 3 street(s) that lead here belong to land your city cannot reach: water already separates them from your city in c_-2_1.",
+    "outcome": null,
+    "ms": 4468,
+    "stages": [
+      [
+        "DNA influence sampling",
+        true,
+        null
+      ],
+      [
+        "growth context",
+        true,
+        null
+      ],
+      [
+        "hybrid negotiation (network, blocks, parcels, buildings)",
+        true,
+        null
+      ],
+      [
+        "chunk generation (terrain, network, blocks, parcels, buildings)",
+        true,
+        null
+      ],
+      [
+        "growth-front build",
+        true,
+        null
+      ],
+      [
+        "network connectivity validation",
+        true,
+        null
+      ]
+    ],
+    "chunk": null,
+    "hash": "bdfbc1f1",
+    "terrainOnly": []
+  }
+}

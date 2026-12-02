@@ -1,0 +1,248 @@
+{
+ "experiment": "HYBRID-05",
+ "version": "HYBRID-01.5 v1 (refine on by default; refine: false = HYBRID-01 v1) · Venice canalStreet 03.3 + Manhattan grid (anchor) + routePlanner v1 · Blocks 04.1b · Parcels 04.2 · Buildings 05.1 (ruleAt)",
+ "worldSeed": 6202,
+ "cell": {
+  "gx": 2,
+  "gy": 1
+ },
+ "urbanSeed": 620221,
+ "controlPoints": [
+  {
+   "x": 1830,
+   "z": 1180
+  },
+  {
+   "x": 1990,
+   "z": 1110
+  },
+  {
+   "x": 2210,
+   "z": 1050
+  },
+  {
+   "x": 2240,
+   "z": 820
+  }
+ ],
+ "preset": "grid",
+ "bridgeEdits": {
+  "C1": {
+   "anchor": {
+    "x": 1950,
+    "z": 925
+   }
+  }
+ },
+ "canal": {
+  "points": [
+   {
+    "x": 2090,
+    "z": 1212
+   },
+   {
+    "x": 1990,
+    "z": 1215
+   },
+   {
+    "x": 1860,
+    "z": 1225
+   }
+  ]
+ },
+ "crossing": {
+  "anchor": {
+   "x": 1950,
+   "z": 925
+  }
+ },
+ "refine": true,
+ "scenario": {
+  "id": "A",
+  "label": "K1 · no crossing over K1 · C1 edited",
+  "proposal": null,
+  "generatorVersion": "HYBRID-01.5 v1 (refine on by default; refine: false = HYBRID-01 v1) · Venice canalStreet 03.3 + Manhattan grid (anchor) + routePlanner v1 · Blocks 04.1b · Parcels 04.2 · Buildings 05.1 (ruleAt)",
+  "effectiveInput": {
+   "worldSeed": 6202,
+   "cell": {
+    "gx": 2,
+    "gy": 1
+   },
+   "controlPoints": [
+    {
+     "x": 1830,
+     "z": 1180
+    },
+    {
+     "x": 1990,
+     "z": 1110
+    },
+    {
+     "x": 2210,
+     "z": 1050
+    },
+    {
+     "x": 2240,
+     "z": 820
+    }
+   ],
+   "preset": "grid",
+   "crossing": {
+    "anchor": {
+     "x": 1950,
+     "z": 925
+    }
+   },
+   "bridgeEdits": {
+    "C1": {
+     "anchor": {
+      "x": 1950,
+      "z": 925
+     }
+    }
+   },
+   "canal": {
+    "points": [
+     {
+      "x": 2090,
+      "z": 1212
+     },
+     {
+      "x": 1990,
+      "z": 1215
+     },
+     {
+      "x": 1860,
+      "z": 1225
+     }
+    ]
+   },
+   "refine": true,
+   "exactWater": true,
+   "exactWaterRules": {
+    "clearM": 1,
+    "minEdgeM": 4
+   },
+   "refineRules": {
+    "route": {
+     "tolM": 8,
+     "costTol": 0.1,
+     "maxCutM": 10
+    },
+    "venice": {
+     "canal": {
+      "tol": 6,
+      "maxCut": 8
+     },
+     "road": {
+      "tol": 4.5,
+      "maxCut": 6
+     },
+     "clearanceCapCells": 2,
+     "roadSlopeDeg": 15
+    }
+   },
+   "weights": {
+    "label": "Grid-Oriented",
+    "slope": 0.5,
+    "align": 2.5,
+    "bridgeCostM": 60
+   },
+   "routeRules": {
+    "slopeLimitDeg": 10,
+    "maxBridgeSpanM": 80,
+    "maxBridgeGrade": 0.06
+   },
+   "districtM": 160,
+   "quayKeepM": 20,
+   "axisDeg": 0,
+   "urbanSeed": 620221,
+   "version": "HYBRID-01.5 v1 (refine on by default; refine: false = HYBRID-01 v1) · Venice canalStreet 03.3 + Manhattan grid (anchor) + routePlanner v1 · Blocks 04.1b · Parcels 04.2 · Buildings 05.1 (ruleAt)"
+  },
+  "signatures": {
+   "network": "F3FF553F",
+   "blocks": "94D36D77",
+   "parcels": "0FB54FCD",
+   "buildings": "31D8B12B"
+  },
+  "geometryHash": "b0fb8220",
+  "finalMetrics": {
+   "boundary": {
+    "study": "512 m research area",
+    "cell": "1024 m generated cell"
+   },
+   "waterAreaM2": {
+    "study": 37104
+   },
+   "landRoadM": {
+    "study": 4904,
+    "cell": 11141
+   },
+   "landComponents": {
+    "cell": 2,
+    "generator": 2
+   },
+   "bridges": {
+    "cell": 9,
+    "study": 5
+   },
+   "blocks": {
+    "cell": 52
+   },
+   "parcels": {
+    "study": 441,
+    "cell": 1406
+   },
+   "buildings": {
+    "study": 402,
+    "cell": 1219
+   },
+   "buildingsStudyByCentroid": 402,
+   "route": {
+    "networkM": 398.7,
+    "completeM": 420.6,
+    "detourRatio": 8.63,
+    "bridgesUsed": []
+   },
+   "conflicts": {
+    "exact": {
+     "field": "phi_total (authoritative water incl. the designer canal), whole cell",
+     "roadSamplesInWater": 0,
+     "buildingsInWater": 0
+    },
+    "planningGrid": {
+     "roadSamplesInWater": 0,
+     "roadsCrossingCanals": 0,
+     "buildingsInWater": 0,
+     "buildingsTouchingBankCells": 2
+    }
+   }
+  },
+  "access": [
+   {
+    "id": "O",
+    "label": "Origin (north of K1)",
+    "x": 2030,
+    "z": 1184
+   },
+   {
+    "id": "D",
+    "label": "Destination (south of K1)",
+    "x": 2030,
+    "z": 1244
+   }
+  ],
+  "route": {
+   "reachable": true,
+   "networkM": 398.7,
+   "completeM": 420.6,
+   "accessOffsetM": {
+    "origin": 4,
+    "destination": 17.9
+   },
+   "detourRatio": 8.63,
+   "bridgesUsed": [],
+   "reason": null
+  }
+ }
+}

@@ -1,0 +1,1300 @@
+{
+  "task": "HYBRID-05.1 Stable Parcel Generation & Change Attribution",
+  "testedAt": "2026-11-15T06:47:48.235Z",
+  "checks": [
+    {
+      "name": "D1 · the HYBRID-05 baseline is preserved: parcelIdentity \"shape\" reproduces the exported A / B / C scenarios exactly (signatures and geometry hash)",
+      "pass": true,
+      "detail": "{\"A\":{\"network\":\"F3FF553F\",\"blocks\":\"94D36D77\",\"parcels\":\"0FB54FCD\",\"buildings\":\"31D8B12B\"},\"B\":{\"network\":\"28B1176C\",\"blocks\":\"09F5E08D\",\"parcels\":\"42F820DC\",\"buildings\":\"1AA65E7D\"}}"
+    },
+    {
+      "name": "D2 · diagnosis reproduced: legacy A → B changes about 104 parcels; the large Venice block (≈ 78,000 m²) moved ≤ 0.02 m but got a new id (re-identified); most changed lots have no spatial cause (unexplained re-randomisation by id / run-key change)",
+      "pass": true,
+      "detail": "{\"changed\":[104,105],\"bigBlock\":{\"id\":\"B0ulhcnv0b3zota\",\"areaM2\":78063,\"centre\":{\"x\":1959,\"z\":1408},\"kind\":\"re-identified\",\"maxShiftM\":0.01},\"unexplained\":89,\"identityOnly\":1}"
+    },
+    {
+      "name": "D3 · stable identity: every block anchored (0 collisions), streets passed as frontage strokes, building seeds from parcel anchors; the result depends only on the final design state (edits in another order and a second run give identical signatures)",
+      "pass": true,
+      "detail": "{\"blocks\":\"52/52\",\"strokes\":{\"roadEdges\":141,\"strokes\":111,\"joinsMerged\":30,\"junctionVerticesDropped\":24,\"maxDegree\":3,\"ms\":1},\"parcelKeys\":{\"scheme\":\"parcel-anchor-minhash\",\"latticeM\":1,\"parcels\":1414,\"shapeKeyFallback\":0,\"collisions\":0},\"adapterMs\":83.1}"
+    },
+    {
+      "name": "T1 · a tiny block-boundary perturbation no longer reshuffles the block: in A → B the large block keeps its id (outline moved ≤ 0.02 m, \"perturbed\"); changed parcels A → B drop from about 104 to ≤ 2, all next to the new junction",
+      "pass": true,
+      "detail": "{\"bigBlock\":{\"id\":\"BA483_378\",\"kind\":\"perturbed\",\"maxShiftM\":0.01},\"before\":[104,105],\"after\":[1,1]}"
+    },
+    {
+      "name": "T2 · A / B / C differences correctly attributed: no unexplained re-layout of parcels or buildings in A → B, A → C, B → C (legacy: 89 / 64 / 77 unexplained parcels)",
+      "pass": true,
+      "detail": "{\"stableChangedParcels\":[1,0,4],\"legacyUnexplained\":[89,64,77]}"
+    },
+    {
+      "name": "T3 · valid parcel geometry: stable A / B / C have no zero-area or self-intersecting parcel, no road through a building, no road or building in the authoritative water; parcel and building counts within 3 % of the legacy city (new documented baseline)",
+      "pass": true,
+      "detail": "{\"legacy\":{\"parcelsStudy\":441,\"parcelsCell\":1406,\"buildingsStudy\":402,\"buildingsCell\":1219,\"zeroArea\":0,\"selfIntersecting\":0,\"roadsInBuildings\":0,\"buildingsCrossedByRoads\":0,\"exact\":{\"field\":\"phi_total (authoritative water incl. the designer canal), whole cell\",\"roadSamplesInWater\":0,\"buildingsInWater\":0},\"roadCanalCrossings\":0},\"stable\":{\"parcelsStudy\":448,\"parcelsCell\":1414,\"buildingsStudy\":395,\"buildingsCell\":1213,\"zeroArea\":0,\"selfIntersecting\":0,\"roadsInBuildings\":0,\"buildingsCrossedByRoads\":0,\"exact\":{\"field\":\"phi_total (authoritative water incl. the designer canal), whole cell\",\"roadSamplesInWater\":0,\"buildingsInWater\":0},\"roadCanalCrossings\":0}}"
+    },
+    {
+      "name": "T4 · a small local bridge edit (C1 moved 4 m) changes ≤ 2 parcels instead of the legacy 28 (11 of them unexplained)",
+      "pass": true,
+      "detail": "{\"legacy\":{\"total\":28,\"areaM2\":3895,\"explainedByBlock\":1,\"explainedByNearbyChange\":16,\"propagatedInReshapedBlock\":0,\"propagatedAlongChangedStreet\":7,\"unexplained\":4,\"unexplainedAreaM2\":464},\"stable\":{\"total\":1,\"areaM2\":179,\"explainedByBlock\":0,\"explainedByNearbyChange\":1,\"propagatedInReshapedBlock\":0,\"propagatedAlongChangedStreet\":0,\"unexplained\":0,\"unexplainedAreaM2\":0}}"
+    },
+    {
+      "name": "T5 · real changes still regenerate: moving the main road 30 m and the canal tip 6 m re-lay the affected lots (dozens to hundreds of parcels, new / reshaped blocks), the cities stay valid, and almost every changed lot has a spatial cause (≤ 2 unexplained per side)",
+      "pass": true,
+      "detail": "{\"main-road point 2 moved 30 m (real block changes)\":{\"legacy\":[258,39646],\"stable\":[58,9242],\"stableUnexplained\":1,\"propagated\":12},\"canal K2 moved 6 m (water and quay changes)\":{\"legacy\":[888,134674],\"stable\":[262,40229],\"stableUnexplained\":0,\"propagated\":46}}"
+    },
+    {
+      "name": "T6 · determinism: a stable scenario snapshot regenerates to identical signatures and geometry hash; the generator version records the parcel identity",
+      "pass": true,
+      "detail": "parcel identity: block anchors + frontage strokes + parcel anchors (HYBRID-05.1; parcelIdentity shape = HYBRID-05)"
+    },
+    {
+      "name": "T7 · accessibility-ratio audit: O–D straight line 60 m; snapped points 46.2 m apart (the HYBRID-05 denominator); network detour ratio = network ÷ snapped straight line (8.63 / 2.74 / 2.69, unchanged); door-to-door ratio = complete route (incl. 4 + 17.9 m offsets) ÷ 60 m; both consistent in every scenario",
+      "pass": true,
+      "detail": "{\"A\":{\"straightOD_M\":60,\"snappedStraightM\":46.2,\"networkM\":398.7,\"accessOffsetM\":{\"origin\":4,\"destination\":17.9},\"completeM\":420.6,\"detourRatio\":8.63,\"detourRatioCheck\":8.63,\"completeRatio\":7.01,\"completeRatioCheck\":7.01,\"hybrid05Reported\":8.63},\"B\":{\"straightOD_M\":60,\"snappedStraightM\":46.2,\"networkM\":126.4,\"accessOffsetM\":{\"origin\":4,\"destination\":17.9},\"completeM\":148.3,\"detourRatio\":2.74,\"detourRatioCheck\":2.74,\"completeRatio\":2.47,\"completeRatioCheck\":2.47,\"hybrid05Reported\":2.74},\"C\":{\"straightOD_M\":60,\"snappedStraightM\":46.2,\"networkM\":124.4,\"accessOffsetM\":{\"origin\":4,\"destination\":17.9},\"completeM\":146.3,\"detourRatio\":2.69,\"detourRatioCheck\":2.69,\"completeRatio\":2.44,\"completeRatioCheck\":2.44,\"hybrid05Reported\":2.69}}"
+    },
+    {
+      "name": "T8 · no performance regression: full generation with the stable identity within 10 % of the legacy generation; adapter (block anchors + strokes + 1 m parcel anchors) ≤ 150 ms per city",
+      "pass": true,
+      "detail": "{\"generationMs\":{\"shape\":[1986,404,426],\"stable\":[2052,388,411],\"meanShape\":939,\"meanStable\":950},\"adapterMs\":71.2,\"strokesMs\":0.5,\"diffMs\":{\"legacyAB\":105,\"stableAB\":28}}"
+    },
+    {
+      "name": "S1 · synthetic boundary perturbations of every real block (≥ 20 lattice points, 5 random trials each): the block id survives every ±0.01 m move and ≥ 98 % of ±0.1 m moves of all vertices (the exact-shape id changes in all of them); larger ±0.5 m moves flip only occasionally (anchor point crossed)",
+      "pass": true,
+      "detail": "{\"trials\":540,\"flips\":{\"±0.01 m\":\"0 of 180\",\"±0.1 m\":\"0 of 180\",\"±0.5 m\":\"11 of 180\"}}"
+    },
+    {
+      "name": "S2 · synthetic split / merge: a 120 × 60 m block split into two halves → the half that holds the anchor keeps the id, the other half gets a new one; merging them back gives the original id (lineage, deterministic)",
+      "pass": true,
+      "detail": "{\"whole\":\"506_327\",\"left\":\"506_327\",\"right\":\"528_328\"}"
+    },
+    {
+      "name": "P1 · shared generators (block, parcel, building, StableIdentity), Twin World, film, environment.js and hybrid-core unchanged (sha256 vs the snapshot before HYBRID-05.1)",
+      "pass": true,
+      "detail": "95 files; changed []"
+    },
+    {
+      "name": "B1 · a HYBRID-05 scenario export still loads: Apply regenerates it with the current generator, the version change is reported (not a silent mismatch), the city = Node stable B, and it is kept as scenario B",
+      "pass": true,
+      "detail": "Loaded scenario B was saved with an older generator (HYBRID-05: exact-shape parcel identity); regenerated with the current generator (HYBRID-05.1 parcel identit (2451 ms)"
+    },
+    {
+      "name": "B2 · A, B and C in the page = Node stable cities (signatures; the same design state gives the same city whether B was loaded from an old file or reached by Apply)",
+      "pass": true,
+      "detail": "[\"A: K1 · no crossing over K1 · C1 edited\",\"B: K1 · P1 · C1 edited\",\"C: K1 · C2 crossing · C1 edited\"]"
+    },
+    {
+      "name": "B3 · page differences = Node (B against A, C against B), including the change attribution (0 unexplained)",
+      "pass": true,
+      "detail": "{\"BA\":{\"parcels\":{\"added\":{\"cell\":1,\"study\":1},\"removed\":{\"cell\":1,\"study\":1},\"perturbedWithin5cm\":3},\"unexplained\":0,\"identityOnly\":15}}"
+    },
+    {
+      "name": "B4 · determinism survives Verify and Save / Load: Verify regenerates A identically; the exported C (current generator) loads in a new page and Apply reproduces it exactly",
+      "pass": true,
+      "detail": "{\"verify\":true,\"verifyMs\":2026,\"load\":{\"id\":\"C\",\"same\":true,\"versionChanged\":false}}"
+    },
+    {
+      "name": "B5 · Edit Roads, Apply, Undo and Reset work with the stable identity (road point dragged → valid preview → new city; Undo returns to A; Reset to the original city); road / water constraints hold",
+      "pass": true,
+      "detail": "apply 2237 ms"
+    },
+    {
+      "name": "B6 · performance in the page: Apply ≤ 4 s, drag frames ≤ 50 ms; no browser errors",
+      "pass": true,
+      "detail": "{\"legacyLoadApplyMs\":2451,\"applies\":[1930,2188,2150,2142,2165,1924],\"maxDragFrameMs\":2.5,\"verifyMs\":2026,\"errors\":[]}"
+    }
+  ],
+  "diagnosis": {
+    "chain": [
+      "block id = hash of the exact outline (3-decimal coordinates; StableIdentity.geometryKey)",
+      "parcel run key = block id | run end points | side; one jitter stream per run (ParcelGenerator)",
+      "frontage samples every 2 m from each edge start; a new junction splits the edge → new sample phase and new run keys for the whole street",
+      "parcel id = block id + \"-P\" + exact parcel shape key; building seed = parcel shape key (BuildingGenerator)"
+    ],
+    "bigBlock": {
+      "id": "B0ulhcnv0b3zota",
+      "areaM2": 78063,
+      "centre": {
+        "x": 1959,
+        "z": 1408
+      },
+      "kind": "re-identified",
+      "maxShiftM": 0.01
+    },
+    "legacy": {
+      "AB": {
+        "parcels": {
+          "removed": {
+            "total": 104,
+            "areaM2": 15787,
+            "explainedByBlock": 0,
+            "explainedByNearbyChange": 15,
+            "propagatedInReshapedBlock": 0,
+            "propagatedAlongChangedStreet": 0,
+            "unexplained": 89,
+            "unexplainedAreaM2": 13746
+          },
+          "added": {
+            "total": 105,
+            "areaM2": 15568,
+            "explainedByBlock": 0,
+            "explainedByNearbyChange": 15,
+            "propagatedInReshapedBlock": 0,
+            "propagatedAlongChangedStreet": 0,
+            "unexplained": 90,
+            "unexplainedAreaM2": 13581
+          },
+          "identityOnly": 1,
+          "perturbedWithin5cm": 0
+        },
+        "buildings": {
+          "removed": {
+            "total": 91,
+            "areaM2": 9911,
+            "explainedByBlock": 0,
+            "explainedByNearbyChange": 13,
+            "propagatedInReshapedBlock": 0,
+            "propagatedAlongChangedStreet": 0,
+            "unexplained": 78,
+            "unexplainedAreaM2": 8300
+          },
+          "added": {
+            "total": 92,
+            "areaM2": 9650,
+            "explainedByBlock": 0,
+            "explainedByNearbyChange": 14,
+            "propagatedInReshapedBlock": 0,
+            "propagatedAlongChangedStreet": 0,
+            "unexplained": 78,
+            "unexplainedAreaM2": 8019
+          }
+        },
+        "blocks": {
+          "added": {
+            "cell": 4,
+            "study": 3,
+            "new or split outline": 3,
+            "reshaped": 0,
+            "re-identified": 1,
+            "reshaped, same id": 0,
+            "perturbed": 0
+          },
+          "removed": {
+            "cell": 3,
+            "study": 2,
+            "new or split outline": 2,
+            "reshaped": 0,
+            "re-identified": 1,
+            "reshaped, same id": 0,
+            "perturbed": 0
+          }
+        }
+      },
+      "AC": {
+        "parcels": {
+          "removed": {
+            "total": 104,
+            "areaM2": 15787,
+            "explainedByBlock": 0,
+            "explainedByNearbyChange": 16,
+            "propagatedInReshapedBlock": 0,
+            "propagatedAlongChangedStreet": 24,
+            "unexplained": 64,
+            "unexplainedAreaM2": 9754
+          },
+          "added": {
+            "total": 106,
+            "areaM2": 15762,
+            "explainedByBlock": 0,
+            "explainedByNearbyChange": 15,
+            "propagatedInReshapedBlock": 0,
+            "propagatedAlongChangedStreet": 26,
+            "unexplained": 65,
+            "unexplainedAreaM2": 9748
+          },
+          "identityOnly": 1,
+          "perturbedWithin5cm": 0
+        },
+        "buildings": {
+          "removed": {
+            "total": 91,
+            "areaM2": 9911,
+            "explainedByBlock": 0,
+            "explainedByNearbyChange": 14,
+            "propagatedInReshapedBlock": 0,
+            "propagatedAlongChangedStreet": 19,
+            "unexplained": 58,
+            "unexplainedAreaM2": 6003
+          },
+          "added": {
+            "total": 86,
+            "areaM2": 9043,
+            "explainedByBlock": 0,
+            "explainedByNearbyChange": 14,
+            "propagatedInReshapedBlock": 0,
+            "propagatedAlongChangedStreet": 20,
+            "unexplained": 52,
+            "unexplainedAreaM2": 5069
+          }
+        },
+        "blocks": {
+          "added": {
+            "cell": 4,
+            "study": 3,
+            "new or split outline": 3,
+            "reshaped": 1,
+            "re-identified": 0,
+            "reshaped, same id": 0,
+            "perturbed": 0
+          },
+          "removed": {
+            "cell": 3,
+            "study": 2,
+            "new or split outline": 2,
+            "reshaped": 1,
+            "re-identified": 0,
+            "reshaped, same id": 0,
+            "perturbed": 0
+          }
+        }
+      },
+      "BC": {
+        "parcels": {
+          "removed": {
+            "total": 104,
+            "areaM2": 15509,
+            "explainedByBlock": 0,
+            "explainedByNearbyChange": 17,
+            "propagatedInReshapedBlock": 0,
+            "propagatedAlongChangedStreet": 10,
+            "unexplained": 77,
+            "unexplainedAreaM2": 11879
+          },
+          "added": {
+            "total": 105,
+            "areaM2": 15702,
+            "explainedByBlock": 0,
+            "explainedByNearbyChange": 15,
+            "propagatedInReshapedBlock": 0,
+            "propagatedAlongChangedStreet": 26,
+            "unexplained": 64,
+            "unexplainedAreaM2": 9689
+          },
+          "identityOnly": 2,
+          "perturbedWithin5cm": 0
+        },
+        "buildings": {
+          "removed": {
+            "total": 91,
+            "areaM2": 9470,
+            "explainedByBlock": 0,
+            "explainedByNearbyChange": 16,
+            "propagatedInReshapedBlock": 0,
+            "propagatedAlongChangedStreet": 9,
+            "unexplained": 66,
+            "unexplainedAreaM2": 6552
+          },
+          "added": {
+            "total": 85,
+            "areaM2": 8864,
+            "explainedByBlock": 0,
+            "explainedByNearbyChange": 14,
+            "propagatedInReshapedBlock": 0,
+            "propagatedAlongChangedStreet": 20,
+            "unexplained": 51,
+            "unexplainedAreaM2": 4890
+          }
+        },
+        "blocks": {
+          "added": {
+            "cell": 4,
+            "study": 3,
+            "new or split outline": 3,
+            "reshaped": 1,
+            "re-identified": 0,
+            "reshaped, same id": 0,
+            "perturbed": 0
+          },
+          "removed": {
+            "cell": 4,
+            "study": 3,
+            "new or split outline": 3,
+            "reshaped": 1,
+            "re-identified": 0,
+            "reshaped, same id": 0,
+            "perturbed": 0
+          }
+        }
+      }
+    }
+  },
+  "identity": {
+    "A": {
+      "scheme": "anchor-minhash",
+      "latticeM": 4,
+      "blocks": 52,
+      "anchored": 52,
+      "shapeIdFallback": 0,
+      "collisions": 0,
+      "adapterMs": 83.1,
+      "mode": "stable",
+      "strokes": {
+        "roadEdges": 141,
+        "strokes": 111,
+        "joinsMerged": 30,
+        "junctionVerticesDropped": 24,
+        "maxDegree": 3,
+        "ms": 1
+      },
+      "parcelKeys": {
+        "scheme": "parcel-anchor-minhash",
+        "latticeM": 1,
+        "parcels": 1414,
+        "shapeKeyFallback": 0,
+        "collisions": 0
+      }
+    },
+    "B": {
+      "scheme": "anchor-minhash",
+      "latticeM": 4,
+      "blocks": 53,
+      "anchored": 53,
+      "shapeIdFallback": 0,
+      "collisions": 0,
+      "adapterMs": 71.2,
+      "mode": "stable",
+      "strokes": {
+        "roadEdges": 145,
+        "strokes": 113,
+        "joinsMerged": 32,
+        "junctionVerticesDropped": 26,
+        "maxDegree": 3,
+        "ms": 0.5
+      },
+      "parcelKeys": {
+        "scheme": "parcel-anchor-minhash",
+        "latticeM": 1,
+        "parcels": 1414,
+        "shapeKeyFallback": 0,
+        "collisions": 0
+      }
+    },
+    "C": {
+      "scheme": "anchor-minhash",
+      "latticeM": 4,
+      "blocks": 53,
+      "anchored": 53,
+      "shapeIdFallback": 0,
+      "collisions": 0,
+      "adapterMs": 60.6,
+      "mode": "stable",
+      "strokes": {
+        "roadEdges": 145,
+        "strokes": 113,
+        "joinsMerged": 32,
+        "junctionVerticesDropped": 26,
+        "maxDegree": 3,
+        "ms": 0.6
+      },
+      "parcelKeys": {
+        "scheme": "parcel-anchor-minhash",
+        "latticeM": 1,
+        "parcels": 1414,
+        "shapeKeyFallback": 0,
+        "collisions": 0
+      }
+    }
+  },
+  "stable": {
+    "AB": {
+      "parcels": {
+        "removed": {
+          "total": 1,
+          "areaM2": 119,
+          "explainedByBlock": 0,
+          "explainedByNearbyChange": 1,
+          "propagatedInReshapedBlock": 0,
+          "propagatedAlongChangedStreet": 0,
+          "unexplained": 0,
+          "unexplainedAreaM2": 0
+        },
+        "added": {
+          "total": 1,
+          "areaM2": 120,
+          "explainedByBlock": 0,
+          "explainedByNearbyChange": 1,
+          "propagatedInReshapedBlock": 0,
+          "propagatedAlongChangedStreet": 0,
+          "unexplained": 0,
+          "unexplainedAreaM2": 0
+        },
+        "identityOnly": 15,
+        "perturbedWithin5cm": 3
+      },
+      "buildings": {
+        "removed": {
+          "total": 2,
+          "areaM2": 197,
+          "explainedByBlock": 0,
+          "explainedByNearbyChange": 2,
+          "propagatedInReshapedBlock": 0,
+          "propagatedAlongChangedStreet": 0,
+          "unexplained": 0,
+          "unexplainedAreaM2": 0
+        },
+        "added": {
+          "total": 2,
+          "areaM2": 197,
+          "explainedByBlock": 0,
+          "explainedByNearbyChange": 2,
+          "propagatedInReshapedBlock": 0,
+          "propagatedAlongChangedStreet": 0,
+          "unexplained": 0,
+          "unexplainedAreaM2": 0
+        }
+      },
+      "blocks": {
+        "added": {
+          "cell": 4,
+          "study": 3,
+          "new or split outline": 1,
+          "reshaped": 0,
+          "re-identified": 0,
+          "reshaped, same id": 2,
+          "perturbed": 1
+        },
+        "removed": {
+          "cell": 3,
+          "study": 2,
+          "new or split outline": 0,
+          "reshaped": 0,
+          "re-identified": 0,
+          "reshaped, same id": 2,
+          "perturbed": 1
+        }
+      }
+    },
+    "AC": {
+      "parcels": {
+        "removed": {
+          "total": 0,
+          "areaM2": 0,
+          "explainedByBlock": 0,
+          "explainedByNearbyChange": 0,
+          "propagatedInReshapedBlock": 0,
+          "propagatedAlongChangedStreet": 0,
+          "unexplained": 0,
+          "unexplainedAreaM2": 0
+        },
+        "added": {
+          "total": 0,
+          "areaM2": 0,
+          "explainedByBlock": 0,
+          "explainedByNearbyChange": 0,
+          "propagatedInReshapedBlock": 0,
+          "propagatedAlongChangedStreet": 0,
+          "unexplained": 0,
+          "unexplainedAreaM2": 0
+        },
+        "identityOnly": 16,
+        "perturbedWithin5cm": 1
+      },
+      "buildings": {
+        "removed": {
+          "total": 0,
+          "areaM2": 0,
+          "explainedByBlock": 0,
+          "explainedByNearbyChange": 0,
+          "propagatedInReshapedBlock": 0,
+          "propagatedAlongChangedStreet": 0,
+          "unexplained": 0,
+          "unexplainedAreaM2": 0
+        },
+        "added": {
+          "total": 0,
+          "areaM2": 0,
+          "explainedByBlock": 0,
+          "explainedByNearbyChange": 0,
+          "propagatedInReshapedBlock": 0,
+          "propagatedAlongChangedStreet": 0,
+          "unexplained": 0,
+          "unexplainedAreaM2": 0
+        }
+      },
+      "blocks": {
+        "added": {
+          "cell": 4,
+          "study": 3,
+          "new or split outline": 1,
+          "reshaped": 0,
+          "re-identified": 0,
+          "reshaped, same id": 3,
+          "perturbed": 0
+        },
+        "removed": {
+          "cell": 3,
+          "study": 2,
+          "new or split outline": 0,
+          "reshaped": 0,
+          "re-identified": 0,
+          "reshaped, same id": 3,
+          "perturbed": 0
+        }
+      }
+    },
+    "BC": {
+      "parcels": {
+        "removed": {
+          "total": 4,
+          "areaM2": 540,
+          "explainedByBlock": 0,
+          "explainedByNearbyChange": 4,
+          "propagatedInReshapedBlock": 0,
+          "propagatedAlongChangedStreet": 0,
+          "unexplained": 0,
+          "unexplainedAreaM2": 0
+        },
+        "added": {
+          "total": 4,
+          "areaM2": 539,
+          "explainedByBlock": 0,
+          "explainedByNearbyChange": 4,
+          "propagatedInReshapedBlock": 0,
+          "propagatedAlongChangedStreet": 0,
+          "unexplained": 0,
+          "unexplainedAreaM2": 0
+        },
+        "identityOnly": 14,
+        "perturbedWithin5cm": 1
+      },
+      "buildings": {
+        "removed": {
+          "total": 2,
+          "areaM2": 197,
+          "explainedByBlock": 0,
+          "explainedByNearbyChange": 2,
+          "propagatedInReshapedBlock": 0,
+          "propagatedAlongChangedStreet": 0,
+          "unexplained": 0,
+          "unexplainedAreaM2": 0
+        },
+        "added": {
+          "total": 2,
+          "areaM2": 197,
+          "explainedByBlock": 0,
+          "explainedByNearbyChange": 2,
+          "propagatedInReshapedBlock": 0,
+          "propagatedAlongChangedStreet": 0,
+          "unexplained": 0,
+          "unexplainedAreaM2": 0
+        }
+      },
+      "blocks": {
+        "added": {
+          "cell": 4,
+          "study": 3,
+          "new or split outline": 1,
+          "reshaped": 0,
+          "re-identified": 0,
+          "reshaped, same id": 3,
+          "perturbed": 0
+        },
+        "removed": {
+          "cell": 4,
+          "study": 3,
+          "new or split outline": 1,
+          "reshaped": 0,
+          "re-identified": 0,
+          "reshaped, same id": 3,
+          "perturbed": 0
+        }
+      }
+    }
+  },
+  "validity": {
+    "legacy": {
+      "A": {
+        "parcelsStudy": 441,
+        "parcelsCell": 1406,
+        "buildingsStudy": 402,
+        "buildingsCell": 1219,
+        "zeroArea": 0,
+        "selfIntersecting": 0,
+        "roadsInBuildings": 0,
+        "buildingsCrossedByRoads": 0,
+        "exact": {
+          "field": "phi_total (authoritative water incl. the designer canal), whole cell",
+          "roadSamplesInWater": 0,
+          "buildingsInWater": 0
+        },
+        "roadCanalCrossings": 0
+      },
+      "B": {
+        "parcelsStudy": 443,
+        "parcelsCell": 1407,
+        "buildingsStudy": 404,
+        "buildingsCell": 1220,
+        "zeroArea": 0,
+        "selfIntersecting": 0,
+        "roadsInBuildings": 0,
+        "buildingsCrossedByRoads": 0,
+        "exact": {
+          "field": "phi_total (authoritative water incl. the designer canal), whole cell",
+          "roadSamplesInWater": 0,
+          "buildingsInWater": 0
+        },
+        "roadCanalCrossings": 0
+      },
+      "C": {
+        "parcelsStudy": 441,
+        "parcelsCell": 1408,
+        "buildingsStudy": 403,
+        "buildingsCell": 1214,
+        "zeroArea": 0,
+        "selfIntersecting": 0,
+        "roadsInBuildings": 0,
+        "buildingsCrossedByRoads": 0,
+        "exact": {
+          "field": "phi_total (authoritative water incl. the designer canal), whole cell",
+          "roadSamplesInWater": 0,
+          "buildingsInWater": 0
+        },
+        "roadCanalCrossings": 0
+      }
+    },
+    "stable": {
+      "A": {
+        "parcelsStudy": 448,
+        "parcelsCell": 1414,
+        "buildingsStudy": 395,
+        "buildingsCell": 1213,
+        "zeroArea": 0,
+        "selfIntersecting": 0,
+        "roadsInBuildings": 0,
+        "buildingsCrossedByRoads": 0,
+        "exact": {
+          "field": "phi_total (authoritative water incl. the designer canal), whole cell",
+          "roadSamplesInWater": 0,
+          "buildingsInWater": 0
+        },
+        "roadCanalCrossings": 0
+      },
+      "B": {
+        "parcelsStudy": 448,
+        "parcelsCell": 1414,
+        "buildingsStudy": 395,
+        "buildingsCell": 1213,
+        "zeroArea": 0,
+        "selfIntersecting": 0,
+        "roadsInBuildings": 0,
+        "buildingsCrossedByRoads": 0,
+        "exact": {
+          "field": "phi_total (authoritative water incl. the designer canal), whole cell",
+          "roadSamplesInWater": 0,
+          "buildingsInWater": 0
+        },
+        "roadCanalCrossings": 0
+      },
+      "C": {
+        "parcelsStudy": 448,
+        "parcelsCell": 1414,
+        "buildingsStudy": 395,
+        "buildingsCell": 1213,
+        "zeroArea": 0,
+        "selfIntersecting": 0,
+        "roadsInBuildings": 0,
+        "buildingsCrossedByRoads": 0,
+        "exact": {
+          "field": "phi_total (authoritative water incl. the designer canal), whole cell",
+          "roadSamplesInWater": 0,
+          "buildingsInWater": 0
+        },
+        "roadCanalCrossings": 0
+      }
+    }
+  },
+  "cases": {
+    "C1 bridge nudged 4 m (small local edit)": {
+      "legacy": {
+        "parcels": {
+          "removed": {
+            "total": 28,
+            "areaM2": 3895,
+            "explainedByBlock": 1,
+            "explainedByNearbyChange": 16,
+            "propagatedInReshapedBlock": 0,
+            "propagatedAlongChangedStreet": 7,
+            "unexplained": 4,
+            "unexplainedAreaM2": 464
+          },
+          "added": {
+            "total": 28,
+            "areaM2": 3893,
+            "explainedByBlock": 1,
+            "explainedByNearbyChange": 16,
+            "propagatedInReshapedBlock": 0,
+            "propagatedAlongChangedStreet": 7,
+            "unexplained": 4,
+            "unexplainedAreaM2": 435
+          },
+          "identityOnly": 3,
+          "perturbedWithin5cm": 1
+        },
+        "buildings": {
+          "removed": {
+            "total": 25,
+            "areaM2": 2286,
+            "explainedByBlock": 0,
+            "explainedByNearbyChange": 16,
+            "propagatedInReshapedBlock": 0,
+            "propagatedAlongChangedStreet": 7,
+            "unexplained": 2,
+            "unexplainedAreaM2": 174
+          },
+          "added": {
+            "total": 21,
+            "areaM2": 2132,
+            "explainedByBlock": 0,
+            "explainedByNearbyChange": 15,
+            "propagatedInReshapedBlock": 0,
+            "propagatedAlongChangedStreet": 5,
+            "unexplained": 1,
+            "unexplainedAreaM2": 90
+          }
+        },
+        "blocks": {
+          "added": {
+            "cell": 4,
+            "study": 4,
+            "new or split outline": 3,
+            "reshaped": 0,
+            "re-identified": 1,
+            "reshaped, same id": 0,
+            "perturbed": 0
+          },
+          "removed": {
+            "cell": 3,
+            "study": 3,
+            "new or split outline": 2,
+            "reshaped": 0,
+            "re-identified": 1,
+            "reshaped, same id": 0,
+            "perturbed": 0
+          }
+        }
+      },
+      "stable": {
+        "parcels": {
+          "removed": {
+            "total": 1,
+            "areaM2": 179,
+            "explainedByBlock": 0,
+            "explainedByNearbyChange": 1,
+            "propagatedInReshapedBlock": 0,
+            "propagatedAlongChangedStreet": 0,
+            "unexplained": 0,
+            "unexplainedAreaM2": 0
+          },
+          "added": {
+            "total": 1,
+            "areaM2": 179,
+            "explainedByBlock": 0,
+            "explainedByNearbyChange": 1,
+            "propagatedInReshapedBlock": 0,
+            "propagatedAlongChangedStreet": 0,
+            "unexplained": 0,
+            "unexplainedAreaM2": 0
+          },
+          "identityOnly": 1,
+          "perturbedWithin5cm": 0
+        },
+        "buildings": {
+          "removed": {
+            "total": 1,
+            "areaM2": 110,
+            "explainedByBlock": 0,
+            "explainedByNearbyChange": 1,
+            "propagatedInReshapedBlock": 0,
+            "propagatedAlongChangedStreet": 0,
+            "unexplained": 0,
+            "unexplainedAreaM2": 0
+          },
+          "added": {
+            "total": 1,
+            "areaM2": 109,
+            "explainedByBlock": 0,
+            "explainedByNearbyChange": 1,
+            "propagatedInReshapedBlock": 0,
+            "propagatedAlongChangedStreet": 0,
+            "unexplained": 0,
+            "unexplainedAreaM2": 0
+          }
+        },
+        "blocks": {
+          "added": {
+            "cell": 3,
+            "study": 3,
+            "new or split outline": 1,
+            "reshaped": 0,
+            "re-identified": 0,
+            "reshaped, same id": 2,
+            "perturbed": 0
+          },
+          "removed": {
+            "cell": 2,
+            "study": 2,
+            "new or split outline": 0,
+            "reshaped": 0,
+            "re-identified": 0,
+            "reshaped, same id": 2,
+            "perturbed": 0
+          }
+        }
+      },
+      "stableValid": {
+        "parcelsStudy": 448,
+        "parcelsCell": 1414,
+        "buildingsStudy": 395,
+        "buildingsCell": 1213,
+        "zeroArea": 0,
+        "selfIntersecting": 0,
+        "roadsInBuildings": 0,
+        "buildingsCrossedByRoads": 0,
+        "exact": {
+          "field": "phi_total (authoritative water incl. the designer canal), whole cell",
+          "roadSamplesInWater": 0,
+          "buildingsInWater": 0
+        },
+        "roadCanalCrossings": 0
+      },
+      "roadChangeM": [
+        9,
+        10
+      ]
+    },
+    "main-road point 2 moved 30 m (real block changes)": {
+      "legacy": {
+        "parcels": {
+          "removed": {
+            "total": 258,
+            "areaM2": 39646,
+            "explainedByBlock": 251,
+            "explainedByNearbyChange": 2,
+            "propagatedInReshapedBlock": 0,
+            "propagatedAlongChangedStreet": 4,
+            "unexplained": 1,
+            "unexplainedAreaM2": 120
+          },
+          "added": {
+            "total": 258,
+            "areaM2": 40051,
+            "explainedByBlock": 250,
+            "explainedByNearbyChange": 3,
+            "propagatedInReshapedBlock": 0,
+            "propagatedAlongChangedStreet": 4,
+            "unexplained": 1,
+            "unexplainedAreaM2": 100
+          },
+          "identityOnly": 2,
+          "perturbedWithin5cm": 1
+        },
+        "buildings": {
+          "removed": {
+            "total": 226,
+            "areaM2": 27780,
+            "explainedByBlock": 219,
+            "explainedByNearbyChange": 1,
+            "propagatedInReshapedBlock": 0,
+            "propagatedAlongChangedStreet": 5,
+            "unexplained": 1,
+            "unexplainedAreaM2": 101
+          },
+          "added": {
+            "total": 233,
+            "areaM2": 28266,
+            "explainedByBlock": 224,
+            "explainedByNearbyChange": 3,
+            "propagatedInReshapedBlock": 0,
+            "propagatedAlongChangedStreet": 4,
+            "unexplained": 2,
+            "unexplainedAreaM2": 210
+          }
+        },
+        "blocks": {
+          "added": {
+            "cell": 3,
+            "study": 3,
+            "new or split outline": 3,
+            "reshaped": 0,
+            "re-identified": 0,
+            "reshaped, same id": 0,
+            "perturbed": 0
+          },
+          "removed": {
+            "cell": 3,
+            "study": 3,
+            "new or split outline": 3,
+            "reshaped": 0,
+            "re-identified": 0,
+            "reshaped, same id": 0,
+            "perturbed": 0
+          }
+        }
+      },
+      "stable": {
+        "parcels": {
+          "removed": {
+            "total": 58,
+            "areaM2": 9242,
+            "explainedByBlock": 24,
+            "explainedByNearbyChange": 21,
+            "propagatedInReshapedBlock": 7,
+            "propagatedAlongChangedStreet": 5,
+            "unexplained": 1,
+            "unexplainedAreaM2": 81
+          },
+          "added": {
+            "total": 61,
+            "areaM2": 9904,
+            "explainedByBlock": 24,
+            "explainedByNearbyChange": 25,
+            "propagatedInReshapedBlock": 6,
+            "propagatedAlongChangedStreet": 5,
+            "unexplained": 1,
+            "unexplainedAreaM2": 71
+          },
+          "identityOnly": 4,
+          "perturbedWithin5cm": 1
+        },
+        "buildings": {
+          "removed": {
+            "total": 53,
+            "areaM2": 7142,
+            "explainedByBlock": 22,
+            "explainedByNearbyChange": 19,
+            "propagatedInReshapedBlock": 7,
+            "propagatedAlongChangedStreet": 5,
+            "unexplained": 0,
+            "unexplainedAreaM2": 0
+          },
+          "added": {
+            "total": 56,
+            "areaM2": 7721,
+            "explainedByBlock": 22,
+            "explainedByNearbyChange": 22,
+            "propagatedInReshapedBlock": 7,
+            "propagatedAlongChangedStreet": 5,
+            "unexplained": 0,
+            "unexplainedAreaM2": 0
+          }
+        },
+        "blocks": {
+          "added": {
+            "cell": 3,
+            "study": 3,
+            "new or split outline": 1,
+            "reshaped": 0,
+            "re-identified": 0,
+            "reshaped, same id": 2,
+            "perturbed": 0
+          },
+          "removed": {
+            "cell": 3,
+            "study": 3,
+            "new or split outline": 1,
+            "reshaped": 0,
+            "re-identified": 0,
+            "reshaped, same id": 2,
+            "perturbed": 0
+          }
+        }
+      },
+      "stableValid": {
+        "parcelsStudy": 451,
+        "parcelsCell": 1417,
+        "buildingsStudy": 398,
+        "buildingsCell": 1216,
+        "zeroArea": 0,
+        "selfIntersecting": 0,
+        "roadsInBuildings": 0,
+        "buildingsCrossedByRoads": 0,
+        "exact": {
+          "field": "phi_total (authoritative water incl. the designer canal), whole cell",
+          "roadSamplesInWater": 0,
+          "buildingsInWater": 0
+        },
+        "roadCanalCrossings": 0
+      },
+      "roadChangeM": [
+        54,
+        50
+      ]
+    },
+    "canal K2 moved 6 m (water and quay changes)": {
+      "legacy": {
+        "parcels": {
+          "removed": {
+            "total": 888,
+            "areaM2": 134674,
+            "explainedByBlock": 888,
+            "explainedByNearbyChange": 0,
+            "propagatedInReshapedBlock": 0,
+            "propagatedAlongChangedStreet": 0,
+            "unexplained": 0,
+            "unexplainedAreaM2": 0
+          },
+          "added": {
+            "total": 853,
+            "areaM2": 130779,
+            "explainedByBlock": 853,
+            "explainedByNearbyChange": 0,
+            "propagatedInReshapedBlock": 0,
+            "propagatedAlongChangedStreet": 0,
+            "unexplained": 0,
+            "unexplainedAreaM2": 0
+          },
+          "identityOnly": 4,
+          "perturbedWithin5cm": 1
+        },
+        "buildings": {
+          "removed": {
+            "total": 772,
+            "areaM2": 84553,
+            "explainedByBlock": 772,
+            "explainedByNearbyChange": 0,
+            "propagatedInReshapedBlock": 0,
+            "propagatedAlongChangedStreet": 0,
+            "unexplained": 0,
+            "unexplainedAreaM2": 0
+          },
+          "added": {
+            "total": 743,
+            "areaM2": 82744,
+            "explainedByBlock": 743,
+            "explainedByNearbyChange": 0,
+            "propagatedInReshapedBlock": 0,
+            "propagatedAlongChangedStreet": 0,
+            "unexplained": 0,
+            "unexplainedAreaM2": 0
+          }
+        },
+        "blocks": {
+          "added": {
+            "cell": 14,
+            "study": 10,
+            "new or split outline": 14,
+            "reshaped": 0,
+            "re-identified": 0,
+            "reshaped, same id": 0,
+            "perturbed": 0
+          },
+          "removed": {
+            "cell": 14,
+            "study": 10,
+            "new or split outline": 14,
+            "reshaped": 0,
+            "re-identified": 0,
+            "reshaped, same id": 0,
+            "perturbed": 0
+          }
+        }
+      },
+      "stable": {
+        "parcels": {
+          "removed": {
+            "total": 262,
+            "areaM2": 40229,
+            "explainedByBlock": 0,
+            "explainedByNearbyChange": 216,
+            "propagatedInReshapedBlock": 46,
+            "propagatedAlongChangedStreet": 0,
+            "unexplained": 0,
+            "unexplainedAreaM2": 0
+          },
+          "added": {
+            "total": 223,
+            "areaM2": 34527,
+            "explainedByBlock": 0,
+            "explainedByNearbyChange": 178,
+            "propagatedInReshapedBlock": 45,
+            "propagatedAlongChangedStreet": 0,
+            "unexplained": 0,
+            "unexplainedAreaM2": 0
+          },
+          "identityOnly": 0,
+          "perturbedWithin5cm": 1
+        },
+        "buildings": {
+          "removed": {
+            "total": 219,
+            "areaM2": 24447,
+            "explainedByBlock": 0,
+            "explainedByNearbyChange": 183,
+            "propagatedInReshapedBlock": 36,
+            "propagatedAlongChangedStreet": 0,
+            "unexplained": 0,
+            "unexplainedAreaM2": 0
+          },
+          "added": {
+            "total": 195,
+            "areaM2": 22148,
+            "explainedByBlock": 0,
+            "explainedByNearbyChange": 158,
+            "propagatedInReshapedBlock": 37,
+            "propagatedAlongChangedStreet": 0,
+            "unexplained": 0,
+            "unexplainedAreaM2": 0
+          }
+        },
+        "blocks": {
+          "added": {
+            "cell": 14,
+            "study": 10,
+            "new or split outline": 3,
+            "reshaped": 0,
+            "re-identified": 0,
+            "reshaped, same id": 11,
+            "perturbed": 0
+          },
+          "removed": {
+            "cell": 14,
+            "study": 10,
+            "new or split outline": 3,
+            "reshaped": 0,
+            "re-identified": 0,
+            "reshaped, same id": 11,
+            "perturbed": 0
+          }
+        }
+      },
+      "stableValid": {
+        "parcelsStudy": 441,
+        "parcelsCell": 1375,
+        "buildingsStudy": 398,
+        "buildingsCell": 1189,
+        "zeroArea": 0,
+        "selfIntersecting": 0,
+        "roadsInBuildings": 0,
+        "buildingsCrossedByRoads": 0,
+        "exact": {
+          "field": "phi_total (authoritative water incl. the designer canal), whole cell",
+          "roadSamplesInWater": 0,
+          "buildingsInWater": 0
+        },
+        "roadCanalCrossings": 0
+      },
+      "roadChangeM": [
+        522,
+        893
+      ]
+    }
+  },
+  "ratioAudit": {
+    "A": {
+      "straightOD_M": 60,
+      "snappedStraightM": 46.2,
+      "networkM": 398.7,
+      "accessOffsetM": {
+        "origin": 4,
+        "destination": 17.9
+      },
+      "completeM": 420.6,
+      "detourRatio": 8.63,
+      "detourRatioCheck": 8.63,
+      "completeRatio": 7.01,
+      "completeRatioCheck": 7.01,
+      "hybrid05Reported": 8.63
+    },
+    "B": {
+      "straightOD_M": 60,
+      "snappedStraightM": 46.2,
+      "networkM": 126.4,
+      "accessOffsetM": {
+        "origin": 4,
+        "destination": 17.9
+      },
+      "completeM": 148.3,
+      "detourRatio": 2.74,
+      "detourRatioCheck": 2.74,
+      "completeRatio": 2.47,
+      "completeRatioCheck": 2.47,
+      "hybrid05Reported": 2.74
+    },
+    "C": {
+      "straightOD_M": 60,
+      "snappedStraightM": 46.2,
+      "networkM": 124.4,
+      "accessOffsetM": {
+        "origin": 4,
+        "destination": 17.9
+      },
+      "completeM": 146.3,
+      "detourRatio": 2.69,
+      "detourRatioCheck": 2.69,
+      "completeRatio": 2.44,
+      "completeRatioCheck": 2.44,
+      "hybrid05Reported": 2.69
+    }
+  },
+  "performance": {
+    "generationMs": {
+      "shape": [
+        1986,
+        404,
+        426
+      ],
+      "stable": [
+        2052,
+        388,
+        411
+      ],
+      "meanShape": 939,
+      "meanStable": 950
+    },
+    "adapterMs": 71.2,
+    "strokesMs": 0.5,
+    "diffMs": {
+      "legacyAB": 105,
+      "stableAB": 28
+    }
+  },
+  "synthetic": {
+    "blocksTested": 36,
+    "perturbation": {
+      "trials": 540,
+      "flips": {
+        "±0.01 m": "0 of 180",
+        "±0.1 m": "0 of 180",
+        "±0.5 m": "11 of 180"
+      }
+    },
+    "split": {
+      "whole": "506_327",
+      "left": "506_327",
+      "right": "528_328"
+    },
+    "mergeKeepsOneId": true
+  },
+  "screenshots": {
+    "hybrid-05-1-b-vs-a-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-05-1-b-vs-a-after.png",
+      "caption": "HYBRID-05.1, world seed 6202, cell (2, 1), canal K1 [{\"x\":2090,\"z\":1212},{\"x\":1990,\"z\":1215},{\"x\":1860,\"z\":1225}], C1 at (1950, 925), O (2030, 1184) / D (2030, 1244); Compare · B (P1) against A with the stable parcel identity: only the new bridge C2, its approach roads and one lot next to the new junction differ (compare with hybrid-05-b-vs-a-compare.png, where about 104 lots were re-laid)"
+    },
+    "hybrid-05-1-c-vs-b-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-05-1-c-vs-b-after.png",
+      "caption": "HYBRID-05.1, world seed 6202, cell (2, 1), canal K1 [{\"x\":2090,\"z\":1212},{\"x\":1990,\"z\":1215},{\"x\":1860,\"z\":1225}], C1 at (1950, 925), O (2030, 1184) / D (2030, 1244); Compare · C (P2) against B: the moved crossing C2, its approaches and the few lots next to both junctions; routes O → D"
+    }
+  },
+  "browser": {
+    "legacyLoadApplyMs": 2451,
+    "applies": [
+      1930,
+      2188,
+      2150,
+      2142,
+      2165,
+      1924
+    ],
+    "maxDragFrameMs": 2.5,
+    "verifyMs": 2026
+  }
+}

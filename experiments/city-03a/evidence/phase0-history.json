@@ -1,0 +1,267 @@
+{
+  "version": "CITY-02F/founding-world/v1",
+  "config": {
+    "version": "CITY-02F/founding-world/v1",
+    "base": "CITY-02C/origin-world/v1",
+    "worldSeed": 6202,
+    "grid": {
+      "version": "CITY-02B/canonical-grid/v1",
+      "dna": "manhattanGrid",
+      "axisDeg": 0
+    },
+    "placement": {
+      "version": "CITY-02C/chunk-placement/v1",
+      "chunkM": 1024,
+      "anchor": "chunk centre",
+      "exclusionChebyshev": 2,
+      "differentDNASpacingM": 4096,
+      "sameDNASpacingM": 3072,
+      "maxOrigins": 4
+    },
+    "extent": {
+      "gx0": -11,
+      "gx1": 6,
+      "gy0": -9,
+      "gy1": 8
+    },
+    "ranking": "CITY-02C/convergent-ranking/v1",
+    "policies": {
+      "network": "g01b",
+      "geometry": "g02b",
+      "transition": "off (CITY-02B: no cross-DNA negotiation)"
+    },
+    "spacing": {
+      "differentDNAM": 4096,
+      "sameDNAM": 3072
+    },
+    "terrain": "CITY-02D/origin-terrain/v1",
+    "influence": {
+      "version": "CITY-02D/dna-influence/v1",
+      "coreM": 1024,
+      "outerM": 3072,
+      "minStrength": 0.05
+    },
+    "placementTerrainRules": "none (latent terrain never blocks an origin)",
+    "studyWorld": {
+      "version": "CITY-02E/study-world/v1",
+      "gx0": -10,
+      "gx1": 5,
+      "gy0": -8,
+      "gy1": 7,
+      "chunkM": 1024
+    },
+    "capacity": {
+      "maxOrigins": 4,
+      "supportedDNA": 2,
+      "designCapacityOrigins": 8,
+      "designCapacityNote": "eight origins is a design investigation only; at most one founded city per DNA is supported"
+    },
+    "configId": "faa3d73a"
+  },
+  "history": [
+    {
+      "index": 1,
+      "kind": "plant",
+      "dna": "manhattanGrid",
+      "gx": -5,
+      "gy": 2,
+      "parentHash": "7f2e06cf",
+      "resultHash": "26533d6c",
+      "id": "8bd52134"
+    },
+    {
+      "index": 2,
+      "kind": "plant",
+      "dna": "veniceWaterNetwork",
+      "gx": -1,
+      "gy": 0,
+      "parentHash": "26533d6c",
+      "resultHash": "45bfa63c",
+      "id": "104b8f9b"
+    },
+    {
+      "index": 3,
+      "kind": "plant",
+      "dna": "veniceWaterNetwork",
+      "gx": 0,
+      "gy": -3,
+      "parentHash": "45bfa63c",
+      "resultHash": "3e2dbf05",
+      "id": "41a09e2b"
+    },
+    {
+      "index": 4,
+      "kind": "found",
+      "originId": "origin-1",
+      "parentHash": "3e2dbf05",
+      "resultHash": "00ce133f",
+      "id": "b146e02a"
+    },
+    {
+      "index": 5,
+      "kind": "found",
+      "originId": "origin-2",
+      "parentHash": "00ce133f",
+      "resultHash": "8e105c5b",
+      "id": "c507968a"
+    },
+    {
+      "index": 6,
+      "kind": "grow",
+      "city": "manhattanGrid",
+      "gx": -4,
+      "gy": 2,
+      "parentHash": "8e105c5b",
+      "resultHash": "e7f91498",
+      "id": "6ea00003"
+    },
+    {
+      "index": 7,
+      "kind": "grow",
+      "city": "veniceWaterNetwork",
+      "gx": 0,
+      "gy": 0,
+      "parentHash": "e7f91498",
+      "resultHash": "76b6cd69",
+      "id": "4ca6d746"
+    },
+    {
+      "index": 8,
+      "kind": "grow",
+      "city": "manhattanGrid",
+      "gx": -3,
+      "gy": 2,
+      "parentHash": "76b6cd69",
+      "resultHash": "1b254cb1",
+      "id": "31f88dd7"
+    },
+    {
+      "index": 9,
+      "kind": "grow",
+      "city": "veniceWaterNetwork",
+      "gx": -1,
+      "gy": 1,
+      "parentHash": "1b254cb1",
+      "resultHash": "58150d0c",
+      "id": "1ec41ad5"
+    },
+    {
+      "index": 10,
+      "kind": "grow",
+      "city": "manhattanGrid",
+      "gx": -3,
+      "gy": 1,
+      "parentHash": "58150d0c",
+      "resultHash": "e0ab1bfb",
+      "id": "55aa1939"
+    },
+    {
+      "index": 11,
+      "kind": "grow",
+      "city": "veniceWaterNetwork",
+      "gx": -2,
+      "gy": 1,
+      "parentHash": "e0ab1bfb",
+      "resultHash": "728eeaf5",
+      "id": "17d7d5e1"
+    },
+    {
+      "index": 12,
+      "kind": "grow",
+      "city": "manhattanGrid",
+      "gx": -5,
+      "gy": 1,
+      "parentHash": "728eeaf5",
+      "resultHash": "aed981b2",
+      "id": "2be64827"
+    },
+    {
+      "index": 13,
+      "kind": "grow",
+      "city": "veniceWaterNetwork",
+      "gx": -2,
+      "gy": 0,
+      "parentHash": "aed981b2",
+      "resultHash": "849ccb1d",
+      "id": "ea3310b4"
+    },
+    {
+      "index": 14,
+      "kind": "grow",
+      "city": "manhattanGrid",
+      "gx": -4,
+      "gy": 1,
+      "parentHash": "849ccb1d",
+      "resultHash": "cea77997",
+      "id": "a4989e1d"
+    },
+    {
+      "index": 15,
+      "kind": "grow",
+      "city": "veniceWaterNetwork",
+      "gx": -2,
+      "gy": -1,
+      "parentHash": "cea77997",
+      "resultHash": "cd6442f3",
+      "id": "638f1962"
+    },
+    {
+      "index": 16,
+      "kind": "grow",
+      "city": "manhattanGrid",
+      "gx": -4,
+      "gy": 0,
+      "parentHash": "cd6442f3",
+      "resultHash": "7f58f289",
+      "id": "93af7adf"
+    },
+    {
+      "index": 17,
+      "kind": "grow",
+      "city": "veniceWaterNetwork",
+      "gx": -2,
+      "gy": -2,
+      "parentHash": "7f58f289",
+      "resultHash": "393d723a",
+      "id": "50a8acfe"
+    }
+  ],
+  "resultHash": "393d723a",
+  "terrainEvents": [
+    {
+      "version": "CITY-02D/origin-terrain/v1",
+      "kind": "genesis",
+      "ordinal": 1,
+      "originId": "origin-1",
+      "dna": "manhattanGrid",
+      "chunk": {
+        "gx": -5,
+        "gy": 2
+      },
+      "dryM": 4,
+      "canalWidth": null,
+      "committed": [],
+      "id": "d13c00c3"
+    },
+    {
+      "version": "CITY-02D/origin-terrain/v1",
+      "kind": "genesis",
+      "ordinal": 2,
+      "originId": "origin-2",
+      "dna": "veniceWaterNetwork",
+      "chunk": {
+        "gx": -1,
+        "gy": 0
+      },
+      "dryM": 3,
+      "canalWidth": 0.102,
+      "committed": [
+        [
+          -5,
+          2
+        ]
+      ],
+      "id": "eb35bb3f"
+    }
+  ]
+}

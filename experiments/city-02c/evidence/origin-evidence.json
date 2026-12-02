@@ -1,0 +1,1270 @@
+{
+  "task": "CITY-02C grid-locked origins and convergent growth (Node evidence)",
+  "node": "v24.19.0",
+  "checks": [
+    {
+      "id": "grid-equals-chunks",
+      "text": "the placement grid equals the authoritative growth-chunk grid: cell size 1024 m = CHUNK_SIZE 1024 m, the same index conversion as WorldContext.worldToCell on 2020 points incl. cell boundaries",
+      "pass": true,
+      "detail": {
+        "mismatch": []
+      }
+    },
+    {
+      "id": "move-repeat",
+      "text": "a planted origin moves repeatedly between valid chunks, keeping its id and DNA; each move is an atomic recorded event",
+      "pass": true,
+      "detail": [
+        {
+          "origin": "origin-2",
+          "from": {
+            "gx": 3,
+            "gy": 1
+          },
+          "to": {
+            "gx": 2,
+            "gy": 1
+          },
+          "anchor": {
+            "x": 2048,
+            "z": 1024
+          }
+        },
+        {
+          "origin": "origin-2",
+          "from": {
+            "gx": 2,
+            "gy": 1
+          },
+          "to": {
+            "gx": 2,
+            "gy": 0
+          },
+          "anchor": {
+            "x": 2048,
+            "z": 0
+          }
+        },
+        {
+          "origin": "origin-2",
+          "from": {
+            "gx": 2,
+            "gy": 0
+          },
+          "to": {
+            "gx": 3,
+            "gy": 1
+          },
+          "anchor": {
+            "x": 3072,
+            "z": 1024
+          }
+        },
+        {
+          "origin": "origin-2",
+          "from": {
+            "gx": 3,
+            "gy": 1
+          },
+          "to": {
+            "gx": 2,
+            "gy": 0
+          },
+          "anchor": {
+            "x": 2048,
+            "z": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "invalid-move",
+      "text": "an invalid move is refused and changes nothing (world hash and origin cell unchanged)",
+      "pass": true,
+      "detail": "Inside the 5 x 5 exclusion of origin-1 (+2, +0 cells)."
+    },
+    {
+      "id": "snapped",
+      "text": "every origin anchor is its chunk centre; founded cores are generated in exactly that chunk; the DNA field uses the same anchor",
+      "pass": true,
+      "detail": [
+        {
+          "id": "origin-1",
+          "cell": {
+            "gx": -2,
+            "gy": 0
+          },
+          "anchor": [
+            -2048,
+            0
+          ],
+          "founded": true
+        },
+        {
+          "id": "origin-2",
+          "cell": {
+            "gx": 2,
+            "gy": 0
+          },
+          "anchor": [
+            2048,
+            0
+          ],
+          "founded": true
+        },
+        {
+          "id": "origin-3",
+          "cell": {
+            "gx": -1,
+            "gy": -4
+          },
+          "anchor": [
+            -1024,
+            -4096
+          ],
+          "founded": false
+        },
+        {
+          "id": "origin-4",
+          "cell": {
+            "gx": 3,
+            "gy": 4
+          },
+          "anchor": [
+            3072,
+            4096
+          ],
+          "founded": false
+        }
+      ]
+    },
+    {
+      "id": "founded-locked",
+      "text": "a founded city is never translated: the move is refused, nothing changes; a second same-DNA city stays PLANTED with the engine reason",
+      "pass": true,
+      "detail": {
+        "move": "origin-1 is founded: its committed roads, parcels and buildings are not translated. Branch to a new plan to move it.",
+        "sameDNA": "A second Manhattan city cannot be founded: the engine keys a city by its DNA id. origin-3 stays PLANTED (still a placement and growth target)."
+      }
+    },
+    {
+      "id": "branch",
+      "text": "Branch plan creates a new plan with the same origins and cells, all PLANTED and movable; the founded world is untouched",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "exclusion",
+      "text": "the drawn forbidden cells are exactly the cells the commit rejects for spacing (0 disagreements on 2 x 625 cells); the 5 x 5 square is complete; the different-DNA 4,096 m rule adds 20 cells (45 in total), same-DNA adds none (25)",
+      "pass": true,
+      "detail": {
+        "disagree": 0,
+        "brute": {
+          "manhattanGrid": 107,
+          "veniceWaterNetwork": 109
+        },
+        "shape": {
+          "sameDNA": 25,
+          "differentDNA": 45,
+          "diag22": [
+            true,
+            true
+          ],
+          "c30": [
+            false,
+            true
+          ],
+          "c32": [
+            false,
+            true
+          ],
+          "c33": [
+            false,
+            false
+          ],
+          "c40": [
+            false,
+            false
+          ],
+          "edgeSnap": [
+            {
+              "gx": 3,
+              "gy": 0
+            },
+            {
+              "gx": 2,
+              "gy": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "candidates-cells",
+      "text": "candidates are integer chunk cells adjacent to the city, 2-4 of them, carrying only evaluation data (no terrain samples, roads, parcels or buildings)",
+      "pass": true,
+      "detail": {
+        "keys": [
+          "gx",
+          "gy",
+          "parentChunkId",
+          "direction",
+          "status",
+          "reason",
+          "buildable",
+          "water",
+          "progressM",
+          "labels",
+          "heading",
+          "rank",
+          "preferred",
+          "why"
+        ],
+        "list": [
+          [
+            -1,
+            0,
+            1024
+          ],
+          [
+            -2,
+            1,
+            -126
+          ],
+          [
+            -2,
+            -1,
+            -126
+          ],
+          [
+            -3,
+            0,
+            -1024
+          ]
+        ]
+      }
+    },
+    {
+      "id": "prefer-toward",
+      "text": "each city prefers the eligible chunk with the largest progress toward its nearest unencountered origin; the other eligible chunks stay selectable",
+      "pass": true,
+      "detail": {
+        "manhattan": {
+          "target": {
+            "id": "origin-2",
+            "dna": "veniceWaterNetwork",
+            "state": "founded",
+            "point": {
+              "gx": 2,
+              "gy": 0
+            },
+            "distanceM": 4096
+          },
+          "list": [
+            [
+              -1,
+              0,
+              1024,
+              true
+            ],
+            [
+              -2,
+              1,
+              -126,
+              false
+            ],
+            [
+              -2,
+              -1,
+              -126,
+              false
+            ],
+            [
+              -3,
+              0,
+              -1024,
+              false
+            ]
+          ]
+        },
+        "venice": {
+          "target": {
+            "id": "origin-1",
+            "dna": "manhattanGrid",
+            "state": "founded",
+            "point": {
+              "gx": -2,
+              "gy": 0
+            },
+            "distanceM": 4096
+          },
+          "list": [
+            [
+              1,
+              0,
+              1024,
+              true
+            ],
+            [
+              2,
+              1,
+              -126,
+              false
+            ],
+            [
+              3,
+              0,
+              -1024,
+              false
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "blocked",
+      "text": "a chunk that is not an evaluated candidate cannot be grown (no bypass of terrain or network rules)",
+      "pass": true,
+      "detail": "(-2, 3) is not an eligible growth candidate of Manhattan: nothing is generated."
+    },
+    {
+      "id": "encounter-no-fusion",
+      "text": "when the territories touch, the encounter is recorded with its context and explicitly reports that mixed-DNA reconciliation is not attempted (no fusion, no hybrid region)",
+      "pass": true,
+      "detail": {
+        "encounters": [
+          {
+            "pair": [
+              "manhattanGrid",
+              "veniceWaterNetwork"
+            ],
+            "adjacent": true,
+            "verifiedRoad": false,
+            "fusion": "not attempted: mixed-DNA reconciliation is unsupported in CITY-02C"
+          }
+        ],
+        "log": [
+          {
+            "pair": [
+              "manhattanGrid",
+              "veniceWaterNetwork"
+            ],
+            "adjacent": true,
+            "verifiedRoad": false,
+            "fusion": "not attempted: mixed-DNA reconciliation is unsupported in CITY-02C",
+            "afterEvent": 16
+          }
+        ]
+      }
+    },
+    {
+      "id": "retarget",
+      "text": "after meeting Venice, Manhattan no longer pursues it: its target becomes the nearest unencountered origin (a planted origin), deterministically",
+      "pass": true,
+      "detail": {
+        "target": {
+          "id": "origin-3",
+          "dna": "manhattanGrid",
+          "state": "planted",
+          "point": {
+            "gx": -1,
+            "gy": -4
+          },
+          "distanceM": 4096
+        },
+        "targets": [
+          {
+            "id": "origin-3",
+            "dna": "manhattanGrid",
+            "state": "planted",
+            "point": {
+              "gx": -1,
+              "gy": -4
+            },
+            "distanceM": 4096
+          },
+          {
+            "id": "origin-4",
+            "dna": "veniceWaterNetwork",
+            "state": "planted",
+            "point": {
+              "gx": 3,
+              "gy": 4
+            },
+            "distanceM": 5120
+          }
+        ]
+      }
+    },
+    {
+      "id": "four-origins-deterministic",
+      "text": "with four origins (two founded, two planted), targets, ranking and preferred chunks are identical in a replayed world",
+      "pass": true,
+      "detail": {
+        "targets": [
+          [
+            "origin-3",
+            4096
+          ],
+          [
+            "origin-4",
+            5120
+          ]
+        ]
+      }
+    },
+    {
+      "id": "replay",
+      "text": "the configuration and events (plants, moves, founds, grows) replay to the identical world",
+      "pass": true,
+      "detail": {
+        "events": 16,
+        "hash": "ebeab1d2"
+      }
+    },
+    {
+      "id": "undo",
+      "text": "Undo restores the exact previous world",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "undo-move",
+      "text": "undoing a move returns the origin to its previous chunk exactly",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "regression",
+      "text": "protected and previous worlds are unchanged: PLAY-01E aa1a5d19, CITY-01 6b657cc9, CITY-02A d584373f, CITY-02B 5cba09d4",
+      "pass": true,
+      "detail": {
+        "playE": "aa1a5d19",
+        "city01": "6b657cc9",
+        "city02a": "d584373f",
+        "city02b": "5cba09d4"
+      }
+    }
+  ],
+  "scenario": [
+    {
+      "step": "after founding",
+      "hash": "a1d1f150",
+      "manhattan": {
+        "target": {
+          "id": "origin-2",
+          "dna": "veniceWaterNetwork",
+          "state": "founded",
+          "point": {
+            "gx": 2,
+            "gy": 0
+          },
+          "distanceM": 4096
+        },
+        "preferred": {
+          "gx": -1,
+          "gy": 0,
+          "parentChunkId": "c_-2_0",
+          "direction": "east",
+          "status": "eligible",
+          "reason": null,
+          "buildable": 0.818,
+          "water": 0.029,
+          "progressM": 1024,
+          "labels": [
+            "Road network can continue",
+            "Available buildable terrain (82 %)",
+            "Toward origin-2 (Venice): 1024 m closer"
+          ],
+          "heading": {
+            "x": 1,
+            "z": 0
+          },
+          "rank": 1,
+          "preferred": true,
+          "why": "Preferred: largest progress toward origin-2 (1024 m) among eligible chunks"
+        }
+      },
+      "venice": {
+        "target": {
+          "id": "origin-1",
+          "dna": "manhattanGrid",
+          "state": "founded",
+          "point": {
+            "gx": -2,
+            "gy": 0
+          },
+          "distanceM": 4096
+        },
+        "preferred": {
+          "gx": 1,
+          "gy": 0,
+          "parentChunkId": "c_2_0",
+          "direction": "west",
+          "status": "eligible",
+          "reason": null,
+          "buildable": 0.935,
+          "water": 0.042,
+          "progressM": 1024,
+          "labels": [
+            "Road network can continue",
+            "Available buildable terrain (94 %)",
+            "Toward origin-1 (Manhattan): 1024 m closer"
+          ],
+          "heading": {
+            "x": -1,
+            "z": 0
+          },
+          "rank": 1,
+          "preferred": true,
+          "why": "Preferred: largest progress toward origin-1 (1024 m) among eligible chunks"
+        }
+      },
+      "rejected": {
+        "manhattan": [],
+        "venice": [
+          {
+            "gx": 2,
+            "gy": -1,
+            "parentChunkId": "c_2_0",
+            "direction": "north",
+            "status": "rejected",
+            "reason": "terrain: terrain type mountain incompatible",
+            "buildable": 0.71,
+            "water": 0,
+            "progressM": -126,
+            "labels": [
+              "Blocked: terrain: terrain type mountain incompatible"
+            ],
+            "heading": {
+              "x": 0,
+              "z": -1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": "manhattanGrid grows preferred (-1, 0)",
+      "accepted": true,
+      "reason": null,
+      "why": "Preferred: largest progress toward origin-2 (1024 m) among eligible chunks",
+      "target": "origin-2",
+      "blocked": [],
+      "hash": "48c5ad12",
+      "ms": 3154
+    },
+    {
+      "step": "veniceWaterNetwork grows preferred (1, 0)",
+      "accepted": true,
+      "reason": null,
+      "why": "Preferred: largest progress toward origin-1 (1024 m) among eligible chunks",
+      "target": "origin-1",
+      "blocked": [
+        [
+          2,
+          -1,
+          "rejected"
+        ]
+      ],
+      "hash": "aa6ba335",
+      "ms": 1755
+    },
+    {
+      "step": "manhattanGrid grows preferred (0, 0)",
+      "accepted": false,
+      "reason": "Candidate refused by the growth validator: The 4 street(s) that lead here belong to land your city cannot reach: water already separates them from your city in c_-1_0.",
+      "why": "Preferred: largest progress toward origin-2 (1024 m) among eligible chunks",
+      "target": "origin-2",
+      "blocked": [
+        [
+          -1,
+          -1,
+          "rejected"
+        ]
+      ],
+      "hash": "aa6ba335",
+      "ms": 2558
+    },
+    {
+      "step": "veniceWaterNetwork grows preferred (2, 1)",
+      "accepted": true,
+      "reason": null,
+      "why": "Preferred: no eligible chunk makes progress toward origin-1; fallback to the most buildable valid chunk",
+      "target": "origin-1",
+      "blocked": [
+        [
+          1,
+          -1,
+          "rejected"
+        ],
+        [
+          2,
+          -1,
+          "rejected"
+        ],
+        [
+          0,
+          0,
+          "refused"
+        ]
+      ],
+      "hash": "3542b363",
+      "ms": 1598
+    },
+    {
+      "step": "manhattanGrid grows preferred (-2, 1)",
+      "accepted": true,
+      "reason": null,
+      "why": "Preferred: no eligible chunk makes progress toward origin-2; fallback to the most buildable valid chunk",
+      "target": "origin-2",
+      "blocked": [
+        [
+          -1,
+          -1,
+          "rejected"
+        ],
+        [
+          0,
+          0,
+          "refused"
+        ]
+      ],
+      "hash": "da1a82b7",
+      "ms": 2858
+    },
+    {
+      "step": "veniceWaterNetwork grows preferred (1, 1)",
+      "accepted": true,
+      "reason": null,
+      "why": "Preferred: largest progress toward origin-1 (948 m) among eligible chunks",
+      "target": "origin-1",
+      "blocked": [
+        [
+          1,
+          -1,
+          "rejected"
+        ],
+        [
+          2,
+          -1,
+          "rejected"
+        ],
+        [
+          0,
+          0,
+          "other-dna"
+        ]
+      ],
+      "hash": "058a8fb4",
+      "ms": 1781
+    },
+    {
+      "step": "manhattanGrid grows preferred (0, 0)",
+      "accepted": true,
+      "reason": null,
+      "why": "Preferred: largest progress toward origin-2 (1024 m) among eligible chunks",
+      "target": "origin-2",
+      "blocked": [
+        [
+          -1,
+          -1,
+          "rejected"
+        ]
+      ],
+      "hash": "ebeab1d2",
+      "ms": 2561
+    },
+    {
+      "step": "after encounter",
+      "encounters": [
+        {
+          "pair": [
+            "manhattanGrid",
+            "veniceWaterNetwork"
+          ],
+          "adjacent": true,
+          "verifiedRoad": false,
+          "fusion": "not attempted: mixed-DNA reconciliation is unsupported in CITY-02C"
+        }
+      ],
+      "encounterLog": [
+        {
+          "pair": [
+            "manhattanGrid",
+            "veniceWaterNetwork"
+          ],
+          "adjacent": true,
+          "verifiedRoad": false,
+          "fusion": "not attempted: mixed-DNA reconciliation is unsupported in CITY-02C",
+          "afterEvent": 16
+        }
+      ],
+      "manhattanTarget": {
+        "id": "origin-3",
+        "dna": "manhattanGrid",
+        "state": "planted",
+        "point": {
+          "gx": -1,
+          "gy": -4
+        },
+        "distanceM": 4096
+      },
+      "manhattanPreferred": {
+        "gx": -2,
+        "gy": -1,
+        "parentChunkId": "c_-2_0",
+        "direction": "north",
+        "status": "eligible",
+        "reason": null,
+        "buildable": 0.751,
+        "water": 0.038,
+        "progressM": 984,
+        "labels": [
+          "Road network can continue",
+          "Available buildable terrain (75 %)",
+          "Limited by terrain (water 4 %, mean slope 7.4 deg)",
+          "Toward origin-3 (Manhattan): 984 m closer"
+        ],
+        "heading": {
+          "x": 0,
+          "z": -1
+        },
+        "rank": 1,
+        "preferred": true,
+        "why": "Preferred: largest progress toward origin-3 (984 m) among eligible chunks"
+      }
+    }
+  ],
+  "performance": {
+    "foundManhattanMs": 6349,
+    "foundVeniceMs": 1896,
+    "candidatesFirstMs": 1426,
+    "candidatesCachedMs": 0.016,
+    "replayMs": 26000,
+    "undoMs": 22818,
+    "heapMB": 296
+  },
+  "regression": {
+    "playE": "aa1a5d19",
+    "city01": "6b657cc9",
+    "city02a": "d584373f",
+    "city02b": "5cba09d4"
+  },
+  "exclusion": {
+    "shape": {
+      "sameDNA": 25,
+      "differentDNA": 45,
+      "diag22": [
+        true,
+        true
+      ],
+      "c30": [
+        false,
+        true
+      ],
+      "c32": [
+        false,
+        true
+      ],
+      "c33": [
+        false,
+        false
+      ],
+      "c40": [
+        false,
+        false
+      ],
+      "edgeSnap": [
+        {
+          "gx": 3,
+          "gy": 0
+        },
+        {
+          "gx": 2,
+          "gy": 0
+        }
+      ]
+    },
+    "cases": {
+      "diag22": [
+        "Inside the 5 x 5 exclusion of o (+2, +2 cells)."
+      ],
+      "diag33diff": {
+        "ok": true,
+        "reasons": [],
+        "blockedBy": []
+      },
+      "c32diff": [
+        "3,692 m from o: 4,096 m required for a different DNA."
+      ]
+    }
+  },
+  "history": {
+    "version": "CITY-02C/origin-world/v1",
+    "config": {
+      "version": "CITY-02C/origin-world/v1",
+      "base": "CITY-02B/grid-world/v1",
+      "worldSeed": 6202,
+      "grid": {
+        "version": "CITY-02B/canonical-grid/v1",
+        "dna": "manhattanGrid",
+        "axisDeg": 0
+      },
+      "placement": {
+        "version": "CITY-02C/chunk-placement/v1",
+        "chunkM": 1024,
+        "anchor": "chunk centre",
+        "exclusionChebyshev": 2,
+        "differentDNASpacingM": 4096,
+        "sameDNASpacingM": 3072,
+        "maxOrigins": 4
+      },
+      "extent": {
+        "gx0": -10,
+        "gx1": 6,
+        "gy0": -8,
+        "gy1": 6
+      },
+      "ranking": "CITY-02C/convergent-ranking/v1",
+      "policies": {
+        "network": "g01b",
+        "geometry": "g02b",
+        "transition": "off (CITY-02B: no cross-DNA negotiation)"
+      },
+      "spacing": {
+        "differentDNAM": 4096,
+        "sameDNAM": 3072
+      },
+      "configId": "301c2a8d"
+    },
+    "history": [
+      {
+        "index": 1,
+        "kind": "plant",
+        "dna": "manhattanGrid",
+        "gx": -2,
+        "gy": 0,
+        "parentHash": "899c1d67",
+        "resultHash": "32f0fd51",
+        "id": "751aedc8"
+      },
+      {
+        "index": 2,
+        "kind": "plant",
+        "dna": "veniceWaterNetwork",
+        "gx": 3,
+        "gy": 1,
+        "parentHash": "32f0fd51",
+        "resultHash": "8c410c55",
+        "id": "9da842c5"
+      },
+      {
+        "index": 3,
+        "kind": "move",
+        "originId": "origin-2",
+        "gx": 2,
+        "gy": 1,
+        "parentHash": "8c410c55",
+        "resultHash": "0cf8b3d1",
+        "id": "a596ef97"
+      },
+      {
+        "index": 4,
+        "kind": "move",
+        "originId": "origin-2",
+        "gx": 2,
+        "gy": 0,
+        "parentHash": "0cf8b3d1",
+        "resultHash": "4b404d18",
+        "id": "8f8c66d5"
+      },
+      {
+        "index": 5,
+        "kind": "move",
+        "originId": "origin-2",
+        "gx": 3,
+        "gy": 1,
+        "parentHash": "4b404d18",
+        "resultHash": "8c410c55",
+        "id": "7c56d5d4"
+      },
+      {
+        "index": 6,
+        "kind": "move",
+        "originId": "origin-2",
+        "gx": 2,
+        "gy": 0,
+        "parentHash": "8c410c55",
+        "resultHash": "4b404d18",
+        "id": "82da3675"
+      },
+      {
+        "index": 7,
+        "kind": "plant",
+        "dna": "manhattanGrid",
+        "gx": -1,
+        "gy": -4,
+        "parentHash": "4b404d18",
+        "resultHash": "493f35f7",
+        "id": "4fef2256"
+      },
+      {
+        "index": 8,
+        "kind": "plant",
+        "dna": "veniceWaterNetwork",
+        "gx": 3,
+        "gy": 4,
+        "parentHash": "493f35f7",
+        "resultHash": "b886faad",
+        "id": "2e226bff"
+      },
+      {
+        "index": 9,
+        "kind": "found",
+        "originId": "origin-1",
+        "parentHash": "b886faad",
+        "resultHash": "8a5aee39",
+        "id": "e19c9268"
+      },
+      {
+        "index": 10,
+        "kind": "found",
+        "originId": "origin-2",
+        "parentHash": "8a5aee39",
+        "resultHash": "a1d1f150",
+        "id": "26022336"
+      },
+      {
+        "index": 11,
+        "kind": "grow",
+        "city": "manhattanGrid",
+        "gx": -1,
+        "gy": 0,
+        "parentHash": "a1d1f150",
+        "resultHash": "48c5ad12",
+        "id": "018913a7"
+      },
+      {
+        "index": 12,
+        "kind": "grow",
+        "city": "veniceWaterNetwork",
+        "gx": 1,
+        "gy": 0,
+        "parentHash": "48c5ad12",
+        "resultHash": "aa6ba335",
+        "id": "71fdb0f1"
+      },
+      {
+        "index": 13,
+        "kind": "grow",
+        "city": "veniceWaterNetwork",
+        "gx": 2,
+        "gy": 1,
+        "parentHash": "aa6ba335",
+        "resultHash": "3542b363",
+        "id": "9c9092bc"
+      },
+      {
+        "index": 14,
+        "kind": "grow",
+        "city": "manhattanGrid",
+        "gx": -2,
+        "gy": 1,
+        "parentHash": "3542b363",
+        "resultHash": "da1a82b7",
+        "id": "4eadc3c1"
+      },
+      {
+        "index": 15,
+        "kind": "grow",
+        "city": "veniceWaterNetwork",
+        "gx": 1,
+        "gy": 1,
+        "parentHash": "da1a82b7",
+        "resultHash": "058a8fb4",
+        "id": "c425d1e5"
+      },
+      {
+        "index": 16,
+        "kind": "grow",
+        "city": "manhattanGrid",
+        "gx": 0,
+        "gy": 0,
+        "parentHash": "058a8fb4",
+        "resultHash": "ebeab1d2",
+        "id": "4e56f4eb"
+      }
+    ],
+    "resultHash": "ebeab1d2"
+  },
+  "steps": [
+    {
+      "kind": "plant",
+      "a": {
+        "kind": "plant",
+        "dna": "manhattanGrid",
+        "gx": -2,
+        "gy": 0
+      },
+      "accepted": true,
+      "reason": null,
+      "hash": "32f0fd51",
+      "ms": 911
+    },
+    {
+      "kind": "plant",
+      "a": {
+        "kind": "plant",
+        "dna": "veniceWaterNetwork",
+        "gx": 3,
+        "gy": 1
+      },
+      "accepted": true,
+      "reason": null,
+      "hash": "8c410c55",
+      "ms": 737
+    },
+    {
+      "kind": "move",
+      "a": {
+        "kind": "move",
+        "originId": "origin-2",
+        "gx": 2,
+        "gy": 1
+      },
+      "accepted": true,
+      "reason": null,
+      "hash": "0cf8b3d1",
+      "ms": 488
+    },
+    {
+      "kind": "move",
+      "a": {
+        "kind": "move",
+        "originId": "origin-2",
+        "gx": 2,
+        "gy": 0
+      },
+      "accepted": true,
+      "reason": null,
+      "hash": "4b404d18",
+      "ms": 318
+    },
+    {
+      "kind": "move",
+      "a": {
+        "kind": "move",
+        "originId": "origin-2",
+        "gx": 3,
+        "gy": 1
+      },
+      "accepted": true,
+      "reason": null,
+      "hash": "8c410c55",
+      "ms": 0
+    },
+    {
+      "kind": "move",
+      "a": {
+        "kind": "move",
+        "originId": "origin-2",
+        "gx": 2,
+        "gy": 0
+      },
+      "accepted": true,
+      "reason": null,
+      "hash": "4b404d18",
+      "ms": 0
+    },
+    {
+      "kind": "move",
+      "a": {
+        "kind": "move",
+        "originId": "origin-2",
+        "gx": 0,
+        "gy": 0
+      },
+      "accepted": false,
+      "reason": "Inside the 5 x 5 exclusion of origin-1 (+2, +0 cells).",
+      "hash": "4b404d18",
+      "ms": 635
+    },
+    {
+      "kind": "plant",
+      "a": {
+        "kind": "plant",
+        "dna": "manhattanGrid",
+        "gx": -1,
+        "gy": -4
+      },
+      "accepted": true,
+      "reason": null,
+      "hash": "493f35f7",
+      "ms": 685
+    },
+    {
+      "kind": "plant",
+      "a": {
+        "kind": "plant",
+        "dna": "veniceWaterNetwork",
+        "gx": 3,
+        "gy": 4
+      },
+      "accepted": true,
+      "reason": null,
+      "hash": "b886faad",
+      "ms": 803
+    },
+    {
+      "kind": "found",
+      "a": {
+        "kind": "found",
+        "originId": "origin-1"
+      },
+      "accepted": true,
+      "reason": null,
+      "hash": "8a5aee39",
+      "ms": 6349
+    },
+    {
+      "kind": "found",
+      "a": {
+        "kind": "found",
+        "originId": "origin-2"
+      },
+      "accepted": true,
+      "reason": null,
+      "hash": "a1d1f150",
+      "ms": 1896
+    },
+    {
+      "kind": "found",
+      "a": {
+        "kind": "found",
+        "originId": "origin-3"
+      },
+      "accepted": false,
+      "reason": "A second Manhattan city cannot be founded: the engine keys a city by its DNA id. origin-3 stays PLANTED (still a placement and growth target).",
+      "hash": "a1d1f150",
+      "ms": 0
+    },
+    {
+      "kind": "move",
+      "a": {
+        "kind": "move",
+        "originId": "origin-1",
+        "gx": -3,
+        "gy": 0
+      },
+      "accepted": false,
+      "reason": "origin-1 is founded: its committed roads, parcels and buildings are not translated. Branch to a new plan to move it.",
+      "hash": "a1d1f150",
+      "ms": 0
+    },
+    {
+      "kind": "grow",
+      "a": {
+        "kind": "grow",
+        "city": "manhattanGrid",
+        "gx": -2,
+        "gy": 3
+      },
+      "accepted": false,
+      "reason": "(-2, 3) is not an eligible growth candidate of Manhattan: nothing is generated.",
+      "hash": "a1d1f150",
+      "ms": 0
+    },
+    {
+      "kind": "grow",
+      "a": {
+        "kind": "grow",
+        "city": "manhattanGrid",
+        "gx": -1,
+        "gy": 0
+      },
+      "accepted": true,
+      "reason": null,
+      "hash": "48c5ad12",
+      "ms": 3154
+    },
+    {
+      "kind": "grow",
+      "a": {
+        "kind": "grow",
+        "city": "veniceWaterNetwork",
+        "gx": 1,
+        "gy": 0
+      },
+      "accepted": true,
+      "reason": null,
+      "hash": "aa6ba335",
+      "ms": 1755
+    },
+    {
+      "kind": "grow",
+      "a": {
+        "kind": "grow",
+        "city": "manhattanGrid",
+        "gx": 0,
+        "gy": 0
+      },
+      "accepted": false,
+      "reason": "Candidate refused by the growth validator: The 4 street(s) that lead here belong to land your city cannot reach: water already separates them from your city in c_-1_0.",
+      "hash": "aa6ba335",
+      "ms": 2558
+    },
+    {
+      "kind": "grow",
+      "a": {
+        "kind": "grow",
+        "city": "veniceWaterNetwork",
+        "gx": 2,
+        "gy": 1
+      },
+      "accepted": true,
+      "reason": null,
+      "hash": "3542b363",
+      "ms": 1598
+    },
+    {
+      "kind": "grow",
+      "a": {
+        "kind": "grow",
+        "city": "manhattanGrid",
+        "gx": -2,
+        "gy": 1
+      },
+      "accepted": true,
+      "reason": null,
+      "hash": "da1a82b7",
+      "ms": 2858
+    },
+    {
+      "kind": "grow",
+      "a": {
+        "kind": "grow",
+        "city": "veniceWaterNetwork",
+        "gx": 1,
+        "gy": 1
+      },
+      "accepted": true,
+      "reason": null,
+      "hash": "058a8fb4",
+      "ms": 1781
+    },
+    {
+      "kind": "grow",
+      "a": {
+        "kind": "grow",
+        "city": "manhattanGrid",
+        "gx": 0,
+        "gy": 0
+      },
+      "accepted": true,
+      "reason": null,
+      "hash": "ebeab1d2",
+      "ms": 2561
+    }
+  ]
+}

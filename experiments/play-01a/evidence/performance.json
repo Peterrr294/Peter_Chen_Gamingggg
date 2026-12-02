@@ -1,0 +1,134 @@
+{
+  "task": "PLAY-01A fresh-process local computation and memory",
+  "testedAt": "2026-11-20T03:32:52.570Z",
+  "node": "v24.20.0",
+  "worldSeed": 6202,
+  "originDNA": "manhattanGrid",
+  "initMs": 7220.649,
+  "indexMs": 4.139100000000326,
+  "before": {
+    "rss": 56369152,
+    "heapTotal": 18194432,
+    "heapUsed": 11479448,
+    "external": 4870944,
+    "arrayBuffers": 346915
+  },
+  "afterInitialization": {
+    "rss": 281464832,
+    "heapTotal": 174600192,
+    "heapUsed": 71413672,
+    "external": 51219768,
+    "arrayBuffers": 46632459
+  },
+  "afterTenCommits": {
+    "rss": 286814208,
+    "heapTotal": 179232768,
+    "heapUsed": 91845400,
+    "external": 51047673,
+    "arrayBuffers": 46460364
+  },
+  "changes": [
+    {
+      "operation": "one-floor regeneration",
+      "hash": "bfc1df1d",
+      "timing": {
+        "selectionMs": 1.1498000000001412,
+        "computationMs": 3.2168000000001484,
+        "validationMs": 1.0835000000006403,
+        "totalMs": 17.239599999999882
+      }
+    },
+    {
+      "operation": "one-floor regeneration",
+      "hash": "805a718b",
+      "timing": {
+        "selectionMs": 0.4389000000001033,
+        "computationMs": 2.6947000000000116,
+        "validationMs": 0.3386000000000422,
+        "totalMs": 6.819800000000214
+      }
+    },
+    {
+      "operation": "one-floor regeneration",
+      "hash": "c68f2539",
+      "timing": {
+        "selectionMs": 0.43399999999928696,
+        "computationMs": 1.5697000000000116,
+        "validationMs": 0.1374999999998181,
+        "totalMs": 6.129399999999805
+      }
+    },
+    {
+      "operation": "one-floor regeneration",
+      "hash": "70f92f30",
+      "timing": {
+        "selectionMs": 0.31669999999940046,
+        "computationMs": 1.3965000000007421,
+        "validationMs": 0.15560000000004948,
+        "totalMs": 5.1525000000001455
+      }
+    },
+    {
+      "operation": "one-floor regeneration",
+      "hash": "0008c0a8",
+      "timing": {
+        "selectionMs": 0.23630000000048312,
+        "computationMs": 1.3249000000005253,
+        "validationMs": 0.13009999999940192,
+        "totalMs": 4.8989999999994325
+      }
+    },
+    {
+      "operation": "one-floor regeneration",
+      "hash": "ff924348",
+      "timing": {
+        "selectionMs": 0.21239999999943393,
+        "computationMs": 1.444300000000112,
+        "validationMs": 0.24529999999958818,
+        "totalMs": 8.261900000000423
+      }
+    },
+    {
+      "operation": "one-floor regeneration",
+      "hash": "e298d89b",
+      "timing": {
+        "selectionMs": 0.7834000000002561,
+        "computationMs": 1.281500000000051,
+        "validationMs": 0.3910999999998239,
+        "totalMs": 8.684900000000198
+      }
+    },
+    {
+      "operation": "one-floor regeneration",
+      "hash": "71da1828",
+      "timing": {
+        "selectionMs": 0.8058000000000902,
+        "computationMs": 1.5027000000000044,
+        "validationMs": 0.22879999999986467,
+        "totalMs": 7.578099999999722
+      }
+    },
+    {
+      "operation": "one-floor regeneration",
+      "hash": "3bd20791",
+      "timing": {
+        "selectionMs": 0.4007000000001426,
+        "computationMs": 2.2071999999998297,
+        "validationMs": 0.23689999999987776,
+        "totalMs": 9.038300000000163
+      }
+    },
+    {
+      "operation": "one-floor regeneration",
+      "hash": "5f005ac2",
+      "timing": {
+        "selectionMs": 0.49099999999998545,
+        "computationMs": 1.9578999999994267,
+        "validationMs": 0.25160000000050786,
+        "totalMs": 8.476300000000265
+      }
+    }
+  ],
+  "memoryScope": "Node RSS and JS heap of authoritative generation process; browser main/worker memory are separate",
+  "samples": 1
+}

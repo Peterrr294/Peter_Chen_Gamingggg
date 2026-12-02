@@ -1,0 +1,1066 @@
+{
+ "task": "REBOOT-01 Node verification",
+ "testedAt": "2026-12-01T21:56:25.142Z",
+ "node": "v24.20.0",
+ "checks": [
+  {
+   "id": "6202-refused-found-atomic",
+   "text": "refused foundings (edge cell, duplicate DNA) leave the world unchanged",
+   "pass": true,
+   "detail": {
+    "bad": "Too close to the world edge",
+    "dup": "Manhattan is already founded"
+   }
+  },
+  {
+   "id": "6202-replan-freezes-committed",
+   "text": "founding Venice re-plans only unbuilt land: committed Manhattan geometry, frozen nodes and cell ownership unchanged",
+   "pass": true,
+   "detail": {
+    "after": true,
+    "nodesSame": true,
+    "cellsSame": true
+   }
+  },
+  {
+   "id": "6202-refused-develop-atomic",
+   "text": "a development request away from the frontier is refused without changing the world",
+   "pass": true,
+   "detail": {
+    "reason": "No planned block on the frontier within 240 m",
+    "at": {
+     "x": 4598,
+     "z": 4598,
+     "d": 3449
+    }
+   }
+  },
+  {
+   "id": "6202-cities-meet",
+   "text": "guided growth joins the two cities into ONE connected street-and-quay network with a mixed-DNA area",
+   "pass": true,
+   "detail": {
+    "planned": 1386,
+    "cached": 145,
+    "committed": 156,
+    "frontier": 42,
+    "roads": 935,
+    "parts": 3260,
+    "lots": 4058,
+    "canalsPlanned": 131,
+    "mountain": {
+     "massifs": 2,
+     "peakM": 223.2,
+     "cliffHa": 104.9,
+     "terraceHa": 79.8,
+     "cliffBlocks": 324,
+     "terraceBlocksPlanned": 26,
+     "terracedCommitted": 0
+    }
+   }
+  },
+  {
+   "id": "6202-geometry",
+   "text": "valid footprints and connected streets, plus 12-city landscape and Round 4 detail fixtures on seed 6202",
+   "pass": true,
+   "detail": {
+    "parts": 3260,
+    "verticesInCarriageway": 0,
+    "worstPenetrationM": 0,
+    "wetCentroids": 0,
+    "centroidOverlaps": 0,
+    "blocksWithoutBuiltEdge": 0,
+    "roadComponents": 1,
+    "offenders": [],
+    "failedLandscape": [],
+    "round4": {
+     "theta": 0,
+     "ux": 1,
+     "raster": 6,
+     "sub": 24,
+     "chamferEdges": 4,
+     "plainDiagonals": 0,
+     "towers": 7,
+     "crowns": 4,
+     "crownsOnTop": true,
+     "parapetFloats": 288,
+     "pass": true
+    }
+   }
+  },
+  {
+   "id": "6202-mixed",
+   "text": "committed blocks span the whole Venice-share range, and the two street systems meet at real junctions",
+   "pass": true,
+   "detail": {
+    "junctions": 48,
+    "both": 55,
+    "bins": [
+     15,
+     19,
+     33,
+     72,
+     17
+    ]
+   }
+  },
+  {
+   "id": "6202-replay",
+   "text": "export -> replay reproduces every signature and tree anchor, twice",
+   "pass": true,
+   "detail": {
+    "a": {
+     "network": "9fce7c75",
+     "blocks": "559dc25b",
+     "parcels": "a74958bb",
+     "buildings": "de2305f1",
+     "world": "32501c81"
+    },
+    "b": {
+     "network": "9fce7c75",
+     "blocks": "559dc25b",
+     "parcels": "a74958bb",
+     "buildings": "de2305f1",
+     "world": "32501c81"
+    },
+    "treesReplayed": true
+   }
+  },
+  {
+   "id": "6202-cached-equals-cold",
+   "text": "cold and cached geometry match, and block mesh build p50 is below 2 ms",
+   "pass": true,
+   "detail": {
+    "cold": "32501c81",
+    "cached": "32501c81",
+    "mesh": {
+     "n": 120,
+     "p50": 0.46,
+     "p95": 3.43,
+     "max": 8.09
+    }
+   }
+  },
+  {
+   "id": "6202-request-independent",
+   "text": "a balanced transition block reached from the Manhattan side, from the Venice side, and in the main run has identical geometry",
+   "pass": true,
+   "detail": {
+    "block": 8331,
+    "sV": 0.49,
+    "reachedFromManhattanSideAfter": 94,
+    "reachedFromVeniceSideAfter": 109
+   }
+  },
+  {
+   "id": "6203-refused-found-atomic",
+   "text": "refused foundings (edge cell, duplicate DNA) leave the world unchanged",
+   "pass": true,
+   "detail": {
+    "bad": "Too close to the world edge",
+    "dup": "Manhattan is already founded"
+   }
+  },
+  {
+   "id": "6203-replan-freezes-committed",
+   "text": "founding Venice re-plans only unbuilt land: committed Manhattan geometry, frozen nodes and cell ownership unchanged",
+   "pass": true,
+   "detail": {
+    "after": true,
+    "nodesSame": true,
+    "cellsSame": true
+   }
+  },
+  {
+   "id": "6203-refused-develop-atomic",
+   "text": "a development request away from the frontier is refused without changing the world",
+   "pass": true,
+   "detail": {
+    "reason": "No planned block on the frontier within 240 m",
+    "at": {
+     "x": 4598,
+     "z": 4598,
+     "d": 3100
+    }
+   }
+  },
+  {
+   "id": "6203-cities-meet",
+   "text": "guided growth joins the two cities into ONE connected street-and-quay network with a mixed-DNA area",
+   "pass": true,
+   "detail": {
+    "planned": 1483,
+    "cached": 164,
+    "committed": 173,
+    "frontier": 44,
+    "roads": 1019,
+    "parts": 3413,
+    "lots": 4213,
+    "canalsPlanned": 200,
+    "mountain": {
+     "massifs": 3,
+     "peakM": 227.4,
+     "cliffHa": 158.9,
+     "terraceHa": 115.5,
+     "cliffBlocks": 432,
+     "terraceBlocksPlanned": 25,
+     "terracedCommitted": 0
+    }
+   }
+  },
+  {
+   "id": "6203-geometry",
+   "text": "valid footprints and connected streets, plus 12-city landscape and Round 4 detail fixtures on seed 6202",
+   "pass": true,
+   "detail": {
+    "parts": 3413,
+    "verticesInCarriageway": 0,
+    "worstPenetrationM": 0,
+    "wetCentroids": 0,
+    "centroidOverlaps": 0,
+    "blocksWithoutBuiltEdge": 0,
+    "roadComponents": 1,
+    "offenders": [],
+    "failedLandscape": []
+   }
+  },
+  {
+   "id": "6203-mixed",
+   "text": "committed blocks span the whole Venice-share range, and the two street systems meet at real junctions",
+   "pass": true,
+   "detail": {
+    "junctions": 59,
+    "both": 64,
+    "bins": [
+     14,
+     14,
+     34,
+     93,
+     18
+    ]
+   }
+  },
+  {
+   "id": "6203-replay",
+   "text": "export -> replay reproduces every signature and tree anchor, twice",
+   "pass": true,
+   "detail": {
+    "a": {
+     "network": "57c3e590",
+     "blocks": "476e2a35",
+     "parcels": "51e8a11b",
+     "buildings": "98707211",
+     "world": "43297bad"
+    },
+    "b": {
+     "network": "57c3e590",
+     "blocks": "476e2a35",
+     "parcels": "51e8a11b",
+     "buildings": "98707211",
+     "world": "43297bad"
+    },
+    "treesReplayed": true
+   }
+  },
+  {
+   "id": "6203-cached-equals-cold",
+   "text": "cold and cached geometry match, and block mesh build p50 is below 2 ms",
+   "pass": true,
+   "detail": {
+    "cold": "43297bad",
+    "cached": "43297bad",
+    "mesh": {
+     "n": 120,
+     "p50": 0.51,
+     "p95": 3.66,
+     "max": 7.28
+    }
+   }
+  },
+  {
+   "id": "6204-refused-found-atomic",
+   "text": "refused foundings (edge cell, duplicate DNA) leave the world unchanged",
+   "pass": true,
+   "detail": {
+    "bad": "Too close to the world edge",
+    "dup": "Manhattan is already founded"
+   }
+  },
+  {
+   "id": "6204-replan-freezes-committed",
+   "text": "founding Venice re-plans only unbuilt land: committed Manhattan geometry, frozen nodes and cell ownership unchanged",
+   "pass": true,
+   "detail": {
+    "after": true,
+    "nodesSame": true,
+    "cellsSame": true
+   }
+  },
+  {
+   "id": "6204-refused-develop-atomic",
+   "text": "a development request away from the frontier is refused without changing the world",
+   "pass": true,
+   "detail": {
+    "reason": "No planned block on the frontier within 240 m",
+    "at": {
+     "x": 4598,
+     "z": 4598,
+     "d": 3459
+    }
+   }
+  },
+  {
+   "id": "6204-cities-meet",
+   "text": "guided growth joins the two cities into ONE connected street-and-quay network with a mixed-DNA area",
+   "pass": true,
+   "detail": {
+    "planned": 1440,
+    "cached": 193,
+    "committed": 204,
+    "frontier": 45,
+    "roads": 1097,
+    "parts": 3608,
+    "lots": 4520,
+    "canalsPlanned": 213,
+    "mountain": {
+     "massifs": 2,
+     "peakM": 219,
+     "cliffHa": 100.1,
+     "terraceHa": 110.7,
+     "cliffBlocks": 222,
+     "terraceBlocksPlanned": 25,
+     "terracedCommitted": 1
+    }
+   }
+  },
+  {
+   "id": "6204-geometry",
+   "text": "valid footprints and connected streets, plus 12-city landscape and Round 4 detail fixtures on seed 6202",
+   "pass": true,
+   "detail": {
+    "parts": 3608,
+    "verticesInCarriageway": 0,
+    "worstPenetrationM": 0,
+    "wetCentroids": 0,
+    "centroidOverlaps": 0,
+    "blocksWithoutBuiltEdge": 0,
+    "roadComponents": 1,
+    "offenders": [],
+    "failedLandscape": []
+   }
+  },
+  {
+   "id": "6204-mixed",
+   "text": "committed blocks span the whole Venice-share range, and the two street systems meet at real junctions",
+   "pass": true,
+   "detail": {
+    "junctions": 85,
+    "both": 92,
+    "bins": [
+     12,
+     14,
+     64,
+     100,
+     14
+    ]
+   }
+  },
+  {
+   "id": "6204-replay",
+   "text": "export -> replay reproduces every signature and tree anchor, twice",
+   "pass": true,
+   "detail": {
+    "a": {
+     "network": "983b1fa2",
+     "blocks": "1ae35886",
+     "parcels": "92ae3412",
+     "buildings": "d980071b",
+     "world": "954ed26a"
+    },
+    "b": {
+     "network": "983b1fa2",
+     "blocks": "1ae35886",
+     "parcels": "92ae3412",
+     "buildings": "d980071b",
+     "world": "954ed26a"
+    },
+    "treesReplayed": true
+   }
+  },
+  {
+   "id": "6204-cached-equals-cold",
+   "text": "cold and cached geometry match, and block mesh build p50 is below 2 ms",
+   "pass": true,
+   "detail": {
+    "cold": "954ed26a",
+    "cached": "954ed26a",
+    "mesh": {
+     "n": 120,
+     "p50": 0.17,
+     "p95": 1.87,
+     "max": 10.7
+    }
+   }
+  },
+  {
+   "id": "browser-6202-replay",
+   "text": "the world played in Chrome (seed 6202, 33 events) replays in Node to the same hash",
+   "pass": true,
+   "detail": {
+    "node": "1ed41ace",
+    "chrome": "1ed41ace",
+    "error": null
+   }
+  },
+  {
+   "id": "browser-6203-replay",
+   "text": "the world played in Chrome (seed 6203, 8 events) replays in Node to the same hash",
+   "pass": true,
+   "detail": {
+    "node": "9da2d41b",
+    "chrome": "9da2d41b",
+    "error": null
+   }
+  }
+ ],
+ "seeds": {
+  "6202": {
+   "initMs": 343.9,
+   "pair": {
+    "m": [
+     3,
+     5
+    ],
+    "v": [
+     6,
+     8
+    ],
+    "sc": 111.86116015902537
+   },
+   "foundManhattan": {
+    "ms": 126,
+    "planMs": 45,
+    "blocks": 11
+   },
+   "foundVenice": {
+    "ms": 222,
+    "planMs": 94.8,
+    "blocks": 50
+   },
+   "growth": {
+    "steps": 32,
+    "wallMs": 372,
+    "developColdMs": {
+     "n": 32,
+     "p50": 9.57,
+     "p95": 26.25,
+     "max": 27.18
+    }
+   },
+   "connected": true,
+   "counts": {
+    "planned": 1386,
+    "cached": 145,
+    "committed": 156,
+    "frontier": 42,
+    "roads": 935,
+    "parts": 3260,
+    "lots": 4058,
+    "canalsPlanned": 131,
+    "mountain": {
+     "massifs": 2,
+     "peakM": 223.2,
+     "cliffHa": 104.9,
+     "terraceHa": 79.8,
+     "cliffBlocks": 324,
+     "terraceBlocksPlanned": 26,
+     "terracedCommitted": 0
+    }
+   },
+   "signatures": {
+    "network": "9fce7c75",
+    "blocks": "559dc25b",
+    "parcels": "a74958bb",
+    "buildings": "de2305f1",
+    "world": "32501c81"
+   },
+   "geometry": {
+    "parts": 3260,
+    "verticesInCarriageway": 0,
+    "worstPenetrationM": 0,
+    "wetCentroids": 0,
+    "centroidOverlaps": 0,
+    "blocksWithoutBuiltEdge": 0,
+    "roadComponents": 1,
+    "offenders": []
+   },
+   "landscape": {
+    "manhattan": {
+     "pass": true,
+     "trees": 2,
+     "rows": 0,
+     "park": 201,
+     "campi": null,
+     "clear": true,
+     "mesh": true,
+     "deterministic": true
+    },
+    "chicago": {
+     "pass": true,
+     "trees": 2,
+     "rows": 0,
+     "park": null,
+     "campi": null,
+     "clear": true,
+     "mesh": true,
+     "deterministic": true
+    },
+    "venice": {
+     "pass": true,
+     "trees": 10,
+     "rows": 0,
+     "park": null,
+     "campi": 6,
+     "clear": true,
+     "mesh": true,
+     "deterministic": true
+    },
+    "amsterdam": {
+     "pass": true,
+     "trees": 37,
+     "rows": 24,
+     "park": null,
+     "campi": null,
+     "clear": true,
+     "mesh": true,
+     "deterministic": true
+    },
+    "paris": {
+     "pass": true,
+     "trees": 27,
+     "rows": 20,
+     "park": null,
+     "campi": null,
+     "clear": true,
+     "mesh": true,
+     "deterministic": true
+    },
+    "barcelona": {
+     "pass": true,
+     "trees": 8,
+     "rows": 0,
+     "park": null,
+     "campi": null,
+     "clear": true,
+     "mesh": true,
+     "deterministic": true
+    },
+    "lisbon": {
+     "pass": true,
+     "trees": 47,
+     "rows": 0,
+     "park": null,
+     "campi": null,
+     "clear": true,
+     "mesh": true,
+     "deterministic": true
+    },
+    "santorini": {
+     "pass": true,
+     "trees": 57,
+     "rows": 0,
+     "park": null,
+     "campi": null,
+     "clear": true,
+     "mesh": true,
+     "deterministic": true
+    },
+    "tokyo": {
+     "pass": true,
+     "trees": 14,
+     "rows": 0,
+     "park": null,
+     "campi": null,
+     "clear": true,
+     "mesh": true,
+     "deterministic": true
+    },
+    "kyoto": {
+     "pass": true,
+     "trees": 17,
+     "rows": 0,
+     "park": null,
+     "campi": null,
+     "clear": true,
+     "mesh": true,
+     "deterministic": true
+    },
+    "fez": {
+     "pass": true,
+     "trees": 18,
+     "rows": 0,
+     "park": null,
+     "campi": null,
+     "clear": true,
+     "mesh": true,
+     "deterministic": true
+    },
+    "singapore": {
+     "pass": true,
+     "trees": 35,
+     "rows": 24,
+     "park": null,
+     "campi": null,
+     "clear": true,
+     "mesh": true,
+     "deterministic": true
+    }
+   },
+   "round4": {
+    "theta": 0,
+    "ux": 1,
+    "raster": 6,
+    "sub": 24,
+    "chamferEdges": 4,
+    "plainDiagonals": 0,
+    "towers": 7,
+    "crowns": 4,
+    "crownsOnTop": true,
+    "parapetFloats": 288,
+    "pass": true
+   },
+   "mixed": {
+    "table": [
+     {
+      "sV": "0-0.2",
+      "blocks": 15,
+      "blockAreaP50": 19200,
+      "lotsPerHaP50": 10.4,
+      "heightP50": 46.8,
+      "coverageP50": 0.6,
+      "roadsM": {
+       "street": 5120,
+       "avenue": 2280
+      }
+     },
+     {
+      "sV": "0.2-0.4",
+      "blocks": 19,
+      "blockAreaP50": 19200,
+      "lotsPerHaP50": 18.8,
+      "heightP50": 30.9,
+      "coverageP50": 0.5,
+      "roadsM": {
+       "street": 3803,
+       "avenue": 958,
+       "calle": 40
+      }
+     },
+     {
+      "sV": "0.4-0.6",
+      "blocks": 33,
+      "blockAreaP50": 12800,
+      "lotsPerHaP50": 25.6,
+      "heightP50": 22.1,
+      "coverageP50": 0.5,
+      "roadsM": {
+       "collector": 1887,
+       "avenue": 2294,
+       "calle": 3857,
+       "street": 2866
+      }
+     },
+     {
+      "sV": "0.6-0.8",
+      "blocks": 72,
+      "blockAreaP50": 1600,
+      "lotsPerHaP50": 46.9,
+      "heightP50": 19.2,
+      "coverageP50": 0.4,
+      "roadsM": {
+       "collector": 2836,
+       "calle": 6775,
+       "avenue": 910,
+       "canal": 466
+      }
+     },
+     {
+      "sV": "0.8-1",
+      "blocks": 17,
+      "blockAreaP50": 3200,
+      "lotsPerHaP50": 50,
+      "heightP50": 18.6,
+      "coverageP50": 0.5,
+      "roadsM": {
+       "calle": 2226,
+       "collector": 924,
+       "canal": 319
+      }
+     }
+    ],
+    "junctionsManhattanMeetsVenice": 48,
+    "blocksBoundedByBothSystems": 55
+   },
+   "replayMs": 612,
+   "developCachedMs": {
+    "n": 32,
+    "p50": 0.29,
+    "p95": 0.68,
+    "max": 0.78
+   },
+   "cachedHitShare": 1,
+   "meshMsPerBlock": {
+    "n": 120,
+    "p50": 0.46,
+    "p95": 3.43,
+    "max": 8.09
+   },
+   "blockGenMs": {
+    "n": 156,
+    "p50": 1.67,
+    "p95": 11.35,
+    "max": 25.22
+   },
+   "requestIndependence": {
+    "block": 8331,
+    "sV": 0.49,
+    "reachedFromManhattanSideAfter": 94,
+    "reachedFromVeniceSideAfter": 109
+   },
+   "heapMB": 57
+  },
+  "6203": {
+   "initMs": 483.6,
+   "pair": {
+    "m": [
+     5,
+     5
+    ],
+    "v": [
+     8,
+     8
+    ],
+    "sc": 111.86116015902537
+   },
+   "foundManhattan": {
+    "ms": 68.9,
+    "planMs": 24.7,
+    "blocks": 9
+   },
+   "foundVenice": {
+    "ms": 131.4,
+    "planMs": 64.5,
+    "blocks": 45
+   },
+   "growth": {
+    "steps": 32,
+    "wallMs": 248,
+    "developColdMs": {
+     "n": 32,
+     "p50": 5.43,
+     "p95": 18.18,
+     "max": 27.91
+    }
+   },
+   "connected": true,
+   "counts": {
+    "planned": 1483,
+    "cached": 164,
+    "committed": 173,
+    "frontier": 44,
+    "roads": 1019,
+    "parts": 3413,
+    "lots": 4213,
+    "canalsPlanned": 200,
+    "mountain": {
+     "massifs": 3,
+     "peakM": 227.4,
+     "cliffHa": 158.9,
+     "terraceHa": 115.5,
+     "cliffBlocks": 432,
+     "terraceBlocksPlanned": 25,
+     "terracedCommitted": 0
+    }
+   },
+   "signatures": {
+    "network": "57c3e590",
+    "blocks": "476e2a35",
+    "parcels": "51e8a11b",
+    "buildings": "98707211",
+    "world": "43297bad"
+   },
+   "geometry": {
+    "parts": 3413,
+    "verticesInCarriageway": 0,
+    "worstPenetrationM": 0,
+    "wetCentroids": 0,
+    "centroidOverlaps": 0,
+    "blocksWithoutBuiltEdge": 0,
+    "roadComponents": 1,
+    "offenders": []
+   },
+   "mixed": {
+    "table": [
+     {
+      "sV": "0-0.2",
+      "blocks": 14,
+      "blockAreaP50": 19200,
+      "lotsPerHaP50": 10.4,
+      "heightP50": 43.2,
+      "coverageP50": 0.6,
+      "roadsM": {
+       "street": 4160,
+       "avenue": 1800
+      }
+     },
+     {
+      "sV": "0.2-0.4",
+      "blocks": 14,
+      "blockAreaP50": 19200,
+      "lotsPerHaP50": 18.8,
+      "heightP50": 28.7,
+      "coverageP50": 0.5,
+      "roadsM": {
+       "street": 3324,
+       "avenue": 1080,
+       "calle": 118,
+       "collector": 41
+      }
+     },
+     {
+      "sV": "0.4-0.6",
+      "blocks": 34,
+      "blockAreaP50": 19200,
+      "lotsPerHaP50": 25,
+      "heightP50": 22.2,
+      "coverageP50": 0.5,
+      "roadsM": {
+       "street": 2657,
+       "avenue": 2827,
+       "calle": 4221,
+       "collector": 3157
+      }
+     },
+     {
+      "sV": "0.6-0.8",
+      "blocks": 93,
+      "blockAreaP50": 1600,
+      "lotsPerHaP50": 43.8,
+      "heightP50": 17.8,
+      "coverageP50": 0.4,
+      "roadsM": {
+       "calle": 9100,
+       "canal": 1095,
+       "collector": 4066,
+       "avenue": 1114,
+       "street": 185
+      }
+     },
+     {
+      "sV": "0.8-1",
+      "blocks": 18,
+      "blockAreaP50": 1600,
+      "lotsPerHaP50": 50,
+      "heightP50": 16.1,
+      "coverageP50": 0.4,
+      "roadsM": {
+       "canal": 525,
+       "collector": 632,
+       "calle": 1188
+      }
+     }
+    ],
+    "junctionsManhattanMeetsVenice": 59,
+    "blocksBoundedByBothSystems": 64
+   },
+   "replayMs": 1336,
+   "developCachedMs": {
+    "n": 32,
+    "p50": 0.48,
+    "p95": 0.69,
+    "max": 0.75
+   },
+   "cachedHitShare": 1,
+   "meshMsPerBlock": {
+    "n": 120,
+    "p50": 0.51,
+    "p95": 3.66,
+    "max": 7.28
+   },
+   "blockGenMs": {
+    "n": 173,
+    "p50": 0.69,
+    "p95": 5.84,
+    "max": 12.01
+   },
+   "heapMB": 80
+  },
+  "6204": {
+   "initMs": 380.7,
+   "pair": {
+    "m": [
+     4,
+     4
+    ],
+    "v": [
+     7,
+     7
+    ],
+    "sc": 111.86116015902537
+   },
+   "foundManhattan": {
+    "ms": 53,
+    "planMs": 21.1,
+    "blocks": 11
+   },
+   "foundVenice": {
+    "ms": 99.1,
+    "planMs": 46.3,
+    "blocks": 65
+   },
+   "growth": {
+    "steps": 32,
+    "wallMs": 205,
+    "developColdMs": {
+     "n": 32,
+     "p50": 6.17,
+     "p95": 14.08,
+     "max": 17.22
+    }
+   },
+   "connected": true,
+   "counts": {
+    "planned": 1440,
+    "cached": 193,
+    "committed": 204,
+    "frontier": 45,
+    "roads": 1097,
+    "parts": 3608,
+    "lots": 4520,
+    "canalsPlanned": 213,
+    "mountain": {
+     "massifs": 2,
+     "peakM": 219,
+     "cliffHa": 100.1,
+     "terraceHa": 110.7,
+     "cliffBlocks": 222,
+     "terraceBlocksPlanned": 25,
+     "terracedCommitted": 1
+    }
+   },
+   "signatures": {
+    "network": "983b1fa2",
+    "blocks": "1ae35886",
+    "parcels": "92ae3412",
+    "buildings": "d980071b",
+    "world": "954ed26a"
+   },
+   "geometry": {
+    "parts": 3608,
+    "verticesInCarriageway": 0,
+    "worstPenetrationM": 0,
+    "wetCentroids": 0,
+    "centroidOverlaps": 0,
+    "blocksWithoutBuiltEdge": 0,
+    "roadComponents": 1,
+    "offenders": []
+   },
+   "mixed": {
+    "table": [
+     {
+      "sV": "0-0.2",
+      "blocks": 12,
+      "blockAreaP50": 19200,
+      "lotsPerHaP50": 10.4,
+      "heightP50": 46.8,
+      "coverageP50": 0.6,
+      "roadsM": {
+       "street": 3800,
+       "avenue": 1680
+      }
+     },
+     {
+      "sV": "0.2-0.4",
+      "blocks": 14,
+      "blockAreaP50": 19200,
+      "lotsPerHaP50": 18.8,
+      "heightP50": 29.7,
+      "coverageP50": 0.5,
+      "roadsM": {
+       "street": 2828,
+       "avenue": 1124,
+       "calle": 121,
+       "collector": 320
+      }
+     },
+     {
+      "sV": "0.4-0.6",
+      "blocks": 64,
+      "blockAreaP50": 6400,
+      "lotsPerHaP50": 25,
+      "heightP50": 22.2,
+      "coverageP50": 0.5,
+      "roadsM": {
+       "street": 5143,
+       "calle": 6668,
+       "collector": 2219,
+       "avenue": 3300,
+       "canal": 286
+      }
+     },
+     {
+      "sV": "0.6-0.8",
+      "blocks": 100,
+      "blockAreaP50": 1600,
+      "lotsPerHaP50": 44.1,
+      "heightP50": 19.1,
+      "coverageP50": 0.4,
+      "roadsM": {
+       "calle": 8023,
+       "canal": 1721,
+       "collector": 3482,
+       "avenue": 1167,
+       "street": 157
+      }
+     },
+     {
+      "sV": "0.8-1",
+      "blocks": 14,
+      "blockAreaP50": 1600,
+      "lotsPerHaP50": 50,
+      "heightP50": 19.4,
+      "coverageP50": 0.4,
+      "roadsM": {
+       "calle": 1178,
+       "canal": 355,
+       "collector": 381
+      }
+     }
+    ],
+    "junctionsManhattanMeetsVenice": 85,
+    "blocksBoundedByBothSystems": 92
+   },
+   "replayMs": 695,
+   "developCachedMs": {
+    "n": 32,
+    "p50": 0.34,
+    "p95": 1.11,
+    "max": 1.14
+   },
+   "cachedHitShare": 1,
+   "meshMsPerBlock": {
+    "n": 120,
+    "p50": 0.17,
+    "p95": 1.87,
+    "max": 10.7
+   },
+   "blockGenMs": {
+    "n": 204,
+    "p50": 0.39,
+    "p95": 4.84,
+    "max": 7.73
+   },
+   "heapMB": 100
+  }
+ }
+}

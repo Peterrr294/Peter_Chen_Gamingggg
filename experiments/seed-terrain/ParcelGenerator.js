@@ -34,13 +34,23 @@ function slice(points, d0, d1) {
   return out;
 }
 
-// Nearest point on a segment and its distance.
-const segmentNearest = (x, z, a, b) => {
-  const dx = b.x - a.x; const dz = b.z - a.z; const l2 = dx * dx + dz * dz || 1e-12;
-  const t = Math.max(0, Math.min(1, ((x - a.x) * dx + (z - a.z) * dz) / l2));
-  const px = a.x + dx * t; const pz = a.z + dz * t;
-  return { d: Math.hypot(x - px, z - pz), px, pz };
-};
+// GROWTH-01C: versioned geometry policy (opt-in, scoped to one synchronous call; the 04.2 path is the default).
+// Policy 'G01C' — region-edge strips: a region is generated alone, so a block that the region boundary clips ends at the
+// boundary, not at a road, a terrain edge or a lot line. A lot whose outline runs along that boundary and whose depth
+// the boundary cuts below edgeStripMinDepthRatio × the DNA lot depth is a strip produced by the computation cell, not by
+// the city: it is not subdivided (its land stays reserve, the reason is recorded in residuals). Deeper lots that end
+// on the boundary are kept and flagged (regionEdgeRearM) as provisional for later morphology work.
+export const PARCEL_G01C = Object.freeze({ edgeStripMinDepthRatio: 0.5, edgeToleranceM: 2, minEdgeRunM: 2 });
+let activeGeometryPolicy = null;
+export function withGeometryPolicy(policy, fn) { const before = activeGeometryPolicy; activeGeometryPolicy = policy; try { return fn(); } finally { activeGeometryPolicy = before; } }
+export const geometryPolicy = () => activeGeometryPolicy;
+// Length of a ring's outline lying on the region boundary (both ends of a segment within tol of the same boundary line).
+function regionEdgeRun(ring, grid, tol) {
+  const h = grid.size / 2; const lines = [['x', grid.originX - h], ['x', grid.originX + h], ['z', grid.originZ - h], ['z', grid.originZ + h]];
+  let run = 0;
+  for (let i = 0; i < ring.length; i += 1) { const a = ring[i]; const b = ring[(i + 1) % ring.length]; if (lines.some(([k, v]) => Math.abs(a[k] - v) <= tol && Math.abs(b[k] - v) <= tol)) run += Math.hypot(b.x - a.x, b.z - a.z); }
+  return run;
+}
 
 export function generateParcels(blocksResult, fields, graph, cityMatch, config, options = {}) {
   const rules = PARCEL_RULES;
@@ -97,7 +107,20 @@ export function generateParcels(blocksResult, fields, graph, cityMatch, config, 
       close();
     }
   }
-  const usableRuns = runs.map(run => ({ ...run, length: polylineLength(run.points) })).filter(run => run.length >= runTarget(run).minFrontage);
+  // GROWTH-01E (opt-in, identity mode only): options.onlyBlockIds subdivides only the named blocks. Lots never cross a
+  // block (runs, corner joins and lot fields are 'same block only') and, with spatial identity, runs are ordered by their
+  // own stable keys, so the lots of a named block are those of the full run. Default (no option): unchanged 04.2 path.
+  const onlyBlocks = options.onlyBlockIds && options.identity ? new Set(options.onlyBlockIds) : null;
+  if (options.onlyBlockIds && !options.identity) throw new Error('onlyBlockIds requires options.identity (spatial run order)');
+  const usableRuns = runs.map(run => ({ ...run, length: polylineLength(run.points) })).filter(run => run.length >= runTarget(run).minFrontage && (!onlyBlocks || onlyBlocks.has(blocks[run.blockIndex].id)));
+  // Sample loops of steps 4, 5 and 7 cover the named blocks' extent only (+2 samples); every sample outside it belongs to
+  // another block, and no lot of a named block reaches it. Without onlyBlockIds: the whole field (unchanged).
+  let iLo = 0; let iHi = n - 1; let jLo = 0; let jHi = n - 1;
+  if (onlyBlocks) {
+    const named = blocks.filter(b => onlyBlocks.has(b.id)); const pts = named.flatMap(b => b.polygon);
+    if (pts.length) { jLo = Math.max(0, Math.floor((Math.min(...pts.map(p => p.x)) - x0) / h) - 2); jHi = Math.min(n - 1, Math.ceil((Math.max(...pts.map(p => p.x)) - x0) / h) + 2); iLo = Math.max(0, Math.floor((Math.min(...pts.map(p => p.z)) - z0) / h) - 2); iHi = Math.min(n - 1, Math.ceil((Math.max(...pts.map(p => p.z)) - z0) / h) + 2); }
+    else { iLo = 0; iHi = -1; }
+  }
   if (identity) {
     usableRuns.forEach(run => { run.key = runKey(run); });
     usableRuns.sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
@@ -152,23 +175,39 @@ export function generateParcels(blocksResult, fields, graph, cityMatch, config, 
     lots.get(root).pieces.push(piece);
   });
   const lotList = [...lots.values()];
-  lotList.forEach(lot => { lot.segments = lot.pieces.flatMap(piece => piece.points.slice(1).map((b, i) => [piece.points[i], b])); lot.target = runTarget(lot.pieces[0].run); });
+  lotList.forEach(lot => {
+    lot.segments = lot.pieces.flatMap(piece => piece.points.slice(1).map((b, i) => {
+      const a = piece.points[i];
+      const dx = b.x - a.x; const dz = b.z - a.z;
+      return { a, b, dx, dz, lengthSquared: dx * dx + dz * dz || 1e-12 };
+    }));
+    lot.target = runTarget(lot.pieces[0].run);
+  });
   const lotNearest = (lot, x, z) => {
-    let best = { d: Infinity, px: x, pz: z };
-    for (const [a, b] of lot.segments) { const near = segmentNearest(x, z, a, b); if (near.d < best.d) best = near; }
-    return best;
+    let d = Infinity; let px = x; let pz = z;
+    for (const { a, dx, dz, lengthSquared } of lot.segments) {
+      const t = Math.max(0, Math.min(1, ((x - a.x) * dx + (z - a.z) * dz) / lengthSquared));
+      const nearX = a.x + dx * t; const nearZ = a.z + dz * t;
+      const deltaX = x - nearX; const deltaZ = z - nearZ;
+      if (Math.abs(deltaX) >= d || Math.abs(deltaZ) >= d) continue;
+      const distance = Math.hypot(deltaX, deltaZ);
+      if (distance < d) { d = distance; px = nearX; pz = nearZ; }
+    }
+    return { lot, d, px, pz };
   };
 
   // 4. Nearest / second-nearest lot per buildable sample (same block only; bucketed).
   const bucketSize = 16;
   const buckets = new Map();
   const reach = Math.max(target.maxDepth, options.maxDepthBound ?? 0) + 2;
-  lotList.forEach(lot => lot.segments.forEach(([a, b]) => {
+  lotList.forEach(lot => lot.segments.forEach(({ a, b }) => {
     for (let gx = Math.floor((Math.min(a.x, b.x) - reach) / bucketSize); gx <= Math.floor((Math.max(a.x, b.x) + reach) / bucketSize); gx += 1) {
       for (let gz = Math.floor((Math.min(a.z, b.z) - reach) / bucketSize); gz <= Math.floor((Math.max(a.z, b.z) + reach) / bucketSize); gz += 1) {
         const key = gx * 100003 + gz;
-        if (!buckets.has(key)) buckets.set(key, new Set());
-        buckets.get(key).add(lot);
+        if (!buckets.has(key)) buckets.set(key, new Map());
+        const byBlock = buckets.get(key);
+        if (!byBlock.has(lot.blockIndex)) byBlock.set(lot.blockIndex, new Set());
+        byBlock.get(lot.blockIndex).add(lot);
       }
     }
   }));
@@ -177,10 +216,10 @@ export function generateParcels(blocksResult, fields, graph, cityMatch, config, 
   // capped by the depth limit. The pairwise term is antisymmetric, so neighbours share one boundary.
   const cap = BLOCK_RULES.fieldCap * 10;
   const lotsNear = (x, z, block) => {
-    const set = buckets.get(Math.floor(x / bucketSize) * 100003 + Math.floor(z / bucketSize));
+    const set = buckets.get(Math.floor(x / bucketSize) * 100003 + Math.floor(z / bucketSize))?.get(block);
     if (!set) return [];
     const list = [];
-    for (const lot of set) if (lot.blockIndex === block) { const near = lotNearest(lot, x, z); list.push({ lot, ...near }); }
+    for (const lot of set) list.push(lotNearest(lot, x, z));
     return list;
   };
   const cellValue = (list, P, x, z) => {
@@ -200,7 +239,7 @@ export function generateParcels(blocksResult, fields, graph, cityMatch, config, 
   const d1 = new Float32Array(m * m).fill(Infinity);
   const v1 = new Float32Array(m * m).fill(-Infinity);
   const n1x = new Float32Array(m * m); const n1z = new Float32Array(m * m); // nearest point on the nearest lot
-  for (let i = 0; i < n; i += 1) for (let j = 0; j < n; j += 1) {
+  for (let i = iLo; i <= iHi; i += 1) for (let j = jLo; j <= jHi; j += 1) {
     const k = (i + 1) * m + (j + 1);
     if (bfield.value[k] <= 0) continue;
     const block = blockAt(k);
@@ -223,7 +262,7 @@ export function generateParcels(blocksResult, fields, graph, cityMatch, config, 
   const stats = lotList.map(() => ({ area: 0, minI: Infinity, maxI: -1, minJ: Infinity, maxJ: -1, slope: 0, maxSlope: 0, hMin: Infinity, hMax: -Infinity, depth: 0, minFrontDistance: Infinity, canalSamples: 0 }));
   const sampleArea = (i, j) => (i === 0 || i === n - 1 ? 0.5 : 1) * (j === 0 || j === n - 1 ? 0.5 : 1) * h * h;
   let buildableArea = 0;
-  for (let i = 0; i < n; i += 1) for (let j = 0; j < n; j += 1) {
+  for (let i = iLo; i <= iHi; i += 1) for (let j = jLo; j <= jHi; j += 1) {
     const k = (i + 1) * m + (j + 1);
     if (bfield.value[k] <= 0 || blockAt(k) < 0) continue;
     buildableArea += sampleArea(i, j);
@@ -332,6 +371,9 @@ export function generateParcels(blocksResult, fields, graph, cityMatch, config, 
     if (!frontageLength) { reject(`buildable land starts ${s.minFrontDistance.toFixed(1)} m behind the road edge (no real frontage)`); continue; }
     if (frontageLength < lot.target.minFrontage) { reject(`frontage contact ${frontageLength.toFixed(1)} m < ${lot.target.minFrontage} m`); continue; }
 
+    const edgeRun = activeGeometryPolicy === 'G01C' && block.clippedByBoundary ? regionEdgeRun(main.outer, grid, PARCEL_G01C.edgeToleranceM) : 0;
+    if (edgeRun >= PARCEL_G01C.minEdgeRunM && s.depth < PARCEL_G01C.edgeStripMinDepthRatio * lot.target.maxDepth) { reject(`region-edge strip (G01C): depth ${s.depth.toFixed(1)} m is cut by the region boundary (${edgeRun.toFixed(0)} m of outline on it), below ${(PARCEL_G01C.edgeStripMinDepthRatio * lot.target.maxDepth).toFixed(1)} m; land kept as reserve`); continue; }
+
     const frontages = new Map();
     lot.pieces.filter(piece => piece.contact >= 1).forEach(piece => frontages.set(piece.edgeId, { edgeId: piece.edgeId, roadClass: piece.roadClass, length: (frontages.get(piece.edgeId)?.length ?? 0) + piece.contact, roadNodes: piece.run.roadNodes }));
     const frontageList = [...frontages.values()].sort((p, q) => q.length - p.length || p.edgeId - q.edgeId);
@@ -363,6 +405,7 @@ export function generateParcels(blocksResult, fields, graph, cityMatch, config, 
       roadNodes: frontageList[0].roadNodes,
       frontageLines: lot.pieces.filter(piece => piece.contact >= 1).map(piece => round(piece.points)),
       buildingInputs: { ...rules.building },
+      ...(edgeRun >= PARCEL_G01C.minEdgeRunM ? { regionEdgeRearM: Math.round(edgeRun * 10) / 10 } : {}), // G01C only: provisional lot ending on the region boundary
     });
   }
 
@@ -371,7 +414,7 @@ export function generateParcels(blocksResult, fields, graph, cityMatch, config, 
   // 7. Reserve: buildable land in blocks that no valid parcel covers.
   const reserveByBlock = new Map();
   const terrainParcelIndex = new Int32Array(fields.grid.columns * fields.grid.columns).fill(-1);
-  for (let i = 0; i < n; i += 1) for (let j = 0; j < n; j += 1) {
+  for (let i = iLo; i <= iHi; i += 1) for (let j = jLo; j <= jHi; j += 1) {
     const k = (i + 1) * m + (j + 1);
     if (bfield.value[k] <= 0 || blockAt(k) < 0) continue;
     const parcel = member[k] >= 0 ? lotParcel[member[k]] : -1;

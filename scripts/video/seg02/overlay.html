@@ -1,0 +1,377 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>PART 02 overlay</title>
+<style>html,body{margin:0;background:transparent;overflow:hidden}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+// Deterministic overlay for PART 02 - EVOLUTION THROUGH EXPERIMENTATION (132 BPM, continues SEG01). draw(t) paints local time t.
+// Captions use the gallery-glass system shared with Parts 01 and 03 (ink glass, 1 px hairline, tracked eyebrow, Georgia title,
+// Segoe UI body) on a 72 px margin. Still shots are drawn opaque from repository screenshots or live renders; schematics
+// carry [CONCEPTUAL DIAGRAM].
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+const W = 1920, H = 1080, PAPER = '#f6f4ee', INK = '#1a1d1f', PINE = '#41583c', MUTED = '#6b6f68', ALARM = '#a3442f';
+const SERIF = 'Georgia, serif', SANS = '"Segoe UI", system-ui, sans-serif', MONO = 'Consolas, ui-monospace, monospace';
+let TL = null, META = null, BEAT = 60 / 132, IMG = {}, KEYED = {}, FILMIDX = null, LAZY = {};
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = x => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const eout = x => 1 - Math.pow(1 - clamp(x), 3);
+const lerp = (a, b, k) => a + (b - a) * k;
+function text(s, x, y, { f = `400 16px ${SANS}`, c = INK, a = 1, align = 'left', base = 'alphabetic', track = 0, shadow = null, maxW = 0 } = {}) {
+  if (a <= 0) return; g.save(); g.globalAlpha *= a; g.font = f; g.fillStyle = c; g.textAlign = align; g.textBaseline = base;
+  if ('letterSpacing' in g) g.letterSpacing = `${track}px`;
+  if (shadow) { g.shadowColor = shadow; g.shadowBlur = 18; }
+  if (maxW && g.measureText(s).width > maxW) { while (s.length > 3 && g.measureText(s + '…').width > maxW) s = s.slice(0, -1); s += '…'; }
+  g.fillText(s, x, y); g.restore();
+}
+const tw = (s, f, track = 0) => { g.save(); g.font = f; if ('letterSpacing' in g) g.letterSpacing = `${track}px`; const w = g.measureText(s).width; g.restore(); return w; };
+// gallery glass: ink panel 68 % opaque, 1 px hairline, tracked eyebrow behind a short rule, Georgia title, Segoe UI body
+const GLASS = 'rgba(16,18,19,0.68)', HAIR = 'rgba(246,244,238,0.20)', SAGE = '#b9c8b2', SOFT = 'rgba(246,244,238,0.74)', ROSE = '#e3a898';
+const fEY = `600 12px ${SANS}`, fTI = `400 30px ${SERIF}`, fDE = `400 16px ${SANS}`;
+function glass(x, y, w, h, a, edge = HAIR) {
+  if (a <= 0) return; g.save(); g.globalAlpha = a; rrect(x, y, w, h, 2);
+  g.fillStyle = GLASS; g.fill(); g.strokeStyle = edge; g.lineWidth = 1; g.stroke(); g.restore();
+}
+function eyebrow(s, x, y, a, c = SAGE, align = 'left') {
+  const w = tw(s.toUpperCase(), fEY, 3), x0 = align === 'right' ? x - w - 30 : x;
+  g.save(); g.globalAlpha = a; g.fillStyle = c; g.fillRect(x0, y - 4.5, 18, 1); g.restore();
+  text(s.toUpperCase(), x0 + 30, y, { f: fEY, c, a, track: 3 }); return w + 30;
+}
+const fadeIO = (t, a, b, fi = 0.45, fo = 0.35) => eout((t - a) / fi) * clamp((b - t) / fo);
+function titleFont(value, size, tracking) {
+  const inkWidth = tw(value, `600 ${size}px ${SERIF}`);
+  const available = W - 160 - value.length * tracking;
+  return `600 ${Math.floor(size * Math.min(1, available / inkWidth))}px ${SERIF}`;
+}
+function rrect(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function tag(x, y, a = 1, label = '[CONCEPTUAL DIAGRAM]', dark = false) {
+  if (a <= 0) return 0; const f = `600 11px ${SANS}`, w = tw(label, f, 2.4) + 24;
+  g.save(); g.globalAlpha = a; rrect(x, y, w, 24, 2); g.fillStyle = dark ? 'rgba(16,18,19,0.5)' : 'rgba(246,244,238,0.7)'; g.fill();
+  g.strokeStyle = dark ? HAIR : 'rgba(26,29,31,0.28)'; g.lineWidth = 1; g.stroke(); g.restore();
+  text(label, x + 12, y + 16, { f, c: dark ? SOFT : PINE, a, track: 2.4 }); return w;
+}
+const shotAt = t => TL.shots.find(s => t >= s.start - 1e-6 && t < s.start + s.dur - 1e-6) ?? TL.shots.at(-1);
+const secOf = s => TL.sections[s.sec - 1];
+const beatsIn = (t, s) => (t - s.start) / BEAT;
+const clock = t => { const x = TL.filmStart + t, m = Math.floor(x / 60), s = x - m * 60; return `${String(m).padStart(2, '0')}:${s.toFixed(2).padStart(5, '0')}`; };
+const img = p => IMG[p];
+
+// ---------- data ----------
+window.setData = async (tl, meta, urls, keyed, filmIdx, lazy = {}) => {
+  TL = tl; META = meta; BEAT = 60 / tl.bpm; FILMIDX = filmIdx; LAZY = lazy;
+  await Promise.all(Object.entries(urls).map(async ([k, u]) => { const im = new Image(); im.src = u; await im.decode(); IMG[k] = im; }));
+  for (const k of keyed) KEYED[k] = keyOut(IMG[k]); // film stage stills: knock out the flat background, crop to the chunk
+  return { images: Object.keys(IMG).length, keyed: Object.keys(KEYED).length, lazy: Object.keys(LAZY).length };
+};
+function keyOut(im) {
+  const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0);
+  const d = x.getImageData(0, 0, c.width, c.height), p = d.data, bg = [p[0], p[1], p[2]]; let x0 = c.width, y0 = c.height, x1 = 0, y1 = 0;
+  for (let i = 0; i < p.length; i += 4) {
+    const dist = Math.abs(p[i] - bg[0]) + Math.abs(p[i + 1] - bg[1]) + Math.abs(p[i + 2] - bg[2]), a = clamp((dist - 8) / 18);
+    p[i + 3] = Math.round(255 * a);
+    if (a > 0.5) { const q = i / 4, px = q % c.width, py = (q / c.width) | 0; if (px < x0) x0 = px; if (px > x1) x1 = px; if (py < y0) y0 = py; if (py > y1) y1 = py; }
+  }
+  x.putImageData(d, 0, 0); const o = document.createElement('canvas'); o.width = x1 - x0 + 1; o.height = y1 - y0 + 1; o.getContext('2d').drawImage(c, -x0, -y0); return o;
+}
+// cover-draw with Ken Burns: scale s >= 1 about normalized focus (fx, fy)
+function cover(im, s = 1, fx = 0.5, fy = 0.5, box = [0, 0, W, H], alpha = 1, filter = 'none') {
+  if (!im || alpha <= 0) return; const [bx, by, bw, bh] = box, k = Math.max(bw / im.width, bh / im.height) * s, dw = im.width * k, dh = im.height * k;
+  let x = bx + bw / 2 - fx * dw, y = by + bh / 2 - fy * dh; x = clamp(x, bx + bw - dw, bx); y = clamp(y, by + bh - dh, by);
+  g.save(); g.beginPath(); g.rect(bx, by, bw, bh); g.clip(); g.globalAlpha = alpha; g.filter = filter; g.drawImage(im, x, y, dw, dh); g.restore();
+}
+function contain(im, box, alpha = 1) {
+  if (!im) return; const [bx, by, bw, bh] = box, k = Math.min(bw / im.width, bh / im.height), dw = im.width * k, dh = im.height * k;
+  g.save(); g.globalAlpha = alpha; g.drawImage(im, bx + (bw - dw) / 2, by + (bh - dh) / 2, dw, dh); g.restore(); return [bx + (bw - dw) / 2, by + (bh - dh) / 2, dw, dh];
+}
+const kbOf = (s, t) => { const [s0, s1, fx, fy] = s.kb ?? [1.0, 1.08, 0.5, 0.5], k = clamp((t - s.start) / s.dur); return [lerp(s0, s1, k), fx, fy]; };
+
+// ---------- caption (top-left glass; the chronology rail owns the lower edge in Part 02) ----------
+function caption(t, s, { dark = false, y = 72, a = 1 } = {}) {
+  const c = s.cap; if (!c) return;
+  const la = fadeIO(t, s.start + 0.1, s.start + s.dur, 0.45, 0.2) * a; if (la <= 0) return;
+  const lines = [...(c.l ?? []), ...(c.live ?? [])], x = 72;
+  const w = Math.min(980, Math.max(tw(c.t, fTI), tw(c.k.toUpperCase(), fEY, 3) + 30, ...lines.map(l => tw(l, fDE) + 22)) + 56);
+  const h = 102 + lines.length * 26 + (lines.length ? 8 : 0), yy = y + (1 - eout((t - s.start - 0.1) / 0.45)) * 10;
+  glass(x, yy, w, h, la);
+  eyebrow(c.k, x + 28, yy + 36, la, dark ? ROSE : SAGE);
+  text(c.t, x + 28, yy + 76, { f: fTI, c: PAPER, a: la });
+  lines.forEach((l, i) => { const ia = la * clamp((t - s.start - 0.35 - i * BEAT * 0.75) / 0.3), ly = yy + 110 + i * 26;
+    g.save(); g.globalAlpha = ia; g.fillStyle = dark ? ROSE : SAGE; g.fillRect(x + 28, ly - 5.5, 10, 1); g.restore();
+    text(l, x + 50, ly, { f: fDE, c: SOFT, a: ia }); });
+}
+// ---------- section header (top-right glass, held through each section, crossfades at the cut) ----------
+function slate(t, s) {
+  if (s.layout === 'question') return;
+  const sec = TL.sections.find(x => t >= x.start - 1e-6 && t < x.end - 1e-6) ?? TL.sections.at(-1);
+  const a = fadeIO(t, sec.start + (sec.n === 1 ? 0.3 : 0.05), sec.end, 0.45, 0.25); if (a <= 0) return;
+  const ey = `Part 02 · ${String(sec.n).padStart(2, '0')} / 08`, fT = `400 22px ${SERIF}`;
+  const w = Math.max(tw(sec.title, fT), tw(ey.toUpperCase(), fEY, 3) + 30) + 56, h = 86, x = W - 72 - w, y = 72 + (1 - eout((t - sec.start) / 0.45)) * 8;
+  glass(x, y, w, h, a);
+  eyebrow(ey, x + 28, y + 34, a);
+  text(sec.title, x + 28, y + 66, { f: fT, c: PAPER, a });
+}
+// ---------- experimental chronology rail (bottom glass strip) ----------
+function chrono(t, s) {
+  const a = clamp(t / 0.6); if (a <= 0) return; const y = 992, h = 56, x0 = 72, x1 = W - 72;
+  const dim = s.layout === 'question' && t - s.start > 0.15, A = a * (dim ? 0.3 : 1);
+  glass(x0, y, x1 - x0, h, A);
+  // section strip
+  const sx = x0 + 28, sw = 460, total = TL.duration;
+  text('EVOLUTION THROUGH EXPERIMENTATION', sx, y + 21, { f: `600 10px ${SANS}`, c: SAGE, a: A, track: 2.4 });
+  for (const sec of TL.sections) {
+    const bx = sx + sec.start / total * sw, bw = sec.dur / total * sw - 4, on = t >= sec.start && t < sec.end, past = t >= sec.end;
+    g.save(); g.globalAlpha = A * (on ? 1 : past ? 0.55 : 0.22); g.fillStyle = on ? SAGE : PAPER; g.fillRect(bx, y + 33, bw, on ? 2 : 1); g.restore();
+    text(String(sec.n).padStart(2, '0'), bx, y + 48, { f: `600 9px ${SANS}`, c: on ? PAPER : SOFT, a: A * (on ? 1 : 0.55), track: 1 });
+  }
+  const px = sx + t / total * sw; g.save(); g.globalAlpha = A; g.fillStyle = PAPER; g.fillRect(px - 0.5, y + 28, 1, 11); g.restore();
+  // fields of the active experiment
+  const c = s.chrono; if (!c) return; const fx = sx + sw + 40, cols = [['EXPERIMENT', c.id], ['PROBLEM', c.problem], ['METHOD', c.method], ['RESULT', c.result]], cw = (x1 - 28 - fx) / 4;
+  const prev = TL.shots[TL.shots.indexOf(s) - 1], k = clamp((t - s.start) / 0.3), same = prev?.chrono && JSON.stringify(prev.chrono) === JSON.stringify(c);
+  cols.forEach(([lab, val], i) => {
+    const x = fx + i * cw; g.save(); g.globalAlpha = A; g.fillStyle = HAIR; g.fillRect(x - 16, y + 12, 1, h - 24); g.restore();
+    text(lab, x, y + 21, { f: `600 10px ${SANS}`, c: SAGE, a: A, track: 2.4 });
+    const va = same ? 1 : k, f = i ? `400 15px ${SANS}` : `600 14px ${SANS}`;
+    if (!same && prev?.chrono) text([prev.chrono.id, prev.chrono.problem, prev.chrono.method, prev.chrono.result][i], x, y + 43 - 6 * k, { f, c: PAPER, a: A * (1 - k), maxW: cw - 28 });
+    text(val, x, y + 43 + 6 * (1 - va), { f, c: i === 3 ? '#dfe8da' : PAPER, a: A * va, maxW: cw - 28 });
+  });
+}
+
+// ---------- layouts ----------
+const L = {};
+L.live = (t, s) => {};
+L.still = (t, s) => { const [k, fx, fy] = kbOf(s, t); g.fillStyle = PAPER; g.fillRect(0, 0, W, H); cover(img(s.images[0]), k, fx, fy); };
+L.wipe = (t, s) => {
+  const [k, fx, fy] = kbOf(s, t); g.fillStyle = PAPER; g.fillRect(0, 0, W, H);
+  const w0 = s.start + s.dur * (s.wipeAt ?? 0.3), p = ease((t - w0) / Math.min(1.1, s.dur * 0.3)), lx = W * p;
+  cover(img(s.images[0]), k, fx, fy);
+  if (p > 0) cover(img(s.images[1]), k, fx, fy, [0, 0, lx, H]);
+  if (p > 0 && p < 1) { g.save(); g.fillStyle = PAPER; g.shadowColor = 'rgba(0,0,0,0.3)'; g.shadowBlur = 10; g.fillRect(lx - 1, 0, 2, H); g.restore(); }
+  const la = clamp((t - s.start - 0.2) / 0.2) * clamp((s.start + s.dur - t) / 0.12);
+  const chip = (s1, x, al, col) => { const f = `600 11px ${SANS}`, w = tw(s1, f, 3) + 36; glass(x - w / 2, 936, w, 30, la * al); text(s1, x, 956, { f, c: col, a: la * al, align: 'center', track: 3 }); };
+  chip('BEFORE', p > 0 ? lx + (W - lx) / 2 : W / 2, p < 0.92 ? 1 : 0, SOFT); if (p > 0.08) chip('AFTER', lx / 2, 1, SAGE);
+  if (s.freezeOut) { const fz = clamp((t - (s.start + s.dur - s.freezeOut * BEAT)) / (s.freezeOut * BEAT)); if (fz > 0) { g.save(); g.globalAlpha = 0.55 * fz * fz; g.fillStyle = '#0b0d0e'; g.fillRect(0, 0, W, H); g.restore(); } }
+};
+L.pair = (t, s) => {
+  g.fillStyle = '#e9e6dd'; g.fillRect(0, 0, W, H); const u = (t - s.start) / s.dur, gap = 28, top = 230, bh = 720, bw = (W - 112 - gap) / 2;
+  s.images.forEach((p, i) => { const a = clamp((t - s.start - i * BEAT) / 0.3), dy = (1 - eout((t - s.start - i * BEAT) / 0.45)) * 30, x = 56 + i * (bw + gap);
+    g.save(); g.globalAlpha = a; g.shadowColor = 'rgba(0,0,0,0.18)'; g.shadowBlur = 24; g.fillStyle = '#fff'; g.fillRect(x, top + dy, bw, bh); g.restore();
+    cover(img(p), 1.0 + 0.04 * u, 0.5, 0.5, [x + 8, top + dy + 8, bw - 16, bh - 16], a);
+    text(`${String.fromCharCode(65 + i)}`, x + 22, top + dy + 40, { f: `700 18px ${MONO}`, c: PAPER, a, shadow: 'rgba(0,0,0,0.6)' }); });
+};
+L.flip = (t, s) => {
+  const n = s.images.length, per = s.beats / n, i = Math.min(n - 1, Math.floor(beatsIn(t, s) / per)), u = (beatsIn(t, s) - i * per) / per;
+  g.fillStyle = PAPER; g.fillRect(0, 0, W, H); cover(img(s.images[i]), 1.02 + 0.03 * u, 0.5, 0.55);
+  const fl = 1 - clamp(u * per * BEAT / 0.12); if (fl > 0 && i > 0) { g.fillStyle = `rgba(246,244,238,${fl * 0.45})`; g.fillRect(0, 0, W, H); }
+  const names = ['ROADS', 'PARCELS', 'FOOTPRINTS', '3D EXTRUSION'], x0 = W - 72 - names.length * 168 + 12, y = 920;
+  names.forEach((nm, j) => { const on = j === i, w = 156; glass(x0 + j * 168, y, w, 32, 1, on ? 'rgba(185,200,178,0.85)' : HAIR);
+    text(nm, x0 + j * 168 + w / 2, y + 21, { f: `600 11px ${SANS}`, c: on ? PAPER : j < i ? SAGE : SOFT, a: on ? 1 : 0.8, align: 'center', track: 2.4 }); });
+};
+L.statement = (t, s) => {
+  g.fillStyle = '#0b0d0e'; g.fillRect(0, 0, W, H); cover(img(s.images[0]), 1.06 + 0.05 * (t - s.start) / s.dur, 0.5, 0.5, [0, 0, W, H], 0.32, 'grayscale(0.6) blur(1.5px)');
+  g.fillStyle = 'rgba(11,13,14,0.45)'; g.fillRect(0, 0, W, H);
+  const words = s.text.split(' '), f = titleFont(s.text, 84, 2), total = tw(s.text, f, 2); let x = W / 2 - total / 2;
+  words.forEach((wd, i) => { const a = clamp((beatsIn(t, s) - i * 0.75) / 0.4), ww = tw(wd + ' ', f, 2); text(wd, x, H / 2 + 20 + (1 - eout(a)) * 18, { f, c: '#ffffff', a, track: 2 }); x += ww; });
+  const ra = clamp((beatsIn(t, s) - 3.2) / 0.5); g.save(); g.globalAlpha = ra; g.fillStyle = ALARM; g.fillRect(W / 2 - total / 2, H / 2 + 60, total * eout(ra), 4); g.restore();
+  text('07.1 · HYBRID-12 · LAB-01A', W / 2, H / 2 + 110, { f: `700 14px ${MONO}`, c: '#b9b4a5', a: ra, align: 'center', track: 3 });
+};
+L.chart = (t, s) => {
+  g.fillStyle = PAPER; g.fillRect(0, 0, W, H); cover(img(s.images[0]), 1.04 + 0.04 * (t - s.start) / s.dur, 0.4, 0.5, [0, 0, W, H], 1);
+  const ch = s.chart, x = 1128, y = 300, w = 720, h = 520, max = Math.max(...ch.bars.map(b => b[1])) * 1.1, a = eout((t - s.start - 0.2) / 0.45);
+  glass(x, y, w, h, a);
+  eyebrow('Data · GROWTH-01E-PERFORMANCE.md', x + 32, y + 42, a);
+  text(ch.title, x + 32, y + 80, { f: `400 24px ${SERIF}`, c: PAPER, a });
+  ch.bars.forEach(([lab, v], i) => { const by = y + 124 + i * 90, k = eout((beatsIn(t, s) - 0.5 - i * 0.8) / 1.2), bw = (w - 230) * v / max * k, hot = i === 1, good = i >= 2;
+    text(lab, x + 32, by + 22, { f: `400 15px ${SANS}`, c: SOFT, a });
+    g.save(); g.globalAlpha = a; g.fillStyle = 'rgba(246,244,238,0.10)'; g.fillRect(x + 32, by + 36, w - 230, 22); g.fillStyle = hot ? ROSE : good ? SAGE : 'rgba(246,244,238,0.55)'; g.fillRect(x + 32, by + 36, bw, 22); g.restore();
+    text(`${(v * k).toFixed(1)} ${ch.unit}`, x + 46 + bw, by + 53, { f: `400 15px ${MONO}`, c: PAPER, a: a * clamp(k * 3) }); });
+  text('Healing overhead cut by selective reproduction and bounded caches', x + 32, y + h - 30, { f: `400 14px ${SANS}`, c: SOFT, a });
+};
+L.freeze = (t, s) => {
+  const u = t - s.start; g.fillStyle = '#0b0d0e'; g.fillRect(0, 0, W, H);
+  cover(img(s.images[0]), 1.08 - 0.02 * clamp(u / s.dur), 0.55, 0.5, [0, 0, W, H], 1, `grayscale(${clamp(0.25 + u * 0.4, 0, 0.85)}) contrast(1.08)`);
+  g.fillStyle = 'rgba(11,13,14,0.38)'; g.fillRect(0, 0, W, H);
+  const vg = g.createRadialGradient(W / 2, H / 2, 300, W / 2, H / 2, 1150); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.55)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
+  const fl = 1 - clamp(u / 0.35); if (fl > 0) { g.fillStyle = `rgba(255,255,255,${fl * 0.9})`; g.fillRect(0, 0, W, H); }
+  const sa = eout((u - 0.5) / 0.4); if (sa > 0) { const f = `600 14px ${SANS}`, w = tw('FAILURE EVIDENCE', f, 4) + 48; glass(W - 72 - w, 182, w, 44, sa, 'rgba(227,168,152,0.85)');
+    text('FAILURE EVIDENCE', W - 72 - w / 2, 209, { f, c: ROSE, a: sa, align: 'center', track: 4 }); }
+  text('Frozen frame · fusion-01-intermediate-before.png · seed 6202', W - 72, 962, { f: `italic 400 15px ${SERIF}`, c: SOFT, a: clamp((u - 0.4) / 0.3), align: 'right' });
+};
+L.question = (t, s) => {
+  const u = t - s.start; g.fillStyle = '#1e2224'; g.fillRect(0, 0, W, H); // deep ink, not black: the card stays above the 10 % black-detection floor
+  const a = clamp((u - 0.15) / 0.6) * clamp((s.dur - u) / 0.25), track = 16 - 8 * eout(u / 2.2);
+  text(s.text, W / 2, H / 2, { f: titleFont(s.text, 78, 16), c: '#ffffff', a, align: 'center', base: 'middle', track });
+};
+L.film = (t, s) => {
+  // stage HUD synced to the recorded film frame (deterministic seek capture: frame i = film time filmT)
+  const n = Math.max(1, Math.round(s.dur * TL.fps) - 1), i = clamp(Math.round(Math.round((t - s.start) * TL.fps) * ((FILMIDX?.length ?? 1) - 1) / n), 0, (FILMIDX?.length ?? 1) - 1), fr = FILMIDX?.[i], stage = fr?.stage ?? 'terrain';
+  const ST = [['terrain', 'TERRAIN', 'generateChunk'], ['analysis', 'WATER · ANALYSIS', 'deriveFields · analyseTerrain'], ['roads', 'NETWORK', 'generateNetwork · canalStreetStrategy'], ['blocks', 'BLOCKS', 'generateBlocks · refineBlocks'], ['parcels', 'PARCELS', 'generateParcels'], ['buildings', 'BUILDING EXTRUSION', 'generateBuildings']];
+  const k = ST.findIndex(x => x[0] === stage), a = fadeIO(t, s.start + 0.2, s.start + s.dur, 0.45, 0.15), x = W - 72 - 440, y = 300;
+  glass(x, y, 440, 60 + ST.length * 62 + 20, a);
+  eyebrow('Pipeline · live stage', x + 28, y + 36, a);
+  ST.forEach(([, nm, alg], j) => { const yy = y + 60 + j * 62, on = j === k, done = j < k;
+    g.save(); g.globalAlpha = a * (on ? 1 : done ? 0.7 : 0.3); g.strokeStyle = on ? SAGE : PAPER; g.fillStyle = SAGE; g.lineWidth = 1; g.beginPath(); g.arc(x + 34, yy + 10, on ? 5 : 4, 0, 7); if (on || done) g.fill(); else g.stroke(); g.restore();
+    if (j < ST.length - 1) { g.save(); g.globalAlpha = a * 0.5; g.fillStyle = HAIR; g.fillRect(x + 33.5, yy + 20, 1, 44); g.restore(); }
+    text(nm, x + 56, yy + 14, { f: `600 12px ${SANS}`, c: on ? PAPER : done ? SAGE : SOFT, a: a * (on || done ? 1 : 0.6), track: 2.4 });
+    text(alg, x + 56, yy + 36, { f: `400 14px ${MONO}`, c: on ? PAPER : SOFT, a: a * (on ? 1 : 0.55) }); });
+  text(`film t = ${(fr?.filmT ?? 0).toFixed(1)} s / 51.9 s`, x + 28, y + 60 + ST.length * 62 + 2, { f: `400 12px ${MONO}`, c: SOFT, a });
+};
+L.exploded = (t, s) => {
+  g.fillStyle = PAPER; g.fillRect(0, 0, W, H);
+  const ids = ['terrain', 'analysis', 'roads', 'blocks', 'parcels', 'buildings'], names = ['TERRAIN', 'WATER · ANALYSIS', 'NETWORK', 'BLOCKS', 'PARCELS', 'BUILDING EXTRUSION'];
+  const algs = ['generateChunk', 'deriveFields · analyseTerrain', 'generateNetwork · canalStreetStrategy', 'generateBlocks · refineBlocks', 'generateParcels', 'generateBuildings'];
+  const u = beatsIn(t, s), sep = ease((u - 0.5) / 4), cx = 900, base = 930, cw = 560;
+  for (let j = 0; j < ids.length; j++) {
+    const im = KEYED[ids[j]]; if (!im) continue; const ch = im.height * cw / im.width, y = base - ch - j * 96 * sep, a = clamp((u - j * 0.35) / 0.6);
+    g.save(); g.globalAlpha = a; g.drawImage(im, cx - cw / 2, y, cw, ch); g.restore();
+    const la = a * clamp((u - 2 - j * 0.55) / 0.5), ly = y + ch * 0.32;
+    g.save(); g.globalAlpha = la; g.strokeStyle = 'rgba(26,29,31,0.45)'; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(cx + cw / 2 - 40, ly); g.lineTo(1250, ly); g.stroke(); g.setLineDash([]); g.restore();
+    text(`${String(j + 1).padStart(2, '0')}  ${names[j]}`, 1266, ly - 4, { f: `700 17px ${MONO}`, c: INK, a: la, track: 1.4 });
+    text(algs[j], 1266, ly + 22, { f: `500 16px ${MONO}`, c: PINE, a: la });
+  }
+  const ta = clamp((u - 1) / 0.6) * clamp((s.start + s.dur - t) / 0.2);
+  tag(56, H - 150, ta); text('Exploded arrangement only — every layer is a real render of the same Venice chunk (WEB-01 film, seed 1101)', 56 + 0, H - 108, { f: `400 14px ${SANS}`, c: MUTED, a: ta });
+};
+L.framework = (t, s) => {
+  g.fillStyle = PAPER; g.fillRect(0, 0, W, H); const u = beatsIn(t, s), split = ease((u - 3) / 2.2);
+  // grid paper
+  g.save(); g.strokeStyle = 'rgba(26,29,31,0.05)'; g.lineWidth = 1; for (let x = 0; x < W; x += 48) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); } for (let y = 0; y < H; y += 48) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); } g.restore();
+  const box = (x, y, w, h, title, sub, col, a, sub2) => { if (a <= 0) return; g.save(); g.globalAlpha = a; rrect(x, y, w, h, 8); g.fillStyle = '#fffdf8'; g.fill(); g.strokeStyle = col; g.lineWidth = 2; g.stroke(); g.fillStyle = col; g.fillRect(x, y, 6, h); g.restore();
+    text(title, x + 26, y + 40, { f: `700 19px ${MONO}`, c: col, a, track: 1.5 }); text(sub, x + 26, y + 72, { f: `500 17px ${SANS}`, c: INK, a }); if (sub2) text(sub2, x + 26, y + 98, { f: `400 15px ${MONO}`, c: MUTED, a }); };
+  const arrow = (x0, y0, x1, y1, a, col = INK, lab = '') => { if (a <= 0) return; g.save(); g.globalAlpha = a; g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 2; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
+    const an = Math.atan2(y1 - y0, x1 - x0); g.beginPath(); g.moveTo(x1, y1); g.lineTo(x1 - 12 * Math.cos(an - 0.4), y1 - 12 * Math.sin(an - 0.4)); g.lineTo(x1 - 12 * Math.cos(an + 0.4), y1 - 12 * Math.sin(an + 0.4)); g.fill(); g.restore();
+    if (lab) text(lab, (x0 + x1) / 2 + 10, (y0 + y1) / 2 - 8, { f: `600 13px ${MONO}`, c: col, a, track: 1 }); };
+  // BEFORE: one owner chain (fades out as the framework splits)
+  const ba = clamp(u / 0.5) * (1 - split);
+  text('BEFORE · ORIGIN-OWNED GENERATION', W / 2, 330, { f: `700 15px ${MONO}`, c: ALARM, a: ba, align: 'center', track: 3 });
+  box(260, 380, 400, 120, 'GROWTH INITIATOR', 'the city that asks to grow', ALARM, ba);
+  box(760, 380, 400, 120, 'ITS DNA + ITS ROOT', 'strategy, seed, integrity', ALARM, ba);
+  box(1260, 380, 400, 120, 'REGION GEOMETRY', 'one city owns the chunk', ALARM, ba);
+  arrow(660, 440, 756, 440, ba * clamp((u - 0.8) / 0.4), ALARM); arrow(1160, 440, 1256, 440, ba * clamp((u - 1.2) / 0.4), ALARM);
+  // AFTER: three separated responsibilities feeding one shared plan
+  const aa = split;
+  text('REVISED SPATIAL FRAMEWORK', W / 2, 238, { f: `700 15px ${MONO}`, c: PINE, a: aa, align: 'center', track: 3 });
+  const cols = [['GROWTH INITIATOR', 'only requests growth', 'stored as initiatedBy'], ['DNA INFLUENCE', 'continuous field per position', '1 − smoothstep(240, 1750 m, d)'], ['GEOMETRY OWNERSHIP', 'one shared world-space plan', 'commits freeze their streets']];
+  cols.forEach(([a1, b1, c1], i) => { const x = lerp(260 + i * 500, 150 + i * 560, split), y = lerp(380, 300, split); box(x, y, 500, 128, a1, b1, PINE, aa * clamp((u - 3.4 - i * 0.5) / 0.5), c1); });
+  const pa = aa * clamp((u - 5.6) / 0.6); box(660, 600, 600, 128, 'SHARED PLAN · 40 m LATTICE', 'every street, canal and block decided in place', INK, pa, 'never from the city that asked for growth');
+  [400, 960, 1520].forEach((x, i) => arrow(x, 432, lerp(x, 960, 0.55) , 596, pa * clamp((u - 6 - i * 0.3) / 0.4), i === 0 ? MUTED : PINE, ['trigger', 'rules', 'ownership'][i]));
+  arrow(960, 730, 960, 800, pa * clamp((u - 7.2) / 0.4), INK); text('ONE GEOMETRY, ANY INITIATOR', 960, 832, { f: `700 18px ${MONO}`, c: INK, a: pa * clamp((u - 7.4) / 0.4), align: 'center', track: 2 });
+  tag(56, H - 150, clamp(u / 0.6) * clamp((s.start + s.dur - t) / 0.2));
+};
+L.variants = (t, s) => {
+  g.fillStyle = '#ebe8df'; g.fillRect(0, 0, W, H); const P = META?.variants?.panels ?? [], u = beatsIn(t, s);
+  const rows = [['A', 'SAME DNA (MANHATTAN) · DIFFERENT WORLD SEEDS'], ['B', 'SAME SEED 6202 · MANHATTAN + VENICE · DIFFERENT ORIGINS']];
+  const pw = 568, ph = 300, gx = 28, x0 = (W - 3 * pw - 2 * gx) / 2, y0 = [286, 650];
+  rows.forEach(([r, title], ri) => {
+    const ra = clamp((u - ri * 6) / 0.5); text(title, x0, y0[ri] - 18, { f: `700 14px ${MONO}`, c: PINE, a: ra, track: 2 });
+    P.filter(p => p.row === r).forEach((p, i) => {
+      const a = clamp((u - ri * 6 - 0.4 - i * 1.0) / 0.5), x = x0 + i * (pw + gx), y = y0[ri] + (1 - eout(a)) * 24;
+      g.save(); g.globalAlpha = a; g.shadowColor = 'rgba(0,0,0,0.2)'; g.shadowBlur = 18; g.fillStyle = '#fff'; g.fillRect(x, y, pw, ph); g.restore();
+      cover(IMG[p.file], 1.04 + 0.05 * clamp((t - s.start) / s.dur), 0.5, 0.52, [x + 6, y + 6, pw - 12, ph - 12], a);
+      const lab = r === 'A' ? `SEED ${p.seed} · cell (${p.cell.join(', ')})` : `ORIGINS (${p.cells[0].join(',')}) + (${p.cells[1].join(',')}) · ${p.distM} m`;
+      const by = Object.entries(p.by).map(([d, n]) => `${d[0].toUpperCase()}${d.slice(1)} ${n}`).join(' · ');
+      g.save(); g.globalAlpha = a * 0.9; g.fillStyle = 'rgba(246,244,238,0.94)'; g.fillRect(x + 6, y + ph - 64, pw - 12, 58); g.restore();
+      text(lab, x + 20, y + ph - 40, { f: `700 13px ${MONO}`, c: INK, a, track: 1 });
+      text(`${p.blocks} blocks (${by}) · hash ${p.hash}`, x + 20, y + ph - 17, { f: `500 13px ${MONO}`, c: PINE, a });
+    });
+  });
+};
+// ---------- milestone: an earlier presentation, replayed from its own decoded frames / archived captures ----------
+function wrapLines(s, f, maxW) {
+  g.save(); g.font = f; const out = []; let line = '';
+  for (const w of s.split(' ')) { const tr = line ? line + ' ' + w : w; if (g.measureText(tr).width > maxW && line) { out.push(line); line = w; } else line = tr; }
+  if (line) out.push(line); g.restore(); return out;
+}
+const lazyKeys = s => [...(s.milestone?.media ?? []).flatMap(m => m.keys ?? []), ...(s.milestone?.insetVideo?.keys ?? [])];
+function mediaAt(t, s) { // active media item, its local progress and the source clock it shows
+  const M = s.milestone.media, u = beatsIn(t, s); let b0 = 0;
+  for (let i = 0; i < M.length; i++) { const m = M[i]; if (u < b0 + m.beats || i === M.length - 1) return { i, m, k: clamp((u - b0) / m.beats), b0 }; b0 += m.beats; }
+}
+const frameOf = (m, k) => m.keys ? IMG[m.keys[Math.min(m.keys.length - 1, Math.floor(k * m.keys.length))]] : IMG[m.image];
+const mmss = x => `${String(Math.floor(x / 60)).padStart(2, '0')}:${(x % 60).toFixed(1).padStart(4, '0')}`;
+L.milestone = (t, s) => {
+  const ms = s.milestone, u = beatsIn(t, s), T = t - s.start, out = clamp((s.start + s.dur - t) / 0.12);
+  g.fillStyle = '#121416'; g.fillRect(0, 0, W, H);
+  g.save(); g.strokeStyle = 'rgba(246,244,238,0.035)'; g.lineWidth = 1; for (let x = 0; x < W; x += 48) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); } for (let y = 0; y < H; y += 48) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); } g.restore();
+  // ribbon + title
+  const ra = clamp(T / 0.3) * out, rx = 56, ry = 100;
+  const rw = eyebrow(`Milestone ${ms.n} · earlier presentation · ${ms.date}`, rx, ry + 19, ra, ROSE);
+  text(ms.name, rx + rw + 24, ry + 21, { f: `400 26px ${SERIF}`, c: PAPER, a: ra * clamp((T - 0.1) / 0.3) });
+  // main screen
+  const px = 56, py = 156, pw = 1180, ph = 664, pa = clamp((T - 0.05) / 0.35) * out, dy = (1 - eout((T - 0.05) / 0.5)) * 26;
+  const cur = mediaAt(t, s), prev = cur.i > 0 ? s.milestone.media[cur.i - 1] : null, xf = prev ? clamp((u - cur.b0) * BEAT / 0.18) : 1;
+  g.save(); g.globalAlpha = pa; g.shadowColor = 'rgba(0,0,0,0.55)'; g.shadowBlur = 40; g.fillStyle = '#000'; g.fillRect(px - 6, py - 6 + dy, pw + 12, ph + 12); g.restore();
+  const zoom = cur.m.image ? 1.0 + 0.04 * cur.k : 1;
+  if (prev && xf < 1) cover(frameOf(prev, 1), 1.04, 0.5, 0.5, [px, py + dy, pw, ph], pa);
+  cover(frameOf(cur.m, cur.k), zoom, 0.5, 0.5, [px, py + dy, pw, ph], pa * xf);
+  g.save(); g.globalAlpha = pa; g.strokeStyle = 'rgba(246,244,238,0.22)'; g.lineWidth = 1; g.strokeRect(px - 0.5, py - 0.5 + dy, pw + 1, ph + 1); g.restore();
+  // player strip: file and the real source clock of the frame on screen
+  const sy = py + ph + 22 + dy, isV = !!cur.m.video, src = isV ? lerp(cur.m.from, cur.m.to, cur.k) : null;
+  text(isV ? '▶' : '▣', px, sy + 14, { f: `700 16px ${MONO}`, c: '#d9a294', a: pa });
+  text(isV ? ms.file.split('/').pop() : cur.m.image.replace('.png', ''), px + 28, sy + 14, { f: `600 14px ${MONO}`, c: '#e7e3d8', a: pa, track: 1 });
+  if (isV) {
+    const total = cur.m.total, bx = px + 380, bw = pw - 380 - 170;
+    g.save(); g.globalAlpha = pa; g.fillStyle = 'rgba(246,244,238,0.16)'; g.fillRect(bx, sy + 7, bw, 4); g.fillStyle = '#d9a294'; g.fillRect(bx, sy + 7, bw * src / total, 4); g.restore();
+    text(`${mmss(src)} / ${mmss(total)}`, px + pw, sy + 14, { f: `600 14px ${MONO}`, c: '#e7e3d8', a: pa, align: 'right', track: 1 });
+  } else text(`${ms.file}`, px + pw, sy + 14, { f: `600 13px ${MONO}`, c: '#9a968b', a: pa, align: 'right' });
+  if (ms.chapters) ms.chapters.forEach((c, j) => { const cw = (pw - 30) / 4, cx = px + j * (cw + 10), on = j === cur.i, done = j < cur.i;
+    g.save(); g.globalAlpha = pa * 0.95; rrect(cx, sy + 34, cw, 30, 15); g.fillStyle = on ? PINE : done ? 'rgba(65,88,60,0.45)' : 'rgba(246,244,238,0.08)'; g.fill(); g.restore();
+    text(c, cx + cw / 2, sy + 54, { f: `700 12px ${MONO}`, c: on ? PAPER : done ? '#cfd8cb' : '#8f8b80', a: pa, align: 'center', track: 1.2 }); });
+  // right column: what it produced, what was still missing, what it led to
+  const cx = 1276, cw = 588; let y = 168;
+  const head = (lab, col, a) => { text(lab, cx, y, { f: `700 13px ${MONO}`, c: col, a, track: 2.4 }); g.save(); g.globalAlpha = a; g.fillStyle = col; g.fillRect(cx, y + 10, 40, 2); g.restore(); y += 40; };
+  const list = (items, col, startBeat) => items.forEach((l, j) => { const a = clamp((u - startBeat - j * 0.55) / 0.35) * out;
+    const lines = wrapLines(l, `500 19px ${SANS}`, cw - 26);
+    g.save(); g.globalAlpha = a; g.fillStyle = col; g.fillRect(cx + 1, y - 12, 8, 8); g.restore();
+    lines.forEach((ln, q) => text(ln, cx + 22, y + q * 25, { f: `500 19px ${SANS}`, c: PAPER, a: a }));
+    y += lines.length * 25 + 12; });
+  head('PRODUCED', '#9fb39a', clamp((u - 0.4) / 0.3) * out); list(ms.produced, '#9fb39a', 0.6);
+  y += 14; const ma = clamp((u - 2.4) / 0.3) * out; head('STILL MISSING', '#d9a294', ma); list(ms.missing, ALARM, 2.6);
+  // inset: archived storyboard still or a second decoded film
+  const ih = Math.round(cw * 9 / 16), iy = Math.min(Math.max(y + 34, 470), 930 - ih), ia = clamp((u - 1.2) / 0.4) * out;
+  const iv = ms.insetVideo, im = iv ? IMG[iv.keys[Math.min(iv.keys.length - 1, Math.floor(clamp(T / s.dur) * iv.keys.length))]] : IMG[ms.inset];
+  if (im) { g.save(); g.globalAlpha = ia; g.fillStyle = '#000'; g.fillRect(cx - 4, iy - 4, cw + 8, ih + 8); g.restore();
+    cover(im, iv ? 1 : 1.02 + 0.03 * clamp(T / s.dur), 0.5, 0.5, [cx, iy, cw, ih], ia);
+    const lab = iv ? `▶ ${iv.label}` : `▣ storyboard · ${ms.inset.split('/').pop()}`;
+    text(lab, cx, iy + ih + 24, { f: `600 12px ${MONO}`, c: '#b9b4a5', a: ia, track: 1, maxW: cw }); }
+  // conclusion stamp over the screen at the end of the shot
+  const la = clamp((u - (s.beats - 2.2)) / 0.4) * out;
+  if (la > 0 && ms.led) { const s1 = `LIMITATION → ${ms.led}`, w = tw(s1, `600 13px ${SANS}`, 2.4) + 36, x = px + pw - w - 24, yy = py + ph - 58 + dy;
+    glass(x, yy, w, 36, la, 'rgba(227,168,152,0.85)');
+    text(s1, x + 18, yy + 23, { f: `600 13px ${SANS}`, c: ROSE, a: la, track: 2.4 }); }
+};
+L.merge = (t, s) => {
+  const u = beatsIn(t, s), ly = META?.reboot?.layers ?? {}, layers = [['hypsometric', 'TERRAIN'], ['dna', 'DNA INFLUENCE'], ['painterly', 'VISIBLE WORLD']];
+  // beats 0-5: three layers side by side as vertical slices of the same camera; beats 5-9: slices collapse into the live world
+  const close = ease((u - 4.5) / 4), n = 3;
+  layers.forEach(([m, lab], i) => {
+    const im = IMG[ly[m]]; if (!im) return; const w0 = W / n, x = i * w0, wv = w0 * (1 - close), xc = i === 0 ? x : i === 2 ? x + w0 * close : x + w0 * close / 2;
+    if (i === 2 && close > 0) return; // the live clip is the visible world
+    const a = clamp(u / 0.4); if (wv <= 1) return;
+    g.save(); g.beginPath(); g.rect(xc, 0, wv, H); g.clip(); g.globalAlpha = a; const k = Math.max(W / im.width, H / im.height); g.drawImage(im, 0, 0, im.width * k, im.height * k); g.restore();
+    g.save(); g.globalAlpha = a; g.fillStyle = 'rgba(246,244,238,0.95)'; g.fillRect(xc + wv - 2, 0, 3, H); g.restore();
+    text(lab, xc + 28, 210, { f: `700 15px ${MONO}`, c: PAPER, a: a * (1 - close), track: 2.5, shadow: 'rgba(0,0,0,0.6)' });
+  });
+  if (close <= 0) text('VISIBLE WORLD', 2 * W / 3 + 28, 210, { f: `700 15px ${MONO}`, c: PAPER, a: clamp(u / 0.4), track: 2.5, shadow: 'rgba(0,0,0,0.6)' });
+  const ea = clamp((u - 8.5) / 1.2); // closing line over the live world
+  text('One world. Shared rules. Distance-decaying DNA.', W / 2, 860, { f: `400 42px ${SERIF}`, c: PAPER, a: ea, align: 'center', shadow: 'rgba(10,20,26,0.65)' });
+  text(`Seed 6202 · ${META?.reboot?.census?.blocks ?? '—'} blocks · hash ${META?.reboot?.census?.hash ?? '—'}`, W / 2, 904, { f: `600 12px ${SANS}`, c: '#eceae2', a: ea, align: 'center', track: 3, shadow: 'rgba(10,20,26,0.65)' });
+};
+
+// ---------- frame ----------
+window.draw = t => {
+  g.clearRect(0, 0, W, H);
+  const s = shotAt(t); (L[s.layout] ?? L.still)(t, s);
+  const ub = beatsIn(t, s);
+  if (s.layout === 'framework') caption(t, s, { a: clamp((ub - 7) / 0.6) });
+  else if (s.layout === 'merge') caption(t, s, { a: clamp((ub - 0.5) / 0.5) * (1 - clamp((ub - 7.5) / 0.8)) });
+  else if (!['statement', 'question', 'milestone'].includes(s.layout)) caption(t, s, { dark: s.layout === 'freeze' });
+  chrono(t, s); slate(t, s);
+  // beat flash on hard cuts into a new section
+  const sec = TL.sections.find(x => Math.abs(t - x.start) < 0.13 && x.n > 1); if (sec && t >= sec.start && s.layout !== 'freeze') { const fl = 1 - clamp((t - sec.start) / 0.12); g.fillStyle = `rgba(246,244,238,${fl * 0.4})`; g.fillRect(0, 0, W, H); }
+};
+// milestone frames (decoded presentation video) load on demand and are released once their shot is over
+async function ensureLazy(t) {
+  const want = new Set(lazyKeys(shotAt(t)));
+  for (const k of Object.keys(IMG)) if (LAZY[k] && !want.has(k)) delete IMG[k];
+  await Promise.all([...want].filter(k => !IMG[k]).map(async k => { const im = new Image(); im.src = LAZY[k]; await im.decode(); IMG[k] = im; }));
+}
+window.frame = async t => { await ensureLazy(t); window.draw(t); return true; };
+</script></body></html>

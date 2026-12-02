@@ -48,7 +48,7 @@ export class MorphologicalGrowth {
 
   targetTerrain(gx, gy) {
     const k = `${gx},${gy}`;
-    if (!this.terrainCache.has(k)) { const cell = this.world.cell(gx, gy); const terrain = terrainOf(cell); this.terrainCache.set(k, { cell, terrain, height: createSampler(terrain.fields).height }); }
+    if (!this.terrainCache.has(k)) { const cell = this.world.cell(gx, gy); const terrain = terrainOf(cell, this.world.terrainSource === 'continuous' ? this.world.worldSeed : null); this.terrainCache.set(k, { cell, terrain, height: createSampler(terrain.fields).height }); }
     return this.terrainCache.get(k);
   }
 
@@ -126,7 +126,7 @@ export class MorphologicalGrowth {
     const parent = w.chunks.get(chosen.sourceChunkId);
     const { cityId } = parent;
     const core = w.chunks.get(w.cities.get(cityId).originChunkId);
-    const strategy = DNA_STRATEGY[cityId];
+    const strategy = DNA_STRATEGY[opts.localDNA?.engineDNA ?? cityId]; // ORIGIN-04: the region's resolved DNA
     const entries = chosen.entries.filter(e => e.usable);
     const ic = opts.interCityPlan ?? null; // G03c-02: computed by the adapter before generation
     const crossEntries = opts.crossCityEntries?.length ? opts.crossCityEntries : ic?.gates ?? [];
@@ -138,7 +138,9 @@ export class MorphologicalGrowth {
       centre: core.outputs.buildingCentre ? { x: r2(core.outputs.buildingCentre.x), z: r2(core.outputs.buildingCentre.z), fromChunkId: core.chunkId } : null,
       generationIndex: w.chunks.size,
       ...(opts.vertical ? { vertical: { profile: opts.vertical, ...(opts.throughJunction ? { throughJunction: true } : {}), entries: [...this.verticalEntries(parent, chosen, OPPOSITE[chosen.side]), ...(ic?.vertical ?? [])] } } : {}),
-      ...(crossEntries.length ? { crossCityEntries: crossEntries, encounterId: opts.encounterId ?? null } : {}),
+      ...(crossEntries.length ? { crossCityEntries: crossEntries, encounterId: opts.encounterId ?? null, ...(w.growth.entryBridges ? { entryBridges: true } : {}), ...(w.growth.gridGates ? { gridGates: true } : {}) } : {}), // TWIN-07: a grid newcomer may join a gate by one connector // TWIN-04: a river may be bridged to a cross-city gate
+      ...(w.growth.frontier ? { frontier: true, ...(w.growth.frontierPorts ? { frontierPorts: true } : {}) } : {}), // TWIN-06 (+ TWIN-07 side corridors): roads continue from the frontier (saved per chunk)
+      ...(opts.localDNA ? { localDNA: { ...opts.localDNA, parentWeights: parent.outputs.localDNA?.weights ?? null } } : {}), // ORIGIN-04: decided before generation
     };
     const chunk = w.addGrowthChunk({ cityId, gx: chosen.target.gx, gy: chosen.target.gy, parentChunkId: parent.chunkId, step, reason: { text: `road-first growth ${chosen.direction} from ${parent.chunkId} (${chosen.usable.primary} primary / ${chosen.usable.all} usable road entries)`, front: chosen.growthFrontId }, growthContext });
     const { chunk: generated, layers } = w.generateChunk(chunk.chunkId);
@@ -250,7 +252,7 @@ export class MorphologicalGrowth {
   // Baseline for comparison: the same target cell generated WITHOUT growth context (independent G01 / G02 path).
   independentBaseline(cityId, gx, gy, parentChunkId, parentSide) {
     const w = this.world; const cell = w.cell(gx, gy);
-    const terrain = terrainOf(cell); const net = networkOf(cell, cityId, terrain);
+    const terrain = terrainOf(cell, w.terrainSource === 'continuous' ? w.worldSeed : null); const net = networkOf(cell, cityId, terrain); // WORLD-01: the world's terrain source
     const city = generateUrbanLayer(terrain, net, net.network, null, { worldSeed: 1 });
     const parent = w.chunks.get(parentChunkId);
     const childSide = OPPOSITE[parentSide];

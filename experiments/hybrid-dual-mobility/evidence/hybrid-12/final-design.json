@@ -1,0 +1,623 @@
+{
+  "experiment": "HYBRID-05",
+  "version": "HYBRID-01.5 v1 (refine on by default; refine: false = HYBRID-01 v1) · Venice canalStreet 03.3 + Manhattan grid (anchor) + routePlanner v1 · Blocks 04.1b · Parcels 04.2 · Buildings 05.1 (ruleAt) · parcel identity: block anchors + frontage strokes + parcel anchors (HYBRID-05.1; parcelIdentity shape = HYBRID-05)",
+  "worldSeed": 6202,
+  "cell": {
+    "gx": 2,
+    "gy": 1
+  },
+  "urbanSeed": 620221,
+  "controlPoints": [
+    {
+      "x": 1830,
+      "z": 1180
+    },
+    {
+      "x": 1990,
+      "z": 1110
+    },
+    {
+      "x": 2210,
+      "z": 1050
+    },
+    {
+      "x": 2240,
+      "z": 820
+    }
+  ],
+  "preset": "grid",
+  "bridgeEdits": {
+    "C2": {
+      "anchor": {
+        "x": 2060,
+        "z": 1213
+      },
+      "target": "K1"
+    }
+  },
+  "canal": {
+    "points": [
+      {
+        "x": 2090,
+        "z": 1212
+      },
+      {
+        "x": 1990,
+        "z": 1215
+      },
+      {
+        "x": 1860,
+        "z": 1225
+      }
+    ]
+  },
+  "density": [
+    {
+      "x": 1990,
+      "z": 1195,
+      "r": 110,
+      "s": 0.3
+    }
+  ],
+  "dna": [
+    {
+      "x": 1880,
+      "z": 915,
+      "r": 60,
+      "s": 1,
+      "t": "a"
+    },
+    {
+      "x": 1880,
+      "z": 960,
+      "r": 60,
+      "s": -1,
+      "t": "a"
+    },
+    {
+      "x": 1880,
+      "z": 1005,
+      "r": 60,
+      "s": 1,
+      "t": "a"
+    },
+    {
+      "x": 1925,
+      "z": 915,
+      "r": 60,
+      "s": -1,
+      "t": "a"
+    },
+    {
+      "x": 1925,
+      "z": 960,
+      "r": 60,
+      "s": 1,
+      "t": "a"
+    },
+    {
+      "x": 1925,
+      "z": 1005,
+      "r": 60,
+      "s": -1,
+      "t": "a"
+    },
+    {
+      "x": 1970,
+      "z": 915,
+      "r": 60,
+      "s": 1,
+      "t": "a"
+    },
+    {
+      "x": 1970,
+      "z": 960,
+      "r": 60,
+      "s": -1,
+      "t": "a"
+    },
+    {
+      "x": 1970,
+      "z": 1005,
+      "r": 60,
+      "s": 1,
+      "t": "a"
+    }
+  ],
+  "landUse": [
+    {
+      "id": "BA466_301-P17c19d61rv4lo7",
+      "p": "W",
+      "ax": 1962.9,
+      "az": 1190.1,
+      "a": 170
+    },
+    {
+      "id": "BA466_301-P17xgmrn1c2muhu",
+      "p": "W",
+      "ax": 1925.8,
+      "az": 1197.1,
+      "a": 123
+    },
+    {
+      "id": "BA466_301-P1ajam4b15xz4zi",
+      "p": "W",
+      "ax": 1935.9,
+      "az": 1197.3,
+      "a": 118
+    },
+    {
+      "id": "BA466_301-P1ecroeh17o6m1o",
+      "p": "W",
+      "ax": 1916.1,
+      "az": 1197.7,
+      "a": 83
+    },
+    {
+      "id": "BA466_301-P1kqsszh1dpb6rc",
+      "p": "W",
+      "ax": 1975.1,
+      "az": 1188.1,
+      "a": 214
+    },
+    {
+      "id": "BA466_301-P1mkwiv00iz9nj1",
+      "p": "W",
+      "ax": 1945.7,
+      "az": 1195.5,
+      "a": 84
+    },
+    {
+      "id": "BA466_301-P1n3cacv1qrhvo6",
+      "p": "W",
+      "ax": 1971.1,
+      "az": 1194.8,
+      "a": 83
+    },
+    {
+      "id": "BA466_301-P1pbfw1i0iie723",
+      "p": "W",
+      "ax": 1952.7,
+      "az": 1196,
+      "a": 91
+    },
+    {
+      "id": "BA483_378-P02vykr608ybfon",
+      "p": "M",
+      "ax": 1957,
+      "az": 1241.8,
+      "a": 139
+    },
+    {
+      "id": "BA483_378-P03aa9py0vmhcvz",
+      "p": "M",
+      "ax": 1926.9,
+      "az": 1246.6,
+      "a": 145
+    },
+    {
+      "id": "BA483_378-P0bbutf80ucx8xd",
+      "p": "M",
+      "ax": 1964.4,
+      "az": 1245.6,
+      "a": 156
+    },
+    {
+      "id": "BA483_378-P0h3c8qy0oawwwz",
+      "p": "M",
+      "ax": 1982.7,
+      "az": 1245.2,
+      "a": 175
+    },
+    {
+      "id": "BA483_378-P0qfnaae0e7w4xr",
+      "p": "M",
+      "ax": 1936.9,
+      "az": 1242.9,
+      "a": 148
+    },
+    {
+      "id": "BA483_378-P0yomrke140eotj",
+      "p": "M",
+      "ax": 1918.8,
+      "az": 1243.9,
+      "a": 154
+    },
+    {
+      "id": "BA483_378-P1ei1r6801knp3x",
+      "p": "M",
+      "ax": 1945.7,
+      "az": 1245.6,
+      "a": 185
+    },
+    {
+      "id": "BA483_378-P1igmquz0cb8oui",
+      "p": "M",
+      "ax": 1975.1,
+      "az": 1240.8,
+      "a": 142
+    }
+  ],
+  "scenario": {
+    "id": "F",
+    "label": "HYBRID-12 integrated final design",
+    "proposal": null,
+    "generatorVersion": "HYBRID-01.5 v1 (refine on by default; refine: false = HYBRID-01 v1) · Venice canalStreet 03.3 + Manhattan grid (anchor) + routePlanner v1 · Blocks 04.1b · Parcels 04.2 · Buildings 05.1 (ruleAt) · parcel identity: block anchors + frontage strokes + parcel anchors (HYBRID-05.1; parcelIdentity shape = HYBRID-05)",
+    "effectiveInput": {
+      "worldSeed": 6202,
+      "cell": {
+        "gx": 2,
+        "gy": 1
+      },
+      "controlPoints": [
+        {
+          "x": 1830,
+          "z": 1180
+        },
+        {
+          "x": 1990,
+          "z": 1110
+        },
+        {
+          "x": 2210,
+          "z": 1050
+        },
+        {
+          "x": 2240,
+          "z": 820
+        }
+      ],
+      "preset": "grid",
+      "crossing": null,
+      "bridgeEdits": {
+        "C2": {
+          "anchor": {
+            "x": 2060,
+            "z": 1213
+          },
+          "target": "K1"
+        }
+      },
+      "canal": {
+        "points": [
+          {
+            "x": 2090,
+            "z": 1212
+          },
+          {
+            "x": 1990,
+            "z": 1215
+          },
+          {
+            "x": 1860,
+            "z": 1225
+          }
+        ]
+      },
+      "refine": true,
+      "exactWater": true,
+      "exactWaterRules": {
+        "clearM": 1,
+        "minEdgeM": 4
+      },
+      "refineRules": {
+        "route": {
+          "tolM": 8,
+          "costTol": 0.1,
+          "maxCutM": 10
+        },
+        "venice": {
+          "canal": {
+            "tol": 6,
+            "maxCut": 8
+          },
+          "road": {
+            "tol": 4.5,
+            "maxCut": 6
+          },
+          "clearanceCapCells": 2,
+          "roadSlopeDeg": 15
+        }
+      },
+      "weights": {
+        "label": "Grid-Oriented",
+        "slope": 0.5,
+        "align": 2.5,
+        "bridgeCostM": 60
+      },
+      "routeRules": {
+        "slopeLimitDeg": 10,
+        "maxBridgeSpanM": 80,
+        "maxBridgeGrade": 0.06
+      },
+      "districtM": 160,
+      "quayKeepM": 20,
+      "axisDeg": 0,
+      "urbanSeed": 620221,
+      "version": "HYBRID-01.5 v1 (refine on by default; refine: false = HYBRID-01 v1) · Venice canalStreet 03.3 + Manhattan grid (anchor) + routePlanner v1 · Blocks 04.1b · Parcels 04.2 · Buildings 05.1 (ruleAt) · parcel identity: block anchors + frontage strokes + parcel anchors (HYBRID-05.1; parcelIdentity shape = HYBRID-05)",
+      "parcelIdentity": "stable",
+      "density": [
+        {
+          "x": 1990,
+          "z": 1195,
+          "r": 110,
+          "s": 0.3
+        }
+      ],
+      "dna": [
+        {
+          "x": 1880,
+          "z": 915,
+          "r": 60,
+          "s": 1,
+          "t": "a"
+        },
+        {
+          "x": 1880,
+          "z": 960,
+          "r": 60,
+          "s": -1,
+          "t": "a"
+        },
+        {
+          "x": 1880,
+          "z": 1005,
+          "r": 60,
+          "s": 1,
+          "t": "a"
+        },
+        {
+          "x": 1925,
+          "z": 915,
+          "r": 60,
+          "s": -1,
+          "t": "a"
+        },
+        {
+          "x": 1925,
+          "z": 960,
+          "r": 60,
+          "s": 1,
+          "t": "a"
+        },
+        {
+          "x": 1925,
+          "z": 1005,
+          "r": 60,
+          "s": -1,
+          "t": "a"
+        },
+        {
+          "x": 1970,
+          "z": 915,
+          "r": 60,
+          "s": 1,
+          "t": "a"
+        },
+        {
+          "x": 1970,
+          "z": 960,
+          "r": 60,
+          "s": -1,
+          "t": "a"
+        },
+        {
+          "x": 1970,
+          "z": 1005,
+          "r": 60,
+          "s": 1,
+          "t": "a"
+        }
+      ],
+      "landUse": [
+        {
+          "id": "BA466_301-P17c19d61rv4lo7",
+          "p": "W",
+          "ax": 1962.9,
+          "az": 1190.1,
+          "a": 170
+        },
+        {
+          "id": "BA466_301-P17xgmrn1c2muhu",
+          "p": "W",
+          "ax": 1925.8,
+          "az": 1197.1,
+          "a": 123
+        },
+        {
+          "id": "BA466_301-P1ajam4b15xz4zi",
+          "p": "W",
+          "ax": 1935.9,
+          "az": 1197.3,
+          "a": 118
+        },
+        {
+          "id": "BA466_301-P1ecroeh17o6m1o",
+          "p": "W",
+          "ax": 1916.1,
+          "az": 1197.7,
+          "a": 83
+        },
+        {
+          "id": "BA466_301-P1kqsszh1dpb6rc",
+          "p": "W",
+          "ax": 1975.1,
+          "az": 1188.1,
+          "a": 214
+        },
+        {
+          "id": "BA466_301-P1mkwiv00iz9nj1",
+          "p": "W",
+          "ax": 1945.7,
+          "az": 1195.5,
+          "a": 84
+        },
+        {
+          "id": "BA466_301-P1n3cacv1qrhvo6",
+          "p": "W",
+          "ax": 1971.1,
+          "az": 1194.8,
+          "a": 83
+        },
+        {
+          "id": "BA466_301-P1pbfw1i0iie723",
+          "p": "W",
+          "ax": 1952.7,
+          "az": 1196,
+          "a": 91
+        },
+        {
+          "id": "BA483_378-P02vykr608ybfon",
+          "p": "M",
+          "ax": 1957,
+          "az": 1241.8,
+          "a": 139
+        },
+        {
+          "id": "BA483_378-P03aa9py0vmhcvz",
+          "p": "M",
+          "ax": 1926.9,
+          "az": 1246.6,
+          "a": 145
+        },
+        {
+          "id": "BA483_378-P0bbutf80ucx8xd",
+          "p": "M",
+          "ax": 1964.4,
+          "az": 1245.6,
+          "a": 156
+        },
+        {
+          "id": "BA483_378-P0h3c8qy0oawwwz",
+          "p": "M",
+          "ax": 1982.7,
+          "az": 1245.2,
+          "a": 175
+        },
+        {
+          "id": "BA483_378-P0qfnaae0e7w4xr",
+          "p": "M",
+          "ax": 1936.9,
+          "az": 1242.9,
+          "a": 148
+        },
+        {
+          "id": "BA483_378-P0yomrke140eotj",
+          "p": "M",
+          "ax": 1918.8,
+          "az": 1243.9,
+          "a": 154
+        },
+        {
+          "id": "BA483_378-P1ei1r6801knp3x",
+          "p": "M",
+          "ax": 1945.7,
+          "az": 1245.6,
+          "a": 185
+        },
+        {
+          "id": "BA483_378-P1igmquz0cb8oui",
+          "p": "M",
+          "ax": 1975.1,
+          "az": 1240.8,
+          "a": 142
+        }
+      ]
+    },
+    "signatures": {
+      "network": "35D48E1E",
+      "blocks": "E0B88C02",
+      "parcels": "9471CF14",
+      "buildings": "7B211C07"
+    },
+    "geometryHash": "127e02ee",
+    "finalMetrics": {
+      "boundary": {
+        "study": "512 m research area",
+        "cell": "1024 m generated cell"
+      },
+      "waterAreaM2": {
+        "study": 37104
+      },
+      "landRoadM": {
+        "study": 4903,
+        "cell": 11140
+      },
+      "landComponents": {
+        "cell": 2,
+        "generator": 2
+      },
+      "bridges": {
+        "cell": 9,
+        "study": 5
+      },
+      "blocks": {
+        "cell": 53
+      },
+      "parcels": {
+        "study": 443,
+        "cell": 1409
+      },
+      "buildings": {
+        "study": 389,
+        "cell": 1207
+      },
+      "buildingsStudyByCentroid": 389,
+      "route": {
+        "networkM": 126.4,
+        "completeM": 148.3,
+        "straightM": 60,
+        "snappedStraightM": 46.2,
+        "detourRatio": 2.74,
+        "completeRatio": 2.47,
+        "bridgesUsed": [
+          "C2"
+        ]
+      },
+      "conflicts": {
+        "exact": {
+          "field": "phi_total (authoritative water incl. the designer canal), whole cell",
+          "roadSamplesInWater": 0,
+          "buildingsInWater": 0
+        },
+        "planningGrid": {
+          "roadSamplesInWater": 0,
+          "roadsCrossingCanals": 0,
+          "buildingsInWater": 0,
+          "buildingsTouchingBankCells": 1
+        }
+      }
+    },
+    "access": [
+      {
+        "id": "O",
+        "label": "Origin (north of K1)",
+        "x": 2030,
+        "z": 1184
+      },
+      {
+        "id": "D",
+        "label": "Destination (south of K1)",
+        "x": 2030,
+        "z": 1244
+      }
+    ],
+    "route": {
+      "reachable": true,
+      "networkM": 126.4,
+      "completeM": 148.3,
+      "accessOffsetM": {
+        "origin": 4,
+        "destination": 17.9
+      },
+      "straightM": 60,
+      "snappedStraightM": 46.2,
+      "detourRatio": 2.74,
+      "completeRatio": 2.47,
+      "bridgesUsed": [
+        "C2"
+      ],
+      "reason": null
+    }
+  }
+}

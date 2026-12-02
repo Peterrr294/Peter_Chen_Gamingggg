@@ -1,0 +1,525 @@
+{
+  "task": "CITY-02E browser verification",
+  "testedAt": "2026-11-23T01:34:08.195Z",
+  "base": "http://127.0.0.1:4470",
+  "checks": [
+    {
+      "id": "card-library",
+      "text": "the card library is data-driven: two cards (Manhattan \"Orthogonal Grid DNA\", Venice \"Canal & Fine-Grained Fabric DNA\"), each with a thumbnail drawn from real generated geometry (many distinct colours, not an icon)",
+      "pass": true,
+      "detail": [
+        {
+          "dna": "manhattanGrid",
+          "text": "MANHATTAN Orthogonal Grid DNA manhattanGrid available",
+          "thumb": 902
+        },
+        {
+          "dna": "veniceWaterNetwork",
+          "text": "VENICE Canal & Fine-Grained Fabric DNA veniceWaterNetwork available",
+          "thumb": 367
+        }
+      ]
+    },
+    {
+      "id": "layout",
+      "text": "the seed form sits at the top of the sidebar in normal flow; the compass ends left of the minimap (no overlap); the sidebar reads City library, City origins, History and debug; the minimap reports 16 x 16 chunks, origins 0/4 and 2 DNA types",
+      "pass": true,
+      "detail": {
+        "minimapLeft": 1230,
+        "compassRight": 1212,
+        "order": [
+          "City library",
+          "City origins",
+          "History and debug"
+        ],
+        "stats": "16 × 16 chunks · 16.384 km · generated 0/256 · origins 0/4 · 2 DNA types",
+        "seedForm": {
+          "position": "static",
+          "top": 15
+        }
+      }
+    },
+    {
+      "id": "ghost-approximate-then-verified",
+      "text": "while dragging, the ghost is approximate immediately and becomes \"verified\" (authoritative worker preview of the founding) without releasing the pointer",
+      "pass": true,
+      "detail": {
+        "g0": {
+          "kind": "approximate",
+          "counts": null,
+          "ok": null,
+          "reasons": null,
+          "signatures": null
+        },
+        "gv": {
+          "kind": "verified",
+          "counts": {
+            "streets": 160,
+            "canals": 0,
+            "blocks": 94,
+            "buildings": 1581
+          }
+        }
+      }
+    },
+    {
+      "id": "drag-plant",
+      "text": "releasing the card over the map plants origin-1 Manhattan exactly in chunk (-5, 2)",
+      "pass": true,
+      "detail": {
+        "hash": "a674fa1f",
+        "history": 1,
+        "origins": [
+          {
+            "id": "origin-1",
+            "dna": "manhattanGrid",
+            "cell": {
+              "gx": -5,
+              "gy": 2
+            },
+            "founded": false
+          }
+        ],
+        "status": "plant committed · origin-1 Manhattan in chunk (-5, 2)"
+      }
+    },
+    {
+      "id": "drag-cancel",
+      "text": "Escape during a card drag cancels the placement: nothing is planted",
+      "pass": true,
+      "detail": {
+        "hash": "a674fa1f",
+        "history": 1,
+        "origins": [
+          {
+            "id": "origin-1",
+            "dna": "manhattanGrid",
+            "cell": {
+              "gx": -5,
+              "gy": 2
+            },
+            "founded": false
+          }
+        ],
+        "status": "Placement cancelled."
+      }
+    },
+    {
+      "id": "ghost-invalid",
+      "text": "a card held inside the 5 x 5 exclusion shows a refused placement with the grid reason (forbidden chunks tinted)",
+      "pass": true,
+      "detail": {
+        "status": "Plant: click any chunk to plant the selected DNA (terrain is created when the city is founded); drag a planted origin to move it.",
+        "validity": [
+          {
+            "ok": false,
+            "reasons": [
+              "Inside the 5 x 5 exclusion of origin-1 (+1, -1 cells)."
+            ],
+            "local": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "stale-preview-discard",
+      "text": "sweeping across ~30 chunks sends only a few worker previews (debounce + latest-wins) and the preview cache stays bounded (<= 12)",
+      "pass": true,
+      "detail": {
+        "sent": 2,
+        "cacheN": 4
+      }
+    },
+    {
+      "id": "relocate",
+      "text": "an unfounded origin is relocated by dragging its marker (same id), and back",
+      "pass": true,
+      "detail": {
+        "moved": {
+          "id": "origin-2",
+          "dna": "veniceWaterNetwork",
+          "cell": {
+            "gx": 1,
+            "gy": -1
+          },
+          "founded": false
+        },
+        "back": {
+          "id": "origin-2",
+          "dna": "veniceWaterNetwork",
+          "cell": {
+            "gx": 0,
+            "gy": -1
+          },
+          "founded": false
+        }
+      }
+    },
+    {
+      "id": "founded-matches-preview",
+      "text": "in the browser, each founded city has exactly the six signatures of the verified ghost shown before it was founded (Manhattan: its drag ghost; Venice: its drag ghost and the ghost recomputed after Manhattan was founded)",
+      "pass": true,
+      "detail": {
+        "browserFounding": [
+          {
+            "height": "A60A444D",
+            "water": "B6CBA1B5",
+            "network": "2A5BAF92",
+            "blocks": "5EA1781F",
+            "parcels": "67BBB779",
+            "buildings": "0E007C35"
+          },
+          {
+            "height": "5A210258",
+            "water": "D90780AD",
+            "network": "49B54705",
+            "blocks": "53233F48",
+            "parcels": "CFE9EA06",
+            "buildings": "72D79183"
+          }
+        ],
+        "manhattanDragGhost": true,
+        "veniceDragGhost": true,
+        "veniceGhostAfterManhattan": true,
+        "nodeReplayVsBrowser": [
+          [],
+          [
+            "network"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "plant-grow-separation",
+      "text": "in Grow mode a click on an empty chunk plants nothing and grows nothing",
+      "pass": true,
+      "detail": {
+        "before": 6,
+        "after": 6
+      }
+    },
+    {
+      "id": "grow-own-exclusion",
+      "text": "Venice grows into a frontier chunk inside its own 5 x 5 placement exclusion (growth is not blocked by placement rules)",
+      "pass": true,
+      "detail": {
+        "candidate": {
+          "gx": -1,
+          "gy": -1,
+          "parentChunkId": "c_0_-1",
+          "direction": "west",
+          "status": "eligible",
+          "reason": null,
+          "buildable": 0.477,
+          "water": 0.117,
+          "progressM": 851,
+          "labels": [
+            "Road network can continue",
+            "Available buildable terrain (48 %)",
+            "Limited by terrain (water 12 %, mean slope 11.1 deg)",
+            "Toward origin-1 (Manhattan): 851 m closer"
+          ],
+          "heading": {
+            "x": -1,
+            "z": 0
+          },
+          "rank": 1,
+          "preferred": true,
+          "why": "Preferred: largest progress toward origin-1 (851 m) among eligible chunks"
+        },
+        "status": "grow committed · c_-1_-1 (Road network can continue)"
+      }
+    },
+    {
+      "id": "failure-preserves-world",
+      "text": "a generator exception in the worker shows \"Growth failed. Existing world preserved.\" with the full exception (message, stack, chunk, stage, world hash) only in the debug view; hash and history are unchanged",
+      "pass": true,
+      "detail": {
+        "status": "Growth failed. Existing world preserved. (Details in Debug.)",
+        "diag": "LAST FAILURE  grow manhattanGrid (-4, 2)\nexception     RangeError: Invalid array length (injected test fault)\nstage         growth · front front:c_-5_2:maxX\nworld hash    8af9dd1f · unchanged true\nretry         allowed (attempt 1 of 2)\n{\n \"lastFailure\": {\n  \"action\": {\n   \"kind\": \"grow\",\n   \"city\": \"manhattanGrid\",\n   \"gx\": -4,\n   \"gy\": 2\n  },\n  \"reason\": \"Candidate refused by the growth validator"
+      }
+    },
+    {
+      "id": "retry",
+      "text": "clicking the same candidate again grows it successfully (no stuck state, no automatic retry loop)",
+      "pass": true,
+      "detail": {
+        "status": "grow committed · c_-4_2 (Road network can continue)"
+      }
+    },
+    {
+      "id": "minimap",
+      "text": "minimap mapping is exact (world -> minimap -> world error < 1 m), a click on an origin in the minimap centres the camera on it (< 1 chunk), and the readouts report generated chunks and origins 2/4",
+      "pass": true,
+      "detail": {
+        "mm": {
+          "px": 66,
+          "py": 126,
+          "err": 0,
+          "stats": "16 × 16 chunks · 16.384 km · generated 4/256 · origins 2/4 · 2 DNA types",
+          "o": {
+            "x": -5120,
+            "z": 2048
+          }
+        },
+        "centre": {
+          "x": -5120,
+          "z": 2048
+        }
+      }
+    },
+    {
+      "id": "encounter-status",
+      "text": "the page receives encounter states from the worker and never reports FUSED",
+      "pass": true,
+      "detail": [
+        {
+          "pair": [
+            "manhattanGrid",
+            "veniceWaterNetwork"
+          ],
+          "state": "APART",
+          "flags": {
+            "approaching": false,
+            "adjacent": false,
+            "networkConnected": false,
+            "morphologicallyNegotiated": false,
+            "fused": false
+          },
+          "nearestRegionsM": 4344,
+          "negotiatedRegions": [],
+          "fusedBlocker": "FUSED requires a verified road join, negotiated morphology on both sides and a mixed-DNA seam rule; the seam rule is not implemented (see CITY-02D residual)"
+        }
+      ]
+    },
+    {
+      "id": "undo-replay",
+      "text": "Undo restores the previous world (hash of the previous event) and the exported browser world replays in Node to the identical hash",
+      "pass": true,
+      "detail": {
+        "undo": "8af9dd1f",
+        "expected": "8af9dd1f",
+        "replay": "bf47a17f",
+        "exported": "bf47a17f"
+      }
+    },
+    {
+      "id": "seed-reset",
+      "text": "the World Seed cannot be changed while origins exist (no silent loss of a world); a new seed opens an empty world (0 origins, generated 0/256) whose preview keys carry the new seed, so no old ghost can be shown",
+      "pass": true,
+      "detail": {
+        "locked": true,
+        "g1009": "approximate",
+        "k1009": "1009|||manhattanGrid|-5,2",
+        "st": "16 × 16 chunks · 16.384 km · generated 0/256 · origins 0/4 · 2 DNA types"
+      }
+    },
+    {
+      "id": "responsiveness",
+      "text": "the approximate ghost draws in under 16 ms (p95) and the minimap redraw stays under 8 ms (p95)",
+      "pass": true,
+      "detail": {
+        "authoritativePreviewMs": 3432,
+        "foundMs": [
+          13024,
+          9655
+        ],
+        "frames": {
+          "n": 4000,
+          "p50": 7,
+          "p95": 9.7,
+          "max": 104.2
+        },
+        "minimapMs": {
+          "n": 254,
+          "p50": 0,
+          "p95": 0.1,
+          "max": 0.2
+        },
+        "approxGhostMs": {
+          "n": 200,
+          "p50": 0,
+          "p95": 0.1,
+          "max": 1.5
+        },
+        "authoritativeMs": {
+          "n": 6,
+          "p50": 2549.2,
+          "p95": 3249.5,
+          "max": 3249.5
+        }
+      }
+    },
+    {
+      "id": "no-errors",
+      "text": "no page errors during the run",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "performance": {
+    "authoritativePreviewMs": 3432,
+    "foundMs": [
+      13024,
+      9655
+    ],
+    "frames": {
+      "n": 4000,
+      "p50": 7,
+      "p95": 9.7,
+      "max": 104.2
+    },
+    "minimapMs": {
+      "n": 254,
+      "p50": 0,
+      "p95": 0.1,
+      "max": 0.2
+    },
+    "approxGhostMs": {
+      "n": 200,
+      "p50": 0,
+      "p95": 0.1,
+      "max": 1.5
+    },
+    "authoritativeMs": {
+      "n": 6,
+      "p50": 2549.2,
+      "p95": 3249.5,
+      "max": 3249.5
+    }
+  },
+  "captures": [
+    {
+      "file": "city-02e-a-card-library-after.png",
+      "seed": 6202,
+      "state": "A. empty Seed 6202 world: City library with real-geometry thumbnails, minimap (upper right) with capacity readouts, compass left of the minimap"
+    },
+    {
+      "file": "city-02e-b-drag-approximate-after.png",
+      "seed": 6202,
+      "state": "B/C. dragging the Manhattan card over chunk (-5, 2): approximate ghost (the card's real example geometry at 48 % opacity) shown instantly",
+      "ghost": "approximate"
+    },
+    {
+      "file": "city-02e-d-ghost-verified-after.png",
+      "seed": 6202,
+      "state": "D. same drag after the worker preview: authoritative ghost of the real founding (terrain event + core chunk)",
+      "counts": {
+        "streets": 160,
+        "canals": 0,
+        "blocks": 94,
+        "buildings": 1581
+      }
+    },
+    {
+      "file": "city-02e-e-ghost-invalid-debug.png",
+      "seed": 6202,
+      "state": "E. Venice card held over chunk (-4, 1) inside Manhattan's 5 x 5 exclusion: red-tinted ghost, forbidden chunks shaded, reason shown"
+    },
+    {
+      "file": "city-02e-f-founded-after.png",
+      "seed": 6202,
+      "state": "F. Manhattan founded at (-5, 2): roads, parcels and buildings identical (signatures) to the verified ghost",
+      "signatures": {
+        "height": "A60A444D",
+        "water": "B6CBA1B5",
+        "network": "2A5BAF92",
+        "blocks": "5EA1781F",
+        "parcels": "67BBB779",
+        "buildings": "0E007C35"
+      }
+    },
+    {
+      "file": "city-02e-h-growth-after.png",
+      "seed": 6202,
+      "state": "H. Venice grown into chunk (-1, -1) inside its own placement exclusion; the next frontier candidates are shown",
+      "chunk": {
+        "gx": -1,
+        "gy": -1,
+        "parentChunkId": "c_0_-1",
+        "direction": "west",
+        "status": "eligible",
+        "reason": null,
+        "buildable": 0.477,
+        "water": 0.117,
+        "progressM": 851,
+        "labels": [
+          "Road network can continue",
+          "Available buildable terrain (48 %)",
+          "Limited by terrain (water 12 %, mean slope 11.1 deg)",
+          "Toward origin-1 (Manhattan): 851 m closer"
+        ],
+        "heading": {
+          "x": -1,
+          "z": 0
+        },
+        "rank": 1,
+        "preferred": true,
+        "why": "Preferred: largest progress toward origin-1 (851 m) among eligible chunks"
+      }
+    },
+    {
+      "file": "city-02e-i-retry-debug.png",
+      "seed": 6202,
+      "state": "I. a generator exception (labelled test fault: RangeError \"Invalid array length\") during Manhattan growth: concise message, world preserved, full diagnostics in History and debug",
+      "chunk": {
+        "gx": -4,
+        "gy": 2,
+        "parentChunkId": "c_-5_2",
+        "direction": "east",
+        "status": "eligible",
+        "reason": null,
+        "buildable": 0.994,
+        "water": 0,
+        "progressM": 776,
+        "labels": [
+          "Road network can continue",
+          "Available buildable terrain (99 %)",
+          "Toward origin-2 (Venice): 776 m closer"
+        ],
+        "heading": {
+          "x": 1,
+          "z": 0
+        },
+        "rank": 1,
+        "preferred": true,
+        "why": "Preferred: largest progress toward origin-2 (776 m) among eligible chunks"
+      }
+    },
+    {
+      "file": "city-02e-g-minimap-after.png",
+      "seed": 6202,
+      "state": "G. world overview: minimap (16 x 16 chunks) with both origins, generated chunks by DNA, candidates and the camera viewport; capacity readouts below it"
+    }
+  ],
+  "errors": [],
+  "previewContext": {
+    "browserFounding": [
+      {
+        "height": "A60A444D",
+        "water": "B6CBA1B5",
+        "network": "2A5BAF92",
+        "blocks": "5EA1781F",
+        "parcels": "67BBB779",
+        "buildings": "0E007C35"
+      },
+      {
+        "height": "5A210258",
+        "water": "D90780AD",
+        "network": "49B54705",
+        "blocks": "53233F48",
+        "parcels": "CFE9EA06",
+        "buildings": "72D79183"
+      }
+    ],
+    "manhattanDragGhost": true,
+    "veniceDragGhost": true,
+    "veniceGhostAfterManhattan": true,
+    "nodeReplayVsBrowser": [
+      [],
+      [
+        "network"
+      ]
+    ]
+  }
+}

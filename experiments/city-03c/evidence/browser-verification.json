@@ -1,0 +1,404 @@
+{
+  "task": "CITY-03C browser verification",
+  "testedAt": "2026-11-24T04:14:07.274Z",
+  "checks": [
+    {
+      "id": "same-world",
+      "text": "the page builds the benchmark world (same nine actions) to the Node benchmark hash",
+      "pass": true,
+      "detail": {
+        "world": "9fcda722",
+        "node": "9fcda722"
+      }
+    },
+    {
+      "id": "pocket-events",
+      "text": "four pocket events commit from the History and debug control, each one event with a summary, and the panel reports the last pocket (rules, before / after buildings)",
+      "pass": true,
+      "detail": {
+        "hist": [
+          "pocket (-5120, 2048) r 100 m: c_-5_2 3 blocks, 55 → 61 buildings",
+          "pocket (-4490, 2134) r 110 m: c_-4_2 2 blocks, 56 → 64 buildings",
+          "pocket (-1184, -49) r 110 m: c_-1_0 1 blocks, 124 → 124 buildings",
+          "pocket (-3072, 1024) r 100 m: c_-3_1 4 blocks, 80 → 87 buildings"
+        ],
+        "pocketInfo": "Last pocket (-3072, 1024) r 100 m · 7 ms · c_-3_1 (transition): 4 blocks, 80 → 87 buildings, streetWall 73, streetWall+corner 14"
+      }
+    },
+    {
+      "id": "node-equal",
+      "text": "after the four pocket events the browser world hash equals the Node benchmark final hash (same grammar, same inputs)",
+      "pass": true,
+      "detail": {
+        "browser": "ee7cfb71",
+        "node": "ee7cfb71"
+      }
+    },
+    {
+      "id": "camera-neutral",
+      "text": "World / City / Explore switching and orbiting around the pockets never change the World State hash or record an action",
+      "pass": true,
+      "detail": {
+        "h0": "ee7cfb71",
+        "h1": "ee7cfb71",
+        "a0": 13,
+        "a1": 13
+      }
+    },
+    {
+      "id": "undo-redo",
+      "text": "Undo removes the last pocket event exactly (parent hash) and repeating the same pocket returns the identical hash",
+      "pass": true,
+      "detail": {
+        "hu": "eafe558e",
+        "before": "eafe558e",
+        "hr": "ee7cfb71",
+        "final": "ee7cfb71"
+      }
+    },
+    {
+      "id": "replay",
+      "text": "the exported browser world replays in Node to the identical hash",
+      "pass": true,
+      "detail": "ee7cfb71"
+    },
+    {
+      "id": "no-errors",
+      "text": "no page errors during the run",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "performance": {
+    "pockets": [
+      {
+        "window": "A1",
+        "accepted": true,
+        "requestToVisibleMs": 975,
+        "workerMs": 450,
+        "withSettleMs": 979,
+        "grammarMs": 15
+      },
+      {
+        "window": "A2",
+        "accepted": true,
+        "requestToVisibleMs": 1031,
+        "workerMs": 442,
+        "withSettleMs": 1034,
+        "grammarMs": 9
+      },
+      {
+        "window": "B",
+        "accepted": true,
+        "requestToVisibleMs": 921,
+        "workerMs": 458,
+        "withSettleMs": 924,
+        "grammarMs": 34
+      },
+      {
+        "window": "C",
+        "accepted": true,
+        "requestToVisibleMs": 1027,
+        "workerMs": 480,
+        "withSettleMs": 1030,
+        "grammarMs": 7
+      }
+    ],
+    "switches": [
+      {
+        "from": "world",
+        "to": "city",
+        "prepareMs": 417,
+        "firstFrameMs": 438,
+        "totalMs": 1420,
+        "same": true
+      },
+      {
+        "from": "city",
+        "to": "explore",
+        "prepareMs": 1,
+        "firstFrameMs": null,
+        "totalMs": 1306,
+        "same": true
+      },
+      {
+        "from": "explore",
+        "to": "world",
+        "prepareMs": null,
+        "firstFrameMs": null,
+        "totalMs": 1808,
+        "same": true
+      },
+      {
+        "from": "explore",
+        "to": "city",
+        "prepareMs": null,
+        "firstFrameMs": null,
+        "totalMs": 1001,
+        "same": true
+      },
+      {
+        "from": "world",
+        "to": "city",
+        "prepareMs": 88,
+        "firstFrameMs": 90,
+        "totalMs": 1096,
+        "same": true
+      },
+      {
+        "from": "city",
+        "to": "explore",
+        "prepareMs": 0,
+        "firstFrameMs": null,
+        "totalMs": 1305,
+        "same": true
+      },
+      {
+        "from": "explore",
+        "to": "world",
+        "prepareMs": null,
+        "firstFrameMs": null,
+        "totalMs": 1811,
+        "same": true
+      },
+      {
+        "from": "explore",
+        "to": "city",
+        "prepareMs": null,
+        "firstFrameMs": null,
+        "totalMs": 1005,
+        "same": true
+      }
+    ],
+    "cityViewFramesA2": {
+      "frames": 286,
+      "p50": 7,
+      "p95": 7.3
+    },
+    "cityViewFramesB": {
+      "frames": 286,
+      "p50": 7,
+      "p95": 7.3
+    },
+    "heapMB": 121,
+    "pocketParts": 325
+  },
+  "captures": [
+    {
+      "file": "city-03c-a1-core-topdown-before.png",
+      "seed": 6202,
+      "window": "A1",
+      "name": "Manhattan core",
+      "centre": [
+        -5120,
+        2048
+      ],
+      "radiusM": 100,
+      "camera": "top-down, span 460 m",
+      "state": "original generator output"
+    },
+    {
+      "file": "city-03c-a2-court-topdown-before.png",
+      "seed": 6202,
+      "window": "A2",
+      "name": "Manhattan outer ring (court-eligible blocks)",
+      "centre": [
+        -4490,
+        2134
+      ],
+      "radiusM": 110,
+      "camera": "top-down, span 460 m",
+      "state": "original generator output"
+    },
+    {
+      "file": "city-03c-b-venice-topdown-before.png",
+      "seed": 6202,
+      "window": "B",
+      "name": "Venice waterfront and interior",
+      "centre": [
+        -1184,
+        -49
+      ],
+      "radiusM": 110,
+      "camera": "top-down, span 760 m",
+      "state": "original generator output"
+    },
+    {
+      "file": "city-03c-c-transition-topdown-before.png",
+      "seed": 6202,
+      "window": "C",
+      "name": "Manhattan-Venice transition",
+      "centre": [
+        -3072,
+        1024
+      ],
+      "radiusM": 100,
+      "camera": "top-down, span 460 m",
+      "state": "original generator output"
+    },
+    {
+      "file": "city-03c-a2-court-oblique-before.png",
+      "seed": 6202,
+      "window": "A2",
+      "camera": "City View orbit, yaw 28, pitch -36",
+      "state": "original generator output"
+    },
+    {
+      "file": "city-03c-b-venice-oblique-before.png",
+      "seed": 6202,
+      "window": "B",
+      "camera": "City View orbit, yaw 28, pitch -36",
+      "state": "original generator output"
+    },
+    {
+      "file": "city-03c-a1-core-topdown-after.png",
+      "seed": 6202,
+      "window": "A1",
+      "name": "Manhattan core",
+      "centre": [
+        -5120,
+        2048
+      ],
+      "radiusM": 100,
+      "camera": "top-down, span 460 m (identical to before)",
+      "state": "after the pocket event",
+      "rules": [
+        [
+          "c_-5_2",
+          {
+            "streetWall": 49,
+            "streetWall+corner": 12
+          }
+        ]
+      ]
+    },
+    {
+      "file": "city-03c-a1-core-rules-debug.png",
+      "seed": 6202,
+      "window": "A1",
+      "camera": "top-down, span 460 m",
+      "state": "rule overlay: street wall / court ring / corner / waterfront; dashed circle = pocket window"
+    },
+    {
+      "file": "city-03c-a2-court-topdown-after.png",
+      "seed": 6202,
+      "window": "A2",
+      "name": "Manhattan outer ring (court-eligible blocks)",
+      "centre": [
+        -4490,
+        2134
+      ],
+      "radiusM": 110,
+      "camera": "top-down, span 460 m (identical to before)",
+      "state": "after the pocket event",
+      "rules": [
+        [
+          "c_-4_2",
+          {
+            "perimeterCourt+corner": 16,
+            "perimeterCourt": 48
+          }
+        ]
+      ]
+    },
+    {
+      "file": "city-03c-a2-court-rules-debug.png",
+      "seed": 6202,
+      "window": "A2",
+      "camera": "top-down, span 460 m",
+      "state": "rule overlay: street wall / court ring / corner / waterfront; dashed circle = pocket window"
+    },
+    {
+      "file": "city-03c-b-venice-topdown-after.png",
+      "seed": 6202,
+      "window": "B",
+      "name": "Venice waterfront and interior",
+      "centre": [
+        -1184,
+        -49
+      ],
+      "radiusM": 110,
+      "camera": "top-down, span 760 m (identical to before)",
+      "state": "after the pocket event",
+      "rules": [
+        [
+          "c_-1_0",
+          {
+            "kept": 11,
+            "streetWall": 102,
+            "waterfront": 11
+          }
+        ]
+      ]
+    },
+    {
+      "file": "city-03c-b-venice-rules-debug.png",
+      "seed": 6202,
+      "window": "B",
+      "camera": "top-down, span 760 m",
+      "state": "rule overlay: street wall / court ring / corner / waterfront; dashed circle = pocket window"
+    },
+    {
+      "file": "city-03c-c-transition-topdown-after.png",
+      "seed": 6202,
+      "window": "C",
+      "name": "Manhattan-Venice transition",
+      "centre": [
+        -3072,
+        1024
+      ],
+      "radiusM": 100,
+      "camera": "top-down, span 460 m (identical to before)",
+      "state": "after the pocket event",
+      "rules": [
+        [
+          "c_-3_1",
+          {
+            "streetWall": 73,
+            "streetWall+corner": 14
+          }
+        ]
+      ]
+    },
+    {
+      "file": "city-03c-c-transition-rules-debug.png",
+      "seed": 6202,
+      "window": "C",
+      "camera": "top-down, span 460 m",
+      "state": "rule overlay: street wall / court ring / corner / waterfront; dashed circle = pocket window"
+    },
+    {
+      "file": "city-03c-a2-court-oblique-after.png",
+      "seed": 6202,
+      "window": "A2",
+      "camera": "City View orbit, yaw 28, pitch -36 (identical to before)",
+      "state": "after the pocket event; neutral greybox material"
+    },
+    {
+      "file": "city-03c-a2-court-explore-after.png",
+      "seed": 6202,
+      "window": "A2",
+      "camera": "Explore View, eye 1.7 m on the nearest street to the window centre",
+      "state": "after the pocket event"
+    },
+    {
+      "file": "city-03c-b-venice-oblique-after.png",
+      "seed": 6202,
+      "window": "B",
+      "camera": "City View orbit, yaw 28, pitch -36 (identical to before)",
+      "state": "after the pocket event; neutral greybox material"
+    },
+    {
+      "file": "city-03c-b-venice-explore-after.png",
+      "seed": 6202,
+      "window": "B",
+      "camera": "Explore View, eye 1.7 m on the nearest street to the window centre",
+      "state": "after the pocket event"
+    }
+  ],
+  "errors": [],
+  "hashes": {
+    "world": "9fcda722",
+    "node": "9fcda722"
+  }
+}

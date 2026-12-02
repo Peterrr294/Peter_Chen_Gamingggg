@@ -1,0 +1,986 @@
+{
+  "task": "PLAY-01A deterministic verification",
+  "testedAt": "2026-11-20T03:38:39.179Z",
+  "node": "v24.20.0",
+  "checks": [
+    {
+      "id": "N1",
+      "text": "seed normalization follows project integer range; invalid seeds and unknown DNA reject",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "N2",
+      "text": "Seed and Origin DNA are independent immutable config inputs",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "6202/manhattanGrid/touch",
+      "text": "real one-parcel computation, validation and atomic commit; other object identities preserved",
+      "pass": true,
+      "detail": {
+        "selectionMs": 0.6921000000002095,
+        "computationMs": 3.263600000000224,
+        "validationMs": 0.8389999999999418,
+        "totalMs": 19.855899999999565
+      }
+    },
+    {
+      "id": "6202/manhattanGrid/reject",
+      "text": "invalid location and stale-parent requests do not change state",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "6202/manhattanGrid/pull",
+      "text": "same hold commits distinct parcels; reversing direction changes an unstarted choice",
+      "pass": true,
+      "detail": {
+        "previews": [
+          "B00i51b318kpzqe-P0utritr09z5zha",
+          "B00i51b318kpzqe-P1s300n213swm5r"
+        ],
+        "targets": [
+          {
+            "owner": "c_-4_0",
+            "parcelId": "B00i51b318kpzqe-P0utritr09z5zha",
+            "blockId": "B00i51b318kpzqe"
+          },
+          {
+            "owner": "c_-4_0",
+            "parcelId": "B00i51b318kpzqe-P1s300n213swm5r",
+            "blockId": "B00i51b318kpzqe"
+          }
+        ]
+      }
+    },
+    {
+      "id": "6202/manhattanGrid/replay",
+      "text": "identical config and recorded events reproduce exact initial and final world hashes",
+      "pass": true,
+      "detail": {
+        "initial": "3af591d0",
+        "result": "c68f2539",
+        "replayed": "c68f2539"
+      }
+    },
+    {
+      "id": "6202/manhattanGrid/undo",
+      "text": "gesture undo removes all internal hold commits and restores prior world exactly",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "6202/manhattanGrid/failure",
+      "text": "computation failure leaves the authoritative world intact and allows recovery",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "6202/veniceWaterNetwork/touch",
+      "text": "real one-parcel computation, validation and atomic commit; other object identities preserved",
+      "pass": true,
+      "detail": {
+        "selectionMs": 0.5054000000018277,
+        "computationMs": 2.0515999999988708,
+        "validationMs": 0.17910000000119908,
+        "totalMs": 8.316800000000512
+      }
+    },
+    {
+      "id": "6202/veniceWaterNetwork/reject",
+      "text": "invalid location and stale-parent requests do not change state",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "6202/veniceWaterNetwork/pull",
+      "text": "same hold commits distinct parcels; reversing direction changes an unstarted choice",
+      "pass": true,
+      "detail": {
+        "previews": [
+          "B00ive7b02bhcr6-P1lljwr610lhpyf",
+          "B00ive7b02bhcr6-P12aytqn0ycu5pe"
+        ],
+        "targets": [
+          {
+            "owner": "c_-4_-4",
+            "parcelId": "B00ive7b02bhcr6-P1lljwr610lhpyf",
+            "blockId": "B00ive7b02bhcr6"
+          },
+          {
+            "owner": "c_-4_-4",
+            "parcelId": "B00ive7b02bhcr6-P12aytqn0ycu5pe",
+            "blockId": "B00ive7b02bhcr6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "6202/veniceWaterNetwork/replay",
+      "text": "identical config and recorded events reproduce exact initial and final world hashes",
+      "pass": true,
+      "detail": {
+        "initial": "884d82a0",
+        "result": "d1766fcb",
+        "replayed": "d1766fcb"
+      }
+    },
+    {
+      "id": "6202/veniceWaterNetwork/undo",
+      "text": "gesture undo removes all internal hold commits and restores prior world exactly",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "6202/veniceWaterNetwork/failure",
+      "text": "computation failure leaves the authoritative world intact and allows recovery",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "1009/manhattanGrid/touch",
+      "text": "real one-parcel computation, validation and atomic commit; other object identities preserved",
+      "pass": true,
+      "detail": {
+        "selectionMs": 0.6129999999975553,
+        "computationMs": 1.5747000000046683,
+        "validationMs": 0.18969999999535503,
+        "totalMs": 7.9099999999962165
+      }
+    },
+    {
+      "id": "1009/manhattanGrid/reject",
+      "text": "invalid location and stale-parent requests do not change state",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "1009/manhattanGrid/pull",
+      "text": "same hold commits distinct parcels; reversing direction changes an unstarted choice",
+      "pass": true,
+      "detail": {
+        "previews": [
+          "B00grbf70dzae7e-P036etm511ttdhg",
+          "B00grbf70dzae7e-P1bdxv8a12z2irp"
+        ],
+        "targets": [
+          {
+            "owner": "c_0_-1",
+            "parcelId": "B00grbf70dzae7e-P036etm511ttdhg",
+            "blockId": "B00grbf70dzae7e"
+          },
+          {
+            "owner": "c_0_-1",
+            "parcelId": "B00grbf70dzae7e-P1bdxv8a12z2irp",
+            "blockId": "B00grbf70dzae7e"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1009/manhattanGrid/replay",
+      "text": "identical config and recorded events reproduce exact initial and final world hashes",
+      "pass": true,
+      "detail": {
+        "initial": "f4650290",
+        "result": "068d22d4",
+        "replayed": "068d22d4"
+      }
+    },
+    {
+      "id": "1009/manhattanGrid/undo",
+      "text": "gesture undo removes all internal hold commits and restores prior world exactly",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "1009/manhattanGrid/failure",
+      "text": "computation failure leaves the authoritative world intact and allows recovery",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "1009/veniceWaterNetwork/touch",
+      "text": "real one-parcel computation, validation and atomic commit; other object identities preserved",
+      "pass": true,
+      "detail": {
+        "selectionMs": 0.5421000000060303,
+        "computationMs": 0.5049999999973807,
+        "validationMs": 0.06420000000071013,
+        "totalMs": 2.999499999998079
+      }
+    },
+    {
+      "id": "1009/veniceWaterNetwork/reject",
+      "text": "invalid location and stale-parent requests do not change state",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "1009/veniceWaterNetwork/pull",
+      "text": "same hold commits distinct parcels; reversing direction changes an unstarted choice",
+      "pass": true,
+      "detail": {
+        "previews": [
+          "B0fcjgq10ie6fzc-P05y7urx1cwexsw",
+          "B0fcjgq10ie6fzc-P0ols4jz18ybne2"
+        ],
+        "targets": [
+          {
+            "owner": "c_-4_-4",
+            "parcelId": "B0fcjgq10ie6fzc-P05y7urx1cwexsw",
+            "blockId": "B0fcjgq10ie6fzc"
+          },
+          {
+            "owner": "c_-4_-4",
+            "parcelId": "B0fcjgq10ie6fzc-P0ols4jz18ybne2",
+            "blockId": "B0fcjgq10ie6fzc"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1009/veniceWaterNetwork/replay",
+      "text": "identical config and recorded events reproduce exact initial and final world hashes",
+      "pass": true,
+      "detail": {
+        "initial": "3aeb63f4",
+        "result": "96d8d755",
+        "replayed": "96d8d755"
+      }
+    },
+    {
+      "id": "1009/veniceWaterNetwork/undo",
+      "text": "gesture undo removes all internal hold commits and restores prior world exactly",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "1009/veniceWaterNetwork/failure",
+      "text": "computation failure leaves the authoritative world intact and allows recovery",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "N3",
+      "text": "three distinct session worlds retain histories on return; a fourth is explicitly refused without eviction",
+      "pass": true,
+      "detail": [
+        [
+          "world-ade4c15e-1",
+          "bfc1df1d",
+          1
+        ],
+        [
+          "world-99bdc257-2",
+          "5b386ae7",
+          1
+        ],
+        [
+          "world-fe480aba-3",
+          "36415fa6",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "N4",
+      "text": "one frontier transaction reveals seeded terrain without transforming any committed terrain",
+      "pass": true,
+      "detail": {
+        "hash": "017a2e12",
+        "timing": {
+          "selectionMs": 2.3902000000016415,
+          "computationMs": 11236.529000000002,
+          "validationMs": null,
+          "totalMs": 11236.531800000004
+        },
+        "seams": [
+          {
+            "id": "seam:c_-4_0|c_-3_0",
+            "status": "healed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "N13",
+      "text": "completed region/seam owners contain no duplicate parcel or building IDs",
+      "pass": true,
+      "detail": {
+        "owners": 3,
+        "parcels": 3201,
+        "buildings": 3162
+      }
+    },
+    {
+      "id": "N5",
+      "text": "ordinary growth-region building-only regeneration reproduces real Local DNA inputs (not seam-only)",
+      "pass": true,
+      "detail": {
+        "selectionMs": 1.2497000000003027,
+        "computationMs": 1.64259999999922,
+        "validationMs": 0.47800000000279397,
+        "totalMs": 9.316599999998289
+      }
+    },
+    {
+      "id": "N6",
+      "text": "seam-owned building regeneration uses its own terrain, seed, rules and single ownership",
+      "pass": true,
+      "detail": {
+        "selectionMs": 1.7862999999997555,
+        "computationMs": 4.29769999999553,
+        "validationMs": 0.5354999999981374,
+        "totalMs": 7.597099999999045
+      }
+    },
+    {
+      "id": "N7",
+      "text": "reveal undo restores exact original geometry and ownership",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "N8",
+      "text": "seam healing never silently replaces incompatible local history",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "N9",
+      "text": "500 rapid movements keep one active and one pending task; release drops unstarted work and preserves running commit",
+      "pass": true,
+      "detail": {
+        "maxInFlight": 1,
+        "maxPending": 1,
+        "superseded": 499,
+        "started": 1,
+        "committed": 1
+      }
+    },
+    {
+      "id": "N10",
+      "text": "held scheduling commits multiple independent operations and uses the latest reversed direction",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "N11",
+      "text": "default G02B directional-growth geometry remains byte-signature compatible",
+      "pass": true,
+      "detail": "460bc90f"
+    },
+    {
+      "id": "N12",
+      "text": "all baseline experiment sources remain unchanged except four explicit backward-compatible integration files; HYBRID/LAB/FINAL untouched",
+      "pass": true,
+      "detail": [
+        "experiments\\city-of-cities\\WorldContext.js",
+        "experiments\\explorable-world\\ExplorationSession.js",
+        "experiments\\directional-growth\\seamHealing.js",
+        "experiments\\directional-growth\\GrowthSession.js"
+      ]
+    }
+  ],
+  "measurements": [
+    {
+      "worldSeed": 6202,
+      "originDNA": "manhattanGrid",
+      "initMs": 7484.163799999999,
+      "initialHash": "3af591d0",
+      "afterTouchHash": "bfc1df1d",
+      "finalHash": "c68f2539",
+      "candidates": 1380,
+      "events": [
+        {
+          "operation": "one-floor regeneration",
+          "event": {
+            "version": "PLAY-01A/v1",
+            "worldInstanceId": "world-ade4c15e-1",
+            "configId": "ade4c15e",
+            "parentHash": "3af591d0",
+            "gestureId": "touch-1",
+            "interaction": "touch",
+            "position": {
+              "x": -3759.456,
+              "z": -47.254
+            },
+            "direction": {
+              "x": 0,
+              "z": 0
+            },
+            "index": 1,
+            "policies": {
+              "interaction": "PLAY-01A/v1",
+              "network": "g01b",
+              "geometry": "g02b",
+              "buildingRules": "building-rules/v1",
+              "originSelection": "placement/v2"
+            },
+            "target": {
+              "owner": "c_-4_0",
+              "parcelId": "B00i51b318kpzqe-P0utritr09z5zha",
+              "blockId": "B00i51b318kpzqe"
+            },
+            "variation": "stable parcel RNG; add exactly one floor or enable occupancy",
+            "id": "f0395e25",
+            "resultHash": "bfc1df1d"
+          },
+          "timing": {
+            "selectionMs": 0.6921000000002095,
+            "computationMs": 3.263600000000224,
+            "validationMs": 0.8389999999999418,
+            "totalMs": 19.855899999999565
+          },
+          "validation": {
+            "ok": true,
+            "samples": 300,
+            "legalFrontages": 2
+          }
+        },
+        {
+          "operation": "one-floor regeneration",
+          "event": {
+            "version": "PLAY-01A/v1",
+            "worldInstanceId": "world-ade4c15e-1",
+            "configId": "ade4c15e",
+            "parentHash": "bfc1df1d",
+            "gestureId": "hold-1",
+            "interaction": "pull",
+            "position": {
+              "x": -3765.172,
+              "z": -45.495
+            },
+            "direction": {
+              "x": 1,
+              "z": 0
+            },
+            "index": 2,
+            "policies": {
+              "interaction": "PLAY-01A/v1",
+              "network": "g01b",
+              "geometry": "g02b",
+              "buildingRules": "building-rules/v1",
+              "originSelection": "placement/v2"
+            },
+            "target": {
+              "owner": "c_-4_0",
+              "parcelId": "B00i51b318kpzqe-P0utritr09z5zha",
+              "blockId": "B00i51b318kpzqe"
+            },
+            "variation": "stable parcel RNG; add exactly one floor or enable occupancy",
+            "id": "d9368e3a",
+            "resultHash": "805a718b"
+          },
+          "timing": {
+            "selectionMs": 0.31049999999959255,
+            "computationMs": 2.7044999999998254,
+            "validationMs": 0.27959999999984575,
+            "totalMs": 6.692300000000614
+          },
+          "validation": {
+            "ok": true,
+            "samples": 300,
+            "legalFrontages": 2
+          }
+        },
+        {
+          "operation": "one-floor regeneration",
+          "event": {
+            "version": "PLAY-01A/v1",
+            "worldInstanceId": "world-ade4c15e-1",
+            "configId": "ade4c15e",
+            "parentHash": "805a718b",
+            "gestureId": "hold-1",
+            "interaction": "pull",
+            "position": {
+              "x": -3765.172,
+              "z": -45.495
+            },
+            "direction": {
+              "x": -1,
+              "z": 0
+            },
+            "index": 3,
+            "policies": {
+              "interaction": "PLAY-01A/v1",
+              "network": "g01b",
+              "geometry": "g02b",
+              "buildingRules": "building-rules/v1",
+              "originSelection": "placement/v2"
+            },
+            "target": {
+              "owner": "c_-4_0",
+              "parcelId": "B00i51b318kpzqe-P1s300n213swm5r",
+              "blockId": "B00i51b318kpzqe"
+            },
+            "variation": "stable parcel RNG; add exactly one floor or enable occupancy",
+            "id": "956be0bd",
+            "resultHash": "c68f2539"
+          },
+          "timing": {
+            "selectionMs": 0.32039999999869906,
+            "computationMs": 1.1138000000009924,
+            "validationMs": 0.12030000000049768,
+            "totalMs": 4.820299999999406
+          },
+          "validation": {
+            "ok": true,
+            "samples": 307,
+            "legalFrontages": 1
+          }
+        }
+      ]
+    },
+    {
+      "worldSeed": 6202,
+      "originDNA": "veniceWaterNetwork",
+      "initMs": 3521.751400000001,
+      "initialHash": "884d82a0",
+      "afterTouchHash": "5b386ae7",
+      "finalHash": "d1766fcb",
+      "candidates": 844,
+      "events": [
+        {
+          "operation": "one-floor regeneration",
+          "event": {
+            "version": "PLAY-01A/v1",
+            "worldInstanceId": "world-99bdc257-2",
+            "configId": "99bdc257",
+            "parentHash": "884d82a0",
+            "gestureId": "touch-1",
+            "interaction": "touch",
+            "position": {
+              "x": -4545.913,
+              "z": -4402.127
+            },
+            "direction": {
+              "x": 0,
+              "z": 0
+            },
+            "index": 1,
+            "policies": {
+              "interaction": "PLAY-01A/v1",
+              "network": "g01b",
+              "geometry": "g02b",
+              "buildingRules": "building-rules/v1",
+              "originSelection": "placement/v2"
+            },
+            "target": {
+              "owner": "c_-4_-4",
+              "parcelId": "B00ive7b02bhcr6-P112ohf512zmtyo",
+              "blockId": "B00ive7b02bhcr6"
+            },
+            "variation": "stable parcel RNG; add exactly one floor or enable occupancy",
+            "id": "52d10eb0",
+            "resultHash": "5b386ae7"
+          },
+          "timing": {
+            "selectionMs": 0.5054000000018277,
+            "computationMs": 2.0515999999988708,
+            "validationMs": 0.17910000000119908,
+            "totalMs": 8.316800000000512
+          },
+          "validation": {
+            "ok": true,
+            "samples": 153,
+            "legalFrontages": 1
+          }
+        },
+        {
+          "operation": "one-floor regeneration",
+          "event": {
+            "version": "PLAY-01A/v1",
+            "worldInstanceId": "world-99bdc257-2",
+            "configId": "99bdc257",
+            "parentHash": "5b386ae7",
+            "gestureId": "hold-1",
+            "interaction": "pull",
+            "position": {
+              "x": -4560.3,
+              "z": -4405.123
+            },
+            "direction": {
+              "x": 1,
+              "z": 0
+            },
+            "index": 2,
+            "policies": {
+              "interaction": "PLAY-01A/v1",
+              "network": "g01b",
+              "geometry": "g02b",
+              "buildingRules": "building-rules/v1",
+              "originSelection": "placement/v2"
+            },
+            "target": {
+              "owner": "c_-4_-4",
+              "parcelId": "B00ive7b02bhcr6-P1lljwr610lhpyf",
+              "blockId": "B00ive7b02bhcr6"
+            },
+            "variation": "stable parcel RNG; add exactly one floor or enable occupancy",
+            "id": "c54dd064",
+            "resultHash": "4122f301"
+          },
+          "timing": {
+            "selectionMs": 0.17859999999927823,
+            "computationMs": 2.4896000000007916,
+            "validationMs": 0.16600000000107684,
+            "totalMs": 5.809499999999389
+          },
+          "validation": {
+            "ok": true,
+            "samples": 260,
+            "legalFrontages": 1
+          }
+        },
+        {
+          "operation": "vacant-parcel infill",
+          "event": {
+            "version": "PLAY-01A/v1",
+            "worldInstanceId": "world-99bdc257-2",
+            "configId": "99bdc257",
+            "parentHash": "4122f301",
+            "gestureId": "hold-1",
+            "interaction": "pull",
+            "position": {
+              "x": -4560.3,
+              "z": -4405.123
+            },
+            "direction": {
+              "x": -1,
+              "z": 0
+            },
+            "index": 3,
+            "policies": {
+              "interaction": "PLAY-01A/v1",
+              "network": "g01b",
+              "geometry": "g02b",
+              "buildingRules": "building-rules/v1",
+              "originSelection": "placement/v2"
+            },
+            "target": {
+              "owner": "c_-4_-4",
+              "parcelId": "B00ive7b02bhcr6-P12aytqn0ycu5pe",
+              "blockId": "B00ive7b02bhcr6"
+            },
+            "variation": "stable parcel RNG; add exactly one floor or enable occupancy",
+            "id": "10f429a9",
+            "resultHash": "d1766fcb"
+          },
+          "timing": {
+            "selectionMs": 0.2753999999986263,
+            "computationMs": 1.5196999999971013,
+            "validationMs": 1.306800000002113,
+            "totalMs": 4.704799999999523
+          },
+          "validation": {
+            "ok": true,
+            "samples": 157,
+            "legalFrontages": 1
+          }
+        }
+      ]
+    },
+    {
+      "worldSeed": 1009,
+      "originDNA": "manhattanGrid",
+      "initMs": 8083.475699999999,
+      "initialHash": "f4650290",
+      "afterTouchHash": "36415fa6",
+      "finalHash": "068d22d4",
+      "candidates": 1705,
+      "events": [
+        {
+          "operation": "one-floor regeneration",
+          "event": {
+            "version": "PLAY-01A/v1",
+            "worldInstanceId": "world-fe480aba-3",
+            "configId": "fe480aba",
+            "parentHash": "f4650290",
+            "gestureId": "touch-1",
+            "interaction": "touch",
+            "position": {
+              "x": 308.037,
+              "z": -657.015
+            },
+            "direction": {
+              "x": 0,
+              "z": 0
+            },
+            "index": 1,
+            "policies": {
+              "interaction": "PLAY-01A/v1",
+              "network": "g01b",
+              "geometry": "g02b",
+              "buildingRules": "building-rules/v1",
+              "originSelection": "placement/v2"
+            },
+            "target": {
+              "owner": "c_0_-1",
+              "parcelId": "B00grbf70dzae7e-P1bdxv8a12z2irp",
+              "blockId": "B00grbf70dzae7e"
+            },
+            "variation": "stable parcel RNG; add exactly one floor or enable occupancy",
+            "id": "11b5d243",
+            "resultHash": "36415fa6"
+          },
+          "timing": {
+            "selectionMs": 0.6129999999975553,
+            "computationMs": 1.5747000000046683,
+            "validationMs": 0.18969999999535503,
+            "totalMs": 7.9099999999962165
+          },
+          "validation": {
+            "ok": true,
+            "samples": 388,
+            "legalFrontages": 2
+          }
+        },
+        {
+          "operation": "one-floor regeneration",
+          "event": {
+            "version": "PLAY-01A/v1",
+            "worldInstanceId": "world-fe480aba-3",
+            "configId": "fe480aba",
+            "parentHash": "36415fa6",
+            "gestureId": "hold-1",
+            "interaction": "pull",
+            "position": {
+              "x": 316.96,
+              "z": -655.364
+            },
+            "direction": {
+              "x": 1,
+              "z": 0
+            },
+            "index": 2,
+            "policies": {
+              "interaction": "PLAY-01A/v1",
+              "network": "g01b",
+              "geometry": "g02b",
+              "buildingRules": "building-rules/v1",
+              "originSelection": "placement/v2"
+            },
+            "target": {
+              "owner": "c_0_-1",
+              "parcelId": "B00grbf70dzae7e-P036etm511ttdhg",
+              "blockId": "B00grbf70dzae7e"
+            },
+            "variation": "stable parcel RNG; add exactly one floor or enable occupancy",
+            "id": "793c4679",
+            "resultHash": "8efb0290"
+          },
+          "timing": {
+            "selectionMs": 0.4110000000000582,
+            "computationMs": 1.9602999999988242,
+            "validationMs": 0.6886000000013155,
+            "totalMs": 14.136999999995169
+          },
+          "validation": {
+            "ok": true,
+            "samples": 500,
+            "legalFrontages": 1
+          }
+        },
+        {
+          "operation": "one-floor regeneration",
+          "event": {
+            "version": "PLAY-01A/v1",
+            "worldInstanceId": "world-fe480aba-3",
+            "configId": "fe480aba",
+            "parentHash": "8efb0290",
+            "gestureId": "hold-1",
+            "interaction": "pull",
+            "position": {
+              "x": 316.96,
+              "z": -655.364
+            },
+            "direction": {
+              "x": -1,
+              "z": 0
+            },
+            "index": 3,
+            "policies": {
+              "interaction": "PLAY-01A/v1",
+              "network": "g01b",
+              "geometry": "g02b",
+              "buildingRules": "building-rules/v1",
+              "originSelection": "placement/v2"
+            },
+            "target": {
+              "owner": "c_0_-1",
+              "parcelId": "B00grbf70dzae7e-P1bdxv8a12z2irp",
+              "blockId": "B00grbf70dzae7e"
+            },
+            "variation": "stable parcel RNG; add exactly one floor or enable occupancy",
+            "id": "1a5557ec",
+            "resultHash": "068d22d4"
+          },
+          "timing": {
+            "selectionMs": 1.2855000000054133,
+            "computationMs": 1.3227000000042608,
+            "validationMs": 0.2739999999976135,
+            "totalMs": 9.82100000000355
+          },
+          "validation": {
+            "ok": true,
+            "samples": 388,
+            "legalFrontages": 2
+          }
+        }
+      ]
+    },
+    {
+      "worldSeed": 1009,
+      "originDNA": "veniceWaterNetwork",
+      "initMs": 3399.2548000000024,
+      "initialHash": "3aeb63f4",
+      "afterTouchHash": "b3c95c9c",
+      "finalHash": "96d8d755",
+      "candidates": 788,
+      "events": [
+        {
+          "operation": "one-floor regeneration",
+          "event": {
+            "version": "PLAY-01A/v1",
+            "worldInstanceId": "world-790d2a73-1",
+            "configId": "790d2a73",
+            "parentHash": "3aeb63f4",
+            "gestureId": "touch-1",
+            "interaction": "touch",
+            "position": {
+              "x": -3597.874,
+              "z": -3622.337
+            },
+            "direction": {
+              "x": 0,
+              "z": 0
+            },
+            "index": 1,
+            "policies": {
+              "interaction": "PLAY-01A/v1",
+              "network": "g01b",
+              "geometry": "g02b",
+              "buildingRules": "building-rules/v1",
+              "originSelection": "placement/v2"
+            },
+            "target": {
+              "owner": "c_-4_-4",
+              "parcelId": "B0fcjgq10ie6fzc-P1s4mb0w10h5bs5",
+              "blockId": "B0fcjgq10ie6fzc"
+            },
+            "variation": "stable parcel RNG; add exactly one floor or enable occupancy",
+            "id": "a52ec312",
+            "resultHash": "b3c95c9c"
+          },
+          "timing": {
+            "selectionMs": 0.5421000000060303,
+            "computationMs": 0.5049999999973807,
+            "validationMs": 0.06420000000071013,
+            "totalMs": 2.999499999998079
+          },
+          "validation": {
+            "ok": true,
+            "samples": 162,
+            "legalFrontages": 2
+          }
+        },
+        {
+          "operation": "one-floor regeneration",
+          "event": {
+            "version": "PLAY-01A/v1",
+            "worldInstanceId": "world-790d2a73-1",
+            "configId": "790d2a73",
+            "parentHash": "b3c95c9c",
+            "gestureId": "hold-1",
+            "interaction": "pull",
+            "position": {
+              "x": -3611.164,
+              "z": -3620.823
+            },
+            "direction": {
+              "x": 1,
+              "z": 0
+            },
+            "index": 2,
+            "policies": {
+              "interaction": "PLAY-01A/v1",
+              "network": "g01b",
+              "geometry": "g02b",
+              "buildingRules": "building-rules/v1",
+              "originSelection": "placement/v2"
+            },
+            "target": {
+              "owner": "c_-4_-4",
+              "parcelId": "B0fcjgq10ie6fzc-P05y7urx1cwexsw",
+              "blockId": "B0fcjgq10ie6fzc"
+            },
+            "variation": "stable parcel RNG; add exactly one floor or enable occupancy",
+            "id": "1bcc0c42",
+            "resultHash": "da0977a9"
+          },
+          "timing": {
+            "selectionMs": 0.2092999999949825,
+            "computationMs": 0.9372000000003027,
+            "validationMs": 0.059000000001105946,
+            "totalMs": 3.835299999998824
+          },
+          "validation": {
+            "ok": true,
+            "samples": 165,
+            "legalFrontages": 1
+          }
+        },
+        {
+          "operation": "one-floor regeneration",
+          "event": {
+            "version": "PLAY-01A/v1",
+            "worldInstanceId": "world-790d2a73-1",
+            "configId": "790d2a73",
+            "parentHash": "da0977a9",
+            "gestureId": "hold-1",
+            "interaction": "pull",
+            "position": {
+              "x": -3611.164,
+              "z": -3620.823
+            },
+            "direction": {
+              "x": -1,
+              "z": 0
+            },
+            "index": 3,
+            "policies": {
+              "interaction": "PLAY-01A/v1",
+              "network": "g01b",
+              "geometry": "g02b",
+              "buildingRules": "building-rules/v1",
+              "originSelection": "placement/v2"
+            },
+            "target": {
+              "owner": "c_-4_-4",
+              "parcelId": "B0fcjgq10ie6fzc-P0ols4jz18ybne2",
+              "blockId": "B0fcjgq10ie6fzc"
+            },
+            "variation": "stable parcel RNG; add exactly one floor or enable occupancy",
+            "id": "e768e582",
+            "resultHash": "96d8d755"
+          },
+          "timing": {
+            "selectionMs": 0.2540000000008149,
+            "computationMs": 0.9351000000024214,
+            "validationMs": 0.09720000000379514,
+            "totalMs": 3.957200000004377
+          },
+          "validation": {
+            "ok": true,
+            "samples": 167,
+            "legalFrontages": 1
+          }
+        }
+      ]
+    }
+  ]
+}

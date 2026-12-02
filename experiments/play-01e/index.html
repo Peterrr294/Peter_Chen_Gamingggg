@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="page-type" content="software" />
+  <meta name="site-kind" content="software" />
+  <meta name="description" content="Grow a city outward and toward another urban DNA. What is known follows real streets and buildings; where Manhattan and Venice influences meet, their street, block, parcel and building rules negotiate." />
+  <meta name="theme-color" content="#d0d4d8" />
+  <title>A City of Cities — Cartographic World</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./play.css" />
+</head>
+<body>
+  <a class="skip-link" href="#world">Skip to city</a>
+  <header>
+    <div class="identity"><h1>A City of Cities</h1><output id="worldLabel">Preparing your world…</output></div>
+    <nav aria-label="World actions">
+      <button id="discover" type="button" hidden>Discover nearby city</button>
+      <button id="undo" type="button" title="Undo the entire last growth gesture">Undo</button>
+      <button id="replay" type="button" disabled>Replay</button>
+      <button id="skip" type="button" hidden>Skip</button>
+      <button id="animation" type="button" aria-pressed="true">Animation</button>
+      <details id="settings">
+        <summary>World settings</summary>
+        <form id="worldForm">
+          <h2>Explore another world</h2>
+          <p class="muted">Open a new Seed / DNA or return to its preserved world. Up to three recipes stay in this session.</p>
+          <label for="seed">World Seed</label>
+          <div class="seed-row"><input id="seed" name="seed" type="number" min="1" max="99999" step="1" value="6202" required /><button id="reroll" type="button">Reroll</button></div>
+          <label for="dna">Origin DNA</label>
+          <select id="dna" name="dna"><option value="manhattanGrid">Manhattan</option><option value="veniceWaterNetwork">Venice</option></select>
+          <p id="draftState" class="muted">Draft values do not change the active world.</p>
+          <button id="create" type="submit">Open world</button>
+          <label for="worlds">Return to a session world</label>
+          <select id="worlds" disabled aria-describedby="worldLimit"><option>Loading…</option></select>
+          <p id="worldLimit" class="muted">Session memory only. Export histories before reloading.</p>
+          <button id="export" type="button">Export world histories</button>
+          <a href="../directional-growth/index.html">Open large-scale directional growth</a>
+        </form>
+      </details>
+    </nav>
+  </header>
+  <main id="world" tabindex="0" aria-label="Procedural city. Click a parcel to grow. Hold and move to continue. Right drag or Space drag pans. Wheel zooms. Enter grows at the pointer.">
+    <canvas id="map" aria-label="Generated terrain, streets, parcels and buildings; unexplored world is shaded slate"></canvas>
+    <div id="hint">Click a lot to grow. Hold and move to guide the next change. Click the unexplored edge to survey.</div>
+    <div id="integration" hidden></div>
+    <div id="commitCount" aria-live="off">0 local commits</div>
+    <div id="transition" role="status" hidden></div>
+  </main>
+  <footer><p id="status" role="status" aria-live="polite">Generating the origin city…</p><p class="keys">Pan: right drag / Space + drag · Zoom: wheel · Undo: Ctrl+Z</p></footer>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

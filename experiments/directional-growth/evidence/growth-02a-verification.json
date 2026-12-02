@@ -1,0 +1,1699 @@
+{
+  "task": "GROWTH-02A verification",
+  "testedAt": "2026-11-18T16:36:30.802Z",
+  "node": "v24.20.0",
+  "checks": [
+    {
+      "id": "C1",
+      "what": "road segments measured and classified (grid, grid truncated by terrain or water, bridge candidate, adaptive connector): every grid segment of every region, seeds 6202 / 1009 / 4242 / 777, both policies, lies on its grid family (max deviation 0.000°); only adaptive connectors deviate; the 6202 grid axis is 88.8° from a terrain water-direction rule",
+      "pass": true,
+      "detail": {
+        "gridMaxDeg": 0,
+        "axes6202": [
+          [
+            "c_-2_0",
+            88.8
+          ],
+          [
+            "c_-3_0",
+            88.8
+          ],
+          [
+            "c_-4_-1",
+            88.8
+          ],
+          [
+            "c_-4_-2",
+            88.8
+          ],
+          [
+            "c_-4_0",
+            88.8
+          ],
+          [
+            "c_-4_1",
+            88.8
+          ],
+          [
+            "c_-4_2",
+            88.8
+          ]
+        ]
+      }
+    },
+    {
+      "id": "C2",
+      "what": "policy G02A (cardinal survey snap ≤ 3°): every seed-6202 region street now meets the region frame at 0° (was 1.2°); wedge-shaped edge lots 61 → 21; no grid kink before or after",
+      "pass": true,
+      "detail": {
+        "frame": [
+          1.2,
+          0
+        ],
+        "wedges": [
+          61,
+          21
+        ],
+        "strips": [
+          97,
+          219
+        ]
+      }
+    },
+    {
+      "id": "C3",
+      "what": "real constraints respected: seed 777 keeps its 19.2° shoreline-driven axis (160.8°); seeds 1009 and 4242 (axis 0°) and 777 are byte-identical under G02A; truncations by terrain and water remain truncations; the Venice reference network is unchanged",
+      "pass": true,
+      "detail": {
+        "hashes": [
+          [
+            1009,
+            "5b20b2ad",
+            "5b20b2ad"
+          ],
+          [
+            4242,
+            "52c745f0",
+            "52c745f0"
+          ],
+          [
+            777,
+            "e5e4ddbe",
+            "e5e4ddbe"
+          ]
+        ],
+        "venice": {
+          "dna": "veniceWaterNetwork",
+          "legacy": "FD22A62B",
+          "g02a": "FD22A62B",
+          "identical": true
+        }
+      }
+    },
+    {
+      "id": "C4",
+      "what": "cross-region ports and connectivity under G02A: every paired port meets at ≤ 0.1 m with 0.0° heading change; grid phase shared; every grown region passes the G01B integrity gate",
+      "pass": true,
+      "detail": {
+        "seams": [
+          [
+            "c_-3_0|c_-2_0",
+            13,
+            0,
+            0
+          ],
+          [
+            "c_-4_0|c_-3_0",
+            12,
+            0,
+            0
+          ]
+        ],
+        "integrity": [
+          [
+            "c_-3_0",
+            "connected"
+          ],
+          [
+            "c_-2_0",
+            "acceptedWithGeographicIsolation"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "C5",
+      "what": "blocks and parcels valid under G02A: every block edge on its corridor (no vertex inside a corridor), lot frontage axis = road axis, and every seam passes the GROWTH-01D geometric checks",
+      "pass": true,
+      "detail": {
+        "seams": [
+          [
+            "seam:c_-3_0|c_-2_0",
+            true
+          ],
+          [
+            "seam:c_-4_0|c_-3_0",
+            true
+          ]
+        ],
+        "regions": [
+          [
+            "c_-2_0",
+            0,
+            0
+          ],
+          [
+            "c_-3_0",
+            0,
+            0
+          ],
+          [
+            "c_-4_0",
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "C6",
+      "what": "G01E seam healing remains deterministic under G02A: replay gives the same world hash and seam signatures",
+      "pass": true,
+      "detail": {
+        "live": "43385d8b",
+        "replay": "43385d8b",
+        "seams": [
+          [
+            "c_-3_0|c_-2_0",
+            "healed"
+          ],
+          [
+            "c_-4_0|c_-3_0",
+            "healed"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "C7",
+      "what": "the final animated world equals the final instant-rendered world: identical screenshots (pixels) of the settled city at the same camera, construction on and off",
+      "pass": true,
+      "detail": {
+        "animated": "aee6326259514ab0",
+        "instant": "aee6326259514ab0"
+      }
+    },
+    {
+      "id": "C8",
+      "what": "animation does not change generator results: the page world hash is the same with construction on, off, and in Node (G02A east)",
+      "pass": true,
+      "detail": {
+        "animated": "43385d8b",
+        "instant": "43385d8b",
+        "node": "43385d8b"
+      }
+    },
+    {
+      "id": "C9",
+      "what": "stage geometry = generated artifacts: every stage layer is drawn from the committed region payload, whose roads, blocks, parcels and buildings equal Node in count, and whose signatures equal Node",
+      "pass": true,
+      "detail": {
+        "page": {
+          "c_-4_0": {
+            "roads": 135,
+            "parcels": 1507,
+            "buildings": 1386,
+            "blocks": 55
+          },
+          "c_-3_0": {
+            "roads": 147,
+            "parcels": 2004,
+            "buildings": 1844,
+            "blocks": 84
+          },
+          "c_-2_0": {
+            "roads": 177,
+            "parcels": 1631,
+            "buildings": 1499,
+            "blocks": 63
+          }
+        },
+        "node": {
+          "c_-4_0": {
+            "roads": 135,
+            "parcels": 1507,
+            "buildings": 1386,
+            "blocks": 55
+          },
+          "c_-3_0": {
+            "roads": 147,
+            "parcels": 2004,
+            "buildings": 1844,
+            "blocks": 84
+          },
+          "c_-2_0": {
+            "roads": 177,
+            "parcels": 1631,
+            "buildings": 1499,
+            "blocks": 63
+          }
+        }
+      }
+    },
+    {
+      "id": "C10",
+      "what": "no fictional land use: the stage list has no land-use stage and the region payload carries no program field",
+      "pass": true,
+      "detail": [
+        "terrain and water",
+        "roads",
+        "blocks",
+        "parcels",
+        "building footprints",
+        "3D extrusion"
+      ]
+    },
+    {
+      "id": "C13",
+      "what": "replaying the construction does not regenerate: Replay plays the recorded regions with no message to the worker",
+      "pass": true,
+      "detail": {
+        "posts": 2
+      }
+    },
+    {
+      "id": "C11",
+      "what": "failed generation leaves no geometry: the refused west drag commits nothing, starts no construction job, and the world hash is unchanged",
+      "pass": true,
+      "detail": {
+        "before": "dbb83b6f",
+        "after": "dbb83b6f",
+        "records": []
+      }
+    },
+    {
+      "id": "C12",
+      "what": "undo restores the exact prior world (also with construction on): the hash returns to the initial state and the grown regions disappear",
+      "pass": true,
+      "detail": {
+        "initial": "dbb83b6f",
+        "afterEast": "43385d8b",
+        "afterUndo": "dbb83b6f"
+      }
+    },
+    {
+      "id": "C14",
+      "what": "camera stays responsive during construction (clean run): a right-drag pans the map while regions are being constructed; no long JS task while the worker generates; frame gaps reported for construction on and off (headless software rendering)",
+      "pass": true,
+      "detail": {
+        "runs": [
+          {
+            "mode": "on",
+            "workerMs": 10943,
+            "settledMs": 11182,
+            "firstRegionMs": 3320,
+            "maxGap": 67,
+            "p95": 4,
+            "longTasks": 0,
+            "drawMax": 10.1,
+            "tailMs": 3642,
+            "panned": true
+          },
+          {
+            "mode": "off",
+            "workerMs": 10238,
+            "settledMs": 10437,
+            "firstRegionMs": 3378,
+            "maxGap": 71,
+            "p95": 4,
+            "longTasks": 0,
+            "drawMax": 0,
+            "tailMs": 0,
+            "panned": true
+          },
+          {
+            "mode": "off",
+            "workerMs": 10599,
+            "settledMs": 10820,
+            "firstRegionMs": 3184,
+            "maxGap": 58,
+            "p95": 4,
+            "longTasks": 0,
+            "drawMax": 0,
+            "tailMs": 0,
+            "panned": true
+          },
+          {
+            "mode": "on",
+            "workerMs": 11185,
+            "settledMs": 11473,
+            "firstRegionMs": 3325,
+            "maxGap": 79,
+            "p95": 4,
+            "longTasks": 0,
+            "drawMax": 7.9,
+            "tailMs": 3379,
+            "panned": true
+          }
+        ],
+        "on": {
+          "maxGap": 67,
+          "p95": 4,
+          "longTasks": 0,
+          "drawMax": 10.1,
+          "panned": true,
+          "during": [
+            "c_-2_0"
+          ]
+        },
+        "off": {
+          "maxGap": 71,
+          "p95": 4,
+          "longTasks": 0
+        }
+      }
+    },
+    {
+      "id": "C15",
+      "what": "animation overhead measured separately from generation (clean runs): worker time and release-to-settle with construction on vs off, per-frame draw time, time the sequence runs after the world is settled, and layer waits",
+      "pass": true,
+      "detail": {
+        "constructionOn": {
+          "id": "g01-001",
+          "kind": "grow",
+          "releaseToFirstRegionMs": 3320,
+          "releaseToSeamStageMs": 7927,
+          "seamMs": 3017,
+          "releaseToSettledMs": 11182,
+          "workerMs": 10943,
+          "changed": true,
+          "constructionActiveAtSettleMs": 3642.2000000029802
+        },
+        "constructionOff": {
+          "id": "g01-001",
+          "kind": "grow",
+          "releaseToFirstRegionMs": 3378,
+          "releaseToSeamStageMs": 7677,
+          "seamMs": 2562,
+          "releaseToSettledMs": 10437,
+          "workerMs": 10238,
+          "changed": true,
+          "constructionActiveAtSettleMs": 0
+        },
+        "layerWaitsMs": [
+          [
+            "c_-3_0",
+            0
+          ],
+          [
+            "c_-2_0",
+            0
+          ],
+          [
+            "seam:c_-4_0|c_-3_0",
+            138
+          ],
+          [
+            "seam:c_-3_0|c_-2_0",
+            96
+          ]
+        ]
+      }
+    },
+    {
+      "id": "C17",
+      "what": "production build: the built page uses G02A with construction and reaches the Node hash",
+      "pass": true,
+      "detail": {
+        "hash": "43385d8b"
+      }
+    },
+    {
+      "id": "B1",
+      "what": "no page errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "C16",
+      "what": "legacy scenes keep their default behaviour: the default-policy battery (G01 worlds for seeds 6202 and 1009, HYBRID study network, five GROWTH-01 drags) is identical to the pre-GROWTH-01B baseline",
+      "pass": true,
+      "detail": {}
+    }
+  ],
+  "screenshots": {
+    "growth-02a-a-grid-before.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-02a-a-grid-before.png",
+      "caption": "GROWTH-02A · before · seed 6202 · east drag · streets and blocks at the shared edge x = -2560 (G01E: grid axis 88.8°, 1.2° to the region frame)"
+    },
+    "growth-02a-b-overview-before.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-02a-b-overview-before.png",
+      "caption": "GROWTH-02A · before · seed 6202 · east drag · three regions"
+    },
+    "growth-02a-a-grid-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-02a-a-grid-after.png",
+      "caption": "GROWTH-02A · after · seed 6202 · east drag · streets and blocks at the shared edge x = -2560 (G02A: grid axis snapped to 90°)"
+    },
+    "growth-02a-b-overview-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-02a-b-overview-after.png",
+      "caption": "GROWTH-02A · after · seed 6202 · east drag · three regions"
+    },
+    "growth-02a-c1-initial.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-02a-c1-initial.png",
+      "caption": "GROWTH-02A · A · seed 6202 · G01B + G02A · the origin city before the drag (existing terrain and city)"
+    },
+    "growth-02a-c2-roads.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-02a-c2-roads.png",
+      "caption": "GROWTH-02A · B · roads of c_-3_0 (its committed network, revealed from the edge it grew from)"
+    },
+    "growth-02a-c3-parcels.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-02a-c3-parcels.png",
+      "caption": "GROWTH-02A · C · blocks and parcels of c_-3_0 (after the blocks stage)"
+    },
+    "growth-02a-c4-footprints.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-02a-c4-footprints.png",
+      "caption": "GROWTH-02A · D · building footprints (no land-use stage: this world has no program data)"
+    },
+    "growth-02a-c5-extrusion.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-02a-c5-extrusion.png",
+      "caption": "GROWTH-02A · E · 3D extrusion to the real heights"
+    },
+    "growth-02a-c6-seam.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-02a-c6-seam.png",
+      "caption": "GROWTH-02A · seam completion after both regions committed: only the completed blocks across x = -2560 animate"
+    },
+    "growth-02a-c7-settled.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-02a-c7-settled.png",
+      "caption": "GROWTH-02A · F · the settled city (instant-render picture)"
+    },
+    "growth-02a-c8-settled-instant.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-02a-c8-settled-instant.png",
+      "caption": "GROWTH-02A · the same view with the construction sequence off"
+    }
+  },
+  "partA": {
+    "classes": [
+      {
+        "seed": 6202,
+        "pol": "g01e",
+        "id": "c_-2_0",
+        "axis": 88.8,
+        "frame": 1.2,
+        "classes": {
+          "primary/secondary grid": {
+            "edges": 106,
+            "lengthM": 11373,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 1.2
+          },
+          "grid (truncated by terrain or water)": {
+            "edges": 47,
+            "lengthM": 3253,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 1.2
+          },
+          "grid bridge candidate": {
+            "edges": 1,
+            "lengthM": 37,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 1.2
+          },
+          "adaptive connector": {
+            "edges": 6,
+            "lengthM": 540,
+            "devGridMax": 43.8,
+            "deviatingLengthM": 540,
+            "meanDevFromGridDeg": 24.221,
+            "meanDevFromWorldFrameDeg": 23.969
+          }
+        },
+        "wedges": 1,
+        "strips": 27
+      },
+      {
+        "seed": 6202,
+        "pol": "g01e",
+        "id": "c_-3_0",
+        "axis": 88.8,
+        "frame": 1.2,
+        "classes": {
+          "primary/secondary grid": {
+            "edges": 143,
+            "lengthM": 17724,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 1.2
+          },
+          "grid (truncated by terrain or water)": {
+            "edges": 5,
+            "lengthM": 432,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 1.2
+          }
+        },
+        "wedges": 19,
+        "strips": 19
+      },
+      {
+        "seed": 6202,
+        "pol": "g01e",
+        "id": "c_-4_-1",
+        "axis": 88.8,
+        "frame": 1.2,
+        "classes": {
+          "primary/secondary grid": {
+            "edges": 104,
+            "lengthM": 12423,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 1.2
+          },
+          "grid (truncated by terrain or water)": {
+            "edges": 31,
+            "lengthM": 2748,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 1.2
+          },
+          "adaptive connector": {
+            "edges": 1,
+            "lengthM": 273,
+            "devGridMax": 43.8,
+            "deviatingLengthM": 273,
+            "meanDevFromGridDeg": 10.267,
+            "meanDevFromWorldFrameDeg": 9.773
+          }
+        },
+        "wedges": 24,
+        "strips": 3
+      },
+      {
+        "seed": 6202,
+        "pol": "g01e",
+        "id": "c_-4_-2",
+        "axis": 88.8,
+        "frame": 1.2,
+        "classes": {
+          "primary/secondary grid": {
+            "edges": 120,
+            "lengthM": 13534,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 1.2
+          },
+          "grid (truncated by terrain or water)": {
+            "edges": 27,
+            "lengthM": 2971,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 1.2
+          }
+        },
+        "wedges": 12,
+        "strips": 48
+      },
+      {
+        "seed": 6202,
+        "pol": "g01e",
+        "id": "c_-4_0",
+        "axis": 88.8,
+        "frame": 1.2,
+        "classes": {
+          "primary/secondary grid": {
+            "edges": 100,
+            "lengthM": 12548,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 1.2
+          },
+          "grid (truncated by terrain or water)": {
+            "edges": 34,
+            "lengthM": 2548,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 1.2
+          },
+          "adaptive connector": {
+            "edges": 1,
+            "lengthM": 15,
+            "devGridMax": 11.434,
+            "deviatingLengthM": 15,
+            "meanDevFromGridDeg": 2.936,
+            "meanDevFromWorldFrameDeg": 1.736
+          }
+        },
+        "wedges": 4,
+        "strips": 0
+      },
+      {
+        "seed": 6202,
+        "pol": "g01e",
+        "id": "c_-4_1",
+        "axis": 88.8,
+        "frame": 1.2,
+        "classes": {
+          "primary/secondary grid": {
+            "edges": 127,
+            "lengthM": 16030,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 1.2
+          },
+          "grid (truncated by terrain or water)": {
+            "edges": 15,
+            "lengthM": 982,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 1.2
+          },
+          "grid bridge candidate": {
+            "edges": 2,
+            "lengthM": 43,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 1.2
+          }
+        },
+        "wedges": 1,
+        "strips": 0
+      },
+      {
+        "seed": 6202,
+        "pol": "g01e",
+        "id": "c_-4_2",
+        "axis": 88.8,
+        "frame": 1.2,
+        "classes": {
+          "primary/secondary grid": {
+            "edges": 129,
+            "lengthM": 15936,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 1.2
+          },
+          "grid (truncated by terrain or water)": {
+            "edges": 12,
+            "lengthM": 956,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 1.2
+          }
+        },
+        "wedges": 0,
+        "strips": 0
+      },
+      {
+        "seed": 6202,
+        "pol": "g02a",
+        "id": "c_-2_0",
+        "axis": 90,
+        "frame": 0,
+        "classes": {
+          "primary/secondary grid": {
+            "edges": 124,
+            "lengthM": 12792,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 0
+          },
+          "grid (truncated by terrain or water)": {
+            "edges": 46,
+            "lengthM": 3040,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 0
+          },
+          "grid bridge candidate": {
+            "edges": 2,
+            "lengthM": 36,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 0
+          },
+          "adaptive connector": {
+            "edges": 5,
+            "lengthM": 326,
+            "devGridMax": 45,
+            "deviatingLengthM": 282,
+            "meanDevFromGridDeg": 27.591,
+            "meanDevFromWorldFrameDeg": 27.591
+          }
+        },
+        "wedges": 1,
+        "strips": 109
+      },
+      {
+        "seed": 6202,
+        "pol": "g02a",
+        "id": "c_-3_0",
+        "axis": 90,
+        "frame": 0,
+        "classes": {
+          "primary/secondary grid": {
+            "edges": 143,
+            "lengthM": 17704,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 0
+          },
+          "grid (truncated by terrain or water)": {
+            "edges": 4,
+            "lengthM": 504,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 0
+          }
+        },
+        "wedges": 3,
+        "strips": 61
+      },
+      {
+        "seed": 6202,
+        "pol": "g02a",
+        "id": "c_-4_-1",
+        "axis": 90,
+        "frame": 0,
+        "classes": {
+          "primary/secondary grid": {
+            "edges": 104,
+            "lengthM": 12522,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 0
+          },
+          "grid (truncated by terrain or water)": {
+            "edges": 38,
+            "lengthM": 2868,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 0
+          },
+          "adaptive connector": {
+            "edges": 3,
+            "lengthM": 442,
+            "devGridMax": 45,
+            "deviatingLengthM": 182,
+            "meanDevFromGridDeg": 11.611,
+            "meanDevFromWorldFrameDeg": 11.611
+          }
+        },
+        "wedges": 11,
+        "strips": 0
+      },
+      {
+        "seed": 6202,
+        "pol": "g02a",
+        "id": "c_-4_-2",
+        "axis": 90,
+        "frame": 0,
+        "classes": {
+          "grid (truncated by terrain or water)": {
+            "edges": 32,
+            "lengthM": 2966,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 0
+          },
+          "primary/secondary grid": {
+            "edges": 114,
+            "lengthM": 13333,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 0
+          }
+        },
+        "wedges": 2,
+        "strips": 49
+      },
+      {
+        "seed": 6202,
+        "pol": "g02a",
+        "id": "c_-4_0",
+        "axis": 90,
+        "frame": 0,
+        "classes": {
+          "primary/secondary grid": {
+            "edges": 99,
+            "lengthM": 12481,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 0
+          },
+          "grid (truncated by terrain or water)": {
+            "edges": 34,
+            "lengthM": 2614,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 0
+          },
+          "adaptive connector": {
+            "edges": 2,
+            "lengthM": 191,
+            "devGridMax": 45,
+            "deviatingLengthM": 183,
+            "meanDevFromGridDeg": 31.202,
+            "meanDevFromWorldFrameDeg": 31.202
+          }
+        },
+        "wedges": 2,
+        "strips": 0
+      },
+      {
+        "seed": 6202,
+        "pol": "g02a",
+        "id": "c_-4_1",
+        "axis": 90,
+        "frame": 0,
+        "classes": {
+          "primary/secondary grid": {
+            "edges": 131,
+            "lengthM": 16290,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 0
+          },
+          "grid (truncated by terrain or water)": {
+            "edges": 15,
+            "lengthM": 1149,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 0
+          },
+          "grid bridge candidate": {
+            "edges": 1,
+            "lengthM": 22,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 0
+          }
+        },
+        "wedges": 0,
+        "strips": 0
+      },
+      {
+        "seed": 6202,
+        "pol": "g02a",
+        "id": "c_-4_2",
+        "axis": 90,
+        "frame": 0,
+        "classes": {
+          "primary/secondary grid": {
+            "edges": 125,
+            "lengthM": 15728,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 0
+          },
+          "grid (truncated by terrain or water)": {
+            "edges": 14,
+            "lengthM": 894,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 0
+          }
+        },
+        "wedges": 2,
+        "strips": 0
+      },
+      {
+        "seed": 1009,
+        "pol": "g01e",
+        "id": "c_0_-1",
+        "axis": 0,
+        "frame": 0,
+        "classes": {
+          "primary/secondary grid": {
+            "edges": 138,
+            "lengthM": 17076,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 0
+          },
+          "grid (truncated by terrain or water)": {
+            "edges": 12,
+            "lengthM": 1069,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 0
+          }
+        },
+        "wedges": 2,
+        "strips": 0
+      },
+      {
+        "seed": 1009,
+        "pol": "g01e",
+        "id": "c_1_-1",
+        "axis": 0,
+        "frame": 0,
+        "classes": {
+          "primary/secondary grid": {
+            "edges": 132,
+            "lengthM": 16116,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 0
+          },
+          "grid (truncated by terrain or water)": {
+            "edges": 20,
+            "lengthM": 1784,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 0
+          }
+        },
+        "wedges": 0,
+        "strips": 56
+      },
+      {
+        "seed": 1009,
+        "pol": "g01e",
+        "id": "c_2_-1",
+        "axis": 0,
+        "frame": 0,
+        "classes": {
+          "primary/secondary grid": {
+            "edges": 142,
+            "lengthM": 17437,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 0
+          },
+          "grid (truncated by terrain or water)": {
+            "edges": 6,
+            "lengthM": 707,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 0
+          }
+        },
+        "wedges": 15,
+        "strips": 0
+      },
+      {
+        "seed": 1009,
+        "pol": "g02a",
+        "id": "c_0_-1",
+        "axis": 0,
+        "frame": 0,
+        "classes": {
+          "primary/secondary grid": {
+            "edges": 138,
+            "lengthM": 17076,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 0
+          },
+          "grid (truncated by terrain or water)": {
+            "edges": 12,
+            "lengthM": 1069,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 0
+          }
+        },
+        "wedges": 2,
+        "strips": 0
+      },
+      {
+        "seed": 1009,
+        "pol": "g02a",
+        "id": "c_1_-1",
+        "axis": 0,
+        "frame": 0,
+        "classes": {
+          "primary/secondary grid": {
+            "edges": 132,
+            "lengthM": 16116,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 0
+          },
+          "grid (truncated by terrain or water)": {
+            "edges": 20,
+            "lengthM": 1784,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 0
+          }
+        },
+        "wedges": 0,
+        "strips": 56
+      },
+      {
+        "seed": 1009,
+        "pol": "g02a",
+        "id": "c_2_-1",
+        "axis": 0,
+        "frame": 0,
+        "classes": {
+          "primary/secondary grid": {
+            "edges": 142,
+            "lengthM": 17437,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 0
+          },
+          "grid (truncated by terrain or water)": {
+            "edges": 6,
+            "lengthM": 707,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 0
+          }
+        },
+        "wedges": 15,
+        "strips": 0
+      },
+      {
+        "seed": 4242,
+        "pol": "g01e",
+        "id": "c_-3_2",
+        "axis": 0,
+        "frame": 0,
+        "classes": {
+          "grid (truncated by terrain or water)": {
+            "edges": 11,
+            "lengthM": 1062,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 0
+          },
+          "primary/secondary grid": {
+            "edges": 123,
+            "lengthM": 13477,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 0
+          }
+        },
+        "wedges": 0,
+        "strips": 49
+      },
+      {
+        "seed": 4242,
+        "pol": "g01e",
+        "id": "c_-4_2",
+        "axis": 0,
+        "frame": 0,
+        "classes": {
+          "primary/secondary grid": {
+            "edges": 111,
+            "lengthM": 11427,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 0
+          },
+          "grid (truncated by terrain or water)": {
+            "edges": 26,
+            "lengthM": 2733,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 0
+          }
+        },
+        "wedges": 2,
+        "strips": 43
+      },
+      {
+        "seed": 4242,
+        "pol": "g01e",
+        "id": "c_-5_2",
+        "axis": 0,
+        "frame": 0,
+        "classes": {
+          "grid (truncated by terrain or water)": {
+            "edges": 35,
+            "lengthM": 3164,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 0
+          },
+          "primary/secondary grid": {
+            "edges": 126,
+            "lengthM": 14361,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 0
+          },
+          "adaptive connector": {
+            "edges": 1,
+            "lengthM": 56,
+            "devGridMax": 29.384,
+            "deviatingLengthM": 56,
+            "meanDevFromGridDeg": 26.662,
+            "meanDevFromWorldFrameDeg": 26.662
+          }
+        },
+        "wedges": 14,
+        "strips": 0
+      },
+      {
+        "seed": 4242,
+        "pol": "g02a",
+        "id": "c_-3_2",
+        "axis": 0,
+        "frame": 0,
+        "classes": {
+          "grid (truncated by terrain or water)": {
+            "edges": 11,
+            "lengthM": 1062,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 0
+          },
+          "primary/secondary grid": {
+            "edges": 123,
+            "lengthM": 13477,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 0
+          }
+        },
+        "wedges": 0,
+        "strips": 49
+      },
+      {
+        "seed": 4242,
+        "pol": "g02a",
+        "id": "c_-4_2",
+        "axis": 0,
+        "frame": 0,
+        "classes": {
+          "primary/secondary grid": {
+            "edges": 111,
+            "lengthM": 11427,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 0
+          },
+          "grid (truncated by terrain or water)": {
+            "edges": 26,
+            "lengthM": 2733,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 0
+          }
+        },
+        "wedges": 2,
+        "strips": 43
+      },
+      {
+        "seed": 4242,
+        "pol": "g02a",
+        "id": "c_-5_2",
+        "axis": 0,
+        "frame": 0,
+        "classes": {
+          "grid (truncated by terrain or water)": {
+            "edges": 35,
+            "lengthM": 3164,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 0
+          },
+          "primary/secondary grid": {
+            "edges": 126,
+            "lengthM": 14361,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 0
+          },
+          "adaptive connector": {
+            "edges": 1,
+            "lengthM": 56,
+            "devGridMax": 29.384,
+            "deviatingLengthM": 56,
+            "meanDevFromGridDeg": 26.662,
+            "meanDevFromWorldFrameDeg": 26.662
+          }
+        },
+        "wedges": 14,
+        "strips": 0
+      },
+      {
+        "seed": 777,
+        "pol": "g01e",
+        "id": "c_-1_0",
+        "axis": 160.8,
+        "frame": 19.2,
+        "classes": {
+          "primary/secondary grid": {
+            "edges": 94,
+            "lengthM": 11315,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 19.2
+          },
+          "grid (truncated by terrain or water)": {
+            "edges": 12,
+            "lengthM": 1925,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 19.2
+          }
+        },
+        "wedges": 39,
+        "strips": 0
+      },
+      {
+        "seed": 777,
+        "pol": "g01e",
+        "id": "c_0_0",
+        "axis": 160.8,
+        "frame": 19.2,
+        "classes": {
+          "primary/secondary grid": {
+            "edges": 54,
+            "lengthM": 5700,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 19.2
+          },
+          "grid (truncated by terrain or water)": {
+            "edges": 32,
+            "lengthM": 2437,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 19.2
+          },
+          "adaptive connector": {
+            "edges": 1,
+            "lengthM": 56,
+            "devGridMax": 44.235,
+            "deviatingLengthM": 56,
+            "meanDevFromGridDeg": 23.244,
+            "meanDevFromWorldFrameDeg": 5.535
+          }
+        },
+        "wedges": 25,
+        "strips": 6
+      },
+      {
+        "seed": 777,
+        "pol": "g02a",
+        "id": "c_-1_0",
+        "axis": 160.8,
+        "frame": 19.2,
+        "classes": {
+          "primary/secondary grid": {
+            "edges": 94,
+            "lengthM": 11315,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 19.2
+          },
+          "grid (truncated by terrain or water)": {
+            "edges": 12,
+            "lengthM": 1925,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 19.2
+          }
+        },
+        "wedges": 39,
+        "strips": 0
+      },
+      {
+        "seed": 777,
+        "pol": "g02a",
+        "id": "c_0_0",
+        "axis": 160.8,
+        "frame": 19.2,
+        "classes": {
+          "primary/secondary grid": {
+            "edges": 54,
+            "lengthM": 5700,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 19.2
+          },
+          "grid (truncated by terrain or water)": {
+            "edges": 32,
+            "lengthM": 2437,
+            "devGridMax": 0,
+            "deviatingLengthM": 0,
+            "meanDevFromGridDeg": 0,
+            "meanDevFromWorldFrameDeg": 19.2
+          },
+          "adaptive connector": {
+            "edges": 1,
+            "lengthM": 56,
+            "devGridMax": 44.235,
+            "deviatingLengthM": 56,
+            "meanDevFromGridDeg": 23.244,
+            "meanDevFromWorldFrameDeg": 5.535
+          }
+        },
+        "wedges": 25,
+        "strips": 6
+      }
+    ]
+  },
+  "hashes": {
+    "g02a": {
+      "east": "43385d8b"
+    }
+  },
+  "construction": {
+    "stagesCaptured": [
+      "roads",
+      "parcels",
+      "building footprints",
+      "3D extrusion"
+    ],
+    "seamShot": true,
+    "panned": {
+      "moved": true,
+      "during": "terrain and water"
+    },
+    "event": {
+      "id": "g01-001",
+      "kind": "grow",
+      "releaseToFirstRegionMs": 3923,
+      "releaseToSeamStageMs": 9237,
+      "seamMs": 4091,
+      "releaseToSettledMs": 13574,
+      "workerMs": 13314,
+      "changed": true,
+      "constructionActiveAtSettleMs": 3132.10000000149
+    },
+    "records": [
+      {
+        "region": "c_-3_0",
+        "committedAtMs": 3923,
+        "genMs": 3797
+      },
+      {
+        "region": "c_-2_0",
+        "committedAtMs": 8281,
+        "genMs": 3158
+      },
+      {
+        "done": "region",
+        "id": "c_-3_0",
+        "atMs": 15181,
+        "waitMs": 0
+      },
+      {
+        "done": "region",
+        "id": "c_-2_0",
+        "atMs": 19558,
+        "waitMs": 0
+      },
+      {
+        "seam": "seam:c_-3_0|c_-2_0",
+        "committedAtMs": 13318,
+        "removed": 265,
+        "added": 279
+      },
+      {
+        "seam": "seam:c_-4_0|c_-3_0",
+        "committedAtMs": 13319,
+        "removed": 287,
+        "added": 268
+      },
+      {
+        "done": "seam",
+        "id": "seam:c_-3_0|c_-2_0",
+        "atMs": 23659,
+        "waitMs": 283
+      },
+      {
+        "done": "seam",
+        "id": "seam:c_-4_0|c_-3_0",
+        "atMs": 23788,
+        "waitMs": 409
+      }
+    ],
+    "maxFrameGapMs": 154,
+    "p95FrameGapMs": 54,
+    "drawMsMax": 59.5,
+    "longTasksGenerating": 10
+  },
+  "responsiveness": {
+    "runs": [
+      {
+        "mode": "on",
+        "workerMs": 10943,
+        "settledMs": 11182,
+        "firstRegionMs": 3320,
+        "maxGap": 67,
+        "p95": 4,
+        "longTasks": 0,
+        "drawMax": 10.1,
+        "tailMs": 3642,
+        "panned": true
+      },
+      {
+        "mode": "off",
+        "workerMs": 10238,
+        "settledMs": 10437,
+        "firstRegionMs": 3378,
+        "maxGap": 71,
+        "p95": 4,
+        "longTasks": 0,
+        "drawMax": 0,
+        "tailMs": 0,
+        "panned": true
+      },
+      {
+        "mode": "off",
+        "workerMs": 10599,
+        "settledMs": 10820,
+        "firstRegionMs": 3184,
+        "maxGap": 58,
+        "p95": 4,
+        "longTasks": 0,
+        "drawMax": 0,
+        "tailMs": 0,
+        "panned": true
+      },
+      {
+        "mode": "on",
+        "workerMs": 11185,
+        "settledMs": 11473,
+        "firstRegionMs": 3325,
+        "maxGap": 79,
+        "p95": 4,
+        "longTasks": 0,
+        "drawMax": 7.9,
+        "tailMs": 3379,
+        "panned": true
+      }
+    ],
+    "meanWorkerMs": {
+      "on": 11064,
+      "off": 10419
+    },
+    "meanSettledMs": {
+      "on": 11328,
+      "off": 10629
+    },
+    "constructionOn": {
+      "mode": "on",
+      "event": {
+        "id": "g01-001",
+        "kind": "grow",
+        "releaseToFirstRegionMs": 3320,
+        "releaseToSeamStageMs": 7927,
+        "seamMs": 3017,
+        "releaseToSettledMs": 11182,
+        "workerMs": 10943,
+        "changed": true,
+        "constructionActiveAtSettleMs": 3642.2000000029802
+      },
+      "frames": 2533,
+      "maxGap": 67,
+      "p95": 4,
+      "longTasks": 0,
+      "drawMax": 10.1,
+      "construction": [
+        {
+          "region": "c_-3_0",
+          "committedAtMs": 3320,
+          "genMs": 3231
+        },
+        {
+          "region": "c_-2_0",
+          "committedAtMs": 7128,
+          "genMs": 2812
+        },
+        {
+          "done": "region",
+          "id": "c_-3_0",
+          "atMs": 13108,
+          "waitMs": 0
+        },
+        {
+          "seam": "seam:c_-3_0|c_-2_0",
+          "committedAtMs": 10947,
+          "removed": 265,
+          "added": 279
+        },
+        {
+          "seam": "seam:c_-4_0|c_-3_0",
+          "committedAtMs": 10948,
+          "removed": 287,
+          "added": 268
+        },
+        {
+          "done": "region",
+          "id": "c_-2_0",
+          "atMs": 16915,
+          "waitMs": 0
+        },
+        {
+          "done": "seam",
+          "id": "seam:c_-4_0|c_-3_0",
+          "atMs": 19691,
+          "waitMs": 138
+        },
+        {
+          "done": "seam",
+          "id": "seam:c_-3_0|c_-2_0",
+          "atMs": 20216,
+          "waitMs": 96
+        }
+      ],
+      "panned": true,
+      "constructingDuringPan": [
+        "c_-2_0"
+      ]
+    },
+    "constructionOff": {
+      "mode": "off",
+      "event": {
+        "id": "g01-001",
+        "kind": "grow",
+        "releaseToFirstRegionMs": 3378,
+        "releaseToSeamStageMs": 7677,
+        "seamMs": 2562,
+        "releaseToSettledMs": 10437,
+        "workerMs": 10238,
+        "changed": true,
+        "constructionActiveAtSettleMs": 0
+      },
+      "frames": 2436,
+      "maxGap": 71,
+      "p95": 4,
+      "longTasks": 0,
+      "drawMax": 0,
+      "construction": [
+        {
+          "region": "c_-3_0",
+          "committedAtMs": 3378,
+          "genMs": 3295
+        },
+        {
+          "region": "c_-2_0",
+          "committedAtMs": 6968,
+          "genMs": 2636
+        },
+        {
+          "seam": "seam:c_-3_0|c_-2_0",
+          "committedAtMs": 10240,
+          "removed": 265,
+          "added": 279
+        },
+        {
+          "seam": "seam:c_-4_0|c_-3_0",
+          "committedAtMs": 10241,
+          "removed": 287,
+          "added": 268
+        }
+      ],
+      "panned": true,
+      "constructingDuringPan": []
+    }
+  },
+  "overhead": {
+    "constructionOn": {
+      "id": "g01-001",
+      "kind": "grow",
+      "releaseToFirstRegionMs": 3320,
+      "releaseToSeamStageMs": 7927,
+      "seamMs": 3017,
+      "releaseToSettledMs": 11182,
+      "workerMs": 10943,
+      "changed": true,
+      "constructionActiveAtSettleMs": 3642.2000000029802
+    },
+    "constructionOff": {
+      "id": "g01-001",
+      "kind": "grow",
+      "releaseToFirstRegionMs": 3378,
+      "releaseToSeamStageMs": 7677,
+      "seamMs": 2562,
+      "releaseToSettledMs": 10437,
+      "workerMs": 10238,
+      "changed": true,
+      "constructionActiveAtSettleMs": 0
+    },
+    "layerWaitsMs": [
+      [
+        "c_-3_0",
+        0
+      ],
+      [
+        "c_-2_0",
+        0
+      ],
+      [
+        "seam:c_-4_0|c_-3_0",
+        138
+      ],
+      [
+        "seam:c_-3_0|c_-2_0",
+        96
+      ]
+    ]
+  }
+}

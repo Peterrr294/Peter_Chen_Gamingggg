@@ -1,0 +1,110 @@
+{
+  "task": "P00b-02b browser evidence",
+  "testedAt": "2026-11-08T04:27:54.067Z",
+  "checks": [
+    {
+      "name": "6201: Chrome = Node (crossing refused and junction mode); default viewer keeps 6 phases, junction mode 8",
+      "pass": true,
+      "detail": "before 21A8EEF2 · after 1350FFFD"
+    },
+    {
+      "name": "6202: Chrome = Node (crossing refused and junction mode); default viewer keeps 6 phases, junction mode 8",
+      "pass": true,
+      "detail": "before 7F4E67A5 · after 79572C1B"
+    },
+    {
+      "name": "6203: Chrome = Node (crossing refused and junction mode); default viewer keeps 6 phases, junction mode 8",
+      "pass": true,
+      "detail": "before F87ADB4E · after 342E10CA"
+    },
+    {
+      "name": "before: real click on the candidate refused for crossing",
+      "pass": true,
+      "detail": "REJECTED — crossing: crosses road e9 without a junction"
+    },
+    {
+      "name": "junction feasibility: real click on the selected T candidate (table row: T and X share their first piece on the map) shows its record",
+      "pass": true,
+      "detail": "cand:10:front:0:side:0:T / front front:0:side · junctionT"
+    },
+    {
+      "name": "cycle analysis: the commit closed a real cycle through the junction (ids from the graph)",
+      "pass": true,
+      "detail": "nodes 0-1-4-11; edges e0 e3 e9 e11"
+    },
+    {
+      "name": "pathfinding in the page (Dijkstra on the shown graph) equals Node",
+      "pass": true,
+      "detail": "root 0 → junction 11: edges e11, 84 m"
+    },
+    {
+      "name": "no browser errors",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "screenshots": {
+    "p00b-02b-1-before-crossing-rejected.png": "docs/assets/screenshots/procedural-mini-world/p00b-02b-1-before-crossing-rejected.png",
+    "p00b-02b-event-1-existing-network.png": "docs/assets/screenshots/procedural-mini-world/p00b-02b-event-1-existing-network.png",
+    "p00b-02b-event-2-growth-front.png": "docs/assets/screenshots/procedural-mini-world/p00b-02b-event-2-growth-front.png",
+    "p00b-02b-event-3-candidate-intersection.png": "docs/assets/screenshots/procedural-mini-world/p00b-02b-event-3-candidate-intersection.png",
+    "p00b-02b-event-4-junction-feasibility.png": "docs/assets/screenshots/procedural-mini-world/p00b-02b-event-4-junction-feasibility.png",
+    "p00b-02b-event-5-edge-split.png": "docs/assets/screenshots/procedural-mini-world/p00b-02b-event-5-edge-split.png",
+    "p00b-02b-event-6-new-road-commit.png": "docs/assets/screenshots/procedural-mini-world/p00b-02b-event-6-new-road-commit.png",
+    "p00b-02b-event-7-cycle-analysis.png": "docs/assets/screenshots/procedural-mini-world/p00b-02b-event-7-cycle-analysis.png",
+    "p00b-02b-event-8-updated-fronts.png": "docs/assets/screenshots/procedural-mini-world/p00b-02b-event-8-updated-fronts.png",
+    "p00b-02b-2-cross-junction-real.png": "docs/assets/screenshots/procedural-mini-world/p00b-02b-2-cross-junction-real.png",
+    "p00b-02b-6-pathfinding.png": "docs/assets/screenshots/procedural-mini-world/p00b-02b-6-pathfinding.png",
+    "p00b-02b-seed6201-before.png": "docs/assets/screenshots/procedural-mini-world/p00b-02b-seed6201-before.png",
+    "p00b-02b-seed6201-after.png": "docs/assets/screenshots/procedural-mini-world/p00b-02b-seed6201-after.png",
+    "p00b-02b-seed6202-before.png": "docs/assets/screenshots/procedural-mini-world/p00b-02b-seed6202-before.png",
+    "p00b-02b-seed6202-after.png": "docs/assets/screenshots/procedural-mini-world/p00b-02b-seed6202-after.png",
+    "p00b-02b-seed6203-before.png": "docs/assets/screenshots/procedural-mini-world/p00b-02b-seed6203-before.png",
+    "p00b-02b-seed6203-after.png": "docs/assets/screenshots/procedural-mini-world/p00b-02b-seed6203-after.png"
+  },
+  "captions": {
+    "p00b-02b-1-before-crossing-rejected.png": "seed 6202, step 10, crossing refused (P00b-02a model); real click on cand:10:front:0:side:0: crossing: crosses road e9 without a junction",
+    "p00b-02b-event-1-existing-network.png": "seed 6202, city p00b-city-1, step 10, state 1 of 8 (existing-network); T junction on road e9 at node 11; same camera",
+    "p00b-02b-event-2-growth-front.png": "seed 6202, city p00b-city-1, step 10, state 2 of 8 (growth-front); T junction on road e9 at node 11; same camera",
+    "p00b-02b-event-3-candidate-intersection.png": "seed 6202, city p00b-city-1, step 10, state 3 of 8 (candidate-intersection); T junction on road e9 at node 11; same camera",
+    "p00b-02b-event-4-junction-feasibility.png": "seed 6202, city p00b-city-1, step 10, state 4 of 8 (junction-feasibility); T junction on road e9 at node 11; same camera",
+    "p00b-02b-event-5-edge-split.png": "seed 6202, city p00b-city-1, step 10, state 5 of 8 (edge-split); T junction on road e9 at node 11; same camera",
+    "p00b-02b-event-6-new-road-commit.png": "seed 6202, city p00b-city-1, step 10, state 6 of 8 (new-road-commit); T junction on road e9 at node 11; same camera",
+    "p00b-02b-event-7-cycle-analysis.png": "seed 6202, city p00b-city-1, step 10, state 7 of 8 (cycle-analysis); T junction on road e9 at node 11; same camera",
+    "p00b-02b-event-8-updated-fronts.png": "seed 6202, city p00b-city-1, step 10, state 8 of 8 (updated-fronts); T junction on road e9 at node 11; same camera",
+    "p00b-02b-2-cross-junction-real.png": "seed 6201, step 17, state 6 (commit), network topology view: X junction at node 18 (degree 4; black = junction, magenta = dead end)",
+    "p00b-02b-6-pathfinding.png": "seed 6202, final step, network view: shortest road path from the root (node 0) to junction node 11 (gold), from the page's Dijkstra",
+    "p00b-02b-seed6201-before.png": "seed 6201, crossing refused (P00b-02a), 40 decisions; cycle highlight view: every bounded face of the graph in gold; 2238 m frame",
+    "p00b-02b-seed6201-after.png": "seed 6201, junctions built (P00b-02b), 40 decisions; cycle highlight view: every bounded face of the graph in gold; 2238 m frame",
+    "p00b-02b-seed6202-before.png": "seed 6202, crossing refused (P00b-02a), 40 decisions; cycle highlight view: every bounded face of the graph in gold; 2238 m frame",
+    "p00b-02b-seed6202-after.png": "seed 6202, junctions built (P00b-02b), 40 decisions; cycle highlight view: every bounded face of the graph in gold; 2238 m frame",
+    "p00b-02b-seed6203-before.png": "seed 6203, crossing refused (P00b-02a), 40 decisions; cycle highlight view: every bounded face of the graph in gold; 2238 m frame",
+    "p00b-02b-seed6203-after.png": "seed 6203, junctions built (P00b-02b), 40 decisions; cycle highlight view: every bounded face of the graph in gold; 2238 m frame"
+  },
+  "realLoop6202": {
+    "nodes": [
+      0,
+      1,
+      4,
+      11
+    ],
+    "edges": [
+      0,
+      3,
+      9,
+      11
+    ],
+    "lengthM": 408
+  },
+  "pathfinding": {
+    "nodes": [
+      0,
+      11
+    ],
+    "edges": [
+      11
+    ],
+    "lengthM": 84
+  },
+  "errors": []
+}

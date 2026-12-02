@@ -1,0 +1,40 @@
+{
+  "task": "CITY-02D production verification",
+  "testedAt": "2026-11-22T23:38:19.861Z",
+  "checks": [
+    {
+      "id": "built-exclusion",
+      "text": "the built page refuses a chunk inside a 5 x 5 exclusion",
+      "pass": true,
+      "detail": [
+        "Inside the 5 x 5 exclusion of origin-1 (+2, +1 cells)."
+      ]
+    },
+    {
+      "id": "built-world",
+      "text": "the built page plants, moves, founds both cities through terrain events and grows the preferred chunk",
+      "pass": true,
+      "detail": [
+        "plant",
+        "plant",
+        "move",
+        "found",
+        "found",
+        "grow"
+      ]
+    },
+    {
+      "id": "built-errors",
+      "text": "no page errors in the built page",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "built-replay",
+      "text": "the built page history replays exactly in Node",
+      "pass": true,
+      "detail": "8b915ddd"
+    }
+  ],
+  "errors": []
+}

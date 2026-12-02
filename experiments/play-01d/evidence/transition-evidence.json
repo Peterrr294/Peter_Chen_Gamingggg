@@ -1,0 +1,1636 @@
+{
+  "task": "PLAY-01D evolutionary DNA transition (Node evidence)",
+  "node": "v24.19.0",
+  "checks": [
+    {
+      "id": "order-accepted",
+      "text": "both growth orders commit both regions through the real growth validator",
+      "pass": true,
+      "detail": {
+        "H1-manhattan-reaches-south": {
+          "initMs": 8677,
+          "initialHash": "d3e12187",
+          "steps": [
+            {
+              "event": "north",
+              "accepted": true,
+              "reason": null,
+              "grownBy": "manhattanGrid",
+              "hash": "bafc9037",
+              "ms": 8082,
+              "target": {
+                "kind": "region",
+                "chunkId": "c_-3_0",
+                "gx": -3,
+                "gy": 0,
+                "parentChunkId": "c_-4_0"
+              }
+            },
+            {
+              "event": "southPull",
+              "accepted": true,
+              "reason": null,
+              "grownBy": "manhattanGrid",
+              "hash": "67754737",
+              "ms": 6961,
+              "target": {
+                "kind": "region",
+                "chunkId": "c_-3_1",
+                "gx": -3,
+                "gy": 1,
+                "parentChunkId": "c_-3_0"
+              }
+            }
+          ],
+          "transitionLog": [
+            {
+              "chunkId": "c_-3_0",
+              "status": "transition",
+              "primary": "manhattanGrid",
+              "secondary": "veniceWaterNetwork",
+              "parentSide": "minX",
+              "rules": {
+                "keep-base": 147
+              },
+              "ms": 3752
+            },
+            {
+              "chunkId": "c_-3_1",
+              "status": "transition",
+              "primary": "manhattanGrid",
+              "secondary": "veniceWaterNetwork",
+              "parentSide": "minZ",
+              "rules": {
+                "keep-base": 47,
+                "adopt-canal": 1,
+                "adopt-street": 51,
+                "junction-dissolved": 43,
+                "negotiated-junction": 6,
+                "refuse-shallow-crossing": 2,
+                "refuse-stitch": 22,
+                "stitch-connector": 1,
+                "yield-base": 107,
+                "keep-access-spine": 1
+              },
+              "ms": 2781
+            }
+          ],
+          "finalHash": "67754737"
+        },
+        "H2-venice-reaches-north": {
+          "initMs": 8924,
+          "initialHash": "d3e12187",
+          "steps": [
+            {
+              "event": "southTouch",
+              "accepted": true,
+              "reason": null,
+              "grownBy": "veniceWaterNetwork",
+              "hash": "31a7725c",
+              "ms": 3919,
+              "target": {
+                "kind": "region",
+                "chunkId": "c_-3_1",
+                "gx": -3,
+                "gy": 1,
+                "parentChunkId": "c_-4_1"
+              }
+            },
+            {
+              "event": "northPull",
+              "accepted": true,
+              "reason": null,
+              "grownBy": "manhattanGrid",
+              "hash": "485c12cc",
+              "ms": 8016,
+              "target": {
+                "kind": "region",
+                "chunkId": "c_-3_0",
+                "gx": -3,
+                "gy": 0,
+                "parentChunkId": "c_-4_0"
+              }
+            }
+          ],
+          "transitionLog": [
+            {
+              "chunkId": "c_-3_1",
+              "status": "transition",
+              "primary": "veniceWaterNetwork",
+              "secondary": "manhattanGrid",
+              "parentSide": "minX",
+              "rules": {
+                "keep-base": 59
+              },
+              "ms": 1414
+            },
+            {
+              "chunkId": "c_-3_0",
+              "status": "transition",
+              "primary": "manhattanGrid",
+              "secondary": "veniceWaterNetwork",
+              "parentSide": "minX",
+              "rules": {
+                "keep-base": 147
+              },
+              "ms": 4001
+            }
+          ],
+          "finalHash": "485c12cc"
+        },
+        "H1-repeat": {
+          "initMs": 9151,
+          "initialHash": "d3e12187",
+          "steps": [
+            {
+              "event": "north",
+              "accepted": true,
+              "reason": null,
+              "grownBy": "manhattanGrid",
+              "hash": "bafc9037",
+              "ms": 7836,
+              "target": {
+                "kind": "region",
+                "chunkId": "c_-3_0",
+                "gx": -3,
+                "gy": 0,
+                "parentChunkId": "c_-4_0"
+              }
+            },
+            {
+              "event": "southPull",
+              "accepted": true,
+              "reason": null,
+              "grownBy": "manhattanGrid",
+              "hash": "67754737",
+              "ms": 6933,
+              "target": {
+                "kind": "region",
+                "chunkId": "c_-3_1",
+                "gx": -3,
+                "gy": 1,
+                "parentChunkId": "c_-3_0"
+              }
+            }
+          ],
+          "transitionLog": [
+            {
+              "chunkId": "c_-3_0",
+              "status": "transition",
+              "primary": "manhattanGrid",
+              "secondary": "veniceWaterNetwork",
+              "parentSide": "minX",
+              "rules": {
+                "keep-base": 147
+              },
+              "ms": 3808
+            },
+            {
+              "chunkId": "c_-3_1",
+              "status": "transition",
+              "primary": "manhattanGrid",
+              "secondary": "veniceWaterNetwork",
+              "parentSide": "minZ",
+              "rules": {
+                "keep-base": 47,
+                "adopt-canal": 1,
+                "adopt-street": 51,
+                "junction-dissolved": 43,
+                "negotiated-junction": 6,
+                "refuse-shallow-crossing": 2,
+                "refuse-stitch": 22,
+                "stitch-connector": 1,
+                "yield-base": 107,
+                "keep-access-spine": 1
+              },
+              "ms": 2805
+            }
+          ],
+          "finalHash": "67754737"
+        }
+      }
+    },
+    {
+      "id": "order-matters",
+      "text": "the same cell (c_-3_1) gets a different base, negotiation and geometry depending on which city reached it",
+      "pass": true,
+      "detail": {
+        "H1": {
+          "city": "manhattanGrid",
+          "rules": {
+            "keep-base": 47,
+            "adopt-canal": 1,
+            "adopt-street": 51,
+            "junction-dissolved": 43,
+            "negotiated-junction": 6,
+            "refuse-shallow-crossing": 2,
+            "refuse-stitch": 22,
+            "stitch-connector": 1,
+            "yield-base": 107,
+            "keep-access-spine": 1
+          },
+          "counts": {
+            "roadKm": 10.91,
+            "networkEdges": 154,
+            "blocks": 49,
+            "parcels": 1380,
+            "buildings": 1183
+          }
+        },
+        "H2": {
+          "city": "veniceWaterNetwork",
+          "rules": {
+            "keep-base": 59
+          },
+          "counts": {
+            "roadKm": 5.72,
+            "networkEdges": 59,
+            "blocks": 30,
+            "parcels": 650,
+            "buildings": 541
+          }
+        }
+      }
+    },
+    {
+      "id": "deterministic",
+      "text": "the same events in a fresh session give the same world-state hashes",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "stable-neighbour",
+      "text": "growing c_-3_1 does not change the committed c_-3_0 geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "replay",
+      "text": "exported history replays exactly (events, intermediate and final hashes)",
+      "pass": true,
+      "detail": {
+        "result": "67754737"
+      }
+    },
+    {
+      "id": "undo",
+      "text": "Undo of the southern pull restores the exact post-north world",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "network-valid",
+      "text": "no unresolved street crossings in the negotiated network; ports exist on the parent side",
+      "pass": true,
+      "detail": {
+        "crossings": 0,
+        "ports": {
+          "minX": 8,
+          "maxX": 7,
+          "minZ": 6,
+          "maxZ": 1
+        }
+      }
+    },
+    {
+      "id": "buildings-valid",
+      "text": "every hybrid building passes footprint containment, shoreline, self-intersection and height checks; one building per parcel",
+      "pass": true,
+      "detail": {
+        "buildings": 1183,
+        "invalid": []
+      }
+    },
+    {
+      "id": "parcels-access",
+      "text": "every parcel has a street frontage in the negotiated network",
+      "pass": true,
+      "detail": {
+        "parcels": 1380,
+        "withoutFrontage": 0
+      }
+    },
+    {
+      "id": "no-silent-seam",
+      "text": "mixed-DNA seams of the transition region are refused or healed explicitly with a reason; G02B morphology does not overwrite it",
+      "pass": true,
+      "detail": {
+        "seams": [],
+        "morph": false
+      }
+    },
+    {
+      "id": "transitional-block",
+      "text": "at least one block is bounded by both kept Manhattan streets and adopted Venice streets, with blended parcel and building rules",
+      "pass": true,
+      "detail": {
+        "count": 15,
+        "of": 49,
+        "examples": [
+          {
+            "id": "B0taufhc1qpaucn",
+            "centre": {
+              "x": -2826,
+              "z": 1176.1
+            },
+            "area": 287292,
+            "venice": 0.904,
+            "parcels": 301,
+            "parcelAreaP50": 169,
+            "buildings": 254
+          },
+          {
+            "id": "B1y6xspt196wmae",
+            "centre": {
+              "x": -3311.2,
+              "z": 1050.8
+            },
+            "area": 271236,
+            "venice": 0.932,
+            "parcels": 169,
+            "parcelAreaP50": 175.1,
+            "buildings": 143
+          },
+          {
+            "id": "B0t9djiq1va7w4f",
+            "centre": {
+              "x": -3298.5,
+              "z": 891.9
+            },
+            "area": 77151,
+            "venice": 0.901,
+            "parcels": 152,
+            "parcelAreaP50": 184,
+            "buildings": 128
+          },
+          {
+            "id": "B1epy5ki127qpt3",
+            "centre": {
+              "x": -2786.6,
+              "z": 903.8
+            },
+            "area": 68680,
+            "venice": 0.91,
+            "parcels": 120,
+            "parcelAreaP50": 184.1,
+            "buildings": 107
+          },
+          {
+            "id": "B0rdziyt1kznh2c",
+            "centre": {
+              "x": -3017.4,
+              "z": 700.4
+            },
+            "area": 8166,
+            "venice": 0.721,
+            "parcels": 29,
+            "parcelAreaP50": 191.3,
+            "buildings": 23
+          },
+          {
+            "id": "B0wv923z15jj642",
+            "centre": {
+              "x": -3028.7,
+              "z": 599.7
+            },
+            "area": 4357,
+            "venice": 0.663,
+            "parcels": 23,
+            "parcelAreaP50": 157.9,
+            "buildings": 20
+          },
+          {
+            "id": "B06adfk51eaadn4",
+            "centre": {
+              "x": -3017.4,
+              "z": 637.8
+            },
+            "area": 3323,
+            "venice": 0.686,
+            "parcels": 22,
+            "parcelAreaP50": 122.7,
+            "buildings": 18
+          },
+          {
+            "id": "B0kubd1v1ip6t1u",
+            "centre": {
+              "x": -3000.4,
+              "z": 553
+            },
+            "area": 6935,
+            "venice": 0.636,
+            "parcels": 19,
+            "parcelAreaP50": 213,
+            "buildings": 16
+          }
+        ]
+      }
+    },
+    {
+      "id": "transect",
+      "text": "at least five transect samples with increasing Venice influence, each measured from committed geometry",
+      "pass": true,
+      "detail": [
+        0.134,
+        0.283,
+        0.468,
+        0.638,
+        0.823,
+        0.863,
+        0.907
+      ]
+    },
+    {
+      "id": "field-continuous",
+      "text": "the sampled DNA influence is continuous across the shared cell edge (world-space field, not a per-cell label)",
+      "pass": true,
+      "detail": {
+        "maxJump": 0.0012999999999999678,
+        "samples": 11
+      }
+    },
+    {
+      "id": "regression-6202",
+      "text": "seed 6202: initial geometry and a local Touch are identical to PLAY-01B (DiscoverySession)",
+      "pass": true,
+      "detail": {
+        "discoverySessionMs": 8187,
+        "hybridSessionMs": 8745,
+        "sameInitialGeometry": true,
+        "transitionCells": [],
+        "touch": {
+          "accepted": [
+            true,
+            true
+          ],
+          "sameGeometry": true
+        }
+      }
+    },
+    {
+      "id": "regression-1009",
+      "text": "seed 1009: initial geometry and a local Touch are identical to PLAY-01B (DiscoverySession)",
+      "pass": true,
+      "detail": {
+        "discoverySessionMs": 9952,
+        "hybridSessionMs": 9820,
+        "sameInitialGeometry": true,
+        "transitionCells": [],
+        "touch": {
+          "accepted": [
+            true,
+            true
+          ],
+          "sameGeometry": true
+        }
+      }
+    }
+  ],
+  "worlds": {
+    "H1-manhattan-reaches-south": {
+      "initMs": 8677,
+      "initialHash": "d3e12187",
+      "steps": [
+        {
+          "event": "north",
+          "accepted": true,
+          "reason": null,
+          "grownBy": "manhattanGrid",
+          "hash": "bafc9037",
+          "ms": 8082,
+          "target": {
+            "kind": "region",
+            "chunkId": "c_-3_0",
+            "gx": -3,
+            "gy": 0,
+            "parentChunkId": "c_-4_0"
+          }
+        },
+        {
+          "event": "southPull",
+          "accepted": true,
+          "reason": null,
+          "grownBy": "manhattanGrid",
+          "hash": "67754737",
+          "ms": 6961,
+          "target": {
+            "kind": "region",
+            "chunkId": "c_-3_1",
+            "gx": -3,
+            "gy": 1,
+            "parentChunkId": "c_-3_0"
+          }
+        }
+      ],
+      "transitionLog": [
+        {
+          "chunkId": "c_-3_0",
+          "status": "transition",
+          "primary": "manhattanGrid",
+          "secondary": "veniceWaterNetwork",
+          "parentSide": "minX",
+          "rules": {
+            "keep-base": 147
+          },
+          "ms": 3752
+        },
+        {
+          "chunkId": "c_-3_1",
+          "status": "transition",
+          "primary": "manhattanGrid",
+          "secondary": "veniceWaterNetwork",
+          "parentSide": "minZ",
+          "rules": {
+            "keep-base": 47,
+            "adopt-canal": 1,
+            "adopt-street": 51,
+            "junction-dissolved": 43,
+            "negotiated-junction": 6,
+            "refuse-shallow-crossing": 2,
+            "refuse-stitch": 22,
+            "stitch-connector": 1,
+            "yield-base": 107,
+            "keep-access-spine": 1
+          },
+          "ms": 2781
+        }
+      ],
+      "finalHash": "67754737"
+    },
+    "H2-venice-reaches-north": {
+      "initMs": 8924,
+      "initialHash": "d3e12187",
+      "steps": [
+        {
+          "event": "southTouch",
+          "accepted": true,
+          "reason": null,
+          "grownBy": "veniceWaterNetwork",
+          "hash": "31a7725c",
+          "ms": 3919,
+          "target": {
+            "kind": "region",
+            "chunkId": "c_-3_1",
+            "gx": -3,
+            "gy": 1,
+            "parentChunkId": "c_-4_1"
+          }
+        },
+        {
+          "event": "northPull",
+          "accepted": true,
+          "reason": null,
+          "grownBy": "manhattanGrid",
+          "hash": "485c12cc",
+          "ms": 8016,
+          "target": {
+            "kind": "region",
+            "chunkId": "c_-3_0",
+            "gx": -3,
+            "gy": 0,
+            "parentChunkId": "c_-4_0"
+          }
+        }
+      ],
+      "transitionLog": [
+        {
+          "chunkId": "c_-3_1",
+          "status": "transition",
+          "primary": "veniceWaterNetwork",
+          "secondary": "manhattanGrid",
+          "parentSide": "minX",
+          "rules": {
+            "keep-base": 59
+          },
+          "ms": 1414
+        },
+        {
+          "chunkId": "c_-3_0",
+          "status": "transition",
+          "primary": "manhattanGrid",
+          "secondary": "veniceWaterNetwork",
+          "parentSide": "minX",
+          "rules": {
+            "keep-base": 147
+          },
+          "ms": 4001
+        }
+      ],
+      "finalHash": "485c12cc"
+    },
+    "H1-repeat": {
+      "initMs": 9151,
+      "initialHash": "d3e12187",
+      "steps": [
+        {
+          "event": "north",
+          "accepted": true,
+          "reason": null,
+          "grownBy": "manhattanGrid",
+          "hash": "bafc9037",
+          "ms": 7836,
+          "target": {
+            "kind": "region",
+            "chunkId": "c_-3_0",
+            "gx": -3,
+            "gy": 0,
+            "parentChunkId": "c_-4_0"
+          }
+        },
+        {
+          "event": "southPull",
+          "accepted": true,
+          "reason": null,
+          "grownBy": "manhattanGrid",
+          "hash": "67754737",
+          "ms": 6933,
+          "target": {
+            "kind": "region",
+            "chunkId": "c_-3_1",
+            "gx": -3,
+            "gy": 1,
+            "parentChunkId": "c_-3_0"
+          }
+        }
+      ],
+      "transitionLog": [
+        {
+          "chunkId": "c_-3_0",
+          "status": "transition",
+          "primary": "manhattanGrid",
+          "secondary": "veniceWaterNetwork",
+          "parentSide": "minX",
+          "rules": {
+            "keep-base": 147
+          },
+          "ms": 3808
+        },
+        {
+          "chunkId": "c_-3_1",
+          "status": "transition",
+          "primary": "manhattanGrid",
+          "secondary": "veniceWaterNetwork",
+          "parentSide": "minZ",
+          "rules": {
+            "keep-base": 47,
+            "adopt-canal": 1,
+            "adopt-street": 51,
+            "junction-dissolved": 43,
+            "negotiated-junction": 6,
+            "refuse-shallow-crossing": 2,
+            "refuse-stitch": 22,
+            "stitch-connector": 1,
+            "yield-base": 107,
+            "keep-access-spine": 1
+          },
+          "ms": 2805
+        }
+      ],
+      "finalHash": "67754737"
+    }
+  },
+  "transect": [
+    {
+      "z": -350,
+      "window": {
+        "x0": -3300,
+        "x1": -2840,
+        "z0": -460,
+        "z1": -240
+      },
+      "regions": [
+        "c_-3_0"
+      ],
+      "dna": {
+        "secondaryVenice": 0.134,
+        "geometric": 0.134,
+        "wet": 0,
+        "historyBias": 0
+      },
+      "roads": {
+        "edges": 12,
+        "kmPerKm2": 16.6,
+        "orientationConcentration": 1,
+        "provenance": {
+          "kept": 12
+        }
+      },
+      "junctionsPerKm2": 39.5,
+      "blocks": {
+        "n": 9,
+        "areaP50": 12220.3,
+        "areaP25": 12220.3,
+        "areaP75": 12220.3
+      },
+      "parcels": {
+        "n": 207,
+        "areaP50": 370.7,
+        "areaP25": 262.6,
+        "areaP75": 386.6,
+        "aspectP50": 2.2,
+        "frontageP50": 13
+      },
+      "buildings": {
+        "n": 196,
+        "coverage": 0.721,
+        "heightP50": 32.1
+      },
+      "frontageContinuity": 0.937,
+      "waterfront": {
+        "parcels": 1,
+        "built": 1
+      }
+    },
+    {
+      "z": 0,
+      "window": {
+        "x0": -3300,
+        "x1": -2840,
+        "z0": -110,
+        "z1": 110
+      },
+      "regions": [
+        "c_-3_0"
+      ],
+      "dna": {
+        "secondaryVenice": 0.283,
+        "geometric": 0.283,
+        "wet": 0,
+        "historyBias": 0
+      },
+      "roads": {
+        "edges": 17,
+        "kmPerKm2": 24.1,
+        "orientationConcentration": 1,
+        "provenance": {
+          "kept": 17
+        }
+      },
+      "junctionsPerKm2": 59.3,
+      "blocks": {
+        "n": 9,
+        "areaP50": 12220.3,
+        "areaP25": 12220.3,
+        "areaP75": 12220.3
+      },
+      "parcels": {
+        "n": 190,
+        "areaP50": 317.6,
+        "areaP25": 232.5,
+        "areaP75": 336.9,
+        "aspectP50": 2.1,
+        "frontageP50": 13
+      },
+      "buildings": {
+        "n": 165,
+        "coverage": 0.658,
+        "heightP50": 28.2
+      },
+      "frontageContinuity": 0.863,
+      "waterfront": {
+        "parcels": 0,
+        "built": 0
+      }
+    },
+    {
+      "z": 300,
+      "window": {
+        "x0": -3300,
+        "x1": -2840,
+        "z0": 190,
+        "z1": 410
+      },
+      "regions": [
+        "c_-3_0"
+      ],
+      "dna": {
+        "secondaryVenice": 0.468,
+        "geometric": 0.468,
+        "wet": 0,
+        "historyBias": 0
+      },
+      "roads": {
+        "edges": 12,
+        "kmPerKm2": 16.6,
+        "orientationConcentration": 1,
+        "provenance": {
+          "kept": 12
+        }
+      },
+      "junctionsPerKm2": 39.5,
+      "blocks": {
+        "n": 9,
+        "areaP50": 12220.3,
+        "areaP25": 12220.3,
+        "areaP75": 12220.3
+      },
+      "parcels": {
+        "n": 237,
+        "areaP50": 259.2,
+        "areaP25": 220.4,
+        "areaP75": 287.6,
+        "aspectP50": 2.2,
+        "frontageP50": 12
+      },
+      "buildings": {
+        "n": 214,
+        "coverage": 0.662,
+        "heightP50": 24.3
+      },
+      "frontageContinuity": 0.901,
+      "waterfront": {
+        "parcels": 0,
+        "built": 0
+      }
+    },
+    {
+      "z": 560,
+      "window": {
+        "x0": -3300,
+        "x1": -2840,
+        "z0": 450,
+        "z1": 670
+      },
+      "regions": [
+        "c_-3_0",
+        "c_-3_1"
+      ],
+      "dna": {
+        "secondaryVenice": 0.638,
+        "geometric": 0.638,
+        "wet": 0,
+        "historyBias": 0.109
+      },
+      "roads": {
+        "edges": 26,
+        "kmPerKm2": 27.5,
+        "orientationConcentration": 1,
+        "provenance": {
+          "kept": 21,
+          "adopted": 5
+        }
+      },
+      "junctionsPerKm2": 88.9,
+      "blocks": {
+        "n": 15,
+        "areaP50": 6935.3,
+        "areaP25": 3097.8,
+        "areaP75": 12220.3
+      },
+      "parcels": {
+        "n": 222,
+        "areaP50": 199.4,
+        "areaP25": 144.2,
+        "areaP75": 239.9,
+        "aspectP50": 2,
+        "frontageP50": 10
+      },
+      "buildings": {
+        "n": 199,
+        "coverage": 0.651,
+        "heightP50": 20.4
+      },
+      "frontageContinuity": 0.855,
+      "waterfront": {
+        "parcels": 0,
+        "built": 0
+      }
+    },
+    {
+      "z": 760,
+      "window": {
+        "x0": -3300,
+        "x1": -2840,
+        "z0": 650,
+        "z1": 870
+      },
+      "regions": [
+        "c_-3_1"
+      ],
+      "dna": {
+        "secondaryVenice": 0.823,
+        "geometric": 0.75,
+        "wet": 0.273,
+        "historyBias": 0
+      },
+      "roads": {
+        "edges": 29,
+        "kmPerKm2": 24.7,
+        "orientationConcentration": 0.862,
+        "provenance": {
+          "kept": 14,
+          "adopted": 15
+        }
+      },
+      "junctionsPerKm2": 98.8,
+      "blocks": {
+        "n": 6,
+        "areaP50": 8165.8,
+        "areaP25": 553,
+        "areaP75": 12220.3
+      },
+      "parcels": {
+        "n": 209,
+        "areaP50": 185.8,
+        "areaP25": 147.2,
+        "areaP75": 217.3,
+        "aspectP50": 2.1,
+        "frontageP50": 10
+      },
+      "buildings": {
+        "n": 181,
+        "coverage": 0.591,
+        "heightP50": 16.8
+      },
+      "frontageContinuity": 0.868,
+      "waterfront": {
+        "parcels": 0,
+        "built": 0
+      }
+    },
+    {
+      "z": 960,
+      "window": {
+        "x0": -3300,
+        "x1": -2840,
+        "z0": 850,
+        "z1": 1070
+      },
+      "regions": [
+        "c_-3_1"
+      ],
+      "dna": {
+        "secondaryVenice": 0.863,
+        "geometric": 0.837,
+        "wet": 0.127,
+        "historyBias": 0
+      },
+      "roads": {
+        "edges": 26,
+        "kmPerKm2": 17.9,
+        "orientationConcentration": 0.257,
+        "provenance": {
+          "kept": 5,
+          "adopted": 21
+        }
+      },
+      "junctionsPerKm2": 39.5,
+      "blocks": {
+        "n": 8,
+        "areaP50": 448.7,
+        "areaP25": 315.2,
+        "areaP75": 536.4
+      },
+      "parcels": {
+        "n": 151,
+        "areaP50": 177.4,
+        "areaP25": 140,
+        "areaP75": 208.4,
+        "aspectP50": 2,
+        "frontageP50": 9
+      },
+      "buildings": {
+        "n": 127,
+        "coverage": 0.533,
+        "heightP50": 13.3
+      },
+      "frontageContinuity": 0.842,
+      "waterfront": {
+        "parcels": 0,
+        "built": 0
+      }
+    },
+    {
+      "z": 1200,
+      "window": {
+        "x0": -3300,
+        "x1": -2840,
+        "z0": 1090,
+        "z1": 1310
+      },
+      "regions": [
+        "c_-3_1"
+      ],
+      "dna": {
+        "secondaryVenice": 0.907,
+        "geometric": 0.907,
+        "wet": 0,
+        "historyBias": 0
+      },
+      "roads": {
+        "edges": 6,
+        "kmPerKm2": 4.4,
+        "orientationConcentration": 0.994,
+        "provenance": {
+          "kept": 1,
+          "adopted": 5
+        }
+      },
+      "junctionsPerKm2": 0,
+      "blocks": {
+        "n": 0,
+        "areaP50": null,
+        "areaP25": null,
+        "areaP75": null
+      },
+      "parcels": {
+        "n": 51,
+        "areaP50": 177.6,
+        "areaP25": 158.6,
+        "areaP75": 197.7,
+        "aspectP50": 2.3,
+        "frontageP50": 9
+      },
+      "buildings": {
+        "n": 47,
+        "coverage": 0.547,
+        "heightP50": 13.3
+      },
+      "frontageContinuity": 0.865,
+      "waterfront": {
+        "parcels": 0,
+        "built": 0
+      }
+    }
+  ],
+  "comparison": {
+    "region": "c_-3_1",
+    "grid": {
+      "size": 1024,
+      "segments": 256,
+      "columns": 257,
+      "rows": 257,
+      "spacing": 4,
+      "originX": -3072,
+      "originZ": 1024
+    },
+    "terrain": {
+      "height": "73CB1787",
+      "water": "DA6E17E0"
+    },
+    "variants": [
+      {
+        "label": "A · pure Manhattan policy",
+        "note": "base network of the region + Manhattan traits; plan geometry (no ramp vacating)",
+        "metrics": {
+          "edges": 155,
+          "roadKm": 18.1,
+          "canals": 0,
+          "blocks": 85,
+          "blockAreaP50": 11467.2,
+          "parcels": 1742,
+          "parcelAreaP50": 420.2,
+          "buildings": 1609,
+          "heightP50": 39.6,
+          "coverage": 0.733
+        }
+      },
+      {
+        "label": "B · pure Venice policy",
+        "note": "Venice network on the same terrain + Venice traits; plan geometry",
+        "metrics": {
+          "edges": 57,
+          "roadKm": 5.71,
+          "canals": 1,
+          "blocks": 30,
+          "blockAreaP50": 259.6,
+          "parcels": 724,
+          "parcelAreaP50": 148.6,
+          "buildings": 614,
+          "heightP50": 9.9,
+          "coverage": 0.511
+        }
+      },
+      {
+        "label": "C · Manhattan-to-Venice transition",
+        "note": "committed world state (H1), including ramp vacating",
+        "metrics": {
+          "edges": 154,
+          "roadKm": 10.91,
+          "canals": 1,
+          "blocks": 49,
+          "blockAreaP50": 3097.8,
+          "parcels": 1380,
+          "parcelAreaP50": 184.2,
+          "buildings": 1183,
+          "heightP50": 13.5,
+          "coverage": 0.574
+        }
+      }
+    ]
+  },
+  "regression": {
+    "1009": {
+      "discoverySessionMs": 9952,
+      "hybridSessionMs": 9820,
+      "sameInitialGeometry": true,
+      "transitionCells": [],
+      "touch": {
+        "accepted": [
+          true,
+          true
+        ],
+        "sameGeometry": true
+      }
+    },
+    "6202": {
+      "discoverySessionMs": 8187,
+      "hybridSessionMs": 8745,
+      "sameInitialGeometry": true,
+      "transitionCells": [],
+      "touch": {
+        "accepted": [
+          true,
+          true
+        ],
+        "sameGeometry": true
+      }
+    }
+  },
+  "order": {
+    "c_m3_1": {
+      "H1": {
+        "grownBy": "manhattanGrid",
+        "rules": {
+          "keep-base": 47,
+          "adopt-canal": 1,
+          "adopt-street": 51,
+          "junction-dissolved": 43,
+          "negotiated-junction": 6,
+          "refuse-shallow-crossing": 2,
+          "refuse-stitch": 22,
+          "stitch-connector": 1,
+          "yield-base": 107,
+          "keep-access-spine": 1
+        },
+        "counts": {
+          "roadKm": 10.91,
+          "networkEdges": 154,
+          "blocks": 49,
+          "parcels": 1380,
+          "buildings": 1183
+        },
+        "network": "BAA9A324"
+      },
+      "H2": {
+        "grownBy": "veniceWaterNetwork",
+        "rules": {
+          "keep-base": 59
+        },
+        "counts": {
+          "roadKm": 5.72,
+          "networkEdges": 59,
+          "blocks": 30,
+          "parcels": 650,
+          "buildings": 541
+        },
+        "network": "50E02895"
+      }
+    }
+  },
+  "replayMs": 23249,
+  "history": {
+    "version": "PLAY-01A/v1",
+    "config": {
+      "worldSeed": 6202,
+      "originDNA": "manhattanGrid",
+      "discovery": true,
+      "sources": [
+        {
+          "dna": "manhattanGrid",
+          "prototype": "manhattan",
+          "x": -4011,
+          "z": -165,
+          "radiusM": 650
+        },
+        {
+          "dna": "veniceWaterNetwork",
+          "prototype": "venice",
+          "x": -3948,
+          "z": 963,
+          "radiusM": 650
+        }
+      ],
+      "policies": {
+        "interaction": "PLAY-01A/v1",
+        "network": "g01b",
+        "geometry": "g02b",
+        "buildingRules": "building-rules/v1",
+        "originSelection": "placement/v2",
+        "discovery": "PLAY-01B/v1",
+        "spatialDNA": "spatial-dna/v1",
+        "networkIdentity": "nodes-edges-points/v1",
+        "transition": "PLAY-01D/hybrid-v1"
+      },
+      "configId": "4135503f",
+      "instanceId": "transition-4135503f"
+    },
+    "initialHash": "d3e12187",
+    "events": [
+      {
+        "version": "PLAY-01A/v1",
+        "worldInstanceId": "transition-4135503f",
+        "configId": "4135503f",
+        "parentHash": "d3e12187",
+        "gestureId": "g1",
+        "interaction": "touch",
+        "position": {
+          "x": -3072,
+          "z": -250
+        },
+        "direction": {
+          "x": 0,
+          "z": 0
+        },
+        "index": 1,
+        "policies": {
+          "interaction": "PLAY-01A/v1",
+          "network": "g01b",
+          "geometry": "g02b",
+          "buildingRules": "building-rules/v1",
+          "originSelection": "placement/v2",
+          "discovery": "PLAY-01B/v1",
+          "spatialDNA": "spatial-dna/v1",
+          "networkIdentity": "nodes-edges-points/v1",
+          "transition": "PLAY-01D/hybrid-v1"
+        },
+        "target": {
+          "kind": "region",
+          "chunkId": "c_-3_0",
+          "gx": -3,
+          "gy": 0,
+          "parentChunkId": "c_-4_0"
+        },
+        "variation": "world-owned terrain and recorded region seeds",
+        "id": "e60de15f",
+        "resultHash": "bafc9037"
+      },
+      {
+        "version": "PLAY-01A/v1",
+        "worldInstanceId": "transition-4135503f",
+        "configId": "4135503f",
+        "parentHash": "bafc9037",
+        "gestureId": "g2",
+        "interaction": "pull",
+        "position": {
+          "x": -3072,
+          "z": 700
+        },
+        "direction": {
+          "x": 0,
+          "z": 1
+        },
+        "index": 2,
+        "policies": {
+          "interaction": "PLAY-01A/v1",
+          "network": "g01b",
+          "geometry": "g02b",
+          "buildingRules": "building-rules/v1",
+          "originSelection": "placement/v2",
+          "discovery": "PLAY-01B/v1",
+          "spatialDNA": "spatial-dna/v1",
+          "networkIdentity": "nodes-edges-points/v1",
+          "transition": "PLAY-01D/hybrid-v1"
+        },
+        "target": {
+          "kind": "region",
+          "chunkId": "c_-3_1",
+          "gx": -3,
+          "gy": 1,
+          "parentChunkId": "c_-3_0"
+        },
+        "variation": "world-owned terrain and recorded region seeds",
+        "id": "73db02f4",
+        "resultHash": "67754737"
+      }
+    ],
+    "resultHash": "67754737"
+  },
+  "integrity": {
+    "seams": [],
+    "morphologyRegenerated": false,
+    "transitionLog": [
+      {
+        "chunkId": "c_-3_0",
+        "status": "transition",
+        "primary": "manhattanGrid",
+        "secondary": "veniceWaterNetwork",
+        "parentSide": "minX",
+        "rules": {
+          "keep-base": 147
+        },
+        "ms": 3752
+      },
+      {
+        "chunkId": "c_-3_1",
+        "status": "transition",
+        "primary": "manhattanGrid",
+        "secondary": "veniceWaterNetwork",
+        "parentSide": "minZ",
+        "rules": {
+          "keep-base": 47,
+          "adopt-canal": 1,
+          "adopt-street": 51,
+          "junction-dissolved": 43,
+          "negotiated-junction": 6,
+          "refuse-shallow-crossing": 2,
+          "refuse-stitch": 22,
+          "stitch-connector": 1,
+          "yield-base": 107,
+          "keep-access-spine": 1
+        },
+        "ms": 2781
+      }
+    ]
+  },
+  "transitionalBlocks": {
+    "count": 15,
+    "of": 49,
+    "examples": [
+      {
+        "id": "B0taufhc1qpaucn",
+        "centre": {
+          "x": -2826,
+          "z": 1176.1
+        },
+        "area": 287292,
+        "venice": 0.904,
+        "parcels": 301,
+        "parcelAreaP50": 169,
+        "buildings": 254
+      },
+      {
+        "id": "B1y6xspt196wmae",
+        "centre": {
+          "x": -3311.2,
+          "z": 1050.8
+        },
+        "area": 271236,
+        "venice": 0.932,
+        "parcels": 169,
+        "parcelAreaP50": 175.1,
+        "buildings": 143
+      },
+      {
+        "id": "B0t9djiq1va7w4f",
+        "centre": {
+          "x": -3298.5,
+          "z": 891.9
+        },
+        "area": 77151,
+        "venice": 0.901,
+        "parcels": 152,
+        "parcelAreaP50": 184,
+        "buildings": 128
+      },
+      {
+        "id": "B1epy5ki127qpt3",
+        "centre": {
+          "x": -2786.6,
+          "z": 903.8
+        },
+        "area": 68680,
+        "venice": 0.91,
+        "parcels": 120,
+        "parcelAreaP50": 184.1,
+        "buildings": 107
+      },
+      {
+        "id": "B0rdziyt1kznh2c",
+        "centre": {
+          "x": -3017.4,
+          "z": 700.4
+        },
+        "area": 8166,
+        "venice": 0.721,
+        "parcels": 29,
+        "parcelAreaP50": 191.3,
+        "buildings": 23
+      },
+      {
+        "id": "B0wv923z15jj642",
+        "centre": {
+          "x": -3028.7,
+          "z": 599.7
+        },
+        "area": 4357,
+        "venice": 0.663,
+        "parcels": 23,
+        "parcelAreaP50": 157.9,
+        "buildings": 20
+      },
+      {
+        "id": "B06adfk51eaadn4",
+        "centre": {
+          "x": -3017.4,
+          "z": 637.8
+        },
+        "area": 3323,
+        "venice": 0.686,
+        "parcels": 22,
+        "parcelAreaP50": 122.7,
+        "buildings": 18
+      },
+      {
+        "id": "B0kubd1v1ip6t1u",
+        "centre": {
+          "x": -3000.4,
+          "z": 553
+        },
+        "area": 6935,
+        "venice": 0.636,
+        "parcels": 19,
+        "parcelAreaP50": 213,
+        "buildings": 16
+      }
+    ]
+  },
+  "comparisonMs": 4303,
+  "fieldContinuity": [
+    {
+      "x": -3500,
+      "north": 0.5916,
+      "south": 0.5929,
+      "geometric": [
+        0.5916,
+        0.5929
+      ],
+      "wet": [
+        0,
+        0
+      ]
+    },
+    {
+      "x": -3415,
+      "north": 0.5946,
+      "south": 0.5959,
+      "geometric": [
+        0.5946,
+        0.5959
+      ],
+      "wet": [
+        0,
+        0
+      ]
+    },
+    {
+      "x": -3330,
+      "north": 0.5977,
+      "south": 0.599,
+      "geometric": [
+        0.5977,
+        0.599
+      ],
+      "wet": [
+        0,
+        0
+      ]
+    },
+    {
+      "x": -3245,
+      "north": 0.6007,
+      "south": 0.602,
+      "geometric": [
+        0.6007,
+        0.602
+      ],
+      "wet": [
+        0,
+        0
+      ]
+    },
+    {
+      "x": -3160,
+      "north": 0.6038,
+      "south": 0.6051,
+      "geometric": [
+        0.6038,
+        0.6051
+      ],
+      "wet": [
+        0,
+        0
+      ]
+    },
+    {
+      "x": -3075,
+      "north": 0.6068,
+      "south": 0.6081,
+      "geometric": [
+        0.6068,
+        0.6081
+      ],
+      "wet": [
+        0,
+        0
+      ]
+    },
+    {
+      "x": -2990,
+      "north": 0.6098,
+      "south": 0.6111,
+      "geometric": [
+        0.6098,
+        0.6111
+      ],
+      "wet": [
+        0,
+        0
+      ]
+    },
+    {
+      "x": -2905,
+      "north": 0.6128,
+      "south": 0.6141,
+      "geometric": [
+        0.6128,
+        0.6141
+      ],
+      "wet": [
+        0,
+        0
+      ]
+    },
+    {
+      "x": -2820,
+      "north": 0.6158,
+      "south": 0.6171,
+      "geometric": [
+        0.6158,
+        0.6171
+      ],
+      "wet": [
+        0,
+        0
+      ]
+    },
+    {
+      "x": -2735,
+      "north": 0.6188,
+      "south": 0.6201,
+      "geometric": [
+        0.6188,
+        0.6201
+      ],
+      "wet": [
+        0,
+        0
+      ]
+    },
+    {
+      "x": -2650,
+      "north": 0.6218,
+      "south": 0.6231,
+      "geometric": [
+        0.6218,
+        0.6231
+      ],
+      "wet": [
+        0,
+        0
+      ]
+    }
+  ],
+  "veniceEndpoint": {
+    "region": "c_-4_1",
+    "terrain": {
+      "waterFraction": 0.031,
+      "buildableFraction": 0.969,
+      "waterfrontBuildable": 0.0618
+    },
+    "network": {
+      "edges": 61,
+      "canals": 3,
+      "roadKm": 5.96,
+      "byClass": {
+        "canal/canal": 3,
+        "road/primary": 31,
+        "road/lane": 16,
+        "road/secondary": 6,
+        "bridgeCandidate/bridge": 5
+      }
+    },
+    "blocks": {
+      "n": 31,
+      "areaP50": 210.4,
+      "areaMax": 735803,
+      "parcelledShareP50": 0,
+      "parcelledShareOfAllBlockArea": 0.124
+    },
+    "parcels": {
+      "n": 730,
+      "status": {
+        "buildable": 730
+      },
+      "built": 602,
+      "canalFrontage": 1,
+      "areaP50": 148.6
+    },
+    "buildings": {
+      "n": 602,
+      "heightP50": 9.9,
+      "coverageOfParcels": 0.515,
+      "coverageOfRegion": 0.0599
+    }
+  }
+}

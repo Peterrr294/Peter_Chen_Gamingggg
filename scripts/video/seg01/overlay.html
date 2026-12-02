@@ -1,0 +1,171 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>SEG01 overlay</title>
+<style>html,body{margin:0;background:transparent}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+// Deterministic overlay for SEG01 - GENESIS (132 BPM). draw(t) paints the frame at global time t (s) on a transparent canvas.
+// Every picture under it is live REBOOT-01 capture. The overlay adds only gallery-glass captions (the caption system shared
+// with Parts 02 and 03), the God's-eye arrangement of real top-down island renders over the ocean grid, and the B&W title card.
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+const W = 1920, H = 1080, PAPER = '#f6f4ee', INK = '#1a1d1f', PINE = '#41583c', MUTED = '#6b6f68';
+let TL = null, META = null, BEAT = 60 / 132, SEA = [92, 140, 162], ISL = [];
+const shotT = id => TL.shots.find(s => s.id === id);
+// islands: [{ id, label, names, seed, url, poly, center, pxPerM, at: [x, z] metres in archipelago space }]
+window.setData = async (tl, meta, islands) => {
+  TL = tl; META = meta; BEAT = 60 / tl.bpm; ISL = [];
+  const seaS = [0, 0, 0]; let seaN = 0;
+  for (const isl of islands) {
+    const im = new Image(); im.src = isl.url; await im.decode();
+    const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d');
+    x.drawImage(im, 0, 0);
+    // sea colour: pixels just outside the coast polygon (112 % of the coast radius from the island centre)
+    const d = x.getImageData(0, 0, c.width, c.height).data;
+    for (let i = 0; i < isl.poly.length; i += 6) {
+      const [px, py] = isl.poly[i], q = [Math.round(isl.center[0] + (px - isl.center[0]) * 1.12), Math.round(isl.center[1] + (py - isl.center[1]) * 1.12)];
+      if (q[0] < 0 || q[1] < 0 || q[0] >= c.width || q[1] >= c.height) continue;
+      const k = (q[1] * c.width + q[0]) * 4; seaS[0] += d[k]; seaS[1] += d[k + 1]; seaS[2] += d[k + 2]; seaN++;
+    }
+    // feathered cut-out along the real coastline
+    const m = document.createElement('canvas'); m.width = c.width; m.height = c.height; const mx = m.getContext('2d');
+    mx.filter = 'blur(5px)'; mx.fillStyle = '#fff'; mx.beginPath(); isl.poly.forEach(([px, py], i) => i ? mx.lineTo(px, py) : mx.moveTo(px, py)); mx.closePath(); mx.fill();
+    x.globalCompositeOperation = 'destination-in'; x.drawImage(m, 0, 0);
+    ISL.push({ ...isl, img: c });
+  }
+  if (seaN) SEA = seaS.map(v => v / seaN);
+  return { islands: ISL.length, SEA: SEA.map(Math.round) };
+};
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = x => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const eout = x => 1 - Math.pow(1 - clamp(x), 3);
+function font(w, s, fam) { g.font = `${w} ${s}px ${fam}`; }
+const SERIF = 'Georgia, serif', SANS = '"Segoe UI", system-ui, sans-serif', MONO = 'Consolas, ui-monospace, monospace';
+const rgb = (c, a = 1) => `rgba(${c.map(Math.round).join(',')},${a})`;
+const mixc = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
+function text(s, x, y, { f = `400 16px ${SANS}`, c = INK, a = 1, align = 'left', base = 'alphabetic', track = 0, shadow = null } = {}) {
+  g.save(); g.globalAlpha *= a; g.font = f; g.fillStyle = c; g.textAlign = align; g.textBaseline = base;
+  if ('letterSpacing' in g) g.letterSpacing = `${track}px`;
+  if (shadow) { g.shadowColor = shadow; g.shadowBlur = 18; }
+  g.fillText(s, x, y); g.restore();
+}
+function rrect(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function shotAt(t) { return TL.shots.find(s => t >= s.start - 1e-6 && t < s.start + s.dur - 1e-6) ?? TL.shots.at(-1); }
+
+// ---------- gallery glass: the shared caption system of all three parts ----------
+// Ink glass panel, 1 px hairline, compact tracked eyebrow with a short rule, Georgia title, one Segoe UI line.
+// Panels sit on a 72 px margin; on interface shots they clear the app's card column (x = 372). Fade 0.45 s in
+// (ease-out, 10 px rise) and 0.35 s out.
+const GLASS = 'rgba(16,18,19,0.68)', HAIR = 'rgba(246,244,238,0.20)', SAGE = '#b9c8b2', SOFT = 'rgba(246,244,238,0.74)';
+const fEY = `600 12px ${SANS}`, fTI = `400 30px ${SERIF}`, fDE = `400 16px ${SANS}`;
+const tw = (s, f, track = 0) => { g.save(); g.font = f; if ('letterSpacing' in g) g.letterSpacing = `${track}px`; const w = g.measureText(s).width; g.restore(); return w; };
+function glass(x, y, w, h, a) {
+  if (a <= 0) return; g.save(); g.globalAlpha = a; rrect(x, y, w, h, 2);
+  g.fillStyle = GLASS; g.fill(); g.strokeStyle = HAIR; g.lineWidth = 1; g.stroke(); g.restore();
+}
+function eyebrow(s, x, y, a, c = SAGE) {
+  g.save(); g.globalAlpha = a; g.fillStyle = c; g.fillRect(x, y - 4.5, 18, 1); g.restore();
+  text(s.toUpperCase(), x + 30, y, { f: fEY, c, a, track: 3 });
+}
+const fadeIO = (t, a, b, fi = 0.45, fo = 0.35) => eout((t - a) / fi) * clamp((b - t) / fo);
+// lower-left card: { k: eyebrow, t: title, s: description }; bottom edge 72 px above the frame edge
+function card(t, a0, a1, cap, { x = 72, top = false } = {}) {
+  const a = fadeIO(t, a0, a1); if (a <= 0) return;
+  const w = Math.max(tw(cap.t, fTI), cap.s ? tw(cap.s, fDE) : 0, tw(cap.k.toUpperCase(), fEY, 3) + 30) + 56;
+  const h = cap.s ? 132 : 102, y = (top ? 72 : H - 72 - h) + (1 - eout((t - a0) / 0.45)) * 10;
+  glass(x, y, w, h, a);
+  eyebrow(cap.k, x + 28, y + 36, a);
+  text(cap.t, x + 28, y + 76, { f: fTI, c: PAPER, a });
+  if (cap.s) text(cap.s, x + 28, y + 108, { f: fDE, c: SOFT, a });
+}
+const CAPS = {
+  's01-coords': { x: 72, k: 'Part 01 · Genesis', t: 'Before any city, a seeded world', s: 'REBOOT-01 · World Seed 6202 · terrain, river and coastline only' },
+  's02-grid': { x: 372, k: 'Live · REBOOT-01 · World View', t: 'An unknown island on an 18 × 18 world grid', s: '256 m cells · 4608 m world · nothing founded yet' },
+  's08-island': { x: 72, k: 'Live · Convert All to City (DNA)', t: 'Five city DNAs fill one 4608 m island', s: 'Every block grows from the DNA of its nearest origins; nothing is hand-placed' },
+};
+const MONTAGE = { 's03a-man-card': ['manhattan', 'City card · plan to 3D chunk'], 's03b-man-grow': ['manhattan', 'Founded · growth waves'], 's04-venice': ['venice', 'City card · plan to 3D chunk'], 's05-kyoto': ['kyoto', 'City card · 3D chunk'], 's06-paris': ['paris', 'City card · 3D chunk'], 's07-santorini': ['santorini', 'City card · 3D chunk'] };
+const ORDER = ['manhattan', 'venice', 'kyoto', 'paris', 'santorini'];
+
+// ---------- DNA montage (07.3-14.5): one glass card held across the beat-synced cuts; the city changes per cut ----------
+function dnaChip(t, s) {
+  const m0 = shotT('s03a-man-card').start, m1 = shotT('s08-island').start;
+  const a = fadeIO(t, m0, m1, 0.3, 0.2); if (a <= 0) return;
+  const [key, kicker] = MONTAGE[s.id], d = TL.dna[key], idx = ORDER.indexOf(key);
+  const fresh = s.id === 's03b-man-grow' ? 1 : eout((t - s.start) / 0.22);
+  const x = 372, w = 600, h = 180, y = H - 72 - h;
+  glass(x, y, w, h, a);
+  eyebrow(`City DNA ${String(idx + 1).padStart(2, '0')} / 05 · ${d.category}`, x + 28, y + 36, a);
+  text(kicker.toUpperCase(), x + w - 28, y + 36, { f: `600 11px ${SANS}`, c: SOFT, a: a * 0.8, track: 2, align: 'right' });
+  text(d.name, x + 28 + (1 - fresh) * 14, y + 86, { f: `400 40px ${SERIF}`, c: PAPER, a: a * fresh });
+  text(d.traits.join('  ·  '), x + 28, y + 118, { f: `400 15px ${SANS}`, c: SOFT, a: a * fresh });
+  // five hairline ticks: the montage position
+  ORDER.forEach((kk, i) => {
+    g.save(); g.globalAlpha = a * (i <= idx ? 0.95 : 0.3); g.fillStyle = PAPER; g.fillRect(x + 28 + i * 109, y + h - 32, 101, i === idx ? 2 : 1); g.restore();
+    text(TL.dna[kk].name.toUpperCase(), x + 28 + i * 109, y + h - 13, { f: `600 10px ${SANS}`, c: i === idx ? PAPER : SOFT, a: a * (i === idx ? 1 : 0.5), track: 1.5 });
+  });
+}
+
+// ---------- island legend (top-right glass) + live block count ----------
+function islandLegend(t, s) {
+  const a = fadeIO(t, s.start + 0.25, s.start + s.dur); if (a <= 0) return;
+  const origins = META?.origins ?? ORDER.map(d => ({ dna: d })), w = 320, h = 84 + origins.length * 32 + 40, x = W - 72 - w, y = 72;
+  glass(x, y, w, h, a);
+  eyebrow('Origins on this island', x + 28, y + 36, a);
+  origins.forEach((o, i) => {
+    const d = TL.dna[o.dna] ?? { name: o.dna, color: INK, category: '' }, yy = y + 78 + i * 32, ia = a * clamp((t - s.start - 0.4 - i * BEAT / 2) / 0.25);
+    g.save(); g.globalAlpha = ia; g.fillStyle = d.color; g.beginPath(); g.arc(x + 34, yy - 6, 5, 0, Math.PI * 2); g.fill(); g.strokeStyle = 'rgba(246,244,238,0.7)'; g.lineWidth = 1; g.stroke(); g.restore();
+    text(d.name, x + 50, yy, { f: `400 19px ${SERIF}`, c: PAPER, a: ia });
+    text(d.category, x + w - 28, yy, { f: `600 10px ${SANS}`, c: SOFT, a: ia, align: 'right', track: 2 });
+  });
+  // block count follows the recorded fill samples (wall time mapped uniformly onto the shot, same as the clip retime)
+  const sm = META?.island?.samples; let n = 0;
+  if (sm?.length) { const u = clamp((t - s.start) / s.dur) * sm.at(-1).ms; for (let i = 1; i < sm.length; i++) if (u <= sm[i].ms) { const k = (u - sm[i - 1].ms) / Math.max(1, sm[i].ms - sm[i - 1].ms); n = Math.round(sm[i - 1].b + (sm[i].b - sm[i - 1].b) * k); break; } if (u >= sm.at(-1).ms) n = sm.at(-1).b; }
+  g.save(); g.globalAlpha = a; g.fillStyle = HAIR; g.fillRect(x + 28, y + h - 50, w - 56, 1); g.restore();
+  text('BLOCKS', x + 28, y + h - 22, { f: fEY, c: SAGE, a, track: 3 });
+  text(String(n).padStart(4, '0'), x + w - 28, y + h - 21, { f: `400 18px ${MONO}`, c: PAPER, a, align: 'right', track: 1 });
+}
+
+// ---------- 21.8-27.3 God's-eye archipelago (real top-down renders composited over the ocean grid) ----------
+function godseye(t) {
+  const s = shotT('s09-godseye'); if (t < s.start || t >= s.start + s.dur) return; const u = t - s.start;
+  const k = ease(u / 4.3), mpp = Math.exp(Math.log(5.6) + (Math.log(14.5) - Math.log(5.6)) * k) * (1 + 0.012 * u); // metres per px
+  const rot = (-5 + 5 * k) * Math.PI / 180, m0 = ISL.find(i => i.id === 'main')?.at ?? [0, 0], cam = [m0[0] * (1 - k), m0[1] * (1 - k)]; // start on the main island, settle on the archipelago centre
+  g.fillStyle = rgb(SEA); g.fillRect(0, 0, W, H);
+  g.save(); g.translate(W / 2, H / 2); g.rotate(rot); g.scale(1 / mpp, 1 / mpp); g.translate(-cam[0], -cam[1]);
+  // ocean grid: 256 m cells; the island sheet edges (every 18th line, 4608 m) a touch stronger
+  const R = Math.hypot(W, H) * mpp / 2 + 300, OFF = 2304;
+  const x0 = Math.floor((cam[0] - R) / 256), x1 = Math.ceil((cam[0] + R) / 256), z0 = Math.floor((cam[1] - R) / 256), z1 = Math.ceil((cam[1] + R) / 256);
+  for (const [a0, a1, horiz] of [[x0, x1, false], [z0, z1, true]]) for (let i = a0; i <= a1; i++) {
+    const major = (((i * 256 - OFF) % 4608) + 4608) % 4608 === 0;
+    g.strokeStyle = `rgba(30,52,64,${major ? 0.22 : 0.11})`; g.lineWidth = (major ? 1.4 : 0.8) * mpp;
+    g.beginPath(); if (horiz) { g.moveTo(cam[0] - R, i * 256); g.lineTo(cam[0] + R, i * 256); } else { g.moveTo(i * 256, cam[1] - R); g.lineTo(i * 256, cam[1] + R); } g.stroke();
+  }
+  for (const isl of ISL) { const sx = 1 / isl.pxPerM[0], sz = 1 / isl.pxPerM[1]; g.drawImage(isl.img, isl.at[0] - isl.center[0] * sx, isl.at[1] - isl.center[1] * sz, isl.img.width * sx, isl.img.height * sz); }
+  g.restore();
+  // island labels (screen space, upright text) fade in as the view opens
+  const la = clamp((mpp - 9) / 3.5), c = Math.cos(rot), sn = Math.sin(rot);
+  if (la > 0) for (const isl of ISL) {
+    const dx = isl.at[0] - cam[0], dz = isl.at[1] - cam[1] + 3150, px = W / 2 + (dx * c - dz * sn) / mpp, py = H / 2 + (dx * sn + dz * c) / mpp;
+    text(isl.label.toUpperCase(), px, py, { f: `600 12px ${SANS}`, c: PAPER, a: la * 0.95, align: 'center', track: 3, shadow: 'rgba(10,20,26,0.6)' });
+    text(isl.names, px, py + 22, { f: `italic 400 15px ${SERIF}`, c: '#eef1ef', a: la * 0.85, align: 'center', shadow: 'rgba(10,20,26,0.6)' });
+  }
+  card(t, s.start + 0.3, s.start + s.dur, { k: "God's-eye view · the archipelago", t: 'One island is one sample. The archipelago holds many.', s: 'Six real REBOOT-01 top-down renders, one seed per island, arranged on the ocean grid' }, { top: true });
+}
+
+// ---------- 27.3-30.0 pure black-and-white title card ----------
+function title(t) {
+  const s = shotT('s10-title'); if (t < s.start) return; const u = t - s.start;
+  g.fillStyle = '#0a0b0c'; g.fillRect(0, 0, W, H);
+  const a = clamp((u - 0.06) / 0.5), track = 34 - 16 * eout((u - 0.06) / 1.6);
+  text('A CITY OF CITIES', W / 2, H / 2, { f: `600 112px ${SERIF}`, c: '#ffffff', a, align: 'center', base: 'middle', track });
+}
+
+window.draw = t => {
+  g.clearRect(0, 0, W, H);
+  const s = shotAt(t);
+  if (MONTAGE[s.id]) dnaChip(t, s);
+  const c = CAPS[s.id]; if (c) card(t, s.start, s.start + s.dur, c, { x: c.x });
+  if (s.id === 's08-island') islandLegend(t, s);
+  godseye(t);
+  title(t);
+};
+window.frame = t => { window.draw(t); return cv.toDataURL('image/png'); };
+</script></body></html>

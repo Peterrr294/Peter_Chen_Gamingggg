@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A City of Cities, P00b-02a: directional persistence × branching tendency on three seeds — road networks and morphology metrics from real runs." />
+    <title>Parameter Sensitivity</title>
+    <link rel="icon" href="data:," />
+    <style>
+      :root { --paper: #f4f2ec; --surface: #fcfcfb; --ink: #0b0b0b; --ink2: #52514e; --grid: #e1e0d9; --line: #d6d2c8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--paper); color: var(--ink); font: 14px/1.45 "Segoe UI", Arial, sans-serif; }
+      header { padding: 14px 20px 8px; border-bottom: 1px solid var(--line); }
+      header h1 { margin: 0; font-size: 20px; font-weight: 600; }
+      header p { margin: 2px 0 0; color: var(--ink2); }
+      #status { font-variant-numeric: tabular-nums; }
+      main { padding: 14px 20px; display: grid; gap: 18px; }
+      .board { background: var(--surface); border: 1px solid var(--line); padding: 12px 14px; width: max-content; max-width: 100%; overflow-x: auto; }
+      .board h2, .charts h2 { margin: 0 0 4px; font-size: 16px; font-weight: 600; }
+      .board .sub { color: var(--ink2); font-size: 12px; margin: 0 0 8px; }
+      canvas { display: block; }
+      .charts { background: var(--surface); border: 1px solid var(--line); padding: 12px 14px; }
+      .chartgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px; }
+      figure { margin: 0; }
+      figcaption { font-size: 12px; color: var(--ink2); margin-top: 2px; }
+      svg text { font: 11px "Segoe UI", Arial, sans-serif; fill: #52514e; }
+      svg .ttl { font-size: 13px; fill: #0b0b0b; font-weight: 600; }
+      table { border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; margin-top: 10px; }
+      th, td { border-bottom: 1px solid var(--grid); padding: 2px 8px; text-align: right; }
+      th:first-child, td:first-child { text-align: left; }
+      details summary { cursor: pointer; color: var(--ink2); }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Parameter sensitivity of road-front growth</h1>
+      <p>P00b-02a · directional persistence × branching tendency · seeds 6201 / 6202 / 6203 · every run computed on this page · <span id="status">RUNNING</span></p>
+    </header>
+    <main>
+      <section class="board" id="board-6201"></section>
+      <section class="board" id="board-6202"></section>
+      <section class="board" id="board-6203"></section>
+      <section class="charts" id="charts"></section>
+    </main>
+    <script type="module" src="./matrix.js"></script>
+  </body>
+</html>

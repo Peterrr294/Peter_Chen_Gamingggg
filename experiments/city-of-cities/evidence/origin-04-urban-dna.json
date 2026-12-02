@@ -1,0 +1,1807 @@
+{
+  "task": "ORIGIN-02 / 03 / 04 Urban DNA",
+  "testedAt": "2026-11-10T06:25:36.924Z",
+  "node": "v24.20.0",
+  "libraryVersion": "urban-dna-library/1",
+  "configuration": {
+    "origin": "manhattanGrid",
+    "collection": [
+      "fez",
+      "manhattan"
+    ],
+    "rules": {
+      "maxShareChangePerStep": 0.25,
+      "minShare": 0.02
+    },
+    "steps": 20
+  },
+  "checks": [
+    {
+      "name": "H. supported profiles: at least 24 reference entries; only Verified prototypes with an existing engine can grow; Reference Only never does, even when enabled",
+      "pass": true,
+      "detail": "24 entries in 10 of 10 families; growable with everything enabled: chicago, fez, manhattan, venice; Generator Supported (not grown): lisbon, amsterdam; Reference Only: 18"
+    },
+    {
+      "name": "D. controlled mutation: a sustained better-suited prototype gains share step by step (bounded), then becomes dominant through a supported transition; an invalid prototype (Venice without water) never enters",
+      "pass": true,
+      "detail": "1: adaptation {\"fez\":0.1928,\"manhattan\":0.8072} · 2: adaptation {\"fez\":0.3374,\"manhattan\":0.6626} · 3: adaptation {\"fez\":0.4458,\"manhattan\":0.5542} · 4: mutation {\"fez\":0.5271,\"manhattan\":0.4729} · 5: continuation {\"fez\":0.5271,\"manhattan\":0.4729} · 6: continuation {\"fez\":0.5271,\"manhattan\":0.4729} · 7: continuation {\"fez\":0.5271,\"manhattan\":0.4729} · 8: continuation {\"fez\":0.5271,\"manhattan\":0.4729}"
+    },
+    {
+      "name": "D. controlled reverse transition: organic -> grid has no generator that continues the roads; it is recorded as Unsupported Transition and the parent strategy is kept",
+      "pass": true,
+      "detail": "adaptation fez {\"fez\":0.4132,\"manhattan\":0.5868} Unsupported Transition organic>grid: no generator continues these roads; parent strategy kept · adaptation fez {\"fez\":0.4504,\"manhattan\":0.5496} Unsupported Transition organic>grid: no generator continues these roads; parent strategy kept"
+    },
+    {
+      "name": "E. boundary / order independence: the same committed neighbours read in another order give the same Local DNA (stable spatial order, no array-order dependence)",
+      "pass": true,
+      "detail": "{\"fez\":0.2576,\"manhattan\":0.7424}"
+    },
+    {
+      "name": "A. seed 6202: the world starts from the selected origin city as one stable city instance",
+      "pass": true,
+      "detail": "city:manhattan:6202:-4_0; every region carries it"
+    },
+    {
+      "name": "I. seed 6202: real origin-driven growth to step 20 (or a recorded stall)",
+      "pass": true,
+      "detail": "21 regions, 135.6 s; outcomes {\"origin\":1,\"continuation\":14,\"adaptation\":6,\"mutation\":0}"
+    },
+    {
+      "name": "B. seed 6202: inheritance: every continuation region keeps exactly the weights it inherited from its committed neighbours",
+      "pass": true,
+      "detail": "14 continuation regions"
+    },
+    {
+      "name": "C. seed 6202: environmental adaptation changes real geometry: regions with a Fez share >= 0.2 have smaller lots and lower buildings than pure Manhattan regions (same grid strategy)",
+      "pass": true,
+      "detail": "pure Manhattan 11: frontage 14 m, height 37.8 m; Fez share >= 0.2 6 (c_-1_0 0.2231, c_-5_-2 0.2744, c_-6_-2 0.3471, c_-7_-2 0.3471, c_-7_-1 0.392, c_-7_0 0.392): frontage 13 m, height 26.3 m"
+    },
+    {
+      "name": "F. seed 6202: no false geometry blend: no region mixes grid lines and organic lanes; each region's roads come from one existing strategy",
+      "pass": true,
+      "detail": "21 regions; strategies used: grid"
+    },
+    {
+      "name": "G. seed 6202: stable history: committed regions keep their geometry signatures and Local DNA to the last step",
+      "pass": true,
+      "detail": "21 states"
+    },
+    {
+      "name": "J. seed 6202: visual boundary: no rectangular coverage drop at inner edges, and where the DNA differs the building height steps less at the edge than inside (traits run from the parent's at the shared edge)",
+      "pass": false,
+      "detail": "23 inner edges, coverage drops 0; DNA-different edges 2: c_-5_-1|c_-4_-1 height step at edge 6.0 m vs inside 2.2 m; c_-2_1|c_-1_1 height step at edge 3.1 m vs inside 1.3 m"
+    },
+    {
+      "name": "D. controlled geometry transition (Controlled Test, never committed): a forced Fez-dominant region next to the Manhattan grid generates organic lanes that join the grid road ends, with Fez-scale lots and heights",
+      "pass": true,
+      "detail": "{\"candidate\":\"road:manhattanGrid:-8:-1\",\"parent\":\"c_-7_-1\",\"naturalLocalDNA\":{\"fez\":0.4943,\"manhattan\":0.5057},\"forced\":{\"fez\":0.6,\"manhattan\":0.4},\"parentJoins\":1,\"sources\":[\"least-cost path\"],\"roadKm\":7.19,\"frontageM\":11,\"heightMeanM\":14.8,\"buildings\":448,\"integrity\":\"connected\",\"integrityReason\":null}"
+    },
+    {
+      "name": "I. seed 6202: determinism: same seed, origin, library version and steps give the same growth, Local DNA and geometry",
+      "pass": true,
+      "detail": "131.9 s"
+    },
+    {
+      "name": "ORIGIN-03 E. the 24-entry library with only Manhattan enabled reproduces the ORIGIN-01 world exactly (5 steps, every signature)",
+      "pass": true,
+      "detail": "6 regions compared"
+    },
+    {
+      "name": "I. seed 6201: real origin-driven growth to step 20 (or a recorded stall)",
+      "pass": false,
+      "detail": "stalled at step 6: every eligible road candidate failed validation"
+    },
+    {
+      "name": "B. seed 6201: inheritance: every continuation region keeps exactly the weights it inherited from its committed neighbours",
+      "pass": true,
+      "detail": "3 continuation regions"
+    },
+    {
+      "name": "F. seed 6201: no false geometry blend: no region mixes grid lines and organic lanes; each region's roads come from one existing strategy",
+      "pass": true,
+      "detail": "6 regions; strategies used: grid"
+    },
+    {
+      "name": "G. seed 6201: stable history: committed regions keep their geometry signatures and Local DNA to the last step",
+      "pass": true,
+      "detail": "6 states"
+    },
+    {
+      "name": "I. seed 6203: real origin-driven growth to step 20 (or a recorded stall)",
+      "pass": true,
+      "detail": "21 regions, 110.6 s; outcomes {\"origin\":1,\"continuation\":15,\"adaptation\":5,\"mutation\":0}"
+    },
+    {
+      "name": "B. seed 6203: inheritance: every continuation region keeps exactly the weights it inherited from its committed neighbours",
+      "pass": true,
+      "detail": "15 continuation regions"
+    },
+    {
+      "name": "F. seed 6203: no false geometry blend: no region mixes grid lines and organic lanes; each region's roads come from one existing strategy",
+      "pass": true,
+      "detail": "21 regions; strategies used: grid"
+    },
+    {
+      "name": "G. seed 6203: stable history: committed regions keep their geometry signatures and Local DNA to the last step",
+      "pass": true,
+      "detail": "21 states"
+    },
+    {
+      "name": "ORIGIN-03 A / B. one prototype gives a different, traceable city instance per seed; the same seed gives the same instance",
+      "pass": true,
+      "detail": "city:manhattan:6202:-4_0, city:manhattan:6201:-3_-2, city:manhattan:6203:4_4"
+    },
+    {
+      "name": "browser: steps 0, 5, 10, 20 by real clicks equal Node (regions, Local DNA, terrain, blocks, parcels, buildings, ramps; network signature: known axisDeg rounding)",
+      "pass": true,
+      "detail": "0: 1, 5: 6, 10: 11, 20: 21"
+    },
+    {
+      "name": "browser: clicking a generated region shows its Urban DNA (prototype, instance, shares, parent, explanation)",
+      "pass": true,
+      "detail": "Urban DNA: manhattan (adaptation) · instance city:manhattan:6202:-4_0 · shares fez 0.392 / manhattan 0.608 · parent c_-7_-2 · environment favours fez over manhattan here (base 0.8188 vs 0.7971); shares moved by at most 0"
+    },
+    {
+      "name": "no browser errors",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "seeds": {
+    "6201": {
+      "stall": {
+        "step": 6,
+        "reason": "every eligible road candidate failed validation"
+      },
+      "runtimeS": 40.9,
+      "instance": "city:manhattan:6201:-3_-2",
+      "steps": 5,
+      "regions": [
+        {
+          "chunkId": "c_-3_-2",
+          "step": 0,
+          "outcome": "origin",
+          "dominant": "manhattan",
+          "weights": {
+            "manhattan": 1
+          },
+          "parent": null,
+          "transition": null,
+          "explanation": null,
+          "frontageM": 14,
+          "heightMeanM": 63.8,
+          "buildings": 1304,
+          "sources": [
+            "grid-line",
+            "grid-line (truncated)",
+            "grid-line over water"
+          ],
+          "waterShare": 0.16
+        },
+        {
+          "chunkId": "c_-2_-2",
+          "step": 1,
+          "outcome": "continuation",
+          "dominant": "manhattan",
+          "weights": {
+            "manhattan": 1
+          },
+          "parent": "c_-3_-2",
+          "transition": null,
+          "explanation": "inherited from c_-3_-2; no enabled prototype suits this cell better than manhattan",
+          "frontageM": 14,
+          "heightMeanM": 41.8,
+          "buildings": 1155,
+          "sources": [
+            "grid-line",
+            "grid-line (truncated)"
+          ],
+          "waterShare": 0.02
+        },
+        {
+          "chunkId": "c_-4_-2",
+          "step": 2,
+          "outcome": "continuation",
+          "dominant": "manhattan",
+          "weights": {
+            "manhattan": 1
+          },
+          "parent": "c_-3_-2",
+          "transition": null,
+          "explanation": "inherited from c_-3_-2; no enabled prototype suits this cell better than manhattan",
+          "frontageM": 14,
+          "heightMeanM": 36.5,
+          "buildings": 823,
+          "sources": [
+            "grid-line",
+            "grid-line (truncated)"
+          ],
+          "waterShare": 0.47
+        },
+        {
+          "chunkId": "c_-2_-1",
+          "step": 3,
+          "outcome": "adaptation",
+          "dominant": "manhattan",
+          "weights": {
+            "fez": 0.1717,
+            "manhattan": 0.8283
+          },
+          "parent": "c_-2_-2",
+          "transition": null,
+          "explanation": "environment favours fez over manhattan here (base 0.8412 vs 0.6913); shares moved by at most 0.25",
+          "frontageM": 13,
+          "heightMeanM": 32.1,
+          "buildings": 1310,
+          "sources": [
+            "grid-line",
+            "grid-line (truncated)"
+          ],
+          "waterShare": 0.09
+        },
+        {
+          "chunkId": "c_-3_-3",
+          "step": 4,
+          "outcome": "adaptation",
+          "dominant": "manhattan",
+          "weights": {
+            "fez": 0.1943,
+            "manhattan": 0.8057
+          },
+          "parent": "c_-3_-2",
+          "transition": null,
+          "explanation": "environment favours fez over manhattan here (base 0.918 vs 0.6718); shares moved by at most 0.25",
+          "frontageM": 13,
+          "heightMeanM": 32.4,
+          "buildings": 898,
+          "sources": [
+            "grid-line",
+            "grid-line (truncated)"
+          ],
+          "waterShare": 0.03
+        },
+        {
+          "chunkId": "c_-3_-1",
+          "step": 5,
+          "outcome": "continuation",
+          "dominant": "manhattan",
+          "weights": {
+            "fez": 0.0858,
+            "manhattan": 0.9142
+          },
+          "parent": "c_-2_-1",
+          "transition": null,
+          "explanation": "inherited from c_-2_-1, c_-3_-2; no enabled prototype suits this cell better than manhattan",
+          "frontageM": 13,
+          "heightMeanM": 33.8,
+          "buildings": 1427,
+          "sources": [
+            "grid-line",
+            "grid-line (truncated)"
+          ],
+          "waterShare": 0.09
+        }
+      ],
+      "outcomes": {
+        "origin": 1,
+        "continuation": 3,
+        "adaptation": 2,
+        "mutation": 0
+      }
+    },
+    "6202": {
+      "stall": null,
+      "runtimeS": 135.6,
+      "instance": "city:manhattan:6202:-4_0",
+      "steps": 20,
+      "regions": [
+        {
+          "chunkId": "c_-4_0",
+          "step": 0,
+          "outcome": "origin",
+          "dominant": "manhattan",
+          "weights": {
+            "manhattan": 1
+          },
+          "parent": null,
+          "transition": null,
+          "explanation": null,
+          "frontageM": 14,
+          "heightMeanM": 63.3,
+          "buildings": 1318,
+          "sources": [
+            "grid-line",
+            "grid-line (truncated)",
+            "mountain connector"
+          ],
+          "waterShare": 0.02
+        },
+        {
+          "chunkId": "c_-4_1",
+          "step": 1,
+          "outcome": "continuation",
+          "dominant": "manhattan",
+          "weights": {
+            "manhattan": 1
+          },
+          "parent": "c_-4_0",
+          "transition": null,
+          "explanation": "inherited from c_-4_0; no enabled prototype suits this cell better than manhattan",
+          "frontageM": 14,
+          "heightMeanM": 38.5,
+          "buildings": 1534,
+          "sources": [
+            "grid-line",
+            "grid-line (truncated)",
+            "grid-line over water"
+          ],
+          "waterShare": 0.03
+        },
+        {
+          "chunkId": "c_-3_0",
+          "step": 2,
+          "outcome": "continuation",
+          "dominant": "manhattan",
+          "weights": {
+            "manhattan": 1
+          },
+          "parent": "c_-4_0",
+          "transition": null,
+          "explanation": "inherited from c_-4_0; no enabled prototype suits this cell better than manhattan",
+          "frontageM": 14,
+          "heightMeanM": 38.9,
+          "buildings": 1656,
+          "sources": [
+            "grid-line",
+            "grid-line (truncated)"
+          ],
+          "waterShare": 0.01
+        },
+        {
+          "chunkId": "c_-4_2",
+          "step": 3,
+          "outcome": "continuation",
+          "dominant": "manhattan",
+          "weights": {
+            "manhattan": 1
+          },
+          "parent": "c_-4_1",
+          "transition": null,
+          "explanation": "inherited from c_-4_1; no enabled prototype suits this cell better than manhattan",
+          "frontageM": 14,
+          "heightMeanM": 37.4,
+          "buildings": 1528,
+          "sources": [
+            "grid-line",
+            "grid-line (truncated)"
+          ],
+          "waterShare": 0
+        },
+        {
+          "chunkId": "c_-3_1",
+          "step": 4,
+          "outcome": "continuation",
+          "dominant": "manhattan",
+          "weights": {
+            "manhattan": 1
+          },
+          "parent": "c_-3_0",
+          "transition": null,
+          "explanation": "inherited from c_-3_0, c_-4_1; no enabled prototype suits this cell better than manhattan",
+          "frontageM": 14,
+          "heightMeanM": 37.6,
+          "buildings": 1630,
+          "sources": [
+            "grid-line",
+            "grid-line (truncated)"
+          ],
+          "waterShare": 0.03
+        },
+        {
+          "chunkId": "c_-4_-1",
+          "step": 5,
+          "outcome": "continuation",
+          "dominant": "manhattan",
+          "weights": {
+            "manhattan": 1
+          },
+          "parent": "c_-4_0",
+          "transition": null,
+          "explanation": "inherited from c_-4_0; no enabled prototype suits this cell better than manhattan",
+          "frontageM": 14,
+          "heightMeanM": 37.6,
+          "buildings": 1345,
+          "sources": [
+            "grid-line",
+            "grid-line (truncated)"
+          ],
+          "waterShare": 0.03
+        },
+        {
+          "chunkId": "c_-5_-1",
+          "step": 6,
+          "outcome": "adaptation",
+          "dominant": "manhattan",
+          "weights": {
+            "fez": 0.1827,
+            "manhattan": 0.8173
+          },
+          "parent": "c_-4_-1",
+          "transition": null,
+          "explanation": "environment favours fez over manhattan here (base 0.8171 vs 0.6365); shares moved by at most 0.25",
+          "frontageM": 14,
+          "heightMeanM": 29.6,
+          "buildings": 208,
+          "sources": [
+            "grid-line",
+            "grid-line (truncated)",
+            "mountain connector"
+          ],
+          "waterShare": 0.02
+        },
+        {
+          "chunkId": "c_-5_1",
+          "step": 7,
+          "outcome": "continuation",
+          "dominant": "manhattan",
+          "weights": {
+            "manhattan": 1
+          },
+          "parent": "c_-4_1",
+          "transition": null,
+          "explanation": "inherited from c_-4_1; no enabled prototype suits this cell better than manhattan",
+          "frontageM": 14,
+          "heightMeanM": 36.4,
+          "buildings": 1402,
+          "sources": [
+            "grid-line",
+            "grid-line (truncated)"
+          ],
+          "waterShare": 0.06
+        },
+        {
+          "chunkId": "c_-4_3",
+          "step": 8,
+          "outcome": "continuation",
+          "dominant": "manhattan",
+          "weights": {
+            "manhattan": 1
+          },
+          "parent": "c_-4_2",
+          "transition": null,
+          "explanation": "inherited from c_-4_2; no enabled prototype suits this cell better than manhattan",
+          "frontageM": 14,
+          "heightMeanM": 38,
+          "buildings": 1700,
+          "sources": [
+            "grid-line",
+            "grid-line (truncated)"
+          ],
+          "waterShare": 0
+        },
+        {
+          "chunkId": "c_-2_1",
+          "step": 9,
+          "outcome": "continuation",
+          "dominant": "manhattan",
+          "weights": {
+            "manhattan": 1
+          },
+          "parent": "c_-3_1",
+          "transition": null,
+          "explanation": "inherited from c_-3_1; no enabled prototype suits this cell better than manhattan",
+          "frontageM": 14,
+          "heightMeanM": 37.9,
+          "buildings": 1660,
+          "sources": [
+            "grid-line",
+            "grid-line (truncated)"
+          ],
+          "waterShare": 0.01
+        },
+        {
+          "chunkId": "c_-3_2",
+          "step": 10,
+          "outcome": "continuation",
+          "dominant": "manhattan",
+          "weights": {
+            "manhattan": 1
+          },
+          "parent": "c_-3_1",
+          "transition": null,
+          "explanation": "inherited from c_-3_1, c_-4_2; no enabled prototype suits this cell better than manhattan",
+          "frontageM": 14,
+          "heightMeanM": 37.8,
+          "buildings": 1624,
+          "sources": [
+            "grid-line",
+            "grid-line (truncated)"
+          ],
+          "waterShare": 0
+        },
+        {
+          "chunkId": "c_-1_1",
+          "step": 11,
+          "outcome": "adaptation",
+          "dominant": "manhattan",
+          "weights": {
+            "fez": 0.1288,
+            "manhattan": 0.8712
+          },
+          "parent": "c_-2_1",
+          "transition": null,
+          "explanation": "environment favours fez over manhattan here (base 0.8147 vs 0.8024); shares moved by at most 0.25",
+          "frontageM": 14,
+          "heightMeanM": 34.8,
+          "buildings": 1744,
+          "sources": [
+            "grid-line"
+          ],
+          "waterShare": 0
+        },
+        {
+          "chunkId": "c_0_1",
+          "step": 12,
+          "outcome": "continuation",
+          "dominant": "manhattan",
+          "weights": {
+            "fez": 0.1288,
+            "manhattan": 0.8712
+          },
+          "parent": "c_-1_1",
+          "transition": null,
+          "explanation": "inherited from c_-1_1; no enabled prototype suits this cell better than manhattan",
+          "frontageM": 14,
+          "heightMeanM": 33.7,
+          "buildings": 1788,
+          "sources": [
+            "grid-line"
+          ],
+          "waterShare": 0
+        },
+        {
+          "chunkId": "c_-1_0",
+          "step": 13,
+          "outcome": "adaptation",
+          "dominant": "manhattan",
+          "weights": {
+            "fez": 0.2231,
+            "manhattan": 0.7769
+          },
+          "parent": "c_-1_1",
+          "transition": null,
+          "explanation": "environment favours fez over manhattan here (base 0.7992 vs 0.7945); shares moved by at most 0.25",
+          "frontageM": 13,
+          "heightMeanM": 29.5,
+          "buildings": 1283,
+          "sources": [
+            "grid-line",
+            "grid-line (truncated)",
+            "grid-line over water",
+            "mountain connector"
+          ],
+          "waterShare": 0.03
+        },
+        {
+          "chunkId": "c_-2_2",
+          "step": 14,
+          "outcome": "continuation",
+          "dominant": "manhattan",
+          "weights": {
+            "manhattan": 1
+          },
+          "parent": "c_-2_1",
+          "transition": null,
+          "explanation": "inherited from c_-2_1, c_-3_2; no enabled prototype suits this cell better than manhattan",
+          "frontageM": 14,
+          "heightMeanM": 38.1,
+          "buildings": 1693,
+          "sources": [
+            "grid-line",
+            "grid-line (truncated)"
+          ],
+          "waterShare": 0
+        },
+        {
+          "chunkId": "c_-5_-2",
+          "step": 15,
+          "outcome": "adaptation",
+          "dominant": "manhattan",
+          "weights": {
+            "fez": 0.2744,
+            "manhattan": 0.7256
+          },
+          "parent": "c_-5_-1",
+          "transition": null,
+          "explanation": "environment favours fez over manhattan here (base 0.7828 vs 0.7449); shares moved by at most 0.25",
+          "frontageM": 13,
+          "heightMeanM": 29.2,
+          "buildings": 1815,
+          "sources": [
+            "grid-line",
+            "grid-line (truncated)"
+          ],
+          "waterShare": 0.02
+        },
+        {
+          "chunkId": "c_-5_3",
+          "step": 16,
+          "outcome": "continuation",
+          "dominant": "manhattan",
+          "weights": {
+            "manhattan": 1
+          },
+          "parent": "c_-4_3",
+          "transition": null,
+          "explanation": "inherited from c_-4_3; no enabled prototype suits this cell better than manhattan",
+          "frontageM": 14,
+          "heightMeanM": 37.8,
+          "buildings": 1560,
+          "sources": [
+            "grid-line",
+            "grid-line (truncated)"
+          ],
+          "waterShare": 0.02
+        },
+        {
+          "chunkId": "c_-6_-2",
+          "step": 17,
+          "outcome": "adaptation",
+          "dominant": "manhattan",
+          "weights": {
+            "fez": 0.3471,
+            "manhattan": 0.6529
+          },
+          "parent": "c_-5_-2",
+          "transition": null,
+          "explanation": "environment favours fez over manhattan here (base 0.8101 vs 0.7585); shares moved by at most 0.25",
+          "frontageM": 13,
+          "heightMeanM": 26.3,
+          "buildings": 1775,
+          "sources": [
+            "grid-line",
+            "grid-line (truncated)",
+            "grid-line over water"
+          ],
+          "waterShare": 0.04
+        },
+        {
+          "chunkId": "c_-7_-2",
+          "step": 18,
+          "outcome": "continuation",
+          "dominant": "manhattan",
+          "weights": {
+            "fez": 0.3471,
+            "manhattan": 0.6529
+          },
+          "parent": "c_-6_-2",
+          "transition": null,
+          "explanation": "inherited from c_-6_-2; no enabled prototype suits this cell better than manhattan",
+          "frontageM": 13,
+          "heightMeanM": 25.7,
+          "buildings": 1580,
+          "sources": [
+            "grid-line",
+            "grid-line (truncated)"
+          ],
+          "waterShare": 0.03
+        },
+        {
+          "chunkId": "c_-7_-1",
+          "step": 19,
+          "outcome": "adaptation",
+          "dominant": "manhattan",
+          "weights": {
+            "fez": 0.392,
+            "manhattan": 0.608
+          },
+          "parent": "c_-7_-2",
+          "transition": null,
+          "explanation": "environment favours fez over manhattan here (base 0.8188 vs 0.7971); shares moved by at most 0.25",
+          "frontageM": 12,
+          "heightMeanM": 24.3,
+          "buildings": 1236,
+          "sources": [
+            "grid-line",
+            "grid-line (truncated)",
+            "grid-line over water",
+            "mountain connector"
+          ],
+          "waterShare": 0.04
+        },
+        {
+          "chunkId": "c_-7_0",
+          "step": 20,
+          "outcome": "continuation",
+          "dominant": "manhattan",
+          "weights": {
+            "fez": 0.392,
+            "manhattan": 0.608
+          },
+          "parent": "c_-7_-1",
+          "transition": null,
+          "explanation": "inherited from c_-7_-1; no enabled prototype suits this cell better than manhattan",
+          "frontageM": 12,
+          "heightMeanM": 24.5,
+          "buildings": 1761,
+          "sources": [
+            "grid-line",
+            "grid-line (truncated)"
+          ],
+          "waterShare": 0
+        }
+      ],
+      "outcomes": {
+        "origin": 1,
+        "continuation": 14,
+        "adaptation": 6,
+        "mutation": 0
+      },
+      "edges": [
+        {
+          "pair": "c_-4_0|c_-3_0",
+          "dnaDiff": 0,
+          "heightAtEdge": [
+            46.3,
+            46.8
+          ],
+          "heightInside": [
+            54.4,
+            39.6
+          ],
+          "coverage": [
+            0.46,
+            0.381,
+            0.428,
+            0.499
+          ]
+        },
+        {
+          "pair": "c_-4_0|c_-4_1",
+          "dnaDiff": 0,
+          "heightAtEdge": [
+            47.3,
+            44.3
+          ],
+          "heightInside": [
+            53.5,
+            39.5
+          ],
+          "coverage": [
+            0.368,
+            0.23,
+            0.416,
+            0.382
+          ]
+        },
+        {
+          "pair": "c_-4_1|c_-3_1",
+          "dnaDiff": 0,
+          "heightAtEdge": [
+            36.6,
+            37.6
+          ],
+          "heightInside": [
+            38.7,
+            37.8
+          ],
+          "coverage": [
+            0.385,
+            0.471,
+            0.444,
+            0.441
+          ]
+        },
+        {
+          "pair": "c_-4_1|c_-4_2",
+          "dnaDiff": 0,
+          "heightAtEdge": [
+            38.1,
+            38.5
+          ],
+          "heightInside": [
+            38,
+            38
+          ],
+          "coverage": [
+            0.367,
+            0.426,
+            0.477,
+            0.487
+          ]
+        },
+        {
+          "pair": "c_-3_0|c_-3_1",
+          "dnaDiff": 0,
+          "heightAtEdge": [
+            38.5,
+            37.7
+          ],
+          "heightInside": [
+            38.8,
+            38.6
+          ],
+          "coverage": [
+            0.504,
+            0.484,
+            0.472,
+            0.501
+          ]
+        },
+        {
+          "pair": "c_-4_2|c_-3_2",
+          "dnaDiff": 0,
+          "heightAtEdge": [
+            36.8,
+            36.7
+          ],
+          "heightInside": [
+            39,
+            38.9
+          ],
+          "coverage": [
+            0.452,
+            0.519,
+            0.453,
+            0.432
+          ]
+        },
+        {
+          "pair": "c_-4_2|c_-4_3",
+          "dnaDiff": 0,
+          "heightAtEdge": [
+            37.9,
+            38.4
+          ],
+          "heightInside": [
+            38.8,
+            37.9
+          ],
+          "coverage": [
+            0.357,
+            0.408,
+            0.458,
+            0.491
+          ]
+        },
+        {
+          "pair": "c_-3_1|c_-2_1",
+          "dnaDiff": 0,
+          "heightAtEdge": [
+            36.6,
+            40.3
+          ],
+          "heightInside": [
+            37.9,
+            36.1
+          ],
+          "coverage": [
+            0.501,
+            0.373,
+            0.464,
+            0.507
+          ]
+        },
+        {
+          "pair": "c_-3_1|c_-3_2",
+          "dnaDiff": 0,
+          "heightAtEdge": [
+            38.3,
+            39.6
+          ],
+          "heightInside": [
+            38.5,
+            38.6
+          ],
+          "coverage": [
+            0.477,
+            0.334,
+            0.454,
+            0.486
+          ]
+        },
+        {
+          "pair": "c_-4_-1|c_-4_0",
+          "dnaDiff": 0,
+          "heightAtEdge": [
+            42.4,
+            43.3
+          ],
+          "heightInside": [
+            38.1,
+            49.6
+          ],
+          "coverage": [
+            0.286,
+            0.332,
+            0.261,
+            0.322
+          ]
+        },
+        {
+          "pair": "c_-5_-1|c_-4_-1",
+          "dnaDiff": 0.183,
+          "heightAtEdge": [
+            35.7,
+            41.7
+          ],
+          "heightInside": [
+            35.6,
+            37.8
+          ],
+          "coverage": [
+            0.109,
+            0.227,
+            0.134,
+            0.311
+          ]
+        },
+        {
+          "pair": "c_-5_1|c_-4_1",
+          "dnaDiff": 0,
+          "heightAtEdge": [
+            36.2,
+            37
+          ],
+          "heightInside": [
+            38.2,
+            39
+          ],
+          "coverage": [
+            0.414,
+            0.394,
+            0.421,
+            0.409
+          ]
+        },
+        {
+          "pair": "c_-2_1|c_-1_1",
+          "dnaDiff": 0.129,
+          "heightAtEdge": [
+            37.6,
+            40.7
+          ],
+          "heightInside": [
+            38.2,
+            36.9
+          ],
+          "coverage": [
+            0.446,
+            0.411,
+            0.455,
+            0.492
+          ]
+        },
+        {
+          "pair": "c_-2_1|c_-2_2",
+          "dnaDiff": 0,
+          "heightAtEdge": [
+            38.1,
+            37.8
+          ],
+          "heightInside": [
+            38.6,
+            38.7
+          ],
+          "coverage": [
+            0.419,
+            0.509,
+            0.483,
+            0.449
+          ]
+        },
+        {
+          "pair": "c_-3_2|c_-2_2",
+          "dnaDiff": 0,
+          "heightAtEdge": [
+            37.2,
+            38.1
+          ],
+          "heightInside": [
+            37.6,
+            38.2
+          ],
+          "coverage": [
+            0.47,
+            0.454,
+            0.463,
+            0.463
+          ]
+        },
+        {
+          "pair": "c_-1_1|c_0_1",
+          "dnaDiff": 0,
+          "heightAtEdge": [
+            33.3,
+            32.5
+          ],
+          "heightInside": [
+            33.1,
+            32.8
+          ],
+          "coverage": [
+            0.395,
+            0.428,
+            0.455,
+            0.447
+          ]
+        },
+        {
+          "pair": "c_-1_0|c_-1_1",
+          "dnaDiff": 0.094,
+          "heightAtEdge": [
+            33.5,
+            34
+          ],
+          "heightInside": [
+            32.3,
+            34.7
+          ],
+          "coverage": [
+            0.344,
+            0.374,
+            0.437,
+            0.431
+          ]
+        },
+        {
+          "pair": "c_-5_-2|c_-5_-1",
+          "dnaDiff": 0.092,
+          "heightAtEdge": [
+            31,
+            34.5
+          ],
+          "heightInside": [
+            31.2,
+            34.5
+          ],
+          "coverage": [
+            0.439,
+            0.133,
+            0.398,
+            0.108
+          ]
+        },
+        {
+          "pair": "c_-5_3|c_-4_3",
+          "dnaDiff": 0,
+          "heightAtEdge": [
+            39.1,
+            36.4
+          ],
+          "heightInside": [
+            38.4,
+            38
+          ],
+          "coverage": [
+            0.491,
+            0.454,
+            0.47,
+            0.492
+          ]
+        },
+        {
+          "pair": "c_-6_-2|c_-5_-2",
+          "dnaDiff": 0.073,
+          "heightAtEdge": [
+            27.2,
+            29.6
+          ],
+          "heightInside": [
+            27.9,
+            27.6
+          ],
+          "coverage": [
+            0.277,
+            0.26,
+            0.319,
+            0.407
+          ]
+        },
+        {
+          "pair": "c_-7_-2|c_-6_-2",
+          "dnaDiff": 0,
+          "heightAtEdge": [
+            25.9,
+            26.1
+          ],
+          "heightInside": [
+            26.8,
+            26.3
+          ],
+          "coverage": [
+            0.419,
+            0.446,
+            0.387,
+            0.346
+          ]
+        },
+        {
+          "pair": "c_-7_-2|c_-7_-1",
+          "dnaDiff": 0.045,
+          "heightAtEdge": [
+            26.3,
+            25.6
+          ],
+          "heightInside": [
+            25.1,
+            25.6
+          ],
+          "coverage": [
+            0.213,
+            0.202,
+            0.249,
+            0.264
+          ]
+        },
+        {
+          "pair": "c_-7_-1|c_-7_0",
+          "dnaDiff": 0,
+          "heightAtEdge": [
+            23.8,
+            24.3
+          ],
+          "heightInside": [
+            23.9,
+            24.5
+          ],
+          "coverage": [
+            0.209,
+            0.301,
+            0.258,
+            0.292
+          ]
+        }
+      ]
+    },
+    "6203": {
+      "stall": null,
+      "runtimeS": 110.6,
+      "instance": "city:manhattan:6203:4_4",
+      "steps": 20,
+      "regions": [
+        {
+          "chunkId": "c_4_4",
+          "step": 0,
+          "outcome": "origin",
+          "dominant": "manhattan",
+          "weights": {
+            "manhattan": 1
+          },
+          "parent": null,
+          "transition": null,
+          "explanation": null,
+          "frontageM": 14,
+          "heightMeanM": 59.5,
+          "buildings": 1535,
+          "sources": [
+            "grid-line",
+            "grid-line (truncated)"
+          ],
+          "waterShare": 0.01
+        },
+        {
+          "chunkId": "c_4_5",
+          "step": 1,
+          "outcome": "continuation",
+          "dominant": "manhattan",
+          "weights": {
+            "manhattan": 1
+          },
+          "parent": "c_4_4",
+          "transition": null,
+          "explanation": "inherited from c_4_4; no enabled prototype suits this cell better than manhattan",
+          "frontageM": 14,
+          "heightMeanM": 37.1,
+          "buildings": 1495,
+          "sources": [
+            "grid-line",
+            "grid-line (truncated)",
+            "grid-line over water"
+          ],
+          "waterShare": 0.09
+        },
+        {
+          "chunkId": "c_5_4",
+          "step": 2,
+          "outcome": "continuation",
+          "dominant": "manhattan",
+          "weights": {
+            "manhattan": 1
+          },
+          "parent": "c_4_4",
+          "transition": null,
+          "explanation": "inherited from c_4_4; no enabled prototype suits this cell better than manhattan",
+          "frontageM": 14,
+          "heightMeanM": 38.3,
+          "buildings": 1664,
+          "sources": [
+            "grid-line",
+            "grid-line (truncated)"
+          ],
+          "waterShare": 0
+        },
+        {
+          "chunkId": "c_5_5",
+          "step": 3,
+          "outcome": "continuation",
+          "dominant": "manhattan",
+          "weights": {
+            "manhattan": 1
+          },
+          "parent": "c_4_5",
+          "transition": null,
+          "explanation": "inherited from c_4_5, c_5_4; no enabled prototype suits this cell better than manhattan",
+          "frontageM": 14,
+          "heightMeanM": 36.5,
+          "buildings": 1477,
+          "sources": [
+            "grid-line",
+            "grid-line (truncated)",
+            "grid-line over water"
+          ],
+          "waterShare": 0.1
+        },
+        {
+          "chunkId": "c_6_5",
+          "step": 4,
+          "outcome": "continuation",
+          "dominant": "manhattan",
+          "weights": {
+            "manhattan": 1
+          },
+          "parent": "c_5_5",
+          "transition": null,
+          "explanation": "inherited from c_5_5; no enabled prototype suits this cell better than manhattan",
+          "frontageM": 14,
+          "heightMeanM": 36.8,
+          "buildings": 1514,
+          "sources": [
+            "grid-line",
+            "grid-line (truncated)"
+          ],
+          "waterShare": 0.04
+        },
+        {
+          "chunkId": "c_3_4",
+          "step": 5,
+          "outcome": "continuation",
+          "dominant": "manhattan",
+          "weights": {
+            "manhattan": 1
+          },
+          "parent": "c_4_4",
+          "transition": null,
+          "explanation": "inherited from c_4_4; no enabled prototype suits this cell better than manhattan",
+          "frontageM": 14,
+          "heightMeanM": 37.4,
+          "buildings": 824,
+          "sources": [
+            "grid-line",
+            "grid-line (truncated)"
+          ],
+          "waterShare": 0.49
+        },
+        {
+          "chunkId": "c_3_5",
+          "step": 6,
+          "outcome": "continuation",
+          "dominant": "manhattan",
+          "weights": {
+            "manhattan": 1
+          },
+          "parent": "c_4_5",
+          "transition": null,
+          "explanation": "inherited from c_3_4, c_4_5; no enabled prototype suits this cell better than manhattan",
+          "frontageM": 14,
+          "heightMeanM": 37.7,
+          "buildings": 1649,
+          "sources": [
+            "grid-line",
+            "grid-line (truncated)"
+          ],
+          "waterShare": 0.01
+        },
+        {
+          "chunkId": "c_5_6",
+          "step": 7,
+          "outcome": "continuation",
+          "dominant": "manhattan",
+          "weights": {
+            "manhattan": 1
+          },
+          "parent": "c_5_5",
+          "transition": null,
+          "explanation": "inherited from c_5_5; no enabled prototype suits this cell better than manhattan",
+          "frontageM": 14,
+          "heightMeanM": 37.9,
+          "buildings": 1694,
+          "sources": [
+            "grid-line",
+            "grid-line (truncated)"
+          ],
+          "waterShare": 0
+        },
+        {
+          "chunkId": "c_6_6",
+          "step": 8,
+          "outcome": "continuation",
+          "dominant": "manhattan",
+          "weights": {
+            "manhattan": 1
+          },
+          "parent": "c_5_6",
+          "transition": null,
+          "explanation": "inherited from c_5_6, c_6_5; no enabled prototype suits this cell better than manhattan",
+          "frontageM": 14,
+          "heightMeanM": 37.5,
+          "buildings": 1683,
+          "sources": [
+            "grid-line",
+            "grid-line (truncated)"
+          ],
+          "waterShare": 0
+        },
+        {
+          "chunkId": "c_5_3",
+          "step": 9,
+          "outcome": "adaptation",
+          "dominant": "manhattan",
+          "weights": {
+            "fez": 0.1596,
+            "manhattan": 0.8404
+          },
+          "parent": "c_5_4",
+          "transition": null,
+          "explanation": "environment favours fez over manhattan here (base 0.8816 vs 0.7649); shares moved by at most 0.25",
+          "frontageM": 14,
+          "heightMeanM": 33,
+          "buildings": 1268,
+          "sources": [
+            "grid-line",
+            "grid-line (truncated)"
+          ],
+          "waterShare": 0
+        },
+        {
+          "chunkId": "c_6_4",
+          "step": 10,
+          "outcome": "continuation",
+          "dominant": "manhattan",
+          "weights": {
+            "manhattan": 1
+          },
+          "parent": "c_5_4",
+          "transition": null,
+          "explanation": "inherited from c_5_4, c_6_5; no enabled prototype suits this cell better than manhattan",
+          "frontageM": 14,
+          "heightMeanM": 36.9,
+          "buildings": 1515,
+          "sources": [
+            "grid-line",
+            "grid-line (truncated)"
+          ],
+          "waterShare": 0.04
+        },
+        {
+          "chunkId": "c_3_3",
+          "step": 11,
+          "outcome": "adaptation",
+          "dominant": "manhattan",
+          "weights": {
+            "fez": 0.1739,
+            "manhattan": 0.8261
+          },
+          "parent": "c_3_4",
+          "transition": null,
+          "explanation": "environment favours fez over manhattan here (base 0.8884 vs 0.7227); shares moved by at most 0.25",
+          "frontageM": 14,
+          "heightMeanM": 30.9,
+          "buildings": 1168,
+          "sources": [
+            "grid-line",
+            "grid-line (truncated)"
+          ],
+          "waterShare": 0.06
+        },
+        {
+          "chunkId": "c_2_4",
+          "step": 12,
+          "outcome": "continuation",
+          "dominant": "manhattan",
+          "weights": {
+            "manhattan": 1
+          },
+          "parent": "c_3_4",
+          "transition": null,
+          "explanation": "inherited from c_3_4; no enabled prototype suits this cell better than manhattan",
+          "frontageM": 14,
+          "heightMeanM": 36.5,
+          "buildings": 1548,
+          "sources": [
+            "grid-line",
+            "grid-line (truncated)"
+          ],
+          "waterShare": 0.04
+        },
+        {
+          "chunkId": "c_7_4",
+          "step": 13,
+          "outcome": "adaptation",
+          "dominant": "manhattan",
+          "weights": {
+            "fez": 0.1379,
+            "manhattan": 0.8621
+          },
+          "parent": "c_6_4",
+          "transition": null,
+          "explanation": "environment favours fez over manhattan here (base 0.8784 vs 0.8341); shares moved by at most 0.25",
+          "frontageM": 14,
+          "heightMeanM": 34.1,
+          "buildings": 1552,
+          "sources": [
+            "grid-line",
+            "grid-line (truncated)"
+          ],
+          "waterShare": 0.02
+        },
+        {
+          "chunkId": "c_6_7",
+          "step": 14,
+          "outcome": "continuation",
+          "dominant": "manhattan",
+          "weights": {
+            "manhattan": 1
+          },
+          "parent": "c_6_6",
+          "transition": null,
+          "explanation": "inherited from c_6_6; no enabled prototype suits this cell better than manhattan",
+          "frontageM": 14,
+          "heightMeanM": 37.6,
+          "buildings": 1358,
+          "sources": [
+            "grid-line",
+            "grid-line (truncated)"
+          ],
+          "waterShare": 0.18
+        },
+        {
+          "chunkId": "c_6_3",
+          "step": 15,
+          "outcome": "continuation",
+          "dominant": "manhattan",
+          "weights": {
+            "fez": 0.0798,
+            "manhattan": 0.9202
+          },
+          "parent": "c_5_3",
+          "transition": null,
+          "explanation": "inherited from c_5_3, c_6_4; no enabled prototype suits this cell better than manhattan",
+          "frontageM": 14,
+          "heightMeanM": 33.2,
+          "buildings": 1347,
+          "sources": [
+            "grid-line",
+            "grid-line (truncated)",
+            "mountain connector"
+          ],
+          "waterShare": 0.02
+        },
+        {
+          "chunkId": "c_3_6",
+          "step": 16,
+          "outcome": "adaptation",
+          "dominant": "manhattan",
+          "weights": {
+            "fez": 0.1264,
+            "manhattan": 0.8736
+          },
+          "parent": "c_3_5",
+          "transition": null,
+          "explanation": "environment favours fez over manhattan here (base 0.8283 vs 0.8236); shares moved by at most 0.25",
+          "frontageM": 14,
+          "heightMeanM": 33.8,
+          "buildings": 1566,
+          "sources": [
+            "grid-line",
+            "grid-line (truncated)"
+          ],
+          "waterShare": 0
+        },
+        {
+          "chunkId": "c_4_6",
+          "step": 17,
+          "outcome": "continuation",
+          "dominant": "manhattan",
+          "weights": {
+            "fez": 0.0421,
+            "manhattan": 0.9579
+          },
+          "parent": "c_5_6",
+          "transition": null,
+          "explanation": "inherited from c_3_6, c_4_5, c_5_6; no enabled prototype suits this cell better than manhattan",
+          "frontageM": 14,
+          "heightMeanM": 35.3,
+          "buildings": 1435,
+          "sources": [
+            "grid-line",
+            "grid-line (truncated)"
+          ],
+          "waterShare": 0.07
+        },
+        {
+          "chunkId": "c_2_6",
+          "step": 18,
+          "outcome": "continuation",
+          "dominant": "manhattan",
+          "weights": {
+            "fez": 0.1264,
+            "manhattan": 0.8736
+          },
+          "parent": "c_3_6",
+          "transition": null,
+          "explanation": "inherited from c_3_6; no enabled prototype suits this cell better than manhattan",
+          "frontageM": 14,
+          "heightMeanM": 32.6,
+          "buildings": 1340,
+          "sources": [
+            "grid-line",
+            "grid-line (truncated)"
+          ],
+          "waterShare": 0.03
+        },
+        {
+          "chunkId": "c_4_7",
+          "step": 19,
+          "outcome": "adaptation",
+          "dominant": "manhattan",
+          "weights": {
+            "fez": 0.1976,
+            "manhattan": 0.8024
+          },
+          "parent": "c_4_6",
+          "transition": null,
+          "explanation": "environment favours fez over manhattan here (base 0.8578 vs 0.7234); shares moved by at most 0.25",
+          "frontageM": 13,
+          "heightMeanM": 31.5,
+          "buildings": 1627,
+          "sources": [
+            "grid-line",
+            "grid-line (truncated)"
+          ],
+          "waterShare": 0
+        },
+        {
+          "chunkId": "c_5_7",
+          "step": 20,
+          "outcome": "continuation",
+          "dominant": "manhattan",
+          "weights": {
+            "fez": 0.0659,
+            "manhattan": 0.9341
+          },
+          "parent": "c_4_7",
+          "transition": null,
+          "explanation": "inherited from c_4_7, c_5_6, c_6_7; no enabled prototype suits this cell better than manhattan",
+          "frontageM": 14,
+          "heightMeanM": 32.9,
+          "buildings": 1294,
+          "sources": [
+            "grid-line",
+            "grid-line (truncated)"
+          ],
+          "waterShare": 0.27
+        }
+      ],
+      "outcomes": {
+        "origin": 1,
+        "continuation": 15,
+        "adaptation": 5,
+        "mutation": 0
+      }
+    }
+  },
+  "library": {
+    "entries": 24,
+    "families": [
+      "F1",
+      "F10",
+      "F2",
+      "F3",
+      "F4",
+      "F5",
+      "F6",
+      "F7",
+      "F8",
+      "F9"
+    ],
+    "verified": [
+      "manhattan",
+      "chicago",
+      "fez",
+      "venice"
+    ],
+    "supported": [
+      "lisbon",
+      "amsterdam"
+    ],
+    "configured": [],
+    "reference": 18
+  },
+  "controlled": {
+    "mutation": [
+      {
+        "step": 1,
+        "outcome": "adaptation",
+        "dominant": "manhattan",
+        "weights": {
+          "fez": 0.1928,
+          "manhattan": 0.8072
+        },
+        "transition": null
+      },
+      {
+        "step": 2,
+        "outcome": "adaptation",
+        "dominant": "manhattan",
+        "weights": {
+          "fez": 0.3374,
+          "manhattan": 0.6626
+        },
+        "transition": null
+      },
+      {
+        "step": 3,
+        "outcome": "adaptation",
+        "dominant": "manhattan",
+        "weights": {
+          "fez": 0.4458,
+          "manhattan": 0.5542
+        },
+        "transition": null
+      },
+      {
+        "step": 4,
+        "outcome": "mutation",
+        "dominant": "fez",
+        "weights": {
+          "fez": 0.5271,
+          "manhattan": 0.4729
+        },
+        "transition": {
+          "from": "manhattan",
+          "to": "fez",
+          "supported": true,
+          "how": "organic lanes start from the parent grid road ends (G02b entries)"
+        }
+      },
+      {
+        "step": 5,
+        "outcome": "continuation",
+        "dominant": "fez",
+        "weights": {
+          "fez": 0.5271,
+          "manhattan": 0.4729
+        },
+        "transition": null
+      },
+      {
+        "step": 6,
+        "outcome": "continuation",
+        "dominant": "fez",
+        "weights": {
+          "fez": 0.5271,
+          "manhattan": 0.4729
+        },
+        "transition": null
+      },
+      {
+        "step": 7,
+        "outcome": "continuation",
+        "dominant": "fez",
+        "weights": {
+          "fez": 0.5271,
+          "manhattan": 0.4729
+        },
+        "transition": null
+      },
+      {
+        "step": 8,
+        "outcome": "continuation",
+        "dominant": "fez",
+        "weights": {
+          "fez": 0.5271,
+          "manhattan": 0.4729
+        },
+        "transition": null
+      }
+    ],
+    "reverse": [
+      {
+        "outcome": "adaptation",
+        "dominant": "fez",
+        "weights": {
+          "fez": 0.4132,
+          "manhattan": 0.5868
+        },
+        "transition": {
+          "from": "fez",
+          "to": "manhattan",
+          "supported": false,
+          "reason": "Unsupported Transition organic>grid: no generator continues these roads; parent strategy kept"
+        }
+      },
+      {
+        "outcome": "adaptation",
+        "dominant": "fez",
+        "weights": {
+          "fez": 0.4504,
+          "manhattan": 0.5496
+        },
+        "transition": {
+          "from": "fez",
+          "to": "manhattan",
+          "supported": false,
+          "reason": "Unsupported Transition organic>grid: no generator continues these roads; parent strategy kept"
+        }
+      }
+    ]
+  },
+  "controlledGeometry": {
+    "candidate": "road:manhattanGrid:-8:-1",
+    "parent": "c_-7_-1",
+    "naturalLocalDNA": {
+      "fez": 0.4943,
+      "manhattan": 0.5057
+    },
+    "forced": {
+      "fez": 0.6,
+      "manhattan": 0.4
+    },
+    "parentJoins": 1,
+    "sources": [
+      "least-cost path"
+    ],
+    "roadKm": 7.19,
+    "frontageM": 11,
+    "heightMeanM": 14.8,
+    "buildings": 448,
+    "integrity": "connected",
+    "integrityReason": null
+  },
+  "screenshots": {
+    "origin-04-step00.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/origin-04-step00.png",
+      "caption": "World seed 6202 · origin Manhattan · collection Manhattan + Fez · growth step 0 · 1 regions · origin city initial state"
+    },
+    "origin-04-step05.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/origin-04-step05.png",
+      "caption": "World seed 6202 · origin Manhattan · collection Manhattan + Fez · growth step 5 · 6 regions · fixed top camera (real clicks on Grow one step)"
+    },
+    "origin-04-step10.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/origin-04-step10.png",
+      "caption": "World seed 6202 · origin Manhattan · collection Manhattan + Fez · growth step 10 · 11 regions · fixed top camera (real clicks on Grow one step)"
+    },
+    "origin-04-step20.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/origin-04-step20.png",
+      "caption": "World seed 6202 · origin Manhattan · collection Manhattan + Fez · growth step 20 · 21 regions · fixed top camera (real clicks on Grow one step)"
+    },
+    "origin-04-dna-debug.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/origin-04-dna-debug.png",
+      "caption": "World seed 6202 · origin Manhattan · collection Manhattan + Fez · growth step 20 · 21 regions · Urban DNA debug: each region labelled with its dominant DNA, outcome and shares (from the real growth history)"
+    },
+    "origin-04-inheritance.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/origin-04-inheritance.png",
+      "caption": "World seed 6202 · origin Manhattan · collection Manhattan + Fez · growth step 20 · 21 regions · inheritance: c_-4_1 continues c_-4_0 (Manhattan 1.0, grid anchor and road ends inherited)"
+    },
+    "origin-04-adaptation.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/origin-04-adaptation.png",
+      "caption": "World seed 6202 · origin Manhattan · collection Manhattan + Fez · growth step 20 · 21 regions · environmental adaptation: c_-7_-1 (Fez share 0.392: frontage 12 m, height 24.3 m) next to its parent c_-7_-2"
+    },
+    "origin-04-adaptation-axo.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/origin-04-adaptation-axo.png",
+      "caption": "World seed 6202 · origin Manhattan · collection Manhattan + Fez · growth step 20 · 21 regions · the same adaptation in the axonometric view (building heights)"
+    }
+  },
+  "clickedRegion": "Urban DNA: manhattan (adaptation) · instance city:manhattan:6202:-4_0 · shares fez 0.392 / manhattan 0.608 · parent c_-7_-2 · environment favours fez over manhattan here (base 0.8188 vs 0.7971); shares moved by at most 0.25 · c_-7_-1 · manhattanGrid · growth · parent c_-7_-2 · core c_-4_0 · generation 6 · step 19 · terrain seed 1634 (plain) · generated · road-first growth S from c_-7_-2 (3 primary / 3 usable road entries) · 12.85 km roads, 1236 buildings"
+}

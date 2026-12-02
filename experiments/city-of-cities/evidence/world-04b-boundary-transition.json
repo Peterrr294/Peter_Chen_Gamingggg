@@ -1,0 +1,497 @@
+{
+  "task": "WORLD-04b boundary transition",
+  "testedAt": "2026-11-10T04:17:35.634Z",
+  "node": "v24.20.0",
+  "configuration": {
+    "seed": 6202,
+    "cities": [
+      "manhattanGrid",
+      "fezOrganicCore",
+      "veniceWaterNetwork"
+    ],
+    "rules": {
+      "bandWidthM": 192,
+      "edgeBlend": 0.6,
+      "fingerWavelengthM": 160,
+      "minContrast": 0.15
+    },
+    "before": "transition off, inter-city off (WORLD-04)",
+    "after": "transition on, inter-city on (main entry)"
+  },
+  "checks": [
+    {
+      "name": "case found by rule: step 29, manhattanGrid c_-3_0 (dense) next to fezOrganicCore c_-2_0 (sparse) on c_-3_0.maxX; before and after grow the same chunks",
+      "pass": true,
+      "detail": "before c_-4_1 c_-1_-4 c_-5_-4 c_-3_1 c_-3_0 c_-5_-3 c_-2_-3 c_-3_2 c_0_-4 c_-4_-3 c_-4_2 c_-2_2 c_0_-3 c_-6_-4 c_-2_1 c_-1_1 c_-6_-3 c_-7_-3 c_-2_-2 c_0_1 c_-4_3 c_-8_-3 c_-2_-1 c_-5_1 c_0_-5 c_-9_-3 c_1_1 c_-9_-2 c_-2_0"
+    },
+    {
+      "name": "1. no abrupt empty rectangular gap: the dense band keeps buildings in every 64 m strip; coverage falls toward the edge but the first 64 m keep at least 20 % of the inner coverage",
+      "pass": true,
+      "detail": "coverage by strip (0-64 / 64-128 / 128-192 / 192-384 m): before 0.435 / 0.519 / 0.376 / 0.478, after 0.159 / 0.457 / 0.376 / 0.478"
+    },
+    {
+      "name": "2. roads no longer end all at once: dense-side street ends stagger back from the edge",
+      "pass": true,
+      "detail": "street-end distances to the edge (m): before [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 168, 189], after [4, 21, 23, 27, 27, 35, 49, 65, 76, 82, 83, 88, 89, 168, 189]"
+    },
+    {
+      "name": "3. some built parcels remain in the transition band",
+      "pass": true,
+      "detail": "buildings in the band: before 294, after 196"
+    },
+    {
+      "name": "4. some natural land remains in the transition band (open 32 m cells along the edge, and the sparse side keeps its terrain-driven land)",
+      "pass": true,
+      "detail": "open share along the dense edge: before 0.09, after 0.28; sparse side open share 1"
+    },
+    {
+      "name": "5. interwoven, not hard-switched: built and open runs alternate along the dense edge, and no open run is 256 m or longer (no new empty strip)",
+      "pass": true,
+      "detail": "built / open runs along the edge (0-96 m): before 4 / 3, after 6 / 6; longest open run before 32 m, after 96 m"
+    },
+    {
+      "name": "6. committed geometry away from the edge is unchanged by the band revision (buildings and roads beyond the band, before vs after the step)",
+      "pass": true,
+      "detail": "c_-3_0: everything farther than 192 m from maxX"
+    },
+    {
+      "name": "regenerating every chunk reproduces its stored signatures (frozen sides and recorded revisions are deterministic)",
+      "pass": true,
+      "detail": "32 chunks"
+    },
+    {
+      "name": "replay: same seed, same steps, same chunks, signatures and band revisions",
+      "pass": true,
+      "detail": "32 chunks"
+    },
+    {
+      "name": "terrain stays seamless; every grown chunk still passes the network integrity gate",
+      "pass": true,
+      "detail": "37 shared edges, max step 0 m; 12 steps revised 14 committed neighbour bands"
+    },
+    {
+      "name": "browser after (main entry, real clicks): the dense and sparse chunks equal Node, including the band revision (network signature excluded: known axisDeg rounding)",
+      "pass": true,
+      "detail": "c_-3_0 buildings equal, c_-2_0 buildings equal"
+    },
+    {
+      "name": "browser before differs from after at the boundary (the band is real output, not a camera effect)",
+      "pass": true,
+      "detail": "c_-3_0 buildings signature before 2096D37F / after 47C2E77F"
+    },
+    {
+      "name": "no browser errors",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "afterRuntimeS": 166,
+  "case": {
+    "step": 29,
+    "newChunkId": "c_-2_0",
+    "dense": "c_-3_0",
+    "side": "maxX",
+    "sparse": "c_-2_0"
+  },
+  "metrics": {
+    "before": {
+      "dense": {
+        "strips": [
+          {
+            "from": 0,
+            "to": 64,
+            "buildings": 91,
+            "coverage": 0.435,
+            "heightMeanM": 37
+          },
+          {
+            "from": 64,
+            "to": 128,
+            "buildings": 110,
+            "coverage": 0.519,
+            "heightMeanM": 36.7
+          },
+          {
+            "from": 128,
+            "to": 192,
+            "buildings": 93,
+            "coverage": 0.376,
+            "heightMeanM": 39
+          },
+          {
+            "from": 192,
+            "to": 384,
+            "buildings": 326,
+            "coverage": 0.478,
+            "heightMeanM": 38.5
+          }
+        ],
+        "streetEndsM": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          168,
+          189
+        ],
+        "builtRuns": 4,
+        "openRuns": 3,
+        "maxOpenRunM": 32,
+        "openShare": 0.09,
+        "roadsInBandM": 3348
+      },
+      "sparse": {
+        "strips": [
+          {
+            "from": 0,
+            "to": 64,
+            "buildings": 0,
+            "coverage": 0,
+            "heightMeanM": 0
+          },
+          {
+            "from": 64,
+            "to": 128,
+            "buildings": 0,
+            "coverage": 0,
+            "heightMeanM": 0
+          },
+          {
+            "from": 128,
+            "to": 192,
+            "buildings": 0,
+            "coverage": 0,
+            "heightMeanM": 0
+          },
+          {
+            "from": 192,
+            "to": 384,
+            "buildings": 0,
+            "coverage": 0,
+            "heightMeanM": 0
+          }
+        ],
+        "streetEndsM": [],
+        "builtRuns": 0,
+        "openRuns": 1,
+        "maxOpenRunM": 1024,
+        "openShare": 1,
+        "roadsInBandM": 0
+      }
+    },
+    "after": {
+      "dense": {
+        "strips": [
+          {
+            "from": 0,
+            "to": 64,
+            "buildings": 24,
+            "coverage": 0.159,
+            "heightMeanM": 30.4
+          },
+          {
+            "from": 64,
+            "to": 128,
+            "buildings": 80,
+            "coverage": 0.457,
+            "heightMeanM": 29.6
+          },
+          {
+            "from": 128,
+            "to": 192,
+            "buildings": 92,
+            "coverage": 0.376,
+            "heightMeanM": 31.5
+          },
+          {
+            "from": 192,
+            "to": 384,
+            "buildings": 326,
+            "coverage": 0.478,
+            "heightMeanM": 38.5
+          }
+        ],
+        "streetEndsM": [
+          4,
+          21,
+          23,
+          27,
+          27,
+          35,
+          49,
+          65,
+          76,
+          82,
+          83,
+          88,
+          89,
+          168,
+          189
+        ],
+        "builtRuns": 6,
+        "openRuns": 6,
+        "maxOpenRunM": 96,
+        "openShare": 0.28,
+        "roadsInBandM": 2679
+      },
+      "sparse": {
+        "strips": [
+          {
+            "from": 0,
+            "to": 64,
+            "buildings": 0,
+            "coverage": 0,
+            "heightMeanM": 0
+          },
+          {
+            "from": 64,
+            "to": 128,
+            "buildings": 0,
+            "coverage": 0,
+            "heightMeanM": 0
+          },
+          {
+            "from": 128,
+            "to": 192,
+            "buildings": 0,
+            "coverage": 0,
+            "heightMeanM": 0
+          },
+          {
+            "from": 192,
+            "to": 384,
+            "buildings": 0,
+            "coverage": 0,
+            "heightMeanM": 0
+          }
+        ],
+        "streetEndsM": [],
+        "builtRuns": 0,
+        "openRuns": 1,
+        "maxOpenRunM": 1024,
+        "openShare": 1,
+        "roadsInBandM": 0
+      }
+    },
+    "revision": {
+      "roads": [
+        {
+          "side": "minX",
+          "neighbourChunkId": "c_-4_0",
+          "ownRoadKmPerKm2": 20.87,
+          "neighbourRoadKmPerKm2": 15.15,
+          "shortened": 0,
+          "kept": 1,
+          "removed": 0,
+          "downgraded": 0,
+          "endsM": [
+            0
+          ]
+        },
+        {
+          "side": "maxZ",
+          "neighbourChunkId": "c_-3_1",
+          "ownRoadKmPerKm2": 17.11,
+          "neighbourRoadKmPerKm2": 15.59,
+          "shortened": 0,
+          "kept": 0,
+          "removed": 0,
+          "downgraded": 0,
+          "endsM": []
+        },
+        {
+          "side": "maxX",
+          "neighbourChunkId": "c_-2_0",
+          "revision": true,
+          "ownRoadKmPerKm2": 17.03,
+          "neighbourRoadKmPerKm2": 0,
+          "shortened": 13,
+          "kept": 0,
+          "removed": 0,
+          "downgraded": 0,
+          "endsM": [
+            27,
+            49,
+            88,
+            82,
+            76,
+            89,
+            83,
+            35,
+            21,
+            23,
+            4,
+            27,
+            65
+          ]
+        }
+      ],
+      "buildings": [
+        {
+          "side": "minX",
+          "neighbourChunkId": "c_-4_0",
+          "ownCoverage": 0.4598,
+          "neighbourCoverage": 0.4348,
+          "ownHeightM": 41.6,
+          "neighbourHeightM": 51.6,
+          "removed": 0,
+          "reshaped": 307
+        },
+        {
+          "side": "maxZ",
+          "neighbourChunkId": "c_-3_1",
+          "ownCoverage": 0.4747,
+          "neighbourCoverage": 0.4951,
+          "ownHeightM": 37.6,
+          "neighbourHeightM": 38.3,
+          "removed": 0,
+          "reshaped": 0
+        },
+        {
+          "side": "maxX",
+          "neighbourChunkId": "c_-2_0",
+          "ownCoverage": 0.3753,
+          "neighbourCoverage": 0,
+          "ownHeightM": 30.8,
+          "neighbourHeightM": 0,
+          "removed": 15,
+          "reshaped": 0
+        }
+      ]
+    },
+    "newcomerTransition": {
+      "roads": [
+        {
+          "side": "minX",
+          "neighbourChunkId": "c_-3_0",
+          "ownRoadKmPerKm2": 0,
+          "neighbourRoadKmPerKm2": 17.03,
+          "shortened": 0,
+          "kept": 0,
+          "removed": 0,
+          "downgraded": 0,
+          "endsM": []
+        },
+        {
+          "side": "minZ",
+          "neighbourChunkId": "c_-2_-1",
+          "ownRoadKmPerKm2": 4,
+          "neighbourRoadKmPerKm2": 2.74,
+          "shortened": 0,
+          "kept": 0,
+          "removed": 0,
+          "downgraded": 0,
+          "endsM": []
+        },
+        {
+          "side": "maxZ",
+          "neighbourChunkId": "c_-2_1",
+          "ownRoadKmPerKm2": 0,
+          "neighbourRoadKmPerKm2": 18.1,
+          "shortened": 0,
+          "kept": 0,
+          "removed": 0,
+          "downgraded": 0,
+          "endsM": []
+        }
+      ],
+      "buildings": [
+        {
+          "side": "minX",
+          "neighbourChunkId": "c_-3_0",
+          "ownCoverage": 0,
+          "neighbourCoverage": 0.4431,
+          "ownHeightM": 0,
+          "neighbourHeightM": 37.5,
+          "removed": 0,
+          "reshaped": 0
+        },
+        {
+          "side": "minZ",
+          "neighbourChunkId": "c_-2_-1",
+          "ownCoverage": 0.0652,
+          "neighbourCoverage": 0.046,
+          "ownHeightM": 4,
+          "neighbourHeightM": 6.4,
+          "removed": 0,
+          "reshaped": 84
+        },
+        {
+          "side": "maxZ",
+          "neighbourChunkId": "c_-2_1",
+          "ownCoverage": 0,
+          "neighbourCoverage": 0.4099,
+          "ownHeightM": 0,
+          "neighbourHeightM": 37.1,
+          "removed": 0,
+          "reshaped": 0
+        }
+      ]
+    },
+    "crossCityConnections": 0,
+    "gateRamps": [
+      "networkConflict: no child road on this side",
+      "networkConflict: no child road on this side",
+      "networkConflict: no child road on this side",
+      "networkConflict: no child road on this side"
+    ]
+  },
+  "history": [
+    "c_-4_1",
+    "c_-1_-4",
+    "c_-5_-4",
+    "c_-3_1",
+    "c_-3_0",
+    "c_-5_-3",
+    "c_-2_-3",
+    "c_-3_2",
+    "c_0_-4",
+    "c_-4_-3",
+    "c_-4_2",
+    "c_-2_2",
+    "c_0_-3",
+    "c_-6_-4",
+    "c_-2_1",
+    "c_-1_1",
+    "c_-6_-3",
+    "c_-7_-3",
+    "c_-2_-2",
+    "c_0_1",
+    "c_-4_3",
+    "c_-8_-3",
+    "c_-2_-1",
+    "c_-5_1",
+    "c_0_-5",
+    "c_-9_-3",
+    "c_1_1",
+    "c_-9_-2",
+    "c_-2_0"
+  ],
+  "screenshots": {
+    "world-04b-boundary-before.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/world-04b-boundary-before.png",
+      "caption": "Before (WORLD-04: no transition): c_-3_0 (manhattanGrid) | c_-2_0 (fezOrganicCore), seed 6202, growth step 29 by real clicks; top camera over cells (-3, 0, -2, 0)"
+    },
+    "world-04b-transition-band-closeup-before.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/world-04b-transition-band-closeup-before.png",
+      "caption": "Before: the same 768 m close-up, seed 6202, step 29"
+    },
+    "world-04b-boundary-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/world-04b-boundary-after.png",
+      "caption": "After (WORLD-04b: transition band): c_-3_0 (manhattanGrid) | c_-2_0 (fezOrganicCore), seed 6202, growth step 29 by real clicks; top camera over cells (-3, 0, -2, 0)"
+    },
+    "world-04b-transition-band-closeup.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/world-04b-transition-band-closeup.png",
+      "caption": "After: 768 m close-up centred on the shared edge c_-3_0.maxX | c_-2_0, seed 6202, step 29"
+    }
+  }
+}

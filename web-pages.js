@@ -1,4 +1,6 @@
 import { GROWTH_DNA } from './experiments/city-of-cities/growthDNA.js';
+// 1080p web edition of the 3:30 Final Review master (the >100 MB masters stay local and git-ignored).
+import FINAL_FILM from './docs/assets/videos/A_CITY_OF_CITIES_FINAL_REVIEW_WEB.mp4?url';
 
 // WEB-01 site pages around the film: The Process, Urban Identities, Research. Every number is copied from a verifier's evidence or the
 // compass log; every image is a real capture. Status words follow the compass: Verified is a data check, and no task is Accepted yet.
@@ -56,6 +58,33 @@ const statusTag = status => { const tag = element('span', `tag tag-${status.toLo
 const heading = (title, lead) => { const head = element('header', 'page-head'); head.append(element('h1', '', title), element('p', 'lead', lead)); return head; };
 
 const nextLink = (href, text) => { const p = element('p', 'next-link'); p.append(link(href, text, 'more')); return p; };
+
+export function showFilm(content, images) {
+  const page = element('section', 'web-page film-page');
+  page.append(heading('A City of Cities — Final Review', 'Is growth the same as evolution? Three parts in 3 minutes 30 seconds: Genesis, Evolution Through Experimentation, and A World in Motion. Every shot of the world is REBOOT-01 running live.'));
+  const video = element('video', 'film-player');
+  video.src = FINAL_FILM;
+  video.controls = true;
+  video.preload = 'metadata';
+  video.playsInline = true;
+  const poster = images['./docs/assets/screenshots/procedural-mini-world/final-review-film-poster.jpg'];
+  if (poster) video.poster = poster;
+  video.setAttribute('aria-label', 'A City of Cities, Final Review film, 3 minutes 30 seconds');
+  const chapters = element('ol', 'film-chapters');
+  [[0, '00:00', 'Part 01 · Genesis'], [30, '00:30', 'Part 02 · Evolution Through Experimentation'], [150, '02:30', 'Part 03 · A World in Motion']].forEach(([time, stamp, label]) => {
+    const item = element('li');
+    const jump = element('button', 'film-chapter', `${stamp}  ${label}`);
+    jump.type = 'button';
+    jump.addEventListener('click', () => { video.currentTime = time; video.play().catch(() => {}); });
+    item.append(jump);
+    chapters.append(item);
+  });
+  const more = element('p', 'links page-note');
+  more.append(link('#play', 'Play the world (REBOOT-01) →', 'more'), link(record('FINAL-REVIEW-COMPANION.md'), 'Companion report', 'more'), link(record('REBOOT-01-TECHNICAL-ARCHITECTURE.md'), 'Technical architecture', 'more'), link(FINAL_FILM, 'Download film (MP4)', 'more'), link(GITHUB, 'GitHub', 'more'));
+  page.append(video, chapters, more);
+  content.append(page);
+  return () => { video.pause(); video.removeAttribute('src'); video.load(); };
+}
 
 export function showProcess(content, images) {
   const page = element('section', 'web-page');

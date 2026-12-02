@@ -1,0 +1,143 @@
+{
+ "task": "REBOOT-01-G2 Node verification",
+ "testedAt": "2026-12-01T21:54:50.792Z",
+ "node": "v24.20.0",
+ "checks": [
+  {
+   "id": "g2-scatter-synthetic-gate",
+   "text": "synthetic 50/10 deg ramps: no site on ground steeper than 33 deg, the 50 deg half is empty, the 10 deg half is populated",
+   "pass": true,
+   "detail": {
+    "measuredWestDeg": 50,
+    "measuredEastDeg": 10,
+    "sites": 3408,
+    "west": 0,
+    "east": 3385,
+    "maxSiteDeg": 10,
+    "rejectedSlope": 1877,
+    "rocks": 67,
+    "bushes": 1163
+   }
+  },
+  {
+   "id": "g2-scatter-deterministic",
+   "text": "same terrain and seed give an identical site buffer",
+   "pass": true,
+   "detail": {
+    "n": 34080
+   }
+  },
+  {
+   "id": "g2-scatter-6202-gate",
+   "text": "seed 6202: every scattered rock / bush sits on <= 33 deg ground (recomputed per site); reports how many candidates the gate rejected",
+   "pass": true,
+   "detail": {
+    "candidates": 147456,
+    "land": 143156,
+    "rejectedSlope": 2366,
+    "maxSlopeDeg": 59.8,
+    "rocks": 1421,
+    "bushes": 30884,
+    "reeds": 1885,
+    "trees": 60267,
+    "windmills": 5,
+    "reedBeds": 197,
+    "groves": 3433,
+    "forestCells": 15387,
+    "oaks": 32898,
+    "pines": 16556,
+    "birches": 8031,
+    "blossoms": 2782,
+    "grass": 8206,
+    "sites": 102668,
+    "maxSiteDeg": 33
+   }
+  },
+  {
+   "id": "g2-three-cities",
+   "text": "Chicago, Venice and Santorini are founded on seed 6202",
+   "pass": true,
+   "detail": [
+    {
+     "dna": "chicago",
+     "gx": 6,
+     "gy": 1
+    },
+    {
+     "dna": "venice",
+     "gx": 3,
+     "gy": 6
+    },
+    {
+     "dna": "santorini",
+     "gx": 4,
+     "gy": 9
+    }
+   ]
+  },
+  {
+   "id": "g2-agents-graph",
+   "text": "agents live on the built street / canal graph: every agent on an edge its mode may use, inside the edge, population <= cap",
+   "pass": true,
+   "detail": {
+    "total": 300,
+    "nodes": 929,
+    "edges": 1203,
+    "canalEdges": 20,
+    "violations": 0
+   }
+  },
+  {
+   "id": "g2-agents-fsm",
+   "text": "the FSM visits COMMUTE, PLAZA_GATHER, WANDER and CANAL_CRUISE; commuters arrive at commercial / civic hubs",
+   "pass": true,
+   "detail": {
+    "visited": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "states": {
+     "commute": 158,
+     "gather": 1,
+     "wander": 129,
+     "canal": 12
+    },
+    "arrivals": 174,
+    "hubs": 32,
+    "by": {
+     "pedestrian": 213,
+     "vehicle": 75,
+     "boat": 12
+    }
+   }
+  },
+  {
+   "id": "g2-agents-perception",
+   "text": "perception produces follow / junction / bridge yields and most agents keep moving",
+   "pass": true,
+   "detail": {
+    "yields": 393,
+    "yieldBy": {
+     "follow": 92,
+     "junction": 240,
+     "bridge": 61
+    },
+    "moving": 297,
+    "yieldingNow": 5
+   }
+  },
+  {
+   "id": "g2-agents-budget",
+   "text": "one AgentSystem.step stays below 1 ms (p95, Node)",
+   "pass": true,
+   "detail": {
+    "p50": 0.028,
+    "p95": 0.049,
+    "n": 600
+   }
+  }
+ ],
+ "summary": "8/8"
+}

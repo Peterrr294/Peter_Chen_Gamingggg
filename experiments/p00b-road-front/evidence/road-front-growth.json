@@ -1,0 +1,511 @@
+{
+  "task": "P00b-01 minimal autonomous road growth",
+  "testedAt": "2026-11-08T04:27:30.598Z",
+  "node": "v24.20.0",
+  "params": {
+    "worldSeed": 6201,
+    "maxGrade": 0.08,
+    "directionalPersistence": 0.7,
+    "terrainSensitivity": 0.6,
+    "branchingTendency": 0.4,
+    "segmentLengthM": 120
+  },
+  "rules": {
+    "sampleSpacingM": 2,
+    "tipOffsetsDeg": [
+      0,
+      -20,
+      20,
+      -40,
+      40
+    ],
+    "sideOffsetsDeg": [
+      90,
+      -90,
+      70,
+      -70,
+      110,
+      -110
+    ],
+    "armOffsetsDeg": [
+      0,
+      -20,
+      20
+    ],
+    "snapFactor": 0.45,
+    "clearanceFactor": 0.4,
+    "minJunctionAngleDeg": 40,
+    "sideSpacingFactor": 0.9,
+    "straightDeg": 150,
+    "joinBonus": 0.3,
+    "roadWidthByOrderM": [
+      12,
+      8
+    ],
+    "variation": 0.1,
+    "storageCellM": 1024,
+    "origin": {
+      "searchRadiusM": 8000,
+      "latticeM": 500,
+      "rings": [
+        100,
+        200,
+        300
+      ],
+      "perRing": 8,
+      "flatDeg": 4,
+      "maxMeanSlopeDeg": 5
+    },
+    "initialDirections": 16
+  },
+  "checks": [
+    {
+      "name": "terrain: same coordinate and seed give the same sample, in any query order",
+      "pass": true,
+      "detail": "300 points, two environments, reversed order"
+    },
+    {
+      "name": "terrain: continuous across 1024 m storage-cell edges",
+      "pass": true,
+      "detail": "max height difference over 0.02 m at 1274 edge points: 0.0169 m"
+    },
+    {
+      "name": "6201: deterministic origin and growth (two runs)",
+      "pass": true,
+      "detail": "origin (-5000, -4000); graph 5F8FD732, history EDFD8E22, fronts 9F8CD177"
+    },
+    {
+      "name": "6201: every growth front is a real node of the committed graph (tip deg 1, side deg 2, arm deg 3), same city id",
+      "pass": true,
+      "detail": "453 front records, 0 invalid"
+    },
+    {
+      "name": "6201: every candidate starts at its front node and is sampled every ≤ 2 m",
+      "pass": true,
+      "detail": "2298 candidates, 0 invalid"
+    },
+    {
+      "name": "6201: grade of every committed road ≤ limit at the rule's 8 m sampling",
+      "pass": true,
+      "detail": "max 6.10 % (limit 8.0 %)"
+    },
+    {
+      "name": "6201: no committed road touches water (re-sampled every 2 m)",
+      "pass": true,
+      "detail": "grade at 2 m: max 6.10 %, 0 road(s) above the limit at 2 m (recorded, not hidden)"
+    },
+    {
+      "name": "6201: no road crossing without a junction, no duplicate edge",
+      "pass": true,
+      "detail": "31 roads: 0 crossings, 0 duplicates"
+    },
+    {
+      "name": "6201: 100 % of committed roads reach the city root",
+      "pass": true,
+      "detail": "3680.6 of 3680.6 m; 29 of 29 nodes"
+    },
+    {
+      "name": "6201: geometry ends equal graph nodes",
+      "pass": true,
+      "detail": "first and last polyline point of every road"
+    },
+    {
+      "name": "6201: replay of the growth history rebuilds the graph",
+      "pass": true,
+      "detail": "31 roads, 29 nodes"
+    },
+    {
+      "name": "6201: chunks are storage only (0 full-chunk discards; roads indexed across cells, not cut)",
+      "pass": true,
+      "detail": "2 storage cells; 2 roads indexed in 2+ cells as one edge"
+    },
+    {
+      "name": "6202: deterministic origin and growth (two runs)",
+      "pass": true,
+      "detail": "origin (4000, -6000); graph A9D98535, history 5D03F140, fronts 8644562F"
+    },
+    {
+      "name": "6202: every growth front is a real node of the committed graph (tip deg 1, side deg 2, arm deg 3), same city id",
+      "pass": true,
+      "detail": "459 front records, 0 invalid"
+    },
+    {
+      "name": "6202: every candidate starts at its front node and is sampled every ≤ 2 m",
+      "pass": true,
+      "detail": "2218 candidates, 0 invalid"
+    },
+    {
+      "name": "6202: grade of every committed road ≤ limit at the rule's 8 m sampling",
+      "pass": true,
+      "detail": "max 6.90 % (limit 8.0 %)"
+    },
+    {
+      "name": "6202: no committed road touches water (re-sampled every 2 m)",
+      "pass": true,
+      "detail": "grade at 2 m: max 6.90 %, 0 road(s) above the limit at 2 m (recorded, not hidden)"
+    },
+    {
+      "name": "6202: no road crossing without a junction, no duplicate edge",
+      "pass": true,
+      "detail": "31 roads: 0 crossings, 0 duplicates"
+    },
+    {
+      "name": "6202: 100 % of committed roads reach the city root",
+      "pass": true,
+      "detail": "3729 of 3729 m; 30 of 30 nodes"
+    },
+    {
+      "name": "6202: geometry ends equal graph nodes",
+      "pass": true,
+      "detail": "first and last polyline point of every road"
+    },
+    {
+      "name": "6202: replay of the growth history rebuilds the graph",
+      "pass": true,
+      "detail": "31 roads, 30 nodes"
+    },
+    {
+      "name": "6202: chunks are storage only (0 full-chunk discards; roads indexed across cells, not cut)",
+      "pass": true,
+      "detail": "2 storage cells; 2 roads indexed in 2+ cells as one edge"
+    },
+    {
+      "name": "6203: deterministic origin and growth (two runs)",
+      "pass": true,
+      "detail": "origin (3500, -2500); graph B8BC72E1, history C598234F, fronts DE787E5E"
+    },
+    {
+      "name": "6203: every growth front is a real node of the committed graph (tip deg 1, side deg 2, arm deg 3), same city id",
+      "pass": true,
+      "detail": "403 front records, 0 invalid"
+    },
+    {
+      "name": "6203: every candidate starts at its front node and is sampled every ≤ 2 m",
+      "pass": true,
+      "detail": "2080 candidates, 0 invalid"
+    },
+    {
+      "name": "6203: grade of every committed road ≤ limit at the rule's 8 m sampling",
+      "pass": true,
+      "detail": "max 7.50 % (limit 8.0 %)"
+    },
+    {
+      "name": "6203: no committed road touches water (re-sampled every 2 m)",
+      "pass": true,
+      "detail": "grade at 2 m: max 7.50 %, 0 road(s) above the limit at 2 m (recorded, not hidden)"
+    },
+    {
+      "name": "6203: no road crossing without a junction, no duplicate edge",
+      "pass": true,
+      "detail": "31 roads: 0 crossings, 0 duplicates"
+    },
+    {
+      "name": "6203: 100 % of committed roads reach the city root",
+      "pass": true,
+      "detail": "3787.4 of 3787.4 m; 30 of 30 nodes"
+    },
+    {
+      "name": "6203: geometry ends equal graph nodes",
+      "pass": true,
+      "detail": "first and last polyline point of every road"
+    },
+    {
+      "name": "6203: replay of the growth history rebuilds the graph",
+      "pass": true,
+      "detail": "31 roads, 30 nodes"
+    },
+    {
+      "name": "6203: chunks are storage only (0 full-chunk discards; roads indexed across cells, not cut)",
+      "pass": true,
+      "detail": "5 storage cells; 8 roads indexed in 2+ cells as one edge"
+    },
+    {
+      "name": "each of the six public parameters changes the growth history (seed 6202)",
+      "pass": true,
+      "detail": "worldSeed changes, maxGrade changes, directionalPersistence changes, terrainSensitivity changes, branchingTendency changes, segmentLengthM changes"
+    }
+  ],
+  "seed6201": {
+    "stats": {
+      "status": "growing",
+      "origin": {
+        "x": -5000,
+        "z": -4000,
+        "flatShare": 1,
+        "meanSlope": 2.2822084440140777,
+        "distance": 6403.1242374328485
+      },
+      "qualifiedOrigins": 202,
+      "decisions": 30,
+      "committed": 30,
+      "stalledAtStep": null,
+      "candidates": 2298,
+      "feasible": 1789,
+      "rejected": 509,
+      "rejectionsByType": {
+        "grade": 476,
+        "crossing": 4,
+        "junction": 21,
+        "clearance": 8
+      },
+      "nodes": 29,
+      "edges": 31,
+      "joins": 3,
+      "maxGrade": 0.061,
+      "edgesInSeveralStorageCells": 2,
+      "storageCells": 2,
+      "fullChunkDiscards": 0,
+      "reachableNodes": 29,
+      "roadLengthM": 3680.6,
+      "rootReachableLengthM": 3680.6,
+      "ratio": 1,
+      "ms": 350
+    },
+    "signatures": {
+      "graph": "5F8FD732",
+      "history": "EDFD8E22",
+      "fronts": "9F8CD177"
+    },
+    "fineCheck": {
+      "maxGrade2m": 0.061,
+      "edgesAboveLimitAt2m": 0,
+      "wetSamples2m": 0
+    }
+  },
+  "seed6202": {
+    "stats": {
+      "status": "growing",
+      "origin": {
+        "x": 4000,
+        "z": -6000,
+        "flatShare": 0.96,
+        "meanSlope": 2.1894082709930474,
+        "distance": 7211.102550927979
+      },
+      "qualifiedOrigins": 272,
+      "decisions": 30,
+      "committed": 30,
+      "stalledAtStep": null,
+      "candidates": 2218,
+      "feasible": 1192,
+      "rejected": 1026,
+      "rejectionsByType": {
+        "grade": 910,
+        "crossing": 15,
+        "junction": 77,
+        "clearance": 24
+      },
+      "nodes": 30,
+      "edges": 31,
+      "joins": 2,
+      "maxGrade": 0.069,
+      "edgesInSeveralStorageCells": 2,
+      "storageCells": 2,
+      "fullChunkDiscards": 0,
+      "reachableNodes": 30,
+      "roadLengthM": 3729,
+      "rootReachableLengthM": 3729,
+      "ratio": 1,
+      "ms": 306
+    },
+    "signatures": {
+      "graph": "A9D98535",
+      "history": "5D03F140",
+      "fronts": "8644562F"
+    },
+    "fineCheck": {
+      "maxGrade2m": 0.069,
+      "edgesAboveLimitAt2m": 0,
+      "wetSamples2m": 0
+    }
+  },
+  "seed6203": {
+    "stats": {
+      "status": "growing",
+      "origin": {
+        "x": 3500,
+        "z": -2500,
+        "flatShare": 0.96,
+        "meanSlope": 2.1937657623323203,
+        "distance": 4301.162633521313
+      },
+      "qualifiedOrigins": 232,
+      "decisions": 30,
+      "committed": 30,
+      "stalledAtStep": null,
+      "candidates": 2080,
+      "feasible": 1027,
+      "rejected": 1053,
+      "rejectionsByType": {
+        "grade": 996,
+        "clearance": 1,
+        "crossing": 16,
+        "junction": 40
+      },
+      "nodes": 30,
+      "edges": 31,
+      "joins": 2,
+      "maxGrade": 0.075,
+      "edgesInSeveralStorageCells": 8,
+      "storageCells": 5,
+      "fullChunkDiscards": 0,
+      "reachableNodes": 30,
+      "roadLengthM": 3787.4,
+      "rootReachableLengthM": 3787.4,
+      "ratio": 1,
+      "ms": 281
+    },
+    "signatures": {
+      "graph": "B8BC72E1",
+      "history": "C598234F",
+      "fronts": "DE787E5E"
+    },
+    "fineCheck": {
+      "maxGrade2m": 0.075,
+      "edgesAboveLimitAt2m": 0,
+      "wetSamples2m": 0
+    }
+  },
+  "parameterEffect": {
+    "worldSeed": "E9B7C17A",
+    "maxGrade": "BFFB6D5A",
+    "directionalPersistence": "2AA84A20",
+    "terrainSensitivity": "CA148FB6",
+    "branchingTendency": "2915DEA6",
+    "segmentLengthM": "1C37397A"
+  },
+  "evidence": {
+    "event": {
+      "seed": 6202,
+      "step": 3,
+      "sourceFrontId": "front:1:side",
+      "selected": "cand:3:front:1:side:5",
+      "candidates": 22
+    },
+    "failure": {
+      "step": 3,
+      "candidateId": "cand:3:front:1:side:4",
+      "reason": "grade: 8.27 % > limit 8 % at 63 m",
+      "maxGrade": 0.083
+    }
+  },
+  "browser": {
+    "checks": [
+      {
+        "name": "cross-runtime: Chrome reproduces the Node signatures for 6201 / 6202 / 6203",
+        "pass": true,
+        "detail": "6201 same; 6202 same; 6203 same"
+      },
+      {
+        "name": "real clicks on the six phase buttons switch the phase",
+        "pass": true,
+        "detail": "phase 6"
+      },
+      {
+        "name": "real click on a rejected candidate shows its reason and numbers",
+        "pass": true,
+        "detail": "REJECTED — grade: 8.27 % > limit 8 % at 63 m"
+      },
+      {
+        "name": "real click on a table row selects that candidate",
+        "pass": true,
+        "detail": "cand:3:front:1:side:5"
+      },
+      {
+        "name": "real clicks on the four view buttons",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "real clicks on previous / next",
+        "pass": true,
+        "detail": "3 → 2 → 3"
+      },
+      {
+        "name": "real click on Replay plays from step 0; Play toggles pause",
+        "pass": true,
+        "detail": "step 2 while playing, paused at 2"
+      },
+      {
+        "name": "real click on the end of the slider shows the last step",
+        "pass": true,
+        "detail": "step 30"
+      },
+      {
+        "name": "real edit of a parameter and click on Run regrows the city",
+        "pass": true,
+        "detail": "segment length 90 m: history 1C37397A (Node 1C37397A)"
+      },
+      {
+        "name": "no browser errors",
+        "pass": true,
+        "detail": ""
+      }
+    ],
+    "screenshots": {
+      "p00b-01-event-1-existing-road.png": "docs/assets/screenshots/procedural-mini-world/p00b-01-event-1-existing-road.png",
+      "p00b-01-event-2-candidates.png": "docs/assets/screenshots/procedural-mini-world/p00b-01-event-2-candidates.png",
+      "p00b-01-event-3-evaluation.png": "docs/assets/screenshots/procedural-mini-world/p00b-01-event-3-evaluation.png",
+      "p00b-01-event-4-selection.png": "docs/assets/screenshots/procedural-mini-world/p00b-01-event-4-selection.png",
+      "p00b-01-event-5-commit.png": "docs/assets/screenshots/procedural-mini-world/p00b-01-event-5-commit.png",
+      "p00b-01-event-6-updated-fronts.png": "docs/assets/screenshots/procedural-mini-world/p00b-01-event-6-updated-fronts.png",
+      "p00b-01-failure-grade-debug.png": "docs/assets/screenshots/procedural-mini-world/p00b-01-failure-grade-debug.png",
+      "p00b-01-seed6201-network.png": "docs/assets/screenshots/procedural-mini-world/p00b-01-seed6201-network.png",
+      "p00b-01-seed6202-network.png": "docs/assets/screenshots/procedural-mini-world/p00b-01-seed6202-network.png",
+      "p00b-01-seed6203-network.png": "docs/assets/screenshots/procedural-mini-world/p00b-01-seed6203-network.png",
+      "p00b-01-statistics.png": "docs/assets/screenshots/procedural-mini-world/p00b-01-statistics.png"
+    },
+    "captions": {
+      "p00b-01-event-1-existing-road.png": "seed 6202, city p00b-city-1, growth step 3, phase 1 of 6 (existing-road); source front front:1:side; candidate evaluation view; camera centred on the candidates of this step",
+      "p00b-01-event-2-candidates.png": "seed 6202, city p00b-city-1, growth step 3, phase 2 of 6 (candidates); source front front:1:side; candidate evaluation view; camera centred on the candidates of this step",
+      "p00b-01-event-3-evaluation.png": "seed 6202, city p00b-city-1, growth step 3, phase 3 of 6 (evaluation); source front front:1:side; candidate evaluation view; camera centred on the candidates of this step",
+      "p00b-01-event-4-selection.png": "seed 6202, city p00b-city-1, growth step 3, phase 4 of 6 (selection); source front front:1:side; candidate evaluation view; camera centred on the candidates of this step",
+      "p00b-01-event-5-commit.png": "seed 6202, city p00b-city-1, growth step 3, phase 5 of 6 (commit); source front front:1:side; candidate evaluation view; camera centred on the candidates of this step",
+      "p00b-01-event-6-updated-fronts.png": "seed 6202, city p00b-city-1, growth step 3, phase 6 of 6 (updated-fronts); source front front:1:side; candidate evaluation view; camera centred on the candidates of this step",
+      "p00b-01-failure-grade-debug.png": "seed 6202, step 3, phase 3 (evaluation); real click on cand:3:front:1:side:4: grade: 8.27 % > limit 8 % at 63 m",
+      "p00b-01-seed6201-network.png": "seed 6201, same parameters, final step 30 (growing); road network view, top camera, 2338 m frame centred on the network; dashed lines: 1024 m storage cells",
+      "p00b-01-seed6202-network.png": "seed 6202, same parameters, final step 30 (growing); road network view, top camera, 2338 m frame centred on the network; dashed lines: 1024 m storage cells",
+      "p00b-01-seed6203-network.png": "seed 6203, same parameters, final step 30 (growing); road network view, top camera, 2338 m frame centred on the network; dashed lines: 1024 m storage cells",
+      "p00b-01-statistics.png": "seed 6203 growth statistics panel (real run)"
+    },
+    "errors": []
+  },
+  "crossRuntime": {
+    "6201": {
+      "node": {
+        "graph": "5F8FD732",
+        "history": "EDFD8E22",
+        "fronts": "9F8CD177"
+      },
+      "chrome": {
+        "graph": "5F8FD732",
+        "history": "EDFD8E22",
+        "fronts": "9F8CD177"
+      }
+    },
+    "6202": {
+      "node": {
+        "graph": "A9D98535",
+        "history": "5D03F140",
+        "fronts": "8644562F"
+      },
+      "chrome": {
+        "graph": "A9D98535",
+        "history": "5D03F140",
+        "fronts": "8644562F"
+      }
+    },
+    "6203": {
+      "node": {
+        "graph": "B8BC72E1",
+        "history": "C598234F",
+        "fronts": "DE787E5E"
+      },
+      "chrome": {
+        "graph": "B8BC72E1",
+        "history": "C598234F",
+        "fronts": "DE787E5E"
+      }
+    }
+  }
+}

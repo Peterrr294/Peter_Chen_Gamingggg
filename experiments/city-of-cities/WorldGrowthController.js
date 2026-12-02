@@ -24,7 +24,7 @@ import { UrbanEncounter } from './UrbanEncounter.js';
 const now = () => (globalThis.performance ?? Date).now();
 
 export class WorldGrowthController {
-  constructor(world, { dna = GROWTH_DNA, growthMode = world.growth.mode ?? 'chunk', cities = CITY_IDS, gradeProfile = world.growth.gradeProfile ?? null, replay = null, candidateCache = true, encounters = Boolean(world.growth.encounters), interCity = Boolean(world.growth.interCity), junctionRamps = Boolean(world.growth.junctionRamps), networkIntegrity = Boolean(world.growth.networkIntegrity) } = {}) {
+  constructor(world, { dna = GROWTH_DNA, growthMode = world.growth.mode ?? 'chunk', cities = CITY_IDS, gradeProfile = world.growth.gradeProfile ?? null, replay = null, candidateCache = true, encounters = Boolean(world.growth.encounters), interCity = Boolean(world.growth.interCity), junctionRamps = Boolean(world.growth.junctionRamps), networkIntegrity = Boolean(world.growth.networkIntegrity), entryBridges = Boolean(world.growth.entryBridges), frontier = Boolean(world.growth.frontier), gridGates = Boolean(world.growth.gridGates), frontierPorts = Boolean(world.growth.frontierPorts) } = {}) {
     this.world = world;
     this.dna = dna; // per-city Growth DNA (Experiment C can pass a uniform table)
     this.lastFrontier = null; // evaluated candidates of the last step (debug, not saved)
@@ -39,6 +39,10 @@ export class WorldGrowthController {
       this.adapter.replayKeepsUnconnected = Boolean(replay);
       if (junctionRamps && gradeProfile) { world.growth.junctionRamps = true; this.adapter.throughJunction = true; } // G02c-03a
       if (networkIntegrity) { world.growth.networkIntegrity = true; this.adapter.networkIntegrity = true; } // G02c-R1
+      if (frontierPorts) world.growth.frontierPorts = true; // TWIN-07 (opt-in): frontier pruning keeps one corridor per reached side
+      if (gridGates) world.growth.gridGates = true; // TWIN-07 (opt-in): grid newcomers join accepted cross-city gates by one connector
+      if (frontier) world.growth.frontier = true; // TWIN-06 (opt-in): growth chunks keep only the roads that reach from the frontier
+      if (entryBridges) world.growth.entryBridges = true; // TWIN-04 (opt-in): organic newcomers may bridge a river to a cross-city gate
       if (interCity) { world.growth.interCity = true; world.growth.interCityConnections ??= []; this.adapter.interCity = true; } // G03c-02
       // G03c-01: encounters are detected after each commit, from the new chunk outward; detection never generates.
       if (encounters) { const fresh = !world.growth.encounters; this.encounters = new EmergentEncounterTracker(world, this); this.initialEncountersPending = fresh && world.growth.step === 0; this.initialEncounters(); }
@@ -84,8 +88,8 @@ export class WorldGrowthController {
       });
       const eligible = list.filter(c => c.status === 'eligible');
       const k = GROWTH_RULES.selectionSharpness;
-      const sum = eligible.reduce((s, c) => s + Math.max(c.score, 1e-6) ** k, 0);
-      for (const c of eligible) c.selectionWeight = +((Math.max(c.score, 1e-6) ** k) / sum).toFixed(4);
+      const sum = eligible.reduce((s, c) => s + Math.max(c.priority ?? c.score, 1e-6) ** k, 0); // ORIGIN-01: priority when the world grows from its origin
+      for (const c of eligible) c.selectionWeight = +((Math.max(c.priority ?? c.score, 1e-6) ** k) / sum).toFixed(4);
       result[cityId] = list;
     }
     return result;
@@ -109,7 +113,7 @@ export class WorldGrowthController {
   // One growth step. Returns { event } or { stalled }.
   step() {
     const w = this.world;
-    if (w.cities.size !== 6) throw new Error('Six city origins are required before growth');
+    if (!w.cities.size) throw new Error('At least one city origin is required before growth'); // WORLD-01: one-city worlds grow too (was: exactly six)
     for (const c of w.chunks.values()) if (!c.outputs) throw new Error(`Chunk ${c.chunkId} is not generated (generate or restore it first)`);
     const step = w.growth.step + 1;
     const t0 = now();
@@ -173,7 +177,7 @@ export class WorldGrowthController {
 
   // Reproducible weighted order of a city's eligible candidates (key −ln u / score^k).
   keyedPick(eligible, step) {
-    return eligible.map(c => ({ c, key: -Math.log(Math.max(unit('g02-pick', this.world.worldSeed, c.candidateId, step), 1e-12)) / Math.max(c.score, 1e-6) ** GROWTH_RULES.selectionSharpness }))
+    return eligible.map(c => ({ c, key: -Math.log(Math.max(unit('g02-pick', this.world.worldSeed, c.candidateId, step), 1e-12)) / Math.max(c.priority ?? c.score, 1e-6) ** GROWTH_RULES.selectionSharpness })) // ORIGIN-01: priority (origin distance) orders, score still decides eligibility
       .sort((a, b) => a.key - b.key || a.c.candidateId.localeCompare(b.c.candidateId));
   }
 
@@ -239,7 +243,8 @@ export class WorldGrowthController {
     w.growth.generation = Math.max(w.growth.generation, chunk.generation);
     w.growth.stalled = null;
     this.adapter.morph.terrainCache.clear();
-    return { event: committed, chunk, layers, frontier };
+    const revised = w.reviseBands(chunk.chunkId); if (revised.length) committed.bandRevisions = revised.map(r => r.chunk.chunkId); // WORLD-04b
+    return { event: committed, chunk, layers, frontier, revised };
   }
 
   // Shared edges of a new chunk with existing 4-neighbours (any city): recorded, never repaired in G02.
@@ -273,7 +278,8 @@ export class WorldGrowthController {
   resetToOrigins() {
     const w = this.world;
     for (const c of [...w.chunks.values()]) if (c.role === 'growth') { w.chunks.delete(c.chunkId); w.occupancy.delete(`${c.worldCoordinate.gx},${c.worldCoordinate.gy}`); }
-    w.growth = { generation: 0, step: 0, history: [], stalled: null, ...(this.growthMode === 'road' ? { mode: 'road', roadAttempts: [] } : {}), ...(w.growth.gradeProfile ? { gradeProfile: w.growth.gradeProfile, candidateCache: {} } : {}) };
+    const g = w.growth; // TWIN-04: the growth options stay on (they were dropped, and a later cross-city commit read an undefined interCityConnections)
+    w.growth = { generation: 0, step: 0, history: [], stalled: null, ...(this.growthMode === 'road' ? { mode: 'road', roadAttempts: [] } : {}), ...(g.gradeProfile ? { gradeProfile: g.gradeProfile, candidateCache: {} } : {}), ...(g.interCity ? { interCity: true, interCityConnections: [] } : {}), ...(g.junctionRamps ? { junctionRamps: true } : {}), ...(g.networkIntegrity ? { networkIntegrity: true } : {}), ...(g.entryBridges ? { entryBridges: true } : {}), ...(g.frontier ? { frontier: true } : {}), ...(g.gridGates ? { gridGates: true } : {}), ...(g.frontierPorts ? { frontierPorts: true } : {}) };
     this.lastFrontier = null;
   }
 }

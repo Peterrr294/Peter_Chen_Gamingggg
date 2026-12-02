@@ -1,0 +1,1710 @@
+{
+  "task": "CITY-03B frontier repair (Node evidence)",
+  "node": "v24.19.0",
+  "checks": [
+    {
+      "id": "advance-toward-encounter",
+      "text": "a reproducible series of legal events driven by the corridor planner reduces the free gap between the Manhattan and Venice territories (both paths), ending adjacent or closer than at the start",
+      "pass": true,
+      "detail": {
+        "both": [
+          [
+            "m",
+            [
+              -4,
+              2
+            ],
+            "urban",
+            3,
+            2
+          ],
+          [
+            "v",
+            [
+              -1,
+              1
+            ],
+            "urban",
+            2,
+            2
+          ],
+          [
+            "m",
+            [
+              -3,
+              2
+            ],
+            "urban",
+            2,
+            1
+          ],
+          [
+            "v",
+            [
+              -2,
+              1
+            ],
+            "urban",
+            1,
+            0
+          ],
+          [
+            "m",
+            [
+              -2,
+              2
+            ],
+            "urban",
+            0,
+            0
+          ],
+          [
+            "v",
+            [
+              -3,
+              1
+            ],
+            "urban",
+            0,
+            0
+          ],
+          [
+            "m",
+            [
+              -1,
+              2
+            ],
+            "refused",
+            0,
+            0
+          ],
+          [
+            "v",
+            [
+              -4,
+              1
+            ],
+            "urban",
+            0,
+            0
+          ]
+        ],
+        "venice": [
+          [
+            [
+              -1,
+              1
+            ],
+            "urban",
+            3,
+            3
+          ],
+          [
+            [
+              -2,
+              1
+            ],
+            "urban",
+            3,
+            2
+          ],
+          [
+            [
+              -3,
+              1
+            ],
+            "urban",
+            2,
+            1
+          ],
+          [
+            [
+              -4,
+              1
+            ],
+            "urban",
+            1,
+            0
+          ],
+          [
+            [
+              -5,
+              1
+            ],
+            "urban",
+            0,
+            0
+          ],
+          [
+            [
+              -4,
+              0
+            ],
+            "refused",
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "genesis-path",
+      "text": "a chunk refused before generation by its latent terrain enters real terrain genesis (CITY-02D event for the growing DNA) and then the real validators; the event records its DNA influence",
+      "pass": true,
+      "detail": [
+        {
+          "chunk": [
+            -1,
+            -1
+          ],
+          "outcome": "terrain genesis + urban growth",
+          "genesis": {
+            "event": "1218282a",
+            "ordinal": 3,
+            "dna": "veniceWaterNetwork",
+            "dryM": 26.95,
+            "canalWidth": 0.0573,
+            "policy": "CITY-03B/growth-genesis/v1",
+            "influence": {
+              "absolute": {
+                "veniceWaterNetwork": 1
+              },
+              "relative": {
+                "veniceWaterNetwork": 1
+              },
+              "strength": 1
+            },
+            "terrainMs": 305,
+            "after": {
+              "water": 0.201,
+              "buildable": 0.7,
+              "meanSlopeDeg": 4.83
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ranking-label",
+      "text": "the preferred chunk is the first step of the planned corridor and the label states that corridor (or that the cities are already adjacent); no label claims a target without a route",
+      "pass": true,
+      "detail": [
+        [
+          [
+            -4,
+            2
+          ],
+          [
+            -4,
+            2
+          ],
+          "preferred → origin-2 · corridor of 5 chunk(s)"
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ],
+          "preferred → origin-1 · corridor of 4 chunk(s)"
+        ],
+        [
+          [
+            -3,
+            2
+          ],
+          [
+            -3,
+            2
+          ],
+          "preferred → origin-2 · corridor of 3 chunk(s)"
+        ],
+        [
+          [
+            -2,
+            1
+          ],
+          [
+            -2,
+            1
+          ],
+          "preferred → origin-1 · corridor of 2 chunk(s)"
+        ],
+        [
+          [
+            -2,
+            2
+          ],
+          [
+            -2,
+            2
+          ],
+          "preferred → origin-2 · corridor of 1 chunk(s)"
+        ],
+        [
+          [
+            -3,
+            1
+          ],
+          null,
+          "preferred · cities already adjacent (no encounter target)"
+        ],
+        [
+          [
+            -1,
+            2
+          ],
+          null,
+          "preferred · cities already adjacent (no encounter target)"
+        ],
+        [
+          [
+            -4,
+            1
+          ],
+          null,
+          "preferred · cities already adjacent (no encounter target)"
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ],
+          "preferred → origin-1 · corridor of 5 chunk(s)"
+        ],
+        [
+          [
+            -2,
+            1
+          ],
+          [
+            -2,
+            1
+          ],
+          "preferred → origin-1 · corridor of 4 chunk(s)"
+        ],
+        [
+          [
+            -3,
+            1
+          ],
+          [
+            -3,
+            1
+          ],
+          "preferred → origin-1 · corridor of 3 chunk(s)"
+        ],
+        [
+          [
+            -4,
+            1
+          ],
+          [
+            -4,
+            1
+          ],
+          "preferred → origin-1 · corridor of 2 chunk(s)"
+        ],
+        [
+          [
+            -5,
+            1
+          ],
+          [
+            -5,
+            1
+          ],
+          "preferred → origin-1 · corridor of 1 chunk(s)"
+        ],
+        [
+          [
+            -4,
+            0
+          ],
+          null,
+          "preferred · cities already adjacent (no encounter target)"
+        ],
+        [
+          [
+            -1,
+            -1
+          ],
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "refusals-atomic",
+      "text": "every refused event leaves the world unchanged and every accepted one is one complete event",
+      "pass": true,
+      "detail": [
+        {
+          "i": 6,
+          "city": "manhattanGrid",
+          "chunk": [
+            -1,
+            2
+          ],
+          "stateBefore": "URBAN_GROWTH_ELIGIBLE",
+          "label": "preferred · cities already adjacent (no encounter target)",
+          "corridor": [],
+          "firstOnRoute": null,
+          "accepted": false,
+          "outcome": "refused",
+          "reason": "Candidate refused by the growth validator: No street of the new land joins your city: no parent road joined a child road (0 usable entries unmatched).",
+          "ms": 10236,
+          "hash": "f5639eb5",
+          "unchanged": true,
+          "gapBefore": 0,
+          "gapAfter": 0,
+          "genesis": null,
+          "policy": null,
+          "influence": {
+            "absolute": {
+              "veniceWaterNetwork": 0.7407407407407407
+            },
+            "strength": 0.740741,
+            "relative": {
+              "veniceWaterNetwork": 1
+            }
+          }
+        },
+        {
+          "i": 5,
+          "city": "veniceWaterNetwork",
+          "chunk": [
+            -4,
+            0
+          ],
+          "stateBefore": "URBAN_GROWTH_ELIGIBLE",
+          "label": "preferred · cities already adjacent (no encounter target)",
+          "corridor": [],
+          "firstOnRoute": null,
+          "accepted": false,
+          "outcome": "refused",
+          "reason": "Candidate refused by the growth validator: No street of the new land joins your city: no parent road joined a child road (0 usable entries unmatched).",
+          "ms": 3892,
+          "hash": "6a1dcb34",
+          "unchanged": true,
+          "gapBefore": 0,
+          "gapAfter": 0,
+          "genesis": null,
+          "policy": null,
+          "influence": {
+            "absolute": {
+              "manhattanGrid": 0.63060411981455,
+              "veniceWaterNetwork": 0.2592592592592593
+            },
+            "strength": 0.889863,
+            "relative": {
+              "manhattanGrid": 0.7086527377617198,
+              "veniceWaterNetwork": 0.2913472622382802
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "terrain-only",
+      "text": "a genesis-eligible chunk whose new terrain is valid but has no legal road network yet commits its terrain alone (TERRAIN_COMMITTED, genesis event with DNA provenance and the urban refusal recorded); the next attempt is urban growth on the committed terrain (no second genesis) and the world replays exactly",
+      "pass": true,
+      "detail": {
+        "chunk": [
+          -5,
+          0
+        ],
+        "before": {
+          "state": "TERRAIN_GENESIS_ELIGIBLE",
+          "reason": "before generation: terrain: terrain type mountain incompatible; Venice terrain genesis can create its land first"
+        },
+        "accepted": true,
+        "detail": {
+          "city": "veniceWaterNetwork",
+          "chunkId": null,
+          "cell": {
+            "gx": -5,
+            "gy": 0
+          },
+          "terrainOnly": true,
+          "genesis": {
+            "event": "b493e637",
+            "ordinal": 3,
+            "dna": "veniceWaterNetwork",
+            "dryM": 30.98,
+            "canalWidth": 0.0757,
+            "policy": "CITY-03B/growth-genesis/v1",
+            "influence": {
+              "absolute": {
+                "manhattanGrid": 0.7407407407407407
+              },
+              "relative": {
+                "manhattanGrid": 1
+              },
+              "strength": 0.740741
+            },
+            "terrainMs": 487,
+            "after": {
+              "water": 0.152,
+              "buildable": 0.848,
+              "meanSlopeDeg": 1.91
+            },
+            "urbanRefusal": "before generation on the new terrain: terrain: terrain type mountain incompatible"
+          },
+          "outcome": "terrain committed; urban growth not possible yet",
+          "reason": "before generation on the new terrain: terrain: terrain type mountain incompatible"
+        },
+        "hashBefore": "6a1dcb34",
+        "hashAfter": "3d19ad71",
+        "after": {
+          "state": "TERRAIN_COMMITTED",
+          "reason": "terrain committed; urban growth not possible yet: terrain: terrain type mountain incompatible"
+        },
+        "again": {
+          "accepted": false,
+          "outcome": "terrain committed; urban growth not possible yet: terrain: terrain type mountain incompatible",
+          "ms": 0
+        },
+        "terrainEventsAfterRetry": 3,
+        "replay": true
+      }
+    },
+    {
+      "id": "blocked-precise",
+      "text": "occupied chunks, non-adjacent (remote) chunks and validator refusals stay refused with a specific reason; no remote growth; every frontier chunk carries one of the eight states",
+      "pass": true,
+      "detail": {
+        "frontierBlocked": [
+          [
+            -4,
+            1,
+            "occupied by Venice"
+          ],
+          [
+            -3,
+            1,
+            "occupied by Venice"
+          ],
+          [
+            -2,
+            1,
+            "occupied by Venice"
+          ],
+          [
+            -1,
+            2,
+            "No street of the new land joins your city: no parent road joined a child road (0 usable entries unmatched)."
+          ],
+          [
+            -4,
+            2,
+            "occupied by Manhattan"
+          ],
+          [
+            -3,
+            2,
+            "occupied by Manhattan"
+          ],
+          [
+            -2,
+            2,
+            "occupied by Manhattan"
+          ]
+        ],
+        "refusedEvents": [
+          [
+            "manhattanGrid",
+            [
+              -1,
+              2
+            ],
+            "Candidate refused by the growth validator: No street of the new land joins your city: no parent road joined a child road (0 usable entries unmatched)."
+          ],
+          [
+            "veniceWaterNetwork",
+            [
+              -4,
+              0
+            ],
+            "Candidate refused by the growth validator: No street of the new land joins your city: no parent road joined a child road (0 usable entries unmatched)."
+          ]
+        ],
+        "occupied": "(-1, 0) is not on the frontier of Manhattan (not adjacent to its territory): nothing is generated.",
+        "remote": "(4, -6) is not on the frontier of Manhattan (not adjacent to its territory): nothing is generated.",
+        "states": [
+          "URBAN_GROWTH_ELIGIBLE",
+          "BLOCKED_WITH_REASON",
+          "TERRAIN_GENESIS_ELIGIBLE"
+        ]
+      }
+    },
+    {
+      "id": "no-retry-loop",
+      "text": "a refused chunk is withdrawn after repeated identical refusals (BLOCKED_WITH_REASON); a further click costs milliseconds and generates nothing",
+      "pass": true,
+      "detail": {
+        "chunk": [
+          -1,
+          2
+        ],
+        "first": "Candidate refused by the growth validator: No street of the new land joins your city: no parent road joined a child road (0 usable entries unmatched).",
+        "again": "Blocked: No street of the new land joins your city: no parent road joined a child road (0 usable entries unmatched).",
+        "third": "Blocked: No street of the new land joins your city: no parent road joined a child road (0 usable entries unmatched).",
+        "thirdMs": 0,
+        "state": "BLOCKED_WITH_REASON",
+        "stateReason": "No street of the new land joins your city: no parent road joined a child road (0 usable entries unmatched)."
+      }
+    },
+    {
+      "id": "validity",
+      "text": "every committed region of both development worlds (including genesis regions) has 0 invalid buildings, 0 street crossings, 0 parcels without frontage and no duplicate building ownership",
+      "pass": true,
+      "detail": {
+        "both": {
+          "regions": 9,
+          "invalid": 0,
+          "crossings": 0,
+          "noFrontage": 0,
+          "buildings": 13212,
+          "duplicateBuildings": 0
+        },
+        "venice": {
+          "regions": 7,
+          "invalid": 0,
+          "crossings": 0,
+          "noFrontage": 0,
+          "buildings": 7540,
+          "duplicateBuildings": 0
+        }
+      }
+    },
+    {
+      "id": "undo-replay",
+      "text": "both development worlds (with genesis and terrain-only events) replay to the identical hash and terrain; undo returns the previous event hash",
+      "pass": true,
+      "detail": {
+        "both": {
+          "hash": "d3dd9184",
+          "replay": "d3dd9184",
+          "terrainKey": [
+            "9b455eb1",
+            "9b455eb1"
+          ],
+          "undo": "f5639eb5",
+          "previous": "f5639eb5"
+        },
+        "venice": {
+          "hash": "6a1dcb34",
+          "replay": "6a1dcb34",
+          "terrainKey": [
+            "9b455eb1",
+            "9b455eb1"
+          ],
+          "undo": "d0f409fb",
+          "previous": "d0f409fb"
+        }
+      }
+    },
+    {
+      "id": "unique-preserved",
+      "text": "CITY-03A origin uniqueness is preserved (a second Venice is refused)",
+      "pass": true,
+      "detail": "Venice is already used in this world by origin-2 (one origin per DNA, CITY-03A/unique-dna/v1)."
+    },
+    {
+      "id": "legacy-preserved",
+      "text": "earlier worlds are unchanged: the CITY-03A encounter world (1c2a5240) and the CITY-02F world (30c3567f) replay to their recorded hashes under their own classes",
+      "pass": true,
+      "detail": {
+        "city03a": [
+          "1c2a5240",
+          "1c2a5240"
+        ],
+        "city02f": [
+          "30c3567f",
+          "30c3567f"
+        ],
+        "ms": 90274
+      }
+    }
+  ],
+  "paths": {
+    "both": {
+      "events": [
+        {
+          "i": 0,
+          "city": "manhattanGrid",
+          "chunk": [
+            -4,
+            2
+          ],
+          "stateBefore": "URBAN_GROWTH_ELIGIBLE",
+          "label": "preferred → origin-2 · corridor of 5 chunk(s)",
+          "corridor": [
+            [
+              -4,
+              2,
+              "URBAN_GROWTH_ELIGIBLE"
+            ],
+            [
+              -3,
+              2,
+              "UNKNOWN"
+            ],
+            [
+              -2,
+              2,
+              "UNKNOWN"
+            ],
+            [
+              -1,
+              2,
+              "UNKNOWN"
+            ],
+            [
+              -1,
+              1,
+              "UNKNOWN"
+            ]
+          ],
+          "firstOnRoute": [
+            -4,
+            2
+          ],
+          "accepted": true,
+          "outcome": "urban",
+          "reason": null,
+          "ms": 9508,
+          "hash": "49f7d653",
+          "unchanged": null,
+          "gapBefore": 3,
+          "gapAfter": 2,
+          "genesis": null,
+          "policy": {
+            "kind": "hybrid",
+            "version": "PLAY-01E/negotiation-v2 + CITY-02D/dna-influence/v1",
+            "primary": "manhattanGrid",
+            "secondary": "veniceWaterNetwork",
+            "parentSide": "minX",
+            "influence": {
+              "primaryMax": 1,
+              "secondaryMax": 0.263
+            },
+            "params": {
+              "version": "CITY-03A/dna-influence/v1",
+              "coreM": 1024,
+              "outerM": 4096,
+              "minStrength": 0.05,
+              "baseline": "no significant influence: the growing city keeps its own DNA (growth provenance), no other DNA is assumed"
+            }
+          },
+          "influence": {
+            "absolute": {
+              "manhattanGrid": 1,
+              "veniceWaterNetwork": 0.04731717678516523
+            },
+            "strength": 1.047317,
+            "relative": {
+              "manhattanGrid": 0.954820585555171,
+              "veniceWaterNetwork": 0.04517941444482901
+            }
+          }
+        },
+        {
+          "i": 1,
+          "city": "veniceWaterNetwork",
+          "chunk": [
+            -1,
+            1
+          ],
+          "stateBefore": "URBAN_GROWTH_ELIGIBLE",
+          "label": "preferred → origin-1 · corridor of 4 chunk(s)",
+          "corridor": [
+            [
+              -1,
+              1,
+              "URBAN_GROWTH_ELIGIBLE"
+            ],
+            [
+              -1,
+              2,
+              "UNKNOWN"
+            ],
+            [
+              -2,
+              2,
+              "UNKNOWN"
+            ],
+            [
+              -3,
+              2,
+              "UNKNOWN"
+            ]
+          ],
+          "firstOnRoute": [
+            -1,
+            1
+          ],
+          "accepted": true,
+          "outcome": "urban",
+          "reason": null,
+          "ms": 3316,
+          "hash": "403e1611",
+          "unchanged": null,
+          "gapBefore": 2,
+          "gapAfter": 2,
+          "genesis": null,
+          "policy": {
+            "kind": "single",
+            "engineDNA": "veniceWaterNetwork",
+            "absolute": {
+              "veniceWaterNetwork": 1
+            }
+          },
+          "influence": {
+            "absolute": {
+              "veniceWaterNetwork": 1
+            },
+            "strength": 1,
+            "relative": {
+              "veniceWaterNetwork": 1
+            }
+          }
+        },
+        {
+          "i": 2,
+          "city": "manhattanGrid",
+          "chunk": [
+            -3,
+            2
+          ],
+          "stateBefore": "URBAN_GROWTH_ELIGIBLE",
+          "label": "preferred → origin-2 · corridor of 3 chunk(s)",
+          "corridor": [
+            [
+              -3,
+              2,
+              "URBAN_GROWTH_ELIGIBLE"
+            ],
+            [
+              -2,
+              2,
+              "UNKNOWN"
+            ],
+            [
+              -1,
+              2,
+              "UNKNOWN"
+            ]
+          ],
+          "firstOnRoute": [
+            -3,
+            2
+          ],
+          "accepted": true,
+          "outcome": "urban",
+          "reason": null,
+          "ms": 8842,
+          "hash": "96ff5128",
+          "unchanged": null,
+          "gapBefore": 2,
+          "gapAfter": 1,
+          "genesis": null,
+          "policy": {
+            "kind": "hybrid",
+            "version": "PLAY-01E/negotiation-v2 + CITY-02D/dna-influence/v1",
+            "primary": "manhattanGrid",
+            "secondary": "veniceWaterNetwork",
+            "parentSide": "minX",
+            "influence": {
+              "primaryMax": 0.91,
+              "secondaryMax": 0.648
+            },
+            "params": {
+              "version": "CITY-03A/dna-influence/v1",
+              "coreM": 1024,
+              "outerM": 4096,
+              "minStrength": 0.05,
+              "baseline": "no significant influence: the growing city keeps its own DNA (growth provenance), no other DNA is assumed"
+            }
+          },
+          "influence": {
+            "absolute": {
+              "manhattanGrid": 0.7407407407407407,
+              "veniceWaterNetwork": 0.3384105551795408
+            },
+            "strength": 1.079151,
+            "relative": {
+              "manhattanGrid": 0.6864104630565724,
+              "veniceWaterNetwork": 0.31358953694342745
+            }
+          }
+        },
+        {
+          "i": 3,
+          "city": "veniceWaterNetwork",
+          "chunk": [
+            -2,
+            1
+          ],
+          "stateBefore": "URBAN_GROWTH_ELIGIBLE",
+          "label": "preferred → origin-1 · corridor of 2 chunk(s)",
+          "corridor": [
+            [
+              -2,
+              1,
+              "URBAN_GROWTH_ELIGIBLE"
+            ],
+            [
+              -2,
+              2,
+              "UNKNOWN"
+            ]
+          ],
+          "firstOnRoute": [
+            -2,
+            1
+          ],
+          "accepted": true,
+          "outcome": "urban",
+          "reason": null,
+          "ms": 4353,
+          "hash": "2dd7136a",
+          "unchanged": null,
+          "gapBefore": 1,
+          "gapAfter": 0,
+          "genesis": null,
+          "policy": {
+            "kind": "hybrid",
+            "version": "PLAY-01E/negotiation-v2 + CITY-02D/dna-influence/v1",
+            "primary": "veniceWaterNetwork",
+            "secondary": "manhattanGrid",
+            "parentSide": "maxX",
+            "influence": {
+              "primaryMax": 1,
+              "secondaryMax": 0.442
+            },
+            "params": {
+              "version": "CITY-03A/dna-influence/v1",
+              "coreM": 1024,
+              "outerM": 4096,
+              "minStrength": 0.05,
+              "baseline": "no significant influence: the growing city keeps its own DNA (growth provenance), no other DNA is assumed"
+            }
+          },
+          "influence": {
+            "absolute": {
+              "manhattanGrid": 0.19037840916328475,
+              "veniceWaterNetwork": 0.9480733239424689
+            },
+            "strength": 1.138452,
+            "relative": {
+              "manhattanGrid": 0.16722571860286325,
+              "veniceWaterNetwork": 0.8327742813971366
+            }
+          }
+        },
+        {
+          "i": 4,
+          "city": "manhattanGrid",
+          "chunk": [
+            -2,
+            2
+          ],
+          "stateBefore": "URBAN_GROWTH_ELIGIBLE",
+          "label": "preferred → origin-2 · corridor of 1 chunk(s)",
+          "corridor": [
+            [
+              -2,
+              2,
+              "URBAN_GROWTH_ELIGIBLE"
+            ]
+          ],
+          "firstOnRoute": [
+            -2,
+            2
+          ],
+          "accepted": true,
+          "outcome": "urban",
+          "reason": null,
+          "ms": 9216,
+          "hash": "1c501c23",
+          "unchanged": null,
+          "gapBefore": 0,
+          "gapAfter": 0,
+          "genesis": null,
+          "policy": {
+            "kind": "hybrid",
+            "version": "PLAY-01E/negotiation-v2 + CITY-02D/dna-influence/v1",
+            "primary": "manhattanGrid",
+            "secondary": "veniceWaterNetwork",
+            "parentSide": "minX",
+            "influence": {
+              "primaryMax": 0.472,
+              "secondaryMax": 0.879
+            },
+            "params": {
+              "version": "CITY-03A/dna-influence/v1",
+              "coreM": 1024,
+              "outerM": 4096,
+              "minStrength": 0.05,
+              "baseline": "no significant influence: the growing city keeps its own DNA (growth provenance), no other DNA is assumed"
+            }
+          },
+          "influence": {
+            "absolute": {
+              "manhattanGrid": 0.2592592592592593,
+              "veniceWaterNetwork": 0.63060411981455
+            },
+            "strength": 0.889863,
+            "relative": {
+              "manhattanGrid": 0.2913472622382802,
+              "veniceWaterNetwork": 0.7086527377617198
+            }
+          }
+        },
+        {
+          "i": 5,
+          "city": "veniceWaterNetwork",
+          "chunk": [
+            -3,
+            1
+          ],
+          "stateBefore": "URBAN_GROWTH_ELIGIBLE",
+          "label": "preferred · cities already adjacent (no encounter target)",
+          "corridor": [],
+          "firstOnRoute": null,
+          "accepted": true,
+          "outcome": "urban",
+          "reason": null,
+          "ms": 5199,
+          "hash": "f5639eb5",
+          "unchanged": null,
+          "gapBefore": 0,
+          "gapAfter": 0,
+          "genesis": null,
+          "policy": {
+            "kind": "hybrid",
+            "version": "PLAY-01E/negotiation-v2 + CITY-02D/dna-influence/v1",
+            "primary": "veniceWaterNetwork",
+            "secondary": "manhattanGrid",
+            "parentSide": "maxX",
+            "influence": {
+              "primaryMax": 0.879,
+              "secondaryMax": 0.879
+            },
+            "params": {
+              "version": "CITY-03A/dna-influence/v1",
+              "coreM": 1024,
+              "outerM": 4096,
+              "minStrength": 0.05,
+              "baseline": "no significant influence: the growing city keeps its own DNA (growth provenance), no other DNA is assumed"
+            }
+          },
+          "influence": {
+            "absolute": {
+              "manhattanGrid": 0.63060411981455,
+              "veniceWaterNetwork": 0.63060411981455
+            },
+            "strength": 1.261208,
+            "relative": {
+              "manhattanGrid": 0.5,
+              "veniceWaterNetwork": 0.5
+            }
+          }
+        },
+        {
+          "i": 6,
+          "city": "manhattanGrid",
+          "chunk": [
+            -1,
+            2
+          ],
+          "stateBefore": "URBAN_GROWTH_ELIGIBLE",
+          "label": "preferred · cities already adjacent (no encounter target)",
+          "corridor": [],
+          "firstOnRoute": null,
+          "accepted": false,
+          "outcome": "refused",
+          "reason": "Candidate refused by the growth validator: No street of the new land joins your city: no parent road joined a child road (0 usable entries unmatched).",
+          "ms": 10236,
+          "hash": "f5639eb5",
+          "unchanged": true,
+          "gapBefore": 0,
+          "gapAfter": 0,
+          "genesis": null,
+          "policy": null,
+          "influence": {
+            "absolute": {
+              "veniceWaterNetwork": 0.7407407407407407
+            },
+            "strength": 0.740741,
+            "relative": {
+              "veniceWaterNetwork": 1
+            }
+          }
+        },
+        {
+          "i": 7,
+          "city": "veniceWaterNetwork",
+          "chunk": [
+            -4,
+            1
+          ],
+          "stateBefore": "URBAN_GROWTH_ELIGIBLE",
+          "label": "preferred · cities already adjacent (no encounter target)",
+          "corridor": [],
+          "firstOnRoute": null,
+          "accepted": true,
+          "outcome": "urban",
+          "reason": null,
+          "ms": 7175,
+          "hash": "d3dd9184",
+          "unchanged": null,
+          "gapBefore": 0,
+          "gapAfter": 0,
+          "genesis": null,
+          "policy": {
+            "kind": "hybrid",
+            "version": "PLAY-01E/negotiation-v2 + CITY-02D/dna-influence/v1",
+            "primary": "veniceWaterNetwork",
+            "secondary": "manhattanGrid",
+            "parentSide": "maxX",
+            "influence": {
+              "primaryMax": 0.442,
+              "secondaryMax": 1
+            },
+            "params": {
+              "version": "CITY-03A/dna-influence/v1",
+              "coreM": 1024,
+              "outerM": 4096,
+              "minStrength": 0.05,
+              "baseline": "no significant influence: the growing city keeps its own DNA (growth provenance), no other DNA is assumed"
+            }
+          },
+          "influence": {
+            "absolute": {
+              "manhattanGrid": 0.9480733239424689,
+              "veniceWaterNetwork": 0.19037840916328475
+            },
+            "strength": 1.138452,
+            "relative": {
+              "manhattanGrid": 0.8327742813971366,
+              "veniceWaterNetwork": 0.16722571860286325
+            }
+          }
+        }
+      ],
+      "hash": "d3dd9184",
+      "history": 11,
+      "replay": {
+        "hash": "d3dd9184",
+        "replay": "d3dd9184",
+        "terrainKey": [
+          "9b455eb1",
+          "9b455eb1"
+        ],
+        "undo": "f5639eb5",
+        "previous": "f5639eb5"
+      }
+    },
+    "venice": {
+      "events": [
+        {
+          "i": 0,
+          "city": "veniceWaterNetwork",
+          "chunk": [
+            -1,
+            1
+          ],
+          "stateBefore": "URBAN_GROWTH_ELIGIBLE",
+          "label": "preferred → origin-1 · corridor of 5 chunk(s)",
+          "corridor": [
+            [
+              -1,
+              1,
+              "URBAN_GROWTH_ELIGIBLE"
+            ],
+            [
+              -1,
+              2,
+              "UNKNOWN"
+            ],
+            [
+              -2,
+              2,
+              "UNKNOWN"
+            ],
+            [
+              -3,
+              2,
+              "UNKNOWN"
+            ],
+            [
+              -4,
+              2,
+              "UNKNOWN"
+            ]
+          ],
+          "firstOnRoute": [
+            -1,
+            1
+          ],
+          "accepted": true,
+          "outcome": "urban",
+          "reason": null,
+          "ms": 3294,
+          "hash": "c5690302",
+          "unchanged": null,
+          "gapBefore": 3,
+          "gapAfter": 3,
+          "genesis": null,
+          "policy": {
+            "kind": "single",
+            "engineDNA": "veniceWaterNetwork",
+            "absolute": {
+              "veniceWaterNetwork": 1
+            }
+          },
+          "influence": {
+            "absolute": {
+              "veniceWaterNetwork": 1
+            },
+            "strength": 1,
+            "relative": {
+              "veniceWaterNetwork": 1
+            }
+          }
+        },
+        {
+          "i": 1,
+          "city": "veniceWaterNetwork",
+          "chunk": [
+            -2,
+            1
+          ],
+          "stateBefore": "URBAN_GROWTH_ELIGIBLE",
+          "label": "preferred → origin-1 · corridor of 4 chunk(s)",
+          "corridor": [
+            [
+              -2,
+              1,
+              "URBAN_GROWTH_ELIGIBLE"
+            ],
+            [
+              -2,
+              2,
+              "UNKNOWN"
+            ],
+            [
+              -3,
+              2,
+              "UNKNOWN"
+            ],
+            [
+              -4,
+              2,
+              "UNKNOWN"
+            ]
+          ],
+          "firstOnRoute": [
+            -2,
+            1
+          ],
+          "accepted": true,
+          "outcome": "urban",
+          "reason": null,
+          "ms": 4330,
+          "hash": "495480ae",
+          "unchanged": null,
+          "gapBefore": 3,
+          "gapAfter": 2,
+          "genesis": null,
+          "policy": {
+            "kind": "hybrid",
+            "version": "PLAY-01E/negotiation-v2 + CITY-02D/dna-influence/v1",
+            "primary": "veniceWaterNetwork",
+            "secondary": "manhattanGrid",
+            "parentSide": "maxX",
+            "influence": {
+              "primaryMax": 1,
+              "secondaryMax": 0.442
+            },
+            "params": {
+              "version": "CITY-03A/dna-influence/v1",
+              "coreM": 1024,
+              "outerM": 4096,
+              "minStrength": 0.05,
+              "baseline": "no significant influence: the growing city keeps its own DNA (growth provenance), no other DNA is assumed"
+            }
+          },
+          "influence": {
+            "absolute": {
+              "manhattanGrid": 0.19037840916328475,
+              "veniceWaterNetwork": 0.9480733239424689
+            },
+            "strength": 1.138452,
+            "relative": {
+              "manhattanGrid": 0.16722571860286325,
+              "veniceWaterNetwork": 0.8327742813971366
+            }
+          }
+        },
+        {
+          "i": 2,
+          "city": "veniceWaterNetwork",
+          "chunk": [
+            -3,
+            1
+          ],
+          "stateBefore": "URBAN_GROWTH_ELIGIBLE",
+          "label": "preferred → origin-1 · corridor of 3 chunk(s)",
+          "corridor": [
+            [
+              -3,
+              1,
+              "URBAN_GROWTH_ELIGIBLE"
+            ],
+            [
+              -3,
+              2,
+              "UNKNOWN"
+            ],
+            [
+              -4,
+              2,
+              "UNKNOWN"
+            ]
+          ],
+          "firstOnRoute": [
+            -3,
+            1
+          ],
+          "accepted": true,
+          "outcome": "urban",
+          "reason": null,
+          "ms": 4957,
+          "hash": "f990c534",
+          "unchanged": null,
+          "gapBefore": 2,
+          "gapAfter": 1,
+          "genesis": null,
+          "policy": {
+            "kind": "hybrid",
+            "version": "PLAY-01E/negotiation-v2 + CITY-02D/dna-influence/v1",
+            "primary": "veniceWaterNetwork",
+            "secondary": "manhattanGrid",
+            "parentSide": "maxX",
+            "influence": {
+              "primaryMax": 0.879,
+              "secondaryMax": 0.879
+            },
+            "params": {
+              "version": "CITY-03A/dna-influence/v1",
+              "coreM": 1024,
+              "outerM": 4096,
+              "minStrength": 0.05,
+              "baseline": "no significant influence: the growing city keeps its own DNA (growth provenance), no other DNA is assumed"
+            }
+          },
+          "influence": {
+            "absolute": {
+              "manhattanGrid": 0.63060411981455,
+              "veniceWaterNetwork": 0.63060411981455
+            },
+            "strength": 1.261208,
+            "relative": {
+              "manhattanGrid": 0.5,
+              "veniceWaterNetwork": 0.5
+            }
+          }
+        },
+        {
+          "i": 3,
+          "city": "veniceWaterNetwork",
+          "chunk": [
+            -4,
+            1
+          ],
+          "stateBefore": "URBAN_GROWTH_ELIGIBLE",
+          "label": "preferred → origin-1 · corridor of 2 chunk(s)",
+          "corridor": [
+            [
+              -4,
+              1,
+              "URBAN_GROWTH_ELIGIBLE"
+            ],
+            [
+              -4,
+              2,
+              "UNKNOWN"
+            ]
+          ],
+          "firstOnRoute": [
+            -4,
+            1
+          ],
+          "accepted": true,
+          "outcome": "urban",
+          "reason": null,
+          "ms": 6878,
+          "hash": "d0f409fb",
+          "unchanged": null,
+          "gapBefore": 1,
+          "gapAfter": 0,
+          "genesis": null,
+          "policy": {
+            "kind": "hybrid",
+            "version": "PLAY-01E/negotiation-v2 + CITY-02D/dna-influence/v1",
+            "primary": "veniceWaterNetwork",
+            "secondary": "manhattanGrid",
+            "parentSide": "maxX",
+            "influence": {
+              "primaryMax": 0.442,
+              "secondaryMax": 1
+            },
+            "params": {
+              "version": "CITY-03A/dna-influence/v1",
+              "coreM": 1024,
+              "outerM": 4096,
+              "minStrength": 0.05,
+              "baseline": "no significant influence: the growing city keeps its own DNA (growth provenance), no other DNA is assumed"
+            }
+          },
+          "influence": {
+            "absolute": {
+              "manhattanGrid": 0.9480733239424689,
+              "veniceWaterNetwork": 0.19037840916328475
+            },
+            "strength": 1.138452,
+            "relative": {
+              "manhattanGrid": 0.8327742813971366,
+              "veniceWaterNetwork": 0.16722571860286325
+            }
+          }
+        },
+        {
+          "i": 4,
+          "city": "veniceWaterNetwork",
+          "chunk": [
+            -5,
+            1
+          ],
+          "stateBefore": "URBAN_GROWTH_ELIGIBLE",
+          "label": "preferred → origin-1 · corridor of 1 chunk(s)",
+          "corridor": [
+            [
+              -5,
+              1,
+              "URBAN_GROWTH_ELIGIBLE"
+            ]
+          ],
+          "firstOnRoute": [
+            -5,
+            1
+          ],
+          "accepted": true,
+          "outcome": "urban",
+          "reason": null,
+          "ms": 2530,
+          "hash": "6a1dcb34",
+          "unchanged": null,
+          "gapBefore": 0,
+          "gapAfter": 0,
+          "genesis": null,
+          "policy": {
+            "kind": "single",
+            "engineDNA": "veniceWaterNetwork",
+            "absolute": {
+              "manhattanGrid": 1
+            }
+          },
+          "influence": {
+            "absolute": {
+              "manhattanGrid": 1
+            },
+            "strength": 1,
+            "relative": {
+              "manhattanGrid": 1
+            }
+          }
+        },
+        {
+          "i": 5,
+          "city": "veniceWaterNetwork",
+          "chunk": [
+            -4,
+            0
+          ],
+          "stateBefore": "URBAN_GROWTH_ELIGIBLE",
+          "label": "preferred · cities already adjacent (no encounter target)",
+          "corridor": [],
+          "firstOnRoute": null,
+          "accepted": false,
+          "outcome": "refused",
+          "reason": "Candidate refused by the growth validator: No street of the new land joins your city: no parent road joined a child road (0 usable entries unmatched).",
+          "ms": 3892,
+          "hash": "6a1dcb34",
+          "unchanged": true,
+          "gapBefore": 0,
+          "gapAfter": 0,
+          "genesis": null,
+          "policy": null,
+          "influence": {
+            "absolute": {
+              "manhattanGrid": 0.63060411981455,
+              "veniceWaterNetwork": 0.2592592592592593
+            },
+            "strength": 0.889863,
+            "relative": {
+              "manhattanGrid": 0.7086527377617198,
+              "veniceWaterNetwork": 0.2913472622382802
+            }
+          }
+        }
+      ],
+      "hash": "6a1dcb34",
+      "history": 9,
+      "replay": {
+        "hash": "6a1dcb34",
+        "replay": "6a1dcb34",
+        "terrainKey": [
+          "9b455eb1",
+          "9b455eb1"
+        ],
+        "undo": "d0f409fb",
+        "previous": "d0f409fb"
+      }
+    }
+  },
+  "performance": {
+    "path1Ms": 77506,
+    "path2Ms": 43328,
+    "replay_bothMs": 61547,
+    "replay_veniceMs": 35523
+  },
+  "genesis": {
+    "chunk": [
+      -1,
+      -1
+    ],
+    "before": {
+      "state": "TERRAIN_GENESIS_ELIGIBLE",
+      "reason": "before generation: terrain: slope barrier: mean land slope 12.18° > 12°; Venice terrain genesis can create its land first"
+    },
+    "accepted": true,
+    "outcome": "terrain genesis + urban growth",
+    "genesis": {
+      "event": "1218282a",
+      "ordinal": 3,
+      "dna": "veniceWaterNetwork",
+      "dryM": 26.95,
+      "canalWidth": 0.0573,
+      "policy": "CITY-03B/growth-genesis/v1",
+      "influence": {
+        "absolute": {
+          "veniceWaterNetwork": 1
+        },
+        "relative": {
+          "veniceWaterNetwork": 1
+        },
+        "strength": 1
+      },
+      "terrainMs": 305,
+      "after": {
+        "water": 0.201,
+        "buildable": 0.7,
+        "meanSlopeDeg": 4.83
+      }
+    },
+    "policy": {
+      "kind": "single",
+      "engineDNA": "veniceWaterNetwork",
+      "absolute": {
+        "veniceWaterNetwork": 1
+      }
+    },
+    "ms": 4052,
+    "hashBefore": "624eb3f6",
+    "hashAfter": "19382693",
+    "validity": {
+      "regions": 3,
+      "invalid": 0,
+      "crossings": 0,
+      "noFrontage": 0,
+      "buildings": 3043,
+      "duplicateBuildings": 0
+    }
+  },
+  "terrainOnly": {
+    "chunk": [
+      -5,
+      0
+    ],
+    "before": {
+      "state": "TERRAIN_GENESIS_ELIGIBLE",
+      "reason": "before generation: terrain: terrain type mountain incompatible; Venice terrain genesis can create its land first"
+    },
+    "accepted": true,
+    "detail": {
+      "city": "veniceWaterNetwork",
+      "chunkId": null,
+      "cell": {
+        "gx": -5,
+        "gy": 0
+      },
+      "terrainOnly": true,
+      "genesis": {
+        "event": "b493e637",
+        "ordinal": 3,
+        "dna": "veniceWaterNetwork",
+        "dryM": 30.98,
+        "canalWidth": 0.0757,
+        "policy": "CITY-03B/growth-genesis/v1",
+        "influence": {
+          "absolute": {
+            "manhattanGrid": 0.7407407407407407
+          },
+          "relative": {
+            "manhattanGrid": 1
+          },
+          "strength": 0.740741
+        },
+        "terrainMs": 487,
+        "after": {
+          "water": 0.152,
+          "buildable": 0.848,
+          "meanSlopeDeg": 1.91
+        },
+        "urbanRefusal": "before generation on the new terrain: terrain: terrain type mountain incompatible"
+      },
+      "outcome": "terrain committed; urban growth not possible yet",
+      "reason": "before generation on the new terrain: terrain: terrain type mountain incompatible"
+    },
+    "hashBefore": "6a1dcb34",
+    "hashAfter": "3d19ad71",
+    "after": {
+      "state": "TERRAIN_COMMITTED",
+      "reason": "terrain committed; urban growth not possible yet: terrain: terrain type mountain incompatible"
+    },
+    "again": {
+      "accepted": false,
+      "outcome": "terrain committed; urban growth not possible yet: terrain: terrain type mountain incompatible",
+      "ms": 0
+    },
+    "terrainEventsAfterRetry": 3,
+    "replay": true
+  },
+  "blocked": {
+    "frontierBlocked": [
+      [
+        -4,
+        1,
+        "occupied by Venice"
+      ],
+      [
+        -3,
+        1,
+        "occupied by Venice"
+      ],
+      [
+        -2,
+        1,
+        "occupied by Venice"
+      ],
+      [
+        -1,
+        2,
+        "No street of the new land joins your city: no parent road joined a child road (0 usable entries unmatched)."
+      ],
+      [
+        -4,
+        2,
+        "occupied by Manhattan"
+      ],
+      [
+        -3,
+        2,
+        "occupied by Manhattan"
+      ],
+      [
+        -2,
+        2,
+        "occupied by Manhattan"
+      ]
+    ],
+    "refusedEvents": [
+      [
+        "manhattanGrid",
+        [
+          -1,
+          2
+        ],
+        "Candidate refused by the growth validator: No street of the new land joins your city: no parent road joined a child road (0 usable entries unmatched)."
+      ],
+      [
+        "veniceWaterNetwork",
+        [
+          -4,
+          0
+        ],
+        "Candidate refused by the growth validator: No street of the new land joins your city: no parent road joined a child road (0 usable entries unmatched)."
+      ]
+    ],
+    "occupied": "(-1, 0) is not on the frontier of Manhattan (not adjacent to its territory): nothing is generated.",
+    "remote": "(4, -6) is not on the frontier of Manhattan (not adjacent to its territory): nothing is generated.",
+    "states": [
+      "URBAN_GROWTH_ELIGIBLE",
+      "BLOCKED_WITH_REASON",
+      "TERRAIN_GENESIS_ELIGIBLE"
+    ]
+  },
+  "retry": {
+    "chunk": [
+      -1,
+      2
+    ],
+    "first": "Candidate refused by the growth validator: No street of the new land joins your city: no parent road joined a child road (0 usable entries unmatched).",
+    "again": "Blocked: No street of the new land joins your city: no parent road joined a child road (0 usable entries unmatched).",
+    "third": "Blocked: No street of the new land joins your city: no parent road joined a child road (0 usable entries unmatched).",
+    "thirdMs": 0,
+    "state": "BLOCKED_WITH_REASON",
+    "stateReason": "No street of the new land joins your city: no parent road joined a child road (0 usable entries unmatched)."
+  },
+  "validity": {
+    "both": {
+      "regions": 9,
+      "invalid": 0,
+      "crossings": 0,
+      "noFrontage": 0,
+      "buildings": 13212,
+      "duplicateBuildings": 0
+    },
+    "venice": {
+      "regions": 7,
+      "invalid": 0,
+      "crossings": 0,
+      "noFrontage": 0,
+      "buildings": 7540,
+      "duplicateBuildings": 0
+    }
+  },
+  "legacy": {
+    "city03a": [
+      "1c2a5240",
+      "1c2a5240"
+    ],
+    "city02f": [
+      "30c3567f",
+      "30c3567f"
+    ],
+    "ms": 90274
+  }
+}

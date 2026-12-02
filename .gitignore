@@ -53,3 +53,19 @@ ui-debug.log*
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Final-review video masters are >= 100 MB (over GitHub's file limit). They stay on
+# disk only; the website ships the 1080p web edition A_CITY_OF_CITIES_FINAL_REVIEW_WEB.mp4.
+docs/assets/videos/A_CITY_OF_CITIES_FINAL_REVIEW.mp4
+docs/assets/videos/A_CITY_OF_CITIES_FINAL_REVIEW_LIVE.mp4
+docs/assets/videos/A_CITY_OF_CITIES_LIVE_PRESENTATION.mp4
+docs/assets/videos/PART_03_A_WORLD_IN_MOTION.mp4
+docs/assets/videos/PART_03_LIVE_PRESENTATION.mp4
+docs/assets/videos/.*.staging.mp4
+# 97 MB PLAY-01E screencast (over the 95 MB repo cap); regenerate with
+# scripts/verify-play-01e-browser.mjs.
+docs/assets/screenshots/procedural-mini-world/play-01e-growth-recording.html
+
+# Local agent scratch state
+.taste-skill/
+.reboot-baseline.json

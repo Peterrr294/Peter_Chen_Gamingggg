@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="page-type" content="software" />
+  <meta name="description" content="Place Manhattan and Venice origins on one shared terrain, then watch both cities establish themselves, grow toward each other and negotiate where they meet." />
+  <meta name="theme-color" content="#d0d4d8" />
+  <title>A City of Cities — World Composer</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./composer.css" />
+</head>
+<body>
+  <a class="skip-link" href="#world">Skip to map</a>
+  <header>
+    <div class="identity"><h1>A City of Cities</h1><output id="worldLabel">World Composer · place two city origins</output></div>
+    <nav aria-label="World actions">
+      <button id="undo" type="button" title="Undo the last growth gesture or automatic step" disabled>Undo</button>
+      <button id="replay" type="button" disabled>Replay</button>
+      <button id="skip" type="button" hidden>Skip</button>
+      <button id="animation" type="button" aria-pressed="true">Animation</button>
+      <button id="export" type="button">Export</button>
+    </nav>
+  </header>
+  <main id="world" tabindex="0" aria-label="Shared terrain map. In setup, click to place the selected city origin and drag a marker to move it. After generation, click a lot to grow and hold to pull. Right drag or Space drag pans; wheel zooms.">
+    <canvas id="map" aria-label="Shared terrain, city origins, generated streets, parcels and buildings"></canvas>
+    <aside id="composer" aria-label="World Composer">
+      <section id="setupPanel">
+        <h2>World Composer</h2>
+        <form id="seedForm" class="seed-row"><label class="sr" for="seed">World Seed</label><input id="seed" type="number" min="1" max="99999" step="1" value="6202" aria-label="World Seed" /><button id="loadSeed" type="submit">Load terrain</button></form>
+        <fieldset><legend>Urban DNA to place</legend>
+          <label><input type="radio" name="dna" value="manhattanGrid" checked /> Manhattan</label>
+          <label><input type="radio" name="dna" value="veniceWaterNetwork" /> Venice</label>
+        </fieldset>
+        <ol id="originList" aria-label="Placed origins"></ol>
+        <p id="placementMsg" role="status"></p>
+        <p class="muted">Minimum separation: 4,096 m between origins (4 cell widths, 3 full cells between them on a row or column). Dashed ring = separation; dotted ring = influence radius. Origins also need dry land, a buildable founding region and room to grow; Venice needs waterfront.</p>
+        <button id="generate" type="button" disabled>Generate World</button>
+      </section>
+      <section id="growthPanel" hidden>
+        <h2>World growth</h2>
+        <p id="phase" role="status"></p>
+        <ol id="growthLog" aria-label="Growth and encounter events"></ol>
+        <div class="row"><button id="pause" type="button">Pause</button><button id="editOrigins" type="button">Edit origins</button></div>
+      </section>
+    </aside>
+    <div id="hint">Choose a DNA, then click the map to place its origin.</div>
+    <div id="integration" hidden></div>
+    <div id="commitCount" aria-live="off">0 committed changes</div>
+    <div id="transition" role="status" hidden></div>
+  </main>
+  <footer><p id="status" role="status" aria-live="polite">Loading the shared terrain…</p><p class="keys">Pan: right drag / Space + drag · Zoom: wheel · Undo: Ctrl+Z</p></footer>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

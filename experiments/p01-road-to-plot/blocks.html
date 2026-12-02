@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A City of Cities, P01-01a: urban blocks derived from grown road networks, with their creation step, frontage and validity." />
+    <title>Road-Derived Urban Blocks</title>
+    <link rel="icon" href="data:," />
+    <style>
+      :root { --paper: #f4f2ec; --surface: #fcfcfb; --ink: #0b0b0b; --ink2: #52514e; --line: #d6d2c8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--paper); color: var(--ink); font: 14px/1.45 "Segoe UI", Arial, sans-serif; }
+      header { padding: 14px 20px 8px; border-bottom: 1px solid var(--line); }
+      header h1 { margin: 0; font-size: 20px; font-weight: 600; }
+      header p { margin: 2px 0 0; color: var(--ink2); }
+      #bar { padding: 10px 20px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+      #bar input[type=range] { width: 320px; max-width: 100%; }
+      main { padding: 0 20px 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(520px, 1fr)); gap: 14px; }
+      section { background: var(--surface); border: 1px solid var(--line); padding: 10px 12px; }
+      section h2 { margin: 0; font-size: 15px; font-weight: 600; }
+      .tag { display: inline-block; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; padding: 1px 7px; border-radius: 3px; margin: 4px 6px 4px 0; border: 1px solid; }
+      .real { color: #155e9c; border-color: #9cc3e6; background: #eef5fc; }
+      .fixture { color: #8a4b00; border-color: #f0c38a; background: #fff6ea; }
+      p.cap { margin: 4px 0 0; color: var(--ink2); font-size: 12px; }
+      canvas { display: block; width: 100%; height: auto; cursor: pointer; }
+      #inspect { grid-column: 1 / -1; font-size: 13px; white-space: pre-wrap; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Road-derived urban blocks</h1>
+      <p>P01-01a · blocks appear only where grown roads enclose land · colour = growth step that closed the block · <span id="status">RUNNING</span></p>
+    </header>
+    <div id="bar"><label for="step">Growth step</label><input id="step" type="range" min="0" max="40" value="40" /><span id="stepLabel">40</span></div>
+    <main id="panels"><section id="inspect"><b>Selected block</b>
+Click a block.</section></main>
+    <script type="module" src="./blocks.js"></script>
+  </body>
+</html>

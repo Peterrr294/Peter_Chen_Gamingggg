@@ -1,0 +1,144 @@
+{
+ "task": "REBOOT-01-L1 avenue markings + rooftop details + canal wakes + avenue stop-line yielding",
+ "testedAt": "2026-11-26T08:07:53.124Z",
+ "port": 4489,
+ "seed": 6202,
+ "world": {
+  "dnas": [
+   "chicago",
+   "venice",
+   "manhattan"
+  ],
+  "cells": [
+   [
+    3,
+    2
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    8,
+    4
+   ]
+  ],
+  "waves": 9,
+  "directive": "balanced",
+  "density": 1,
+  "events": 12,
+  "hash": "6e4d7dfb",
+  "committed": 160,
+  "rooftops": {
+   "eligible": 1249,
+   "tank": 261,
+   "penthouse": 134
+  }
+ },
+ "roadShot": {
+  "file": "reboot-01-l1-road-hierarchy-explore.png",
+  "avenue": [
+   896,
+   896,
+   895.3,
+   936.7,
+   1,
+   22
+  ],
+  "avenueLenM": 40.7,
+  "junctionDegree": 4,
+  "pose": {
+   "x": 893.6,
+   "y": 10.68,
+   "z": 890.7,
+   "yaw": -3.244,
+   "pitch": -0.2
+  },
+  "agentsOnScreen": {
+   "pedestrians": 78,
+   "vehicles": 16,
+   "boats": 4,
+   "yielding": 1,
+   "wakes": 3
+  }
+ },
+ "skylineShot": {
+  "file": "reboot-01-l1-skyline-rooftops-wakes.png",
+  "towerBlock": [
+   916,
+   996.1
+  ],
+  "boat": [
+   600.9,
+   1612.3
+  ],
+  "boatId": 32,
+  "boatHeadingDotTowers": 0.23,
+  "movingBoats": 3,
+  "separationM": 692,
+  "cam": {
+   "target": {
+    "x": 695.410252374545,
+    "z": 1427.4597231070306
+   },
+   "yaw": 0.473,
+   "pitch": -0.36,
+   "dist": 460
+  },
+  "agentsOnScreen": {
+   "pedestrians": 103,
+   "vehicles": 42,
+   "boats": 2,
+   "yielding": 2,
+   "wakes": 4
+  }
+ },
+ "rooftopShot": {
+  "file": "reboot-01-l1-rooftops-debug.png",
+  "block": 2772,
+  "centre": [
+   2025,
+   1485.8
+  ],
+  "rooftopPieces": 39,
+  "tanks": 32,
+  "cam": {
+   "target": {
+    "x": 2024.9600669252786,
+    "z": 1485.7589340019015
+   },
+   "yaw": 0.65,
+   "pitch": -0.62,
+   "dist": 240
+  }
+ },
+ "agents": {
+  "total": 300,
+  "by": {
+   "pedestrian": 221,
+   "vehicle": 75,
+   "boat": 4
+  },
+  "yieldBy": {
+   "follow": 175,
+   "junction": 37,
+   "bridge": 5
+  },
+  "avenueStops": 16,
+  "forcedPass": 6,
+  "stepMs": {
+   "p50": 0.1,
+   "p95": 0.3,
+   "n": 592
+  },
+  "maxStoppedAtAvenueLine": 1,
+  "maxJunctionWaiting": 4
+ },
+ "gl": {
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "error": 0,
+  "lost": false
+ },
+ "errors": [],
+ "pass": true
+}

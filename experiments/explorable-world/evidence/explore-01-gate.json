@@ -1,0 +1,620 @@
+{
+ "task": "EXPLORE-01 Node feasibility gate",
+ "testedAt": "2026-11-16T19:54:16.748Z",
+ "node": "v24.20.0",
+ "checks": [
+  {
+   "name": "G1 directions from the origin reveal different conditions from the continuous world data (what is seen from the edge differs per direction; at least one direction is blocked by water while others grow)",
+   "pass": true,
+   "detail": {
+    "north": "grows 14.94 km roads",
+    "west": "water barrier",
+    "east": "grows 18.16 km roads",
+    "south": "grows 17.05 km roads"
+   }
+  },
+  {
+   "name": "G2 a player-selected neighbouring region grows deterministically: east (-3, 0) at step 1 (the scheduler would grow c_-4_1), twice with identical signatures",
+   "pass": true,
+   "detail": {
+    "scheduler": "c_-4_1",
+    "player": "c_-3_0",
+    "buildings": "2096D37F"
+   }
+  },
+  {
+   "name": "G3a without a bridge region (-5, 1) is accepted with 9.8 km of streets cut off by the river (geographic isolation); with the bridge at the player's anchor those streets reach the city root",
+   "pass": true,
+   "detail": {
+    "withBridge": {
+     "result": "connected",
+     "rootReachableLengthM": 15535,
+     "geographicLengthM": 0
+    },
+    "withoutBridge": {
+     "result": "acceptedWithGeographicIsolation",
+     "rootReachableLengthM": 5667,
+     "geographicLengthM": 9788
+    }
+   }
+  },
+  {
+   "name": "G3b the bridge obeys the generator's bridge rules: one water crossing, span ≤ 80 m (grid limit), grade ≤ 6 %, deck within 12 m of the anchor, joined to the street network on both banks",
+   "pass": true,
+   "detail": {
+    "span": 41.2,
+    "grade": 0.0044,
+    "offset": 2.3,
+    "joined": 9787
+   }
+  },
+  {
+   "name": "G3c invalid crossings are refused with their reason and change nothing: the wide river west of the origin (span over 80 m) and an anchor on dry land",
+   "pass": true,
+   "detail": {
+    "wide": "the water is 116 m wide here; a bridge may span at most 80 m",
+    "land": "the anchor is not on water"
+   }
+  },
+  {
+   "name": "G3d the anchor matters: a second valid anchor builds another bridge and another network (different network and building signatures), also root-connected",
+   "pass": true,
+   "detail": {
+    "A": "B5514A7B",
+    "B": "38F6DDA1",
+    "spanB": 36.9
+   }
+  },
+  {
+   "name": "G4a two later regions grow from the bridged land, both reached from the city root",
+   "pass": false,
+   "detail": [
+    "c_-6_1"
+   ]
+  },
+  {
+   "name": "G4b no invalid seam on their shared edges: terrain continuous (no cliff), water continuous, roads paired with their parent",
+   "pass": false,
+   "detail": [
+    "c_-6_1|c_-5_1: continuous, water continuous, roads 5 paired / 2 unpaired"
+   ]
+  },
+  {
+   "name": "G4c the decision matters later: without the bridge, the same west step (-6, 1) fails because its streets are cut off behind the river",
+   "pass": true,
+   "detail": "The 5 street(s) that lead here belong to land your city cannot reach: water already separates them from your city in c_-5_1."
+  },
+  {
+   "name": "G5 seed 6202 + the decision history (JSON) rebuild the same world: every region signature, the growth history, the failed attempts and each decision's result",
+   "pass": true,
+   "detail": {
+    "decisions": 8,
+    "regions": 4,
+    "replayS": 28.9
+   }
+  },
+  {
+   "name": "G6 with no bridge, the prototype's composed chain gives outputs identical to WorldContext.generateChunk (3 growth regions, all outputs except timings)",
+   "pass": true,
+   "detail": "4 regions"
+  },
+  {
+   "name": "G7 timing recorded: a grown region takes a median of ≤ 6 s in Node (the browser runs it in a worker)",
+   "pass": true,
+   "detail": {
+    "medianMs": 4532,
+    "maxMs": 4887,
+    "refusedMaxMs": 3462
+   }
+  },
+  {
+   "name": "G8 every existing source file is unchanged (sha256 vs the pre-EXPLORE-01 snapshot: experiments, exhibition, src, scripts, entry pages, Vite and Firebase config)",
+   "pass": true,
+   "detail": "368 files, changed: none"
+  }
+ ],
+ "timings": [
+  {
+   "label": "origin → north",
+   "ms": 4545,
+   "grown": true
+  },
+  {
+   "label": "origin → west",
+   "ms": 3410,
+   "grown": false
+  },
+  {
+   "label": "origin → east",
+   "ms": 4887,
+   "grown": true
+  },
+  {
+   "label": "origin → south",
+   "ms": 4748,
+   "grown": true
+  },
+  {
+   "label": "south (-4, 1)",
+   "ms": 4532,
+   "grown": true
+  },
+  {
+   "label": "west (-5, 1) + bridge",
+   "ms": 4205,
+   "grown": true
+  },
+  {
+   "label": "west (-6, 1)",
+   "ms": 2729,
+   "grown": true
+  },
+  {
+   "label": "south (-4, 1)",
+   "ms": 4643,
+   "grown": true
+  },
+  {
+   "label": "west (-5, 1)",
+   "ms": 3974,
+   "grown": true
+  },
+  {
+   "label": "west (-6, 1)",
+   "ms": 2819,
+   "grown": false
+  },
+  {
+   "label": "west (-5, 0) + bridge on the wide river",
+   "ms": 3462,
+   "grown": false
+  },
+  {
+   "label": "west (-5, 1) + bridge B",
+   "ms": 4149,
+   "grown": true
+  },
+  {
+   "label": "north (-6, 0) from c_-6_1",
+   "ms": 2100,
+   "grown": false
+  },
+  {
+   "label": "north (-5, 0) from c_-5_1",
+   "ms": 2570,
+   "grown": false
+  },
+  {
+   "label": "west (-7, 1) from c_-6_1",
+   "ms": 2550,
+   "grown": false
+  },
+  {
+   "label": "south (-5, 2) from c_-5_1",
+   "ms": 2745,
+   "grown": false
+  }
+ ],
+ "originOptions": [
+  {
+   "gx": -4,
+   "gy": -1,
+   "parentChunkId": "c_-4_0",
+   "direction": "north",
+   "status": "eligible",
+   "reason": null,
+   "seen": {
+    "landform": "plain",
+    "waterShare": 0.031,
+    "meanSlopeDeg": 4.87,
+    "steepestDeg": 34.94,
+    "distanceToWaterM": 453
+   }
+  },
+  {
+   "gx": -5,
+   "gy": 0,
+   "parentChunkId": "c_-4_0",
+   "direction": "west",
+   "status": "eligible",
+   "reason": null,
+   "seen": {
+    "landform": "mountain",
+    "waterShare": 0.193,
+    "meanSlopeDeg": 6.59,
+    "steepestDeg": 26.52,
+    "distanceToWaterM": 0
+   }
+  },
+  {
+   "gx": -3,
+   "gy": 0,
+   "parentChunkId": "c_-4_0",
+   "direction": "east",
+   "status": "eligible",
+   "reason": null,
+   "seen": {
+    "landform": "plain",
+    "waterShare": 0.008,
+    "meanSlopeDeg": 3.23,
+    "steepestDeg": 12.61,
+    "distanceToWaterM": 503
+   }
+  },
+  {
+   "gx": -4,
+   "gy": 1,
+   "parentChunkId": "c_-4_0",
+   "direction": "south",
+   "status": "eligible",
+   "reason": null,
+   "seen": {
+    "landform": "plain",
+    "waterShare": 0.031,
+    "meanSlopeDeg": 2.53,
+    "steepestDeg": 9.93,
+    "distanceToWaterM": 376
+   }
+  }
+ ],
+ "directions": {
+  "north": {
+   "grown": true,
+   "chunkId": "c_-4_-1",
+   "roadKm": 14.94,
+   "buildings": 1345,
+   "dna": {
+    "manhattan": 1
+   }
+  },
+  "west": {
+   "grown": false,
+   "obstacle": "water barrier",
+   "text": "Water cuts this land off from your city: 3 of 3 entering road(s) meet water 8 m inside (narrowest 60 m)."
+  },
+  "east": {
+   "grown": true,
+   "chunkId": "c_-3_0",
+   "roadKm": 18.16,
+   "buildings": 1656,
+   "dna": {
+    "manhattan": 1
+   }
+  },
+  "south": {
+   "grown": true,
+   "chunkId": "c_-4_1",
+   "roadKm": 17.05,
+   "buildings": 1534,
+   "dna": {
+    "manhattan": 1
+   }
+  }
+ },
+ "bridgeA": {
+  "anchor": {
+   "x": -5088,
+   "z": 960
+  },
+  "rules": {
+   "maxSpanM": 80,
+   "maxGrade": 0.06
+  },
+  "runs": [
+   {
+    "water": false,
+    "m": 36
+   },
+   {
+    "water": true,
+    "m": 32
+   },
+   {
+    "water": false,
+    "m": 12
+   }
+  ],
+  "bridge": {
+   "from": {
+    "x": -5076,
+    "z": 964
+   },
+   "to": {
+    "x": -5112,
+    "z": 944
+   },
+   "spanM": 41.2,
+   "riseM": 0.18,
+   "grade": 0.0044,
+   "anchorOffsetM": 2.3
+  },
+  "start": {
+   "street": {
+    "x": -5075.991404118716,
+    "z": 996.4103630866517
+   }
+  },
+  "legsM": {
+   "near": 32,
+   "far": 7
+  },
+  "joinedPieceM": 9787,
+  "status": "built",
+  "relink": {
+   "connectors": 0,
+   "tunnels": 0
+  }
+ },
+ "integrity": {
+  "withBridge": {
+   "result": "connected",
+   "rootReachableLengthM": 15535,
+   "geographicLengthM": 0
+  },
+  "withoutBridge": {
+   "result": "acceptedWithGeographicIsolation",
+   "rootReachableLengthM": 5667,
+   "geographicLengthM": 9788
+  }
+ },
+ "refused": {
+  "wide": {
+   "anchor": {
+    "x": -4740,
+    "z": -20
+   },
+   "rules": {
+    "maxSpanM": 80,
+    "maxGrade": 0.06
+   },
+   "runs": [
+    {
+     "water": false,
+     "m": 144
+    },
+    {
+     "water": true,
+     "m": 80
+    },
+    {
+     "water": false,
+     "m": 88
+    }
+   ],
+   "bridge": {
+    "from": {
+     "x": -4748,
+     "z": -4
+    },
+    "to": {
+     "x": -4828,
+     "z": -88
+    },
+    "spanM": 116,
+    "riseM": 7.81,
+    "grade": 0.0673,
+    "anchorOffsetM": 0.1
+   },
+   "status": "refused",
+   "reason": "the water is 116 m wide here; a bridge may span at most 80 m"
+  },
+  "land": {
+   "anchor": {
+    "x": -5400,
+    "z": 700
+   },
+   "rules": {
+    "maxSpanM": 80,
+    "maxGrade": 0.06
+   },
+   "status": "refused",
+   "reason": "the anchor is not on water"
+  }
+ },
+ "bridgeB": {
+  "anchor": {
+   "x": -5120,
+   "z": 1100
+  },
+  "rules": {
+   "maxSpanM": 80,
+   "maxGrade": 0.06
+  },
+  "runs": [
+   {
+    "water": false,
+    "m": 24
+   },
+   {
+    "water": true,
+    "m": 32
+   },
+   {
+    "water": false,
+    "m": 32
+   }
+  ],
+  "bridge": {
+   "from": {
+    "x": -5092,
+    "z": 1096
+   },
+   "to": {
+    "x": -5128,
+    "z": 1104
+   },
+   "spanM": 36.9,
+   "riseM": 2.19,
+   "grade": 0.0593,
+   "anchorOffsetM": 2.2
+  },
+  "start": {
+   "street": {
+    "x": -5091.984019318006,
+    "z": 1076.7629097905187
+   }
+  },
+  "legsM": {
+   "near": 19,
+   "far": 30
+  },
+  "joinedPieceM": 9787,
+  "status": "built",
+  "relink": {
+   "connectors": 0,
+   "tunnels": 0
+  }
+ },
+ "continuationTries": [
+  {
+   "cell": [
+    -6,
+    0
+   ],
+   "from": "c_-6_1",
+   "grown": false,
+   "why": "network integrity: no road of c_-6_0 reaches the city root (1 parent join(s), 0 on a root-reached road)"
+  },
+  {
+   "cell": [
+    -5,
+    0
+   ],
+   "from": "c_-5_1",
+   "grown": false,
+   "why": "network integrity: 1 orphan road component(s), 173 m, on passable land not reachable from the city root"
+  },
+  {
+   "cell": [
+    -7,
+    1
+   ],
+   "from": "c_-6_1",
+   "grown": false,
+   "why": "no parent road joined a child road (0 usable entries unmatched)"
+  },
+  {
+   "cell": [
+    -5,
+    2
+   ],
+   "from": "c_-5_1",
+   "grown": false,
+   "why": "network integrity: 1 orphan road component(s), 474 m, on passable land not reachable from the city root"
+  }
+ ],
+ "continued": {
+  "regions": [
+   "c_-6_1"
+  ],
+  "seams": [
+   {
+    "region": "c_-6_1",
+    "with": "c_-5_1",
+    "geometry": "continuous",
+    "hydrology": "continuous",
+    "roads": {
+     "here": 5,
+     "there": 7,
+     "paired": 5,
+     "unpaired": 2
+    }
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "step": 1,
+   "gx": -4,
+   "gy": 1,
+   "parentChunkId": "c_-4_0",
+   "result": {
+    "grown": true,
+    "chunkId": "c_-4_1"
+   }
+  },
+  {
+   "step": 2,
+   "gx": -5,
+   "gy": 1,
+   "parentChunkId": "c_-4_1",
+   "bridge": {
+    "x": -5088,
+    "z": 960
+   },
+   "result": {
+    "grown": true,
+    "chunkId": "c_-5_1"
+   }
+  },
+  {
+   "step": 3,
+   "gx": -6,
+   "gy": 1,
+   "parentChunkId": "c_-5_1",
+   "result": {
+    "grown": true,
+    "chunkId": "c_-6_1"
+   }
+  },
+  {
+   "step": 4,
+   "gx": -6,
+   "gy": 0,
+   "parentChunkId": "c_-6_1",
+   "result": {
+    "grown": false,
+    "obstacle": "cut off behind"
+   }
+  },
+  {
+   "step": 4,
+   "gx": -5,
+   "gy": 0,
+   "parentChunkId": "c_-5_1",
+   "result": {
+    "grown": false,
+    "obstacle": "other"
+   }
+  },
+  {
+   "step": 4,
+   "gx": -7,
+   "gy": 1,
+   "parentChunkId": "c_-6_1",
+   "result": {
+    "grown": false,
+    "obstacle": "no connection"
+   }
+  },
+  {
+   "step": 4,
+   "gx": -5,
+   "gy": 2,
+   "parentChunkId": "c_-5_1",
+   "result": {
+    "grown": false,
+    "obstacle": "other"
+   }
+  },
+  {
+   "step": 4,
+   "gx": -5,
+   "gy": 0,
+   "parentChunkId": "c_-4_0",
+   "bridge": {
+    "x": -4740,
+    "z": -20
+   },
+   "result": {
+    "grown": false,
+    "obstacle": "bridge refused"
+   }
+  }
+ ],
+ "timing": {
+  "medianMs": 4532,
+  "maxMs": 4887,
+  "refusedMaxMs": 3462
+ }
+}

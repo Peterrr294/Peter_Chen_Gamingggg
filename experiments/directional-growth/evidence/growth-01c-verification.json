@@ -1,0 +1,2149 @@
+{
+  "task": "GROWTH-01C verification",
+  "testedAt": "2026-11-18T06:19:16.542Z",
+  "node": "v24.20.0",
+  "checks": [
+    {
+      "id": "C1",
+      "what": "cross-region road centreline positions: every paired road port on every shared edge (3 seeds, 22 seam measurements, 142 pairs) meets its partner within 0.1 m (port positions are stored at 0.1 m)",
+      "pass": true,
+      "detail": [
+        [
+          6202,
+          "c_-3_0|c_-2_0",
+          13,
+          0
+        ],
+        [
+          6202,
+          "c_-4_-1|c_-4_0",
+          4,
+          0
+        ],
+        [
+          6202,
+          "c_-4_-2|c_-4_-1",
+          5,
+          0
+        ],
+        [
+          6202,
+          "c_-4_0|c_-3_0",
+          12,
+          0
+        ],
+        [
+          6202,
+          "c_-4_0|c_-4_1",
+          3,
+          0
+        ],
+        [
+          6202,
+          "c_-4_1|c_-4_2",
+          6,
+          0
+        ],
+        [
+          6202,
+          "c_-3_0|c_-3_1",
+          5,
+          0
+        ],
+        [
+          6202,
+          "c_-4_0|c_-3_0",
+          12,
+          0
+        ],
+        [
+          6202,
+          "c_-4_0|c_-4_1",
+          3,
+          0
+        ],
+        [
+          6202,
+          "c_-4_1|c_-3_1",
+          11,
+          0
+        ],
+        [
+          1009,
+          "c_0_-1|c_1_-1",
+          5,
+          0
+        ],
+        [
+          1009,
+          "c_0_-1|c_0_0",
+          13,
+          0
+        ],
+        [
+          1009,
+          "c_0_0|c_1_0",
+          4,
+          0
+        ],
+        [
+          1009,
+          "c_1_-1|c_2_-1",
+          5,
+          0
+        ],
+        [
+          1009,
+          "c_1_-1|c_1_0",
+          13,
+          0
+        ],
+        [
+          1009,
+          "c_1_0|c_2_0",
+          3,
+          0
+        ],
+        [
+          1009,
+          "c_1_0|c_1_1",
+          3,
+          0
+        ],
+        [
+          1009,
+          "c_2_-1|c_2_0",
+          4,
+          0
+        ],
+        [
+          4242,
+          "c_-3_2|c_-3_3",
+          11,
+          0
+        ],
+        [
+          4242,
+          "c_-4_2|c_-3_2",
+          1,
+          0
+        ],
+        [
+          4242,
+          "c_-5_2|c_-4_2",
+          5,
+          0
+        ],
+        [
+          4242,
+          "c_-5_2|c_-5_3",
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "C2",
+      "what": "street-axis continuity: every paired continuation keeps its heading across the seam (≤ 0.5°); unpaired ends are all explained by the other region's own land rule (water or slope above the DNA limit before the next road) — 0 missing continuations",
+      "pass": true,
+      "detail": {
+        "maxHeading": 0,
+        "unpaired": [
+          [
+            6202,
+            "c_-3_0→c_-4_0",
+            -475.2,
+            "terrain before the next road: slope 10.1° > 10° at 44 m (piece too short or not linkable, removed by rule)"
+          ],
+          [
+            6202,
+            "c_-4_0→c_-4_1",
+            -4328.1,
+            "terrain before the next road: water at 64 m (piece too short or not linkable, removed by rule)"
+          ],
+          [
+            6202,
+            "c_-3_0→c_-4_0",
+            -475.2,
+            "terrain before the next road: slope 10.1° > 10° at 44 m (piece too short or not linkable, removed by rule)"
+          ],
+          [
+            6202,
+            "c_-4_0→c_-4_1",
+            -4328.1,
+            "terrain before the next road: water at 64 m (piece too short or not linkable, removed by rule)"
+          ],
+          [
+            6202,
+            "c_-3_1→c_-4_1",
+            885.1,
+            "terrain before the next road: water at 84 m (piece too short or not linkable, removed by rule)"
+          ],
+          [
+            6202,
+            "c_-3_1→c_-4_1",
+            965.2,
+            "terrain before the next road: water at 20 m (piece too short or not linkable, removed by rule)"
+          ],
+          [
+            1009,
+            "c_1_0→c_2_0",
+            -277.9,
+            "terrain at the seam: water within 16 m (stub below minStubLength dropped, rule)"
+          ],
+          [
+            1009,
+            "c_1_0→c_2_0",
+            122.1,
+            "terrain at the seam: water within 16 m (stub below minStubLength dropped, rule)"
+          ],
+          [
+            1009,
+            "c_1_1→c_1_0",
+            1012.3,
+            "terrain before the next road: slope 10.4° > 10° at 16 m (piece too short or not linkable, removed by rule)"
+          ],
+          [
+            1009,
+            "c_1_1→c_1_0",
+            1092.3,
+            "terrain before the next road: slope 10.2° > 10° at 108 m (piece too short or not linkable, removed by rule)"
+          ],
+          [
+            1009,
+            "c_1_1→c_1_0",
+            1172.3,
+            "terrain before the next road: slope 10.6° > 10° at 80 m (piece too short or not linkable, removed by rule)"
+          ],
+          [
+            1009,
+            "c_1_1→c_1_0",
+            1252.3,
+            "terrain before the next road: slope 10.7° > 10° at 32 m (piece too short or not linkable, removed by rule)"
+          ],
+          [
+            1009,
+            "c_2_-1→c_2_0",
+            1732.3,
+            "terrain before the next road: water at 18 m (piece too short or not linkable, removed by rule)"
+          ],
+          [
+            1009,
+            "c_2_-1→c_2_0",
+            1812.3,
+            "terrain at the seam: water within 16 m (stub below minStubLength dropped, rule)"
+          ],
+          [
+            1009,
+            "c_2_-1→c_2_0",
+            2372.3,
+            "terrain before the next road: water at 18 m (piece too short or not linkable, removed by rule)"
+          ],
+          [
+            1009,
+            "c_2_0→c_2_-1",
+            1972.3,
+            "terrain at the seam: water within 16 m (stub below minStubLength dropped, rule)"
+          ],
+          [
+            1009,
+            "c_2_0→c_2_-1",
+            2052.3,
+            "terrain before the next road: water at 40 m (piece too short or not linkable, removed by rule)"
+          ],
+          [
+            1009,
+            "c_2_0→c_2_-1",
+            2132.3,
+            "terrain before the next road: water at 56 m (piece too short or not linkable, removed by rule)"
+          ],
+          [
+            1009,
+            "c_2_0→c_2_-1",
+            2212.3,
+            "terrain before the next road: water at 56 m (piece too short or not linkable, removed by rule)"
+          ],
+          [
+            1009,
+            "c_2_0→c_2_-1",
+            2292.3,
+            "terrain before the next road: water at 20 m (piece too short or not linkable, removed by rule)"
+          ],
+          [
+            4242,
+            "c_-3_2→c_-3_3",
+            -2635.2,
+            "terrain before the next road: slope 10.6° > 10° at 102 m (piece too short or not linkable, removed by rule)"
+          ],
+          [
+            4242,
+            "c_-4_2→c_-3_2",
+            2341.5,
+            "terrain before the next road: water at 34 m (piece too short or not linkable, removed by rule)"
+          ],
+          [
+            4242,
+            "c_-5_2→c_-5_3",
+            -5595.2,
+            "terrain before the next road: slope 11.2° > 10° at 30 m (piece too short or not linkable, removed by rule)"
+          ],
+          [
+            4242,
+            "c_-5_2→c_-5_3",
+            -5435.2,
+            "terrain before the next road: slope 10.0° > 10° at 118 m (piece too short or not linkable, removed by rule)"
+          ],
+          [
+            4242,
+            "c_-5_2→c_-5_3",
+            -5355.2,
+            "terrain before the next road: slope 10.4° > 10° at 54 m (piece too short or not linkable, removed by rule)"
+          ],
+          [
+            4242,
+            "c_-5_2→c_-5_3",
+            -5275.2,
+            "terrain before the next road: slope 10.0° > 10° at 38 m (piece too short or not linkable, removed by rule)"
+          ],
+          [
+            4242,
+            "c_-5_2→c_-5_3",
+            -5195.2,
+            "terrain at the seam: slope 11.3° > 10° within 16 m (stub below minStubLength dropped, rule)"
+          ],
+          [
+            4242,
+            "c_-5_3→c_-5_2",
+            -4715.2,
+            "terrain at the seam: water within 16 m (stub below minStubLength dropped, rule)"
+          ],
+          [
+            4242,
+            "c_-5_3→c_-5_2",
+            -4635.2,
+            "terrain before the next road: water at 20 m (piece too short or not linkable, removed by rule)"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "C4",
+      "what": "shared grid phase: every pair of neighbouring Manhattan regions has the same axis and the same world grid phase (difference 0.00 m / 0.00°): no region initialises its own grid",
+      "pass": true,
+      "detail": [
+        [
+          6202,
+          "c_-3_0|c_-2_0",
+          {
+            "axisDiffDeg": 0,
+            "phaseADiffM": 0,
+            "phaseBDiffM": 0
+          }
+        ],
+        [
+          6202,
+          "c_-4_-1|c_-4_0",
+          {
+            "axisDiffDeg": 0,
+            "phaseADiffM": 0,
+            "phaseBDiffM": 0
+          }
+        ],
+        [
+          6202,
+          "c_-4_-2|c_-4_-1",
+          {
+            "axisDiffDeg": 0,
+            "phaseADiffM": 0,
+            "phaseBDiffM": 0
+          }
+        ],
+        [
+          6202,
+          "c_-4_0|c_-3_0",
+          {
+            "axisDiffDeg": 0,
+            "phaseADiffM": 0,
+            "phaseBDiffM": 0
+          }
+        ],
+        [
+          6202,
+          "c_-4_0|c_-4_1",
+          {
+            "axisDiffDeg": 0,
+            "phaseADiffM": 0,
+            "phaseBDiffM": 0
+          }
+        ],
+        [
+          6202,
+          "c_-4_1|c_-4_2",
+          {
+            "axisDiffDeg": 0,
+            "phaseADiffM": 0,
+            "phaseBDiffM": 0
+          }
+        ],
+        [
+          6202,
+          "c_-3_0|c_-3_1",
+          {
+            "axisDiffDeg": 0,
+            "phaseADiffM": 0,
+            "phaseBDiffM": 0
+          }
+        ],
+        [
+          6202,
+          "c_-4_0|c_-3_0",
+          {
+            "axisDiffDeg": 0,
+            "phaseADiffM": 0,
+            "phaseBDiffM": 0
+          }
+        ],
+        [
+          6202,
+          "c_-4_0|c_-4_1",
+          {
+            "axisDiffDeg": 0,
+            "phaseADiffM": 0,
+            "phaseBDiffM": 0
+          }
+        ],
+        [
+          6202,
+          "c_-4_1|c_-3_1",
+          {
+            "axisDiffDeg": 0,
+            "phaseADiffM": 0,
+            "phaseBDiffM": 0
+          }
+        ],
+        [
+          1009,
+          "c_0_-1|c_1_-1",
+          {
+            "axisDiffDeg": 0,
+            "phaseADiffM": 0,
+            "phaseBDiffM": 0
+          }
+        ],
+        [
+          1009,
+          "c_0_-1|c_0_0",
+          {
+            "axisDiffDeg": 0,
+            "phaseADiffM": 0,
+            "phaseBDiffM": 0
+          }
+        ],
+        [
+          1009,
+          "c_0_0|c_1_0",
+          {
+            "axisDiffDeg": 0,
+            "phaseADiffM": 0,
+            "phaseBDiffM": 0
+          }
+        ],
+        [
+          1009,
+          "c_1_-1|c_2_-1",
+          {
+            "axisDiffDeg": 0,
+            "phaseADiffM": 0,
+            "phaseBDiffM": 0
+          }
+        ],
+        [
+          1009,
+          "c_1_-1|c_1_0",
+          {
+            "axisDiffDeg": 0,
+            "phaseADiffM": 0,
+            "phaseBDiffM": 0
+          }
+        ],
+        [
+          1009,
+          "c_1_0|c_2_0",
+          {
+            "axisDiffDeg": 0,
+            "phaseADiffM": 0,
+            "phaseBDiffM": 0
+          }
+        ],
+        [
+          1009,
+          "c_1_0|c_1_1",
+          {
+            "axisDiffDeg": 0,
+            "phaseADiffM": 0,
+            "phaseBDiffM": 0
+          }
+        ],
+        [
+          1009,
+          "c_2_-1|c_2_0",
+          {
+            "axisDiffDeg": 0,
+            "phaseADiffM": 0,
+            "phaseBDiffM": 0
+          }
+        ],
+        [
+          4242,
+          "c_-3_2|c_-3_3",
+          {
+            "axisDiffDeg": 0,
+            "phaseADiffM": 0,
+            "phaseBDiffM": 0
+          }
+        ],
+        [
+          4242,
+          "c_-4_2|c_-3_2",
+          {
+            "axisDiffDeg": 0,
+            "phaseADiffM": 0,
+            "phaseBDiffM": 0
+          }
+        ],
+        [
+          4242,
+          "c_-5_2|c_-4_2",
+          {
+            "axisDiffDeg": 0,
+            "phaseADiffM": 0,
+            "phaseBDiffM": 0
+          }
+        ],
+        [
+          4242,
+          "c_-5_2|c_-5_3",
+          {
+            "axisDiffDeg": 0,
+            "phaseADiffM": 0,
+            "phaseBDiffM": 0
+          }
+        ]
+      ]
+    },
+    {
+      "id": "C5",
+      "what": "road corridor and block boundary: no block vertex lies inside a road corridor (> 0.05 m inside), block edges sit on the corridor edge (median ≤ 0.3 m: the 1 m block field and 0.3 m simplification)",
+      "pass": true,
+      "detail": [
+        [
+          6202,
+          "c_-2_0",
+          {
+            "n": 788,
+            "p50": 0,
+            "p90": 0.91,
+            "max": 2.9
+          },
+          0
+        ],
+        [
+          6202,
+          "c_-3_0",
+          {
+            "n": 604,
+            "p50": 0.09,
+            "p90": 1.09,
+            "max": 2.99
+          },
+          0
+        ],
+        [
+          6202,
+          "c_-4_-1",
+          {
+            "n": 746,
+            "p50": 0,
+            "p90": 0.96,
+            "max": 2.72
+          },
+          0
+        ],
+        [
+          6202,
+          "c_-4_-2",
+          {
+            "n": 718,
+            "p50": 0.03,
+            "p90": 1.12,
+            "max": 3
+          },
+          0
+        ],
+        [
+          6202,
+          "c_-4_0",
+          {
+            "n": 681,
+            "p50": 0,
+            "p90": 0.93,
+            "max": 2.99
+          },
+          0
+        ],
+        [
+          6202,
+          "c_-4_1",
+          {
+            "n": 600,
+            "p50": 0.08,
+            "p90": 1.07,
+            "max": 2.96
+          },
+          0
+        ],
+        [
+          6202,
+          "c_-4_2",
+          {
+            "n": 611,
+            "p50": 0.01,
+            "p90": 0.97,
+            "max": 2.51
+          },
+          0
+        ],
+        [
+          6202,
+          "c_-3_0",
+          {
+            "n": 604,
+            "p50": 0.09,
+            "p90": 1.09,
+            "max": 2.99
+          },
+          0
+        ],
+        [
+          6202,
+          "c_-3_1",
+          {
+            "n": 647,
+            "p50": 0.09,
+            "p90": 1.08,
+            "max": 2.78
+          },
+          0
+        ],
+        [
+          6202,
+          "c_-4_0",
+          {
+            "n": 681,
+            "p50": 0,
+            "p90": 0.93,
+            "max": 2.99
+          },
+          0
+        ],
+        [
+          6202,
+          "c_-4_1",
+          {
+            "n": 600,
+            "p50": 0.08,
+            "p90": 1.07,
+            "max": 2.96
+          },
+          0
+        ],
+        [
+          1009,
+          "c_0_-1",
+          {
+            "n": 603,
+            "p50": 0.27,
+            "p90": 1.73,
+            "max": 2.87
+          },
+          0
+        ],
+        [
+          1009,
+          "c_0_0",
+          {
+            "n": 696,
+            "p50": 0.13,
+            "p90": 1.27,
+            "max": 2.87
+          },
+          0
+        ],
+        [
+          1009,
+          "c_1_-1",
+          {
+            "n": 655,
+            "p50": 0.27,
+            "p90": 1.73,
+            "max": 2.87
+          },
+          0
+        ],
+        [
+          1009,
+          "c_1_0",
+          {
+            "n": 723,
+            "p50": 0.27,
+            "p90": 1.43,
+            "max": 2.76
+          },
+          0
+        ],
+        [
+          1009,
+          "c_1_1",
+          {
+            "n": 836,
+            "p50": 0,
+            "p90": 0.87,
+            "max": 2.95
+          },
+          0
+        ],
+        [
+          1009,
+          "c_2_-1",
+          {
+            "n": 594,
+            "p50": 0.27,
+            "p90": 1.73,
+            "max": 2.27
+          },
+          0
+        ],
+        [
+          1009,
+          "c_2_0",
+          {
+            "n": 671,
+            "p50": 0.27,
+            "p90": 1.73,
+            "max": 2.97
+          },
+          0
+        ],
+        [
+          4242,
+          "c_-3_2",
+          {
+            "n": 508,
+            "p50": 0.09,
+            "p90": 1.17,
+            "max": 2.83
+          },
+          0
+        ],
+        [
+          4242,
+          "c_-3_3",
+          {
+            "n": 611,
+            "p50": 0,
+            "p90": 1.17,
+            "max": 2.94
+          },
+          0
+        ],
+        [
+          4242,
+          "c_-4_2",
+          {
+            "n": 566,
+            "p50": 0.09,
+            "p90": 1.17,
+            "max": 2.94
+          },
+          0
+        ],
+        [
+          4242,
+          "c_-5_2",
+          {
+            "n": 812,
+            "p50": 0,
+            "p90": 1.17,
+            "max": 2.87
+          },
+          0
+        ],
+        [
+          4242,
+          "c_-5_3",
+          {
+            "n": 706,
+            "p50": 0.09,
+            "p90": 1.17,
+            "max": 2.93
+          },
+          0
+        ]
+      ]
+    },
+    {
+      "id": "C6",
+      "what": "parcel frontage follows its road: frontage axis = road axis (p90 0°) in seam bands and interiors of every region",
+      "pass": true,
+      "detail": [
+        [
+          6202,
+          "c_-2_0",
+          0,
+          0
+        ],
+        [
+          6202,
+          "c_-3_0",
+          0,
+          0
+        ],
+        [
+          6202,
+          "c_-4_-1",
+          0,
+          0
+        ],
+        [
+          6202,
+          "c_-4_-2",
+          0,
+          0
+        ],
+        [
+          6202,
+          "c_-4_0",
+          0,
+          0
+        ],
+        [
+          6202,
+          "c_-4_1",
+          0,
+          0
+        ],
+        [
+          6202,
+          "c_-4_2",
+          0,
+          0
+        ],
+        [
+          6202,
+          "c_-3_0",
+          0,
+          0
+        ],
+        [
+          6202,
+          "c_-3_1",
+          0,
+          0
+        ],
+        [
+          6202,
+          "c_-4_0",
+          0,
+          0
+        ],
+        [
+          6202,
+          "c_-4_1",
+          0,
+          0
+        ],
+        [
+          1009,
+          "c_0_-1",
+          0,
+          0
+        ],
+        [
+          1009,
+          "c_0_0",
+          0,
+          0
+        ],
+        [
+          1009,
+          "c_1_-1",
+          0,
+          0
+        ],
+        [
+          1009,
+          "c_1_0",
+          0,
+          0
+        ],
+        [
+          1009,
+          "c_1_1",
+          0,
+          0
+        ],
+        [
+          1009,
+          "c_2_-1",
+          0,
+          0
+        ],
+        [
+          1009,
+          "c_2_0",
+          0,
+          0
+        ],
+        [
+          4242,
+          "c_-3_2",
+          0,
+          0
+        ],
+        [
+          4242,
+          "c_-3_3",
+          0,
+          0
+        ],
+        [
+          4242,
+          "c_-4_2",
+          0,
+          0
+        ],
+        [
+          4242,
+          "c_-5_2",
+          0,
+          0
+        ],
+        [
+          4242,
+          "c_-5_3",
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "C7",
+      "what": "region-edge strips (G01C): in grown regions the lots whose depth the region boundary cuts below half the DNA lot depth fall from the before count to 0; their land is reserve with the reason recorded; deeper lots on the boundary are flagged provisional; origin regions are unchanged",
+      "pass": true,
+      "detail": {
+        "before": {
+          "shallowUnder16mOnEdge": 347,
+          "narrowUnder6mOnEdge": 165
+        },
+        "after": {
+          "shallowUnder16mOnEdge": 1,
+          "narrowUnder6mOnEdge": 6,
+          "stripsReserved": 346,
+          "stripAreaM2": 54506,
+          "flaggedRegionEdgeRear": 1402
+        },
+        "perRegion": [
+          [
+            6202,
+            "c_-2_0",
+            {
+              "narrowUnder6mOnEdge": 15,
+              "shallowUnder16mOnEdge": 27,
+              "flaggedRegionEdgeRear": 0,
+              "stripsReserved": 0,
+              "stripAreaM2": 0
+            },
+            {
+              "narrowUnder6mOnEdge": 0,
+              "shallowUnder16mOnEdge": 0,
+              "flaggedRegionEdgeRear": 33,
+              "stripsReserved": 27,
+              "stripAreaM2": 4266
+            }
+          ],
+          [
+            6202,
+            "c_-3_0",
+            {
+              "narrowUnder6mOnEdge": 8,
+              "shallowUnder16mOnEdge": 19,
+              "flaggedRegionEdgeRear": 0,
+              "stripsReserved": 0,
+              "stripAreaM2": 0
+            },
+            {
+              "narrowUnder6mOnEdge": 1,
+              "shallowUnder16mOnEdge": 0,
+              "flaggedRegionEdgeRear": 118,
+              "stripsReserved": 19,
+              "stripAreaM2": 3080
+            }
+          ],
+          [
+            6202,
+            "c_-4_-1",
+            {
+              "narrowUnder6mOnEdge": 3,
+              "shallowUnder16mOnEdge": 3,
+              "flaggedRegionEdgeRear": 0,
+              "stripsReserved": 0,
+              "stripAreaM2": 0
+            },
+            {
+              "narrowUnder6mOnEdge": 2,
+              "shallowUnder16mOnEdge": 0,
+              "flaggedRegionEdgeRear": 106,
+              "stripsReserved": 3,
+              "stripAreaM2": 516
+            }
+          ],
+          [
+            6202,
+            "c_-4_-2",
+            {
+              "narrowUnder6mOnEdge": 23,
+              "shallowUnder16mOnEdge": 48,
+              "flaggedRegionEdgeRear": 0,
+              "stripsReserved": 0,
+              "stripAreaM2": 0
+            },
+            {
+              "narrowUnder6mOnEdge": 0,
+              "shallowUnder16mOnEdge": 0,
+              "flaggedRegionEdgeRear": 58,
+              "stripsReserved": 48,
+              "stripAreaM2": 7448
+            }
+          ],
+          [
+            6202,
+            "c_-4_1",
+            {
+              "narrowUnder6mOnEdge": 0,
+              "shallowUnder16mOnEdge": 0,
+              "flaggedRegionEdgeRear": 0,
+              "stripsReserved": 0,
+              "stripAreaM2": 0
+            },
+            {
+              "narrowUnder6mOnEdge": 0,
+              "shallowUnder16mOnEdge": 0,
+              "flaggedRegionEdgeRear": 54,
+              "stripsReserved": 0,
+              "stripAreaM2": 0
+            }
+          ],
+          [
+            6202,
+            "c_-4_2",
+            {
+              "narrowUnder6mOnEdge": 0,
+              "shallowUnder16mOnEdge": 0,
+              "flaggedRegionEdgeRear": 0,
+              "stripsReserved": 0,
+              "stripAreaM2": 0
+            },
+            {
+              "narrowUnder6mOnEdge": 0,
+              "shallowUnder16mOnEdge": 0,
+              "flaggedRegionEdgeRear": 61,
+              "stripsReserved": 0,
+              "stripAreaM2": 0
+            }
+          ],
+          [
+            6202,
+            "c_-3_0",
+            {
+              "narrowUnder6mOnEdge": 8,
+              "shallowUnder16mOnEdge": 19,
+              "flaggedRegionEdgeRear": 0,
+              "stripsReserved": 0,
+              "stripAreaM2": 0
+            },
+            {
+              "narrowUnder6mOnEdge": 1,
+              "shallowUnder16mOnEdge": 0,
+              "flaggedRegionEdgeRear": 118,
+              "stripsReserved": 19,
+              "stripAreaM2": 3080
+            }
+          ],
+          [
+            6202,
+            "c_-3_1",
+            {
+              "narrowUnder6mOnEdge": 12,
+              "shallowUnder16mOnEdge": 24,
+              "flaggedRegionEdgeRear": 0,
+              "stripsReserved": 0,
+              "stripAreaM2": 0
+            },
+            {
+              "narrowUnder6mOnEdge": 0,
+              "shallowUnder16mOnEdge": 0,
+              "flaggedRegionEdgeRear": 106,
+              "stripsReserved": 24,
+              "stripAreaM2": 3592
+            }
+          ],
+          [
+            6202,
+            "c_-4_1",
+            {
+              "narrowUnder6mOnEdge": 0,
+              "shallowUnder16mOnEdge": 0,
+              "flaggedRegionEdgeRear": 0,
+              "stripsReserved": 0,
+              "stripAreaM2": 0
+            },
+            {
+              "narrowUnder6mOnEdge": 0,
+              "shallowUnder16mOnEdge": 0,
+              "flaggedRegionEdgeRear": 54,
+              "stripsReserved": 0,
+              "stripAreaM2": 0
+            }
+          ],
+          [
+            1009,
+            "c_0_0",
+            {
+              "narrowUnder6mOnEdge": 0,
+              "shallowUnder16mOnEdge": 0,
+              "flaggedRegionEdgeRear": 0,
+              "stripsReserved": 0,
+              "stripAreaM2": 0
+            },
+            {
+              "narrowUnder6mOnEdge": 0,
+              "shallowUnder16mOnEdge": 0,
+              "flaggedRegionEdgeRear": 68,
+              "stripsReserved": 0,
+              "stripAreaM2": 0
+            }
+          ],
+          [
+            1009,
+            "c_1_-1",
+            {
+              "narrowUnder6mOnEdge": 1,
+              "shallowUnder16mOnEdge": 57,
+              "flaggedRegionEdgeRear": 0,
+              "stripsReserved": 0,
+              "stripAreaM2": 0
+            },
+            {
+              "narrowUnder6mOnEdge": 1,
+              "shallowUnder16mOnEdge": 1,
+              "flaggedRegionEdgeRear": 58,
+              "stripsReserved": 56,
+              "stripAreaM2": 10714
+            }
+          ],
+          [
+            1009,
+            "c_1_0",
+            {
+              "narrowUnder6mOnEdge": 1,
+              "shallowUnder16mOnEdge": 45,
+              "flaggedRegionEdgeRear": 0,
+              "stripsReserved": 0,
+              "stripAreaM2": 0
+            },
+            {
+              "narrowUnder6mOnEdge": 0,
+              "shallowUnder16mOnEdge": 0,
+              "flaggedRegionEdgeRear": 63,
+              "stripsReserved": 45,
+              "stripAreaM2": 8559
+            }
+          ],
+          [
+            1009,
+            "c_1_1",
+            {
+              "narrowUnder6mOnEdge": 0,
+              "shallowUnder16mOnEdge": 12,
+              "flaggedRegionEdgeRear": 0,
+              "stripsReserved": 0,
+              "stripAreaM2": 0
+            },
+            {
+              "narrowUnder6mOnEdge": 0,
+              "shallowUnder16mOnEdge": 0,
+              "flaggedRegionEdgeRear": 12,
+              "stripsReserved": 12,
+              "stripAreaM2": 2240
+            }
+          ],
+          [
+            1009,
+            "c_2_-1",
+            {
+              "narrowUnder6mOnEdge": 0,
+              "shallowUnder16mOnEdge": 0,
+              "flaggedRegionEdgeRear": 0,
+              "stripsReserved": 0,
+              "stripAreaM2": 0
+            },
+            {
+              "narrowUnder6mOnEdge": 0,
+              "shallowUnder16mOnEdge": 0,
+              "flaggedRegionEdgeRear": 149,
+              "stripsReserved": 0,
+              "stripAreaM2": 0
+            }
+          ],
+          [
+            1009,
+            "c_2_0",
+            {
+              "narrowUnder6mOnEdge": 1,
+              "shallowUnder16mOnEdge": 1,
+              "flaggedRegionEdgeRear": 0,
+              "stripsReserved": 0,
+              "stripAreaM2": 0
+            },
+            {
+              "narrowUnder6mOnEdge": 0,
+              "shallowUnder16mOnEdge": 0,
+              "flaggedRegionEdgeRear": 158,
+              "stripsReserved": 1,
+              "stripAreaM2": 146
+            }
+          ],
+          [
+            4242,
+            "c_-3_2",
+            {
+              "narrowUnder6mOnEdge": 49,
+              "shallowUnder16mOnEdge": 49,
+              "flaggedRegionEdgeRear": 0,
+              "stripsReserved": 0,
+              "stripAreaM2": 0
+            },
+            {
+              "narrowUnder6mOnEdge": 0,
+              "shallowUnder16mOnEdge": 0,
+              "flaggedRegionEdgeRear": 11,
+              "stripsReserved": 49,
+              "stripAreaM2": 5748
+            }
+          ],
+          [
+            4242,
+            "c_-3_3",
+            {
+              "narrowUnder6mOnEdge": 0,
+              "shallowUnder16mOnEdge": 0,
+              "flaggedRegionEdgeRear": 0,
+              "stripsReserved": 0,
+              "stripAreaM2": 0
+            },
+            {
+              "narrowUnder6mOnEdge": 0,
+              "shallowUnder16mOnEdge": 0,
+              "flaggedRegionEdgeRear": 37,
+              "stripsReserved": 0,
+              "stripAreaM2": 0
+            }
+          ],
+          [
+            4242,
+            "c_-4_2",
+            {
+              "narrowUnder6mOnEdge": 43,
+              "shallowUnder16mOnEdge": 43,
+              "flaggedRegionEdgeRear": 0,
+              "stripsReserved": 0,
+              "stripAreaM2": 0
+            },
+            {
+              "narrowUnder6mOnEdge": 0,
+              "shallowUnder16mOnEdge": 0,
+              "flaggedRegionEdgeRear": 11,
+              "stripsReserved": 43,
+              "stripAreaM2": 5117
+            }
+          ],
+          [
+            4242,
+            "c_-5_3",
+            {
+              "narrowUnder6mOnEdge": 1,
+              "shallowUnder16mOnEdge": 0,
+              "flaggedRegionEdgeRear": 0,
+              "stripsReserved": 0,
+              "stripAreaM2": 0
+            },
+            {
+              "narrowUnder6mOnEdge": 1,
+              "shallowUnder16mOnEdge": 0,
+              "flaggedRegionEdgeRear": 127,
+              "stripsReserved": 0,
+              "stripAreaM2": 0
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "C3",
+      "what": "intersection topology: no road crossing without a shared node in any region; every link road (03.2 and G01B) ends on a junction or a road node (degree ≥ 2 at both ends)",
+      "pass": true,
+      "detail": {
+        "crossings": [
+          [
+            "c_-2_0",
+            0
+          ],
+          [
+            "c_-3_0",
+            0
+          ],
+          [
+            "c_-4_-1",
+            0
+          ],
+          [
+            "c_-4_-2",
+            0
+          ],
+          [
+            "c_-4_0",
+            0
+          ]
+        ],
+        "links": [
+          [
+            "c_-2_0",
+            34,
+            2,
+            3
+          ],
+          [
+            "c_-2_0",
+            95,
+            3,
+            2
+          ],
+          [
+            "c_-2_0",
+            167,
+            2,
+            3
+          ],
+          [
+            "c_-2_0",
+            96,
+            3,
+            2
+          ],
+          [
+            "c_-2_0",
+            127,
+            2,
+            3
+          ],
+          [
+            "c_-2_0",
+            22,
+            2,
+            2
+          ],
+          [
+            "c_-4_-1",
+            273,
+            3,
+            3
+          ],
+          [
+            "c_-4_0",
+            15,
+            2,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "id": "C10",
+      "what": "GROWTH-01B connections preserved: with G01C the same regions grow (east c_-3_0, c_-2_0; north c_-4_-1, c_-4_-2) and every network signature equals G01B alone (G01C changes parcels only)",
+      "pass": true,
+      "detail": [
+        {
+          "id": "c_-2_0",
+          "network": true,
+          "blocks": true,
+          "parcels": false,
+          "buildings": false
+        },
+        {
+          "id": "c_-3_0",
+          "network": true,
+          "blocks": true,
+          "parcels": false,
+          "buildings": false
+        },
+        {
+          "id": "c_-4_-1",
+          "network": true,
+          "blocks": true,
+          "parcels": false,
+          "buildings": false
+        },
+        {
+          "id": "c_-4_-2",
+          "network": true,
+          "blocks": true,
+          "parcels": false,
+          "buildings": false
+        },
+        {
+          "id": "c_-4_0",
+          "network": true,
+          "blocks": true,
+          "parcels": true,
+          "buildings": true
+        }
+      ]
+    },
+    {
+      "id": "C11",
+      "what": "no regression in water and slope constraints: networks and blocks identical to G01B in every region; no building footprint below the generator shoreline (checked in C8)",
+      "pass": true,
+      "detail": [
+        {
+          "id": "c_-2_0",
+          "network": true,
+          "blocks": true,
+          "parcels": false,
+          "buildings": false
+        },
+        {
+          "id": "c_-3_0",
+          "network": true,
+          "blocks": true,
+          "parcels": false,
+          "buildings": false
+        },
+        {
+          "id": "c_-4_-1",
+          "network": true,
+          "blocks": true,
+          "parcels": false,
+          "buildings": false
+        },
+        {
+          "id": "c_-4_-2",
+          "network": true,
+          "blocks": true,
+          "parcels": false,
+          "buildings": false
+        },
+        {
+          "id": "c_-4_0",
+          "network": true,
+          "blocks": true,
+          "parcels": true,
+          "buildings": true
+        }
+      ]
+    },
+    {
+      "id": "C8",
+      "what": "no building outside its buildable lot or below the generator shoreline (every region, G01C)",
+      "pass": true,
+      "detail": [
+        {
+          "id": "c_-4_0",
+          "buildings": 1318,
+          "outsideParcel": 0,
+          "belowShoreline": 0,
+          "overlaps": 0
+        },
+        {
+          "id": "c_-3_0",
+          "buildings": 1638,
+          "outsideParcel": 0,
+          "belowShoreline": 0,
+          "overlaps": 0
+        },
+        {
+          "id": "c_-2_0",
+          "buildings": 1193,
+          "outsideParcel": 0,
+          "belowShoreline": 0,
+          "overlaps": 0
+        },
+        {
+          "id": "c_-4_-1",
+          "buildings": 1376,
+          "outsideParcel": 0,
+          "belowShoreline": 0,
+          "overlaps": 0
+        },
+        {
+          "id": "c_-4_-2",
+          "buildings": 1455,
+          "outsideParcel": 0,
+          "belowShoreline": 0,
+          "overlaps": 0
+        }
+      ]
+    },
+    {
+      "id": "C9",
+      "what": "no unintended geometry overlap: no two building footprints overlap in any region (G01C)",
+      "pass": true,
+      "detail": [
+        {
+          "id": "c_-4_0",
+          "buildings": 1318,
+          "outsideParcel": 0,
+          "belowShoreline": 0,
+          "overlaps": 0
+        },
+        {
+          "id": "c_-3_0",
+          "buildings": 1638,
+          "outsideParcel": 0,
+          "belowShoreline": 0,
+          "overlaps": 0
+        },
+        {
+          "id": "c_-2_0",
+          "buildings": 1193,
+          "outsideParcel": 0,
+          "belowShoreline": 0,
+          "overlaps": 0
+        },
+        {
+          "id": "c_-4_-1",
+          "buildings": 1376,
+          "outsideParcel": 0,
+          "belowShoreline": 0,
+          "overlaps": 0
+        },
+        {
+          "id": "c_-4_-2",
+          "buildings": 1455,
+          "outsideParcel": 0,
+          "belowShoreline": 0,
+          "overlaps": 0
+        }
+      ]
+    },
+    {
+      "id": "C12",
+      "what": "unaffected-region stability: the origin is identical under every policy (never regenerated); regions committed before an event keep every signature after it",
+      "pass": true,
+      "detail": {
+        "stable": true
+      }
+    },
+    {
+      "id": "C13",
+      "what": "deterministic replay and undo with G01C: replay [east, north] equals the live session; undo restores the initial state; re-applying gives the same hash",
+      "pass": true,
+      "detail": {
+        "replay": "34b559c6",
+        "live": "34b559c6",
+        "undo": "53a1fe4b",
+        "east": [
+          "c004efb3",
+          "c004efb3"
+        ]
+      }
+    },
+    {
+      "id": "C7b",
+      "what": "irregular case (Venice DNA, HYBRID study cell): G01C only ever removes region-edge strips (DNA-relative depth: 10 m for Venice lots of 20 m); every kept lot is identical to a legacy lot (no false positive on an irregular canal fabric)",
+      "pass": true,
+      "detail": {
+        "dna": "veniceWaterNetwork",
+        "legacyParcels": 869,
+        "g01cParcels": 869,
+        "strips": 0,
+        "threshold": null,
+        "keptAreSubsetOfLegacy": true,
+        "flagged": 17
+      }
+    },
+    {
+      "id": "C14",
+      "what": "legacy opt-in compatibility: with default policies the G01 multi-origin worlds (seeds 6202, 1009), the HYBRID study network and the five GROWTH-01 drags are identical to the baseline recorded before GROWTH-01B",
+      "pass": true,
+      "detail": {
+        "east": "e6d2869a",
+        "north": "71826a8f",
+        "south": "75dcceaa",
+        "west": "53a1fe4b",
+        "diagonal": "280531d6"
+      }
+    },
+    {
+      "id": "B1",
+      "what": "page = Node at identical policy: ?geometry=legacy equals G01B, the default page equals G01B + G01C (every region, all non-network signatures; network compared separately under the engine atan2 caveat)",
+      "pass": true,
+      "detail": {
+        "before": [
+          {
+            "id": "c_-4_0",
+            "equal": true
+          },
+          {
+            "id": "c_-3_0",
+            "equal": true
+          },
+          {
+            "id": "c_-2_0",
+            "equal": true
+          }
+        ],
+        "after": [
+          {
+            "id": "c_-4_0",
+            "equal": true
+          },
+          {
+            "id": "c_-3_0",
+            "equal": true
+          },
+          {
+            "id": "c_-2_0",
+            "equal": true
+          }
+        ],
+        "hashes": {
+          "pageBefore": "a080c15b",
+          "nodeBefore": "a080c15b",
+          "pageAfter": "c004efb3",
+          "nodeAfter": "c004efb3"
+        }
+      }
+    },
+    {
+      "id": "C15",
+      "what": "production build: the built page uses G01B + G01C and reaches the dev page signatures",
+      "pass": true,
+      "detail": {
+        "hash": "c004efb3"
+      }
+    },
+    {
+      "id": "B2",
+      "what": "no page errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "screenshots": {
+    "growth-01c-a-centrelines-before.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-01c-a-centrelines-before.png",
+      "caption": "GROWTH-01C · before · seed 6202 · G01B · ?debug=network · east drag: road centrelines across c_-4_0 | c_-3_0 | c_-2_0 (blue = root-reached); seam offsets 0.0 m, headings 0.0°"
+    },
+    "growth-01c-d-debug-seam-before.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-01c-d-debug-seam-before.png",
+      "caption": "GROWTH-01C · before · ?debug=network · seam c_-3_0 | c_-2_0 at x = -2560"
+    },
+    "growth-01c-b-seam-blocks-before.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-01c-b-seam-blocks-before.png",
+      "caption": "GROWTH-01C · before · streets, blocks, lots at the seam c_-3_0 | c_-2_0 (x = -2560): region-edge strip of c_-2_0 subdivided into 7–8 m deep lots"
+    },
+    "growth-01c-c-frontier-before.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-01c-c-frontier-before.png",
+      "caption": "GROWTH-01C · before · frontier edge of c_-3_0 (z = -512, open cell to the north): shallow lots cut by the region boundary"
+    },
+    "growth-01c-e-waterfront-before.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-01c-e-waterfront-before.png",
+      "caption": "GROWTH-01C · before · waterfront / irregular block in c_-2_0 (water-isolated piece and shoreline lots)"
+    },
+    "growth-01c-a-centrelines-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-01c-a-centrelines-after.png",
+      "caption": "GROWTH-01C · after · seed 6202 · G01B · ?debug=network · east drag: road centrelines across c_-4_0 | c_-3_0 | c_-2_0 (blue = root-reached); seam offsets 0.0 m, headings 0.0°"
+    },
+    "growth-01c-d-debug-seam-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-01c-d-debug-seam-after.png",
+      "caption": "GROWTH-01C · after · ?debug=network · seam c_-3_0 | c_-2_0 at x = -2560"
+    },
+    "growth-01c-b-seam-blocks-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-01c-b-seam-blocks-after.png",
+      "caption": "GROWTH-01C · after · streets, blocks, lots at the seam c_-3_0 | c_-2_0 (x = -2560): the strip stays reserve (G01C); lots behind it unchanged"
+    },
+    "growth-01c-c-frontier-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-01c-c-frontier-after.png",
+      "caption": "GROWTH-01C · after · frontier edge of c_-3_0 (z = -512, open cell to the north): strip kept as reserve; no sliver lots"
+    },
+    "growth-01c-e-waterfront-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-01c-e-waterfront-after.png",
+      "caption": "GROWTH-01C · after · waterfront / irregular block in c_-2_0 (water-isolated piece and shoreline lots)"
+    }
+  },
+  "edgeStrips": {
+    "before": {
+      "shallowUnder16mOnEdge": 347,
+      "narrowUnder6mOnEdge": 165
+    },
+    "after": {
+      "shallowUnder16mOnEdge": 1,
+      "narrowUnder6mOnEdge": 6,
+      "stripsReserved": 346,
+      "stripAreaM2": 54506,
+      "flaggedRegionEdgeRear": 1402
+    },
+    "perRegion": [
+      [
+        6202,
+        "c_-2_0",
+        {
+          "narrowUnder6mOnEdge": 15,
+          "shallowUnder16mOnEdge": 27,
+          "flaggedRegionEdgeRear": 0,
+          "stripsReserved": 0,
+          "stripAreaM2": 0
+        },
+        {
+          "narrowUnder6mOnEdge": 0,
+          "shallowUnder16mOnEdge": 0,
+          "flaggedRegionEdgeRear": 33,
+          "stripsReserved": 27,
+          "stripAreaM2": 4266
+        }
+      ],
+      [
+        6202,
+        "c_-3_0",
+        {
+          "narrowUnder6mOnEdge": 8,
+          "shallowUnder16mOnEdge": 19,
+          "flaggedRegionEdgeRear": 0,
+          "stripsReserved": 0,
+          "stripAreaM2": 0
+        },
+        {
+          "narrowUnder6mOnEdge": 1,
+          "shallowUnder16mOnEdge": 0,
+          "flaggedRegionEdgeRear": 118,
+          "stripsReserved": 19,
+          "stripAreaM2": 3080
+        }
+      ],
+      [
+        6202,
+        "c_-4_-1",
+        {
+          "narrowUnder6mOnEdge": 3,
+          "shallowUnder16mOnEdge": 3,
+          "flaggedRegionEdgeRear": 0,
+          "stripsReserved": 0,
+          "stripAreaM2": 0
+        },
+        {
+          "narrowUnder6mOnEdge": 2,
+          "shallowUnder16mOnEdge": 0,
+          "flaggedRegionEdgeRear": 106,
+          "stripsReserved": 3,
+          "stripAreaM2": 516
+        }
+      ],
+      [
+        6202,
+        "c_-4_-2",
+        {
+          "narrowUnder6mOnEdge": 23,
+          "shallowUnder16mOnEdge": 48,
+          "flaggedRegionEdgeRear": 0,
+          "stripsReserved": 0,
+          "stripAreaM2": 0
+        },
+        {
+          "narrowUnder6mOnEdge": 0,
+          "shallowUnder16mOnEdge": 0,
+          "flaggedRegionEdgeRear": 58,
+          "stripsReserved": 48,
+          "stripAreaM2": 7448
+        }
+      ],
+      [
+        6202,
+        "c_-4_1",
+        {
+          "narrowUnder6mOnEdge": 0,
+          "shallowUnder16mOnEdge": 0,
+          "flaggedRegionEdgeRear": 0,
+          "stripsReserved": 0,
+          "stripAreaM2": 0
+        },
+        {
+          "narrowUnder6mOnEdge": 0,
+          "shallowUnder16mOnEdge": 0,
+          "flaggedRegionEdgeRear": 54,
+          "stripsReserved": 0,
+          "stripAreaM2": 0
+        }
+      ],
+      [
+        6202,
+        "c_-4_2",
+        {
+          "narrowUnder6mOnEdge": 0,
+          "shallowUnder16mOnEdge": 0,
+          "flaggedRegionEdgeRear": 0,
+          "stripsReserved": 0,
+          "stripAreaM2": 0
+        },
+        {
+          "narrowUnder6mOnEdge": 0,
+          "shallowUnder16mOnEdge": 0,
+          "flaggedRegionEdgeRear": 61,
+          "stripsReserved": 0,
+          "stripAreaM2": 0
+        }
+      ],
+      [
+        6202,
+        "c_-3_0",
+        {
+          "narrowUnder6mOnEdge": 8,
+          "shallowUnder16mOnEdge": 19,
+          "flaggedRegionEdgeRear": 0,
+          "stripsReserved": 0,
+          "stripAreaM2": 0
+        },
+        {
+          "narrowUnder6mOnEdge": 1,
+          "shallowUnder16mOnEdge": 0,
+          "flaggedRegionEdgeRear": 118,
+          "stripsReserved": 19,
+          "stripAreaM2": 3080
+        }
+      ],
+      [
+        6202,
+        "c_-3_1",
+        {
+          "narrowUnder6mOnEdge": 12,
+          "shallowUnder16mOnEdge": 24,
+          "flaggedRegionEdgeRear": 0,
+          "stripsReserved": 0,
+          "stripAreaM2": 0
+        },
+        {
+          "narrowUnder6mOnEdge": 0,
+          "shallowUnder16mOnEdge": 0,
+          "flaggedRegionEdgeRear": 106,
+          "stripsReserved": 24,
+          "stripAreaM2": 3592
+        }
+      ],
+      [
+        6202,
+        "c_-4_1",
+        {
+          "narrowUnder6mOnEdge": 0,
+          "shallowUnder16mOnEdge": 0,
+          "flaggedRegionEdgeRear": 0,
+          "stripsReserved": 0,
+          "stripAreaM2": 0
+        },
+        {
+          "narrowUnder6mOnEdge": 0,
+          "shallowUnder16mOnEdge": 0,
+          "flaggedRegionEdgeRear": 54,
+          "stripsReserved": 0,
+          "stripAreaM2": 0
+        }
+      ],
+      [
+        1009,
+        "c_0_0",
+        {
+          "narrowUnder6mOnEdge": 0,
+          "shallowUnder16mOnEdge": 0,
+          "flaggedRegionEdgeRear": 0,
+          "stripsReserved": 0,
+          "stripAreaM2": 0
+        },
+        {
+          "narrowUnder6mOnEdge": 0,
+          "shallowUnder16mOnEdge": 0,
+          "flaggedRegionEdgeRear": 68,
+          "stripsReserved": 0,
+          "stripAreaM2": 0
+        }
+      ],
+      [
+        1009,
+        "c_1_-1",
+        {
+          "narrowUnder6mOnEdge": 1,
+          "shallowUnder16mOnEdge": 57,
+          "flaggedRegionEdgeRear": 0,
+          "stripsReserved": 0,
+          "stripAreaM2": 0
+        },
+        {
+          "narrowUnder6mOnEdge": 1,
+          "shallowUnder16mOnEdge": 1,
+          "flaggedRegionEdgeRear": 58,
+          "stripsReserved": 56,
+          "stripAreaM2": 10714
+        }
+      ],
+      [
+        1009,
+        "c_1_0",
+        {
+          "narrowUnder6mOnEdge": 1,
+          "shallowUnder16mOnEdge": 45,
+          "flaggedRegionEdgeRear": 0,
+          "stripsReserved": 0,
+          "stripAreaM2": 0
+        },
+        {
+          "narrowUnder6mOnEdge": 0,
+          "shallowUnder16mOnEdge": 0,
+          "flaggedRegionEdgeRear": 63,
+          "stripsReserved": 45,
+          "stripAreaM2": 8559
+        }
+      ],
+      [
+        1009,
+        "c_1_1",
+        {
+          "narrowUnder6mOnEdge": 0,
+          "shallowUnder16mOnEdge": 12,
+          "flaggedRegionEdgeRear": 0,
+          "stripsReserved": 0,
+          "stripAreaM2": 0
+        },
+        {
+          "narrowUnder6mOnEdge": 0,
+          "shallowUnder16mOnEdge": 0,
+          "flaggedRegionEdgeRear": 12,
+          "stripsReserved": 12,
+          "stripAreaM2": 2240
+        }
+      ],
+      [
+        1009,
+        "c_2_-1",
+        {
+          "narrowUnder6mOnEdge": 0,
+          "shallowUnder16mOnEdge": 0,
+          "flaggedRegionEdgeRear": 0,
+          "stripsReserved": 0,
+          "stripAreaM2": 0
+        },
+        {
+          "narrowUnder6mOnEdge": 0,
+          "shallowUnder16mOnEdge": 0,
+          "flaggedRegionEdgeRear": 149,
+          "stripsReserved": 0,
+          "stripAreaM2": 0
+        }
+      ],
+      [
+        1009,
+        "c_2_0",
+        {
+          "narrowUnder6mOnEdge": 1,
+          "shallowUnder16mOnEdge": 1,
+          "flaggedRegionEdgeRear": 0,
+          "stripsReserved": 0,
+          "stripAreaM2": 0
+        },
+        {
+          "narrowUnder6mOnEdge": 0,
+          "shallowUnder16mOnEdge": 0,
+          "flaggedRegionEdgeRear": 158,
+          "stripsReserved": 1,
+          "stripAreaM2": 146
+        }
+      ],
+      [
+        4242,
+        "c_-3_2",
+        {
+          "narrowUnder6mOnEdge": 49,
+          "shallowUnder16mOnEdge": 49,
+          "flaggedRegionEdgeRear": 0,
+          "stripsReserved": 0,
+          "stripAreaM2": 0
+        },
+        {
+          "narrowUnder6mOnEdge": 0,
+          "shallowUnder16mOnEdge": 0,
+          "flaggedRegionEdgeRear": 11,
+          "stripsReserved": 49,
+          "stripAreaM2": 5748
+        }
+      ],
+      [
+        4242,
+        "c_-3_3",
+        {
+          "narrowUnder6mOnEdge": 0,
+          "shallowUnder16mOnEdge": 0,
+          "flaggedRegionEdgeRear": 0,
+          "stripsReserved": 0,
+          "stripAreaM2": 0
+        },
+        {
+          "narrowUnder6mOnEdge": 0,
+          "shallowUnder16mOnEdge": 0,
+          "flaggedRegionEdgeRear": 37,
+          "stripsReserved": 0,
+          "stripAreaM2": 0
+        }
+      ],
+      [
+        4242,
+        "c_-4_2",
+        {
+          "narrowUnder6mOnEdge": 43,
+          "shallowUnder16mOnEdge": 43,
+          "flaggedRegionEdgeRear": 0,
+          "stripsReserved": 0,
+          "stripAreaM2": 0
+        },
+        {
+          "narrowUnder6mOnEdge": 0,
+          "shallowUnder16mOnEdge": 0,
+          "flaggedRegionEdgeRear": 11,
+          "stripsReserved": 43,
+          "stripAreaM2": 5117
+        }
+      ],
+      [
+        4242,
+        "c_-5_3",
+        {
+          "narrowUnder6mOnEdge": 1,
+          "shallowUnder16mOnEdge": 0,
+          "flaggedRegionEdgeRear": 0,
+          "stripsReserved": 0,
+          "stripAreaM2": 0
+        },
+        {
+          "narrowUnder6mOnEdge": 1,
+          "shallowUnder16mOnEdge": 0,
+          "flaggedRegionEdgeRear": 127,
+          "stripsReserved": 0,
+          "stripAreaM2": 0
+        }
+      ]
+    ]
+  },
+  "affected": [
+    {
+      "id": "c_-2_0",
+      "network": true,
+      "blocks": true,
+      "parcels": false,
+      "buildings": false
+    },
+    {
+      "id": "c_-3_0",
+      "network": true,
+      "blocks": true,
+      "parcels": false,
+      "buildings": false
+    },
+    {
+      "id": "c_-4_-1",
+      "network": true,
+      "blocks": true,
+      "parcels": false,
+      "buildings": false
+    },
+    {
+      "id": "c_-4_-2",
+      "network": true,
+      "blocks": true,
+      "parcels": false,
+      "buildings": false
+    },
+    {
+      "id": "c_-4_0",
+      "network": true,
+      "blocks": true,
+      "parcels": true,
+      "buildings": true
+    }
+  ],
+  "buildingsG01C": [
+    {
+      "id": "c_-4_0",
+      "buildings": 1318,
+      "outsideParcel": 0,
+      "belowShoreline": 0,
+      "overlaps": 0
+    },
+    {
+      "id": "c_-3_0",
+      "buildings": 1638,
+      "outsideParcel": 0,
+      "belowShoreline": 0,
+      "overlaps": 0
+    },
+    {
+      "id": "c_-2_0",
+      "buildings": 1193,
+      "outsideParcel": 0,
+      "belowShoreline": 0,
+      "overlaps": 0
+    },
+    {
+      "id": "c_-4_-1",
+      "buildings": 1376,
+      "outsideParcel": 0,
+      "belowShoreline": 0,
+      "overlaps": 0
+    },
+    {
+      "id": "c_-4_-2",
+      "buildings": 1455,
+      "outsideParcel": 0,
+      "belowShoreline": 0,
+      "overlaps": 0
+    }
+  ],
+  "hashes": {
+    "g01b": {
+      "east": "a080c15b",
+      "eastNorth": "30afeb9e"
+    },
+    "g01bG01c": {
+      "east": "c004efb3",
+      "eastNorth": "34b559c6"
+    }
+  },
+  "performance": {
+    "g01bMs": 18256,
+    "g01bG01cMs": 17467,
+    "ratio": 0.957
+  },
+  "venice": {
+    "dna": "veniceWaterNetwork",
+    "legacyParcels": 869,
+    "g01cParcels": 869,
+    "strips": 0,
+    "threshold": null,
+    "keptAreSubsetOfLegacy": true,
+    "flagged": 17
+  }
+}

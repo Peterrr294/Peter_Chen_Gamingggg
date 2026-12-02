@@ -1,0 +1,1273 @@
+{
+  "task": "HYBRID-02B Editable Bridge & Road Network",
+  "testedAt": "2026-11-16T03:33:10.474Z",
+  "checks": [
+    {
+      "name": "R1 · bridge model: all 8 original bridges registered with stable ids (Venice V<x>_<z> of the default deck, main M1), owner, landings, landing nodes and approach roads; ids identical on regeneration and after a main-road edit (Venice ids)",
+      "pass": true,
+      "detail": "[\"M1\",\"V1606_682\",\"V1624_962\",\"V1750_566\",\"V1848_924\",\"V2070_950\",\"V2114_1148\",\"V2144_1380\"]; 4 in the study area, 4 outside"
+    },
+    {
+      "name": "R2 · every original bridge (7 Venice + main) is moved through the same lifecycle: old deck gone, one new legal deck ≥ 10 m away, still 8 bridges, landings joined to the road graph, id kept",
+      "pass": true,
+      "detail": "{\"M1\":\"25.3 m, 71 m span\",\"V1606_682\":\"25.4 m, 22.5 m span\",\"V1624_962\":\"42.4 m, 50.5 m span\",\"V1750_566\":\"24.7 m, 16.5 m span\",\"V1848_924\":\"26.2 m, 42.5 m span\",\"V2070_950\":\"19.4 m, 53.5 m span\",\"V2114_1148\":\"25.3 m, 65.5 m span\",\"V2144_1380\":\"20.4 m, 60 m span\"}"
+    },
+    {
+      "name": "R3 · moved bridges keep geometry valid: water network unchanged, 0 shared nodes, all bridges over water and on land, no road in a building, no road / building in the true water, no invalid parcel, no refused crossing, main road connected",
+      "pass": true,
+      "detail": "{\"M1\":true,\"V1606_682\":true,\"V1624_962\":true,\"V1750_566\":true,\"V1848_924\":true,\"V2070_950\":true,\"V2114_1148\":true,\"V2144_1380\":true}"
+    },
+    {
+      "name": "R4 · alignment: V1848_924 turned to 60° (default 79°) gives a legal deck within ±10° of the request",
+      "pass": true,
+      "detail": "angle 60°, span 41.5 m"
+    },
+    {
+      "name": "R5 · approach route edit: the approach of V2114_1148 is re-planned through the designer waypoint and joins a real road junction (degree ≥ 3); deck unchanged; geometry valid",
+      "pass": true,
+      "detail": "approach 5 edges, 52 m (was 8 m); junctions 8; parcels 449 → 447, buildings 399 → 398"
+    },
+    {
+      "name": "R6 · disable / restore: a disabled bridge and its own approach are absent from the network and stay absent on regeneration (registry: enabled false); Restore Default (no edit) reproduces the original city exactly",
+      "pass": true,
+      "detail": "land components 2 → 2; parcels 449"
+    },
+    {
+      "name": "R7 · combined edit history (move Venice, approach, disable, main bridge, designer crossing) is valid and deterministic, independent of key order and sub-metre input noise (normalised)",
+      "pass": true,
+      "detail": "8 decks; {\"network\":\"66504572\",\"blocks\":\"5F69A565\",\"parcels\":\"723923D1\",\"buildings\":\"923D5187\"}"
+    },
+    {
+      "name": "R8 · preview = Apply: the worker preview path (cached draft network + the same edit functions) gives exactly the decks and approach routes Apply builds, for the full combined draft",
+      "pass": true,
+      "detail": "4 edited bridges compared"
+    },
+    {
+      "name": "R9 · illegal edits are rejected with a reason and generate nothing (the page keeps the previous city): bridge moved onto land, approach waypoint in the water, main bridge away from water",
+      "pass": true,
+      "detail": "bridge V1848_924: no canal water within 48 m of the anchor | bridge V2114_1148: approach through the waypoint is not legal | main-road bridge: no canal water within 48 m of the anchor"
+    },
+    {
+      "name": "R10 · main-road precedence: with an M1 constraint, editing a control point re-plans the main road through the constrained deck (one planner, no second bridge)",
+      "pass": true,
+      "detail": "constraint {\"a\":{\"x\":2100.5,\"z\":1077},\"b\":{\"x\":2171.5,\"z\":1077},\"spanM\":71,\"grade\":0.0018}; main bridges 1"
+    },
+    {
+      "name": "P1 · Twin World, film, shared generators, environment.js and hybrid-core unchanged (sha256 vs the snapshot before HYBRID-02B)",
+      "pass": true,
+      "detail": "95 files; changed []"
+    },
+    {
+      "name": "B1 · the page opens with the original 8-bridge city equal to Node",
+      "pass": true,
+      "detail": "first result 2657 ms"
+    },
+    {
+      "name": "B2 · all 8 original bridges are individually selectable on the map (real clicks); selection shows the id, owner, connections and handles",
+      "pass": true,
+      "detail": "{\"M1\":true,\"V1606_682\":true,\"V1624_962\":true,\"V1750_566\":true,\"V1848_924\":true,\"V2070_950\":true,\"V2114_1148\":true,\"V2144_1380\":true}"
+    },
+    {
+      "name": "B3 · dragging a Venice bridge gives a live, valid preview against the current draft (reply names the draft)",
+      "pass": true,
+      "detail": "edit {\"anchor\":{\"x\":1873,\"z\":919}}; preview deck {\"a\":{\"x\":1876.99,\"z\":896.35},\"b\":{\"x\":1869.61,\"z\":938.2},\"spanM\":42.5,\"grade\":0.0447,\"angleDeg\":100}"
+    },
+    {
+      "name": "B4 · Apply commits the moved bridge: old deck gone, new deck = preview, city equal to Node for the same draft, still 8 bridges",
+      "pass": true,
+      "detail": "2236 ms; V1848_924 {\"x\":1848,\"z\":924} → {\"x\":1873.3,\"z\":917.28}"
+    },
+    {
+      "name": "B5 · approach-route edit on the map: the waypoint handle re-plans the approach (preview valid), Apply equals Node",
+      "pass": true,
+      "detail": "2335 ms; waypoint [{\"x\":2170,\"z\":1185}]"
+    },
+    {
+      "name": "B6 · alignment handle: dragging the teal dot sets a requested angle; the preview deck follows it within ±10°",
+      "pass": true,
+      "detail": "requested 100° (default 135°) → deck 100°"
+    },
+    {
+      "name": "B7 · Disable / Restore Default on the map: the disabled bridge is absent after Apply; Restore Default brings the procedural bridge back exactly",
+      "pass": true,
+      "detail": "disable 2136 ms, restore 2153 ms"
+    },
+    {
+      "name": "B8 · main-road bridge through the same selection UI: preview is the constrained main route, Apply equals Node, one main bridge",
+      "pass": true,
+      "detail": "2357 ms; M1 {\"x\":2140,\"z\":1052} → {\"x\":2136,\"z\":1077}"
+    },
+    {
+      "name": "B9 · an illegal move shows the reason and disables Apply; the applied city is kept",
+      "pass": true,
+      "detail": "no canal water within 48 m of the anchor"
+    },
+    {
+      "name": "B10 · Undo restores the exact previous effective state, Undo again redoes; Reset reproduces the original city; Save State + Load + Apply reproduces the saved city exactly",
+      "pass": true,
+      "detail": "saved edits {\"M1\":{\"anchor\":{\"x\":2140,\"z\":1077},\"leg\":1},\"V1848_924\":{\"anchor\":{\"x\":1873,\"z\":919}},\"V2114_1148\":{\"vias\":[{\"x\":2170,\"z\":1185}]}}; load + Apply 2201 ms"
+    },
+    {
+      "name": "B11 · performance measured: selection, drag preview, route preview and Apply; no frame stall above 50 ms; Apply within the HYBRID-02 range (≤ 4 s)",
+      "pass": true,
+      "detail": "{\"selectMaxMs\":7,\"selectHandlerMaxMs\":2.8,\"bridgePreviewMaxMs\":67,\"bridgePreviewMedianMs\":17,\"draftNetworkBuildsMs\":[631.3],\"mainPreviewMaxMs\":65,\"maxDragFrameMs\":3.5}; applies {\"move\":2236,\"approach\":2335,\"disable\":2136,\"restore\":2153,\"main\":2357,\"load\":2201}"
+    },
+    {
+      "name": "B12 · no browser errors",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "registry": [
+    {
+      "id": "M1",
+      "source": "main",
+      "centre": {
+        "x": 2140,
+        "z": 1052
+      },
+      "angleDeg": 0,
+      "spanM": 72,
+      "landingDegrees": [
+        2,
+        2
+      ],
+      "approach": {
+        "edges": 0,
+        "lengthM": 0
+      },
+      "inStudyArea": true
+    },
+    {
+      "id": "V1606_682",
+      "source": "venice",
+      "centre": {
+        "x": 1606,
+        "z": 682
+      },
+      "angleDeg": 45,
+      "spanM": 28.3,
+      "landingDegrees": [
+        3,
+        2
+      ],
+      "approach": {
+        "edges": 1,
+        "lengthM": 8
+      },
+      "inStudyArea": false
+    },
+    {
+      "id": "V1624_962",
+      "source": "venice",
+      "centre": {
+        "x": 1624,
+        "z": 962
+      },
+      "angleDeg": 90,
+      "spanM": 60,
+      "landingDegrees": [
+        2,
+        2
+      ],
+      "approach": {
+        "edges": 2,
+        "lengthM": 68
+      },
+      "inStudyArea": false
+    },
+    {
+      "id": "V1750_566",
+      "source": "venice",
+      "centre": {
+        "x": 1750,
+        "z": 566
+      },
+      "angleDeg": 45,
+      "spanM": 17,
+      "landingDegrees": [
+        3,
+        2
+      ],
+      "approach": {
+        "edges": 1,
+        "lengthM": 40
+      },
+      "inStudyArea": false
+    },
+    {
+      "id": "V1848_924",
+      "source": "venice",
+      "centre": {
+        "x": 1848,
+        "z": 924
+      },
+      "angleDeg": 79,
+      "spanM": 40.8,
+      "landingDegrees": [
+        2,
+        2
+      ],
+      "approach": {
+        "edges": 2,
+        "lengthM": 25
+      },
+      "inStudyArea": true
+    },
+    {
+      "id": "V2070_950",
+      "source": "venice",
+      "centre": {
+        "x": 2070,
+        "z": 950
+      },
+      "angleDeg": 135,
+      "spanM": 50.9,
+      "landingDegrees": [
+        2,
+        2
+      ],
+      "approach": {
+        "edges": 2,
+        "lengthM": 8
+      },
+      "inStudyArea": true
+    },
+    {
+      "id": "V2114_1148",
+      "source": "venice",
+      "centre": {
+        "x": 2114,
+        "z": 1148
+      },
+      "angleDeg": 0,
+      "spanM": 68,
+      "landingDegrees": [
+        2,
+        2
+      ],
+      "approach": {
+        "edges": 3,
+        "lengthM": 8
+      },
+      "inStudyArea": true
+    },
+    {
+      "id": "V2144_1380",
+      "source": "venice",
+      "centre": {
+        "x": 2144,
+        "z": 1380
+      },
+      "angleDeg": 157,
+      "spanM": 60.9,
+      "landingDegrees": [
+        2,
+        2
+      ],
+      "approach": {
+        "edges": 2,
+        "lengthM": 8
+      },
+      "inStudyArea": false
+    }
+  ],
+  "moves": {
+    "M1": {
+      "valid": true,
+      "shiftM": 25.3,
+      "from": {
+        "x": 2140,
+        "z": 1052
+      },
+      "to": {
+        "x": 2136,
+        "z": 1077
+      },
+      "span": 71,
+      "angle": 0,
+      "bridges": 8,
+      "oldGone": true,
+      "landed": true,
+      "geometry": true,
+      "noDup": true,
+      "components": 2,
+      "parcels": 454,
+      "buildings": 400,
+      "ms": 2726
+    },
+    "V1606_682": {
+      "valid": true,
+      "shiftM": 25.4,
+      "from": {
+        "x": 1606,
+        "z": 682
+      },
+      "to": {
+        "x": 1588.19,
+        "z": 700.16
+      },
+      "span": 22.5,
+      "angle": 40,
+      "bridges": 8,
+      "oldGone": true,
+      "landed": true,
+      "geometry": true,
+      "noDup": true,
+      "components": 2,
+      "parcels": 449,
+      "buildings": 399,
+      "ms": 2358
+    },
+    "V1624_962": {
+      "valid": true,
+      "shiftM": 42.4,
+      "from": {
+        "x": 1624,
+        "z": 962
+      },
+      "to": {
+        "x": 1666.12,
+        "z": 957.06
+      },
+      "span": 50.5,
+      "angle": 70,
+      "bridges": 8,
+      "oldGone": true,
+      "landed": true,
+      "geometry": true,
+      "noDup": true,
+      "components": 2,
+      "parcels": 449,
+      "buildings": 399,
+      "ms": 2193
+    },
+    "V1750_566": {
+      "valid": true,
+      "shiftM": 24.7,
+      "from": {
+        "x": 1750,
+        "z": 566
+      },
+      "to": {
+        "x": 1730.13,
+        "z": 580.75
+      },
+      "span": 16.5,
+      "angle": 60,
+      "bridges": 8,
+      "oldGone": true,
+      "landed": true,
+      "geometry": true,
+      "noDup": true,
+      "components": 2,
+      "parcels": 449,
+      "buildings": 399,
+      "ms": 2180
+    },
+    "V1848_924": {
+      "valid": true,
+      "shiftM": 26.2,
+      "from": {
+        "x": 1848,
+        "z": 924
+      },
+      "to": {
+        "x": 1873.3,
+        "z": 917.28
+      },
+      "span": 42.5,
+      "angle": 100,
+      "bridges": 8,
+      "oldGone": true,
+      "landed": true,
+      "geometry": true,
+      "noDup": true,
+      "components": 2,
+      "parcels": 446,
+      "buildings": 400,
+      "ms": 2194
+    },
+    "V2070_950": {
+      "valid": true,
+      "shiftM": 19.4,
+      "from": {
+        "x": 2070,
+        "z": 950
+      },
+      "to": {
+        "x": 2086.59,
+        "z": 960.15
+      },
+      "span": 53.5,
+      "angle": 130,
+      "bridges": 8,
+      "oldGone": true,
+      "landed": true,
+      "geometry": true,
+      "noDup": true,
+      "components": 2,
+      "parcels": 449,
+      "buildings": 399,
+      "ms": 2223
+    },
+    "V2114_1148": {
+      "valid": true,
+      "shiftM": 25.3,
+      "from": {
+        "x": 2114,
+        "z": 1148
+      },
+      "to": {
+        "x": 2110.25,
+        "z": 1173
+      },
+      "span": 65.5,
+      "angle": 0,
+      "bridges": 8,
+      "oldGone": true,
+      "landed": true,
+      "geometry": true,
+      "noDup": true,
+      "components": 2,
+      "parcels": 449,
+      "buildings": 399,
+      "ms": 2184
+    },
+    "V2144_1380": {
+      "valid": true,
+      "shiftM": 20.4,
+      "from": {
+        "x": 2144,
+        "z": 1380
+      },
+      "to": {
+        "x": 2148.38,
+        "z": 1399.96
+      },
+      "span": 60,
+      "angle": 160,
+      "bridges": 8,
+      "oldGone": true,
+      "landed": true,
+      "geometry": true,
+      "noDup": true,
+      "components": 2,
+      "parcels": 449,
+      "buildings": 399,
+      "ms": 2084
+    }
+  },
+  "combined": {
+    "valid": true,
+    "bridges": [
+      {
+        "id": "C1",
+        "enabled": true,
+        "centre": {
+          "x": 2107.25,
+          "z": 1250
+        }
+      },
+      {
+        "id": "M1",
+        "enabled": true,
+        "centre": {
+          "x": 2136,
+          "z": 1077
+        }
+      },
+      {
+        "id": "V1606_682",
+        "enabled": true,
+        "centre": {
+          "x": 1606,
+          "z": 682
+        }
+      },
+      {
+        "id": "V1624_962",
+        "enabled": true,
+        "centre": {
+          "x": 1624,
+          "z": 962
+        }
+      },
+      {
+        "id": "V1750_566",
+        "enabled": true,
+        "centre": {
+          "x": 1750,
+          "z": 566
+        }
+      },
+      {
+        "id": "V1848_924",
+        "enabled": true,
+        "centre": {
+          "x": 1873.3,
+          "z": 917.28
+        }
+      },
+      {
+        "id": "V2070_950",
+        "enabled": false
+      },
+      {
+        "id": "V2114_1148",
+        "enabled": true,
+        "centre": {
+          "x": 2114,
+          "z": 1148
+        }
+      },
+      {
+        "id": "V2144_1380",
+        "enabled": true,
+        "centre": {
+          "x": 2144,
+          "z": 1380
+        }
+      }
+    ],
+    "signatures": {
+      "network": "66504572",
+      "blocks": "5F69A565",
+      "parcels": "723923D1",
+      "buildings": "923D5187"
+    }
+  },
+  "screenshots": {
+    "hybrid-02b-a-initial-before.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-02b-a-initial-before.png",
+      "caption": "HYBRID-02B, world seed 6202, cell (2, 1), Grid-Oriented; A · Edit Bridges: the whole 1024 m cell, all 8 original bridges labelled with their stable ids (study area outlined)"
+    },
+    "hybrid-02b-b-select-debug.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-02b-b-select-debug.png",
+      "caption": "HYBRID-02B, world seed 6202, cell (2, 1), Grid-Oriented; B · V1848_924 selected: highlighted deck and approach roads, move handle (centre), alignment handle (teal dot), approach waypoints (purple squares), inspector"
+    },
+    "hybrid-02b-c-drag-debug.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-02b-c-drag-debug.png",
+      "caption": "HYBRID-02B, world seed 6202, cell (2, 1), Grid-Oriented; C · dragging V1848_924: live candidate bridge and approach previews computed by the worker for the current draft"
+    },
+    "hybrid-02b-d-moved-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-02b-d-moved-after.png",
+      "caption": "HYBRID-02B, world seed 6202, cell (2, 1), Grid-Oriented; D · V1848_924 committed at its new position (old deck removed), blocks, parcels and buildings rebuilt"
+    },
+    "hybrid-02b-e-approach-debug.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-02b-e-approach-debug.png",
+      "caption": "HYBRID-02B, world seed 6202, cell (2, 1), Grid-Oriented; E · approach route of V2114_1148 steered through a designer waypoint (2170, 1185); dashed purple = new approach"
+    },
+    "hybrid-02b-g-disabled-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-02b-g-disabled-after.png",
+      "caption": "HYBRID-02B, world seed 6202, cell (2, 1), Grid-Oriented; G · V2070_950 disabled and applied (red dashed outline); its deck and own approach are gone from the network"
+    },
+    "hybrid-02b-f-main-bridge-debug.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-02b-f-main-bridge-debug.png",
+      "caption": "HYBRID-02B, world seed 6202, cell (2, 1), Grid-Oriented; F · main-road bridge M1 moved: the edit becomes a crossing constraint and the main road is re-planned through it (dashed preview)"
+    },
+    "hybrid-02b-h-final-debug.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-02b-h-final-debug.png",
+      "caption": "HYBRID-02B, world seed 6202, cell (2, 1), Grid-Oriented; H · final city (saved draft: M1, V1848_924, V2114_1148) in the study-area view, parcels and buildings hidden: land graph, water network, bridges, disconnected pieces in red"
+    }
+  },
+  "browser": {
+    "firstResultMs": 2657,
+    "selection": {
+      "M1": {
+        "ok": true,
+        "ms": 6
+      },
+      "V1606_682": {
+        "ok": true,
+        "ms": 7
+      },
+      "V1624_962": {
+        "ok": true,
+        "ms": 5
+      },
+      "V1750_566": {
+        "ok": true,
+        "ms": 5
+      },
+      "V1848_924": {
+        "ok": true,
+        "ms": 4
+      },
+      "V2070_950": {
+        "ok": true,
+        "ms": 4
+      },
+      "V2114_1148": {
+        "ok": true,
+        "ms": 5
+      },
+      "V2144_1380": {
+        "ok": true,
+        "ms": 5
+      }
+    },
+    "timing": {
+      "applies": [
+        {
+          "ms": 2006,
+          "workerMs": 1985
+        },
+        {
+          "ms": 2033,
+          "workerMs": 2012
+        },
+        {
+          "ms": 2139,
+          "workerMs": 2107
+        },
+        {
+          "ms": 1986,
+          "workerMs": 1965
+        },
+        {
+          "ms": 1971,
+          "workerMs": 1951
+        },
+        {
+          "ms": 2161,
+          "workerMs": 2139
+        },
+        {
+          "ms": 1990,
+          "workerMs": 1970
+        },
+        {
+          "ms": 2048,
+          "workerMs": 2028
+        }
+      ],
+      "dragFrames": 96,
+      "maxDragFrameMs": 3.5,
+      "meanDragFrameMs": 1.8,
+      "maxPreviewMs": 13.6,
+      "lastDrawMs": 1.199999988079071,
+      "bridgePreview": [
+        {
+          "roundTrip": 30,
+          "worker": 29.6,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 24,
+          "worker": 23.7,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 23,
+          "worker": 22.3,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 20,
+          "worker": 19.2,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 21,
+          "worker": 21.1,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 16,
+          "worker": 16.2,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 16,
+          "worker": 15.8,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 15,
+          "worker": 14.8,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 16,
+          "worker": 16.2,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 15,
+          "worker": 15,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 22,
+          "worker": 22.1,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 16,
+          "worker": 15.9,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 14,
+          "worker": 13.7,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 18,
+          "worker": 18.1,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 17,
+          "worker": 16.9,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 15,
+          "worker": 14.6,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 20,
+          "worker": 19.2,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 15,
+          "worker": 14.8,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 19,
+          "worker": 18.4,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 14,
+          "worker": 13.5,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 16,
+          "worker": 16.3,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 18,
+          "worker": 17.8,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 14,
+          "worker": 13.5,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 18,
+          "worker": 18.2,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 15,
+          "worker": 14.2,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 53,
+          "worker": 18.8,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 16,
+          "worker": 16.3,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 20,
+          "worker": 19.4,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 19,
+          "worker": 19.3,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 15,
+          "worker": 14.8,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 15,
+          "worker": 14.7,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 17,
+          "worker": 16.8,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 15,
+          "worker": 15,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 15,
+          "worker": 14.9,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 15,
+          "worker": 14.9,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 17,
+          "worker": 17.3,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 16,
+          "worker": 15.6,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 16,
+          "worker": 16,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 16,
+          "worker": 15.1,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 17,
+          "worker": 17.1,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 15,
+          "worker": 14.9,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 20,
+          "worker": 19.4,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 14,
+          "worker": 13.8,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 15,
+          "worker": 14.5,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 16,
+          "worker": 15.5,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 15,
+          "worker": 14.9,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 20,
+          "worker": 19.9,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 38,
+          "worker": 20.3,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 28,
+          "worker": 27.7,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 22,
+          "worker": 21.6,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 25,
+          "worker": 25,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 21,
+          "worker": 21.3,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 29,
+          "worker": 28.5,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 18,
+          "worker": 17.5,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 23,
+          "worker": 22.2,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 16,
+          "worker": 16.3,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 30,
+          "worker": 29.4,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 19,
+          "worker": 18.4,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 24,
+          "worker": 24.2,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 19,
+          "worker": 18.8,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 21,
+          "worker": 21,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 26,
+          "worker": 25.4,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 20,
+          "worker": 19.5,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 31,
+          "worker": 30.5,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 19,
+          "worker": 19.2,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 16,
+          "worker": 15.6,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 20,
+          "worker": 19.6,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 31,
+          "worker": 15.4,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 17,
+          "worker": 17.2,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 30,
+          "worker": 19.2,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 639,
+          "worker": 631.3,
+          "builtNetwork": true
+        },
+        {
+          "roundTrip": 67,
+          "worker": 20.2,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 18,
+          "worker": 17.6,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 18,
+          "worker": 18,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 17,
+          "worker": 16.5,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 20,
+          "worker": 20.1,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 16,
+          "worker": 16.2,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 3,
+          "worker": 0.4,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 3,
+          "worker": 0.6,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 3,
+          "worker": 0.5,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 3,
+          "worker": 0.3,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 3,
+          "worker": 0.3,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 3,
+          "worker": 0.4,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 3,
+          "worker": 0.4,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 3,
+          "worker": 0.3,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 3,
+          "worker": 0.6,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 3,
+          "worker": 0.4,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 3,
+          "worker": 0.4,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 3,
+          "worker": 0.3,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 10,
+          "worker": 0.3,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 27,
+          "worker": 18.7,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 57,
+          "worker": 15.9,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 58,
+          "worker": 20.1,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 25,
+          "worker": 16,
+          "builtNetwork": false
+        },
+        {
+          "roundTrip": 63,
+          "worker": 15.5,
+          "builtNetwork": false
+        }
+      ],
+      "mainPreview": [
+        {
+          "roundTrip": 11,
+          "solver": 10.3
+        },
+        {
+          "roundTrip": 8,
+          "solver": 8.2
+        },
+        {
+          "roundTrip": 8,
+          "solver": 8
+        },
+        {
+          "roundTrip": 8,
+          "solver": 7.7
+        },
+        {
+          "roundTrip": 7,
+          "solver": 7
+        },
+        {
+          "roundTrip": 8,
+          "solver": 7.9
+        },
+        {
+          "roundTrip": 8,
+          "solver": 7.9
+        },
+        {
+          "roundTrip": 8,
+          "solver": 7.8
+        },
+        {
+          "roundTrip": 7,
+          "solver": 6.9
+        },
+        {
+          "roundTrip": 8,
+          "solver": 7.2
+        },
+        {
+          "roundTrip": 7,
+          "solver": 7
+        },
+        {
+          "roundTrip": 8,
+          "solver": 7.4
+        },
+        {
+          "roundTrip": 7,
+          "solver": 7.1
+        },
+        {
+          "roundTrip": 8,
+          "solver": 7.2
+        },
+        {
+          "roundTrip": 8,
+          "solver": 7.5
+        },
+        {
+          "roundTrip": 14,
+          "solver": 13.5
+        },
+        {
+          "roundTrip": 8,
+          "solver": 7.3
+        },
+        {
+          "roundTrip": 7,
+          "solver": 7
+        },
+        {
+          "roundTrip": 7,
+          "solver": 7.2
+        },
+        {
+          "roundTrip": 8,
+          "solver": 7.7
+        },
+        {
+          "roundTrip": 7,
+          "solver": 7
+        },
+        {
+          "roundTrip": 65,
+          "solver": 8.4
+        },
+        {
+          "roundTrip": 8,
+          "solver": 7.6
+        },
+        {
+          "roundTrip": 8,
+          "solver": 7.3
+        },
+        {
+          "roundTrip": 56,
+          "solver": 7.8
+        },
+        {
+          "roundTrip": 9,
+          "solver": 8.8
+        },
+        {
+          "roundTrip": 60,
+          "solver": 9.7
+        }
+      ],
+      "selectMs": [
+        2.5999999940395355,
+        2.7999999821186066,
+        2.0999999940395355,
+        1.800000011920929,
+        1.699999988079071,
+        1.9000000059604645,
+        1.5,
+        1.7000000178813934,
+        1.7000000178813934,
+        1.7000000178813934,
+        1.9000000059604645,
+        1.5999999940395355,
+        2
+      ]
+    },
+    "applies": {
+      "move": 2236,
+      "approach": 2335,
+      "disable": 2136,
+      "restore": 2153,
+      "main": 2357,
+      "load": 2201
+    },
+    "summary": {
+      "selectMaxMs": 7,
+      "selectHandlerMaxMs": 2.8,
+      "bridgePreviewMaxMs": 67,
+      "bridgePreviewMedianMs": 17,
+      "draftNetworkBuildsMs": [
+        631.3
+      ],
+      "mainPreviewMaxMs": 65,
+      "maxDragFrameMs": 3.5
+    }
+  }
+}

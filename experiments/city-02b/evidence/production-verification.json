@@ -1,0 +1,30 @@
+{
+  "task": "CITY-02B production verification",
+  "testedAt": "2026-11-22T08:20:58.548Z",
+  "checks": [
+    {
+      "id": "built-placement",
+      "text": "the built page refuses a too-close origin with its reason",
+      "pass": true,
+      "detail": [
+        "Too close to Manhattan (origin-1): 2,078 m, 4,096 m required for a different DNA."
+      ]
+    },
+    {
+      "id": "built-world",
+      "text": "the built page founds both cities, grows the east candidate and reaches the Node hash of the same events",
+      "pass": true,
+      "detail": {
+        "hash": "c6c4ea2a",
+        "node": "c6c4ea2a"
+      }
+    },
+    {
+      "id": "built-errors",
+      "text": "no page errors in the built page",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "errors": []
+}

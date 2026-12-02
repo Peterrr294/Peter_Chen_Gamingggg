@@ -1,0 +1,5 @@
+@import '../play-01b/play.css';
+/* PLAY-01C: the canvas area outside committed data is the unexplored colour (set from palette.js as --fog). */
+main { background: var(--fog, #76808c); }
+#transition { position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:min(560px,calc(100% - 28px));pointer-events:none;background:#22252bdd;color:#fbfaf7;padding:8px 14px;border-radius:5px;font-size:12px;text-align:center; }
+@media (max-width:760px){ #transition{top:auto;bottom:58px;} }

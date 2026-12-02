@@ -1,0 +1,556 @@
+{
+  "task": "WORLD-02 continuous urban growth",
+  "testedAt": "2026-11-08T17:06:20.379Z",
+  "node": "v24.20.0",
+  "configuration": {
+    "cities": [
+      "manhattanGrid",
+      "fezOrganicCore"
+    ],
+    "growthMode": "road",
+    "gradeProfile": "baseline",
+    "junctionRamps": true,
+    "terrainSource": "continuous",
+    "steps": 15
+  },
+  "checks": [
+    {
+      "name": "initial world: two city origins placed by the existing origin rule (Manhattan, Fez), one core chunk each with roads, blocks, parcels and buildings",
+      "pass": true,
+      "detail": "fezOrganicCore c_-1_-3: 55 roads, 487 buildings; manhattanGrid c_-4_0: 135 roads, 1318 buildings"
+    },
+    {
+      "name": "growth steps 1, 5 and 15 each add real chunks next to existing ones (no stall before step 15)",
+      "pass": true,
+      "detail": "17 chunks; growth by city: manhattanGrid 10, fezOrganicCore 5"
+    },
+    {
+      "name": "existing world geometry stays unchanged: every chunk keeps its signatures from the step it was added to step 15",
+      "pass": true,
+      "detail": "16 states compared"
+    },
+    {
+      "name": "terrain and water continuous on every shared chunk edge (same city and between cities)",
+      "pass": true,
+      "detail": "18 shared edges (0 between the cities), max height step 0 m, water mismatches 0"
+    },
+    {
+      "name": "roads inside one city continue across chunk edges (parent road ends joined by the child, per city)",
+      "pass": true,
+      "detail": "manhattanGrid: 70 of 71 road ends on 10 parent-child edges; fezOrganicCore: 5 of 5 road ends on 5 parent-child edges"
+    },
+    {
+      "name": "buildings and parcels stay inside their own chunk (no boundary overlap)",
+      "pass": true,
+      "detail": "19721 buildings, 21742 parcels; outside: 0 / 0"
+    },
+    {
+      "name": "urban identity survives growth: Manhattan chunks are orthogonal grids (high orientation concentration), Fez chunks organic (lower concentration, more dead ends, narrower frontage) - original metrics",
+      "pass": true,
+      "detail": "manhattanGrid: {\"chunks\":11,\"orientationConcentration\":1,\"roadDensityKmPerKm2\":16.11,\"blockAreaMedianM2\":12183,\"parcelFrontageMedianM\":14,\"heightMeanM\":37.6,\"deadEnds\":14} | fezOrganicCore: {\"chunks\":6,\"orientationConcentration\":0.532,\"roadDensityKmPerKm2\":5.14,\"blockAreaMedianM2\":15979,\"parcelFrontageMedianM\":9,\"heightMeanM\":4.7,\"deadEnds\":14}"
+    },
+    {
+      "name": "reset and replay: same seed, same 15 steps, same chunks, signatures and history",
+      "pass": true,
+      "detail": "1:man:c_-4_1 2:fez:c_-1_-4 3:man:c_-3_0 4:fez:c_0_-3 5:man:c_-3_1 6:man:c_-3_2 7:man:c_-5_1 8:fez:c_-2_-3 9:man:c_-4_-1 10:fez:c_0_-4 11:man:c_-4_2 12:man:c_-4_-2 13:fez:c_0_-2 14:man:c_-2_1 15:man:c_-3_3"
+    },
+    {
+      "name": "seed 6201: grows to step 15 (or records the real stall); no seam; earlier chunks stable",
+      "pass": true,
+      "detail": "17 chunks; growth by city: manhattanGrid 10, fezOrganicCore 5"
+    },
+    {
+      "name": "browser steps 0, 1, 5 and 15 equal the Node run (real clicks; chunk ids and signatures); every chunk is in the scene",
+      "pass": false,
+      "detail": "0: 2 chunks, 1: 3 chunks, 5: 7 chunks, 15: 17 chunks"
+    },
+    {
+      "name": "City DNA selection (real select) reloads the world with the chosen DNA only",
+      "pass": true,
+      "detail": "manhattanGrid"
+    },
+    {
+      "name": "no browser errors",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "seeds": {
+    "6201": {
+      "stall": null,
+      "steps": [
+        "1:manhattanGrid:c_-2_-2",
+        "2:fezOrganicCore:c_4_1",
+        "3:manhattanGrid:c_-4_-2",
+        "4:fezOrganicCore:c_2_1",
+        "5:manhattanGrid:c_-3_-1",
+        "6:manhattanGrid:c_-5_-2",
+        "7:fezOrganicCore:c_4_0",
+        "8:manhattanGrid:c_-3_0",
+        "9:manhattanGrid:c_-6_-2",
+        "10:fezOrganicCore:c_2_0",
+        "11:manhattanGrid:c_-2_-1",
+        "12:fezOrganicCore:c_3_0",
+        "13:manhattanGrid:c_-5_-3",
+        "14:manhattanGrid:c_-1_-1",
+        "15:manhattanGrid:c_-5_-4"
+      ],
+      "edges": [
+        {
+          "pair": "c_-3_-2|c_-2_-2",
+          "cities": "manhattanGrid",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "parentPorts": 5,
+          "matched": 5
+        },
+        {
+          "pair": "c_-3_-2|c_-3_-1",
+          "cities": "manhattanGrid",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "parentPorts": 7,
+          "matched": 7
+        },
+        {
+          "pair": "c_3_1|c_4_1",
+          "cities": "fezOrganicCore",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "parentPorts": 1,
+          "matched": 1
+        },
+        {
+          "pair": "c_-2_-2|c_-2_-1",
+          "cities": "manhattanGrid",
+          "relation": "same city, not parent",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "parentPorts": null,
+          "matched": null
+        },
+        {
+          "pair": "c_-4_-2|c_-3_-2",
+          "cities": "manhattanGrid",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "parentPorts": 4,
+          "matched": 4
+        },
+        {
+          "pair": "c_2_1|c_3_1",
+          "cities": "fezOrganicCore",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "parentPorts": 1,
+          "matched": 1
+        },
+        {
+          "pair": "c_-3_-1|c_-2_-1",
+          "cities": "manhattanGrid",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "parentPorts": 4,
+          "matched": 3
+        },
+        {
+          "pair": "c_-3_-1|c_-3_0",
+          "cities": "manhattanGrid",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "parentPorts": 9,
+          "matched": 5
+        },
+        {
+          "pair": "c_-5_-2|c_-4_-2",
+          "cities": "manhattanGrid",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "parentPorts": 5,
+          "matched": 5
+        },
+        {
+          "pair": "c_4_0|c_4_1",
+          "cities": "fezOrganicCore",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "parentPorts": 1,
+          "matched": 1
+        },
+        {
+          "pair": "c_-6_-2|c_-5_-2",
+          "cities": "manhattanGrid",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "parentPorts": 5,
+          "matched": 5
+        },
+        {
+          "pair": "c_2_0|c_3_0",
+          "cities": "fezOrganicCore",
+          "relation": "same city, not parent",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "parentPorts": null,
+          "matched": null
+        },
+        {
+          "pair": "c_2_0|c_2_1",
+          "cities": "fezOrganicCore",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "parentPorts": 1,
+          "matched": 1
+        },
+        {
+          "pair": "c_-2_-1|c_-1_-1",
+          "cities": "manhattanGrid",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "parentPorts": 2,
+          "matched": 2
+        },
+        {
+          "pair": "c_3_0|c_4_0",
+          "cities": "fezOrganicCore",
+          "relation": "same city, not parent",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "parentPorts": null,
+          "matched": null
+        },
+        {
+          "pair": "c_3_0|c_3_1",
+          "cities": "fezOrganicCore",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "parentPorts": 1,
+          "matched": 1
+        },
+        {
+          "pair": "c_-5_-3|c_-5_-2",
+          "cities": "manhattanGrid",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "parentPorts": 10,
+          "matched": 8
+        },
+        {
+          "pair": "c_-5_-4|c_-5_-3",
+          "cities": "manhattanGrid",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "parentPorts": 13,
+          "matched": 13
+        }
+      ],
+      "identity": {
+        "manhattanGrid": {
+          "chunks": 11,
+          "orientationConcentration": 1,
+          "roadDensityKmPerKm2": 13.98,
+          "blockAreaMedianM2": 10071,
+          "parcelFrontageMedianM": 14,
+          "heightMeanM": 37.2,
+          "deadEnds": 34
+        },
+        "fezOrganicCore": {
+          "chunks": 6,
+          "orientationConcentration": 0.495,
+          "roadDensityKmPerKm2": 6.31,
+          "blockAreaMedianM2": 22201,
+          "parcelFrontageMedianM": 9,
+          "heightMeanM": 4.7,
+          "deadEnds": 14
+        }
+      }
+    },
+    "6202": {
+      "stall": null,
+      "placementFailures": [],
+      "steps": [
+        "1:manhattanGrid:c_-4_1",
+        "2:fezOrganicCore:c_-1_-4",
+        "3:manhattanGrid:c_-3_0",
+        "4:fezOrganicCore:c_0_-3",
+        "5:manhattanGrid:c_-3_1",
+        "6:manhattanGrid:c_-3_2",
+        "7:manhattanGrid:c_-5_1",
+        "8:fezOrganicCore:c_-2_-3",
+        "9:manhattanGrid:c_-4_-1",
+        "10:fezOrganicCore:c_0_-4",
+        "11:manhattanGrid:c_-4_2",
+        "12:manhattanGrid:c_-4_-2",
+        "13:fezOrganicCore:c_0_-2",
+        "14:manhattanGrid:c_-2_1",
+        "15:manhattanGrid:c_-3_3"
+      ],
+      "milestones": {
+        "0": [
+          "fezOrganicCore:c_-1_-3",
+          "manhattanGrid:c_-4_0"
+        ],
+        "1": [
+          "fezOrganicCore:c_-1_-3",
+          "manhattanGrid:c_-4_0",
+          "manhattanGrid:c_-4_1"
+        ],
+        "5": [
+          "fezOrganicCore:c_-1_-3",
+          "manhattanGrid:c_-4_0",
+          "manhattanGrid:c_-4_1",
+          "fezOrganicCore:c_-1_-4",
+          "manhattanGrid:c_-3_0",
+          "fezOrganicCore:c_0_-3",
+          "manhattanGrid:c_-3_1"
+        ],
+        "15": [
+          "fezOrganicCore:c_-1_-3",
+          "manhattanGrid:c_-4_0",
+          "manhattanGrid:c_-4_1",
+          "fezOrganicCore:c_-1_-4",
+          "manhattanGrid:c_-3_0",
+          "fezOrganicCore:c_0_-3",
+          "manhattanGrid:c_-3_1",
+          "manhattanGrid:c_-3_2",
+          "manhattanGrid:c_-5_1",
+          "fezOrganicCore:c_-2_-3",
+          "manhattanGrid:c_-4_-1",
+          "fezOrganicCore:c_0_-4",
+          "manhattanGrid:c_-4_2",
+          "manhattanGrid:c_-4_-2",
+          "fezOrganicCore:c_0_-2",
+          "manhattanGrid:c_-2_1",
+          "manhattanGrid:c_-3_3"
+        ]
+      },
+      "edges": [
+        {
+          "pair": "c_-4_0|c_-3_0",
+          "cities": "manhattanGrid",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "parentPorts": 12,
+          "matched": 12
+        },
+        {
+          "pair": "c_-4_0|c_-4_1",
+          "cities": "manhattanGrid",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "parentPorts": 4,
+          "matched": 3
+        },
+        {
+          "pair": "c_-1_-3|c_0_-3",
+          "cities": "fezOrganicCore",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "parentPorts": 1,
+          "matched": 1
+        },
+        {
+          "pair": "c_-4_1|c_-3_1",
+          "cities": "manhattanGrid",
+          "relation": "same city, not parent",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "parentPorts": null,
+          "matched": null
+        },
+        {
+          "pair": "c_-4_1|c_-4_2",
+          "cities": "manhattanGrid",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "parentPorts": 6,
+          "matched": 6
+        },
+        {
+          "pair": "c_-1_-4|c_0_-4",
+          "cities": "fezOrganicCore",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "parentPorts": 1,
+          "matched": 1
+        },
+        {
+          "pair": "c_-1_-4|c_-1_-3",
+          "cities": "fezOrganicCore",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "parentPorts": 1,
+          "matched": 1
+        },
+        {
+          "pair": "c_-3_0|c_-3_1",
+          "cities": "manhattanGrid",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "parentPorts": 5,
+          "matched": 5
+        },
+        {
+          "pair": "c_0_-3|c_0_-2",
+          "cities": "fezOrganicCore",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "parentPorts": 1,
+          "matched": 1
+        },
+        {
+          "pair": "c_-3_1|c_-2_1",
+          "cities": "manhattanGrid",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "parentPorts": 13,
+          "matched": 13
+        },
+        {
+          "pair": "c_-3_1|c_-3_2",
+          "cities": "manhattanGrid",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "parentPorts": 5,
+          "matched": 5
+        },
+        {
+          "pair": "c_-3_2|c_-3_3",
+          "cities": "manhattanGrid",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "parentPorts": 6,
+          "matched": 6
+        },
+        {
+          "pair": "c_-5_1|c_-4_1",
+          "cities": "manhattanGrid",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "parentPorts": 11,
+          "matched": 11
+        },
+        {
+          "pair": "c_-2_-3|c_-1_-3",
+          "cities": "fezOrganicCore",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "parentPorts": 1,
+          "matched": 1
+        },
+        {
+          "pair": "c_-4_-1|c_-4_0",
+          "cities": "manhattanGrid",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "parentPorts": 4,
+          "matched": 4
+        },
+        {
+          "pair": "c_0_-4|c_0_-3",
+          "cities": "fezOrganicCore",
+          "relation": "same city, not parent",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "parentPorts": null,
+          "matched": null
+        },
+        {
+          "pair": "c_-4_2|c_-3_2",
+          "cities": "manhattanGrid",
+          "relation": "same city, not parent",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "parentPorts": null,
+          "matched": null
+        },
+        {
+          "pair": "c_-4_-2|c_-4_-1",
+          "cities": "manhattanGrid",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "parentPorts": 5,
+          "matched": 5
+        }
+      ],
+      "containment": {
+        "buildings": 19721,
+        "buildingsOutsideTheirChunk": 0,
+        "parcels": 21742,
+        "parcelsOutsideTheirChunk": 0
+      },
+      "identity": {
+        "manhattanGrid": {
+          "chunks": 11,
+          "orientationConcentration": 1,
+          "roadDensityKmPerKm2": 16.11,
+          "blockAreaMedianM2": 12183,
+          "parcelFrontageMedianM": 14,
+          "heightMeanM": 37.6,
+          "deadEnds": 14
+        },
+        "fezOrganicCore": {
+          "chunks": 6,
+          "orientationConcentration": 0.532,
+          "roadDensityKmPerKm2": 5.14,
+          "blockAreaMedianM2": 15979,
+          "parcelFrontageMedianM": 9,
+          "heightMeanM": 4.7,
+          "deadEnds": 14
+        }
+      }
+    }
+  },
+  "screenshots": {
+    "world-02-step00.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/world-02-step00.png",
+      "caption": "seed 6202, step 0: the Manhattan and Fez origins (one chunk each); fixed top camera over cells (-5, -4)-(0, 3)"
+    },
+    "world-02-step01.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/world-02-step01.png",
+      "caption": "seed 6202, growth step 1 (real clicks on Grow one step); fixed top camera over cells (-5, -4)-(0, 3)"
+    },
+    "world-02-step05.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/world-02-step05.png",
+      "caption": "seed 6202, growth step 5 (real clicks on Grow one step); fixed top camera over cells (-5, -4)-(0, 3)"
+    },
+    "world-02-step15.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/world-02-step15.png",
+      "caption": "seed 6202, growth step 15 (real clicks on Grow one step); fixed top camera over cells (-5, -4)-(0, 3)"
+    },
+    "world-02-step15-axo.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/world-02-step15-axo.png",
+      "caption": "seed 6202, growth step 15, axonometric overview"
+    }
+  }
+}

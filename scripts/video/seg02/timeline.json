@@ -1,0 +1,1322 @@
+{
+  "segment": "PART02-EVOLUTION-THROUGH-EXPERIMENTATION",
+  "film": "A City of Cities - Final Review",
+  "output": "docs/assets/videos/PART_02_EVOLUTION_THROUGH_EXPERIMENTATION.mp4",
+  "duration": 120,
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "bpm": 132,
+  "totalBeats": 264,
+  "globalBeatOffset": 66,
+  "filmStart": 30,
+  "beatNote": "All beats are local (beat 0 = film 00:30.000 = SEG01 global beat 66). Section cuts are the requested times snapped to the nearest beat (max offset 0.18 s): 00:44.09, 00:58.18, 01:10.00, 01:28.18, 01:40.00, 01:54.09, 02:10.00, 02:30.00.",
+  "palette": {
+    "paper": "#f6f4ee",
+    "ink": "#1a1d1f",
+    "pine": "#41583c",
+    "muted": "#6b6f68",
+    "alarm": "#a3442f"
+  },
+  "shotsDir": "docs/assets/screenshots/procedural-mini-world/",
+  "sections": [
+    {
+      "n": 1,
+      "beat": 0,
+      "beats": 31,
+      "title": "Independent Urban Fragments",
+      "requested": "00:30-00:44",
+      "vo": {
+        "beat": 2.5,
+        "rate": 0,
+        "text": "It began as separate fragments: a Venice module and a Tokyo module, each on its own seed and its own terrain. Side by side, they never connected."
+      }
+    },
+    {
+      "n": 2,
+      "beat": 31,
+      "beats": 31,
+      "title": "Terrain-First Generation",
+      "requested": "00:44-00:58",
+      "vo": {
+        "beat": 32,
+        "rate": 1,
+        "text": "So terrain came first: water, streets, blocks, parcels and buildings, all from one shared ground. The first presentation film grew six cities this way, yet raw cliffs still split their chunks."
+      }
+    },
+    {
+      "n": 3,
+      "beat": 62,
+      "beats": 26,
+      "title": "Invasion & Fusion Experiments",
+      "requested": "00:58-01:10",
+      "vo": {
+        "beat": 63,
+        "rate": 1,
+        "text": "Then one city's rules invaded another. Lots and heights blended, but the streets never joined. Overlap does not equal integration."
+      }
+    },
+    {
+      "n": 4,
+      "beat": 88,
+      "beats": 40,
+      "title": "Connectivity & Seam Reconstruction",
+      "requested": "01:10-01:28",
+      "vo": {
+        "beat": 89,
+        "rate": 1,
+        "text": "The second presentation joined two cities with a single bridge, on a single seed. So connectivity was rebuilt: orphan roads reconnected, shallow lots withheld, cut blocks completed across the seam, and only changed fragments recomputed."
+      }
+    },
+    {
+      "n": 5,
+      "beat": 128,
+      "beats": 26,
+      "title": "From Geometry to Experience",
+      "requested": "01:28-01:40",
+      "vo": {
+        "beat": 129,
+        "rate": 1,
+        "text": "Geometry became experience: a true Manhattan grid, visible construction, and growth you can pull continuously across a cartographic map."
+      }
+    },
+    {
+      "n": 6,
+      "beat": 154,
+      "beats": 31,
+      "title": "Multi-Origin World",
+      "requested": "01:40-01:54",
+      "vo": {
+        "beat": 155,
+        "rate": 1,
+        "text": "Then many origins: cities planted kilometres apart in an unknown world, previewed as ghosts, founded with a double-click, and growing toward each other."
+      }
+    },
+    {
+      "n": 7,
+      "beat": 185,
+      "beats": 35,
+      "title": "The Fundamental Failure",
+      "requested": "01:54-02:10",
+      "vo": {
+        "beat": 187.5,
+        "rate": 0,
+        "text": "But where they met, the city that asked to grow still owned the geometry. Growth was not evolution. The framework had to change."
+      }
+    },
+    {
+      "n": 8,
+      "beat": 220,
+      "beats": 44,
+      "title": "Revised Generative Framework",
+      "requested": "02:10-02:30",
+      "vo": {
+        "beat": 221,
+        "rate": 0,
+        "text": "Now one shared world-space plan: DNA influence fades with distance, common rules build local blocks, and every seed and every origin produces a genuinely different city."
+      }
+    }
+  ],
+  "voNote": "Eight English narration lines were written from the verified evidence. After editing sections[].vo.text, run synth-vo.mjs and assemble.mjs. Microsoft Zira Desktop renders the narration to a separate stem, with gain controlled by mix.voDb.",
+  "shots": [
+    {
+      "id": "s1a-seamlab",
+      "sec": 1,
+      "beat": 0,
+      "beats": 14,
+      "kind": "live",
+      "clip": "seam-lab",
+      "layout": "live",
+      "cap": {
+        "k": "LIVE · TERRAIN SEAM LAB · 2026-10-13",
+        "t": "Venice and Japan: two meshes, two seeds",
+        "l": [
+          "Building seeds: Venice 2101 · Japan 2202",
+          "Japan zone: tiny_tokyo.glb modules on a 'tokyo' height profile"
+        ]
+      },
+      "ev": [
+        "ts-zones",
+        "ts-seeds",
+        "ts-tokyo"
+      ],
+      "chrono": {
+        "id": "TERRAIN SEAM",
+        "problem": "Two isolated city modules",
+        "method": "Separate seeds and meshes",
+        "result": "Side by side, not continuous"
+      }
+    },
+    {
+      "id": "s1b-fragments",
+      "sec": 1,
+      "beat": 14,
+      "beats": 8,
+      "kind": "still",
+      "layout": "pair",
+      "images": [
+        "docs/assets/screenshots/flavor-clash/terrain-seam-buildings/2026-10-13-013931-444/01-terrain-ownership.png",
+        "docs/assets/screenshots/flavor-clash/terrain-seam-buildings/2026-10-13-013931-444/05-independent-controls.png"
+      ],
+      "cap": {
+        "k": "ARCHIVED CAPTURE · 2026-10-13",
+        "t": "Each module scatters on its own terrain",
+        "l": [
+          "Venice 15 instances · Japan 22 instances",
+          "Ownership checked per layer; nothing shared"
+        ]
+      },
+      "ev": [
+        "ts-instances"
+      ],
+      "chrono": {
+        "id": "TERRAIN SEAM",
+        "problem": "Fragments own their ground",
+        "method": "Per-zone SurfaceQuery",
+        "result": "15 + 22 instances, no shared plan"
+      }
+    },
+    {
+      "id": "s1c-seams",
+      "sec": 1,
+      "beat": 22,
+      "beats": 9,
+      "kind": "still",
+      "layout": "still",
+      "images": [
+        "06-2-world-grid-seams-debug.png"
+      ],
+      "kb": [
+        1,
+        1.12,
+        0.2,
+        0.15
+      ],
+      "cap": {
+        "k": "06.2 · WORLD GRID · SEAM DEBUG",
+        "t": "The spatial continuity problem",
+        "l": [
+          "3 × 3 chunks, one City ID per slot",
+          "12 / 12 shared edges stepped: 5.2–296 m"
+        ]
+      },
+      "ev": [
+        "wg-grid",
+        "wg-seams"
+      ],
+      "chrono": {
+        "id": "06.2",
+        "problem": "Chunks generated alone",
+        "method": "3 × 3 World Grid + SeamCheck",
+        "result": "12 / 12 edges stepped"
+      }
+    },
+    {
+      "id": "s2a-film",
+      "sec": 2,
+      "beat": 31,
+      "beats": 14,
+      "kind": "live",
+      "clip": "film",
+      "layout": "film",
+      "cap": {
+        "k": "LIVE · WEB-01 FILM · VENICE · COAST · SEED 1101",
+        "t": "Terrain first, then everything else",
+        "l": []
+      },
+      "ev": [
+        "film-venice",
+        "film-stages",
+        "alg-names",
+        "venice-strategy"
+      ],
+      "chrono": {
+        "id": "02.4 – 05.1",
+        "problem": "No common ground",
+        "method": "Terrain → network → plots",
+        "result": "One chain on one chunk"
+      }
+    },
+    {
+      "id": "s2b-exploded",
+      "sec": 2,
+      "beat": 45,
+      "beats": 9,
+      "kind": "still",
+      "layout": "exploded",
+      "conceptual": true,
+      "cap": {
+        "k": "SIX REAL STAGE RENDERS · SAME CAMERA",
+        "t": "Debug layers of one generated chunk",
+        "l": [
+          "06.3a-R later joined chunks into one relief: stepped edges 8 → 0"
+        ]
+      },
+      "ev": [
+        "alg-names",
+        "alg-symbols",
+        "wg-relief"
+      ],
+      "chrono": {
+        "id": "T1 – T6",
+        "problem": "Layers built in isolation",
+        "method": "Each layer reads the one below",
+        "result": "Reproducible chain"
+      }
+    },
+    {
+      "id": "s2c-pres01",
+      "sec": 2,
+      "beat": 54,
+      "beats": 8,
+      "kind": "still",
+      "layout": "milestone",
+      "milestone": {
+        "n": "01",
+        "date": "2026-10-28",
+        "name": "PRESENTATION-01 · RESEARCH FILM",
+        "file": "presentation/city-of-cities/A-City-of-Cities.mp4",
+        "media": [
+          {
+            "video": "pres01",
+            "from": 42.4,
+            "to": 61.6,
+            "total": 75,
+            "beats": 5.2
+          },
+          {
+            "video": "pres01",
+            "from": 66,
+            "to": 72.5,
+            "total": 75,
+            "beats": 2.8
+          }
+        ],
+        "inset": "presentation/city-of-cities/storyboard/0038-s03-six-cities.png",
+        "produced": [
+          "75 s film · world seed 6201",
+          "6 G01 origins · 30 G02 growth steps",
+          "36 real generated chunks"
+        ],
+        "missing": [
+          "Seam cliffs between chunks left unrepaired",
+          "Cities grew side by side, never into each other"
+        ],
+        "led": "SEAM REPAIR, THEN ONE SHARED PLAN"
+      },
+      "cap": null,
+      "ev": [
+        "p1-film",
+        "p1-growth",
+        "p1-chunks",
+        "p1-seams"
+      ],
+      "chrono": {
+        "id": "PRESENTATION-01",
+        "problem": "Show the chain at world scale",
+        "method": "Deterministic frame-by-frame film",
+        "result": "36 chunks · seams still visible"
+      }
+    },
+    {
+      "id": "s3a-invasion",
+      "sec": 3,
+      "beat": 62,
+      "beats": 8,
+      "kind": "still",
+      "layout": "wipe",
+      "images": [
+        "07-1-boundary-closeup-before.png",
+        "07-1-boundary-closeup-after.png"
+      ],
+      "wipeAt": 0.35,
+      "cap": {
+        "k": "07.1 · CITY INVASION · VENICE → MANHATTAN 100 %",
+        "t": "Rules invade; streets do not join",
+        "l": [
+          "Road density 19.7 → 4.6 km/km² · parcels 354.5 → 239.7 m²",
+          "0 junctions formed between the two street systems"
+        ]
+      },
+      "ev": [
+        "inv-density",
+        "inv-parcel",
+        "inv-junctions"
+      ],
+      "chrono": {
+        "id": "07.1",
+        "problem": "Two cities at one boundary",
+        "method": "Influence weight on rules",
+        "result": "0 junctions"
+      }
+    },
+    {
+      "id": "s3b-hybrid",
+      "sec": 3,
+      "beat": 70,
+      "beats": 7,
+      "kind": "still",
+      "layout": "still",
+      "images": [
+        "hybrid-12-dna-c-3d-compare.png"
+      ],
+      "kb": [
+        1.02,
+        1.1,
+        0.45,
+        0.5
+      ],
+      "cap": {
+        "k": "HYBRID-12 · MANHATTAN + VENICE RULE MIX",
+        "t": "Coexistence, not hybridization",
+        "l": [
+          "39 % patchwork copies · 30 % blended · 31 % changed by neighbours",
+          "Network, blocks, orientation: inherited, not hybridized"
+        ]
+      },
+      "ev": [
+        "hyb-split",
+        "hyb-inherited"
+      ],
+      "chrono": {
+        "id": "HYBRID-12",
+        "problem": "Is the mix a hybrid?",
+        "method": "DNA brush, 3 controlled runs",
+        "result": "Only lots + buildings blend"
+      }
+    },
+    {
+      "id": "s3c-lab",
+      "sec": 3,
+      "beat": 77,
+      "beats": 5,
+      "kind": "still",
+      "layout": "still",
+      "images": [
+        "lab-01b-p2-shorter-after.png"
+      ],
+      "kb": [
+        1,
+        1.08,
+        0.5,
+        0.45
+      ],
+      "cap": {
+        "k": "LAB-01A · BRIDGE DILEMMA 3 × 2",
+        "t": "The predicted conflict did not appear",
+        "l": [
+          "Route 398.7 → 126.4 m (P1) / 124.4 m (P2)",
+          "CONDITIONAL PASS: waterfront conflict not supported"
+        ]
+      },
+      "ev": [
+        "lab-route",
+        "lab-verdict"
+      ],
+      "chrono": {
+        "id": "LAB-01A",
+        "problem": "Bridge vs waterfront",
+        "method": "Fixed-context 3 × 2 matrix",
+        "result": "Conflict not supported"
+      }
+    },
+    {
+      "id": "s3d-statement",
+      "sec": 3,
+      "beat": 82,
+      "beats": 6,
+      "kind": "still",
+      "layout": "statement",
+      "images": [
+        "07-1-influence-debug.png"
+      ],
+      "text": "OVERLAP DOES NOT EQUAL INTEGRATION.",
+      "chrono": {
+        "id": "07 · HYBRID · LAB",
+        "problem": "Overlapping rule fields",
+        "method": "Measured, not assumed",
+        "result": "Overlap ≠ integration"
+      }
+    },
+    {
+      "id": "s4a-web",
+      "sec": 4,
+      "beat": 88,
+      "beats": 7,
+      "kind": "still",
+      "layout": "milestone",
+      "milestone": {
+        "n": "02",
+        "date": "2026-11-11",
+        "name": "WEB-PRESENTATION · CLASSROOM SHOWCASE",
+        "file": "experiments/procedural-film/presentation.js",
+        "media": [
+          {
+            "image": "web-presentation-local-ch1.png",
+            "beats": 1.5
+          },
+          {
+            "image": "web-presentation-local-ch2.png",
+            "beats": 1.5
+          },
+          {
+            "image": "web-presentation-local-ch3.png",
+            "beats": 1.5
+          },
+          {
+            "image": "web-presentation-local-ch4.png",
+            "beats": 2.5
+          }
+        ],
+        "insetVideo": {
+          "video": "pres02",
+          "from": 6,
+          "to": 66,
+          "label": "part2-film.mp4 · archival Part II · seed 6201 · six cities"
+        },
+        "chapters": [
+          "01 FROM TERRAIN TO CITY",
+          "02 URBAN IDENTITIES",
+          "03 A CONNECTED WORLD",
+          "04 EMERGING LANDSCAPE"
+        ],
+        "produced": [
+          "Four chapters inside the interactive film",
+          "Hosted preview verified: 17 of 17 checks"
+        ],
+        "missing": [
+          "Only transitions animated: chapters 03–04 are stills",
+          "Frontier cities joined only late (step 38), seed 6202 only"
+        ],
+        "led": "REAL CONNECTIVITY, THEN REBOOT-01"
+      },
+      "cap": null,
+      "ev": [
+        "p2-chapters",
+        "p2-checks",
+        "p2-stills",
+        "p2-late",
+        "p2-film"
+      ],
+      "chrono": {
+        "id": "WEB-PRESENTATION",
+        "problem": "Show a world, not a chunk",
+        "method": "Chaptered live film + real captures",
+        "result": "17 / 17 checks · join only late"
+      }
+    },
+    {
+      "id": "s4b-twin",
+      "sec": 4,
+      "beat": 95,
+      "beats": 6,
+      "kind": "still",
+      "layout": "wipe",
+      "images": [
+        "twin-04-presentation-world-axo.png",
+        "twin-04-presentation-roadgraph-debug.png"
+      ],
+      "wipeAt": 0.3,
+      "cap": {
+        "k": "TWIN-04 · PRESENTATION SNAPSHOT · SEED 6202 · STEP 34",
+        "t": "Two cities, one bridge",
+        "l": [
+          "Manhattan 22 + Fez 14 regions · route 6,495 m over 1 recorded join",
+          "One 28 m bridge; 3 other gates refused; only seed 6202 verified"
+        ]
+      },
+      "ev": [
+        "t4-regions",
+        "t4-route",
+        "t4-bridge",
+        "t4-seed"
+      ],
+      "chrono": {
+        "id": "TWIN-04",
+        "problem": "A river split the cities",
+        "method": "Opt-in entry bridges",
+        "result": "1 join · 3 gates refused"
+      }
+    },
+    {
+      "id": "s4c-components",
+      "sec": 4,
+      "beat": 101,
+      "beats": 7,
+      "kind": "still",
+      "layout": "wipe",
+      "images": [
+        "growth-01b-east-before-legacy-debug.png",
+        "growth-01b-east-after-debug.png"
+      ],
+      "wipeAt": 0.3,
+      "cap": {
+        "k": "GROWTH-01A / 01B · SEED 6202 · EAST DRAG",
+        "t": "Repaired road components",
+        "l": [
+          "Road components 5 → 2: orphans 489 / 188 / 164 m",
+          "Linked by real roads 263.2 / 126.8 / 22.0 m, grade ≤ 0.149"
+        ]
+      },
+      "ev": [
+        "g01a-orphans",
+        "g01b-components",
+        "g01b-links"
+      ],
+      "chrono": {
+        "id": "GROWTH-01A / B",
+        "problem": "Orphaned road pieces",
+        "method": "Land-route link pass",
+        "result": "Components 5 → 2"
+      }
+    },
+    {
+      "id": "s4d-shallow",
+      "sec": 4,
+      "beat": 108,
+      "beats": 6,
+      "kind": "still",
+      "layout": "wipe",
+      "images": [
+        "growth-01c-b-seam-blocks-before.png",
+        "growth-01c-b-seam-blocks-after.png"
+      ],
+      "wipeAt": 0.3,
+      "cap": {
+        "k": "GROWTH-01C · SEAM c_-3_0 | c_-2_0",
+        "t": "Shallow boundary parcels",
+        "l": [
+          "Per-region clipping: lots 7–8 m deep, 328 found",
+          "Withheld as reserve; ports already met at 0.0 m"
+        ]
+      },
+      "ev": [
+        "g01c-lots",
+        "g01c-aligned"
+      ],
+      "chrono": {
+        "id": "GROWTH-01C",
+        "problem": "Sliver lots at region edge",
+        "method": "Depth rule → reserve",
+        "result": "328 slivers withheld"
+      }
+    },
+    {
+      "id": "s4e-healing",
+      "sec": 4,
+      "beat": 114,
+      "beats": 8,
+      "kind": "still",
+      "layout": "wipe",
+      "images": [
+        "growth-01d-a-strip-before.png",
+        "growth-01d-a-strip-after.png"
+      ],
+      "wipeAt": 0.25,
+      "cap": {
+        "k": "GROWTH-01D · SEAM HEALING · SEEDS 6202 / 1009 / 4242",
+        "t": "Cross-region block reconstruction",
+        "l": [
+          "17 seams healed · 111 blocks · 109 strips (20,210 m²) replaced",
+          "0 invalid lots, 0 lots without street access"
+        ]
+      },
+      "ev": [
+        "g01d-heal",
+        "g01d-valid"
+      ],
+      "chrono": {
+        "id": "GROWTH-01D",
+        "problem": "Blocks cut by region edges",
+        "method": "Seam window, atomic commit",
+        "result": "111 blocks completed"
+      }
+    },
+    {
+      "id": "s4f-cache",
+      "sec": 4,
+      "beat": 122,
+      "beats": 6,
+      "kind": "still",
+      "layout": "chart",
+      "images": [
+        "growth-01e-b-seam-after-regeneration.png"
+      ],
+      "chart": {
+        "unit": "s",
+        "title": "One growth event · seed 6202 east · clean run",
+        "bars": [
+          [
+            "G01C no healing",
+            11.4
+          ],
+          [
+            "G01D healing",
+            27.5
+          ],
+          [
+            "G01E cold",
+            14.7
+          ],
+          [
+            "G01E warm",
+            11.1
+          ]
+        ]
+      },
+      "cap": {
+        "k": "GROWTH-01E · ARCHIVED PERFORMANCE REPORT",
+        "t": "Selective computation and caching",
+        "l": [
+          "The gate re-ran whole regions: 66 % of a 16.8 s overhead",
+          "Cold seam time 4.7–11.4× lower; warm 0 s"
+        ]
+      },
+      "ev": [
+        "g01e-gate",
+        "g01e-times",
+        "g01e-warm"
+      ],
+      "chrono": {
+        "id": "GROWTH-01E",
+        "problem": "Seam overhead 16.8 s",
+        "method": "Gate on fragments + LRU",
+        "result": "27.5 → 14.7 s cold"
+      }
+    },
+    {
+      "id": "s5a-grid",
+      "sec": 5,
+      "beat": 128,
+      "beats": 5,
+      "kind": "still",
+      "layout": "wipe",
+      "images": [
+        "growth-02a-a-grid-before.png",
+        "growth-02a-a-grid-after.png"
+      ],
+      "wipeAt": 0.2,
+      "cap": {
+        "k": "GROWTH-02A · MANHATTAN ORIENTATION",
+        "t": "Grid snapped to the survey frame",
+        "l": [
+          "Inherited axis 88.8°: streets 1.2° → 0° to the frame",
+          "Wedge edge lots 61 → 21"
+        ]
+      },
+      "ev": [
+        "g02a-axis"
+      ],
+      "chrono": {
+        "id": "GROWTH-02A",
+        "problem": "Skewed inherited grid",
+        "method": "Cardinal survey snap",
+        "result": "1.2° → 0°"
+      }
+    },
+    {
+      "id": "s5b-construct",
+      "sec": 5,
+      "beat": 133,
+      "beats": 6,
+      "kind": "still",
+      "layout": "flip",
+      "images": [
+        "growth-02a-c2-roads.png",
+        "growth-02a-c3-parcels.png",
+        "growth-02a-c4-footprints.png",
+        "growth-02a-c5-extrusion.png"
+      ],
+      "cap": {
+        "k": "GROWTH-02A · CONSTRUCTION SEQUENCE",
+        "t": "Construction you can watch",
+        "l": [
+          "Roads → parcels → footprints → 3D extrusion, replayed from committed data"
+        ]
+      },
+      "ev": [
+        "g02a-seq"
+      ],
+      "chrono": {
+        "id": "GROWTH-02A",
+        "problem": "Growth was invisible",
+        "method": "Replay committed stages",
+        "result": "Settled picture identical"
+      }
+    },
+    {
+      "id": "s5c-direction",
+      "sec": 5,
+      "beat": 139,
+      "beats": 4,
+      "kind": "still",
+      "layout": "still",
+      "images": [
+        "growth-01-c-branch-after.png"
+      ],
+      "kb": [
+        1.05,
+        1.14,
+        0.45,
+        0.5
+      ],
+      "cap": {
+        "k": "GROWTH-01 · DIRECTIONAL DRAG",
+        "t": "Growth follows a gesture",
+        "l": [
+          "A diagonal drag branches into 3 regions"
+        ]
+      },
+      "ev": [
+        "g01-branch"
+      ],
+      "chrono": {
+        "id": "GROWTH-01",
+        "problem": "Scheduler chose growth",
+        "method": "Drag = growth intention",
+        "result": "3-region branch"
+      }
+    },
+    {
+      "id": "s5d-hold",
+      "sec": 5,
+      "beat": 143,
+      "beats": 4,
+      "kind": "still",
+      "layout": "still",
+      "images": [
+        "play-01a-pull-held-after.png"
+      ],
+      "kb": [
+        1.02,
+        1.12,
+        0.5,
+        0.4
+      ],
+      "cap": {
+        "k": "PLAY-01A · CONTINUOUS INTERACTION",
+        "t": "Hold to keep growing",
+        "l": [
+          "One hold: 4 parcels committed before release",
+          "Extended hold: 24 parcels"
+        ]
+      },
+      "ev": [
+        "p01a-hold"
+      ],
+      "chrono": {
+        "id": "PLAY-01A",
+        "problem": "1,024 m steps feel slow",
+        "method": "Local held commits",
+        "result": "4 – 24 parcels per hold"
+      }
+    },
+    {
+      "id": "s5e-boundary",
+      "sec": 5,
+      "beat": 147,
+      "beats": 4,
+      "kind": "still",
+      "layout": "wipe",
+      "images": [
+        "play-01d-frontier-before.png",
+        "play-01d-frontier-after.png"
+      ],
+      "wipeAt": 0.15,
+      "cap": {
+        "k": "PLAY-01C / 01D · WORLD BOUNDARY",
+        "t": "An edge that follows the city",
+        "l": [
+          "Discovery edge on the cell perimeter: 100 % → 46.9 %"
+        ]
+      },
+      "ev": [
+        "p01d-edge"
+      ],
+      "chrono": {
+        "id": "PLAY-01D",
+        "problem": "Square cell borders",
+        "method": "Organic discovery edge",
+        "result": "100 % → 46.9 %"
+      }
+    },
+    {
+      "id": "s5f-map",
+      "sec": 5,
+      "beat": 151,
+      "beats": 3,
+      "kind": "still",
+      "layout": "still",
+      "images": [
+        "play-01e-map-after.png"
+      ],
+      "kb": [
+        1,
+        1.06,
+        0.5,
+        0.5
+      ],
+      "cap": {
+        "k": "PLAY-01E · CARTOGRAPHIC INTERFACE",
+        "t": "Back to the map grid",
+        "l": [
+          "Graticule, compass, scale bar · 0 of 444 lines on cell edges"
+        ]
+      },
+      "ev": [
+        "p01e-map"
+      ],
+      "chrono": {
+        "id": "PLAY-01E",
+        "problem": "Fog hid real data",
+        "method": "Cartographic grid",
+        "result": "Full map, honest edges"
+      }
+    },
+    {
+      "id": "s6a-origins",
+      "sec": 6,
+      "beat": 154,
+      "beats": 5,
+      "kind": "still",
+      "layout": "still",
+      "images": [
+        "city-01-setup-after.png"
+      ],
+      "kb": [
+        1,
+        1.1,
+        0.55,
+        0.45
+      ],
+      "cap": {
+        "k": "CITY-01 · WORLD COMPOSER · SEED 6202",
+        "t": "Multiple origins",
+        "l": [
+          "Manhattan and Venice placed 4,180 m apart",
+          "Minimum separation 4,096 m"
+        ]
+      },
+      "ev": [
+        "c01-sep"
+      ],
+      "chrono": {
+        "id": "CITY-01",
+        "problem": "One city per world",
+        "method": "Player-placed origins",
+        "result": "Two cities, one terrain"
+      }
+    },
+    {
+      "id": "s6b-ocean",
+      "sec": 6,
+      "beat": 159,
+      "beats": 5,
+      "kind": "still",
+      "layout": "wipe",
+      "images": [
+        "city-02a-ocean-before.png",
+        "city-02a-emergence-after.png"
+      ],
+      "wipeAt": 0.25,
+      "cap": {
+        "k": "CITY-02A · OCEAN SEED GERMINATION",
+        "t": "A seed in the ocean raises land",
+        "l": [
+          "Emergence 1: 1.715 km² of new land"
+        ]
+      },
+      "ev": [
+        "c02a-land"
+      ],
+      "chrono": {
+        "id": "CITY-02A",
+        "problem": "Terrain fixed in advance",
+        "method": "Ocean seeds, emergence",
+        "result": "1.715 km² land"
+      }
+    },
+    {
+      "id": "s6c-grid",
+      "sec": 6,
+      "beat": 164,
+      "beats": 4,
+      "kind": "still",
+      "layout": "wipe",
+      "images": [
+        "city-02b-unknown-before.png",
+        "city-02b-b-grid-after.png"
+      ],
+      "wipeAt": 0.25,
+      "cap": {
+        "k": "CITY-02B · ORTHOGONAL SEED WORLD",
+        "t": "An unknown world on an orthogonal grid",
+        "l": [
+          "0° deviation on all 1,344 Manhattan grid edges"
+        ]
+      },
+      "ev": [
+        "c02b-axis",
+        "c02b-unknown"
+      ],
+      "chrono": {
+        "id": "CITY-02B",
+        "problem": "Rotated grids, open map",
+        "method": "Canonical north, hidden cells",
+        "result": "1,344 edges at 0°"
+      }
+    },
+    {
+      "id": "s6d-converge",
+      "sec": 6,
+      "beat": 168,
+      "beats": 4,
+      "kind": "still",
+      "layout": "still",
+      "images": [
+        "city-02c-i-two-preferences.png"
+      ],
+      "kb": [
+        1.02,
+        1.12,
+        0.55,
+        0.5
+      ],
+      "cap": {
+        "k": "CITY-02C · CONVERGENT GROWTH",
+        "t": "Cities grow toward each other",
+        "l": [
+          "Territories met at event 16 · fusion: not attempted"
+        ]
+      },
+      "ev": [
+        "c02c-meet"
+      ],
+      "chrono": {
+        "id": "CITY-02C",
+        "problem": "Cities never meet",
+        "method": "Convergent ranking",
+        "result": "Met at event 16"
+      }
+    },
+    {
+      "id": "s6e-cards",
+      "sec": 6,
+      "beat": 172,
+      "beats": 4,
+      "kind": "still",
+      "layout": "pair",
+      "images": [
+        "city-02e-a-card-library-after.png",
+        "city-02e-d-ghost-verified-after.png"
+      ],
+      "cap": {
+        "k": "CITY-02E · CITY CARDS · GHOST PREVIEW",
+        "t": "The ghost is the real founding",
+        "l": [
+          "Founded city = verified ghost on all six signatures"
+        ]
+      },
+      "ev": [
+        "c02e-ghost"
+      ],
+      "chrono": {
+        "id": "CITY-02E",
+        "problem": "Preview ≠ result",
+        "method": "Authoritative ghost",
+        "result": "6 / 6 signatures equal"
+      }
+    },
+    {
+      "id": "s6f-found",
+      "sec": 6,
+      "beat": 176,
+      "beats": 9,
+      "kind": "still",
+      "layout": "wipe",
+      "images": [
+        "city-02f-a-ghost-placed-after.png",
+        "city-02f-d-city-view-after.png"
+      ],
+      "wipeAt": 0.22,
+      "freezeOut": 5,
+      "cap": {
+        "k": "CITY-02F · DOUBLE-CLICK FOUNDING",
+        "t": "One double-click, one city",
+        "l": [
+          "One double-click = one found event; duplicates ignored"
+        ]
+      },
+      "ev": [
+        "c02f-dbl"
+      ],
+      "chrono": {
+        "id": "CITY-02F",
+        "problem": "Founding took steps",
+        "method": "Double-click on the ghost",
+        "result": "One event, one city"
+      }
+    },
+    {
+      "id": "s7a-freeze",
+      "sec": 7,
+      "beat": 185,
+      "beats": 9,
+      "kind": "still",
+      "layout": "freeze",
+      "images": [
+        "fusion-01-intermediate-before.png"
+      ],
+      "cap": {
+        "k": "FAILURE EVIDENCE · FUSION-01 AUDIT · CITY-03B WORLD",
+        "t": "The initiator owned the geometry",
+        "l": [
+          "Manhattan request: accepted, Manhattan network as base",
+          "Venice request: refused, \"land your city cannot reach\"",
+          "Outcome and morphology depended on the initiator: 8 code paths"
+        ]
+      },
+      "ev": [
+        "fus-refused",
+        "fus-initiator"
+      ],
+      "chrono": {
+        "id": "FUSION-01",
+        "problem": "Who decides the geometry?",
+        "method": "Root-cause audit, A/B replay",
+        "result": "The initiator did"
+      }
+    },
+    {
+      "id": "s7b-refusals",
+      "sec": 7,
+      "beat": 194,
+      "beats": 9,
+      "kind": "still",
+      "layout": "pair",
+      "images": [
+        "city-03b-a-frontier-states-after.png",
+        "city-03a-c-transition-world-view-after.png"
+      ],
+      "cap": {
+        "k": "CITY-03A / 03B · ENCOUNTER CORRIDOR",
+        "t": "Adjacency was treated as the end",
+        "l": [
+          "Refused before generation: water 0.008, slope 12.18°",
+          "10 mixed seams unsupported, 1 healed"
+        ]
+      },
+      "ev": [
+        "c03b-refusals",
+        "c03a-seams",
+        "fus-adjacency"
+      ],
+      "chrono": {
+        "id": "CITY-03A / B",
+        "problem": "Chunks between cities",
+        "method": "Genesis, corridor search",
+        "result": "Seams stay straight"
+      }
+    },
+    {
+      "id": "s7c-question",
+      "sec": 7,
+      "beat": 203,
+      "beats": 7,
+      "kind": "still",
+      "layout": "question",
+      "text": "IS GROWTH THE SAME AS EVOLUTION?",
+      "chrono": {
+        "id": "CITY-03 · FUSION",
+        "problem": "Growth vs evolution",
+        "method": "—",
+        "result": "Framework revised"
+      }
+    },
+    {
+      "id": "s7d-framework",
+      "sec": 7,
+      "beat": 210,
+      "beats": 10,
+      "kind": "still",
+      "layout": "framework",
+      "conceptual": true,
+      "cap": {
+        "k": "FUSION-01 → REBOOT-01",
+        "t": "Revised spatial framework",
+        "l": [
+          "Manhattan- and Venice-initiated requests → same hash 3dc20350"
+        ]
+      },
+      "ev": [
+        "fus-hash",
+        "rb-plan"
+      ],
+      "chrono": {
+        "id": "FUSION-01",
+        "problem": "Origin-owned generation",
+        "method": "Spatial policy",
+        "result": "Same hash, any initiator"
+      }
+    },
+    {
+      "id": "s8a-plan",
+      "sec": 8,
+      "beat": 220,
+      "beats": 9,
+      "kind": "live",
+      "clip": "rb-plan",
+      "layout": "live",
+      "cap": {
+        "k": "LIVE · REBOOT-01 · SEED 6202 · DNA BLEND VIEW",
+        "t": "One shared world-space plan",
+        "l": [
+          "One 40 m lattice for the whole 4608 m world",
+          "Influence = 1 − smoothstep(240 m, 1750 m, d); develops at ≥ 0.08"
+        ]
+      },
+      "ev": [
+        "rb-plan",
+        "rb-influence",
+        "rb-world"
+      ],
+      "chrono": {
+        "id": "REBOOT-01",
+        "problem": "One owner per chunk",
+        "method": "Shared plan + DNA field",
+        "result": "Decisions per lattice edge"
+      }
+    },
+    {
+      "id": "s8b-grow",
+      "sec": 8,
+      "beat": 229,
+      "beats": 9,
+      "kind": "live",
+      "clip": "rb-grow",
+      "layout": "live",
+      "cap": {
+        "k": "LIVE · REBOOT-01 · CITY VIEW",
+        "t": "Common rules, local development units",
+        "l": [
+          "Development unit = one block; a commit freezes its streets",
+          "Cached development p50 2.5 ms (legacy grow 16.3 s)"
+        ]
+      },
+      "ev": [
+        "rb-unit",
+        "rb-perf",
+        "fus-cost"
+      ],
+      "chrono": {
+        "id": "REBOOT-01",
+        "problem": "16.3 s per grow",
+        "method": "Block units, frozen commits",
+        "result": "p50 2.5 ms"
+      }
+    },
+    {
+      "id": "s8c-variants",
+      "sec": 8,
+      "beat": 238,
+      "beats": 14,
+      "kind": "still",
+      "layout": "variants",
+      "cap": {
+        "k": "LIVE RENDERS · REBOOT-01 · SAME CAMERA · SAME GROWTH STEPS",
+        "t": "Genuine generated variants",
+        "l": []
+      },
+      "ev": [
+        "rb-mixed"
+      ],
+      "chrono": {
+        "id": "REBOOT-01",
+        "problem": "Identity vs variation",
+        "method": "Same rules, new seed / origin",
+        "result": "Distinct real fabrics"
+      }
+    },
+    {
+      "id": "s8d-merge",
+      "sec": 8,
+      "beat": 252,
+      "beats": 12,
+      "kind": "live",
+      "clip": "rb-final",
+      "layout": "merge",
+      "cap": {
+        "k": "LIVE · REBOOT-01 · SEED 6202 · MANHATTAN + VENICE",
+        "t": "Layers merge into one visible world",
+        "l": []
+      },
+      "ev": [
+        "rb-plan"
+      ],
+      "chrono": {
+        "id": "REBOOT-01",
+        "problem": "Separate debug layers",
+        "method": "Same buffers, every view",
+        "result": "One visible world"
+      }
+    }
+  ],
+  "sfx": {
+    "whoosh": [
+      31,
+      62,
+      88,
+      128,
+      154,
+      220
+    ],
+    "tick": "every shot start except section starts",
+    "wipe": "every wipe shot at beat + wipeAt * beats",
+    "flip": "every flip-image change",
+    "statement": [
+      82
+    ],
+    "silence": [
+      181,
+      182
+    ],
+    "reverseRiser": [
+      182,
+      185
+    ],
+    "impact": [
+      185
+    ],
+    "shutter": [
+      185
+    ],
+    "drone": [
+      185,
+      214
+    ],
+    "question": [
+      203
+    ],
+    "riser": [
+      214,
+      220
+    ],
+    "impact2": [
+      220
+    ],
+    "merge": [
+      252
+    ],
+    "final": [
+      263
+    ]
+  },
+  "mix": {
+    "musicDb": -16,
+    "sfxDb": -6.5,
+    "voDb": 0,
+    "vo": true,
+    "duckThresholdDb": -32,
+    "duckRatio": 5
+  }
+}

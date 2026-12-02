@@ -1,0 +1,317 @@
+{
+  "task": "FINAL-02 Production QA & Preview Readiness",
+  "testedAt": "2026-11-16T17:48:45.402Z",
+  "checks": [
+    {
+      "name": "D1 · Firebase Hosting (local `firebase serve` of dist/ with the real firebase.json): landing, exhibition, sandbox and the sandbox deep link return 200 with the right page; the bare /exhibition/ resolves to the exhibition; an unknown path falls back to the landing page (rewrite); JS modules and both Workers are served as JavaScript, the scenario file as JSON, GLB / PNG / CSS with their types",
+      "pass": true,
+      "detail": "{\"landing\":\"200 text/html; charset=utf-8 \\\"A City of Cities\\\"\",\"exhibition\":\"200 text/html; charset=utf-8 \\\"A City of Cities — Exhibition\\\"\",\"exhibitionBare\":\"200 text/html; charset=utf-8 \\\"A City of Cities — Exhibition\\\"\",\"exhibitionNoSlash\":\"301 text/html; charset=utf-8 → /exhibition/\",\"sandbox\":\"200 text/html; charset=utf-8 \\\"Dual Mobility City — HYBRID-11\\\"\",\"sandboxDeep\":\"200 text/html; charset=utf-8 \\\"Dual Mobility City — HYBRID-11\\\"\",\"unknown\":\"200 text/html; charset=utf-8 \\\"A City of Cities\\\"\",\"moduleJs\":\"200 application/javascript; charset=utf-8\",\"generationWorker\":\"200 application/javascript; charset=utf-8\",\"consequencesWorker\":\"200 application/javascript; charset=utf-8\",\"scenarioJson\":\"200 application/json; charset=utf-8\",\"glb\":\"200 model/gltf-binary\",\"png\":\"200 image/png\",\"css\":\"200 text/css; charset=utf-8\"}"
+    },
+    {
+      "name": "J1 · visitor journey at 1920 × 1080 (real clicks, clean session): exhibition → research (83-building analysis 32 / 25 / 26 = evidence) → \"Open the final design F\" regenerates F exactly as exported → 2D / 3D (1,207 buildings in 3D) → F is already listed as scenario F (imported from its export) → Undo → Save the procedural city → Compare F against the procedural city (bridge C2 added) → \"Exhibition\" link back",
+      "pass": true,
+      "detail": "{\"importedF\":{\"n\":1,\"ids\":[\"F\"],\"saveLabel\":\"Saved as F\",\"saveDisabled\":true},\"openFMs\":8934,\"sF\":{\"sig\":{\"network\":\"35D48E1E\",\"blocks\":\"E0B88C02\",\"parcels\":\"9471CF14\",\"buildings\":\"7B211C07\"},\"conseq\":{\"direct\":3143,\"secondary\":2,\"unexpected\":0},\"chips\":[\"City: generated\",\"Draft: none\",\"Scenario: saved as F\"],\"applies\":0,\"heapMB\":15},\"v3\":{\"b\":1207,\"initMs\":27,\"prepMs\":[37],\"switchMs\":[126.6]},\"switchTo3dMs\":154,\"fps\":23.5,\"compare\":{\"bridges\":{\"added\":[\"C2\"],\"removed\":[],\"moved\":[]},\"buildings\":{\"added\":{\"cell\":718,\"study\":207},\"removed\":{\"cell\":708,\"study\":217},\"perturbedWithin5cm\":1,\"heightChanged\":{\"cell\":51,\"study\":43}},\"scenarios\":[{\"id\":\"A\",\"sig\":\"41F20900\",\"route\":395.1},{\"id\":\"F\",\"sig\":\"7B211C07\",\"route\":126.4}]},\"returned\":true}"
+    },
+    {
+      "name": "J2 · 1440 × 900: exhibition deep link #compare lands on the comparison chapter without horizontal overflow and the navigation fits; Presentation deep link starts, the 20-pair background warm-up keeps the UI responsive (stage switch and camera preset during the warm-up < 100 ms, next frame < 100 ms), the first comparison after it is < 100 ms; the sandbox map is fully in view",
+      "pass": true,
+      "detail": "{\"ex1440\":{\"overflowX\":false,\"navFits\":true,\"atCompare\":true},\"startupMs\":12416,\"during\":{\"warmAtStart\":{\"asked\":20,\"done\":0,\"totalMs\":null,\"maxPairMs\":null},\"stageSwitchMs\":19.7,\"presetMs\":0,\"nextFrameMs\":0.8},\"warm\":{\"asked\":20,\"done\":20,\"totalMs\":5593,\"maxPairMs\":669},\"longTasksMs\":[61,95],\"heapMB\":43,\"firstComparisonMs\":[10.4,9,8.5],\"lay\":{\"mapInView\":true,\"overflowX\":false}}"
+    },
+    {
+      "name": "R1 · direct URLs and refresh: the sandbox deep link ?load=final regenerates F identically after a reload (both = export); the exhibition reloads with the same evidence numbers",
+      "pass": true,
+      "detail": "{\"s1\":\"7B211C07\",\"s2\":\"7B211C07\"}"
+    },
+    {
+      "name": "P2 · clean-session performance (production): exhibition ready ≤ 3 s, no GLB requested, figures below the fold load lazily (fewer PNG requests before scrolling than figures on the page), no exhibition long task ≥ 200 ms; opening F ≤ 10 s; 3D init ≤ 1 s; the longest main-thread task in the sandbox journey reported",
+      "pass": true,
+      "detail": "{\"exhibition\":{\"dcl\":42,\"load\":94,\"pngBeforeScroll\":2,\"pngAfterResearch\":3,\"glb\":0,\"js\":[{\"f\":\"exhibition-6kxN-xnw.js\",\"kb\":10,\"ms\":6},{\"f\":\"modulepreload-polyfill-B5Qt9EMX.js\",\"kb\":1,\"ms\":6}],\"longTasks\":[],\"heapMB\":2},\"openFMs\":8934,\"threeD\":{\"b\":1207,\"initMs\":27,\"prepMs\":[37],\"switchMs\":[126.6]},\"sandboxLongestMs\":612,\"sandboxHeapMB\":15}"
+    },
+    {
+      "name": "I1 · research integrity: F = its export = Node (1,207 buildings); the exhibition shows the three levels, the \"not a new typology\" statement, the P1 / P2 reasoning and all nine limitations (incl. the seven HYBRID-12 limits); the network-signature algorithm (NetworkGraph.js) and the other protected files are unchanged; no browser error on any route",
+      "pass": true,
+      "detail": "{\"protected\":95,\"networkGraph\":true,\"changed\":[],\"limits\":9,\"errors\":[]}"
+    }
+  ],
+  "firebaseServer": "external firebase serve (already running)",
+  "screenshots": {
+    "final-02-a-exhibition-landing-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/final-02-a-exhibition-landing-after.png",
+      "caption": "FINAL-02 · production build via Firebase Hosting local server · A · exhibition opening view at 1920 × 1080 (seed 6202, scenario O in 3D)"
+    },
+    "final-02-b-research-overview-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/final-02-b-research-overview-after.png",
+      "caption": "FINAL-02 · production build via Firebase Hosting local server · B · research overview: three levels of evidence and the 83-building analysis (scenario B-C vs B-A / B-B, evidence hybrid-12.json)"
+    },
+    "final-02-c-interactive-sandbox-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/final-02-c-interactive-sandbox-after.png",
+      "caption": "FINAL-02 · production build via Firebase Hosting local server · C · interactive sandbox opened from the exhibition with \"Open the final design F\": scenario F regenerated from its export; state chips and measured consequences"
+    },
+    "final-02-d-3d-massing-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/final-02-d-3d-massing-after.png",
+      "caption": "FINAL-02 · production build via Firebase Hosting local server · D · 3D massing of scenario F (real footprints, heights and ground levels; decks and K1 bed inferred, labelled)"
+    },
+    "final-02-e-scenario-comparison-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/final-02-e-scenario-comparison-after.png",
+      "caption": "FINAL-02 · production build via Firebase Hosting local server · E · scenario comparison in the sandbox: F (imported from its export as scenario F) against the procedural city (saved after Undo), same camera; green new, red removed, amber new height"
+    },
+    "final-02-f-final-outcome-3d-compare.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/final-02-f-final-outcome-3d-compare.png",
+      "caption": "FINAL-02 · production build via Firebase Hosting local server · F · final integrated research outcome: F against the procedural city in 3D Compare, identical camera"
+    }
+  },
+  "performance": {
+    "exhibition": {
+      "domContentLoadedMs": 42,
+      "loadMs": 94,
+      "js": [
+        {
+          "f": "exhibition-6kxN-xnw.js",
+          "kb": 10,
+          "ms": 6
+        },
+        {
+          "f": "modulepreload-polyfill-B5Qt9EMX.js",
+          "kb": 1,
+          "ms": 6
+        }
+      ],
+      "pngBeforeScroll": 2,
+      "glb": 0,
+      "long": [],
+      "heapMB": 2,
+      "pngAfterScrollToResearch": 3
+    },
+    "presentation1440": {
+      "startupMs": 12416,
+      "during": {
+        "warmAtStart": {
+          "asked": 20,
+          "done": 0,
+          "totalMs": null,
+          "maxPairMs": null
+        },
+        "stageSwitchMs": 19.7,
+        "presetMs": 0,
+        "nextFrameMs": 0.8
+      },
+      "warm": {
+        "asked": 20,
+        "done": 20,
+        "totalMs": 5593,
+        "maxPairMs": 669
+      },
+      "longTasksMs": [
+        61,
+        95
+      ],
+      "heapMB": 43,
+      "firstComparisonMs": [
+        10.4,
+        9,
+        8.5
+      ]
+    },
+    "sandboxLongTasksMs": [
+      65,
+      76,
+      127,
+      612
+    ]
+  },
+  "http": {
+    "landing": {
+      "path": "/index.html",
+      "status": 200,
+      "type": "text/html; charset=utf-8",
+      "cache": null,
+      "location": null,
+      "title": "A City of Cities"
+    },
+    "exhibition": {
+      "path": "/exhibition/index.html",
+      "status": 200,
+      "type": "text/html; charset=utf-8",
+      "cache": null,
+      "location": null,
+      "title": "A City of Cities — Exhibition"
+    },
+    "exhibitionBare": {
+      "path": "/exhibition/",
+      "status": 200,
+      "type": "text/html; charset=utf-8",
+      "cache": null,
+      "location": null,
+      "title": "A City of Cities — Exhibition"
+    },
+    "exhibitionNoSlash": {
+      "path": "/exhibition",
+      "status": 301,
+      "type": "text/html; charset=utf-8",
+      "cache": null,
+      "location": "/exhibition/",
+      "title": null
+    },
+    "sandbox": {
+      "path": "/experiments/hybrid-dual-mobility/index.html",
+      "status": 200,
+      "type": "text/html; charset=utf-8",
+      "cache": null,
+      "location": null,
+      "title": "Dual Mobility City — HYBRID-11"
+    },
+    "sandboxDeep": {
+      "path": "/experiments/hybrid-dual-mobility/index.html?from=exhibition&load=final",
+      "status": 200,
+      "type": "text/html; charset=utf-8",
+      "cache": null,
+      "location": null,
+      "title": "Dual Mobility City — HYBRID-11"
+    },
+    "unknown": {
+      "path": "/no-such-page/at-all",
+      "status": 200,
+      "type": "text/html; charset=utf-8",
+      "cache": null,
+      "location": null,
+      "title": "A City of Cities"
+    },
+    "moduleJs": {
+      "path": "/assets/exhibition-6kxN-xnw.js",
+      "status": 200,
+      "type": "application/javascript; charset=utf-8",
+      "cache": null,
+      "location": null,
+      "title": null
+    },
+    "generationWorker": {
+      "path": "/assets/hybridWorker-CsH1YK5S.js",
+      "status": 200,
+      "type": "application/javascript; charset=utf-8",
+      "cache": null,
+      "location": null,
+      "title": null
+    },
+    "consequencesWorker": {
+      "path": "/assets/consequencesWorker-BIj1Or1b.js",
+      "status": 200,
+      "type": "application/javascript; charset=utf-8",
+      "cache": null,
+      "location": null,
+      "title": null
+    },
+    "scenarioJson": {
+      "path": "/assets/final-design-Bx2Yt8HC.json",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "cache": null,
+      "location": null,
+      "title": null
+    },
+    "glb": {
+      "path": "/assets/04-DUBYpWg6.glb",
+      "status": 200,
+      "type": "model/gltf-binary",
+      "cache": null,
+      "location": null,
+      "title": null
+    },
+    "png": {
+      "path": "/assets/hybrid-12-final-design-3d-after-D_sj09MT.png",
+      "status": 200,
+      "type": "image/png",
+      "cache": null,
+      "location": null,
+      "title": null
+    },
+    "css": {
+      "path": "/assets/exhibition-3c4nwMWB.css",
+      "status": 200,
+      "type": "text/css; charset=utf-8",
+      "cache": null,
+      "location": null,
+      "title": null
+    }
+  },
+  "journey1920": {
+    "importedF": {
+      "n": 1,
+      "ids": [
+        "F"
+      ],
+      "saveLabel": "Saved as F",
+      "saveDisabled": true
+    },
+    "openFMs": 8934,
+    "sF": {
+      "sig": {
+        "network": "35D48E1E",
+        "blocks": "E0B88C02",
+        "parcels": "9471CF14",
+        "buildings": "7B211C07"
+      },
+      "conseq": {
+        "direct": 3143,
+        "secondary": 2,
+        "unexpected": 0
+      },
+      "chips": [
+        "City: generated",
+        "Draft: none",
+        "Scenario: saved as F"
+      ],
+      "applies": 0,
+      "heapMB": 15
+    },
+    "v3": {
+      "b": 1207,
+      "initMs": 27,
+      "prepMs": [
+        37
+      ],
+      "switchMs": [
+        126.6
+      ]
+    },
+    "switchTo3dMs": 154,
+    "fps": 23.5,
+    "compare": {
+      "bridges": {
+        "added": [
+          "C2"
+        ],
+        "removed": [],
+        "moved": []
+      },
+      "buildings": {
+        "added": {
+          "cell": 718,
+          "study": 207
+        },
+        "removed": {
+          "cell": 708,
+          "study": 217
+        },
+        "perturbedWithin5cm": 1,
+        "heightChanged": {
+          "cell": 51,
+          "study": 43
+        }
+      },
+      "scenarios": [
+        {
+          "id": "A",
+          "sig": "41F20900",
+          "route": 395.1
+        },
+        {
+          "id": "F",
+          "sig": "7B211C07",
+          "route": 126.4
+        }
+      ]
+    },
+    "returned": true
+  },
+  "firebaseServeLog": []
+}

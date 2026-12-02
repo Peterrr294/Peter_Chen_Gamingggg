@@ -1,0 +1,1119 @@
+{
+  "task": "PLAY-01B deterministic and geometry verification",
+  "testedAt": "2026-11-24T04:20:48.673Z",
+  "checks": [
+    {
+      "id": "6202-sources",
+      "text": "two deterministic non-cell-centred influences in one continuous world",
+      "pass": true,
+      "detail": [
+        {
+          "dna": "manhattanGrid",
+          "prototype": "manhattan",
+          "x": -4011,
+          "z": -165,
+          "radiusM": 650
+        },
+        {
+          "dna": "veniceWaterNetwork",
+          "prototype": "venice",
+          "x": -3948,
+          "z": 963,
+          "radiusM": 650
+        }
+      ]
+    },
+    {
+      "id": "6202-field",
+      "text": "world-space field is continuous, normalized, and not a cell/DNA label lookup",
+      "pass": true,
+      "detail": {
+        "manhattan": 0.5,
+        "venice": 0.5
+      }
+    },
+    {
+      "id": "6202-ownership",
+      "text": "no duplicate parcels or buildings between the two city owners",
+      "pass": true,
+      "detail": {
+        "parcels": 2193,
+        "buildings": 2032
+      }
+    },
+    {
+      "id": "6202-morphology",
+      "text": "real road graphs, canal geometry and parcel/block organisation differ beyond colours or heights",
+      "pass": true,
+      "detail": [
+        {
+          "id": "c_-4_0",
+          "dna": "manhattanGrid",
+          "strategy": "grid",
+          "roads": 135,
+          "canals": 0,
+          "junctions": 53,
+          "blocks": 55,
+          "blockAreaMedianM2": 12220.30077941122,
+          "parcels": 1463,
+          "parcelAreaMedianM2": 406.11003659578273,
+          "parcelDepthMedianM": 31.331558227539062,
+          "buildingCount": 1343,
+          "footprintMedianM2": 308.93161434237845,
+          "floorsMedian": 16,
+          "heightSignature": "2171E6E8",
+          "waterSignature": "BC400112"
+        },
+        {
+          "id": "c_-4_1",
+          "dna": "veniceWaterNetwork",
+          "strategy": "canalStreet",
+          "roads": 58,
+          "canals": 3,
+          "junctions": 29,
+          "blocks": 31,
+          "blockAreaMedianM2": 210.39906281558797,
+          "parcels": 730,
+          "parcelAreaMedianM2": 148.59281267179176,
+          "parcelDepthMedianM": 19,
+          "buildingCount": 602,
+          "footprintMedianM2": 93.95509819453582,
+          "floorsMedian": 3,
+          "heightSignature": "0E853714",
+          "waterSignature": "9E83711C"
+        }
+      ]
+    },
+    {
+      "id": "6202-access",
+      "text": "each source has real root-accessed buildable candidates",
+      "pass": true,
+      "detail": {
+        "c_-4_0": 1383,
+        "c_-4_1": 730
+      }
+    },
+    {
+      "id": "6202-c_-4_0",
+      "text": "shared local solver commits actual geometry with exact peer identities and valid terrain/shoreline",
+      "pass": true,
+      "detail": {
+        "selectionMs": 0.7567999999992026,
+        "computationMs": 2.0712000000003172,
+        "validationMs": 1.0171000000009371,
+        "totalMs": 8.38090000000011
+      }
+    },
+    {
+      "id": "6202-c_-4_1",
+      "text": "shared local solver commits actual geometry with exact peer identities and valid terrain/shoreline",
+      "pass": true,
+      "detail": {
+        "selectionMs": 1.426099999998769,
+        "computationMs": 0.9958999999998923,
+        "validationMs": 0.19790000000102737,
+        "totalMs": 4.689700000000812
+      }
+    },
+    {
+      "id": "6202-held",
+      "text": "one gesture may commit across storage cells and city roots without cell snapping",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "6202-replay",
+      "text": "config including source positions and recorded events replays exact geometry",
+      "pass": true,
+      "detail": {
+        "initial": "b443edf9",
+        "result": "5e963ac5",
+        "replayed": "5e963ac5"
+      }
+    },
+    {
+      "id": "6202-undo",
+      "text": "one gesture undo restores both source owners exactly",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "6202-safety",
+      "text": "incompatible graph transition and cross-city seam are explicitly refused; no claimed fusion",
+      "pass": true,
+      "detail": [
+        {
+          "id": "seam:c_-4_0|c_-4_1",
+          "status": "refused",
+          "reason": "different cities: a city boundary is a real urban boundary"
+        }
+      ]
+    },
+    {
+      "id": "6202-geometry",
+      "text": "all visible source buildings pass footprint containment, plinth, self-intersection and sampled shoreline checks",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "same-terrain",
+      "text": "same terrain/water with different DNA produces different network topology, blocks and parcels",
+      "pass": true,
+      "detail": {
+        "manhattan": {
+          "dna": "manhattanGrid",
+          "strategy": "grid",
+          "roads": 154,
+          "canals": 0,
+          "junctions": 62,
+          "blocks": 88,
+          "blockAreaMedianM2": 12178.62093891739,
+          "parcels": 1727,
+          "parcelAreaMedianM2": 413.8534222464077,
+          "parcelDepthMedianM": 31.665790557861328,
+          "buildingCount": 1584,
+          "footprintMedianM2": 312.3438556510955,
+          "floorsMedian": 16,
+          "heightSignature": "0E853714",
+          "waterSignature": "9E83711C"
+        },
+        "venice": {
+          "dna": "veniceWaterNetwork",
+          "strategy": "canalStreet",
+          "roads": 58,
+          "canals": 3,
+          "junctions": 29,
+          "blocks": 31,
+          "blockAreaMedianM2": 210.39906281558797,
+          "parcels": 730,
+          "parcelAreaMedianM2": 148.59281267179176,
+          "parcelDepthMedianM": 19,
+          "buildingCount": 602,
+          "footprintMedianM2": 93.95509819453582,
+          "floorsMedian": 3,
+          "heightSignature": "0E853714",
+          "waterSignature": "9E83711C"
+        }
+      }
+    },
+    {
+      "id": "1009-sources",
+      "text": "two deterministic non-cell-centred influences in one continuous world",
+      "pass": true,
+      "detail": [
+        {
+          "dna": "manhattanGrid",
+          "prototype": "manhattan",
+          "x": 119,
+          "z": -1181,
+          "radiusM": 650
+        },
+        {
+          "dna": "veniceWaterNetwork",
+          "prototype": "venice",
+          "x": -951,
+          "z": -1141,
+          "radiusM": 650
+        }
+      ]
+    },
+    {
+      "id": "1009-field",
+      "text": "world-space field is continuous, normalized, and not a cell/DNA label lookup",
+      "pass": true,
+      "detail": {
+        "manhattan": 0.5,
+        "venice": 0.5
+      }
+    },
+    {
+      "id": "1009-ownership",
+      "text": "no duplicate parcels or buildings between the two city owners",
+      "pass": true,
+      "detail": {
+        "parcels": 2629,
+        "buildings": 2485
+      }
+    },
+    {
+      "id": "1009-morphology",
+      "text": "real road graphs, canal geometry and parcel/block organisation differ beyond colours or heights",
+      "pass": true,
+      "detail": [
+        {
+          "id": "c_0_-1",
+          "dna": "manhattanGrid",
+          "strategy": "grid",
+          "roads": 150,
+          "canals": 0,
+          "junctions": 63,
+          "blocks": 83,
+          "blockAreaMedianM2": 12214.475705367513,
+          "parcels": 1755,
+          "parcelAreaMedianM2": 420.0408148148563,
+          "parcelDepthMedianM": 31.273990631103516,
+          "buildingCount": 1619,
+          "footprintMedianM2": 314.6194563393219,
+          "floorsMedian": 16,
+          "heightSignature": "5757E415",
+          "waterSignature": "B53BAA97"
+        },
+        {
+          "id": "c_-1_-1",
+          "dna": "veniceWaterNetwork",
+          "strategy": "canalStreet",
+          "roads": 85,
+          "canals": 1,
+          "junctions": 42,
+          "blocks": 35,
+          "blockAreaMedianM2": 247.23205578501802,
+          "parcels": 874,
+          "parcelAreaMedianM2": 148.41840330313426,
+          "parcelDepthMedianM": 19,
+          "buildingCount": 730,
+          "footprintMedianM2": 91.92932083830237,
+          "floorsMedian": 3,
+          "heightSignature": "4DCF788B",
+          "waterSignature": "3FE0A1B2"
+        }
+      ]
+    },
+    {
+      "id": "1009-access",
+      "text": "each source has real root-accessed buildable candidates",
+      "pass": true,
+      "detail": {
+        "c_0_-1": 1706,
+        "c_-1_-1": 874
+      }
+    },
+    {
+      "id": "1009-c_0_-1",
+      "text": "shared local solver commits actual geometry with exact peer identities and valid terrain/shoreline",
+      "pass": true,
+      "detail": {
+        "selectionMs": 1.1517000000021653,
+        "computationMs": 1.7439000000013039,
+        "validationMs": 0.13479999999981374,
+        "totalMs": 9.370199999997567
+      }
+    },
+    {
+      "id": "1009-c_-1_-1",
+      "text": "shared local solver commits actual geometry with exact peer identities and valid terrain/shoreline",
+      "pass": true,
+      "detail": {
+        "selectionMs": 1.320899999998801,
+        "computationMs": 1.4611000000004424,
+        "validationMs": 0.08709999999700813,
+        "totalMs": 6.454600000004575
+      }
+    },
+    {
+      "id": "1009-held",
+      "text": "one gesture may commit across storage cells and city roots without cell snapping",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "1009-replay",
+      "text": "config including source positions and recorded events replays exact geometry",
+      "pass": true,
+      "detail": {
+        "initial": "b0281780",
+        "result": "d9540d01",
+        "replayed": "d9540d01"
+      }
+    },
+    {
+      "id": "1009-undo",
+      "text": "one gesture undo restores both source owners exactly",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "1009-safety",
+      "text": "incompatible graph transition and cross-city seam are explicitly refused; no claimed fusion",
+      "pass": true,
+      "detail": [
+        {
+          "id": "seam:c_-1_-1|c_0_-1",
+          "status": "refused",
+          "reason": "different cities: a city boundary is a real urban boundary"
+        }
+      ]
+    },
+    {
+      "id": "1009-geometry",
+      "text": "all visible source buildings pass footprint containment, plinth, self-intersection and sampled shoreline checks",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "legacy",
+      "text": "all 280 protected pre-existing experiment source files, including PLAY-01A and HYBRID/LAB/FINAL, are byte-identical",
+      "pass": false,
+      "detail": [
+        "experiments\\seed-terrain\\NetworkGenerator.js",
+        "experiments\\growing-world\\WorldGrowthController.js"
+      ]
+    },
+    {
+      "id": "old-hash",
+      "text": "PLAY-01A initial geometry/config hash remains its recorded value",
+      "pass": true,
+      "detail": "3af591d0"
+    },
+    {
+      "id": "portable-network",
+      "text": "full authoritative road geometry/topology is identical across Node and Chrome; only derived native angle metadata differs",
+      "pass": true,
+      "detail": [
+        {
+          "id": "c_-4_0",
+          "node": "B1A3A641",
+          "browser": "B1A3A641",
+          "geometry": "63812967"
+        },
+        {
+          "id": "c_-4_1",
+          "node": "4CFB7B3D",
+          "browser": "975288F6",
+          "geometry": "2e1fb04b"
+        }
+      ]
+    }
+  ],
+  "worlds": [
+    {
+      "worldSeed": 6202,
+      "initialHash": "b443edf9",
+      "config": {
+        "worldSeed": 6202,
+        "originDNA": "manhattanGrid",
+        "discovery": true,
+        "sources": [
+          {
+            "dna": "manhattanGrid",
+            "prototype": "manhattan",
+            "x": -4011,
+            "z": -165,
+            "radiusM": 650
+          },
+          {
+            "dna": "veniceWaterNetwork",
+            "prototype": "venice",
+            "x": -3948,
+            "z": 963,
+            "radiusM": 650
+          }
+        ],
+        "policies": {
+          "interaction": "PLAY-01A/v1",
+          "network": "g01b",
+          "geometry": "g02b",
+          "buildingRules": "building-rules/v1",
+          "originSelection": "placement/v2",
+          "discovery": "PLAY-01B/v1",
+          "spatialDNA": "spatial-dna/v1",
+          "networkIdentity": "nodes-edges-points/v1"
+        },
+        "configId": "4e5f9505",
+        "instanceId": "discovery-4e5f9505"
+      },
+      "initAndVerificationMs": 19236.001800000002,
+      "metrics": [
+        {
+          "id": "c_-4_0",
+          "dna": "manhattanGrid",
+          "strategy": "grid",
+          "roads": 135,
+          "canals": 0,
+          "junctions": 53,
+          "blocks": 55,
+          "blockAreaMedianM2": 12220.30077941122,
+          "parcels": 1463,
+          "parcelAreaMedianM2": 406.11003659578273,
+          "parcelDepthMedianM": 31.331558227539062,
+          "buildingCount": 1343,
+          "footprintMedianM2": 308.93161434237845,
+          "floorsMedian": 16,
+          "heightSignature": "2171E6E8",
+          "waterSignature": "BC400112"
+        },
+        {
+          "id": "c_-4_1",
+          "dna": "veniceWaterNetwork",
+          "strategy": "canalStreet",
+          "roads": 58,
+          "canals": 3,
+          "junctions": 29,
+          "blocks": 31,
+          "blockAreaMedianM2": 210.39906281558797,
+          "parcels": 730,
+          "parcelAreaMedianM2": 148.59281267179176,
+          "parcelDepthMedianM": 19,
+          "buildingCount": 602,
+          "footprintMedianM2": 93.95509819453582,
+          "floorsMedian": 3,
+          "heightSignature": "0E853714",
+          "waterSignature": "9E83711C"
+        }
+      ],
+      "integration": {
+        "status": "two city roots; inter-city connection not integrated",
+        "reasons": [
+          {
+            "id": "seam:c_-4_0|c_-4_1",
+            "status": "refused",
+            "reason": "different cities: a city boundary is a real urban boundary"
+          }
+        ],
+        "separationM": 1024,
+        "site": {
+          "gx": -4,
+          "gy": 1,
+          "landform": "plain",
+          "terrainSeed": 2603,
+          "waterFraction": 0.031,
+          "buildableFraction": 0.969,
+          "largestBuildable": 0.83,
+          "lowSlope": 0.953,
+          "mixedSlope": 0.047,
+          "fit": {
+            "chicagoGrid": {
+              "fitScore": 1,
+              "conflicts": []
+            },
+            "manhattanGrid": {
+              "fitScore": 0.8833,
+              "conflicts": []
+            },
+            "amsterdamCanalRing": {
+              "fitScore": 0.5039,
+              "conflicts": []
+            },
+            "fezOrganicCore": {
+              "fitScore": 0.6667,
+              "conflicts": []
+            },
+            "veniceWaterNetwork": {
+              "fitScore": 0.25,
+              "conflicts": []
+            },
+            "lisbonHillCore": {
+              "fitScore": 0.325,
+              "conflicts": []
+            }
+          },
+          "heightSignature": "0E853714",
+          "meanLandSlope": 2.53,
+          "slopeP95": 4.95,
+          "maxLandSlope": 9.93,
+          "distanceToWater": 376,
+          "waterfrontBuildable": 0.0618,
+          "edges": {
+            "minX": {
+              "buildableShare": 0.939,
+              "waterShare": 0.061
+            },
+            "maxX": {
+              "buildableShare": 0.961,
+              "waterShare": 0.039
+            },
+            "minZ": {
+              "buildableShare": 0.92,
+              "waterShare": 0.08
+            },
+            "maxZ": {
+              "buildableShare": 1,
+              "waterShare": 0
+            }
+          },
+          "score": 1.2471999999999999
+        }
+      },
+      "history": {
+        "version": "PLAY-01A/v1",
+        "config": {
+          "worldSeed": 6202,
+          "originDNA": "manhattanGrid",
+          "discovery": true,
+          "sources": [
+            {
+              "dna": "manhattanGrid",
+              "prototype": "manhattan",
+              "x": -4011,
+              "z": -165,
+              "radiusM": 650
+            },
+            {
+              "dna": "veniceWaterNetwork",
+              "prototype": "venice",
+              "x": -3948,
+              "z": 963,
+              "radiusM": 650
+            }
+          ],
+          "policies": {
+            "interaction": "PLAY-01A/v1",
+            "network": "g01b",
+            "geometry": "g02b",
+            "buildingRules": "building-rules/v1",
+            "originSelection": "placement/v2",
+            "discovery": "PLAY-01B/v1",
+            "spatialDNA": "spatial-dna/v1",
+            "networkIdentity": "nodes-edges-points/v1"
+          },
+          "configId": "4e5f9505",
+          "instanceId": "discovery-4e5f9505"
+        },
+        "initialHash": "b443edf9",
+        "events": [
+          {
+            "version": "PLAY-01A/v1",
+            "worldInstanceId": "discovery-4e5f9505",
+            "configId": "4e5f9505",
+            "parentHash": "b443edf9",
+            "gestureId": "cross-city-hold",
+            "interaction": "pull",
+            "position": {
+              "x": -3785.09,
+              "z": -35.886
+            },
+            "direction": {
+              "x": 1,
+              "z": 0
+            },
+            "index": 1,
+            "policies": {
+              "interaction": "PLAY-01A/v1",
+              "network": "g01b",
+              "geometry": "g02b",
+              "buildingRules": "building-rules/v1",
+              "originSelection": "placement/v2",
+              "discovery": "PLAY-01B/v1",
+              "spatialDNA": "spatial-dna/v1",
+              "networkIdentity": "nodes-edges-points/v1"
+            },
+            "target": {
+              "owner": "c_-4_0",
+              "parcelId": "B00i51b318kpzqe-P05rkl7809svget",
+              "blockId": "B00i51b318kpzqe"
+            },
+            "variation": "stable parcel RNG; add exactly one floor or enable occupancy",
+            "id": "446d9797",
+            "resultHash": "c82c9baa"
+          },
+          {
+            "version": "PLAY-01A/v1",
+            "worldInstanceId": "discovery-4e5f9505",
+            "configId": "4e5f9505",
+            "parentHash": "c82c9baa",
+            "gestureId": "cross-city-hold",
+            "interaction": "pull",
+            "position": {
+              "x": -4330.647,
+              "z": 619.014
+            },
+            "direction": {
+              "x": 1,
+              "z": 0
+            },
+            "index": 2,
+            "policies": {
+              "interaction": "PLAY-01A/v1",
+              "network": "g01b",
+              "geometry": "g02b",
+              "buildingRules": "building-rules/v1",
+              "originSelection": "placement/v2",
+              "discovery": "PLAY-01B/v1",
+              "spatialDNA": "spatial-dna/v1",
+              "networkIdentity": "nodes-edges-points/v1"
+            },
+            "target": {
+              "owner": "c_-4_1",
+              "parcelId": "B05a6n4t10blaqc-P00hf9eu1c7jtar",
+              "blockId": "B05a6n4t10blaqc"
+            },
+            "variation": "stable parcel RNG; add exactly one floor or enable occupancy",
+            "id": "5cb9a928",
+            "resultHash": "5e963ac5"
+          }
+        ],
+        "resultHash": "5e963ac5"
+      },
+      "examples": [
+        {
+          "event": {
+            "version": "PLAY-01A/v1",
+            "worldInstanceId": "discovery-4e5f9505",
+            "configId": "4e5f9505",
+            "parentHash": "b443edf9",
+            "gestureId": "cross-city-hold",
+            "interaction": "pull",
+            "position": {
+              "x": -3785.09,
+              "z": -35.886
+            },
+            "direction": {
+              "x": 1,
+              "z": 0
+            },
+            "index": 1,
+            "policies": {
+              "interaction": "PLAY-01A/v1",
+              "network": "g01b",
+              "geometry": "g02b",
+              "buildingRules": "building-rules/v1",
+              "originSelection": "placement/v2",
+              "discovery": "PLAY-01B/v1",
+              "spatialDNA": "spatial-dna/v1",
+              "networkIdentity": "nodes-edges-points/v1"
+            },
+            "target": {
+              "owner": "c_-4_0",
+              "parcelId": "B00i51b318kpzqe-P05rkl7809svget",
+              "blockId": "B00i51b318kpzqe"
+            },
+            "variation": "stable parcel RNG; add exactly one floor or enable occupancy",
+            "id": "446d9797",
+            "resultHash": "c82c9baa"
+          },
+          "timing": {
+            "selectionMs": 0.7567999999992026,
+            "computationMs": 2.0712000000003172,
+            "validationMs": 1.0171000000009371,
+            "totalMs": 8.38090000000011
+          }
+        },
+        {
+          "event": {
+            "version": "PLAY-01A/v1",
+            "worldInstanceId": "discovery-4e5f9505",
+            "configId": "4e5f9505",
+            "parentHash": "c82c9baa",
+            "gestureId": "cross-city-hold",
+            "interaction": "pull",
+            "position": {
+              "x": -4330.647,
+              "z": 619.014
+            },
+            "direction": {
+              "x": 1,
+              "z": 0
+            },
+            "index": 2,
+            "policies": {
+              "interaction": "PLAY-01A/v1",
+              "network": "g01b",
+              "geometry": "g02b",
+              "buildingRules": "building-rules/v1",
+              "originSelection": "placement/v2",
+              "discovery": "PLAY-01B/v1",
+              "spatialDNA": "spatial-dna/v1",
+              "networkIdentity": "nodes-edges-points/v1"
+            },
+            "target": {
+              "owner": "c_-4_1",
+              "parcelId": "B05a6n4t10blaqc-P00hf9eu1c7jtar",
+              "blockId": "B05a6n4t10blaqc"
+            },
+            "variation": "stable parcel RNG; add exactly one floor or enable occupancy",
+            "id": "5cb9a928",
+            "resultHash": "5e963ac5"
+          },
+          "timing": {
+            "selectionMs": 1.426099999998769,
+            "computationMs": 0.9958999999998923,
+            "validationMs": 0.19790000000102737,
+            "totalMs": 4.689700000000812
+          }
+        }
+      ]
+    },
+    {
+      "worldSeed": 1009,
+      "initialHash": "b0281780",
+      "config": {
+        "worldSeed": 1009,
+        "originDNA": "manhattanGrid",
+        "discovery": true,
+        "sources": [
+          {
+            "dna": "manhattanGrid",
+            "prototype": "manhattan",
+            "x": 119,
+            "z": -1181,
+            "radiusM": 650
+          },
+          {
+            "dna": "veniceWaterNetwork",
+            "prototype": "venice",
+            "x": -951,
+            "z": -1141,
+            "radiusM": 650
+          }
+        ],
+        "policies": {
+          "interaction": "PLAY-01A/v1",
+          "network": "g01b",
+          "geometry": "g02b",
+          "buildingRules": "building-rules/v1",
+          "originSelection": "placement/v2",
+          "discovery": "PLAY-01B/v1",
+          "spatialDNA": "spatial-dna/v1",
+          "networkIdentity": "nodes-edges-points/v1"
+        },
+        "configId": "9de9a671",
+        "instanceId": "discovery-9de9a671"
+      },
+      "initAndVerificationMs": 20349.3796,
+      "metrics": [
+        {
+          "id": "c_0_-1",
+          "dna": "manhattanGrid",
+          "strategy": "grid",
+          "roads": 150,
+          "canals": 0,
+          "junctions": 63,
+          "blocks": 83,
+          "blockAreaMedianM2": 12214.475705367513,
+          "parcels": 1755,
+          "parcelAreaMedianM2": 420.0408148148563,
+          "parcelDepthMedianM": 31.273990631103516,
+          "buildingCount": 1619,
+          "footprintMedianM2": 314.6194563393219,
+          "floorsMedian": 16,
+          "heightSignature": "5757E415",
+          "waterSignature": "B53BAA97"
+        },
+        {
+          "id": "c_-1_-1",
+          "dna": "veniceWaterNetwork",
+          "strategy": "canalStreet",
+          "roads": 85,
+          "canals": 1,
+          "junctions": 42,
+          "blocks": 35,
+          "blockAreaMedianM2": 247.23205578501802,
+          "parcels": 874,
+          "parcelAreaMedianM2": 148.41840330313426,
+          "parcelDepthMedianM": 19,
+          "buildingCount": 730,
+          "footprintMedianM2": 91.92932083830237,
+          "floorsMedian": 3,
+          "heightSignature": "4DCF788B",
+          "waterSignature": "3FE0A1B2"
+        }
+      ],
+      "integration": {
+        "status": "two city roots; inter-city connection not integrated",
+        "reasons": [
+          {
+            "id": "seam:c_-1_-1|c_0_-1",
+            "status": "refused",
+            "reason": "different cities: a city boundary is a real urban boundary"
+          }
+        ],
+        "separationM": 1024,
+        "site": {
+          "gx": -1,
+          "gy": -1,
+          "landform": "plain",
+          "terrainSeed": 1150,
+          "waterFraction": 0.09,
+          "buildableFraction": 0.91,
+          "largestBuildable": 0.595,
+          "lowSlope": 0.942,
+          "mixedSlope": 0.058,
+          "fit": {
+            "chicagoGrid": {
+              "fitScore": 0.9951,
+              "conflicts": []
+            },
+            "manhattanGrid": {
+              "fitScore": 0.8776,
+              "conflicts": []
+            },
+            "amsterdamCanalRing": {
+              "fitScore": 0.6771,
+              "conflicts": []
+            },
+            "fezOrganicCore": {
+              "fitScore": 0.6667,
+              "conflicts": []
+            },
+            "veniceWaterNetwork": {
+              "fitScore": 0.317,
+              "conflicts": []
+            },
+            "lisbonHillCore": {
+              "fitScore": 0.325,
+              "conflicts": []
+            }
+          },
+          "heightSignature": "4DCF788B",
+          "meanLandSlope": 2.62,
+          "slopeP95": 5.15,
+          "maxLandSlope": 9.56,
+          "distanceToWater": 68,
+          "waterfrontBuildable": 0.1083,
+          "edges": {
+            "minX": {
+              "buildableShare": 0.98,
+              "waterShare": 0.02
+            },
+            "maxX": {
+              "buildableShare": 0.98,
+              "waterShare": 0.02
+            },
+            "minZ": {
+              "buildableShare": 1,
+              "waterShare": 0
+            },
+            "maxZ": {
+              "buildableShare": 0.844,
+              "waterShare": 0.156
+            }
+          },
+          "score": 1.4332
+        }
+      },
+      "history": {
+        "version": "PLAY-01A/v1",
+        "config": {
+          "worldSeed": 1009,
+          "originDNA": "manhattanGrid",
+          "discovery": true,
+          "sources": [
+            {
+              "dna": "manhattanGrid",
+              "prototype": "manhattan",
+              "x": 119,
+              "z": -1181,
+              "radiusM": 650
+            },
+            {
+              "dna": "veniceWaterNetwork",
+              "prototype": "venice",
+              "x": -951,
+              "z": -1141,
+              "radiusM": 650
+            }
+          ],
+          "policies": {
+            "interaction": "PLAY-01A/v1",
+            "network": "g01b",
+            "geometry": "g02b",
+            "buildingRules": "building-rules/v1",
+            "originSelection": "placement/v2",
+            "discovery": "PLAY-01B/v1",
+            "spatialDNA": "spatial-dna/v1",
+            "networkIdentity": "nodes-edges-points/v1"
+          },
+          "configId": "9de9a671",
+          "instanceId": "discovery-9de9a671"
+        },
+        "initialHash": "b0281780",
+        "events": [
+          {
+            "version": "PLAY-01A/v1",
+            "worldInstanceId": "discovery-9de9a671",
+            "configId": "9de9a671",
+            "parentHash": "b0281780",
+            "gestureId": "cross-city-hold",
+            "interaction": "pull",
+            "position": {
+              "x": 325.883,
+              "z": -653.714
+            },
+            "direction": {
+              "x": 1,
+              "z": 0
+            },
+            "index": 1,
+            "policies": {
+              "interaction": "PLAY-01A/v1",
+              "network": "g01b",
+              "geometry": "g02b",
+              "buildingRules": "building-rules/v1",
+              "originSelection": "placement/v2",
+              "discovery": "PLAY-01B/v1",
+              "spatialDNA": "spatial-dna/v1",
+              "networkIdentity": "nodes-edges-points/v1"
+            },
+            "target": {
+              "owner": "c_0_-1",
+              "parcelId": "B00grbf70dzae7e-P036etm511ttdhg",
+              "blockId": "B00grbf70dzae7e"
+            },
+            "variation": "stable parcel RNG; add exactly one floor or enable occupancy",
+            "id": "4f08d7d5",
+            "resultHash": "08d80061"
+          },
+          {
+            "version": "PLAY-01A/v1",
+            "worldInstanceId": "discovery-9de9a671",
+            "configId": "9de9a671",
+            "parentHash": "08d80061",
+            "gestureId": "cross-city-hold",
+            "interaction": "pull",
+            "position": {
+              "x": -1297.251,
+              "z": -572.895
+            },
+            "direction": {
+              "x": 1,
+              "z": 0
+            },
+            "index": 2,
+            "policies": {
+              "interaction": "PLAY-01A/v1",
+              "network": "g01b",
+              "geometry": "g02b",
+              "buildingRules": "building-rules/v1",
+              "originSelection": "placement/v2",
+              "discovery": "PLAY-01B/v1",
+              "spatialDNA": "spatial-dna/v1",
+              "networkIdentity": "nodes-edges-points/v1"
+            },
+            "target": {
+              "owner": "c_-1_-1",
+              "parcelId": "B0ggygtc022t2bv-P004yibt1jbhig0",
+              "blockId": "B0ggygtc022t2bv"
+            },
+            "variation": "stable parcel RNG; add exactly one floor or enable occupancy",
+            "id": "2dda807a",
+            "resultHash": "d9540d01"
+          }
+        ],
+        "resultHash": "d9540d01"
+      },
+      "examples": [
+        {
+          "event": {
+            "version": "PLAY-01A/v1",
+            "worldInstanceId": "discovery-9de9a671",
+            "configId": "9de9a671",
+            "parentHash": "b0281780",
+            "gestureId": "cross-city-hold",
+            "interaction": "pull",
+            "position": {
+              "x": 325.883,
+              "z": -653.714
+            },
+            "direction": {
+              "x": 1,
+              "z": 0
+            },
+            "index": 1,
+            "policies": {
+              "interaction": "PLAY-01A/v1",
+              "network": "g01b",
+              "geometry": "g02b",
+              "buildingRules": "building-rules/v1",
+              "originSelection": "placement/v2",
+              "discovery": "PLAY-01B/v1",
+              "spatialDNA": "spatial-dna/v1",
+              "networkIdentity": "nodes-edges-points/v1"
+            },
+            "target": {
+              "owner": "c_0_-1",
+              "parcelId": "B00grbf70dzae7e-P036etm511ttdhg",
+              "blockId": "B00grbf70dzae7e"
+            },
+            "variation": "stable parcel RNG; add exactly one floor or enable occupancy",
+            "id": "4f08d7d5",
+            "resultHash": "08d80061"
+          },
+          "timing": {
+            "selectionMs": 1.1517000000021653,
+            "computationMs": 1.7439000000013039,
+            "validationMs": 0.13479999999981374,
+            "totalMs": 9.370199999997567
+          }
+        },
+        {
+          "event": {
+            "version": "PLAY-01A/v1",
+            "worldInstanceId": "discovery-9de9a671",
+            "configId": "9de9a671",
+            "parentHash": "08d80061",
+            "gestureId": "cross-city-hold",
+            "interaction": "pull",
+            "position": {
+              "x": -1297.251,
+              "z": -572.895
+            },
+            "direction": {
+              "x": 1,
+              "z": 0
+            },
+            "index": 2,
+            "policies": {
+              "interaction": "PLAY-01A/v1",
+              "network": "g01b",
+              "geometry": "g02b",
+              "buildingRules": "building-rules/v1",
+              "originSelection": "placement/v2",
+              "discovery": "PLAY-01B/v1",
+              "spatialDNA": "spatial-dna/v1",
+              "networkIdentity": "nodes-edges-points/v1"
+            },
+            "target": {
+              "owner": "c_-1_-1",
+              "parcelId": "B0ggygtc022t2bv-P004yibt1jbhig0",
+              "blockId": "B0ggygtc022t2bv"
+            },
+            "variation": "stable parcel RNG; add exactly one floor or enable occupancy",
+            "id": "2dda807a",
+            "resultHash": "d9540d01"
+          },
+          "timing": {
+            "selectionMs": 1.320899999998801,
+            "computationMs": 1.4611000000004424,
+            "validationMs": 0.08709999999700813,
+            "totalMs": 6.454600000004575
+          }
+        }
+      ]
+    }
+  ],
+  "counterfactual": {
+    "manhattan": {
+      "dna": "manhattanGrid",
+      "strategy": "grid",
+      "roads": 154,
+      "canals": 0,
+      "junctions": 62,
+      "blocks": 88,
+      "blockAreaMedianM2": 12178.62093891739,
+      "parcels": 1727,
+      "parcelAreaMedianM2": 413.8534222464077,
+      "parcelDepthMedianM": 31.665790557861328,
+      "buildingCount": 1584,
+      "footprintMedianM2": 312.3438556510955,
+      "floorsMedian": 16,
+      "heightSignature": "0E853714",
+      "waterSignature": "9E83711C"
+    },
+    "venice": {
+      "dna": "veniceWaterNetwork",
+      "strategy": "canalStreet",
+      "roads": 58,
+      "canals": 3,
+      "junctions": 29,
+      "blocks": 31,
+      "blockAreaMedianM2": 210.39906281558797,
+      "parcels": 730,
+      "parcelAreaMedianM2": 148.59281267179176,
+      "parcelDepthMedianM": 19,
+      "buildingCount": 602,
+      "footprintMedianM2": 93.95509819453582,
+      "floorsMedian": 3,
+      "heightSignature": "0E853714",
+      "waterSignature": "9E83711C"
+    }
+  }
+}

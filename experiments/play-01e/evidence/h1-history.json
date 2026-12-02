@@ -1,0 +1,117 @@
+{
+  "version": "PLAY-01A/v1",
+  "config": {
+    "worldSeed": 6202,
+    "originDNA": "manhattanGrid",
+    "discovery": true,
+    "sources": [
+      {
+        "dna": "manhattanGrid",
+        "prototype": "manhattan",
+        "x": -4011,
+        "z": -165,
+        "radiusM": 650
+      },
+      {
+        "dna": "veniceWaterNetwork",
+        "prototype": "venice",
+        "x": -3948,
+        "z": 963,
+        "radiusM": 650
+      }
+    ],
+    "policies": {
+      "interaction": "PLAY-01A/v1",
+      "network": "g01b",
+      "geometry": "g02b",
+      "buildingRules": "building-rules/v1",
+      "originSelection": "placement/v2",
+      "discovery": "PLAY-01B/v1",
+      "spatialDNA": "spatial-dna/v1",
+      "networkIdentity": "nodes-edges-points/v1",
+      "transition": "PLAY-01E/negotiation-v2"
+    },
+    "configId": "04887626",
+    "instanceId": "transition-04887626"
+  },
+  "initialHash": "aa1a5d19",
+  "events": [
+    {
+      "version": "PLAY-01A/v1",
+      "worldInstanceId": "transition-04887626",
+      "configId": "04887626",
+      "parentHash": "aa1a5d19",
+      "gestureId": "g1",
+      "interaction": "touch",
+      "position": {
+        "x": -3072,
+        "z": -250
+      },
+      "direction": {
+        "x": 0,
+        "z": 0
+      },
+      "index": 1,
+      "policies": {
+        "interaction": "PLAY-01A/v1",
+        "network": "g01b",
+        "geometry": "g02b",
+        "buildingRules": "building-rules/v1",
+        "originSelection": "placement/v2",
+        "discovery": "PLAY-01B/v1",
+        "spatialDNA": "spatial-dna/v1",
+        "networkIdentity": "nodes-edges-points/v1",
+        "transition": "PLAY-01E/negotiation-v2"
+      },
+      "target": {
+        "kind": "region",
+        "chunkId": "c_-3_0",
+        "gx": -3,
+        "gy": 0,
+        "parentChunkId": "c_-4_0"
+      },
+      "variation": "world-owned terrain and recorded region seeds",
+      "id": "b635d27a",
+      "resultHash": "fc2ad39d"
+    },
+    {
+      "version": "PLAY-01A/v1",
+      "worldInstanceId": "transition-04887626",
+      "configId": "04887626",
+      "parentHash": "fc2ad39d",
+      "gestureId": "g2",
+      "interaction": "pull",
+      "position": {
+        "x": -3072,
+        "z": 700
+      },
+      "direction": {
+        "x": 0,
+        "z": 1
+      },
+      "index": 2,
+      "policies": {
+        "interaction": "PLAY-01A/v1",
+        "network": "g01b",
+        "geometry": "g02b",
+        "buildingRules": "building-rules/v1",
+        "originSelection": "placement/v2",
+        "discovery": "PLAY-01B/v1",
+        "spatialDNA": "spatial-dna/v1",
+        "networkIdentity": "nodes-edges-points/v1",
+        "transition": "PLAY-01E/negotiation-v2"
+      },
+      "target": {
+        "kind": "region",
+        "chunkId": "c_-3_1",
+        "gx": -3,
+        "gy": 1,
+        "parentChunkId": "c_-3_0"
+      },
+      "variation": "world-owned terrain and recorded region seeds",
+      "id": "0822b4e4",
+      "resultHash": "051b3c81"
+    }
+  ],
+  "resultHash": "051b3c81"
+}

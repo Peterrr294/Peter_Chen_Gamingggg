@@ -1,0 +1,866 @@
+{
+  "task": "CITY-02A ocean seed germination (Node evidence)",
+  "node": "v24.19.0",
+  "checks": [
+    {
+      "id": "ocean",
+      "text": "the initial world is calm ocean: every sample of the 13.3 km study extent is water; no land exists before an emergence event",
+      "pass": true,
+      "detail": {
+        "samples": 43264,
+        "water": 43264,
+        "key": "0a04c7ed",
+        "cellSignature": {
+          "height": "857774DA",
+          "water": "F50F998C"
+        }
+      }
+    },
+    {
+      "id": "placement",
+      "text": "seeds are planted on the ocean; too-close (2,048 m), diagonal too-close (3,818 m), duplicate DNA, unavailable DNA and out-of-extent seeds are refused with reasons",
+      "pass": true,
+      "detail": {
+        "near": [
+          "Too close to the Manhattan seed: 2,048 m, 4,096 m required."
+        ],
+        "sameDNA": [
+          "Manhattan is already planted: the engine keys a city by its DNA, so one seed per DNA."
+        ],
+        "unsupported": [
+          "chicagoGrid is not an available Urban DNA (available: Manhattan, Venice)."
+        ],
+        "outside": [
+          "Outside the ocean study extent: a seed needs one cell of open ocean on every side."
+        ],
+        "diagonal": [
+          "Too close to the Manhattan seed: 3,818 m, 4,096 m required."
+        ]
+      }
+    },
+    {
+      "id": "emergence-real",
+      "text": "emergence changes the authoritative terrain the generators read (terrainOf height and water signatures of every footprint cell change; land appears), and nothing outside its bounded footprint changes",
+      "pass": true,
+      "detail": {
+        "event": {
+          "version": "CITY-02A/terrain-genesis/v1",
+          "kind": "emerge",
+          "ordinal": 1,
+          "seedId": "seed-1",
+          "centre": {
+            "x": -2048,
+            "z": 0
+          },
+          "radiusM": 880,
+          "reason": "germination of the Manhattan seed",
+          "id": "aeeda753"
+        },
+        "reachM": 1011.9999999999999,
+        "footprint": [
+          {
+            "gx": -3,
+            "gy": -1,
+            "clearanceM": 724
+          },
+          {
+            "gx": -3,
+            "gy": 0,
+            "clearanceM": 512
+          },
+          {
+            "gx": -3,
+            "gy": 1,
+            "clearanceM": 724
+          },
+          {
+            "gx": -2,
+            "gy": -1,
+            "clearanceM": 512
+          },
+          {
+            "gx": -2,
+            "gy": 0,
+            "clearanceM": 0
+          },
+          {
+            "gx": -2,
+            "gy": 1,
+            "clearanceM": 512
+          },
+          {
+            "gx": -1,
+            "gy": -1,
+            "clearanceM": 724
+          },
+          {
+            "gx": -1,
+            "gy": 0,
+            "clearanceM": 512
+          },
+          {
+            "gx": -1,
+            "gy": 1,
+            "clearanceM": 724
+          }
+        ],
+        "landKm2": 1.715,
+        "cells": {
+          "c_-3_0": {
+            "inFootprint": true,
+            "landBefore": 0,
+            "landAfter": 0.126,
+            "heightBefore": "1541C88C",
+            "heightAfter": "1CE4BA89"
+          },
+          "c_-2_0": {
+            "inFootprint": true,
+            "landBefore": 0,
+            "landAfter": 0.998,
+            "heightBefore": "857774DA",
+            "heightAfter": "E3805A59"
+          },
+          "c_-1_0": {
+            "inFootprint": true,
+            "landBefore": 0,
+            "landAfter": 0.228,
+            "heightBefore": "337DA4EC",
+            "heightAfter": "EAB3D662"
+          },
+          "c_-2_2": {
+            "inFootprint": false,
+            "landBefore": 0,
+            "landAfter": 0,
+            "heightBefore": "681D689E",
+            "heightAfter": "681D689E"
+          },
+          "c_-4_0": {
+            "inFootprint": false,
+            "landBefore": 0,
+            "landAfter": 0,
+            "heightBefore": "118C4BEA",
+            "heightAfter": "118C4BEA"
+          },
+          "c_0_0": {
+            "inFootprint": false,
+            "landBefore": 0,
+            "landAfter": 0,
+            "heightBefore": "17DD2E0D",
+            "heightAfter": "17DD2E0D"
+          }
+        }
+      }
+    },
+    {
+      "id": "emergence-deterministic",
+      "text": "the same World Seed and event give the identical event id, terrain key and samples",
+      "pass": true,
+      "detail": {
+        "key": "c9d7d169"
+      }
+    },
+    {
+      "id": "emergence-bounded",
+      "text": "the event's influence is exactly zero beyond its reach (1011.9999999999999 m) on 120 probe directions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "found-on-land",
+      "text": "Manhattan is generated on the emerged land by the shared pipeline: roads, blocks, parcels and buildings; 0 crossings, every building valid (incl. shoreline), every parcel fronts a street; the region was generated from the emerged terrain",
+      "pass": true,
+      "detail": {
+        "streets": 158,
+        "blocks": 86,
+        "parcels": 1838,
+        "buildings": 1836,
+        "invalid": 0,
+        "crossings": 0,
+        "noFrontage": 0,
+        "roadPointsInDeepWater": 0,
+        "chunkHeight": "E3805A59"
+      }
+    },
+    {
+      "id": "no-city-on-ocean",
+      "text": "a city cannot be founded before its land has emerged",
+      "pass": true,
+      "detail": "A city is founded only on land that has emerged from its seed."
+    },
+    {
+      "id": "second-city",
+      "text": "a second, independent Venice origin germinates and is founded with its own DNA; the Manhattan region is unchanged",
+      "pass": true,
+      "detail": {
+        "city": "veniceWaterNetwork",
+        "chunkId": "c_2_0",
+        "streets": 37,
+        "canals": 1,
+        "blocks": 9,
+        "parcels": 828,
+        "buildings": 682,
+        "signatures": {
+          "height": "343F47E5",
+          "water": "42C32C4F",
+          "network": "4D1071E4",
+          "blocks": "ED2C5A99",
+          "parcels": "68F422B0",
+          "buildings": "95B89F45"
+        },
+        "validity": {
+          "streets": 37,
+          "blocks": 9,
+          "parcels": 828,
+          "buildings": 682,
+          "invalid": 0,
+          "crossings": 0,
+          "noFrontage": 0,
+          "roadPointsInDeepWater": 0,
+          "chunkHeight": "343F47E5"
+        }
+      }
+    },
+    {
+      "id": "protect-committed",
+      "text": "an emergence event that would reach a committed region is refused, and the terrain stays exactly as it was",
+      "pass": true,
+      "detail": "Emergence would change committed region(s) c_-2_0."
+    },
+    {
+      "id": "expand",
+      "text": "expansion: new land emerges only outside committed regions (their terrain verified unchanged), then the city grows one region on it through the real growth validator",
+      "pass": true,
+      "detail": {
+        "emergence": [
+          {
+            "chunkId": "c_-2_0",
+            "before": "e86f5e8a",
+            "after": "e86f5e8a"
+          }
+        ],
+        "growth": {
+          "eventId": "d8821c77",
+          "chunkId": "c_-1_0",
+          "grownBy": "manhattanGrid",
+          "signatures": {
+            "height": "A96D1EC1",
+            "water": "475BE5C2",
+            "network": "5F5CAA95",
+            "blocks": "30A27755",
+            "parcels": "E5C23EF6",
+            "buildings": "3A7F6FBF",
+            "ramps": "8FCF9D8D"
+          }
+        }
+      }
+    },
+    {
+      "id": "growth-tiles",
+      "text": "256 m Growth Tiles are derived from committed buildings (urban) and adjacent land (frontier); they never alter geometry",
+      "pass": true,
+      "detail": {
+        "urban": 46,
+        "frontier": 23,
+        "encounter": 0
+      }
+    },
+    {
+      "id": "replay",
+      "text": "the exported history (seed, origins, genesis events, city events) replays to the identical world, event by event",
+      "pass": true,
+      "detail": {
+        "result": "d584373f"
+      }
+    },
+    {
+      "id": "deterministic",
+      "text": "a fresh world given the same actions produces the same hash after every event",
+      "pass": true,
+      "detail": [
+        "58398f8b",
+        "580f52ba",
+        "f6d83826",
+        "1769e024",
+        "a60b6de6",
+        "c88a4022",
+        "d584373f"
+      ]
+    },
+    {
+      "id": "undo",
+      "text": "Undo of the expansion restores the exact previous world (hash), including the terrain without the frontier land",
+      "pass": true,
+      "detail": {
+        "now": "c88a4022",
+        "expected": "c88a4022"
+      }
+    },
+    {
+      "id": "emergence-reversible",
+      "text": "undoing an emergence returns the footprint terrain to its exact previous signature",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "hook-scoped",
+      "text": "outside a Terrain Genesis scope terrainOf reads the original continuous terrain (the scope does not leak)",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "regression",
+      "text": "existing worlds are unchanged: PLAY-01E initial hash aa1a5d19 and the CITY-01 world A history replays to 6b657cc9",
+      "pass": true,
+      "detail": {
+        "playE": {
+          "initialHash": "aa1a5d19",
+          "ms": 7764
+        },
+        "city01": {
+          "resultHash": "6b657cc9",
+          "ms": 25064
+        }
+      }
+    }
+  ],
+  "terrain": {
+    "initial": {
+      "samples": 43264,
+      "water": 43264,
+      "key": "0a04c7ed",
+      "cellSignature": {
+        "height": "857774DA",
+        "water": "F50F998C"
+      }
+    },
+    "emergence1": {
+      "event": {
+        "version": "CITY-02A/terrain-genesis/v1",
+        "kind": "emerge",
+        "ordinal": 1,
+        "seedId": "seed-1",
+        "centre": {
+          "x": -2048,
+          "z": 0
+        },
+        "radiusM": 880,
+        "reason": "germination of the Manhattan seed",
+        "id": "aeeda753"
+      },
+      "reachM": 1011.9999999999999,
+      "footprint": [
+        {
+          "gx": -3,
+          "gy": -1,
+          "clearanceM": 724
+        },
+        {
+          "gx": -3,
+          "gy": 0,
+          "clearanceM": 512
+        },
+        {
+          "gx": -3,
+          "gy": 1,
+          "clearanceM": 724
+        },
+        {
+          "gx": -2,
+          "gy": -1,
+          "clearanceM": 512
+        },
+        {
+          "gx": -2,
+          "gy": 0,
+          "clearanceM": 0
+        },
+        {
+          "gx": -2,
+          "gy": 1,
+          "clearanceM": 512
+        },
+        {
+          "gx": -1,
+          "gy": -1,
+          "clearanceM": 724
+        },
+        {
+          "gx": -1,
+          "gy": 0,
+          "clearanceM": 512
+        },
+        {
+          "gx": -1,
+          "gy": 1,
+          "clearanceM": 724
+        }
+      ],
+      "landKm2": 1.715,
+      "cells": {
+        "c_-3_0": {
+          "inFootprint": true,
+          "landBefore": 0,
+          "landAfter": 0.126,
+          "heightBefore": "1541C88C",
+          "heightAfter": "1CE4BA89"
+        },
+        "c_-2_0": {
+          "inFootprint": true,
+          "landBefore": 0,
+          "landAfter": 0.998,
+          "heightBefore": "857774DA",
+          "heightAfter": "E3805A59"
+        },
+        "c_-1_0": {
+          "inFootprint": true,
+          "landBefore": 0,
+          "landAfter": 0.228,
+          "heightBefore": "337DA4EC",
+          "heightAfter": "EAB3D662"
+        },
+        "c_-2_2": {
+          "inFootprint": false,
+          "landBefore": 0,
+          "landAfter": 0,
+          "heightBefore": "681D689E",
+          "heightAfter": "681D689E"
+        },
+        "c_-4_0": {
+          "inFootprint": false,
+          "landBefore": 0,
+          "landAfter": 0,
+          "heightBefore": "118C4BEA",
+          "heightAfter": "118C4BEA"
+        },
+        "c_0_0": {
+          "inFootprint": false,
+          "landBefore": 0,
+          "landAfter": 0,
+          "heightBefore": "17DD2E0D",
+          "heightAfter": "17DD2E0D"
+        }
+      }
+    }
+  },
+  "sequence": [
+    {
+      "city": "manhattanGrid",
+      "chunkId": "c_-2_0",
+      "streets": 158,
+      "canals": 0,
+      "blocks": 86,
+      "parcels": 1838,
+      "buildings": 1836,
+      "signatures": {
+        "height": "E3805A59",
+        "water": "81623B7F",
+        "network": "759319FA",
+        "blocks": "609F5CAF",
+        "parcels": "CFF0A9BD",
+        "buildings": "7FFFE1EA"
+      },
+      "validity": {
+        "streets": 158,
+        "blocks": 86,
+        "parcels": 1838,
+        "buildings": 1836,
+        "invalid": 0,
+        "crossings": 0,
+        "noFrontage": 0,
+        "roadPointsInDeepWater": 0,
+        "chunkHeight": "E3805A59"
+      }
+    },
+    {
+      "city": "veniceWaterNetwork",
+      "chunkId": "c_2_0",
+      "streets": 37,
+      "canals": 1,
+      "blocks": 9,
+      "parcels": 828,
+      "buildings": 682,
+      "signatures": {
+        "height": "343F47E5",
+        "water": "42C32C4F",
+        "network": "4D1071E4",
+        "blocks": "ED2C5A99",
+        "parcels": "68F422B0",
+        "buildings": "95B89F45"
+      },
+      "validity": {
+        "streets": 37,
+        "blocks": 9,
+        "parcels": 828,
+        "buildings": 682,
+        "invalid": 0,
+        "crossings": 0,
+        "noFrontage": 0,
+        "roadPointsInDeepWater": 0,
+        "chunkHeight": "343F47E5"
+      }
+    },
+    {
+      "city": "Manhattan expansion",
+      "emergence": {
+        "event": {
+          "version": "CITY-02A/terrain-genesis/v1",
+          "kind": "emerge",
+          "ordinal": 3,
+          "seedId": null,
+          "centre": {
+            "x": -512,
+            "z": 0
+          },
+          "radiusM": 880,
+          "reason": "Manhattan frontier land beyond c_-2_0",
+          "id": "37c3cb7a"
+        },
+        "footprint": [
+          {
+            "gx": -1,
+            "gy": -1,
+            "clearanceM": 512
+          },
+          {
+            "gx": -1,
+            "gy": 0,
+            "clearanceM": 0
+          },
+          {
+            "gx": -1,
+            "gy": 1,
+            "clearanceM": 512
+          },
+          {
+            "gx": 0,
+            "gy": -1,
+            "clearanceM": 512
+          },
+          {
+            "gx": 0,
+            "gy": 0,
+            "clearanceM": 0
+          },
+          {
+            "gx": 0,
+            "gy": 1,
+            "clearanceM": 512
+          }
+        ],
+        "landKm2": 1.827,
+        "landShare": {
+          "c_-1_-1": [
+            0,
+            0.091
+          ],
+          "c_-1_0": [
+            0.228,
+            0.892
+          ],
+          "c_-1_1": [
+            0.018,
+            0.143
+          ],
+          "c_0_-1": [
+            0,
+            0.076
+          ],
+          "c_0_0": [
+            0,
+            0.676
+          ],
+          "c_0_1": [
+            0,
+            0.11
+          ]
+        },
+        "committedChecked": [
+          {
+            "chunkId": "c_-2_0",
+            "before": "e86f5e8a",
+            "after": "e86f5e8a"
+          }
+        ],
+        "terrainKey": "07d4d05b"
+      },
+      "growth": {
+        "eventId": "d8821c77",
+        "chunkId": "c_-1_0",
+        "grownBy": "manhattanGrid",
+        "signatures": {
+          "height": "A96D1EC1",
+          "water": "475BE5C2",
+          "network": "5F5CAA95",
+          "blocks": "30A27755",
+          "parcels": "E5C23EF6",
+          "buildings": "3A7F6FBF",
+          "ramps": "8FCF9D8D"
+        }
+      },
+      "validity": {
+        "streets": 143,
+        "blocks": 79,
+        "parcels": 1657,
+        "buildings": 1525,
+        "invalid": 0,
+        "crossings": 0,
+        "noFrontage": 0,
+        "roadPointsInDeepWater": 0,
+        "chunkHeight": "A96D1EC1"
+      }
+    }
+  ],
+  "performance": {
+    "firstLandCommitMs": 10,
+    "foundManhattanMs": 8604,
+    "foundVeniceMs": 1781,
+    "expandMs": 4514,
+    "replayMs": 14538,
+    "undoMs": 10137,
+    "heapMB": 229,
+    "timings": [
+      {
+        "kind": "plant",
+        "ms": 0
+      },
+      {
+        "kind": "plant",
+        "ms": 0
+      },
+      {
+        "kind": "emerge",
+        "ms": 10
+      },
+      {
+        "kind": "found",
+        "ms": 8604,
+        "generateMs": 8439
+      },
+      {
+        "kind": "emerge",
+        "ms": 8
+      },
+      {
+        "kind": "found",
+        "ms": 1772,
+        "generateMs": 1590
+      },
+      {
+        "kind": "expand",
+        "ms": 4514,
+        "emergeMs": 45,
+        "growMs": 4466
+      }
+    ]
+  },
+  "regression": {
+    "playE": {
+      "initialHash": "aa1a5d19",
+      "ms": 7764
+    },
+    "city01": {
+      "resultHash": "6b657cc9",
+      "ms": 25064
+    }
+  },
+  "placement": {
+    "near": [
+      "Too close to the Manhattan seed: 2,048 m, 4,096 m required."
+    ],
+    "sameDNA": [
+      "Manhattan is already planted: the engine keys a city by its DNA, so one seed per DNA."
+    ],
+    "unsupported": [
+      "chicagoGrid is not an available Urban DNA (available: Manhattan, Venice)."
+    ],
+    "outside": [
+      "Outside the ocean study extent: a seed needs one cell of open ocean on every side."
+    ],
+    "diagonal": [
+      "Too close to the Manhattan seed: 3,818 m, 4,096 m required."
+    ]
+  },
+  "tiles": {
+    "urban": 46,
+    "frontier": 23,
+    "encounter": 0
+  },
+  "history": {
+    "version": "CITY-02A/ocean-world/v1",
+    "config": {
+      "version": "CITY-02A/ocean-world/v1",
+      "genesis": "CITY-02A/terrain-genesis/v1",
+      "worldSeed": 6202,
+      "minSeparationM": 4096,
+      "extent": {
+        "gx0": -6,
+        "gx1": 6,
+        "gy0": -6,
+        "gy1": 6
+      },
+      "tileM": 256,
+      "policies": {
+        "network": "g01b",
+        "geometry": "g02b",
+        "transition": "PLAY-01E/negotiation-v2",
+        "terrain": "ocean + emergence events"
+      },
+      "configId": "9ee94a29"
+    },
+    "history": [
+      {
+        "index": 1,
+        "kind": "plant",
+        "dna": "manhattanGrid",
+        "x": -2048,
+        "z": 0,
+        "parentHash": "35d9a123",
+        "resultHash": "58398f8b",
+        "id": "edc39a4c"
+      },
+      {
+        "index": 2,
+        "kind": "plant",
+        "dna": "veniceWaterNetwork",
+        "x": 2150,
+        "z": 0,
+        "parentHash": "58398f8b",
+        "resultHash": "580f52ba",
+        "id": "34cefb2e"
+      },
+      {
+        "index": 3,
+        "kind": "emerge",
+        "seedId": "seed-1",
+        "parentHash": "580f52ba",
+        "resultHash": "f6d83826",
+        "id": "1a9d935c"
+      },
+      {
+        "index": 4,
+        "kind": "found",
+        "seedId": "seed-1",
+        "parentHash": "f6d83826",
+        "resultHash": "1769e024",
+        "id": "75f40661"
+      },
+      {
+        "index": 5,
+        "kind": "emerge",
+        "seedId": "seed-2",
+        "parentHash": "1769e024",
+        "resultHash": "a60b6de6",
+        "id": "6cd0b0f3"
+      },
+      {
+        "index": 6,
+        "kind": "found",
+        "seedId": "seed-2",
+        "parentHash": "a60b6de6",
+        "resultHash": "c88a4022",
+        "id": "8fa397bb"
+      },
+      {
+        "index": 7,
+        "kind": "expand",
+        "city": "manhattanGrid",
+        "parentHash": "c88a4022",
+        "resultHash": "d584373f",
+        "id": "92d691c7"
+      }
+    ],
+    "resultHash": "d584373f",
+    "emergence": [
+      {
+        "version": "CITY-02A/terrain-genesis/v1",
+        "kind": "emerge",
+        "ordinal": 1,
+        "seedId": "seed-1",
+        "centre": {
+          "x": -2048,
+          "z": 0
+        },
+        "radiusM": 880,
+        "reason": "germination of the Manhattan seed",
+        "id": "aeeda753"
+      },
+      {
+        "version": "CITY-02A/terrain-genesis/v1",
+        "kind": "emerge",
+        "ordinal": 2,
+        "seedId": "seed-2",
+        "centre": {
+          "x": 2150,
+          "z": 0
+        },
+        "radiusM": 880,
+        "reason": "germination of the Venice seed",
+        "id": "988a2e94"
+      },
+      {
+        "version": "CITY-02A/terrain-genesis/v1",
+        "kind": "emerge",
+        "ordinal": 3,
+        "seedId": null,
+        "centre": {
+          "x": -512,
+          "z": 0
+        },
+        "radiusM": 880,
+        "reason": "Manhattan frontier land beyond c_-2_0",
+        "id": "37c3cb7a"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "kind": "plant",
+      "accepted": true,
+      "reason": null,
+      "hash": "58398f8b",
+      "ms": 0
+    },
+    {
+      "kind": "plant",
+      "accepted": true,
+      "reason": null,
+      "hash": "580f52ba",
+      "ms": 0
+    },
+    {
+      "kind": "emerge",
+      "accepted": true,
+      "reason": null,
+      "hash": "f6d83826",
+      "ms": 10
+    },
+    {
+      "kind": "found",
+      "accepted": true,
+      "reason": null,
+      "hash": "1769e024",
+      "ms": 8604
+    },
+    {
+      "kind": "emerge",
+      "accepted": true,
+      "reason": null,
+      "hash": "a60b6de6",
+      "ms": 8
+    },
+    {
+      "kind": "found",
+      "accepted": true,
+      "reason": null,
+      "hash": "c88a4022",
+      "ms": 1772
+    },
+    {
+      "kind": "expand",
+      "accepted": true,
+      "reason": null,
+      "hash": "d584373f",
+      "ms": 4514
+    }
+  ]
+}

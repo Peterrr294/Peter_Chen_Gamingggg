@@ -1,0 +1,30 @@
+{
+  "task": "CITY-02A production verification",
+  "testedAt": "2026-11-22T06:53:27.526Z",
+  "checks": [
+    {
+      "id": "built-placement",
+      "text": "the built page plants on the ocean and rejects a too-close seed with a reason",
+      "pass": true,
+      "detail": [
+        "Too close to the Manhattan seed: 2,048 m, 4,096 m required."
+      ]
+    },
+    {
+      "id": "built-world",
+      "text": "the built page raises land, founds both cities, expands, and reaches the Node hash",
+      "pass": true,
+      "detail": {
+        "hash": "d584373f",
+        "node": "d584373f"
+      }
+    },
+    {
+      "id": "built-errors",
+      "text": "no page errors in the built page",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "errors": []
+}

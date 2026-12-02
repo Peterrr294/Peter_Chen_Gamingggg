@@ -1,0 +1,735 @@
+{
+  "task": "CITY-03B frontier audit on the CITY-03B (repaired) world",
+  "events": [
+    [
+      "plant",
+      "manhattanGrid",
+      true,
+      "333cbc33"
+    ],
+    [
+      "plant",
+      "veniceWaterNetwork",
+      true,
+      "b7ec904e"
+    ],
+    [
+      "found",
+      "origin-1",
+      true,
+      "a119ee73"
+    ],
+    [
+      "found",
+      "origin-2",
+      true,
+      "624eb3f6"
+    ],
+    [
+      "grow",
+      "manhattanGrid",
+      -4,
+      2,
+      true,
+      "49f7d653",
+      null,
+      null
+    ],
+    [
+      "grow",
+      "veniceWaterNetwork",
+      -2,
+      0,
+      true,
+      "894d2883",
+      null,
+      null
+    ],
+    [
+      "grow",
+      "manhattanGrid",
+      -3,
+      2,
+      true,
+      "f0c35654",
+      null,
+      null
+    ],
+    [
+      "grow",
+      "veniceWaterNetwork",
+      -2,
+      1,
+      true,
+      "85683507",
+      null,
+      null
+    ],
+    [
+      "grow",
+      "manhattanGrid",
+      -2,
+      2,
+      true,
+      "bdfbc1f1",
+      null,
+      null
+    ]
+  ],
+  "chunks": [
+    {
+      "chunk": [
+        -5,
+        0
+      ],
+      "touches": [],
+      "terrain": "latent (continuous origin-first terrain, not committed)",
+      "probe": {
+        "water": 0.193,
+        "buildable": 0.63,
+        "meanSlopeDeg": 6.59,
+        "landform": "mountain"
+      },
+      "perCity": {
+        "M": {
+          "state": "not adjacent to this city (not a frontier chunk)",
+          "roadPortsFacing": 0
+        },
+        "V": {
+          "state": "not adjacent to this city (not a frontier chunk)",
+          "roadPortsFacing": 0
+        }
+      }
+    },
+    {
+      "chunk": [
+        -4,
+        0
+      ],
+      "touches": [],
+      "terrain": "latent (continuous origin-first terrain, not committed)",
+      "probe": {
+        "water": 0.02,
+        "buildable": 0.869,
+        "meanSlopeDeg": 5.32,
+        "landform": "plain"
+      },
+      "perCity": {
+        "M": {
+          "state": "not adjacent to this city (not a frontier chunk)",
+          "roadPortsFacing": 0
+        },
+        "V": {
+          "state": "not adjacent to this city (not a frontier chunk)",
+          "roadPortsFacing": 0
+        }
+      }
+    },
+    {
+      "chunk": [
+        -3,
+        0
+      ],
+      "touches": [
+        "V"
+      ],
+      "terrain": "latent (continuous origin-first terrain, not committed)",
+      "probe": {
+        "water": 0.008,
+        "buildable": 0.991,
+        "meanSlopeDeg": 3.23,
+        "landform": "plain"
+      },
+      "perCity": {
+        "M": {
+          "state": "not adjacent to this city (not a frontier chunk)",
+          "roadPortsFacing": 0
+        },
+        "V": {
+          "state": "TERRAIN_GENESIS_ELIGIBLE",
+          "reason": "before generation: terrain: water required, water share 0.008; Venice terrain genesis can create its land first",
+          "roadPortsFacing": 4,
+          "preferred": false,
+          "attempt": {
+            "accepted": true,
+            "outcome": "terrain only",
+            "reason": "Candidate refused by the growth validator: The 1 street(s) that lead here belong to land your city cannot reach: water already separates them from your city in c_-2_0.",
+            "hash": "e49ec5f4",
+            "ms": 4929,
+            "replayMs": 37328,
+            "stageFailed": null,
+            "generationRan": true,
+            "policy": null,
+            "rejectedAfterGeneration": false
+          }
+        }
+      }
+    },
+    {
+      "chunk": [
+        -5,
+        1
+      ],
+      "touches": [
+        "M"
+      ],
+      "terrain": "latent (continuous origin-first terrain, not committed)",
+      "probe": {
+        "water": 0.054,
+        "buildable": 0.933,
+        "meanSlopeDeg": 3.63,
+        "landform": "plain"
+      },
+      "perCity": {
+        "M": {
+          "state": "URBAN_GROWTH_ELIGIBLE",
+          "reason": null,
+          "roadPortsFacing": 13,
+          "preferred": false,
+          "attempt": {
+            "accepted": true,
+            "outcome": "urban",
+            "reason": null,
+            "hash": "5f907ee8",
+            "ms": 7111,
+            "replayMs": 37485,
+            "stageFailed": null,
+            "generationRan": true,
+            "policy": "single",
+            "rejectedAfterGeneration": false
+          }
+        },
+        "V": {
+          "state": "not adjacent to this city (not a frontier chunk)",
+          "roadPortsFacing": 0
+        }
+      }
+    },
+    {
+      "chunk": [
+        -4,
+        1
+      ],
+      "touches": [
+        "M"
+      ],
+      "terrain": "latent (continuous origin-first terrain, not committed)",
+      "probe": {
+        "water": 0.031,
+        "buildable": 0.957,
+        "meanSlopeDeg": 3.28,
+        "landform": "plain"
+      },
+      "perCity": {
+        "M": {
+          "state": "URBAN_GROWTH_ELIGIBLE",
+          "reason": null,
+          "roadPortsFacing": 13,
+          "preferred": false,
+          "attempt": {
+            "accepted": true,
+            "outcome": "urban",
+            "reason": null,
+            "hash": "71430bd1",
+            "ms": 7132,
+            "replayMs": 40313,
+            "stageFailed": null,
+            "generationRan": true,
+            "policy": "hybrid",
+            "rejectedAfterGeneration": false
+          }
+        },
+        "V": {
+          "state": "not adjacent to this city (not a frontier chunk)",
+          "roadPortsFacing": 0
+        }
+      }
+    },
+    {
+      "chunk": [
+        -3,
+        1
+      ],
+      "touches": [
+        "V",
+        "M"
+      ],
+      "terrain": "latent (continuous origin-first terrain, not committed)",
+      "probe": {
+        "water": 0.03,
+        "buildable": 0.97,
+        "meanSlopeDeg": 2.57,
+        "landform": "plain"
+      },
+      "perCity": {
+        "M": {
+          "state": "URBAN_GROWTH_ELIGIBLE",
+          "reason": null,
+          "roadPortsFacing": 13,
+          "preferred": false,
+          "attempt": {
+            "accepted": true,
+            "outcome": "urban",
+            "reason": null,
+            "hash": "9066b495",
+            "ms": 7080,
+            "replayMs": 39809,
+            "stageFailed": null,
+            "generationRan": true,
+            "policy": "hybrid",
+            "rejectedAfterGeneration": false
+          }
+        },
+        "V": {
+          "state": "URBAN_GROWTH_ELIGIBLE",
+          "reason": null,
+          "roadPortsFacing": 3,
+          "preferred": true,
+          "attempt": {
+            "accepted": false,
+            "outcome": "refused",
+            "reason": "Candidate refused by the growth validator: The 3 street(s) that lead here belong to land your city cannot reach: water already separates them from your city in c_-2_1.",
+            "hash": "bdfbc1f1",
+            "ms": 3941,
+            "replayMs": 37599,
+            "stageFailed": null,
+            "generationRan": true,
+            "policy": null,
+            "rejectedAfterGeneration": true
+          }
+        }
+      }
+    },
+    {
+      "chunk": [
+        -1,
+        1
+      ],
+      "touches": [
+        "V"
+      ],
+      "terrain": "latent (continuous origin-first terrain, not committed)",
+      "probe": {
+        "water": 0.058,
+        "buildable": 0.942,
+        "meanSlopeDeg": 2.52,
+        "landform": "riverValley"
+      },
+      "perCity": {
+        "M": {
+          "state": "not adjacent to this city (not a frontier chunk)",
+          "roadPortsFacing": 0
+        },
+        "V": {
+          "state": "URBAN_GROWTH_ELIGIBLE",
+          "reason": null,
+          "roadPortsFacing": 9,
+          "preferred": false,
+          "attempt": {
+            "accepted": true,
+            "outcome": "urban",
+            "reason": null,
+            "hash": "f9d706e1",
+            "ms": 2626,
+            "replayMs": 37404,
+            "stageFailed": null,
+            "generationRan": true,
+            "policy": "single",
+            "rejectedAfterGeneration": false
+          }
+        }
+      }
+    },
+    {
+      "chunk": [
+        -1,
+        2
+      ],
+      "touches": [
+        "M"
+      ],
+      "terrain": "latent (continuous origin-first terrain, not committed)",
+      "probe": {
+        "water": 0,
+        "buildable": 1,
+        "meanSlopeDeg": 3.17,
+        "landform": "plain"
+      },
+      "perCity": {
+        "M": {
+          "state": "URBAN_GROWTH_ELIGIBLE",
+          "reason": null,
+          "roadPortsFacing": 5,
+          "preferred": true,
+          "attempt": {
+            "accepted": false,
+            "outcome": "refused",
+            "reason": "Candidate refused by the growth validator: No street of the new land joins your city: no parent road joined a child road (0 usable entries unmatched).",
+            "hash": "bdfbc1f1",
+            "ms": 7263,
+            "replayMs": 39068,
+            "stageFailed": null,
+            "generationRan": true,
+            "policy": null,
+            "rejectedAfterGeneration": true
+          }
+        },
+        "V": {
+          "state": "not adjacent to this city (not a frontier chunk)",
+          "roadPortsFacing": 0
+        }
+      }
+    }
+  ],
+  "candidates": {
+    "manhattanGrid": {
+      "frontier": [
+        {
+          "gx": -5,
+          "gy": 1,
+          "state": "URBAN_GROWTH_ELIGIBLE",
+          "reason": null
+        },
+        {
+          "gx": -4,
+          "gy": 1,
+          "state": "URBAN_GROWTH_ELIGIBLE",
+          "reason": null
+        },
+        {
+          "gx": -3,
+          "gy": 1,
+          "state": "URBAN_GROWTH_ELIGIBLE",
+          "reason": null
+        },
+        {
+          "gx": -2,
+          "gy": 1,
+          "state": "BLOCKED_WITH_REASON",
+          "reason": "occupied by Venice"
+        },
+        {
+          "gx": -6,
+          "gy": 2,
+          "state": "URBAN_GROWTH_ELIGIBLE",
+          "reason": null
+        },
+        {
+          "gx": -1,
+          "gy": 2,
+          "state": "URBAN_GROWTH_ELIGIBLE",
+          "reason": null
+        },
+        {
+          "gx": -5,
+          "gy": 3,
+          "state": "URBAN_GROWTH_ELIGIBLE",
+          "reason": null
+        },
+        {
+          "gx": -4,
+          "gy": 3,
+          "state": "URBAN_GROWTH_ELIGIBLE",
+          "reason": null
+        },
+        {
+          "gx": -3,
+          "gy": 3,
+          "state": "URBAN_GROWTH_ELIGIBLE",
+          "reason": null
+        },
+        {
+          "gx": -2,
+          "gy": 3,
+          "state": "URBAN_GROWTH_ELIGIBLE",
+          "reason": null
+        }
+      ],
+      "corridor": {
+        "version": "CITY-03B/encounter-corridor/v1",
+        "status": "already adjacent",
+        "route": [],
+        "target": "veniceWaterNetwork"
+      },
+      "preferredLabel": "preferred · cities already adjacent (no encounter target)",
+      "eligible": [
+        {
+          "gx": -1,
+          "gy": 2,
+          "state": "URBAN_GROWTH_ELIGIBLE",
+          "preferred": true,
+          "progressM": 0,
+          "why": "preferred · cities already adjacent (no encounter target)",
+          "target": null
+        },
+        {
+          "gx": -4,
+          "gy": 3,
+          "state": "URBAN_GROWTH_ELIGIBLE",
+          "preferred": false,
+          "progressM": 0,
+          "why": "Rank 2: URBAN_GROWTH_ELIGIBLE",
+          "target": null
+        },
+        {
+          "gx": -3,
+          "gy": 1,
+          "state": "URBAN_GROWTH_ELIGIBLE",
+          "preferred": false,
+          "progressM": 0,
+          "why": "Rank 3: URBAN_GROWTH_ELIGIBLE",
+          "target": null
+        },
+        {
+          "gx": -4,
+          "gy": 1,
+          "state": "URBAN_GROWTH_ELIGIBLE",
+          "preferred": false,
+          "progressM": 0,
+          "why": "Rank 4: URBAN_GROWTH_ELIGIBLE",
+          "target": null
+        },
+        {
+          "gx": -6,
+          "gy": 2,
+          "state": "URBAN_GROWTH_ELIGIBLE",
+          "preferred": false,
+          "why": "Rank 5: URBAN_GROWTH_ELIGIBLE",
+          "target": null
+        },
+        {
+          "gx": -5,
+          "gy": 1,
+          "state": "URBAN_GROWTH_ELIGIBLE",
+          "preferred": false,
+          "why": "Rank 6: URBAN_GROWTH_ELIGIBLE",
+          "target": null
+        },
+        {
+          "gx": -5,
+          "gy": 3,
+          "state": "URBAN_GROWTH_ELIGIBLE",
+          "preferred": false,
+          "why": "Rank 7: URBAN_GROWTH_ELIGIBLE",
+          "target": null
+        },
+        {
+          "gx": -3,
+          "gy": 3,
+          "state": "URBAN_GROWTH_ELIGIBLE",
+          "preferred": false,
+          "why": "Rank 8: URBAN_GROWTH_ELIGIBLE",
+          "target": null
+        },
+        {
+          "gx": -2,
+          "gy": 3,
+          "state": "URBAN_GROWTH_ELIGIBLE",
+          "preferred": false,
+          "why": "Rank 9: URBAN_GROWTH_ELIGIBLE",
+          "target": null
+        }
+      ],
+      "blocked": [
+        {
+          "gx": -2,
+          "gy": 1,
+          "status": "rejected",
+          "reason": "occupied by Venice"
+        }
+      ],
+      "target": null
+    },
+    "veniceWaterNetwork": {
+      "frontier": [
+        {
+          "gx": -2,
+          "gy": -1,
+          "state": "URBAN_GROWTH_ELIGIBLE",
+          "reason": null
+        },
+        {
+          "gx": -1,
+          "gy": -1,
+          "state": "TERRAIN_GENESIS_ELIGIBLE",
+          "reason": "before generation: terrain: slope barrier: mean land slope 12.18° > 12°; Venice terrain genesis can create its land first"
+        },
+        {
+          "gx": -3,
+          "gy": 0,
+          "state": "TERRAIN_GENESIS_ELIGIBLE",
+          "reason": "before generation: terrain: water required, water share 0.008; Venice terrain genesis can create its land first"
+        },
+        {
+          "gx": 0,
+          "gy": 0,
+          "state": "URBAN_GROWTH_ELIGIBLE",
+          "reason": null
+        },
+        {
+          "gx": -3,
+          "gy": 1,
+          "state": "URBAN_GROWTH_ELIGIBLE",
+          "reason": null
+        },
+        {
+          "gx": -1,
+          "gy": 1,
+          "state": "URBAN_GROWTH_ELIGIBLE",
+          "reason": null
+        },
+        {
+          "gx": -2,
+          "gy": 2,
+          "state": "BLOCKED_WITH_REASON",
+          "reason": "occupied by Manhattan"
+        }
+      ],
+      "corridor": {
+        "version": "CITY-03B/encounter-corridor/v1",
+        "status": "already adjacent",
+        "route": [],
+        "target": "manhattanGrid"
+      },
+      "preferredLabel": "preferred · cities already adjacent (no encounter target)",
+      "eligible": [
+        {
+          "gx": -3,
+          "gy": 1,
+          "state": "URBAN_GROWTH_ELIGIBLE",
+          "preferred": true,
+          "progressM": 0,
+          "why": "preferred · cities already adjacent (no encounter target)",
+          "target": null
+        },
+        {
+          "gx": -1,
+          "gy": 1,
+          "state": "URBAN_GROWTH_ELIGIBLE",
+          "preferred": false,
+          "progressM": 0,
+          "why": "Rank 2: URBAN_GROWTH_ELIGIBLE",
+          "target": null
+        },
+        {
+          "gx": 0,
+          "gy": 0,
+          "state": "URBAN_GROWTH_ELIGIBLE",
+          "preferred": false,
+          "progressM": 0,
+          "why": "Rank 3: URBAN_GROWTH_ELIGIBLE",
+          "target": null
+        },
+        {
+          "gx": -2,
+          "gy": -1,
+          "state": "URBAN_GROWTH_ELIGIBLE",
+          "preferred": false,
+          "progressM": 0,
+          "why": "Rank 4: URBAN_GROWTH_ELIGIBLE",
+          "target": null
+        },
+        {
+          "gx": -3,
+          "gy": 0,
+          "state": "TERRAIN_GENESIS_ELIGIBLE",
+          "preferred": false,
+          "why": "Rank 5: TERRAIN_GENESIS_ELIGIBLE",
+          "target": null
+        },
+        {
+          "gx": -1,
+          "gy": -1,
+          "state": "TERRAIN_GENESIS_ELIGIBLE",
+          "preferred": false,
+          "why": "Rank 6: TERRAIN_GENESIS_ELIGIBLE",
+          "target": null
+        }
+      ],
+      "blocked": [
+        {
+          "gx": -2,
+          "gy": 2,
+          "status": "rejected",
+          "reason": "occupied by Manhattan"
+        }
+      ],
+      "target": null
+    }
+  },
+  "hash": "bdfbc1f1",
+  "history": [
+    [
+      1,
+      "plant",
+      "manhattanGrid",
+      -5,
+      2,
+      "333cbc33"
+    ],
+    [
+      2,
+      "plant",
+      "veniceWaterNetwork",
+      -1,
+      0,
+      "b7ec904e"
+    ],
+    [
+      3,
+      "found",
+      "origin-1",
+      "",
+      "",
+      "a119ee73"
+    ],
+    [
+      4,
+      "found",
+      "origin-2",
+      "",
+      "",
+      "624eb3f6"
+    ],
+    [
+      5,
+      "grow",
+      "manhattanGrid",
+      -4,
+      2,
+      "49f7d653"
+    ],
+    [
+      6,
+      "grow",
+      "veniceWaterNetwork",
+      -2,
+      0,
+      "894d2883"
+    ],
+    [
+      7,
+      "grow",
+      "manhattanGrid",
+      -3,
+      2,
+      "f0c35654"
+    ],
+    [
+      8,
+      "grow",
+      "veniceWaterNetwork",
+      -2,
+      1,
+      "85683507"
+    ],
+    [
+      9,
+      "grow",
+      "manhattanGrid",
+      -2,
+      2,
+      "bdfbc1f1"
+    ]
+  ]
+}

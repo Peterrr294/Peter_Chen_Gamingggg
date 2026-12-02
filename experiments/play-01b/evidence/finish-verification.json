@@ -1,0 +1,28 @@
+{
+  "testedAt": "2026-11-20T04:51:16.121Z",
+  "checks": [
+    {
+      "name": "recorded frames decode and real timed playback advances",
+      "pass": true,
+      "detail": "42 ms"
+    },
+    {
+      "name": "before screenshot uses exact after camera and viewport",
+      "pass": true
+    },
+    {
+      "name": "same real Touch with animation on/off gives exact geometry hash",
+      "pass": true,
+      "detail": [
+        "bd1af7ab",
+        "bd1af7ab"
+      ]
+    },
+    {
+      "name": "no runtime errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "errors": []
+}

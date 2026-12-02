@@ -1,0 +1,4258 @@
+{
+  "task": "P00b-02b road intersection and loop closure",
+  "testedAt": "2026-11-08T03:54:44.287Z",
+  "node": "v24.20.0",
+  "rules": {
+    "edgeSnapFactor": 0.3,
+    "minArmFactor": 0.25,
+    "minJunctionSpacingFactor": 0.25,
+    "junctionHeightTolM": 0.05,
+    "overlapDeg": 5,
+    "overlapDistM": 1,
+    "minCrossingDeg": 40
+  },
+  "checks": [
+    {
+      "name": "A T-junction: road split A → J → B, J degree 3, three arms connected, road geometry and length unchanged",
+      "pass": true,
+      "detail": "e0 → e0 + e3 at 120 m; J 4 height 17.302 m = road height (Δ 0 m); lengths 120 + 120 = 240 m"
+    },
+    {
+      "name": "B cross junction: four arms at J, no duplicate edge, grades within the limit",
+      "pass": true,
+      "detail": "J degree 4; 6 edges; max grade 0.067"
+    },
+    {
+      "name": "C loop closure (endpoint → road interior): cycle rank +1, graph connected, real junction",
+      "pass": true,
+      "detail": "rank 0 → 1; cycle nodes 3-2-0-4 edges e2 e1 e0 e4"
+    },
+    {
+      "name": "D different elevation: no junction, no connection, reason grade-separated",
+      "pass": true,
+      "detail": "junctionT: grade-separated: the road e0 is 10 m from the candidate's ground at the crossing (> 0.05 m); requires infrastructure | junctionX: grade-separated: the road e0 is 10 m from the candidate's ground at the crossing (> 0.05 m); requires infrastructure"
+    },
+    {
+      "name": "E shortPiece: refused safely with its own reason, graph unchanged",
+      "pass": true,
+      "detail": "junctionT: invalid: new road piece 15 m < 30 m | junctionX: invalid: new road piece 15 m < 30 m"
+    },
+    {
+      "name": "E duplicate: refused safely with its own reason, graph unchanged",
+      "pass": true,
+      "detail": "overlap: overlap: lies on road e0 for 60 m"
+    },
+    {
+      "name": "E nearTangent: refused safely with its own reason, graph unchanged",
+      "pass": true,
+      "detail": "junctionT: invalid: near-tangent, 20° to road e0 < 40° | junctionX: invalid: near-tangent, 20° to road e0 < 40°"
+    },
+    {
+      "name": "E nearJunction: refused safely with its own reason, graph unchanged",
+      "pass": true,
+      "detail": "junctionT: invalid: near existing junction n4 (25 m < 30 m) | junctionX: invalid: near existing junction n4 (25 m < 30 m)"
+    },
+    {
+      "name": "E degenerateSplit: refused safely with its own reason, graph unchanged",
+      "pass": true,
+      "detail": "junctionT: invalid: degenerate split, arm 10 m of road e0 < 30 m (too near its node) | junctionX: invalid: degenerate split, arm 10 m of road e0 < 30 m (too near its node)"
+    },
+    {
+      "name": "rollback: a junction transaction that fails after apply leaves the graph, the existing road and the storage exactly as before",
+      "pass": true,
+      "detail": "test: injected failure after apply"
+    },
+    {
+      "name": "6201: after — root-reachable 1, no graph problem, faces = cycle rank, grade ≤ 8 % at 0.5 m, deterministic",
+      "pass": true,
+      "detail": "crossings without a junction 0; rank 7, faces 7, max grade 0.076, splits 1"
+    },
+    {
+      "name": "6201: replay shows the split road before and after its junction step",
+      "pass": true,
+      "detail": "step 17: e16 ends at node 17 before, at J 18 after"
+    },
+    {
+      "name": "6202: after — root-reachable 1, no graph problem, faces = cycle rank, grade ≤ 8 % at 0.5 m, deterministic",
+      "pass": true,
+      "detail": "crossings without a junction 0; rank 6, faces 6, max grade 0.079, splits 2"
+    },
+    {
+      "name": "6202: replay shows the split road before and after its junction step",
+      "pass": true,
+      "detail": "step 10: e9 ends at node 10 before, at J 11 after"
+    },
+    {
+      "name": "6203: after — root-reachable 1, no graph problem, faces = cycle rank, grade ≤ 8 % at 0.5 m, deterministic",
+      "pass": true,
+      "detail": "crossings without a junction 0; rank 6, faces 6, max grade 0.075, splits 1"
+    },
+    {
+      "name": "6203: replay shows the split road before and after its junction step",
+      "pass": true,
+      "detail": "step 15: e14 ends at node 5 before, at J 15 after"
+    },
+    {
+      "name": "27-run matrix with junctions: every run sound (root 1, 0 graph problems, 0 crossings without a junction, 0 grade violations)",
+      "pass": true,
+      "detail": "splits 35 in 27 runs; cycle rank 153 → 185; crossing refusals before 215"
+    }
+  ],
+  "fixtures": {
+    "tJunction": {
+      "note": "A: tip 60 m south of the road, heading north: stops on the road (T junction)",
+      "before": {
+        "rank": 0,
+        "edges": 3
+      },
+      "after": {
+        "rank": 1,
+        "edges": 5,
+        "nodes": 5
+      },
+      "pick": {
+        "junction": {
+          "mode": "T",
+          "edgeId": 0,
+          "point": {
+            "x": 4120,
+            "z": -6000
+          },
+          "sOnEdgeM": 120,
+          "splitArmsM": [
+            120,
+            120
+          ],
+          "existingHeightM": 17.302,
+          "candidateGroundM": 17.302,
+          "heightDifferenceM": 0,
+          "crossingAngleDeg": 90,
+          "firstPieceM": 60,
+          "firstPieceExactM": 60
+        },
+        "candidateId": "cand:1:front:3:test:0:T",
+        "sourceFrontId": "front:3:test",
+        "kind": "junctionT",
+        "proposedDirection": 90,
+        "proposedLength": 60,
+        "proposedPolyline": [
+          {
+            "x": 4120,
+            "z": -6060
+          },
+          {
+            "x": 4120,
+            "z": -6000
+          }
+        ],
+        "joinNodeId": null,
+        "maxGrade": 0.059,
+        "meanGrade": 0.033,
+        "elevationChangeM": 1.9,
+        "status": "feasible",
+        "reason": null,
+        "score": 1.012,
+        "terms": {
+          "persistence": 1,
+          "terrainCost": 0.61,
+          "kind": 0.6,
+          "join": 0.12,
+          "variation": -0.042
+        },
+        "profile": [
+          [
+            0,
+            19.229784211123558
+          ],
+          [
+            2,
+            19.132257130378573
+          ],
+          [
+            4,
+            19.02876469874
+          ],
+          [
+            6,
+            18.919430367619114
+          ],
+          [
+            8,
+            18.80511155238844
+          ],
+          [
+            10,
+            18.687842862327546
+          ],
+          [
+            12,
+            18.569979698635574
+          ],
+          [
+            14,
+            18.453590396358187
+          ],
+          [
+            16,
+            18.340407663717563
+          ],
+          [
+            18,
+            18.231801861999887
+          ],
+          [
+            20,
+            18.12878037188336
+          ],
+          [
+            22,
+            18.031993653018077
+          ],
+          [
+            24,
+            17.941755973454548
+          ],
+          [
+            26,
+            17.858087433922417
+          ],
+          [
+            28,
+            17.78077962918453
+          ],
+          [
+            30,
+            17.709482265373186
+          ],
+          [
+            32,
+            17.643800887626153
+          ],
+          [
+            34,
+            17.58338979954845
+          ],
+          [
+            36,
+            17.528024701179312
+          ],
+          [
+            38,
+            17.47762281349925
+          ],
+          [
+            40,
+            17.43217841646459
+          ],
+          [
+            42,
+            17.391706114618245
+          ],
+          [
+            44,
+            17.356363614610178
+          ],
+          [
+            46,
+            17.32652835849757
+          ],
+          [
+            48,
+            17.30276673790025
+          ],
+          [
+            50,
+            17.285713733544785
+          ],
+          [
+            52,
+            17.275857344522137
+          ],
+          [
+            54,
+            17.27319856784074
+          ],
+          [
+            56,
+            17.277159349587137
+          ],
+          [
+            58,
+            17.286913781229476
+          ],
+          [
+            60,
+            17.301818695378277
+          ]
+        ]
+      },
+      "candidates": [
+        {
+          "id": "cand:1:front:3:test:0:T",
+          "kind": "junctionT",
+          "status": "feasible",
+          "reason": null,
+          "junction": {
+            "mode": "T",
+            "edgeId": 0,
+            "point": {
+              "x": 4120,
+              "z": -6000
+            },
+            "sOnEdgeM": 120,
+            "splitArmsM": [
+              120,
+              120
+            ],
+            "existingHeightM": 17.302,
+            "candidateGroundM": 17.302,
+            "heightDifferenceM": 0,
+            "crossingAngleDeg": 90,
+            "firstPieceM": 60,
+            "firstPieceExactM": 60
+          }
+        },
+        {
+          "id": "cand:1:front:3:test:0:X",
+          "kind": "junctionX",
+          "status": "feasible",
+          "reason": null,
+          "junction": {
+            "mode": "X",
+            "edgeId": 0,
+            "point": {
+              "x": 4120,
+              "z": -6000
+            },
+            "sOnEdgeM": 120,
+            "splitArmsM": [
+              120,
+              120
+            ],
+            "existingHeightM": 17.302,
+            "candidateGroundM": 17.302,
+            "heightDifferenceM": 0,
+            "crossingAngleDeg": 90,
+            "firstPieceM": 60,
+            "firstPieceExactM": 60
+          }
+        }
+      ],
+      "split": {
+        "edgeId": 0,
+        "newEdgeId": 3,
+        "junctionNodeId": 4,
+        "atM": 120,
+        "junctionHeightM": 17.302,
+        "lengthBefore": 240,
+        "lengthsAfter": [
+          120,
+          120
+        ],
+        "existingPointsKept": true
+      },
+      "rolledBack": null,
+      "problems": []
+    },
+    "crossJunction": {
+      "note": "B: tip 70 m south of the road, heading north: goes through it (cross junction)",
+      "before": {
+        "rank": 0,
+        "edges": 3
+      },
+      "after": {
+        "rank": 1,
+        "edges": 6,
+        "nodes": 6
+      },
+      "pick": {
+        "junction": {
+          "mode": "X",
+          "edgeId": 0,
+          "point": {
+            "x": 4120,
+            "z": -6000
+          },
+          "sOnEdgeM": 120,
+          "splitArmsM": [
+            120,
+            120
+          ],
+          "existingHeightM": 17.302,
+          "candidateGroundM": 17.302,
+          "heightDifferenceM": 0,
+          "crossingAngleDeg": 90,
+          "firstPieceM": 70,
+          "firstPieceExactM": 70
+        },
+        "candidateId": "cand:1:front:3:test:0:X",
+        "sourceFrontId": "front:3:test",
+        "kind": "junctionX",
+        "proposedDirection": 90,
+        "proposedLength": 120,
+        "proposedPolyline": [
+          {
+            "x": 4120,
+            "z": -6070
+          },
+          {
+            "x": 4120,
+            "z": -6000
+          },
+          {
+            "x": 4120,
+            "z": -5950
+          }
+        ],
+        "joinNodeId": null,
+        "maxGrade": 0.059,
+        "meanGrade": 0.031,
+        "elevationChangeM": 2.7,
+        "status": "feasible",
+        "reason": null,
+        "score": 0.988,
+        "terms": {
+          "persistence": 1,
+          "terrainCost": 0.669,
+          "kind": 0.6,
+          "join": 0.12,
+          "variation": -0.031
+        },
+        "profile": [
+          [
+            0,
+            19.627151525633266
+          ],
+          [
+            2,
+            19.56066389270368
+          ],
+          [
+            4,
+            19.487173669182265
+          ],
+          [
+            6,
+            19.40730210214102
+          ],
+          [
+            8,
+            19.321451825678256
+          ],
+          [
+            10,
+            19.229784211123558
+          ],
+          [
+            12,
+            19.132257130378573
+          ],
+          [
+            14,
+            19.02876469874
+          ],
+          [
+            16,
+            18.919430367619114
+          ],
+          [
+            18,
+            18.80511155238844
+          ],
+          [
+            20,
+            18.687842862327546
+          ],
+          [
+            22,
+            18.569979698635574
+          ],
+          [
+            24,
+            18.453590396358187
+          ],
+          [
+            26,
+            18.340407663717563
+          ],
+          [
+            28,
+            18.231801861999887
+          ],
+          [
+            30,
+            18.12878037188336
+          ],
+          [
+            32,
+            18.031993653018077
+          ],
+          [
+            34,
+            17.941755973454548
+          ],
+          [
+            36,
+            17.858087433922417
+          ],
+          [
+            38,
+            17.78077962918453
+          ],
+          [
+            40,
+            17.709482265373186
+          ],
+          [
+            42,
+            17.643800887626153
+          ],
+          [
+            44,
+            17.58338979954845
+          ],
+          [
+            46,
+            17.528024701179312
+          ],
+          [
+            48,
+            17.47762281349925
+          ],
+          [
+            50,
+            17.43217841646459
+          ],
+          [
+            52,
+            17.391706114618245
+          ],
+          [
+            54,
+            17.356363614610178
+          ],
+          [
+            56,
+            17.32652835849757
+          ],
+          [
+            58,
+            17.30276673790025
+          ],
+          [
+            60,
+            17.285713733544785
+          ],
+          [
+            62,
+            17.275857344522137
+          ],
+          [
+            64,
+            17.27319856784074
+          ],
+          [
+            66,
+            17.277159349587137
+          ],
+          [
+            68,
+            17.286913781229476
+          ],
+          [
+            70,
+            17.301818695378277
+          ],
+          [
+            72,
+            17.322317234855397
+          ],
+          [
+            74,
+            17.349480157685193
+          ],
+          [
+            76,
+            17.38421254705461
+          ],
+          [
+            78,
+            17.426758662117354
+          ],
+          [
+            80,
+            17.47645594755061
+          ],
+          [
+            82,
+            17.531683927037978
+          ],
+          [
+            84,
+            17.589960027106038
+          ],
+          [
+            86,
+            17.648139948077848
+          ],
+          [
+            88,
+            17.702685059401453
+          ],
+          [
+            90,
+            17.749963441057492
+          ],
+          [
+            92,
+            17.78655461956865
+          ],
+          [
+            94,
+            17.8095307563345
+          ],
+          [
+            95,
+            17.81519151844055
+          ],
+          [
+            96,
+            17.81668903758862
+          ],
+          [
+            97,
+            17.813887502240668
+          ],
+          [
+            98,
+            17.80671128923014
+          ],
+          [
+            99,
+            17.79514432597389
+          ],
+          [
+            100,
+            17.77922755220639
+          ],
+          [
+            101,
+            17.759056803732566
+          ],
+          [
+            102,
+            17.73478120254386
+          ],
+          [
+            104,
+            17.67474847105432
+          ],
+          [
+            106,
+            17.6011674141448
+          ],
+          [
+            108,
+            17.5164743260981
+          ],
+          [
+            110,
+            17.42339294896838
+          ],
+          [
+            112,
+            17.3249462073971
+          ],
+          [
+            114,
+            17.22424740679829
+          ],
+          [
+            116,
+            17.12427266752064
+          ],
+          [
+            118,
+            17.027719885537486
+          ],
+          [
+            120,
+            16.936896217562214
+          ]
+        ]
+      },
+      "candidates": [
+        {
+          "id": "cand:1:front:3:test:0:T",
+          "kind": "junctionT",
+          "status": "feasible",
+          "reason": null,
+          "junction": {
+            "mode": "T",
+            "edgeId": 0,
+            "point": {
+              "x": 4120,
+              "z": -6000
+            },
+            "sOnEdgeM": 120,
+            "splitArmsM": [
+              120,
+              120
+            ],
+            "existingHeightM": 17.302,
+            "candidateGroundM": 17.302,
+            "heightDifferenceM": 0,
+            "crossingAngleDeg": 90,
+            "firstPieceM": 70,
+            "firstPieceExactM": 70
+          }
+        },
+        {
+          "id": "cand:1:front:3:test:0:X",
+          "kind": "junctionX",
+          "status": "feasible",
+          "reason": null,
+          "junction": {
+            "mode": "X",
+            "edgeId": 0,
+            "point": {
+              "x": 4120,
+              "z": -6000
+            },
+            "sOnEdgeM": 120,
+            "splitArmsM": [
+              120,
+              120
+            ],
+            "existingHeightM": 17.302,
+            "candidateGroundM": 17.302,
+            "heightDifferenceM": 0,
+            "crossingAngleDeg": 90,
+            "firstPieceM": 70,
+            "firstPieceExactM": 70
+          }
+        }
+      ],
+      "split": {
+        "edgeId": 0,
+        "newEdgeId": 3,
+        "junctionNodeId": 4,
+        "atM": 120,
+        "junctionHeightM": 17.302,
+        "lengthBefore": 240,
+        "lengthsAfter": [
+          120,
+          120
+        ],
+        "existingPointsKept": true
+      },
+      "rolledBack": null,
+      "problems": []
+    },
+    "loopClosure": {
+      "note": "C: tree; tip heading south ends 30 m short of the road: the end joins the road interior (endpoint → interior), closing one cycle",
+      "before": {
+        "rank": 0,
+        "edges": 3
+      },
+      "after": {
+        "rank": 1,
+        "edges": 5,
+        "nodes": 5
+      },
+      "pick": {
+        "junction": {
+          "mode": "T",
+          "edgeId": 0,
+          "point": {
+            "x": 4100,
+            "z": -6000
+          },
+          "sOnEdgeM": 100,
+          "splitArmsM": [
+            100,
+            140
+          ],
+          "existingHeightM": 17.044,
+          "candidateGroundM": 17.044,
+          "heightDifferenceM": 0,
+          "crossingAngleDeg": 90,
+          "firstPieceM": 150,
+          "firstPieceExactM": 150
+        },
+        "candidateId": "cand:1:front:3:test:0:T",
+        "sourceFrontId": "front:3:test",
+        "kind": "junctionT",
+        "proposedDirection": 270,
+        "proposedLength": 150,
+        "proposedPolyline": [
+          {
+            "x": 4100,
+            "z": -5850
+          },
+          {
+            "x": 4100,
+            "z": -6000
+          }
+        ],
+        "joinNodeId": null,
+        "maxGrade": 0.064,
+        "meanGrade": 0.025,
+        "elevationChangeM": 2.1,
+        "status": "feasible",
+        "reason": null,
+        "score": 1.059,
+        "terms": {
+          "persistence": 1,
+          "terrainCost": 0.531,
+          "kind": 0.6,
+          "join": 0.12,
+          "variation": -0.042
+        },
+        "profile": [
+          [
+            0,
+            14.98728159770793
+          ],
+          [
+            2,
+            14.906361639263782
+          ],
+          [
+            4,
+            14.819059698280455
+          ],
+          [
+            6,
+            14.728440395429864
+          ],
+          [
+            8,
+            14.637863860429896
+          ],
+          [
+            10,
+            14.550772669126092
+          ],
+          [
+            12,
+            14.470515133245065
+          ],
+          [
+            14,
+            14.40010606483947
+          ],
+          [
+            16,
+            14.342002525785444
+          ],
+          [
+            18,
+            14.298013431507528
+          ],
+          [
+            20,
+            14.269249086159808
+          ],
+          [
+            22,
+            14.256107204962383
+          ],
+          [
+            24,
+            14.25829877998179
+          ],
+          [
+            26,
+            14.274915486785188
+          ],
+          [
+            28,
+            14.304538356997874
+          ],
+          [
+            30,
+            14.345385109162862
+          ],
+          [
+            32,
+            14.395490837441285
+          ],
+          [
+            34,
+            14.452913704604324
+          ],
+          [
+            36,
+            14.515953872448375
+          ],
+          [
+            38,
+            14.58337001672325
+          ],
+          [
+            40,
+            14.654558976592051
+          ],
+          [
+            42,
+            14.729625997340582
+          ],
+          [
+            44,
+            14.809344326271482
+          ],
+          [
+            46,
+            14.894970548830011
+          ],
+          [
+            48,
+            14.987856706865955
+          ],
+          [
+            50,
+            15.088803656688658
+          ],
+          [
+            52,
+            15.197399054577193
+          ],
+          [
+            54,
+            15.312555661555386
+          ],
+          [
+            56,
+            15.433044135028121
+          ],
+          [
+            58,
+            15.557553895387485
+          ],
+          [
+            60,
+            15.684744287801346
+          ],
+          [
+            62,
+            15.813295063745118
+          ],
+          [
+            64,
+            15.94191760754668
+          ],
+          [
+            66,
+            16.069452866519754
+          ],
+          [
+            68,
+            16.194352423039316
+          ],
+          [
+            70,
+            16.31397972494514
+          ],
+          [
+            72,
+            16.425211731539946
+          ],
+          [
+            74,
+            16.525102697032377
+          ],
+          [
+            76,
+            16.61131558396352
+          ],
+          [
+            78,
+            16.68236723394303
+          ],
+          [
+            80,
+            16.737728591063075
+          ],
+          [
+            82,
+            16.77781555165822
+          ],
+          [
+            84,
+            16.803900648385557
+          ],
+          [
+            86,
+            16.817970766905784
+          ],
+          [
+            88,
+            16.82255143975617
+          ],
+          [
+            90,
+            16.820513964318938
+          ],
+          [
+            92,
+            16.814877650103615
+          ],
+          [
+            94,
+            16.80861591488033
+          ],
+          [
+            96,
+            16.80447171952095
+          ],
+          [
+            98,
+            16.80478495772884
+          ],
+          [
+            100,
+            16.811331899163363
+          ],
+          [
+            102,
+            16.82518266640951
+          ],
+          [
+            104,
+            16.846672650761892
+          ],
+          [
+            106,
+            16.875268507532788
+          ],
+          [
+            108,
+            16.909160663294863
+          ],
+          [
+            110,
+            16.945701413089516
+          ],
+          [
+            112,
+            16.982025430521226
+          ],
+          [
+            114,
+            17.015480231287288
+          ],
+          [
+            116,
+            17.043896638384496
+          ],
+          [
+            118,
+            17.06573927686568
+          ],
+          [
+            120,
+            17.080172427066145
+          ],
+          [
+            122,
+            17.08707259476589
+          ],
+          [
+            124,
+            17.087015904147655
+          ],
+          [
+            126,
+            17.08126364065191
+          ],
+          [
+            128,
+            17.071602466251953
+          ],
+          [
+            130,
+            17.059859022105375
+          ],
+          [
+            132,
+            17.047728499044354
+          ],
+          [
+            134,
+            17.03671901416776
+          ],
+          [
+            136,
+            17.028062628539047
+          ],
+          [
+            138,
+            17.022612283153798
+          ],
+          [
+            140,
+            17.020747389683724
+          ],
+          [
+            142,
+            17.02231272277489
+          ],
+          [
+            144,
+            17.026617888570737
+          ],
+          [
+            146,
+            17.03252798964695
+          ],
+          [
+            148,
+            17.038680169683403
+          ],
+          [
+            150,
+            17.04386440675674
+          ]
+        ]
+      },
+      "candidates": [
+        {
+          "id": "cand:1:front:3:test:0:T",
+          "kind": "junctionT",
+          "status": "feasible",
+          "reason": null,
+          "junction": {
+            "mode": "T",
+            "edgeId": 0,
+            "point": {
+              "x": 4100,
+              "z": -6000
+            },
+            "sOnEdgeM": 100,
+            "splitArmsM": [
+              100,
+              140
+            ],
+            "existingHeightM": 17.044,
+            "candidateGroundM": 17.044,
+            "heightDifferenceM": 0,
+            "crossingAngleDeg": 90,
+            "firstPieceM": 150,
+            "firstPieceExactM": 150
+          }
+        }
+      ],
+      "split": {
+        "edgeId": 0,
+        "newEdgeId": 3,
+        "junctionNodeId": 4,
+        "atM": 100,
+        "junctionHeightM": 17.044,
+        "lengthBefore": 240,
+        "lengthsAfter": [
+          100,
+          140
+        ],
+        "existingPointsKept": true
+      },
+      "rolledBack": null,
+      "problems": []
+    },
+    "differentElevation": {
+      "note": "D: the road is lifted 10 m (viaduct): an XY crossing at a different height",
+      "before": {
+        "rank": 0,
+        "edges": 3
+      },
+      "after": {
+        "rank": 0,
+        "edges": 3,
+        "nodes": 4
+      },
+      "pick": {
+        "junction": {
+          "mode": "T",
+          "edgeId": 0,
+          "point": {
+            "x": 4120,
+            "z": -6000
+          },
+          "sOnEdgeM": 120,
+          "splitArmsM": [
+            120,
+            120
+          ],
+          "existingHeightM": 27.302,
+          "candidateGroundM": 17.302,
+          "heightDifferenceM": 10,
+          "crossingAngleDeg": 90,
+          "firstPieceM": 70,
+          "firstPieceExactM": 70
+        },
+        "candidateId": "cand:1:front:3:test:0:T",
+        "sourceFrontId": "front:3:test",
+        "kind": "junctionT",
+        "proposedDirection": 90,
+        "proposedLength": 70,
+        "proposedPolyline": [
+          {
+            "x": 4120,
+            "z": -6070
+          },
+          {
+            "x": 4120,
+            "z": -6000
+          }
+        ],
+        "joinNodeId": null,
+        "maxGrade": 5.007,
+        "meanGrade": 0.177,
+        "elevationChangeM": 7.7,
+        "status": "rejected",
+        "reason": "grade-separated: the road e0 is 10 m from the candidate's ground at the crossing (> 0.05 m); requires infrastructure",
+        "score": null,
+        "terms": null,
+        "profile": [
+          [
+            0,
+            19.627151525633266
+          ],
+          [
+            2,
+            19.56066389270368
+          ],
+          [
+            4,
+            19.487173669182265
+          ],
+          [
+            6,
+            19.40730210214102
+          ],
+          [
+            8,
+            19.321451825678256
+          ],
+          [
+            10,
+            19.229784211123558
+          ],
+          [
+            12,
+            19.132257130378573
+          ],
+          [
+            14,
+            19.02876469874
+          ],
+          [
+            16,
+            18.919430367619114
+          ],
+          [
+            18,
+            18.80511155238844
+          ],
+          [
+            20,
+            18.687842862327546
+          ],
+          [
+            22,
+            18.569979698635574
+          ],
+          [
+            24,
+            18.453590396358187
+          ],
+          [
+            26,
+            18.340407663717563
+          ],
+          [
+            28,
+            18.231801861999887
+          ],
+          [
+            30,
+            18.12878037188336
+          ],
+          [
+            32,
+            18.031993653018077
+          ],
+          [
+            34,
+            17.941755973454548
+          ],
+          [
+            36,
+            17.858087433922417
+          ],
+          [
+            38,
+            17.78077962918453
+          ],
+          [
+            40,
+            17.709482265373186
+          ],
+          [
+            42,
+            17.643800887626153
+          ],
+          [
+            44,
+            17.58338979954845
+          ],
+          [
+            46,
+            17.528024701179312
+          ],
+          [
+            48,
+            17.47762281349925
+          ],
+          [
+            50,
+            17.43217841646459
+          ],
+          [
+            52,
+            17.391706114618245
+          ],
+          [
+            54,
+            17.356363614610178
+          ],
+          [
+            56,
+            17.32652835849757
+          ],
+          [
+            58,
+            17.30276673790025
+          ],
+          [
+            60,
+            17.285713733544785
+          ],
+          [
+            62,
+            17.275857344522137
+          ],
+          [
+            64,
+            17.27319856784074
+          ],
+          [
+            66,
+            17.277159349587137
+          ],
+          [
+            68,
+            17.286913781229476
+          ],
+          [
+            70,
+            27.301818695378277
+          ]
+        ]
+      },
+      "candidates": [
+        {
+          "id": "cand:1:front:3:test:0:T",
+          "kind": "junctionT",
+          "status": "rejected",
+          "reason": "grade-separated: the road e0 is 10 m from the candidate's ground at the crossing (> 0.05 m); requires infrastructure",
+          "junction": {
+            "mode": "T",
+            "edgeId": 0,
+            "point": {
+              "x": 4120,
+              "z": -6000
+            },
+            "sOnEdgeM": 120,
+            "splitArmsM": [
+              120,
+              120
+            ],
+            "existingHeightM": 27.302,
+            "candidateGroundM": 17.302,
+            "heightDifferenceM": 10,
+            "crossingAngleDeg": 90,
+            "firstPieceM": 70,
+            "firstPieceExactM": 70
+          }
+        },
+        {
+          "id": "cand:1:front:3:test:0:X",
+          "kind": "junctionX",
+          "status": "rejected",
+          "reason": "grade-separated: the road e0 is 10 m from the candidate's ground at the crossing (> 0.05 m); requires infrastructure",
+          "junction": {
+            "mode": "X",
+            "edgeId": 0,
+            "point": {
+              "x": 4120,
+              "z": -6000
+            },
+            "sOnEdgeM": 120,
+            "splitArmsM": [
+              120,
+              120
+            ],
+            "existingHeightM": 27.302,
+            "candidateGroundM": 17.302,
+            "heightDifferenceM": 10,
+            "crossingAngleDeg": 90,
+            "firstPieceM": 70,
+            "firstPieceExactM": 70
+          }
+        }
+      ],
+      "rolledBack": null,
+      "problems": []
+    },
+    "shortPiece": {
+      "note": "E1: tip 15 m from the road: the new piece would be too short",
+      "before": {
+        "rank": 0,
+        "edges": 3
+      },
+      "after": {
+        "rank": 0,
+        "edges": 3,
+        "nodes": 4
+      },
+      "pick": {
+        "junction": {
+          "mode": "T",
+          "edgeId": 0,
+          "point": {
+            "x": 4120,
+            "z": -6000
+          },
+          "sOnEdgeM": 120,
+          "splitArmsM": [
+            120,
+            120
+          ],
+          "existingHeightM": 17.302,
+          "candidateGroundM": 17.302,
+          "heightDifferenceM": 0,
+          "crossingAngleDeg": 90,
+          "firstPieceM": 15,
+          "firstPieceExactM": 15
+        },
+        "candidateId": "cand:1:front:3:test:0:T",
+        "sourceFrontId": "front:3:test",
+        "kind": "junctionT",
+        "proposedDirection": 90,
+        "proposedLength": 15,
+        "proposedPolyline": [
+          {
+            "x": 4120,
+            "z": -6015
+          },
+          {
+            "x": 4120,
+            "z": -6000
+          }
+        ],
+        "joinNodeId": null,
+        "maxGrade": 0.014,
+        "meanGrade": 0.006,
+        "elevationChangeM": 0,
+        "status": "rejected",
+        "reason": "invalid: new road piece 15 m < 30 m",
+        "score": null,
+        "terms": null,
+        "profile": [
+          [
+            0,
+            17.34072556265961
+          ],
+          [
+            1.875,
+            17.315347589745954
+          ],
+          [
+            3.75,
+            17.295553319525812
+          ],
+          [
+            5.625,
+            17.281847175320248
+          ],
+          [
+            7.5,
+            17.27453365738928
+          ],
+          [
+            9.375,
+            17.27345949068119
+          ],
+          [
+            11.25,
+            17.27808052849498
+          ],
+          [
+            13.125,
+            17.28769590226528
+          ],
+          [
+            15,
+            17.301818695378277
+          ]
+        ]
+      },
+      "candidates": [
+        {
+          "id": "cand:1:front:3:test:0:T",
+          "kind": "junctionT",
+          "status": "rejected",
+          "reason": "invalid: new road piece 15 m < 30 m",
+          "junction": {
+            "mode": "T",
+            "edgeId": 0,
+            "point": {
+              "x": 4120,
+              "z": -6000
+            },
+            "sOnEdgeM": 120,
+            "splitArmsM": [
+              120,
+              120
+            ],
+            "existingHeightM": 17.302,
+            "candidateGroundM": 17.302,
+            "heightDifferenceM": 0,
+            "crossingAngleDeg": 90,
+            "firstPieceM": 15,
+            "firstPieceExactM": 15
+          }
+        },
+        {
+          "id": "cand:1:front:3:test:0:X",
+          "kind": "junctionX",
+          "status": "rejected",
+          "reason": "invalid: new road piece 15 m < 30 m",
+          "junction": {
+            "mode": "X",
+            "edgeId": 0,
+            "point": {
+              "x": 4120,
+              "z": -6000
+            },
+            "sOnEdgeM": 120,
+            "splitArmsM": [
+              120,
+              120
+            ],
+            "existingHeightM": 17.302,
+            "candidateGroundM": 17.302,
+            "heightDifferenceM": 0,
+            "crossingAngleDeg": 90,
+            "firstPieceM": 15,
+            "firstPieceExactM": 15
+          }
+        }
+      ],
+      "rolledBack": null,
+      "problems": []
+    },
+    "duplicate": {
+      "note": "E2: tip on the line of the road, heading along it: overlap / duplicate",
+      "before": {
+        "rank": 0,
+        "edges": 3
+      },
+      "after": {
+        "rank": 0,
+        "edges": 3,
+        "nodes": 4
+      },
+      "pick": {
+        "candidateId": "cand:1:front:3:test:0",
+        "sourceFrontId": "front:3:test",
+        "kind": "overlap",
+        "proposedDirection": 0,
+        "proposedLength": 120,
+        "proposedPolyline": [
+          {
+            "x": 3940,
+            "z": -6000
+          },
+          {
+            "x": 4060,
+            "z": -6000
+          }
+        ],
+        "joinNodeId": null,
+        "maxGrade": 0.087,
+        "meanGrade": 0.041,
+        "elevationChangeM": 4.1,
+        "status": "rejected",
+        "reason": "overlap: lies on road e0 for 60 m",
+        "score": null,
+        "terms": null,
+        "profile": [
+          [
+            0,
+            20.263661969165668
+          ],
+          [
+            2,
+            20.277884168523457
+          ],
+          [
+            4,
+            20.285098804217682
+          ],
+          [
+            6,
+            20.284652206239887
+          ],
+          [
+            8,
+            20.275972739798465
+          ],
+          [
+            10,
+            20.258444707358912
+          ],
+          [
+            12,
+            20.23120325108536
+          ],
+          [
+            14,
+            20.192453722590404
+          ],
+          [
+            16,
+            20.139748759579334
+          ],
+          [
+            17,
+            20.107431074142717
+          ],
+          [
+            18,
+            20.07082295167286
+          ],
+          [
+            19,
+            20.02975902821927
+          ],
+          [
+            20,
+            19.984138786661045
+          ],
+          [
+            21,
+            19.933930286214867
+          ],
+          [
+            22,
+            19.879171176628475
+          ],
+          [
+            23,
+            19.819967392497205
+          ],
+          [
+            24,
+            19.756489897364116
+          ],
+          [
+            26,
+            19.61769231837814
+          ],
+          [
+            26.25,
+            19.599323834298804
+          ],
+          [
+            26.5,
+            19.58074667148141
+          ],
+          [
+            26.75,
+            19.56196657384743
+          ],
+          [
+            27,
+            19.542989421929363
+          ],
+          [
+            27.25,
+            19.523821224666417
+          ],
+          [
+            27.5,
+            19.504468111130983
+          ],
+          [
+            27.75,
+            19.48493632219858
+          ],
+          [
+            28,
+            19.465232202175347
+          ],
+          [
+            28.25,
+            19.4453621903954
+          ],
+          [
+            28.5,
+            19.425332812800825
+          ],
+          [
+            28.75,
+            19.405150673516562
+          ],
+          [
+            29,
+            19.384822446432217
+          ],
+          [
+            29.25,
+            19.364354866802312
+          ],
+          [
+            29.5,
+            19.343754722876138
+          ],
+          [
+            29.75,
+            19.323028847569038
+          ],
+          [
+            30,
+            19.302184110184832
+          ],
+          [
+            30.25,
+            19.281227408200515
+          ],
+          [
+            30.5,
+            19.260165659123214
+          ],
+          [
+            30.75,
+            19.239005792429275
+          ],
+          [
+            31,
+            19.21775474159508
+          ],
+          [
+            31.25,
+            19.19641943622884
+          ],
+          [
+            31.5,
+            19.175006794312385
+          ],
+          [
+            31.75,
+            19.15352371456187
+          ],
+          [
+            32,
+            19.131977068915695
+          ],
+          [
+            32.25,
+            19.1103736951577
+          ],
+          [
+            32.5,
+            19.088720389683996
+          ],
+          [
+            32.75,
+            19.06702390042053
+          ],
+          [
+            33,
+            19.04529091989931
+          ],
+          [
+            33.25,
+            19.02352807850006
+          ],
+          [
+            33.5,
+            19.00174193786401
+          ],
+          [
+            33.75,
+            18.979938984487315
+          ],
+          [
+            34,
+            18.958125623499228
+          ],
+          [
+            34.25,
+            18.936308172631975
+          ],
+          [
+            34.5,
+            18.91449285638794
+          ],
+          [
+            34.75,
+            18.892685800409787
+          ],
+          [
+            35,
+            18.870893026058795
+          ],
+          [
+            35.25,
+            18.84912044520662
+          ],
+          [
+            35.5,
+            18.827373855245234
+          ],
+          [
+            35.75,
+            18.80565893432003
+          ],
+          [
+            36,
+            18.783981236789934
+          ],
+          [
+            36.25,
+            18.76234618891932
+          ],
+          [
+            36.5,
+            18.740759084805113
+          ],
+          [
+            36.75,
+            18.71922508254332
+          ],
+          [
+            37,
+            18.697749200638043
+          ],
+          [
+            37.25,
+            18.676336314656695
+          ],
+          [
+            37.5,
+            18.654991154133857
+          ],
+          [
+            37.75,
+            18.633718299727544
+          ],
+          [
+            38,
+            18.612522180629593
+          ],
+          [
+            38.25,
+            18.591407072233054
+          ],
+          [
+            38.5,
+            18.570377094059005
+          ],
+          [
+            38.75,
+            18.549436207944254
+          ],
+          [
+            39,
+            18.528588216492135
+          ],
+          [
+            39.25,
+            18.50783676178811
+          ],
+          [
+            39.5,
+            18.48718532438105
+          ],
+          [
+            39.75,
+            18.466637222532214
+          ],
+          [
+            40,
+            18.446195611732154
+          ],
+          [
+            40.25,
+            18.425863484487003
+          ],
+          [
+            40.5,
+            18.405643670374488
+          ],
+          [
+            40.75,
+            18.38553883636859
+          ],
+          [
+            41,
+            18.36555148664843
+          ],
+          [
+            41.25,
+            18.345683959255847
+          ],
+          [
+            41.5,
+            18.325938424761294
+          ],
+          [
+            41.75,
+            18.306316887382536
+          ],
+          [
+            42,
+            18.286821186456837
+          ],
+          [
+            42.25,
+            18.26745299818024
+          ],
+          [
+            42.5,
+            18.24821383761298
+          ],
+          [
+            42.75,
+            18.229105060950403
+          ],
+          [
+            43,
+            18.210127868057903
+          ],
+          [
+            43.25,
+            18.191283305269106
+          ],
+          [
+            43.5,
+            18.172572268445524
+          ],
+          [
+            43.75,
+            18.153995506296607
+          ],
+          [
+            44,
+            18.135553623957957
+          ],
+          [
+            44.25,
+            18.117247086826456
+          ],
+          [
+            44.5,
+            18.099076224649902
+          ],
+          [
+            44.75,
+            18.081041235869304
+          ],
+          [
+            45,
+            18.063142192211558
+          ],
+          [
+            46,
+            17.99290274627728
+          ],
+          [
+            48,
+            17.858826933959023
+          ],
+          [
+            50,
+            17.732673626842114
+          ],
+          [
+            52,
+            17.61269198685124
+          ],
+          [
+            54,
+            17.496344379889337
+          ],
+          [
+            56,
+            17.381011298957546
+          ],
+          [
+            58,
+            17.26445819286447
+          ],
+          [
+            60,
+            17.145104140167962
+          ],
+          [
+            62,
+            17.022223531435067
+          ],
+          [
+            64,
+            16.896026698427278
+          ],
+          [
+            66,
+            16.767616507419238
+          ],
+          [
+            68,
+            16.638840246190586
+          ],
+          [
+            70,
+            16.512046479700437
+          ],
+          [
+            72,
+            16.389755575963516
+          ],
+          [
+            74,
+            16.274343659985096
+          ],
+          [
+            76,
+            16.167935993921333
+          ],
+          [
+            78,
+            16.07238488059567
+          ],
+          [
+            80,
+            15.989211246109912
+          ],
+          [
+            82,
+            15.919488726926206
+          ],
+          [
+            84,
+            15.863726124191556
+          ],
+          [
+            86,
+            15.821779051699547
+          ],
+          [
+            88,
+            15.792816300907921
+          ],
+          [
+            90,
+            15.775369542915428
+          ],
+          [
+            92,
+            15.767498813671128
+          ],
+          [
+            94,
+            15.767110771250973
+          ],
+          [
+            96,
+            15.772421873288282
+          ],
+          [
+            98,
+            15.782119838641076
+          ],
+          [
+            100,
+            15.795292094358494
+          ],
+          [
+            102,
+            15.811406914047593
+          ],
+          [
+            104,
+            15.830265548993568
+          ],
+          [
+            106,
+            15.851949132729038
+          ],
+          [
+            108,
+            15.876756490201759
+          ],
+          [
+            110,
+            15.9051301725551
+          ],
+          [
+            112,
+            15.937570127565165
+          ],
+          [
+            114,
+            15.974536856187239
+          ],
+          [
+            116,
+            16.016348717057614
+          ],
+          [
+            118,
+            16.063081206378293
+          ],
+          [
+            120,
+            16.114479549266278
+          ]
+        ]
+      },
+      "candidates": [
+        {
+          "id": "cand:1:front:3:test:0",
+          "kind": "overlap",
+          "status": "rejected",
+          "reason": "overlap: lies on road e0 for 60 m",
+          "junction": null
+        }
+      ],
+      "rolledBack": null,
+      "problems": []
+    },
+    "nearTangent": {
+      "note": "E3: crossing the road at 20°: near-tangent",
+      "before": {
+        "rank": 0,
+        "edges": 3
+      },
+      "after": {
+        "rank": 0,
+        "edges": 3,
+        "nodes": 4
+      },
+      "pick": {
+        "junction": {
+          "mode": "T",
+          "edgeId": 0,
+          "point": {
+            "x": 4142.425,
+            "z": -6000
+          },
+          "sOnEdgeM": 142.425,
+          "splitArmsM": [
+            142.4,
+            97.6
+          ],
+          "existingHeightM": 18.635,
+          "candidateGroundM": 18.636,
+          "heightDifferenceM": 0.001,
+          "crossingAngleDeg": 20,
+          "firstPieceM": 87.7,
+          "firstPieceExactM": 87.71476856835473
+        },
+        "candidateId": "cand:1:front:3:test:0:T",
+        "sourceFrontId": "front:3:test",
+        "kind": "junctionT",
+        "proposedDirection": 20,
+        "proposedLength": 87.7,
+        "proposedPolyline": [
+          {
+            "x": 4060,
+            "z": -6030
+          },
+          {
+            "x": 4142.425,
+            "z": -6000
+          }
+        ],
+        "joinNodeId": null,
+        "maxGrade": 0.067,
+        "meanGrade": 0.023,
+        "elevationChangeM": 2,
+        "status": "rejected",
+        "reason": "invalid: near-tangent, 20° to road e0 < 40°",
+        "score": null,
+        "terms": null,
+        "profile": [
+          [
+            0,
+            16.654905012242303
+          ],
+          [
+            1.9935174674626075,
+            16.684854893133192
+          ],
+          [
+            3.987034934925215,
+            16.713256857908764
+          ],
+          [
+            5.980552402387823,
+            16.73988249758216
+          ],
+          [
+            7.97406986985043,
+            16.764359867201005
+          ],
+          [
+            9.967587337313036,
+            16.786233303266556
+          ],
+          [
+            11.961104804775646,
+            16.80505246815835
+          ],
+          [
+            13.954622272238252,
+            16.82046878029746
+          ],
+          [
+            15.94813973970086,
+            16.83232752474663
+          ],
+          [
+            17.94165720716347,
+            16.84075118645092
+          ],
+          [
+            19.935174674626072,
+            16.846195167916964
+          ],
+          [
+            21.928692142088682,
+            16.849461360632773
+          ],
+          [
+            23.92220960955129,
+            16.851655610014298
+          ],
+          [
+            25.915727077013898,
+            16.854074614099527
+          ],
+          [
+            27.909244544476504,
+            16.85804294435974
+          ],
+          [
+            29.902762011939114,
+            16.864774473744777
+          ],
+          [
+            31.89627947940172,
+            16.87491424861177
+          ],
+          [
+            33.88979694686432,
+            16.887849477523545
+          ],
+          [
+            35.88331441432694,
+            16.902150418919256
+          ],
+          [
+            37.87683188178954,
+            16.916200359338408
+          ],
+          [
+            39.870349349252145,
+            16.928679140954966
+          ],
+          [
+            41.86386681671476,
+            16.938873943153283
+          ],
+          [
+            43.857384284177364,
+            16.9468160633031
+          ],
+          [
+            45.850901751639974,
+            16.953289006413844
+          ],
+          [
+            47.84441921910258,
+            16.959746770192204
+          ],
+          [
+            49.83793668656518,
+            16.968169886800595
+          ],
+          [
+            51.831454154027796,
+            16.980883791907495
+          ],
+          [
+            53.824971621490405,
+            17.00037185976005
+          ],
+          [
+            55.81848908895301,
+            17.029087844184296
+          ],
+          [
+            57.81200655641562,
+            17.069269610381497
+          ],
+          [
+            59.80552402387823,
+            17.122752229143043
+          ],
+          [
+            61.79904149134083,
+            17.190772016069356
+          ],
+          [
+            63.79255895880344,
+            17.27374668416347
+          ],
+          [
+            65.78607642626605,
+            17.3710200970146
+          ],
+          [
+            67.77959389372865,
+            17.480853941013578
+          ],
+          [
+            69.77311136119125,
+            17.600892352485392
+          ],
+          [
+            71.76662882865388,
+            17.7283897825469
+          ],
+          [
+            73.76014629611647,
+            17.8602270714133
+          ],
+          [
+            75.75366376357908,
+            17.99300041849649
+          ],
+          [
+            77.7471812310417,
+            18.123195943430538
+          ],
+          [
+            79.74069869850429,
+            18.247374256910163
+          ],
+          [
+            81.73421616596691,
+            18.362356346422224
+          ],
+          [
+            83.72773363342952,
+            18.4657151219688
+          ],
+          [
+            85.72125110089212,
+            18.556733270228346
+          ],
+          [
+            87.71476856835473,
+            18.635201162715433
+          ]
+        ]
+      },
+      "candidates": [
+        {
+          "id": "cand:1:front:3:test:0:T",
+          "kind": "junctionT",
+          "status": "rejected",
+          "reason": "invalid: near-tangent, 20° to road e0 < 40°",
+          "junction": {
+            "mode": "T",
+            "edgeId": 0,
+            "point": {
+              "x": 4142.425,
+              "z": -6000
+            },
+            "sOnEdgeM": 142.425,
+            "splitArmsM": [
+              142.4,
+              97.6
+            ],
+            "existingHeightM": 18.635,
+            "candidateGroundM": 18.636,
+            "heightDifferenceM": 0.001,
+            "crossingAngleDeg": 20,
+            "firstPieceM": 87.7,
+            "firstPieceExactM": 87.71476856835473
+          }
+        },
+        {
+          "id": "cand:1:front:3:test:0:X",
+          "kind": "junctionX",
+          "status": "rejected",
+          "reason": "invalid: near-tangent, 20° to road e0 < 40°",
+          "junction": {
+            "mode": "X",
+            "edgeId": 0,
+            "point": {
+              "x": 4142.425,
+              "z": -6000
+            },
+            "sOnEdgeM": 142.425,
+            "splitArmsM": [
+              142.4,
+              97.6
+            ],
+            "existingHeightM": 18.635,
+            "candidateGroundM": 18.636,
+            "heightDifferenceM": 0.001,
+            "crossingAngleDeg": 20,
+            "firstPieceM": 87.7,
+            "firstPieceExactM": 87.71476856835473
+          }
+        }
+      ],
+      "rolledBack": null,
+      "problems": []
+    },
+    "nearJunction": {
+      "note": "E4: the crossing point lies 25 m from an existing junction (node 4, degree 3)",
+      "before": {
+        "rank": 0,
+        "edges": 7
+      },
+      "after": {
+        "rank": 0,
+        "edges": 7,
+        "nodes": 8
+      },
+      "pick": {
+        "junction": {
+          "mode": "T",
+          "edgeId": 0,
+          "point": {
+            "x": 4120,
+            "z": -6000
+          },
+          "sOnEdgeM": 120,
+          "splitArmsM": [
+            120,
+            120
+          ],
+          "existingHeightM": 17.302,
+          "candidateGroundM": 17.302,
+          "heightDifferenceM": 0,
+          "crossingAngleDeg": 90,
+          "firstPieceM": 70,
+          "firstPieceExactM": 70
+        },
+        "candidateId": "cand:1:front:3:test:0:T",
+        "sourceFrontId": "front:3:test",
+        "kind": "junctionT",
+        "proposedDirection": 90,
+        "proposedLength": 70,
+        "proposedPolyline": [
+          {
+            "x": 4120,
+            "z": -6070
+          },
+          {
+            "x": 4120,
+            "z": -6000
+          }
+        ],
+        "joinNodeId": null,
+        "maxGrade": 0.059,
+        "meanGrade": 0.034,
+        "elevationChangeM": 2.3,
+        "status": "rejected",
+        "reason": "invalid: near existing junction n4 (25 m < 30 m)",
+        "score": null,
+        "terms": null,
+        "profile": [
+          [
+            0,
+            19.627151525633266
+          ],
+          [
+            2,
+            19.56066389270368
+          ],
+          [
+            4,
+            19.487173669182265
+          ],
+          [
+            6,
+            19.40730210214102
+          ],
+          [
+            8,
+            19.321451825678256
+          ],
+          [
+            10,
+            19.229784211123558
+          ],
+          [
+            12,
+            19.132257130378573
+          ],
+          [
+            14,
+            19.02876469874
+          ],
+          [
+            16,
+            18.919430367619114
+          ],
+          [
+            18,
+            18.80511155238844
+          ],
+          [
+            20,
+            18.687842862327546
+          ],
+          [
+            22,
+            18.569979698635574
+          ],
+          [
+            24,
+            18.453590396358187
+          ],
+          [
+            26,
+            18.340407663717563
+          ],
+          [
+            28,
+            18.231801861999887
+          ],
+          [
+            30,
+            18.12878037188336
+          ],
+          [
+            32,
+            18.031993653018077
+          ],
+          [
+            34,
+            17.941755973454548
+          ],
+          [
+            36,
+            17.858087433922417
+          ],
+          [
+            38,
+            17.78077962918453
+          ],
+          [
+            40,
+            17.709482265373186
+          ],
+          [
+            42,
+            17.643800887626153
+          ],
+          [
+            44,
+            17.58338979954845
+          ],
+          [
+            46,
+            17.528024701179312
+          ],
+          [
+            48,
+            17.47762281349925
+          ],
+          [
+            50,
+            17.43217841646459
+          ],
+          [
+            52,
+            17.391706114618245
+          ],
+          [
+            54,
+            17.356363614610178
+          ],
+          [
+            56,
+            17.32652835849757
+          ],
+          [
+            58,
+            17.30276673790025
+          ],
+          [
+            60,
+            17.285713733544785
+          ],
+          [
+            62,
+            17.275857344522137
+          ],
+          [
+            64,
+            17.27319856784074
+          ],
+          [
+            66,
+            17.277159349587137
+          ],
+          [
+            68,
+            17.286913781229476
+          ],
+          [
+            70,
+            17.301818695378277
+          ]
+        ]
+      },
+      "candidates": [
+        {
+          "id": "cand:1:front:3:test:0:T",
+          "kind": "junctionT",
+          "status": "rejected",
+          "reason": "invalid: near existing junction n4 (25 m < 30 m)",
+          "junction": {
+            "mode": "T",
+            "edgeId": 0,
+            "point": {
+              "x": 4120,
+              "z": -6000
+            },
+            "sOnEdgeM": 120,
+            "splitArmsM": [
+              120,
+              120
+            ],
+            "existingHeightM": 17.302,
+            "candidateGroundM": 17.302,
+            "heightDifferenceM": 0,
+            "crossingAngleDeg": 90,
+            "firstPieceM": 70,
+            "firstPieceExactM": 70
+          }
+        },
+        {
+          "id": "cand:1:front:3:test:0:X",
+          "kind": "junctionX",
+          "status": "rejected",
+          "reason": "invalid: near existing junction n4 (25 m < 30 m)",
+          "junction": {
+            "mode": "X",
+            "edgeId": 0,
+            "point": {
+              "x": 4120,
+              "z": -6000
+            },
+            "sOnEdgeM": 120,
+            "splitArmsM": [
+              120,
+              120
+            ],
+            "existingHeightM": 17.302,
+            "candidateGroundM": 17.302,
+            "heightDifferenceM": 0,
+            "crossingAngleDeg": 90,
+            "firstPieceM": 70,
+            "firstPieceExactM": 70
+          }
+        }
+      ],
+      "rolledBack": null,
+      "problems": []
+    },
+    "degenerateSplit": {
+      "note": "E5: the crossing point lies 10 m from the road node: split arm too short",
+      "before": {
+        "rank": 0,
+        "edges": 3
+      },
+      "after": {
+        "rank": 0,
+        "edges": 3,
+        "nodes": 4
+      },
+      "pick": {
+        "junction": {
+          "mode": "T",
+          "edgeId": 0,
+          "point": {
+            "x": 4010,
+            "z": -6000
+          },
+          "sOnEdgeM": 10,
+          "splitArmsM": [
+            10,
+            230
+          ],
+          "existingHeightM": 16.512,
+          "candidateGroundM": 16.512,
+          "heightDifferenceM": 0,
+          "crossingAngleDeg": 90,
+          "firstPieceM": 40,
+          "firstPieceExactM": 40
+        },
+        "candidateId": "cand:1:front:3:test:0:T",
+        "sourceFrontId": "front:3:test",
+        "kind": "junctionT",
+        "proposedDirection": 90,
+        "proposedLength": 40,
+        "proposedPolyline": [
+          {
+            "x": 4010,
+            "z": -6040
+          },
+          {
+            "x": 4010,
+            "z": -6000
+          }
+        ],
+        "joinNodeId": null,
+        "maxGrade": 0.009,
+        "meanGrade": 0.006,
+        "elevationChangeM": 0,
+        "status": "rejected",
+        "reason": "invalid: degenerate split, arm 10 m of road e0 < 30 m (too near its node)",
+        "score": null,
+        "terms": null,
+        "profile": [
+          [
+            0,
+            16.53995460458094
+          ],
+          [
+            2,
+            16.544958758343817
+          ],
+          [
+            4,
+            16.55435427068816
+          ],
+          [
+            6,
+            16.567678218191165
+          ],
+          [
+            8,
+            16.583807349904543
+          ],
+          [
+            10,
+            16.600988581813237
+          ],
+          [
+            12,
+            16.616966274307636
+          ],
+          [
+            14,
+            16.629343069918363
+          ],
+          [
+            16,
+            16.636287988385515
+          ],
+          [
+            18,
+            16.637362946841225
+          ],
+          [
+            20,
+            16.633441009353625
+          ],
+          [
+            22,
+            16.62549981099873
+          ],
+          [
+            24,
+            16.61438495222693
+          ],
+          [
+            26,
+            16.60092304920253
+          ],
+          [
+            28,
+            16.585953441197685
+          ],
+          [
+            30,
+            16.570305624093113
+          ],
+          [
+            32,
+            16.554831144536323
+          ],
+          [
+            34,
+            16.540416440248812
+          ],
+          [
+            36,
+            16.52795599853746
+          ],
+          [
+            38,
+            16.51828321674868
+          ],
+          [
+            40,
+            16.512046479700437
+          ]
+        ]
+      },
+      "candidates": [
+        {
+          "id": "cand:1:front:3:test:0:T",
+          "kind": "junctionT",
+          "status": "rejected",
+          "reason": "invalid: degenerate split, arm 10 m of road e0 < 30 m (too near its node)",
+          "junction": {
+            "mode": "T",
+            "edgeId": 0,
+            "point": {
+              "x": 4010,
+              "z": -6000
+            },
+            "sOnEdgeM": 10,
+            "splitArmsM": [
+              10,
+              230
+            ],
+            "existingHeightM": 16.512,
+            "candidateGroundM": 16.512,
+            "heightDifferenceM": 0,
+            "crossingAngleDeg": 90,
+            "firstPieceM": 40,
+            "firstPieceExactM": 40
+          }
+        },
+        {
+          "id": "cand:1:front:3:test:0:X",
+          "kind": "junctionX",
+          "status": "rejected",
+          "reason": "invalid: degenerate split, arm 10 m of road e0 < 30 m (too near its node)",
+          "junction": {
+            "mode": "X",
+            "edgeId": 0,
+            "point": {
+              "x": 4010,
+              "z": -6000
+            },
+            "sOnEdgeM": 10,
+            "splitArmsM": [
+              10,
+              230
+            ],
+            "existingHeightM": 16.512,
+            "candidateGroundM": 16.512,
+            "heightDifferenceM": 0,
+            "crossingAngleDeg": 90,
+            "firstPieceM": 40,
+            "firstPieceExactM": 40
+          }
+        }
+      ],
+      "rolledBack": null,
+      "problems": []
+    }
+  },
+  "real": {
+    "6201": {
+      "before": {
+        "status": "growing",
+        "decisions": 40,
+        "committed": 40,
+        "lengthM": 4875.9,
+        "nodes": 36,
+        "edges": 41,
+        "components": 1,
+        "cycleRank": 6,
+        "planarFaces": 6,
+        "junctions": 13,
+        "junctionsPerKm": 2.666,
+        "deadEnds": 5,
+        "degree": {
+          "1": 5,
+          "2": 18,
+          "3": 11,
+          "4+": 2
+        },
+        "rootReachableRatio": 1,
+        "crossingRefusals": 5,
+        "intersectionsEvaluated": 0,
+        "validJunctions": 0,
+        "junctionCandidatesFeasible": 0,
+        "junctionRejections": {},
+        "loopJoins": 6,
+        "rejections": {
+          "grade": 812,
+          "crossing": 5,
+          "junction": 56,
+          "clearance": 20,
+          "water": 16
+        },
+        "maxGrade": 0.073,
+        "gradeAudit": {
+          "verifySpacingM": 0.5,
+          "maxRoadGrade": 0.073,
+          "maxGroundGrade": 0.073,
+          "maxGroundGrade1m": 0.073,
+          "maxContactM": 0.002,
+          "wetSamples": 0,
+          "violations": 0,
+          "roads": 41
+        },
+        "problems": [],
+        "crossingsWithoutJunction": 0,
+        "axialCoherence": 0.129,
+        "orthogonalCoherence": 0.328,
+        "ms": 511
+      },
+      "after": {
+        "status": "growing",
+        "decisions": 40,
+        "committed": 40,
+        "lengthM": 5030.4,
+        "nodes": 37,
+        "edges": 43,
+        "components": 1,
+        "cycleRank": 7,
+        "planarFaces": 7,
+        "junctions": 16,
+        "junctionsPerKm": 3.181,
+        "deadEnds": 7,
+        "degree": {
+          "1": 7,
+          "2": 14,
+          "3": 13,
+          "4+": 3
+        },
+        "rootReachableRatio": 1,
+        "crossingRefusals": 0,
+        "intersectionsEvaluated": 3,
+        "validJunctions": 1,
+        "junctionCandidatesFeasible": 2,
+        "junctionRejections": {
+          "junction": 1
+        },
+        "loopJoins": 6,
+        "rejections": {
+          "grade": 779,
+          "water": 95,
+          "junction": 2
+        },
+        "maxGrade": 0.076,
+        "gradeAudit": {
+          "verifySpacingM": 0.5,
+          "maxRoadGrade": 0.076,
+          "maxGroundGrade": 0.076,
+          "maxGroundGrade1m": 0.076,
+          "maxContactM": 0.002,
+          "wetSamples": 0,
+          "violations": 0,
+          "roads": 43
+        },
+        "problems": [],
+        "crossingsWithoutJunction": 0,
+        "axialCoherence": 0.155,
+        "orthogonalCoherence": 0.286,
+        "ms": 492
+      },
+      "ablationNoJunctionBonus": {
+        "status": "growing",
+        "decisions": 40,
+        "committed": 40,
+        "lengthM": 4875.9,
+        "nodes": 36,
+        "edges": 41,
+        "components": 1,
+        "cycleRank": 6,
+        "planarFaces": 6,
+        "junctions": 13,
+        "junctionsPerKm": 2.666,
+        "deadEnds": 5,
+        "degree": {
+          "1": 5,
+          "2": 18,
+          "3": 11,
+          "4+": 2
+        },
+        "rootReachableRatio": 1,
+        "crossingRefusals": 0,
+        "intersectionsEvaluated": 80,
+        "validJunctions": 0,
+        "junctionCandidatesFeasible": 8,
+        "junctionRejections": {
+          "clearance": 28,
+          "invalid": 14,
+          "grade": 30
+        },
+        "loopJoins": 6,
+        "rejections": {
+          "grade": 825,
+          "junction": 56,
+          "clearance": 29,
+          "invalid": 14,
+          "water": 16
+        },
+        "maxGrade": 0.073,
+        "gradeAudit": {
+          "verifySpacingM": 0.5,
+          "maxRoadGrade": 0.073,
+          "maxGroundGrade": 0.073,
+          "maxGroundGrade1m": 0.073,
+          "maxContactM": 0.002,
+          "wetSamples": 0,
+          "violations": 0,
+          "roads": 41
+        },
+        "problems": [],
+        "crossingsWithoutJunction": 0,
+        "axialCoherence": 0.129,
+        "orthogonalCoherence": 0.328,
+        "ms": 453
+      },
+      "deterministic": true,
+      "signatures": {
+        "before": {
+          "graph": "A4E3532F",
+          "history": "21A8EEF2",
+          "fronts": "524803CD"
+        },
+        "after": {
+          "graph": "0CF2A0B4",
+          "history": "1350FFFD",
+          "fronts": "B5536C57"
+        }
+      },
+      "firstJunctionEvent": {
+        "step": 17,
+        "selected": "cand:17:front:5:tip:0:X",
+        "split": {
+          "edgeId": 16,
+          "newEdgeId": 17,
+          "junctionNodeId": 18,
+          "atM": 69.264,
+          "junctionHeightM": 18.615,
+          "lengthBefore": 120,
+          "lengthsAfter": [
+            69.3,
+            50.7
+          ],
+          "existingPointsKept": true
+        },
+        "closesCycle": {
+          "nodes": [
+            5,
+            1,
+            0,
+            2,
+            6,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            15,
+            16,
+            18
+          ],
+          "edges": [
+            4,
+            0,
+            1,
+            5,
+            6,
+            8,
+            9,
+            10,
+            11,
+            12,
+            14,
+            15,
+            16,
+            18
+          ],
+          "lengthM": 1586.3
+        },
+        "edgesBefore": 17,
+        "edgesAfter": 20,
+        "splitEdgeBefore": 17,
+        "splitEdgeAfter": 18
+      },
+      "pathfinding": {
+        "rootNodeId": 0,
+        "farthestNode": 33,
+        "path": {
+          "nodes": [
+            0,
+            2,
+            6,
+            7,
+            9,
+            10,
+            11,
+            29,
+            30,
+            31,
+            32,
+            33
+          ],
+          "edges": [
+            1,
+            5,
+            6,
+            8,
+            9,
+            10,
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "lengthM": 1320
+        },
+        "longestPathToAJunction": {
+          "nodes": [
+            0,
+            2,
+            6,
+            7,
+            9,
+            10,
+            11,
+            29,
+            30,
+            31,
+            32
+          ],
+          "edges": [
+            1,
+            5,
+            6,
+            8,
+            9,
+            10,
+            30,
+            31,
+            32,
+            33
+          ],
+          "lengthM": 1200
+        }
+      },
+      "blockReadiness": {
+        "graphCycles": 7,
+        "planarFaces": 7,
+        "blockCandidates": 7,
+        "rejected": [],
+        "stableRoadIds": true,
+        "junctionNodes": 16,
+        "actualGeometry": true,
+        "roadWidth": "not stored (P01 assumption 12 / 8 m by order)",
+        "sourceGrowthEvents": true,
+        "cityId": "p00b-city-1",
+        "elevation3D": true
+      }
+    },
+    "6202": {
+      "before": {
+        "status": "growing",
+        "decisions": 40,
+        "committed": 40,
+        "lengthM": 4901.2,
+        "nodes": 37,
+        "edges": 41,
+        "components": 1,
+        "cycleRank": 5,
+        "planarFaces": 5,
+        "junctions": 15,
+        "junctionsPerKm": 3.06,
+        "deadEnds": 8,
+        "degree": {
+          "1": 8,
+          "2": 14,
+          "3": 14,
+          "4+": 1
+        },
+        "rootReachableRatio": 1,
+        "crossingRefusals": 32,
+        "intersectionsEvaluated": 0,
+        "validJunctions": 0,
+        "junctionCandidatesFeasible": 0,
+        "junctionRejections": {},
+        "loopJoins": 5,
+        "rejections": {
+          "grade": 1515,
+          "crossing": 32,
+          "junction": 138,
+          "clearance": 41
+        },
+        "maxGrade": 0.069,
+        "gradeAudit": {
+          "verifySpacingM": 0.5,
+          "maxRoadGrade": 0.069,
+          "maxGroundGrade": 0.069,
+          "maxGroundGrade1m": 0.069,
+          "maxContactM": 0.002,
+          "wetSamples": 0,
+          "violations": 0,
+          "roads": 41
+        },
+        "problems": [],
+        "crossingsWithoutJunction": 0,
+        "axialCoherence": 0.19,
+        "orthogonalCoherence": 0.287,
+        "ms": 432
+      },
+      "after": {
+        "status": "growing",
+        "decisions": 40,
+        "committed": 40,
+        "lengthM": 4966.9,
+        "nodes": 39,
+        "edges": 44,
+        "components": 1,
+        "cycleRank": 6,
+        "planarFaces": 6,
+        "junctions": 15,
+        "junctionsPerKm": 3.02,
+        "deadEnds": 10,
+        "degree": {
+          "1": 10,
+          "2": 14,
+          "3": 10,
+          "4+": 5
+        },
+        "rootReachableRatio": 1,
+        "crossingRefusals": 0,
+        "intersectionsEvaluated": 203,
+        "validJunctions": 2,
+        "junctionCandidatesFeasible": 12,
+        "junctionRejections": {
+          "grade": 47,
+          "clearance": 62,
+          "invalid": 82
+        },
+        "loopJoins": 4,
+        "rejections": {
+          "grade": 1363,
+          "junction": 268,
+          "clearance": 136,
+          "invalid": 82
+        },
+        "maxGrade": 0.079,
+        "gradeAudit": {
+          "verifySpacingM": 0.5,
+          "maxRoadGrade": 0.079,
+          "maxGroundGrade": 0.079,
+          "maxGroundGrade1m": 0.079,
+          "maxContactM": 0.002,
+          "wetSamples": 0,
+          "violations": 0,
+          "roads": 44
+        },
+        "problems": [],
+        "crossingsWithoutJunction": 0,
+        "axialCoherence": 0.096,
+        "orthogonalCoherence": 0.395,
+        "ms": 455
+      },
+      "ablationNoJunctionBonus": {
+        "status": "growing",
+        "decisions": 40,
+        "committed": 40,
+        "lengthM": 4893.1,
+        "nodes": 38,
+        "edges": 42,
+        "components": 1,
+        "cycleRank": 5,
+        "planarFaces": 5,
+        "junctions": 15,
+        "junctionsPerKm": 3.066,
+        "deadEnds": 8,
+        "degree": {
+          "1": 8,
+          "2": 15,
+          "3": 14,
+          "4+": 1
+        },
+        "rootReachableRatio": 1,
+        "crossingRefusals": 0,
+        "intersectionsEvaluated": 215,
+        "validJunctions": 1,
+        "junctionCandidatesFeasible": 30,
+        "junctionRejections": {
+          "clearance": 99,
+          "grade": 60,
+          "invalid": 26
+        },
+        "loopJoins": 4,
+        "rejections": {
+          "grade": 1527,
+          "junction": 138,
+          "clearance": 109,
+          "invalid": 26
+        },
+        "maxGrade": 0.069,
+        "gradeAudit": {
+          "verifySpacingM": 0.5,
+          "maxRoadGrade": 0.069,
+          "maxGroundGrade": 0.069,
+          "maxGroundGrade1m": 0.069,
+          "maxContactM": 0.002,
+          "wetSamples": 0,
+          "violations": 0,
+          "roads": 42
+        },
+        "problems": [],
+        "crossingsWithoutJunction": 0,
+        "axialCoherence": 0.167,
+        "orthogonalCoherence": 0.252,
+        "ms": 581
+      },
+      "deterministic": true,
+      "signatures": {
+        "before": {
+          "graph": "D55220DE",
+          "history": "7F4E67A5",
+          "fronts": "B9764FE0"
+        },
+        "after": {
+          "graph": "37243980",
+          "history": "79572C1B",
+          "fronts": "BB487805"
+        }
+      },
+      "firstJunctionEvent": {
+        "step": 10,
+        "selected": "cand:10:front:0:side:0:T",
+        "split": {
+          "edgeId": 9,
+          "newEdgeId": 10,
+          "junctionNodeId": 11,
+          "atM": 84.025,
+          "junctionHeightM": 16.767,
+          "lengthBefore": 120,
+          "lengthsAfter": [
+            84,
+            36
+          ],
+          "existingPointsKept": true
+        },
+        "closesCycle": {
+          "nodes": [
+            0,
+            1,
+            4,
+            11
+          ],
+          "edges": [
+            0,
+            3,
+            9,
+            11
+          ],
+          "lengthM": 408
+        },
+        "edgesBefore": 10,
+        "edgesAfter": 12,
+        "splitEdgeBefore": 10,
+        "splitEdgeAfter": 11
+      },
+      "pathfinding": {
+        "rootNodeId": 0,
+        "farthestNode": 38,
+        "path": {
+          "nodes": [
+            0,
+            11,
+            10,
+            12,
+            19,
+            25,
+            33,
+            30,
+            31,
+            35,
+            36,
+            37,
+            38
+          ],
+          "edges": [
+            11,
+            10,
+            12,
+            20,
+            32,
+            34,
+            37,
+            35,
+            40,
+            41,
+            42,
+            43
+          ],
+          "lengthM": 1230.8
+        },
+        "longestPathToAJunction": {
+          "nodes": [
+            0,
+            11,
+            10,
+            12,
+            19,
+            20,
+            26
+          ],
+          "edges": [
+            11,
+            10,
+            12,
+            20,
+            21,
+            33
+          ],
+          "lengthM": 620.4
+        }
+      },
+      "blockReadiness": {
+        "graphCycles": 6,
+        "planarFaces": 6,
+        "blockCandidates": 6,
+        "rejected": [
+          "buildable area 0.143 m² < 100 m²"
+        ],
+        "stableRoadIds": true,
+        "junctionNodes": 15,
+        "actualGeometry": true,
+        "roadWidth": "not stored (P01 assumption 12 / 8 m by order)",
+        "sourceGrowthEvents": true,
+        "cityId": "p00b-city-1",
+        "elevation3D": true
+      }
+    },
+    "6203": {
+      "before": {
+        "status": "growing",
+        "decisions": 40,
+        "committed": 40,
+        "lengthM": 5092.3,
+        "nodes": 36,
+        "edges": 41,
+        "components": 1,
+        "cycleRank": 6,
+        "planarFaces": 6,
+        "junctions": 14,
+        "junctionsPerKm": 2.749,
+        "deadEnds": 11,
+        "degree": {
+          "1": 11,
+          "2": 11,
+          "3": 7,
+          "4+": 7
+        },
+        "rootReachableRatio": 1,
+        "crossingRefusals": 22,
+        "intersectionsEvaluated": 0,
+        "validJunctions": 0,
+        "junctionCandidatesFeasible": 0,
+        "junctionRejections": {},
+        "loopJoins": 6,
+        "rejections": {
+          "grade": 1885,
+          "clearance": 28,
+          "crossing": 22,
+          "junction": 67
+        },
+        "maxGrade": 0.075,
+        "gradeAudit": {
+          "verifySpacingM": 0.5,
+          "maxRoadGrade": 0.075,
+          "maxGroundGrade": 0.075,
+          "maxGroundGrade1m": 0.075,
+          "maxContactM": 0.002,
+          "wetSamples": 0,
+          "violations": 0,
+          "roads": 41
+        },
+        "problems": [],
+        "crossingsWithoutJunction": 0,
+        "axialCoherence": 0.041,
+        "orthogonalCoherence": 0.17,
+        "ms": 489
+      },
+      "after": {
+        "status": "growing",
+        "decisions": 40,
+        "committed": 40,
+        "lengthM": 4973.9,
+        "nodes": 37,
+        "edges": 42,
+        "components": 1,
+        "cycleRank": 6,
+        "planarFaces": 6,
+        "junctions": 16,
+        "junctionsPerKm": 3.217,
+        "deadEnds": 11,
+        "degree": {
+          "1": 11,
+          "2": 10,
+          "3": 11,
+          "4+": 5
+        },
+        "rootReachableRatio": 1,
+        "crossingRefusals": 0,
+        "intersectionsEvaluated": 49,
+        "validJunctions": 1,
+        "junctionCandidatesFeasible": 3,
+        "junctionRejections": {
+          "clearance": 17,
+          "invalid": 26,
+          "grade": 3
+        },
+        "loopJoins": 6,
+        "rejections": {
+          "grade": 1759,
+          "clearance": 29,
+          "junction": 64,
+          "invalid": 26
+        },
+        "maxGrade": 0.075,
+        "gradeAudit": {
+          "verifySpacingM": 0.5,
+          "maxRoadGrade": 0.075,
+          "maxGroundGrade": 0.075,
+          "maxGroundGrade1m": 0.075,
+          "maxContactM": 0.002,
+          "wetSamples": 0,
+          "violations": 0,
+          "roads": 42
+        },
+        "problems": [],
+        "crossingsWithoutJunction": 0,
+        "axialCoherence": 0.12,
+        "orthogonalCoherence": 0.178,
+        "ms": 434
+      },
+      "ablationNoJunctionBonus": {
+        "status": "growing",
+        "decisions": 40,
+        "committed": 40,
+        "lengthM": 4973.9,
+        "nodes": 37,
+        "edges": 42,
+        "components": 1,
+        "cycleRank": 6,
+        "planarFaces": 6,
+        "junctions": 16,
+        "junctionsPerKm": 3.217,
+        "deadEnds": 11,
+        "degree": {
+          "1": 11,
+          "2": 10,
+          "3": 11,
+          "4+": 5
+        },
+        "rootReachableRatio": 1,
+        "crossingRefusals": 0,
+        "intersectionsEvaluated": 49,
+        "validJunctions": 1,
+        "junctionCandidatesFeasible": 3,
+        "junctionRejections": {
+          "clearance": 17,
+          "invalid": 26,
+          "grade": 3
+        },
+        "loopJoins": 6,
+        "rejections": {
+          "grade": 1759,
+          "clearance": 29,
+          "junction": 64,
+          "invalid": 26
+        },
+        "maxGrade": 0.075,
+        "gradeAudit": {
+          "verifySpacingM": 0.5,
+          "maxRoadGrade": 0.075,
+          "maxGroundGrade": 0.075,
+          "maxGroundGrade1m": 0.075,
+          "maxContactM": 0.002,
+          "wetSamples": 0,
+          "violations": 0,
+          "roads": 42
+        },
+        "problems": [],
+        "crossingsWithoutJunction": 0,
+        "axialCoherence": 0.12,
+        "orthogonalCoherence": 0.178,
+        "ms": 518
+      },
+      "deterministic": true,
+      "signatures": {
+        "before": {
+          "graph": "96A2F7D3",
+          "history": "F87ADB4E",
+          "fronts": "F5D2BDC4"
+        },
+        "after": {
+          "graph": "921EB4C6",
+          "history": "342E10CA",
+          "fronts": "5F165F8D"
+        }
+      },
+      "firstJunctionEvent": {
+        "step": 15,
+        "selected": "cand:15:front:4:side:2:T",
+        "split": {
+          "edgeId": 14,
+          "newEdgeId": 15,
+          "junctionNodeId": 15,
+          "atM": 77.43,
+          "junctionHeightM": 28.937,
+          "lengthBefore": 169.7,
+          "lengthsAfter": [
+            77.4,
+            92.3
+          ],
+          "existingPointsKept": true
+        },
+        "closesCycle": {
+          "nodes": [
+            4,
+            5,
+            15
+          ],
+          "edges": [
+            4,
+            15,
+            16
+          ],
+          "lengthM": 297.5
+        },
+        "edgesBefore": 15,
+        "edgesAfter": 17,
+        "splitEdgeBefore": 5,
+        "splitEdgeAfter": 15
+      },
+      "pathfinding": {
+        "rootNodeId": 0,
+        "farthestNode": 31,
+        "path": {
+          "nodes": [
+            0,
+            2,
+            8,
+            13,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            28,
+            29,
+            30,
+            31
+          ],
+          "edges": [
+            1,
+            7,
+            12,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            31,
+            32,
+            33,
+            34
+          ],
+          "lengthM": 1560
+        },
+        "longestPathToAJunction": {
+          "nodes": [
+            0,
+            2,
+            8,
+            13,
+            20,
+            21,
+            22
+          ],
+          "edges": [
+            1,
+            7,
+            12,
+            22,
+            23,
+            24
+          ],
+          "lengthM": 720
+        }
+      },
+      "blockReadiness": {
+        "graphCycles": 6,
+        "planarFaces": 6,
+        "blockCandidates": 6,
+        "rejected": [],
+        "stableRoadIds": true,
+        "junctionNodes": 16,
+        "actualGeometry": true,
+        "roadWidth": "not stored (P01 assumption 12 / 8 m by order)",
+        "sourceGrowthEvents": true,
+        "cityId": "p00b-city-1",
+        "elevation3D": true
+      }
+    }
+  },
+  "matrix": [
+    {
+      "id": "6201-P0.1-B0.1",
+      "off": {
+        "cycleRank": 5,
+        "junctionsPerKm": 2.018,
+        "deadEnds": 3,
+        "crossingRefusals": 8
+      },
+      "on": {
+        "cycleRank": 5,
+        "junctionsPerKm": 2.018,
+        "deadEnds": 3,
+        "splits": 0,
+        "problems": 0,
+        "crossings": 0,
+        "root": 1,
+        "gradeViolations": 0
+      }
+    },
+    {
+      "id": "6201-P0.1-B0.5",
+      "off": {
+        "cycleRank": 6,
+        "junctionsPerKm": 2.234,
+        "deadEnds": 6,
+        "crossingRefusals": 12
+      },
+      "on": {
+        "cycleRank": 10,
+        "junctionsPerKm": 3.237,
+        "deadEnds": 7,
+        "splits": 2,
+        "problems": 0,
+        "crossings": 0,
+        "root": 1,
+        "gradeViolations": 0
+      }
+    },
+    {
+      "id": "6201-P0.1-B0.9",
+      "off": {
+        "cycleRank": 7,
+        "junctionsPerKm": 2.801,
+        "deadEnds": 12,
+        "crossingRefusals": 27
+      },
+      "on": {
+        "cycleRank": 7,
+        "junctionsPerKm": 2.801,
+        "deadEnds": 12,
+        "splits": 0,
+        "problems": 0,
+        "crossings": 0,
+        "root": 1,
+        "gradeViolations": 0
+      }
+    },
+    {
+      "id": "6201-P0.5-B0.1",
+      "off": {
+        "cycleRank": 1,
+        "junctionsPerKm": 1.013,
+        "deadEnds": 6,
+        "crossingRefusals": 0
+      },
+      "on": {
+        "cycleRank": 1,
+        "junctionsPerKm": 1.013,
+        "deadEnds": 6,
+        "splits": 0,
+        "problems": 0,
+        "crossings": 0,
+        "root": 1,
+        "gradeViolations": 0
+      }
+    },
+    {
+      "id": "6201-P0.5-B0.5",
+      "off": {
+        "cycleRank": 9,
+        "junctionsPerKm": 3.076,
+        "deadEnds": 10,
+        "crossingRefusals": 5
+      },
+      "on": {
+        "cycleRank": 10,
+        "junctionsPerKm": 3.251,
+        "deadEnds": 9,
+        "splits": 2,
+        "problems": 0,
+        "crossings": 0,
+        "root": 1,
+        "gradeViolations": 0
+      }
+    },
+    {
+      "id": "6201-P0.5-B0.9",
+      "off": {
+        "cycleRank": 13,
+        "junctionsPerKm": 2.846,
+        "deadEnds": 0,
+        "crossingRefusals": 1
+      },
+      "on": {
+        "cycleRank": 12,
+        "junctionsPerKm": 3.688,
+        "deadEnds": 11,
+        "splits": 3,
+        "problems": 0,
+        "crossings": 0,
+        "root": 1,
+        "gradeViolations": 0
+      }
+    },
+    {
+      "id": "6201-P0.9-B0.1",
+      "off": {
+        "cycleRank": 0,
+        "junctionsPerKm": 0.407,
+        "deadEnds": 4,
+        "crossingRefusals": 0
+      },
+      "on": {
+        "cycleRank": 0,
+        "junctionsPerKm": 0.407,
+        "deadEnds": 4,
+        "splits": 0,
+        "problems": 0,
+        "crossings": 0,
+        "root": 1,
+        "gradeViolations": 0
+      }
+    },
+    {
+      "id": "6201-P0.9-B0.5",
+      "off": {
+        "cycleRank": 10,
+        "junctionsPerKm": 3.568,
+        "deadEnds": 7,
+        "crossingRefusals": 2
+      },
+      "on": {
+        "cycleRank": 12,
+        "junctionsPerKm": 4.171,
+        "deadEnds": 8,
+        "splits": 2,
+        "problems": 0,
+        "crossings": 0,
+        "root": 1,
+        "gradeViolations": 0
+      }
+    },
+    {
+      "id": "6201-P0.9-B0.9",
+      "off": {
+        "cycleRank": 8,
+        "junctionsPerKm": 3.319,
+        "deadEnds": 14,
+        "crossingRefusals": 30
+      },
+      "on": {
+        "cycleRank": 11,
+        "junctionsPerKm": 3.664,
+        "deadEnds": 10,
+        "splits": 2,
+        "problems": 0,
+        "crossings": 0,
+        "root": 1,
+        "gradeViolations": 0
+      }
+    },
+    {
+      "id": "6202-P0.1-B0.1",
+      "off": {
+        "cycleRank": 0,
+        "junctionsPerKm": 0.407,
+        "deadEnds": 4,
+        "crossingRefusals": 0
+      },
+      "on": {
+        "cycleRank": 0,
+        "junctionsPerKm": 0.407,
+        "deadEnds": 4,
+        "splits": 0,
+        "problems": 0,
+        "crossings": 0,
+        "root": 1,
+        "gradeViolations": 0
+      }
+    },
+    {
+      "id": "6202-P0.1-B0.5",
+      "off": {
+        "cycleRank": 5,
+        "junctionsPerKm": 2.507,
+        "deadEnds": 8,
+        "crossingRefusals": 6
+      },
+      "on": {
+        "cycleRank": 8,
+        "junctionsPerKm": 2.685,
+        "deadEnds": 3,
+        "splits": 1,
+        "problems": 0,
+        "crossings": 0,
+        "root": 1,
+        "gradeViolations": 0
+      }
+    },
+    {
+      "id": "6202-P0.1-B0.9",
+      "off": {
+        "cycleRank": 8,
+        "junctionsPerKm": 2.717,
+        "deadEnds": 6,
+        "crossingRefusals": 1
+      },
+      "on": {
+        "cycleRank": 11,
+        "junctionsPerKm": 3.605,
+        "deadEnds": 7,
+        "splits": 3,
+        "problems": 0,
+        "crossings": 0,
+        "root": 1,
+        "gradeViolations": 0
+      }
+    },
+    {
+      "id": "6202-P0.5-B0.1",
+      "off": {
+        "cycleRank": 0,
+        "junctionsPerKm": 0.407,
+        "deadEnds": 4,
+        "crossingRefusals": 0
+      },
+      "on": {
+        "cycleRank": 0,
+        "junctionsPerKm": 0.407,
+        "deadEnds": 4,
+        "splits": 0,
+        "problems": 0,
+        "crossings": 0,
+        "root": 1,
+        "gradeViolations": 0
+      }
+    },
+    {
+      "id": "6202-P0.5-B0.5",
+      "off": {
+        "cycleRank": 8,
+        "junctionsPerKm": 3.021,
+        "deadEnds": 7,
+        "crossingRefusals": 1
+      },
+      "on": {
+        "cycleRank": 10,
+        "junctionsPerKm": 3.546,
+        "deadEnds": 9,
+        "splits": 2,
+        "problems": 0,
+        "crossings": 0,
+        "root": 1,
+        "gradeViolations": 0
+      }
+    },
+    {
+      "id": "6202-P0.5-B0.9",
+      "off": {
+        "cycleRank": 6,
+        "junctionsPerKm": 2.904,
+        "deadEnds": 10,
+        "crossingRefusals": 21
+      },
+      "on": {
+        "cycleRank": 6,
+        "junctionsPerKm": 3.034,
+        "deadEnds": 12,
+        "splits": 1,
+        "problems": 0,
+        "crossings": 0,
+        "root": 1,
+        "gradeViolations": 0
+      }
+    },
+    {
+      "id": "6202-P0.9-B0.1",
+      "off": {
+        "cycleRank": 0,
+        "junctionsPerKm": 0.203,
+        "deadEnds": 3,
+        "crossingRefusals": 0
+      },
+      "on": {
+        "cycleRank": 0,
+        "junctionsPerKm": 0.203,
+        "deadEnds": 3,
+        "splits": 0,
+        "problems": 0,
+        "crossings": 0,
+        "root": 1,
+        "gradeViolations": 0
+      }
+    },
+    {
+      "id": "6202-P0.9-B0.5",
+      "off": {
+        "cycleRank": 6,
+        "junctionsPerKm": 2.808,
+        "deadEnds": 9,
+        "crossingRefusals": 11
+      },
+      "on": {
+        "cycleRank": 8,
+        "junctionsPerKm": 3.243,
+        "deadEnds": 10,
+        "splits": 4,
+        "problems": 0,
+        "crossings": 0,
+        "root": 1,
+        "gradeViolations": 0
+      }
+    },
+    {
+      "id": "6202-P0.9-B0.9",
+      "off": {
+        "cycleRank": 10,
+        "junctionsPerKm": 3.106,
+        "deadEnds": 9,
+        "crossingRefusals": 4
+      },
+      "on": {
+        "cycleRank": 9,
+        "junctionsPerKm": 3.08,
+        "deadEnds": 13,
+        "splits": 3,
+        "problems": 0,
+        "crossings": 0,
+        "root": 1,
+        "gradeViolations": 0
+      }
+    },
+    {
+      "id": "6203-P0.1-B0.1",
+      "off": {
+        "cycleRank": 1,
+        "junctionsPerKm": 1.013,
+        "deadEnds": 6,
+        "crossingRefusals": 0
+      },
+      "on": {
+        "cycleRank": 1,
+        "junctionsPerKm": 1.013,
+        "deadEnds": 6,
+        "splits": 0,
+        "problems": 0,
+        "crossings": 0,
+        "root": 1,
+        "gradeViolations": 0
+      }
+    },
+    {
+      "id": "6203-P0.1-B0.5",
+      "off": {
+        "cycleRank": 5,
+        "junctionsPerKm": 1.98,
+        "deadEnds": 8,
+        "crossingRefusals": 3
+      },
+      "on": {
+        "cycleRank": 11,
+        "junctionsPerKm": 3.398,
+        "deadEnds": 8,
+        "splits": 3,
+        "problems": 0,
+        "crossings": 0,
+        "root": 1,
+        "gradeViolations": 0
+      }
+    },
+    {
+      "id": "6203-P0.1-B0.9",
+      "off": {
+        "cycleRank": 7,
+        "junctionsPerKm": 2.788,
+        "deadEnds": 9,
+        "crossingRefusals": 5
+      },
+      "on": {
+        "cycleRank": 7,
+        "junctionsPerKm": 3.046,
+        "deadEnds": 12,
+        "splits": 1,
+        "problems": 0,
+        "crossings": 0,
+        "root": 1,
+        "gradeViolations": 0
+      }
+    },
+    {
+      "id": "6203-P0.5-B0.1",
+      "off": {
+        "cycleRank": 0,
+        "junctionsPerKm": 0.407,
+        "deadEnds": 5,
+        "crossingRefusals": 0
+      },
+      "on": {
+        "cycleRank": 0,
+        "junctionsPerKm": 0.407,
+        "deadEnds": 5,
+        "splits": 0,
+        "problems": 0,
+        "crossings": 0,
+        "root": 1,
+        "gradeViolations": 0
+      }
+    },
+    {
+      "id": "6203-P0.5-B0.5",
+      "off": {
+        "cycleRank": 10,
+        "junctionsPerKm": 3.432,
+        "deadEnds": 8,
+        "crossingRefusals": 5
+      },
+      "on": {
+        "cycleRank": 13,
+        "junctionsPerKm": 4.172,
+        "deadEnds": 9,
+        "splits": 3,
+        "problems": 0,
+        "crossings": 0,
+        "root": 1,
+        "gradeViolations": 0
+      }
+    },
+    {
+      "id": "6203-P0.5-B0.9",
+      "off": {
+        "cycleRank": 12,
+        "junctionsPerKm": 3.191,
+        "deadEnds": 7,
+        "crossingRefusals": 15
+      },
+      "on": {
+        "cycleRank": 12,
+        "junctionsPerKm": 3.191,
+        "deadEnds": 7,
+        "splits": 0,
+        "problems": 0,
+        "crossings": 0,
+        "root": 1,
+        "gradeViolations": 0
+      }
+    },
+    {
+      "id": "6203-P0.9-B0.1",
+      "off": {
+        "cycleRank": 1,
+        "junctionsPerKm": 1.411,
+        "deadEnds": 8,
+        "crossingRefusals": 33
+      },
+      "on": {
+        "cycleRank": 2,
+        "junctionsPerKm": 1.634,
+        "deadEnds": 7,
+        "splits": 1,
+        "problems": 0,
+        "crossings": 0,
+        "root": 1,
+        "gradeViolations": 0
+      }
+    },
+    {
+      "id": "6203-P0.9-B0.5",
+      "off": {
+        "cycleRank": 6,
+        "junctionsPerKm": 2.976,
+        "deadEnds": 13,
+        "crossingRefusals": 24
+      },
+      "on": {
+        "cycleRank": 10,
+        "junctionsPerKm": 3.4,
+        "deadEnds": 9,
+        "splits": 2,
+        "problems": 0,
+        "crossings": 0,
+        "root": 1,
+        "gradeViolations": 0
+      }
+    },
+    {
+      "id": "6203-P0.9-B0.9",
+      "off": {
+        "cycleRank": 9,
+        "junctionsPerKm": 2.875,
+        "deadEnds": 10,
+        "crossingRefusals": 1
+      },
+      "on": {
+        "cycleRank": 9,
+        "junctionsPerKm": 2.875,
+        "deadEnds": 10,
+        "splits": 0,
+        "problems": 0,
+        "crossings": 0,
+        "root": 1,
+        "gradeViolations": 0
+      }
+    }
+  ]
+}

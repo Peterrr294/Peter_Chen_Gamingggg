@@ -1,0 +1,1841 @@
+{
+ "task": "GROWTH-02A road geometry",
+ "worlds": [
+  {
+   "seed": 6202,
+   "geometryPolicy": "g01e",
+   "hash": "7d60df5b",
+   "events": [
+    {
+     "drag": "east",
+     "ms": 12167,
+     "grown": [
+      "c_-3_0",
+      "c_-2_0"
+     ],
+     "refused": [],
+     "integrity": [
+      [
+       "c_-3_0",
+       "connected"
+      ],
+      [
+       "c_-2_0",
+       "acceptedWithGeographicIsolation"
+      ]
+     ],
+     "seams": [
+      [
+       "c_-3_0|c_-2_0",
+       "healed",
+       12
+      ],
+      [
+       "c_-4_0|c_-3_0",
+       "healed",
+       11
+      ]
+     ]
+    },
+    {
+     "drag": "south",
+     "ms": 12214,
+     "grown": [
+      "c_-4_1",
+      "c_-4_2"
+     ],
+     "refused": [],
+     "integrity": [
+      [
+       "c_-4_1",
+       "connected"
+      ],
+      [
+       "c_-4_2",
+       "connected"
+      ]
+     ],
+     "seams": [
+      [
+       "c_-4_0|c_-4_1",
+       "healed",
+       3
+      ],
+      [
+       "c_-4_1|c_-4_2",
+       "healed",
+       1
+      ]
+     ]
+    },
+    {
+     "drag": "north",
+     "ms": 11992,
+     "grown": [
+      "c_-4_-1",
+      "c_-4_-2"
+     ],
+     "refused": [],
+     "integrity": [
+      [
+       "c_-4_-1",
+       "acceptedWithGeographicIsolation"
+      ],
+      [
+       "c_-4_-2",
+       "acceptedWithGeographicIsolation"
+      ]
+     ],
+     "seams": [
+      [
+       "c_-4_-1|c_-4_0",
+       "healed",
+       2
+      ],
+      [
+       "c_-4_-2|c_-4_-1",
+       "healed",
+       5
+      ]
+     ]
+    }
+   ],
+   "regions": [
+    {
+     "id": "c_-2_0",
+     "axisDeg": 88.8,
+     "axisSource": "inherited from c_-3_0",
+     "snappedFromDeg": null,
+     "streetToRegionEdgeDeg": 1.2,
+     "spacing": [
+      200,
+      80
+     ],
+     "classes": {
+      "primary/secondary grid": {
+       "edges": 106,
+       "lengthM": 11373,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 1.2
+      },
+      "grid (truncated by terrain or water)": {
+       "edges": 47,
+       "lengthM": 3253,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 1.2
+      },
+      "grid bridge candidate": {
+       "edges": 1,
+       "lengthM": 37,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 1.2
+      },
+      "adaptive connector": {
+       "edges": 6,
+       "lengthM": 540,
+       "devGridMax": 43.8,
+       "deviatingLengthM": 540,
+       "meanDevFromGridDeg": 24.221,
+       "meanDevFromWorldFrameDeg": 23.969
+      }
+     },
+     "gridKinks": 0,
+     "edgeLots": 21,
+     "wedgeLots": 1,
+     "regionEdgeStrips": 27,
+     "deadEnds": 36,
+     "signatures": {
+      "height": "FDF39515",
+      "water": "01074180",
+      "network": "EBEB0069",
+      "blocks": "3084EE02",
+      "parcels": "0EEDE328",
+      "buildings": "C0B8C94D",
+      "ramps": "2A4ECB09"
+     }
+    },
+    {
+     "id": "c_-3_0",
+     "axisDeg": 88.8,
+     "axisSource": "inherited from c_-4_0",
+     "snappedFromDeg": null,
+     "streetToRegionEdgeDeg": 1.2,
+     "spacing": [
+      200,
+      80
+     ],
+     "classes": {
+      "primary/secondary grid": {
+       "edges": 143,
+       "lengthM": 17724,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 1.2
+      },
+      "grid (truncated by terrain or water)": {
+       "edges": 5,
+       "lengthM": 432,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 1.2
+      }
+     },
+     "gridKinks": 0,
+     "edgeLots": 71,
+     "wedgeLots": 19,
+     "regionEdgeStrips": 19,
+     "deadEnds": 5,
+     "signatures": {
+      "height": "C623029A",
+      "water": "8833952D",
+      "network": "C36E530E",
+      "blocks": "AC9DFA08",
+      "parcels": "1C2A3C82",
+      "buildings": "6F8DDC34",
+      "ramps": "DE92104B"
+     }
+    },
+    {
+     "id": "c_-4_-1",
+     "axisDeg": 88.8,
+     "axisSource": "inherited from c_-4_0",
+     "snappedFromDeg": null,
+     "streetToRegionEdgeDeg": 1.2,
+     "spacing": [
+      200,
+      80
+     ],
+     "classes": {
+      "primary/secondary grid": {
+       "edges": 104,
+       "lengthM": 12423,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 1.2
+      },
+      "grid (truncated by terrain or water)": {
+       "edges": 31,
+       "lengthM": 2748,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 1.2
+      },
+      "adaptive connector": {
+       "edges": 1,
+       "lengthM": 273,
+       "devGridMax": 43.8,
+       "deviatingLengthM": 273,
+       "meanDevFromGridDeg": 10.267,
+       "meanDevFromWorldFrameDeg": 9.773
+      }
+     },
+     "gridKinks": 0,
+     "edgeLots": 47,
+     "wedgeLots": 24,
+     "regionEdgeStrips": 3,
+     "deadEnds": 29,
+     "signatures": {
+      "height": "2F1DDBAA",
+      "water": "F9790CA2",
+      "network": "09BD8B24",
+      "blocks": "FEB71B56",
+      "parcels": "33B1503C",
+      "buildings": "1455E581",
+      "ramps": "9ABD191A"
+     }
+    },
+    {
+     "id": "c_-4_-2",
+     "axisDeg": 88.8,
+     "axisSource": "inherited from c_-4_-1",
+     "snappedFromDeg": null,
+     "streetToRegionEdgeDeg": 1.2,
+     "spacing": [
+      200,
+      80
+     ],
+     "classes": {
+      "primary/secondary grid": {
+       "edges": 120,
+       "lengthM": 13534,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 1.2
+      },
+      "grid (truncated by terrain or water)": {
+       "edges": 27,
+       "lengthM": 2971,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 1.2
+      }
+     },
+     "gridKinks": 0,
+     "edgeLots": 50,
+     "wedgeLots": 12,
+     "regionEdgeStrips": 48,
+     "deadEnds": 27,
+     "signatures": {
+      "height": "F8A46BB8",
+      "water": "00771DB3",
+      "network": "9FC9CEF0",
+      "blocks": "3B41F93E",
+      "parcels": "B9F406D0",
+      "buildings": "34A65105",
+      "ramps": "76FE1BFD"
+     }
+    },
+    {
+     "id": "c_-4_0",
+     "axisDeg": 88.8,
+     "axisSource": "terrainAnalysis.dominantDirection.waterAxis (value 6.13 ≥ 4)",
+     "snappedFromDeg": null,
+     "streetToRegionEdgeDeg": 1.2,
+     "spacing": [
+      200,
+      80
+     ],
+     "classes": {
+      "primary/secondary grid": {
+       "edges": 100,
+       "lengthM": 12548,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 1.2
+      },
+      "grid (truncated by terrain or water)": {
+       "edges": 34,
+       "lengthM": 2548,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 1.2
+      },
+      "adaptive connector": {
+       "edges": 1,
+       "lengthM": 15,
+       "devGridMax": 11.434,
+       "deviatingLengthM": 15,
+       "meanDevFromGridDeg": 2.936,
+       "meanDevFromWorldFrameDeg": 1.736
+      }
+     },
+     "gridKinks": 0,
+     "edgeLots": 23,
+     "wedgeLots": 4,
+     "regionEdgeStrips": 0,
+     "deadEnds": 32,
+     "signatures": {
+      "height": "2171E6E8",
+      "water": "BC400112",
+      "network": "85967557",
+      "blocks": "78065F3F",
+      "parcels": "19719F21",
+      "buildings": "D47D3180"
+     }
+    },
+    {
+     "id": "c_-4_1",
+     "axisDeg": 88.8,
+     "axisSource": "inherited from c_-4_0",
+     "snappedFromDeg": null,
+     "streetToRegionEdgeDeg": 1.2,
+     "spacing": [
+      200,
+      80
+     ],
+     "classes": {
+      "primary/secondary grid": {
+       "edges": 127,
+       "lengthM": 16030,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 1.2
+      },
+      "grid (truncated by terrain or water)": {
+       "edges": 15,
+       "lengthM": 982,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 1.2
+      },
+      "grid bridge candidate": {
+       "edges": 2,
+       "lengthM": 43,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 1.2
+      }
+     },
+     "gridKinks": 0,
+     "edgeLots": 47,
+     "wedgeLots": 1,
+     "regionEdgeStrips": 0,
+     "deadEnds": 11,
+     "signatures": {
+      "height": "0E853714",
+      "water": "9E83711C",
+      "network": "A394194B",
+      "blocks": "2F50586B",
+      "parcels": "7DDA2AD5",
+      "buildings": "2390E7CF",
+      "ramps": "FEA05791"
+     }
+    },
+    {
+     "id": "c_-4_2",
+     "axisDeg": 88.8,
+     "axisSource": "inherited from c_-4_1",
+     "snappedFromDeg": null,
+     "streetToRegionEdgeDeg": 1.2,
+     "spacing": [
+      200,
+      80
+     ],
+     "classes": {
+      "primary/secondary grid": {
+       "edges": 129,
+       "lengthM": 15936,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 1.2
+      },
+      "grid (truncated by terrain or water)": {
+       "edges": 12,
+       "lengthM": 956,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 1.2
+      }
+     },
+     "gridKinks": 0,
+     "edgeLots": 61,
+     "wedgeLots": 0,
+     "regionEdgeStrips": 0,
+     "deadEnds": 12,
+     "signatures": {
+      "height": "2010A2F5",
+      "water": "D03A151F",
+      "network": "83D975D7",
+      "blocks": "26C51461",
+      "parcels": "7E17CB93",
+      "buildings": "6C2FC749",
+      "ramps": "CA3012A9"
+     }
+    }
+   ]
+  },
+  {
+   "seed": 6202,
+   "geometryPolicy": "g02a",
+   "hash": "ee1cde0f",
+   "events": [
+    {
+     "drag": "east",
+     "ms": 17632,
+     "grown": [
+      "c_-3_0",
+      "c_-2_0"
+     ],
+     "refused": [],
+     "integrity": [
+      [
+       "c_-3_0",
+       "connected"
+      ],
+      [
+       "c_-2_0",
+       "acceptedWithGeographicIsolation"
+      ]
+     ],
+     "seams": [
+      [
+       "c_-3_0|c_-2_0",
+       "healed",
+       12
+      ],
+      [
+       "c_-4_0|c_-3_0",
+       "healed",
+       11
+      ]
+     ]
+    },
+    {
+     "drag": "south",
+     "ms": 12751,
+     "grown": [
+      "c_-4_1",
+      "c_-4_2"
+     ],
+     "refused": [],
+     "integrity": [
+      [
+       "c_-4_1",
+       "connected"
+      ],
+      [
+       "c_-4_2",
+       "connected"
+      ]
+     ],
+     "seams": [
+      [
+       "c_-4_0|c_-4_1",
+       "healed",
+       3
+      ],
+      [
+       "c_-4_1|c_-4_2",
+       "none",
+       0
+      ]
+     ]
+    },
+    {
+     "drag": "north",
+     "ms": 13330,
+     "grown": [
+      "c_-4_-1",
+      "c_-4_-2"
+     ],
+     "refused": [],
+     "integrity": [
+      [
+       "c_-4_-1",
+       "acceptedWithGeographicIsolation"
+      ],
+      [
+       "c_-4_-2",
+       "acceptedWithGeographicIsolation"
+      ]
+     ],
+     "seams": [
+      [
+       "c_-4_-1|c_-4_0",
+       "healed",
+       2
+      ],
+      [
+       "c_-4_-2|c_-4_-1",
+       "healed",
+       5
+      ]
+     ]
+    }
+   ],
+   "regions": [
+    {
+     "id": "c_-2_0",
+     "axisDeg": 90,
+     "axisSource": "inherited from c_-3_0",
+     "snappedFromDeg": null,
+     "streetToRegionEdgeDeg": 0,
+     "spacing": [
+      200,
+      80
+     ],
+     "classes": {
+      "primary/secondary grid": {
+       "edges": 124,
+       "lengthM": 12792,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 0
+      },
+      "grid (truncated by terrain or water)": {
+       "edges": 46,
+       "lengthM": 3040,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 0
+      },
+      "grid bridge candidate": {
+       "edges": 2,
+       "lengthM": 36,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 0
+      },
+      "adaptive connector": {
+       "edges": 5,
+       "lengthM": 326,
+       "devGridMax": 45,
+       "deviatingLengthM": 282,
+       "meanDevFromGridDeg": 27.591,
+       "meanDevFromWorldFrameDeg": 27.591
+      }
+     },
+     "gridKinks": 0,
+     "edgeLots": 6,
+     "wedgeLots": 1,
+     "regionEdgeStrips": 109,
+     "deadEnds": 36,
+     "signatures": {
+      "height": "FDF39515",
+      "water": "01074180",
+      "network": "8A615A8B",
+      "blocks": "738552C6",
+      "parcels": "C6F8755D",
+      "buildings": "A3BE015F",
+      "ramps": "D28B4F59"
+     }
+    },
+    {
+     "id": "c_-3_0",
+     "axisDeg": 90,
+     "axisSource": "inherited from c_-4_0",
+     "snappedFromDeg": null,
+     "streetToRegionEdgeDeg": 0,
+     "spacing": [
+      200,
+      80
+     ],
+     "classes": {
+      "primary/secondary grid": {
+       "edges": 143,
+       "lengthM": 17704,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 0
+      },
+      "grid (truncated by terrain or water)": {
+       "edges": 4,
+       "lengthM": 504,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 0
+      }
+     },
+     "gridKinks": 0,
+     "edgeLots": 11,
+     "wedgeLots": 3,
+     "regionEdgeStrips": 61,
+     "deadEnds": 4,
+     "signatures": {
+      "height": "C623029A",
+      "water": "8833952D",
+      "network": "7DA686F2",
+      "blocks": "09876964",
+      "parcels": "BA0B64BB",
+      "buildings": "ECC1A0F8",
+      "ramps": "92F268D2"
+     }
+    },
+    {
+     "id": "c_-4_-1",
+     "axisDeg": 90,
+     "axisSource": "inherited from c_-4_0",
+     "snappedFromDeg": null,
+     "streetToRegionEdgeDeg": 0,
+     "spacing": [
+      200,
+      80
+     ],
+     "classes": {
+      "primary/secondary grid": {
+       "edges": 104,
+       "lengthM": 12522,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 0
+      },
+      "grid (truncated by terrain or water)": {
+       "edges": 38,
+       "lengthM": 2868,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 0
+      },
+      "adaptive connector": {
+       "edges": 3,
+       "lengthM": 442,
+       "devGridMax": 45,
+       "deviatingLengthM": 182,
+       "meanDevFromGridDeg": 11.611,
+       "meanDevFromWorldFrameDeg": 11.611
+      }
+     },
+     "gridKinks": 0,
+     "edgeLots": 51,
+     "wedgeLots": 11,
+     "regionEdgeStrips": 0,
+     "deadEnds": 35,
+     "signatures": {
+      "height": "2F1DDBAA",
+      "water": "F9790CA2",
+      "network": "EE571752",
+      "blocks": "07D16FEF",
+      "parcels": "F15A3B86",
+      "buildings": "BC55BEE8",
+      "ramps": "F1963B28"
+     }
+    },
+    {
+     "id": "c_-4_-2",
+     "axisDeg": 90,
+     "axisSource": "inherited from c_-4_-1",
+     "snappedFromDeg": null,
+     "streetToRegionEdgeDeg": 0,
+     "spacing": [
+      200,
+      80
+     ],
+     "classes": {
+      "grid (truncated by terrain or water)": {
+       "edges": 32,
+       "lengthM": 2966,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 0
+      },
+      "primary/secondary grid": {
+       "edges": 114,
+       "lengthM": 13333,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 0
+      }
+     },
+     "gridKinks": 0,
+     "edgeLots": 39,
+     "wedgeLots": 2,
+     "regionEdgeStrips": 49,
+     "deadEnds": 32,
+     "signatures": {
+      "height": "F8A46BB8",
+      "water": "00771DB3",
+      "network": "DA14B29C",
+      "blocks": "7BC61CCE",
+      "parcels": "87562EBB",
+      "buildings": "54A8F5A0",
+      "ramps": "4F39DBE1"
+     }
+    },
+    {
+     "id": "c_-4_0",
+     "axisDeg": 90,
+     "axisSource": "terrainAnalysis.dominantDirection.waterAxis (value 6.13 ≥ 4)",
+     "snappedFromDeg": 88.8,
+     "streetToRegionEdgeDeg": 0,
+     "spacing": [
+      200,
+      80
+     ],
+     "classes": {
+      "primary/secondary grid": {
+       "edges": 99,
+       "lengthM": 12481,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 0
+      },
+      "grid (truncated by terrain or water)": {
+       "edges": 34,
+       "lengthM": 2614,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 0
+      },
+      "adaptive connector": {
+       "edges": 2,
+       "lengthM": 191,
+       "devGridMax": 45,
+       "deviatingLengthM": 183,
+       "meanDevFromGridDeg": 31.202,
+       "meanDevFromWorldFrameDeg": 31.202
+      }
+     },
+     "gridKinks": 0,
+     "edgeLots": 19,
+     "wedgeLots": 2,
+     "regionEdgeStrips": 0,
+     "deadEnds": 30,
+     "signatures": {
+      "height": "2171E6E8",
+      "water": "BC400112",
+      "network": "B1A3A641",
+      "blocks": "4492BEC9",
+      "parcels": "2F33D64B",
+      "buildings": "C4BB5D20"
+     }
+    },
+    {
+     "id": "c_-4_1",
+     "axisDeg": 90,
+     "axisSource": "inherited from c_-4_0",
+     "snappedFromDeg": null,
+     "streetToRegionEdgeDeg": 0,
+     "spacing": [
+      200,
+      80
+     ],
+     "classes": {
+      "primary/secondary grid": {
+       "edges": 131,
+       "lengthM": 16290,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 0
+      },
+      "grid (truncated by terrain or water)": {
+       "edges": 15,
+       "lengthM": 1149,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 0
+      },
+      "grid bridge candidate": {
+       "edges": 1,
+       "lengthM": 22,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 0
+      }
+     },
+     "gridKinks": 0,
+     "edgeLots": 43,
+     "wedgeLots": 0,
+     "regionEdgeStrips": 0,
+     "deadEnds": 13,
+     "signatures": {
+      "height": "0E853714",
+      "water": "9E83711C",
+      "network": "6C4F2418",
+      "blocks": "6773EB02",
+      "parcels": "FB3527BB",
+      "buildings": "CF2A32B3",
+      "ramps": "6D334B17"
+     }
+    },
+    {
+     "id": "c_-4_2",
+     "axisDeg": 90,
+     "axisSource": "inherited from c_-4_1",
+     "snappedFromDeg": null,
+     "streetToRegionEdgeDeg": 0,
+     "spacing": [
+      200,
+      80
+     ],
+     "classes": {
+      "primary/secondary grid": {
+       "edges": 125,
+       "lengthM": 15728,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 0
+      },
+      "grid (truncated by terrain or water)": {
+       "edges": 14,
+       "lengthM": 894,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 0
+      }
+     },
+     "gridKinks": 0,
+     "edgeLots": 67,
+     "wedgeLots": 2,
+     "regionEdgeStrips": 0,
+     "deadEnds": 14,
+     "signatures": {
+      "height": "2010A2F5",
+      "water": "D03A151F",
+      "network": "ECCE35C3",
+      "blocks": "1028AED9",
+      "parcels": "2743954B",
+      "buildings": "946ABEB6",
+      "ramps": "D382CC9E"
+     }
+    }
+   ]
+  },
+  {
+   "seed": 1009,
+   "geometryPolicy": "g01e",
+   "hash": "5b20b2ad",
+   "events": [
+    {
+     "drag": "east",
+     "ms": 12846,
+     "grown": [
+      "c_1_-1",
+      "c_2_-1"
+     ],
+     "refused": [],
+     "integrity": [
+      [
+       "c_1_-1",
+       "acceptedWithGeographicIsolation"
+      ],
+      [
+       "c_2_-1",
+       "connected"
+      ]
+     ],
+     "seams": [
+      [
+       "c_0_-1|c_1_-1",
+       "healed",
+       5
+      ],
+      [
+       "c_1_-1|c_2_-1",
+       "healed",
+       4
+      ]
+     ]
+    }
+   ],
+   "regions": [
+    {
+     "id": "c_0_-1",
+     "axisDeg": 0,
+     "axisSource": "default 0° (no direction evidence)",
+     "snappedFromDeg": null,
+     "streetToRegionEdgeDeg": 0,
+     "spacing": [
+      200,
+      80
+     ],
+     "classes": {
+      "primary/secondary grid": {
+       "edges": 138,
+       "lengthM": 17076,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 0
+      },
+      "grid (truncated by terrain or water)": {
+       "edges": 12,
+       "lengthM": 1069,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 0
+      }
+     },
+     "gridKinks": 0,
+     "edgeLots": 49,
+     "wedgeLots": 2,
+     "regionEdgeStrips": 0,
+     "deadEnds": 12,
+     "signatures": {
+      "height": "5757E415",
+      "water": "B53BAA97",
+      "network": "B7EC7ED8",
+      "blocks": "62A81AE5",
+      "parcels": "46F740DE",
+      "buildings": "3B6D3DDB"
+     }
+    },
+    {
+     "id": "c_1_-1",
+     "axisDeg": 0,
+     "axisSource": "inherited from c_0_-1",
+     "snappedFromDeg": null,
+     "streetToRegionEdgeDeg": 0,
+     "spacing": [
+      200,
+      80
+     ],
+     "classes": {
+      "primary/secondary grid": {
+       "edges": 132,
+       "lengthM": 16116,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 0
+      },
+      "grid (truncated by terrain or water)": {
+       "edges": 20,
+       "lengthM": 1784,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 0
+      }
+     },
+     "gridKinks": 0,
+     "edgeLots": 49,
+     "wedgeLots": 0,
+     "regionEdgeStrips": 56,
+     "deadEnds": 20,
+     "signatures": {
+      "height": "A482C201",
+      "water": "7F6EF3AD",
+      "network": "A9E064D2",
+      "blocks": "65DB6E8E",
+      "parcels": "DFA26F73",
+      "buildings": "398C7579",
+      "ramps": "EFEFC840"
+     }
+    },
+    {
+     "id": "c_2_-1",
+     "axisDeg": 0,
+     "axisSource": "inherited from c_1_-1",
+     "snappedFromDeg": null,
+     "streetToRegionEdgeDeg": 0,
+     "spacing": [
+      200,
+      80
+     ],
+     "classes": {
+      "primary/secondary grid": {
+       "edges": 142,
+       "lengthM": 17437,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 0
+      },
+      "grid (truncated by terrain or water)": {
+       "edges": 6,
+       "lengthM": 707,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 0
+      }
+     },
+     "gridKinks": 0,
+     "edgeLots": 111,
+     "wedgeLots": 15,
+     "regionEdgeStrips": 0,
+     "deadEnds": 6,
+     "signatures": {
+      "height": "2A5FDF67",
+      "water": "C9C5F3FF",
+      "network": "8117B9D6",
+      "blocks": "3608A9F9",
+      "parcels": "F434280B",
+      "buildings": "A563BCC2",
+      "ramps": "698CC550"
+     }
+    }
+   ]
+  },
+  {
+   "seed": 1009,
+   "geometryPolicy": "g02a",
+   "hash": "5b20b2ad",
+   "events": [
+    {
+     "drag": "east",
+     "ms": 13322,
+     "grown": [
+      "c_1_-1",
+      "c_2_-1"
+     ],
+     "refused": [],
+     "integrity": [
+      [
+       "c_1_-1",
+       "acceptedWithGeographicIsolation"
+      ],
+      [
+       "c_2_-1",
+       "connected"
+      ]
+     ],
+     "seams": [
+      [
+       "c_0_-1|c_1_-1",
+       "healed",
+       5
+      ],
+      [
+       "c_1_-1|c_2_-1",
+       "healed",
+       4
+      ]
+     ]
+    }
+   ],
+   "regions": [
+    {
+     "id": "c_0_-1",
+     "axisDeg": 0,
+     "axisSource": "default 0° (no direction evidence)",
+     "snappedFromDeg": null,
+     "streetToRegionEdgeDeg": 0,
+     "spacing": [
+      200,
+      80
+     ],
+     "classes": {
+      "primary/secondary grid": {
+       "edges": 138,
+       "lengthM": 17076,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 0
+      },
+      "grid (truncated by terrain or water)": {
+       "edges": 12,
+       "lengthM": 1069,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 0
+      }
+     },
+     "gridKinks": 0,
+     "edgeLots": 49,
+     "wedgeLots": 2,
+     "regionEdgeStrips": 0,
+     "deadEnds": 12,
+     "signatures": {
+      "height": "5757E415",
+      "water": "B53BAA97",
+      "network": "B7EC7ED8",
+      "blocks": "62A81AE5",
+      "parcels": "46F740DE",
+      "buildings": "3B6D3DDB"
+     }
+    },
+    {
+     "id": "c_1_-1",
+     "axisDeg": 0,
+     "axisSource": "inherited from c_0_-1",
+     "snappedFromDeg": null,
+     "streetToRegionEdgeDeg": 0,
+     "spacing": [
+      200,
+      80
+     ],
+     "classes": {
+      "primary/secondary grid": {
+       "edges": 132,
+       "lengthM": 16116,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 0
+      },
+      "grid (truncated by terrain or water)": {
+       "edges": 20,
+       "lengthM": 1784,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 0
+      }
+     },
+     "gridKinks": 0,
+     "edgeLots": 49,
+     "wedgeLots": 0,
+     "regionEdgeStrips": 56,
+     "deadEnds": 20,
+     "signatures": {
+      "height": "A482C201",
+      "water": "7F6EF3AD",
+      "network": "A9E064D2",
+      "blocks": "65DB6E8E",
+      "parcels": "DFA26F73",
+      "buildings": "398C7579",
+      "ramps": "EFEFC840"
+     }
+    },
+    {
+     "id": "c_2_-1",
+     "axisDeg": 0,
+     "axisSource": "inherited from c_1_-1",
+     "snappedFromDeg": null,
+     "streetToRegionEdgeDeg": 0,
+     "spacing": [
+      200,
+      80
+     ],
+     "classes": {
+      "primary/secondary grid": {
+       "edges": 142,
+       "lengthM": 17437,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 0
+      },
+      "grid (truncated by terrain or water)": {
+       "edges": 6,
+       "lengthM": 707,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 0
+      }
+     },
+     "gridKinks": 0,
+     "edgeLots": 111,
+     "wedgeLots": 15,
+     "regionEdgeStrips": 0,
+     "deadEnds": 6,
+     "signatures": {
+      "height": "2A5FDF67",
+      "water": "C9C5F3FF",
+      "network": "8117B9D6",
+      "blocks": "3608A9F9",
+      "parcels": "F434280B",
+      "buildings": "A563BCC2",
+      "ramps": "698CC550"
+     }
+    }
+   ]
+  },
+  {
+   "seed": 4242,
+   "geometryPolicy": "g01e",
+   "hash": "52c745f0",
+   "events": [
+    {
+     "drag": "east",
+     "ms": 10372,
+     "grown": [
+      "c_-4_2",
+      "c_-3_2"
+     ],
+     "refused": [],
+     "integrity": [
+      [
+       "c_-4_2",
+       "acceptedWithGeographicIsolation"
+      ],
+      [
+       "c_-3_2",
+       "connected"
+      ]
+     ],
+     "seams": [
+      [
+       "c_-4_2|c_-3_2",
+       "healed",
+       1
+      ],
+      [
+       "c_-5_2|c_-4_2",
+       "healed",
+       4
+      ]
+     ]
+    }
+   ],
+   "regions": [
+    {
+     "id": "c_-3_2",
+     "axisDeg": 0,
+     "axisSource": "inherited from c_-4_2",
+     "snappedFromDeg": null,
+     "streetToRegionEdgeDeg": 0,
+     "spacing": [
+      200,
+      80
+     ],
+     "classes": {
+      "grid (truncated by terrain or water)": {
+       "edges": 11,
+       "lengthM": 1062,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 0
+      },
+      "primary/secondary grid": {
+       "edges": 123,
+       "lengthM": 13477,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 0
+      }
+     },
+     "gridKinks": 0,
+     "edgeLots": 10,
+     "wedgeLots": 0,
+     "regionEdgeStrips": 49,
+     "deadEnds": 11,
+     "signatures": {
+      "height": "667CD052",
+      "water": "2ED87EA7",
+      "network": "C32EB84F",
+      "blocks": "40BF40CF",
+      "parcels": "CCF16FB6",
+      "buildings": "BEE61886",
+      "ramps": "BE548CC0"
+     }
+    },
+    {
+     "id": "c_-4_2",
+     "axisDeg": 0,
+     "axisSource": "inherited from c_-5_2",
+     "snappedFromDeg": null,
+     "streetToRegionEdgeDeg": 0,
+     "spacing": [
+      200,
+      80
+     ],
+     "classes": {
+      "primary/secondary grid": {
+       "edges": 111,
+       "lengthM": 11427,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 0
+      },
+      "grid (truncated by terrain or water)": {
+       "edges": 26,
+       "lengthM": 2733,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 0
+      }
+     },
+     "gridKinks": 0,
+     "edgeLots": 3,
+     "wedgeLots": 2,
+     "regionEdgeStrips": 43,
+     "deadEnds": 26,
+     "signatures": {
+      "height": "BAE3AC66",
+      "water": "B2493723",
+      "network": "30877128",
+      "blocks": "53A58B7A",
+      "parcels": "2EF102E6",
+      "buildings": "482F0D48",
+      "ramps": "9D65F49B"
+     }
+    },
+    {
+     "id": "c_-5_2",
+     "axisDeg": 0,
+     "axisSource": "default 0° (no direction evidence)",
+     "snappedFromDeg": null,
+     "streetToRegionEdgeDeg": 0,
+     "spacing": [
+      200,
+      80
+     ],
+     "classes": {
+      "grid (truncated by terrain or water)": {
+       "edges": 35,
+       "lengthM": 3164,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 0
+      },
+      "primary/secondary grid": {
+       "edges": 126,
+       "lengthM": 14361,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 0
+      },
+      "adaptive connector": {
+       "edges": 1,
+       "lengthM": 56,
+       "devGridMax": 29.384,
+       "deviatingLengthM": 56,
+       "meanDevFromGridDeg": 26.662,
+       "meanDevFromWorldFrameDeg": 26.662
+      }
+     },
+     "gridKinks": 0,
+     "edgeLots": 57,
+     "wedgeLots": 14,
+     "regionEdgeStrips": 0,
+     "deadEnds": 33,
+     "signatures": {
+      "height": "23B7B250",
+      "water": "4DBC9B1E",
+      "network": "82CAB9E0",
+      "blocks": "0CE217BA",
+      "parcels": "086A4B9A",
+      "buildings": "ADFDA9FB"
+     }
+    }
+   ]
+  },
+  {
+   "seed": 4242,
+   "geometryPolicy": "g02a",
+   "hash": "52c745f0",
+   "events": [
+    {
+     "drag": "east",
+     "ms": 11336,
+     "grown": [
+      "c_-4_2",
+      "c_-3_2"
+     ],
+     "refused": [],
+     "integrity": [
+      [
+       "c_-4_2",
+       "acceptedWithGeographicIsolation"
+      ],
+      [
+       "c_-3_2",
+       "connected"
+      ]
+     ],
+     "seams": [
+      [
+       "c_-4_2|c_-3_2",
+       "healed",
+       1
+      ],
+      [
+       "c_-5_2|c_-4_2",
+       "healed",
+       4
+      ]
+     ]
+    }
+   ],
+   "regions": [
+    {
+     "id": "c_-3_2",
+     "axisDeg": 0,
+     "axisSource": "inherited from c_-4_2",
+     "snappedFromDeg": null,
+     "streetToRegionEdgeDeg": 0,
+     "spacing": [
+      200,
+      80
+     ],
+     "classes": {
+      "grid (truncated by terrain or water)": {
+       "edges": 11,
+       "lengthM": 1062,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 0
+      },
+      "primary/secondary grid": {
+       "edges": 123,
+       "lengthM": 13477,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 0
+      }
+     },
+     "gridKinks": 0,
+     "edgeLots": 10,
+     "wedgeLots": 0,
+     "regionEdgeStrips": 49,
+     "deadEnds": 11,
+     "signatures": {
+      "height": "667CD052",
+      "water": "2ED87EA7",
+      "network": "C32EB84F",
+      "blocks": "40BF40CF",
+      "parcels": "CCF16FB6",
+      "buildings": "BEE61886",
+      "ramps": "BE548CC0"
+     }
+    },
+    {
+     "id": "c_-4_2",
+     "axisDeg": 0,
+     "axisSource": "inherited from c_-5_2",
+     "snappedFromDeg": null,
+     "streetToRegionEdgeDeg": 0,
+     "spacing": [
+      200,
+      80
+     ],
+     "classes": {
+      "primary/secondary grid": {
+       "edges": 111,
+       "lengthM": 11427,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 0
+      },
+      "grid (truncated by terrain or water)": {
+       "edges": 26,
+       "lengthM": 2733,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 0
+      }
+     },
+     "gridKinks": 0,
+     "edgeLots": 3,
+     "wedgeLots": 2,
+     "regionEdgeStrips": 43,
+     "deadEnds": 26,
+     "signatures": {
+      "height": "BAE3AC66",
+      "water": "B2493723",
+      "network": "30877128",
+      "blocks": "53A58B7A",
+      "parcels": "2EF102E6",
+      "buildings": "482F0D48",
+      "ramps": "9D65F49B"
+     }
+    },
+    {
+     "id": "c_-5_2",
+     "axisDeg": 0,
+     "axisSource": "default 0° (no direction evidence)",
+     "snappedFromDeg": null,
+     "streetToRegionEdgeDeg": 0,
+     "spacing": [
+      200,
+      80
+     ],
+     "classes": {
+      "grid (truncated by terrain or water)": {
+       "edges": 35,
+       "lengthM": 3164,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 0
+      },
+      "primary/secondary grid": {
+       "edges": 126,
+       "lengthM": 14361,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 0
+      },
+      "adaptive connector": {
+       "edges": 1,
+       "lengthM": 56,
+       "devGridMax": 29.384,
+       "deviatingLengthM": 56,
+       "meanDevFromGridDeg": 26.662,
+       "meanDevFromWorldFrameDeg": 26.662
+      }
+     },
+     "gridKinks": 0,
+     "edgeLots": 57,
+     "wedgeLots": 14,
+     "regionEdgeStrips": 0,
+     "deadEnds": 33,
+     "signatures": {
+      "height": "23B7B250",
+      "water": "4DBC9B1E",
+      "network": "82CAB9E0",
+      "blocks": "0CE217BA",
+      "parcels": "086A4B9A",
+      "buildings": "ADFDA9FB"
+     }
+    }
+   ]
+  },
+  {
+   "seed": 777,
+   "geometryPolicy": "g01e",
+   "hash": "e5e4ddbe",
+   "events": [
+    {
+     "drag": "east",
+     "ms": 10129,
+     "grown": [
+      "c_0_0"
+     ],
+     "refused": [
+      [
+       1,
+       0,
+       "network integrity: no road of c_1_0 reaches the city root (1 parent join(s), 0 on a root-reached road)"
+      ]
+     ],
+     "integrity": [
+      [
+       "c_0_0",
+       "acceptedWithGeographicIsolation"
+      ]
+     ],
+     "seams": [
+      [
+       "c_-1_0|c_0_0",
+       "healed",
+       3
+      ]
+     ]
+    }
+   ],
+   "regions": [
+    {
+     "id": "c_-1_0",
+     "axisDeg": 160.8,
+     "axisSource": "terrainAnalysis.dominantDirection.shoreline (value 13.209 ≥ 3)",
+     "snappedFromDeg": null,
+     "streetToRegionEdgeDeg": 19.2,
+     "spacing": [
+      200,
+      80
+     ],
+     "classes": {
+      "primary/secondary grid": {
+       "edges": 94,
+       "lengthM": 11315,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 19.2
+      },
+      "grid (truncated by terrain or water)": {
+       "edges": 12,
+       "lengthM": 1925,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 19.2
+      }
+     },
+     "gridKinks": 0,
+     "edgeLots": 54,
+     "wedgeLots": 39,
+     "regionEdgeStrips": 0,
+     "deadEnds": 12,
+     "signatures": {
+      "height": "7A69DB60",
+      "water": "81488DF9",
+      "network": "89B3E05E",
+      "blocks": "68A36285",
+      "parcels": "14F9751A",
+      "buildings": "E94F3393"
+     }
+    },
+    {
+     "id": "c_0_0",
+     "axisDeg": 160.8,
+     "axisSource": "inherited from c_-1_0",
+     "snappedFromDeg": null,
+     "streetToRegionEdgeDeg": 19.2,
+     "spacing": [
+      200,
+      80
+     ],
+     "classes": {
+      "primary/secondary grid": {
+       "edges": 54,
+       "lengthM": 5700,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 19.2
+      },
+      "grid (truncated by terrain or water)": {
+       "edges": 32,
+       "lengthM": 2437,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 19.2
+      },
+      "adaptive connector": {
+       "edges": 1,
+       "lengthM": 56,
+       "devGridMax": 44.235,
+       "deviatingLengthM": 56,
+       "meanDevFromGridDeg": 23.244,
+       "meanDevFromWorldFrameDeg": 5.535
+      }
+     },
+     "gridKinks": 0,
+     "edgeLots": 26,
+     "wedgeLots": 25,
+     "regionEdgeStrips": 6,
+     "deadEnds": 30,
+     "signatures": {
+      "height": "CFDE54A9",
+      "water": "0FA9302A",
+      "network": "D123143E",
+      "blocks": "C8FB0CB3",
+      "parcels": "DC4B381C",
+      "buildings": "21DB68DE",
+      "ramps": "C462FB15"
+     }
+    }
+   ]
+  },
+  {
+   "seed": 777,
+   "geometryPolicy": "g02a",
+   "hash": "e5e4ddbe",
+   "events": [
+    {
+     "drag": "east",
+     "ms": 8525,
+     "grown": [
+      "c_0_0"
+     ],
+     "refused": [
+      [
+       1,
+       0,
+       "network integrity: no road of c_1_0 reaches the city root (1 parent join(s), 0 on a root-reached road)"
+      ]
+     ],
+     "integrity": [
+      [
+       "c_0_0",
+       "acceptedWithGeographicIsolation"
+      ]
+     ],
+     "seams": [
+      [
+       "c_-1_0|c_0_0",
+       "healed",
+       3
+      ]
+     ]
+    }
+   ],
+   "regions": [
+    {
+     "id": "c_-1_0",
+     "axisDeg": 160.8,
+     "axisSource": "terrainAnalysis.dominantDirection.shoreline (value 13.209 ≥ 3)",
+     "snappedFromDeg": null,
+     "streetToRegionEdgeDeg": 19.2,
+     "spacing": [
+      200,
+      80
+     ],
+     "classes": {
+      "primary/secondary grid": {
+       "edges": 94,
+       "lengthM": 11315,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 19.2
+      },
+      "grid (truncated by terrain or water)": {
+       "edges": 12,
+       "lengthM": 1925,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 19.2
+      }
+     },
+     "gridKinks": 0,
+     "edgeLots": 54,
+     "wedgeLots": 39,
+     "regionEdgeStrips": 0,
+     "deadEnds": 12,
+     "signatures": {
+      "height": "7A69DB60",
+      "water": "81488DF9",
+      "network": "89B3E05E",
+      "blocks": "68A36285",
+      "parcels": "14F9751A",
+      "buildings": "E94F3393"
+     }
+    },
+    {
+     "id": "c_0_0",
+     "axisDeg": 160.8,
+     "axisSource": "inherited from c_-1_0",
+     "snappedFromDeg": null,
+     "streetToRegionEdgeDeg": 19.2,
+     "spacing": [
+      200,
+      80
+     ],
+     "classes": {
+      "primary/secondary grid": {
+       "edges": 54,
+       "lengthM": 5700,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 19.2
+      },
+      "grid (truncated by terrain or water)": {
+       "edges": 32,
+       "lengthM": 2437,
+       "devGridMax": 0,
+       "deviatingLengthM": 0,
+       "meanDevFromGridDeg": 0,
+       "meanDevFromWorldFrameDeg": 19.2
+      },
+      "adaptive connector": {
+       "edges": 1,
+       "lengthM": 56,
+       "devGridMax": 44.235,
+       "deviatingLengthM": 56,
+       "meanDevFromGridDeg": 23.244,
+       "meanDevFromWorldFrameDeg": 5.535
+      }
+     },
+     "gridKinks": 0,
+     "edgeLots": 26,
+     "wedgeLots": 25,
+     "regionEdgeStrips": 6,
+     "deadEnds": 30,
+     "signatures": {
+      "height": "CFDE54A9",
+      "water": "0FA9302A",
+      "network": "D123143E",
+      "blocks": "C8FB0CB3",
+      "parcels": "DC4B381C",
+      "buildings": "21DB68DE",
+      "ramps": "C462FB15"
+     }
+    }
+   ]
+  }
+ ],
+ "venice": {
+  "dna": "veniceWaterNetwork",
+  "legacy": "FD22A62B",
+  "g02a": "FD22A62B",
+  "identical": true
+ }
+}

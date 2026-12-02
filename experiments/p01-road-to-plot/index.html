@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A City of Cities, P01-00: graph cycle, planar face and buildable block extracted from real P00b roads and controlled geometry fixtures (proposed interface, verification only)." />
+    <title>Road-to-Block Geometry</title>
+    <link rel="icon" href="data:," />
+    <style>
+      :root { --paper: #f4f2ec; --surface: #fcfcfb; --ink: #0b0b0b; --ink2: #52514e; --line: #d6d2c8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--paper); color: var(--ink); font: 14px/1.45 "Segoe UI", Arial, sans-serif; }
+      header { padding: 14px 20px 8px; border-bottom: 1px solid var(--line); }
+      header h1 { margin: 0; font-size: 20px; font-weight: 600; }
+      header p { margin: 2px 0 0; color: var(--ink2); }
+      main { padding: 14px 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(560px, 1fr)); gap: 16px; }
+      section { background: var(--surface); border: 1px solid var(--line); padding: 10px 12px; }
+      section h2 { margin: 0; font-size: 15px; font-weight: 600; }
+      .tag { display: inline-block; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; padding: 1px 7px; border-radius: 3px; margin: 4px 6px 4px 0; border: 1px solid; }
+      .real { color: #155e9c; border-color: #9cc3e6; background: #eef5fc; }
+      .fixture { color: #8a4b00; border-color: #f0c38a; background: #fff6ea; }
+      .proposed { color: #3c3c3c; border-color: #c8c6bf; background: #f3f2ee; }
+      p.cap { margin: 4px 0 0; color: var(--ink2); font-size: 12px; }
+      canvas { display: block; width: 100%; height: auto; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Road graph to urban block: geometry verification</h1>
+      <p>P01-00 · graph cycle ≠ planar face ≠ buildable block · output of the proposed interface extractUrbanBlocks (prototype, verification only) · <span id="status">RUNNING</span></p>
+    </header>
+    <main id="panels"></main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

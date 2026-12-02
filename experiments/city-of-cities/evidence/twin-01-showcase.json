@@ -1,0 +1,447 @@
+{
+  "task": "TWIN-01 Manhattan x Fez showcase",
+  "testedAt": "2026-11-10T18:01:50.661Z",
+  "node": "v24.20.0",
+  "showcase": {
+    "id": "twin-01-manhattan-fez",
+    "worldSeed": 6202,
+    "cities": [
+      "manhattanGrid",
+      "fezOrganicCore"
+    ],
+    "steps": 34,
+    "options": {
+      "growthMode": "road",
+      "gradeProfile": "baseline",
+      "junctionRamps": true,
+      "networkIntegrity": true,
+      "interCity": true
+    },
+    "stages": {
+      "before": 22,
+      "contact": 27,
+      "after": 34
+    },
+    "builtAt": "2026-11-10T06:38:21.439Z",
+    "buildS": 166
+  },
+  "checks": [
+    {
+      "name": "the saved showcase restores and every chunk regenerates to its saved signatures (reproducible world)",
+      "pass": true,
+      "detail": "36 chunks, 250 s"
+    },
+    {
+      "name": "both cities grow from their own cores with the existing scheduler (no hand placement)",
+      "pass": true,
+      "detail": "fezOrganicCore core c_-1_-3 (plain site (-1, -3): suitability 0.7338 (slope 0.668, buildable 0.74, water 0.81, terrainTy; manhattanGrid core c_-4_0 (plain site (-4, 0): suitability 0.8537 (slope 0.586, buildable 1, water 0.98, terrainType 1, "
+    },
+    {
+      "name": "stages read as approach -> first shared edge -> after contact",
+      "pass": true,
+      "detail": "before (step 22): 24 chunks (Manhattan 15, Fez 9), nearest 2 cell(s), 0 shared edge(s); contact (step 27): 29 chunks (Manhattan 17, Fez 12), nearest 1 cell(s), 2 shared edge(s); after (step 34): 36 chunks (Manhattan 22, Fez 14), nearest 1 cell(s), 3 shared edge(s)"
+    },
+    {
+      "name": "cross-city connectivity is decided on the RoadGraph: no Manhattan-to-Fez path exists at any stage (0 recorded cross-city joins); road ends that only meet in position are listed as not connected",
+      "pass": true,
+      "detail": "cross-city joins 0; RoadGraph path Manhattan root -> Fez root: false; road ends meeting in position on shared edges (visual only, not joined): 0"
+    },
+    {
+      "name": "every accepted cross-city gate that did not join has a recorded reason, and its terrain is recorded (no gate forced). Terrain is NOT the cause here: the gate cells are gentle and passable land reaches the newcomer roads; the Fez lanes simply never reach the gate (root cause in the organic generator: Pending verification)",
+      "pass": true,
+      "detail": "step 27 c_-2_0 (fezOrganicCore) <- c_-2_1: ramp networkConflict (no child road on this side); gate slope 3.3° vs limit 20°, water false; passable land to the newcomer's roads: true | step 27 c_-2_0 (fezOrganicCore) <- c_-2_1: ramp networkConflict (no child road on this side); gate slope 0.9° vs limit 20°, water false; passable land to the newcomer's roads: true | step 27 c_-2_0 (fezOrganicCore) <- c_-3_0: ramp networkConflict (no child road on this side); gate slope 3.6° vs limit 20°, water false; passable land to the newcomer's roads: true | step 27 c_-2_0 (fezOrganicCore) <- c_-3_0: ramp networkConflict (no child road on this side); gate slope 3.1° vs limit 20°, water false; passable land to the newcomer's roads: true | step 34 c_-3_-1 (fezOrganicCore) <- c_-3_0: ramp networkConflict (no child road on this side); gate slope 5.2° vs limit 20°, water false; passable land to the newcomer's roads: true | step 34 c_-3_-1 (fezOrganicCore) <- c_-3_0: ramp networkConflict (no child road on this side); gate slope 8.7° vs limit 20°, water false; passable land to the newcomer's roads: true"
+    }
+  ],
+  "stages": {
+    "before": {
+      "step": 22,
+      "chunks": 24,
+      "manhattanChunks": 15,
+      "fezChunks": 9,
+      "nearestCells": 2,
+      "sharedEdges": [],
+      "crossCityJoins": 0,
+      "roadGraphConnected": false
+    },
+    "contact": {
+      "step": 27,
+      "chunks": 29,
+      "manhattanChunks": 17,
+      "fezChunks": 12,
+      "nearestCells": 1,
+      "sharedEdges": [
+        {
+          "pair": "c_-3_0 (manhattanGrid) | c_-2_0 (fezOrganicCore)",
+          "roadEnds": [
+            13,
+            0
+          ],
+          "endsMeetingInPosition": 0
+        },
+        {
+          "pair": "c_-2_0 (fezOrganicCore) | c_-2_1 (manhattanGrid)",
+          "roadEnds": [
+            0,
+            4
+          ],
+          "endsMeetingInPosition": 0
+        }
+      ],
+      "crossCityJoins": 0,
+      "roadGraphConnected": false
+    },
+    "after": {
+      "step": 34,
+      "chunks": 36,
+      "manhattanChunks": 22,
+      "fezChunks": 14,
+      "nearestCells": 1,
+      "sharedEdges": [
+        {
+          "pair": "c_-3_0 (manhattanGrid) | c_-2_0 (fezOrganicCore)",
+          "roadEnds": [
+            13,
+            0
+          ],
+          "endsMeetingInPosition": 0
+        },
+        {
+          "pair": "c_-2_0 (fezOrganicCore) | c_-2_1 (manhattanGrid)",
+          "roadEnds": [
+            0,
+            4
+          ],
+          "endsMeetingInPosition": 0
+        },
+        {
+          "pair": "c_-3_-1 (fezOrganicCore) | c_-3_0 (manhattanGrid)",
+          "roadEnds": [
+            0,
+            4
+          ],
+          "endsMeetingInPosition": 0
+        }
+      ],
+      "crossCityJoins": 0,
+      "roadGraphConnected": false
+    }
+  },
+  "restoreS": 250,
+  "gates": [
+    {
+      "step": 27,
+      "newcomer": "c_-2_0 (fezOrganicCore)",
+      "other": "c_-2_1",
+      "accepted": false,
+      "plannerReason": "not selected: 2 gates already accepted",
+      "rampStatus": null,
+      "rampReason": null,
+      "gateCell": {
+        "slopeDeg": 3.4,
+        "water": false,
+        "newcomerMaxSlopeDeg": 20
+      },
+      "passableLandToNewcomerRoads": null
+    },
+    {
+      "step": 27,
+      "newcomer": "c_-2_0 (fezOrganicCore)",
+      "other": "c_-2_1",
+      "accepted": false,
+      "plannerReason": "not selected: 2 gates already accepted",
+      "rampStatus": null,
+      "rampReason": null,
+      "gateCell": {
+        "slopeDeg": 3.2,
+        "water": false,
+        "newcomerMaxSlopeDeg": 20
+      },
+      "passableLandToNewcomerRoads": null
+    },
+    {
+      "step": 27,
+      "newcomer": "c_-2_0 (fezOrganicCore)",
+      "other": "c_-2_1",
+      "accepted": true,
+      "plannerReason": null,
+      "rampStatus": "networkConflict",
+      "rampReason": "no child road on this side",
+      "gateCell": {
+        "slopeDeg": 3.3,
+        "water": false,
+        "newcomerMaxSlopeDeg": 20
+      },
+      "passableLandToNewcomerRoads": true
+    },
+    {
+      "step": 27,
+      "newcomer": "c_-2_0 (fezOrganicCore)",
+      "other": "c_-2_1",
+      "accepted": true,
+      "plannerReason": null,
+      "rampStatus": "networkConflict",
+      "rampReason": "no child road on this side",
+      "gateCell": {
+        "slopeDeg": 0.9,
+        "water": false,
+        "newcomerMaxSlopeDeg": 20
+      },
+      "passableLandToNewcomerRoads": true
+    },
+    {
+      "step": 27,
+      "newcomer": "c_-2_0 (fezOrganicCore)",
+      "other": "c_-3_0",
+      "accepted": true,
+      "plannerReason": null,
+      "rampStatus": "networkConflict",
+      "rampReason": "no child road on this side",
+      "gateCell": {
+        "slopeDeg": 3.6,
+        "water": false,
+        "newcomerMaxSlopeDeg": 20
+      },
+      "passableLandToNewcomerRoads": true
+    },
+    {
+      "step": 27,
+      "newcomer": "c_-2_0 (fezOrganicCore)",
+      "other": "c_-3_0",
+      "accepted": false,
+      "plannerReason": "not selected: closer than 200 m to an accepted gate",
+      "rampStatus": null,
+      "rampReason": null,
+      "gateCell": {
+        "slopeDeg": 5,
+        "water": false,
+        "newcomerMaxSlopeDeg": 20
+      },
+      "passableLandToNewcomerRoads": null
+    },
+    {
+      "step": 27,
+      "newcomer": "c_-2_0 (fezOrganicCore)",
+      "other": "c_-3_0",
+      "accepted": false,
+      "plannerReason": "not selected: closer than 200 m to an accepted gate",
+      "rampStatus": null,
+      "rampReason": null,
+      "gateCell": {
+        "slopeDeg": 5.5,
+        "water": false,
+        "newcomerMaxSlopeDeg": 20
+      },
+      "passableLandToNewcomerRoads": null
+    },
+    {
+      "step": 27,
+      "newcomer": "c_-2_0 (fezOrganicCore)",
+      "other": "c_-3_0",
+      "accepted": true,
+      "plannerReason": null,
+      "rampStatus": "networkConflict",
+      "rampReason": "no child road on this side",
+      "gateCell": {
+        "slopeDeg": 3.1,
+        "water": false,
+        "newcomerMaxSlopeDeg": 20
+      },
+      "passableLandToNewcomerRoads": true
+    },
+    {
+      "step": 27,
+      "newcomer": "c_-2_0 (fezOrganicCore)",
+      "other": "c_-3_0",
+      "accepted": false,
+      "plannerReason": "not selected: 2 gates already accepted",
+      "rampStatus": null,
+      "rampReason": null,
+      "gateCell": {
+        "slopeDeg": 2.7,
+        "water": false,
+        "newcomerMaxSlopeDeg": 20
+      },
+      "passableLandToNewcomerRoads": null
+    },
+    {
+      "step": 27,
+      "newcomer": "c_-2_0 (fezOrganicCore)",
+      "other": "c_-3_0",
+      "accepted": false,
+      "plannerReason": "not selected: 2 gates already accepted",
+      "rampStatus": null,
+      "rampReason": null,
+      "gateCell": {
+        "slopeDeg": 4.5,
+        "water": false,
+        "newcomerMaxSlopeDeg": 20
+      },
+      "passableLandToNewcomerRoads": null
+    },
+    {
+      "step": 27,
+      "newcomer": "c_-2_0 (fezOrganicCore)",
+      "other": "c_-3_0",
+      "accepted": false,
+      "plannerReason": "not selected: 2 gates already accepted",
+      "rampStatus": null,
+      "rampReason": null,
+      "gateCell": {
+        "slopeDeg": 3.2,
+        "water": false,
+        "newcomerMaxSlopeDeg": 20
+      },
+      "passableLandToNewcomerRoads": null
+    },
+    {
+      "step": 27,
+      "newcomer": "c_-2_0 (fezOrganicCore)",
+      "other": "c_-3_0",
+      "accepted": false,
+      "plannerReason": "not selected: 2 gates already accepted",
+      "rampStatus": null,
+      "rampReason": null,
+      "gateCell": {
+        "slopeDeg": 2.9,
+        "water": false,
+        "newcomerMaxSlopeDeg": 20
+      },
+      "passableLandToNewcomerRoads": null
+    },
+    {
+      "step": 27,
+      "newcomer": "c_-2_0 (fezOrganicCore)",
+      "other": "c_-3_0",
+      "accepted": false,
+      "plannerReason": "not selected: 2 gates already accepted",
+      "rampStatus": null,
+      "rampReason": null,
+      "gateCell": {
+        "slopeDeg": 1.6,
+        "water": false,
+        "newcomerMaxSlopeDeg": 20
+      },
+      "passableLandToNewcomerRoads": null
+    },
+    {
+      "step": 27,
+      "newcomer": "c_-2_0 (fezOrganicCore)",
+      "other": "c_-3_0",
+      "accepted": false,
+      "plannerReason": "not selected: 2 gates already accepted",
+      "rampStatus": null,
+      "rampReason": null,
+      "gateCell": {
+        "slopeDeg": 4.3,
+        "water": false,
+        "newcomerMaxSlopeDeg": 20
+      },
+      "passableLandToNewcomerRoads": null
+    },
+    {
+      "step": 27,
+      "newcomer": "c_-2_0 (fezOrganicCore)",
+      "other": "c_-3_0",
+      "accepted": false,
+      "plannerReason": "not selected: 2 gates already accepted",
+      "rampStatus": null,
+      "rampReason": null,
+      "gateCell": {
+        "slopeDeg": 1.2,
+        "water": false,
+        "newcomerMaxSlopeDeg": 20
+      },
+      "passableLandToNewcomerRoads": null
+    },
+    {
+      "step": 27,
+      "newcomer": "c_-2_0 (fezOrganicCore)",
+      "other": "c_-3_0",
+      "accepted": false,
+      "plannerReason": "not selected: 2 gates already accepted",
+      "rampStatus": null,
+      "rampReason": null,
+      "gateCell": {
+        "slopeDeg": 1.4,
+        "water": false,
+        "newcomerMaxSlopeDeg": 20
+      },
+      "passableLandToNewcomerRoads": null
+    },
+    {
+      "step": 27,
+      "newcomer": "c_-2_0 (fezOrganicCore)",
+      "other": "c_-3_0",
+      "accepted": false,
+      "plannerReason": "not selected: 2 gates already accepted",
+      "rampStatus": null,
+      "rampReason": null,
+      "gateCell": {
+        "slopeDeg": 4.2,
+        "water": false,
+        "newcomerMaxSlopeDeg": 20
+      },
+      "passableLandToNewcomerRoads": null
+    },
+    {
+      "step": 34,
+      "newcomer": "c_-3_-1 (fezOrganicCore)",
+      "other": "c_-3_0",
+      "accepted": false,
+      "plannerReason": "not selected: 2 gates already accepted",
+      "rampStatus": null,
+      "rampReason": null,
+      "gateCell": {
+        "slopeDeg": 0.8,
+        "water": false,
+        "newcomerMaxSlopeDeg": 20
+      },
+      "passableLandToNewcomerRoads": null
+    },
+    {
+      "step": 34,
+      "newcomer": "c_-3_-1 (fezOrganicCore)",
+      "other": "c_-3_0",
+      "accepted": false,
+      "plannerReason": "not selected: 2 gates already accepted",
+      "rampStatus": null,
+      "rampReason": null,
+      "gateCell": {
+        "slopeDeg": 2.9,
+        "water": false,
+        "newcomerMaxSlopeDeg": 20
+      },
+      "passableLandToNewcomerRoads": null
+    },
+    {
+      "step": 34,
+      "newcomer": "c_-3_-1 (fezOrganicCore)",
+      "other": "c_-3_0",
+      "accepted": true,
+      "plannerReason": null,
+      "rampStatus": "networkConflict",
+      "rampReason": "no child road on this side",
+      "gateCell": {
+        "slopeDeg": 5.2,
+        "water": false,
+        "newcomerMaxSlopeDeg": 20
+      },
+      "passableLandToNewcomerRoads": true
+    },
+    {
+      "step": 34,
+      "newcomer": "c_-3_-1 (fezOrganicCore)",
+      "other": "c_-3_0",
+      "accepted": true,
+      "plannerReason": null,
+      "rampStatus": "networkConflict",
+      "rampReason": "no child road on this side",
+      "gateCell": {
+        "slopeDeg": 8.7,
+        "water": false,
+        "newcomerMaxSlopeDeg": 20
+      },
+      "passableLandToNewcomerRoads": true
+    }
+  ]
+}

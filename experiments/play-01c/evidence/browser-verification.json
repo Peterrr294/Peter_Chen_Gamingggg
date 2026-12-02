@@ -1,0 +1,959 @@
+{
+  "task": "PLAY-01C growth frontier and discovery visualization",
+  "testedAt": "2026-11-22T02:42:34.684Z",
+  "base": "http://127.0.0.1:4470",
+  "renderer": {
+    "webgl": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "headless": true,
+    "note": "Canvas 2D on headless Chrome; WebGL renderer string identifies the GPU backend available to the page."
+  },
+  "checks": [
+    {
+      "id": "hash-initial",
+      "text": "PLAY-01C initial world hash and per-chunk geometry signatures equal PLAY-01B",
+      "pass": true,
+      "detail": {
+        "b": "b443edf9",
+        "c": "b443edf9"
+      }
+    },
+    {
+      "id": "hash-fog-variant",
+      "text": "fog variant A and B produce the same world hash",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "water-class",
+      "text": "every sampled water pixel is available data (never unexplored); presentation hides water only inside the documented edge band",
+      "pass": true,
+      "detail": {
+        "band": {
+          "hidden": 42,
+          "veiled": 156
+        },
+        "water": 1793,
+        "waterAvailable": 1793,
+        "waterVisible": 1412,
+        "waterHidden": 381,
+        "waterHiddenOutsideBand": 0,
+        "waterVeiledOutsideBand": 0,
+        "vacant": 161,
+        "vacantAvailable": 161,
+        "vacantVisible": 153,
+        "vacantFullyVisible": 86,
+        "vacantHiddenOutsideBand": 0,
+        "vacantHiddenDepths": [
+          20,
+          12,
+          12,
+          16,
+          24,
+          8,
+          24,
+          8
+        ],
+        "seam": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "outsideSamples": [
+          {
+            "x": -5000,
+            "z": 0,
+            "available": false,
+            "alpha": 1
+          },
+          {
+            "x": -3000,
+            "z": 0,
+            "available": false,
+            "alpha": 1
+          },
+          {
+            "x": -4096,
+            "z": -900,
+            "available": false,
+            "alpha": 1
+          },
+          {
+            "x": -4096,
+            "z": 2000,
+            "available": false,
+            "alpha": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "vacant-class",
+      "text": "every vacant legal lot is available data (not unexplored); any lot hidden by presentation lies inside the documented edge band",
+      "pass": true,
+      "detail": {
+        "vacant": 161,
+        "visible": 153,
+        "fullyVisible": 86,
+        "hiddenDepthsM": [
+          20,
+          12,
+          12,
+          16,
+          24,
+          8,
+          24,
+          8
+        ],
+        "band": {
+          "hidden": 42,
+          "veiled": 156
+        }
+      }
+    },
+    {
+      "id": "no-seam",
+      "text": "the internal computational boundary between committed regions has no presentation seam; outside data is opaque",
+      "pass": true,
+      "detail": {
+        "seam": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside": [
+          {
+            "x": -5000,
+            "z": 0,
+            "available": false,
+            "alpha": 1
+          },
+          {
+            "x": -3000,
+            "z": 0,
+            "available": false,
+            "alpha": 1
+          },
+          {
+            "x": -4096,
+            "z": -900,
+            "available": false,
+            "alpha": 1
+          },
+          {
+            "x": -4096,
+            "z": 2000,
+            "available": false,
+            "alpha": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "cells-hidden",
+      "text": "technical cell boundaries are absent in normal play and drawn in debug mode",
+      "pass": true,
+      "detail": {
+        "normalEdge": [
+          534,
+          475,
+          654,
+          657,
+          590,
+          341,
+          654,
+          651,
+          532,
+          648,
+          654,
+          532,
+          590,
+          334,
+          657,
+          617,
+          534,
+          531,
+          532,
+          531,
+          587,
+          348,
+          657,
+          654,
+          531,
+          531,
+          531,
+          529,
+          586
+        ],
+        "debugEdge": [
+          217,
+          215,
+          233,
+          233,
+          229,
+          211,
+          233,
+          233,
+          217,
+          233,
+          233,
+          217,
+          229,
+          211,
+          233,
+          229,
+          217,
+          217,
+          217,
+          217,
+          229,
+          211,
+          233,
+          233,
+          217,
+          217,
+          217,
+          217,
+          229
+        ],
+        "darker": 29
+      }
+    },
+    {
+      "id": "hover-lot",
+      "text": "hovering a vacant frontier lot shows a touch target and influence area without committing or messaging",
+      "pass": true,
+      "detail": {
+        "state": "lot",
+        "hint": "Vacant legal lot · click to build, hold and move to extend the city.",
+        "built": false
+      }
+    },
+    {
+      "id": "hover-survey",
+      "text": "hovering eligible unexplored space offers a survey, not a building",
+      "pass": true,
+      "detail": {
+        "fogHover": "fog-eligible"
+      }
+    },
+    {
+      "id": "failure",
+      "text": "a refused growth shows a brief reason, then clears; world, mask and highlights are unchanged",
+      "pass": true,
+      "detail": {
+        "failShown": {
+          "failures": [
+            "No eligible accessed parcel here"
+          ],
+          "inflight": null,
+          "recent": 0,
+          "rejected": "No eligible accessed parcel here: choose a lot below its DNA height limit. Water, roads and temporary reserves cannot be built."
+        },
+        "failGone": 0
+      }
+    },
+    {
+      "id": "refused-lot",
+      "text": "a lot the worker refuses (lot-intrinsic reason) leaves the frontier tint; the world is unchanged",
+      "pass": true,
+      "detail": [
+        {
+          "id": "B0s5wdtx0d5y0bk-P1n5dxkf07qujjy",
+          "reason": "No valid generated building for this parcel.",
+          "excluded": true,
+          "hashUnchanged": true
+        },
+        {
+          "id": "B0s5wdtx0d5y0bk-P0m8lf380mincmh",
+          "reason": "No valid generated building for this parcel.",
+          "excluded": true,
+          "hashUnchanged": true
+        }
+      ]
+    },
+    {
+      "id": "continuous",
+      "text": "a sustained pull commits several real events without rebuilding the discovery mask or replaying region reveals",
+      "pass": true,
+      "detail": {
+        "held": true,
+        "maskId": 1,
+        "regionJobs": 0,
+        "commits": 6
+      }
+    },
+    {
+      "id": "preview-faithful",
+      "text": "every outlined next lot (touch and pull) equals the lot the worker actually committed",
+      "pass": true,
+      "detail": {
+        "n": 7,
+        "mismatched": []
+      }
+    },
+    {
+      "id": "replay-local",
+      "text": "Replay/Skip of local construction changes no geometry and sends no request",
+      "pass": true,
+      "detail": {
+        "replaying": 12
+      }
+    },
+    {
+      "id": "undo-local",
+      "text": "gesture Undo restores the exact post-Touch world",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "undo-touch",
+      "text": "second Undo restores the initial world",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "reveal-commit",
+      "text": "the survey commits one real region; the mask covers exactly the committed regions",
+      "pass": true,
+      "detail": [
+        "c_-4_0",
+        "c_-4_1",
+        "c_-3_0"
+      ]
+    },
+    {
+      "id": "hash-reveal",
+      "text": "the same reveal gives the same world hash and geometry signatures in PLAY-01B and PLAY-01C",
+      "pass": true,
+      "detail": {
+        "b_initial": "b443edf9",
+        "c_initial": "b443edf9",
+        "b_afterReveal": "45b6f659",
+        "c_afterReveal": "45b6f659"
+      }
+    },
+    {
+      "id": "replay-skip-reveal",
+      "text": "Replay replays the fog front from stored data; Skip restores the final mask exactly; no request, no hash change",
+      "pass": true,
+      "detail": {
+        "jobs": 1,
+        "maskMatch": true
+      }
+    },
+    {
+      "id": "undo-reveal",
+      "text": "Undo of a survey restores the exact world and the previous discovery visibility",
+      "pass": true,
+      "detail": {
+        "hash": "b443edf9",
+        "regions": 2
+      }
+    },
+    {
+      "id": "reveal-repeat",
+      "text": "redoing the same survey after Undo reproduces the identical world hash",
+      "pass": true,
+      "detail": {
+        "first": "45b6f659",
+        "repeat": "45b6f659"
+      }
+    },
+    {
+      "id": "recording",
+      "text": "a real screencast records a held pull and a region survey",
+      "pass": true,
+      "detail": {
+        "pullFrames": 61,
+        "revealFrames": 408
+      }
+    },
+    {
+      "id": "seed-transition",
+      "text": "old world stays visible and navigable with a lightweight transition state; superseded preparation is discarded; the new mask matches the new world",
+      "pass": true,
+      "detail": {
+        "during": {
+          "pill": true,
+          "text": "Preparing Seed 6202 · Manhattan — the current world stays active until the new one is valid.",
+          "hash": "45b6f659"
+        },
+        "swapped": {
+          "seed": 6202,
+          "discovery": false,
+          "discarded": 1,
+          "pill": false,
+          "maskRegions": [
+            "c_-4_0"
+          ],
+          "regions": [
+            "c_-4_0"
+          ]
+        }
+      }
+    },
+    {
+      "id": "switch-bounded",
+      "text": "repeated switching between cached worlds keeps at most three scenes and builds no new mask",
+      "pass": true,
+      "detail": {
+        "worlds": 2,
+        "heapBefore": 32364924,
+        "heapAfter": 32364924,
+        "scenesRetained": 2,
+        "disposedMasks": 5,
+        "disposedScenes": 5,
+        "usableMs": {
+          "n": 6,
+          "p50": 0.5,
+          "p95": 0.9,
+          "max": 0.9
+        },
+        "swapMs": {
+          "n": 6,
+          "p50": 0.1,
+          "p95": 0.2,
+          "max": 0.2
+        },
+        "maskBuildMs": {
+          "n": 6,
+          "p50": 0,
+          "p95": 0,
+          "max": 0
+        },
+        "firstColdMaskMs": 13.899999991059303,
+        "cached": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "id": "frames-not-worse",
+      "text": "aligned survey: PLAY-01C construction and worker-busy frame p95 are not worse than PLAY-01B; same resulting hash",
+      "pass": true,
+      "detail": {
+        "playB": {
+          "workerBusyFrameMs": {
+            "n": 589,
+            "p50": 7,
+            "p95": 13.7,
+            "max": 16.2
+          },
+          "constructionFrameMs": {
+            "n": 54,
+            "p50": 76.4,
+            "p95": 159.7,
+            "max": 180.7
+          },
+          "constructionFramesOver50ms": 51,
+          "longTasksOver50ms": [],
+          "hash": "45b6f659"
+        },
+        "playC": {
+          "workerBusyFrameMs": {
+            "n": 597,
+            "p50": 7,
+            "p95": 7.1,
+            "max": 118.2
+          },
+          "constructionFrameMs": {
+            "n": 486,
+            "p50": 7,
+            "p95": 14,
+            "max": 83.5
+          },
+          "constructionFramesOver50ms": 11,
+          "longTasksOver50ms": [],
+          "hash": "45b6f659"
+        }
+      }
+    },
+    {
+      "id": "no-rng",
+      "text": "no PLAY-01C presentation module calls Math.random (crypto is used only by the unchanged Reroll draft control)",
+      "pass": true,
+      "detail": [
+        [
+          "main.js",
+          0
+        ],
+        [
+          "discovery.js",
+          0
+        ],
+        [
+          "frontier.js",
+          0
+        ],
+        [
+          "palette.js",
+          0
+        ],
+        [
+          "renderer.js",
+          0
+        ],
+        [
+          "graphics.js",
+          0
+        ],
+        [
+          "worker.js",
+          0
+        ]
+      ]
+    },
+    {
+      "id": "no-errors",
+      "text": "no page errors or console errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "hashes": {
+    "b_initial": "b443edf9",
+    "c_initial": "b443edf9",
+    "b_afterReveal": "45b6f659",
+    "c_afterReveal": "45b6f659"
+  },
+  "performance": {
+    "hover": {
+      "pointerToFeedbackMs": {
+        "n": 90,
+        "p50": 0,
+        "p95": 0.1,
+        "max": 0.2
+      },
+      "frameIntervalMs": {
+        "n": 90,
+        "p50": 7,
+        "p95": 13.6,
+        "max": 13.9
+      },
+      "drawMs": {
+        "n": 91,
+        "p50": 0.3,
+        "p95": 0.5,
+        "max": 2.9
+      },
+      "longTasks": []
+    },
+    "pull": {
+      "frameIntervalMs": {
+        "n": 132,
+        "p50": 6.9,
+        "p95": 7.1,
+        "max": 9
+      },
+      "drawMs": {
+        "n": 132,
+        "p50": 0.4,
+        "p95": 0.9,
+        "max": 1.4
+      },
+      "longTasks": []
+    },
+    "regionReveal": {
+      "workerMs": 4570.4000000059605,
+      "requestToCommitMs": 4798.4000000059605,
+      "maskBuildMs": 24.299999997019768,
+      "fogFrontStepMs": {
+        "n": 228,
+        "p50": 1.2,
+        "p95": 2.5,
+        "max": 3.7
+      },
+      "frameIntervalMs": {
+        "n": 1142,
+        "p50": 7,
+        "p95": 10.6,
+        "max": 90.3
+      },
+      "drawMs": {
+        "n": 1142,
+        "p50": 0.3,
+        "p95": 2.4,
+        "max": 25.7
+      },
+      "longTasks": [],
+      "playB_workerMs": 4268.20000000298,
+      "playB_frameIntervalMs": {
+        "n": 585,
+        "p50": 7,
+        "p95": 13.8,
+        "max": 1000.8
+      },
+      "playB_longTasks": [
+        {
+          "ms": 52,
+          "busy": false
+        }
+      ]
+    },
+    "regionRevealUnrecorded": {
+      "workerMs": 3614.7999999970198,
+      "requestToCommitMs": 3886.9000000059605,
+      "maskBuildMs": 28.30000001192093,
+      "fogFrontStepMs": {
+        "n": 230,
+        "p50": 1.5,
+        "p95": 2.1,
+        "max": 3.3
+      },
+      "frameIntervalMs": {
+        "n": 1013,
+        "p50": 7,
+        "p95": 9.6,
+        "max": 139
+      },
+      "drawMs": {
+        "n": 1014,
+        "p50": 0.4,
+        "p95": 2.5,
+        "max": 27.9
+      },
+      "longTasks": []
+    },
+    "switching": {
+      "worlds": 2,
+      "heapBefore": 32364924,
+      "heapAfter": 32364924,
+      "scenesRetained": 2,
+      "disposedMasks": 5,
+      "disposedScenes": 5,
+      "usableMs": {
+        "n": 6,
+        "p50": 0.5,
+        "p95": 0.9,
+        "max": 0.9
+      },
+      "swapMs": {
+        "n": 6,
+        "p50": 0.1,
+        "p95": 0.2,
+        "max": 0.2
+      },
+      "maskBuildMs": {
+        "n": 6,
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "firstColdMaskMs": 13.899999991059303,
+      "cached": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "maskBytesActive": 2310400,
+    "alignedReveal": {
+      "playB": {
+        "workerBusyFrameMs": {
+          "n": 589,
+          "p50": 7,
+          "p95": 13.7,
+          "max": 16.2
+        },
+        "constructionFrameMs": {
+          "n": 54,
+          "p50": 76.4,
+          "p95": 159.7,
+          "max": 180.7
+        },
+        "constructionFramesOver50ms": 51,
+        "longTasksOver50ms": [],
+        "hash": "45b6f659"
+      },
+      "playC": {
+        "workerBusyFrameMs": {
+          "n": 597,
+          "p50": 7,
+          "p95": 7.1,
+          "max": 118.2
+        },
+        "constructionFrameMs": {
+          "n": 486,
+          "p50": 7,
+          "p95": 14,
+          "max": 83.5
+        },
+        "constructionFramesOver50ms": 11,
+        "longTasksOver50ms": [],
+        "hash": "45b6f659"
+      }
+    }
+  },
+  "captures": [
+    {
+      "file": "play-01c-a-before.png",
+      "state": "A · PLAY-01B before",
+      "seed": 6202,
+      "dna": "manhattanGrid + discovered veniceWaterNetwork",
+      "view": {
+        "s": 0.38273195876288657,
+        "ox": -5860.712121212121,
+        "oz": -765
+      }
+    },
+    {
+      "file": "play-01c-b-after.png",
+      "state": "B · unexplored treatment (fog B)",
+      "seed": 6202,
+      "fog": "b",
+      "view": {
+        "s": 0.38273195876288657,
+        "ox": -5860.712121212121,
+        "oz": -765
+      }
+    },
+    {
+      "file": "play-01c-fog-a-compare.png",
+      "state": "internal alternative A · soft atmospheric fog",
+      "seed": 6202,
+      "fog": "a",
+      "view": {
+        "s": 0.38273195876288657,
+        "ox": -5860.712121212121,
+        "oz": -765
+      }
+    },
+    {
+      "file": "play-01c-debug-cells.png",
+      "state": "debug · data boundaries (solid), frontier cells (dashed), fog at 55 %",
+      "seed": 6202,
+      "query": "debug=cells",
+      "view": {
+        "s": 0.38273195876288657,
+        "ox": -5860.712121212121,
+        "oz": -765
+      }
+    },
+    {
+      "file": "play-01c-c-hover-frontier.png",
+      "state": "C · hover at an eligible urban frontier lot (120 m solver radius)",
+      "seed": 6202,
+      "lot": "B0s5wdtx0d5y0bk-P1n5dxkf07qujjy"
+    },
+    {
+      "file": "play-01c-c2-hover-survey.png",
+      "state": "C2 · hover over unexplored space beside revealed terrain (eligible cell -3,0)",
+      "seed": 6202,
+      "point": {
+        "x": -3420,
+        "z": -120
+      },
+      "view": {
+        "s": 0.38273195876288657,
+        "ox": -5860.712121212121,
+        "oz": -765
+      }
+    },
+    {
+      "file": "play-01c-failure-water.png",
+      "state": "failure · click on water with no eligible lot in reach",
+      "seed": 6202,
+      "point": {
+        "x": -4467,
+        "z": 557
+      }
+    },
+    {
+      "file": "play-01c-d-growth-in-progress.png",
+      "state": "D · pull held: committed lots highlighted, next solver lot dashed (provisional)",
+      "seed": 6202
+    },
+    {
+      "file": "play-01c-e-local-settled.png",
+      "state": "E1 · local growth settled: highlights removed, frontier lots recomputed",
+      "seed": 6202,
+      "frontierLots": {
+        "before": 160,
+        "afterPull": 160
+      }
+    },
+    {
+      "file": "play-01c-d2-survey-calculating.png",
+      "state": "D2 · region survey being calculated (worker); fog unchanged, glow at request",
+      "seed": 6202,
+      "point": {
+        "x": -3420,
+        "z": -120
+      },
+      "view": {
+        "s": 0.38273195876288657,
+        "ox": -5860.712121212121,
+        "oz": -765
+      }
+    },
+    {
+      "file": "play-01c-d3-reveal-front.png",
+      "state": "D3 · committed region revealed by an advancing fog front (fog front spans 0–1600 ms)",
+      "seed": 6202,
+      "view": {
+        "s": 0.38273195876288657,
+        "ox": -5860.712121212121,
+        "oz": -765
+      },
+      "elapsedMsAtCapture": 422
+    },
+    {
+      "file": "play-01c-d4-construction-extrusion.png",
+      "state": "D4 · GROWTH-02A playback of the committed region: building extrusion stage (~3.9 s of 4.4 s)",
+      "seed": 6202,
+      "view": {
+        "s": 0.38273195876288657,
+        "ox": -5860.712121212121,
+        "oz": -765
+      }
+    },
+    {
+      "file": "play-01c-e-completed-reveal.png",
+      "state": "E · completed survey: new region established, frontier updated",
+      "seed": 6202,
+      "view": {
+        "s": 0.38273195876288657,
+        "ox": -5860.712121212121,
+        "oz": -765
+      },
+      "region": "c_-3_0"
+    },
+    {
+      "file": "play-01c-f-natural-landscape.png",
+      "state": "F · revealed natural terrain with no urban development",
+      "seed": 6202,
+      "point": {
+        "x": -4196,
+        "z": 1024,
+        "score": 277.61825290340374,
+        "nearest": 277.61825290340374,
+        "road": 283.3513719747974,
+        "region": "c_-4_1"
+      }
+    },
+    {
+      "file": "play-01c-g-water-built-unexplored.png",
+      "state": "G · water, established fabric and unexplored space together",
+      "seed": 6202,
+      "point": {
+        "x": -4540,
+        "z": 380
+      }
+    },
+    {
+      "file": "play-01c-seed-switch-after.png",
+      "state": "after an interrupted seed switch (1009 superseded by 6202 single-DNA)",
+      "seed": 6202,
+      "discovery": false
+    }
+  ],
+  "errors": [],
+  "classification": {
+    "band": {
+      "hidden": 42,
+      "veiled": 156
+    },
+    "water": 1793,
+    "waterAvailable": 1793,
+    "waterVisible": 1412,
+    "waterHidden": 381,
+    "waterHiddenOutsideBand": 0,
+    "waterVeiledOutsideBand": 0,
+    "vacant": 161,
+    "vacantAvailable": 161,
+    "vacantVisible": 153,
+    "vacantFullyVisible": 86,
+    "vacantHiddenOutsideBand": 0,
+    "vacantHiddenDepths": [
+      20,
+      12,
+      12,
+      16,
+      24,
+      8,
+      24,
+      8
+    ],
+    "seam": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "outsideSamples": [
+      {
+        "x": -5000,
+        "z": 0,
+        "available": false,
+        "alpha": 1
+      },
+      {
+        "x": -3000,
+        "z": 0,
+        "available": false,
+        "alpha": 1
+      },
+      {
+        "x": -4096,
+        "z": -900,
+        "available": false,
+        "alpha": 1
+      },
+      {
+        "x": -4096,
+        "z": 2000,
+        "available": false,
+        "alpha": 1
+      }
+    ]
+  },
+  "frontierLots": {
+    "before": 160,
+    "afterPull": 160
+  },
+  "natural": {
+    "x": -4196,
+    "z": 1024,
+    "score": 277.61825290340374,
+    "nearest": 277.61825290340374,
+    "road": 283.3513719747974,
+    "region": "c_-4_1"
+  }
+}

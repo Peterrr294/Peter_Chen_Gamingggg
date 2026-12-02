@@ -1,0 +1,240 @@
+{
+  "task": "SCALE-01 metre convention and street camera",
+  "testedAt": "2026-11-11T15:24:12.534Z",
+  "checks": [
+    {
+      "name": "one world unit is one metre: chunk 1024 units = CHUNK_SIZE 1024 m, terrain grid 4 m, building height = floors × floor height in metres",
+      "pass": true,
+      "detail": "{\"chunkSizeM\":1024,\"spacingM\":4,\"samples\":257}"
+    },
+    {
+      "name": "browser: default demo (TWIN-04, step 34): the street-view button puts the eye 1.7 m above the drawn surface of a primary road (a road surface is under the camera), near plane 0.3 m",
+      "pass": true,
+      "detail": "c_-2_1; road surface 12.27 m, terrain 10.76 m (drawn road lift 1.51 m), eye 1.7 m above the road"
+    },
+    {
+      "name": "browser: default demo (TWIN-04, step 34): the observation button restores the normal camera (near plane 5 m)",
+      "pass": true,
+      "detail": "near 5"
+    },
+    {
+      "name": "browser: frontier mode (TWIN-07, step 40): the street-view button puts the eye 1.7 m above the drawn surface of a primary road (a road surface is under the camera), near plane 0.3 m",
+      "pass": true,
+      "detail": "c_-2_0; road surface 37.44 m, terrain 35.95 m (drawn road lift 1.49 m), eye 1.7 m above the road"
+    },
+    {
+      "name": "browser: frontier mode (TWIN-07, step 40): the observation button restores the normal camera (near plane 5 m)",
+      "pass": true,
+      "detail": "near 5"
+    },
+    {
+      "name": "no browser errors",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "dimensions": {
+    "grid": {
+      "chunkSizeM": 1024,
+      "spacingM": 4,
+      "samples": 257
+    },
+    "chunkSizeConstantM": 1024,
+    "terrainHeightRangeM": [
+      7.4,
+      137.7
+    ],
+    "roads": {
+      "manhattanGrid:primary": [
+        {
+          "widthM": 20,
+          "lengthM": 9200
+        }
+      ],
+      "manhattanGrid:secondary": [
+        {
+          "widthM": 12,
+          "lengthM": 24052
+        },
+        {
+          "widthM": 6,
+          "lengthM": 15
+        }
+      ],
+      "fezOrganicCore:primary": [
+        {
+          "widthM": 8,
+          "lengthM": 3593
+        }
+      ],
+      "fezOrganicCore:lane": [
+        {
+          "widthM": 4,
+          "lengthM": 8030
+        }
+      ],
+      "fezOrganicCore:bridge": [
+        {
+          "widthM": 8,
+          "lengthM": 28
+        }
+      ],
+      "fezOrganicCore:secondary": [
+        {
+          "widthM": 6,
+          "lengthM": 485
+        }
+      ]
+    },
+    "buildings": {
+      "manhattanGrid": {
+        "count": 2974,
+        "heightM_p5_p50_p95_max": [
+          32.4,
+          43.2,
+          90,
+          115.2
+        ],
+        "floors_p5_p50_p95": [
+          9,
+          12,
+          25
+        ]
+      },
+      "fezOrganicCore": {
+        "count": 1228,
+        "heightM_p5_p50_p95_max": [
+          3.2,
+          6.4,
+          6.4,
+          9.6
+        ],
+        "floors_p5_p50_p95": [
+          1,
+          2,
+          2
+        ]
+      }
+    },
+    "trees": {
+      "riparian": {
+        "count": 515,
+        "heightM": [
+          8,
+          13.3
+        ]
+      },
+      "edge": {
+        "count": 308,
+        "heightM": [
+          2.1,
+          3.5
+        ]
+      },
+      "woodland": {
+        "count": 2030,
+        "heightM": [
+          9,
+          15
+        ]
+      },
+      "meadow": {
+        "count": 32,
+        "heightM": [
+          7.2,
+          11.6
+        ]
+      }
+    }
+  },
+  "screenshots": {
+    "scale-01-street-view-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/scale-01-street-view-after.png",
+      "caption": "Seed 6202, Manhattan x Fez; default demo (TWIN-04, step 34): street view, eye 1.7 m above the road surface in c_-2_1"
+    },
+    "scale-01-street-view-frontier-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/scale-01-street-view-frontier-after.png",
+      "caption": "Seed 6202, Manhattan x Fez; frontier mode (TWIN-07, step 40): street view, eye 1.7 m above the road surface in c_-2_0"
+    }
+  },
+  "scale-01-street-view": {
+    "near": 0.3,
+    "far": 8000,
+    "position": [
+      -2117.05,
+      13.97,
+      1014.45
+    ],
+    "target": [
+      -2115.37,
+      10.97,
+      1094.43
+    ],
+    "streetView": {
+      "chunkId": "c_-2_1",
+      "roadClass": "primary",
+      "roadSurfaceY": 12.27,
+      "terrainY": 10.76,
+      "roadLiftM": 1.51,
+      "eyeHeightM": 1.7,
+      "point": {
+        "x": -2117,
+        "z": 1014.4
+      },
+      "hits": [
+        {
+          "object": "edge-112 road surface",
+          "y": 12.27
+        },
+        {
+          "object": "edge-34 road surface",
+          "y": 12.27
+        },
+        {
+          "object": "Seed terrain chunk view",
+          "y": 10.76
+        }
+      ]
+    }
+  },
+  "scale-01-street-view-frontier": {
+    "near": 0.3,
+    "far": 8000,
+    "position": [
+      -2138.83,
+      39.14,
+      -25.32
+    ],
+    "target": [
+      -2137.15,
+      36.14,
+      54.66
+    ],
+    "streetView": {
+      "chunkId": "c_-2_0",
+      "roadClass": "primary",
+      "roadSurfaceY": 37.44,
+      "terrainY": 35.95,
+      "roadLiftM": 1.49,
+      "eyeHeightM": 1.7,
+      "point": {
+        "x": -2138.8,
+        "z": -25.3
+      },
+      "hits": [
+        {
+          "object": "edge-8 road surface",
+          "y": 37.44
+        },
+        {
+          "object": "edge-56 road surface",
+          "y": 37.44
+        },
+        {
+          "object": "Seed terrain chunk view",
+          "y": 35.95
+        }
+      ]
+    }
+  }
+}

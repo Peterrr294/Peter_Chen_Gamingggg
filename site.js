@@ -1,10 +1,13 @@
 import { renderMarkdown } from './markdown-viewer.js';
-import { showArchive, showCities, showProcess, showResearch } from './web-pages.js';
+import { showArchive, showCities, showFilm, showProcess, showResearch } from './web-pages.js';
 
 // 每个栏目描述它的名称与页面位置；新增页面时先在这里登记。
 export const sections = {
   // WEB-01 main structure (main: true). Everything else stays reachable at its old hash through the Archive.
   home: { title: 'A CITY OF CITIES', page: './experiments/procedural-film/index.html', main: true, filmLink: true },
+  // Final review: the 3:30 film (1080p web edition) and the playable REBOOT-01 world it was recorded from.
+  film: { title: 'FINAL REVIEW FILM / 3:30', main: true },
+  play: { title: 'PLAYABLE WORLD / REBOOT-01', page: './experiments/reboot-01/index.html', main: true, keepBar: true },
   process: { title: 'THE PROCESS', main: true },
   cities: { title: 'URBAN IDENTITIES', main: true },
   research: { title: 'RESEARCH', main: true },
@@ -292,7 +295,8 @@ function navigate() {
   if (section.page) {
     openPage.href = section.page;
     showProject(key, section, queryStart === -1 ? '' : fragment.slice(queryStart + 1));
-  } else if (key === 'process') showProcess(content, documentImages);
+  } else if (key === 'film') cleanup = showFilm(content, documentImages);
+  else if (key === 'process') showProcess(content, documentImages);
   else if (key === 'cities') showCities(content, documentImages);
   else if (key === 'research') showResearch(content, documentImages);
   else if (key === 'archive') showArchive(content, sections);

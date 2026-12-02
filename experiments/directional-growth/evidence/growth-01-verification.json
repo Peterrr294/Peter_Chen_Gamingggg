@@ -1,0 +1,2671 @@
+{
+  "task": "GROWTH-01 verification",
+  "testedAt": "2026-11-18T02:52:51.536Z",
+  "node": "v24.20.0",
+  "drags": {
+    "east": {
+      "from": {
+        "x": -4096,
+        "z": 0
+      },
+      "to": {
+        "x": -2048,
+        "z": 0
+      }
+    },
+    "south": {
+      "from": {
+        "x": -4096,
+        "z": 0
+      },
+      "to": {
+        "x": -4096,
+        "z": 2048
+      }
+    },
+    "west": {
+      "from": {
+        "x": -4096,
+        "z": 0
+      },
+      "to": {
+        "x": -5800,
+        "z": 0
+      }
+    },
+    "diagonal": {
+      "from": {
+        "x": -4096,
+        "z": 0
+      },
+      "to": {
+        "x": -2650,
+        "z": 1450
+      }
+    },
+    "intensify": {
+      "from": {
+        "x": -4250,
+        "z": -150
+      },
+      "to": {
+        "x": -3950,
+        "z": -150
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "name": "same seed + same world state + same drag = identical event record (rounds, ranks, attempts, signatures) and identical world state hash",
+      "pass": true,
+      "detail": "{\"hash\":[\"280531d6\",\"280531d6\"],\"grown\":[\"c_-4_1\",\"c_-3_0\",\"c_-3_1\"],\"seed\":\"ae66388a\"}"
+    },
+    {
+      "id": "V2",
+      "name": "different directions from the same state select different valid candidates (east and south)",
+      "pass": true,
+      "detail": "{\"east\":[\"-3,0:grown\",\"-2,0:refused\"],\"south\":[\"-4,1:grown\",\"-4,2:grown\"],\"from\":\"53a1fe4b\"}"
+    },
+    {
+      "id": "V3",
+      "name": "an invalid candidate (water barrier west of the origin) is attempted through the existing rules, refused with the recorded reason, never committed; the world is unchanged and nothing enters the undo stack",
+      "pass": true,
+      "detail": "[{\"at\":\"-5,0\",\"influence\":1,\"kind\":\"water barrier\",\"text\":\"Water cuts this land off from your city: 3 of 3 entering road(s) meet water 8 m inside (narrowest 60 m).\"}]"
+    },
+    {
+      "id": "V4",
+      "name": "every committed region is geometrically valid under the existing rules: network integrity gate \"connected\" (all its roads reach the city root), generated outputs present, roads and buildings counted",
+      "pass": true,
+      "detail": "[\"c_-4_1:connected:17.05km:1534b\",\"c_-3_0:connected:18.16km:1656b\",\"c_-3_1:connected:17.75km:1630b\",\"c_-3_0:connected:18.16km:1656b\",\"c_-4_1:connected:17.05km:1534b\",\"c_-4_2:connected:16.89km:1528b\"]"
+    },
+    {
+      "id": "V5",
+      "name": "cross-cell continuity on every new boundary: terrain continuous, water continuous, roads paired with the parent region (existing seam records)",
+      "pass": true,
+      "detail": "[\"c_-4_1|c_-4_0: continuous/continuous, roads 3/3\",\"c_-3_0|c_-4_0: continuous/continuous, roads 12/13\",\"c_-3_1|c_-3_0: continuous/continuous, roads 5/5\",\"c_-3_1|c_-4_1: continuous/continuous, roads 11/13\",\"c_-3_0|c_-4_0: continuous/continuous, roads 12/13\",\"c_-4_1|c_-4_0: continuous/continuous, roads 3/3\",\"c_-4_2|c_-4_1: continuous/continuous, roads 6/6\"]"
+    },
+    {
+      "id": "V6",
+      "name": "propagation stops under a documented termination rule, within the bounds (≤ 3 regions, ≤ 6 attempts), with non-increasing energy",
+      "pass": true,
+      "detail": "[\"g01-001/grow: 3 grown, 3 attempts, E 0.49: maximum 3 regions per event reached\",\"g01-001/grow: 1 grown, 2 attempts, E 0.7: no valid candidate inside the influence field (hard constraints)\",\"g01-001/grow: 2 grown, 2 attempts, E 0.49: no frontier candidate inside the influence field\",\"g01-001/grow: 0 grown, 1 attempts, E 1: no valid candidate inside the influence field (hard constraints)\"]"
+    },
+    {
+      "id": "V7",
+      "name": "branching only where the geometry offers two valid continuations: the diagonal drag branches (rank ratio ≥ 0.6, angle ≥ 25°, both regions generated); straight drags with a single valid continuation do not",
+      "pass": true,
+      "detail": "{\"diagonal\":{\"taken\":true,\"reason\":\"two valid continuations in different directions\",\"ratio\":0.91,\"angleDeg\":90},\"east\":[\"only one valid continuation\",\"only one valid continuation\"],\"south\":[\"only one valid continuation\",\"only one valid continuation\",null]}"
+    },
+    {
+      "id": "V8",
+      "name": "building-only regeneration in the origin region: base building call reproduced exactly first; roads and parcels signatures unchanged and the same parcel geometry reused; buildings changed only where the field reaches (all changes inside the field)",
+      "pass": true,
+      "detail": "{\"support\":{\"ok\":true,\"reason\":\"base building call reproduced exactly\",\"signature\":\"D47D3180\"},\"changes\":{\"unchanged\":1000,\"changed\":{\"n\":316,\"inField\":316},\"added\":{\"n\":4,\"inField\":4},\"removed\":{\"n\":2,\"inField\":2}},\"floors\":{\"before\":23171,\"after\":23824},\"buildingsSignature\":{\"before\":\"D47D3180\",\"after\":\"13417C45\"},\"unsupported\":[\"c_-3_0: growth region: building rule comes from the Local DNA trait field inside WorldContext (not exported)\"]}"
+    },
+    {
+      "id": "V9",
+      "name": "unaffected world geometry unchanged: after growth every earlier region keeps all its signatures; after intensify every other region keeps its buildings",
+      "pass": true,
+      "detail": "{\"regionsBefore\":[\"c_-4_0\"],\"regionsAfter\":[\"c_-4_0\",\"c_-3_0\"],\"eastBuildings\":\"2096D37F\"}"
+    },
+    {
+      "id": "V10",
+      "name": "undo restores the previous world exactly: intensify undo → state after the growth event; growth undo → initial state (region removed); re-applying the same drag after undo and a fresh replay give the identical result",
+      "pass": true,
+      "detail": "{\"initial\":\"53a1fe4b\",\"afterEast\":\"e6d2869a\",\"afterIntensify\":\"d2aeaaa5\",\"undo2\":\"e6d2869a\",\"undo1\":\"53a1fe4b\",\"removed\":[\"c_-3_0\"],\"reverted\":[\"c_-4_0\"],\"reapplied\":\"e6d2869a\",\"replay\":\"e6d2869a\"}"
+    },
+    {
+      "id": "V11",
+      "name": "interaction stays responsive during generation (worker): the map pans by right-drag while a region is generating; main-thread frame gaps during generation ≤ 100 ms and no long task ≥ 50 ms",
+      "pass": true,
+      "detail": "{\"panDuringGeneration\":[{\"ox\":-5920,\"oz\":-1300,\"phase\":\"generating\"},{\"ox\":-5630,\"oz\":-1155,\"phase\":\"generating\"}],\"frames\":1485,\"maxFrameGapMs\":14,\"p95\":7,\"longTasks\":[]}"
+    },
+    {
+      "id": "V11b",
+      "name": "page = Node: identical world state for east and after undo; after the diagonal drag every region equals Node in height, water, blocks, parcels and buildings signatures and in road geometry (point by point); a network-signature-only difference is reported (engine atan2, as HYBRID-11/12)",
+      "pass": true,
+      "detail": "{\"page\":{\"east\":\"e6d2869a\",\"undo\":\"53a1fe4b\",\"diagonal\":\"9aeb6fa9\"},\"node\":{\"diagonal\":\"280531d6\",\"east\":\"e6d2869a\",\"initial\":\"53a1fe4b\"},\"regions\":[{\"chunkId\":\"c_-4_0\",\"otherSignaturesEqual\":true,\"networkSignatureEqual\":true,\"roadGeometryEqual\":true},{\"chunkId\":\"c_-4_1\",\"otherSignaturesEqual\":true,\"networkSignatureEqual\":false,\"roadGeometryEqual\":true},{\"chunkId\":\"c_-3_0\",\"otherSignaturesEqual\":true,\"networkSignatureEqual\":true,\"roadGeometryEqual\":true},{\"chunkId\":\"c_-3_1\",\"otherSignaturesEqual\":true,\"networkSignatureEqual\":true,\"roadGeometryEqual\":true}]}"
+    },
+    {
+      "id": "V13",
+      "name": "production build (vite preview of dist/): the page loads, a drag grows the city, and the world state equals Node",
+      "pass": true,
+      "detail": "{\"hash\":\"e6d2869a\",\"regions\":[\"c_-3_0\",\"c_-4_0\"],\"readyMs\":4087,\"event\":[{\"id\":\"g01-001\",\"kind\":\"grow\",\"releaseToFirstRegionMs\":3519,\"releaseToSettledMs\":7484,\"workerMs\":7484,\"changed\":true}]}"
+    },
+    {
+      "id": "V14",
+      "name": "no browser errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "id": "V12",
+      "name": "protected experiments and shared generators unchanged (HYBRID, LAB, exhibition, city-of-cities, explorable-world, seed-terrain, growing-world, world-grid, p00b, film): only the expected build input in vite.config.js differs",
+      "pass": true,
+      "detail": "{\"files\":360,\"changed\":[\"vite.config.js\"]}"
+    }
+  ],
+  "timing": {
+    "initMs": 5195,
+    "intensifyMs": 2072,
+    "undoIntensifyMs": 1,
+    "undoGrowMs": 0,
+    "events": {
+      "diagonal": {
+        "totalMs": 14391,
+        "attempts": [
+          {
+            "at": "-4,1",
+            "result": "grown",
+            "ms": 3551
+          },
+          {
+            "at": "-3,0",
+            "result": "grown",
+            "ms": 4792
+          },
+          {
+            "at": "-3,1",
+            "result": "grown",
+            "ms": 3721
+          }
+        ],
+        "evaluateMs": [
+          1402,
+          924
+        ]
+      },
+      "east": {
+        "totalMs": 8373,
+        "attempts": [
+          {
+            "at": "-3,0",
+            "result": "grown",
+            "ms": 3365
+          },
+          {
+            "at": "-2,0",
+            "result": "refused",
+            "ms": 2899
+          }
+        ],
+        "evaluateMs": [
+          1109,
+          998,
+          1
+        ]
+      },
+      "south": {
+        "totalMs": 9084,
+        "attempts": [
+          {
+            "at": "-4,1",
+            "result": "grown",
+            "ms": 3175
+          },
+          {
+            "at": "-4,2",
+            "result": "grown",
+            "ms": 3293
+          }
+        ],
+        "evaluateMs": [
+          1039,
+          788,
+          788
+        ]
+      },
+      "west": {
+        "totalMs": 3247,
+        "attempts": [
+          {
+            "at": "-5,0",
+            "result": "refused",
+            "ms": 2218
+          }
+        ],
+        "evaluateMs": [
+          1028,
+          1
+        ]
+      },
+      "intensify": {
+        "totalMs": 2072,
+        "attempts": [
+          {
+            "chunkId": "c_-3_0",
+            "status": "not supported",
+            "ms": null
+          },
+          {
+            "chunkId": "c_-4_0",
+            "status": "regenerated",
+            "ms": 1062
+          }
+        ],
+        "evaluateMs": null
+      }
+    },
+    "pageReadyMs": 4474,
+    "page": {
+      "events": [
+        {
+          "id": "g01-001",
+          "kind": "grow",
+          "releaseToFirstRegionMs": 3401,
+          "releaseToSettledMs": 7479,
+          "workerMs": 7478,
+          "changed": true
+        },
+        {
+          "id": "g01-002",
+          "kind": "grow",
+          "releaseToFirstRegionMs": null,
+          "releaseToSettledMs": 2052,
+          "workerMs": 2051,
+          "changed": false
+        },
+        {
+          "id": "g01-001",
+          "kind": "grow",
+          "releaseToFirstRegionMs": 3026,
+          "releaseToSettledMs": 10335,
+          "workerMs": 10329,
+          "changed": true
+        }
+      ],
+      "previewMsMax": 0.2,
+      "previewMsMedian": 0.1
+    }
+  },
+  "screenshots": {
+    "growth-01-a-east-before.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-01-a-east-before.png",
+      "caption": "GROWTH-01 · seed 6202 · the origin region c_-4_0 before any drag; dashed squares = frontier regions (red dashed = blocked by the existing rules)"
+    },
+    "growth-01-a-east-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-01-a-east-after.png",
+      "caption": "GROWTH-01 · seed 6202 · drag (-4096, 0) → (-2048, 0): the city grows east into c_-3_0; the next region east is refused by the network integrity rule (red ×) · event g01-001"
+    },
+    "growth-01-b-west-constraint-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-01-b-west-constraint-after.png",
+      "caption": "GROWTH-01 · seed 6202 · drag (-4096, 0) → (-5800, 0): the region west is refused (water barrier: every entering road meets the river); nothing changes"
+    },
+    "growth-01-e-undo-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-01-e-undo-after.png",
+      "caption": "GROWTH-01 · seed 6202 · after Undo: c_-3_0 removed, world state hash equal to the initial state"
+    },
+    "growth-01-c-branch-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-01-c-branch-after.png",
+      "caption": "GROWTH-01 · seed 6202 · diagonal drag (-4096, 0) → (-2650, 1450): two valid continuations → branch (c_-4_1 and c_-3_0), then c_-3_1; stopped at 3 regions"
+    },
+    "growth-01-d-intensify-before.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-01-d-intensify-before.png",
+      "caption": "GROWTH-01 · seed 6202 · origin region c_-4_0 before the intensify drag (zoomed)"
+    },
+    "growth-01-d-intensify-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-01-d-intensify-after.png",
+      "caption": "GROWTH-01 · seed 6202 · drag inside the city (-4250, -150) → (-3950, -150): buildings regenerated under the HYBRID-06 density rule (magenta outlines); roads and parcels unchanged; buildings outside the field unchanged"
+    }
+  },
+  "policy": {
+    "version": "GROWTH-01/v1",
+    "regionM": 1024,
+    "strength": 1,
+    "reach": {
+      "minM": 256,
+      "maxM": 3072,
+      "stepM": 8
+    },
+    "width": {
+      "factor": 0.375,
+      "minM": 80,
+      "maxM": 768
+    },
+    "tail": {
+      "factor": 0.5,
+      "minM": 64,
+      "maxM": 512
+    },
+    "angleStepDeg": 0.5,
+    "minInfluence": 0.25,
+    "suitabilityWeight": 0.5,
+    "energyDecay": 0.7,
+    "stopRank": 0.2,
+    "branchRatio": 0.6,
+    "branchAngleDeg": 25,
+    "maxRegions": 3,
+    "maxAttempts": 6,
+    "intensify": {
+      "strength": 0.6,
+      "levelStep": 0.05,
+      "minLevel": 0.05
+    }
+  },
+  "events": {
+    "diagonal": {
+      "event": {
+        "id": "g01-001",
+        "policy": "GROWTH-01/v1",
+        "worldSeed": 6202,
+        "stateHash": "53a1fe4b",
+        "start": {
+          "x": -4096,
+          "z": 0
+        },
+        "direction": {
+          "x": 0.707107,
+          "z": 0.707107
+        },
+        "angleDeg": 45,
+        "dragLengthM": 2048,
+        "reachM": 2048,
+        "widthM": 768,
+        "tailM": 512,
+        "strength": 1,
+        "seed": "ae66388a"
+      },
+      "input": {
+        "from": {
+          "x": -4096,
+          "z": 0
+        },
+        "to": {
+          "x": -2650,
+          "z": 1450
+        }
+      },
+      "kind": "grow",
+      "end": {
+        "x": -2648,
+        "z": 1448
+      },
+      "result": {
+        "rounds": [
+          {
+            "round": 1,
+            "energy": 1,
+            "evaluateMs": 1402,
+            "candidates": [
+              {
+                "gx": -4,
+                "gy": 1,
+                "parentChunkId": "c_-4_0",
+                "influence": 0.4111,
+                "score": 0.9862,
+                "rank": 0.4083,
+                "hardConstraint": null,
+                "considered": true
+              },
+              {
+                "gx": -3,
+                "gy": 0,
+                "parentChunkId": "c_-4_0",
+                "influence": 0.4111,
+                "score": 0.8068,
+                "rank": 0.3714,
+                "hardConstraint": null,
+                "considered": true
+              }
+            ],
+            "branch": {
+              "taken": true,
+              "reason": "two valid continuations in different directions",
+              "ratio": 0.91,
+              "angleDeg": 90
+            }
+          },
+          {
+            "round": 2,
+            "energy": 0.7,
+            "evaluateMs": 924,
+            "candidates": [
+              {
+                "gx": -3,
+                "gy": 1,
+                "parentChunkId": "c_-3_0",
+                "influence": 1,
+                "score": 0.8858,
+                "rank": 0.66,
+                "hardConstraint": null,
+                "considered": true
+              },
+              {
+                "gx": -4,
+                "gy": 2,
+                "parentChunkId": "c_-4_1",
+                "influence": 0.0286,
+                "score": 0.8343,
+                "rank": 0.0184,
+                "hardConstraint": null,
+                "considered": false
+              },
+              {
+                "gx": -3,
+                "gy": -1,
+                "parentChunkId": "c_-3_0",
+                "influence": 0.0286,
+                "score": 0.7758,
+                "rank": 0.0178,
+                "hardConstraint": null,
+                "considered": false
+              },
+              {
+                "gx": -5,
+                "gy": 1,
+                "parentChunkId": "c_-4_1",
+                "influence": 0.0286,
+                "score": 0.7716,
+                "rank": 0.0177,
+                "hardConstraint": null,
+                "considered": false
+              },
+              {
+                "gx": -2,
+                "gy": 0,
+                "parentChunkId": "c_-3_0",
+                "influence": 0.0286,
+                "score": 0.6718,
+                "rank": 0.0167,
+                "hardConstraint": null,
+                "considered": false
+              }
+            ],
+            "branch": {
+              "taken": false,
+              "reason": "only one valid continuation",
+              "ratio": null,
+              "angleDeg": null
+            }
+          }
+        ],
+        "attempts": [
+          {
+            "round": 1,
+            "role": "primary",
+            "gx": -4,
+            "gy": 1,
+            "parentChunkId": "c_-4_0",
+            "influence": 0.4111,
+            "score": 0.9862,
+            "rank": 0.4083,
+            "energy": 1,
+            "ms": 3551,
+            "result": "grown",
+            "chunkId": "c_-4_1",
+            "integrity": {
+              "result": "connected",
+              "rootReachableLengthM": 17052,
+              "geographicLengthM": 0
+            },
+            "seams": [
+              {
+                "with": "c_-4_0",
+                "geometry": "continuous",
+                "hydrology": "continuous",
+                "roads": {
+                  "here": 3,
+                  "there": 4,
+                  "paired": 3,
+                  "unpaired": 1
+                }
+              }
+            ],
+            "signatures": {
+              "height": "0E853714",
+              "water": "9E83711C",
+              "network": "A394194B",
+              "blocks": "2F50586B",
+              "parcels": "7DDA2AD5",
+              "buildings": "2390E7CF",
+              "ramps": "FEA05791"
+            },
+            "counts": {
+              "roadKm": 17.05,
+              "networkEdges": 144,
+              "blocks": 82,
+              "parcels": 1678,
+              "buildings": 1534
+            }
+          },
+          {
+            "round": 1,
+            "role": "branch",
+            "gx": -3,
+            "gy": 0,
+            "parentChunkId": "c_-4_0",
+            "influence": 0.4111,
+            "score": 0.8068,
+            "rank": 0.3714,
+            "energy": 1,
+            "ms": 4792,
+            "result": "grown",
+            "chunkId": "c_-3_0",
+            "integrity": {
+              "result": "connected",
+              "rootReachableLengthM": 18155,
+              "geographicLengthM": 0
+            },
+            "seams": [
+              {
+                "with": "c_-4_0",
+                "geometry": "continuous",
+                "hydrology": "continuous",
+                "roads": {
+                  "here": 13,
+                  "there": 12,
+                  "paired": 12,
+                  "unpaired": 1
+                }
+              }
+            ],
+            "signatures": {
+              "height": "C623029A",
+              "water": "8833952D",
+              "network": "C36E530E",
+              "blocks": "AC9DFA08",
+              "parcels": "F9FEC622",
+              "buildings": "2096D37F",
+              "ramps": "DE92104B"
+            },
+            "counts": {
+              "roadKm": 18.16,
+              "networkEdges": 148,
+              "blocks": 84,
+              "parcels": 1814,
+              "buildings": 1656
+            }
+          },
+          {
+            "round": 2,
+            "role": "primary",
+            "gx": -3,
+            "gy": 1,
+            "parentChunkId": "c_-3_0",
+            "influence": 1,
+            "score": 0.8858,
+            "rank": 0.66,
+            "energy": 0.7,
+            "ms": 3721,
+            "result": "grown",
+            "chunkId": "c_-3_1",
+            "integrity": {
+              "result": "connected",
+              "rootReachableLengthM": 17748,
+              "geographicLengthM": 0
+            },
+            "seams": [
+              {
+                "with": "c_-3_0",
+                "geometry": "continuous",
+                "hydrology": "continuous",
+                "roads": {
+                  "here": 5,
+                  "there": 5,
+                  "paired": 5,
+                  "unpaired": 0
+                }
+              },
+              {
+                "with": "c_-4_1",
+                "geometry": "continuous",
+                "hydrology": "continuous",
+                "roads": {
+                  "here": 13,
+                  "there": 11,
+                  "paired": 11,
+                  "unpaired": 2
+                }
+              }
+            ],
+            "signatures": {
+              "height": "73CB1787",
+              "water": "DA6E17E0",
+              "network": "F8853E0B",
+              "blocks": "41B870A5",
+              "parcels": "396A1620",
+              "buildings": "0260B154",
+              "ramps": "8D6CF881"
+            },
+            "counts": {
+              "roadKm": 17.75,
+              "networkEdges": 149,
+              "blocks": 89,
+              "parcels": 1759,
+              "buildings": 1630
+            }
+          }
+        ],
+        "grown": [
+          "c_-4_1",
+          "c_-3_0",
+          "c_-3_1"
+        ],
+        "stop": "maximum 3 regions per event reached",
+        "finalEnergy": 0.49,
+        "branched": true
+      },
+      "stateHashBefore": "53a1fe4b",
+      "stateHashAfter": "280531d6",
+      "changed": true,
+      "ms": 14391
+    },
+    "east": {
+      "event": {
+        "id": "g01-001",
+        "policy": "GROWTH-01/v1",
+        "worldSeed": 6202,
+        "stateHash": "53a1fe4b",
+        "start": {
+          "x": -4096,
+          "z": 0
+        },
+        "direction": {
+          "x": 1,
+          "z": 0
+        },
+        "angleDeg": 0,
+        "dragLengthM": 2048,
+        "reachM": 2048,
+        "widthM": 768,
+        "tailM": 512,
+        "strength": 1,
+        "seed": "906db561"
+      },
+      "input": {
+        "from": {
+          "x": -4096,
+          "z": 0
+        },
+        "to": {
+          "x": -2048,
+          "z": 0
+        }
+      },
+      "kind": "grow",
+      "end": {
+        "x": -2048,
+        "z": 0
+      },
+      "result": {
+        "rounds": [
+          {
+            "round": 1,
+            "energy": 1,
+            "evaluateMs": 1109,
+            "candidates": [
+              {
+                "gx": -3,
+                "gy": 0,
+                "parentChunkId": "c_-4_0",
+                "influence": 1,
+                "score": 0.8068,
+                "rank": 0.9034,
+                "hardConstraint": null,
+                "considered": true
+              },
+              {
+                "gx": -4,
+                "gy": 1,
+                "parentChunkId": "c_-4_0",
+                "influence": 0.169,
+                "score": 0.9862,
+                "rank": 0.1678,
+                "hardConstraint": null,
+                "considered": false
+              },
+              {
+                "gx": -4,
+                "gy": -1,
+                "parentChunkId": "c_-4_0",
+                "influence": 0.169,
+                "score": 0.7957,
+                "rank": 0.1517,
+                "hardConstraint": null,
+                "considered": false
+              }
+            ],
+            "branch": {
+              "taken": false,
+              "reason": "only one valid continuation",
+              "ratio": null,
+              "angleDeg": null
+            }
+          },
+          {
+            "round": 2,
+            "energy": 0.7,
+            "evaluateMs": 998,
+            "candidates": [
+              {
+                "gx": -2,
+                "gy": 0,
+                "parentChunkId": "c_-3_0",
+                "influence": 1,
+                "score": 0.6936,
+                "rank": 0.5928,
+                "hardConstraint": null,
+                "considered": true
+              },
+              {
+                "gx": -3,
+                "gy": 1,
+                "parentChunkId": "c_-3_0",
+                "influence": 0.169,
+                "score": 0.9561,
+                "rank": 0.1157,
+                "hardConstraint": null,
+                "considered": false
+              },
+              {
+                "gx": -4,
+                "gy": 1,
+                "parentChunkId": "c_-4_0",
+                "influence": 0.169,
+                "score": 0.8981,
+                "rank": 0.1123,
+                "hardConstraint": null,
+                "considered": false
+              },
+              {
+                "gx": -4,
+                "gy": -1,
+                "parentChunkId": "c_-4_0",
+                "influence": 0.169,
+                "score": 0.8319,
+                "rank": 0.1084,
+                "hardConstraint": null,
+                "considered": false
+              },
+              {
+                "gx": -3,
+                "gy": -1,
+                "parentChunkId": "c_-3_0",
+                "influence": 0.169,
+                "score": 0.7868,
+                "rank": 0.1057,
+                "hardConstraint": null,
+                "considered": false
+              }
+            ],
+            "branch": {
+              "taken": false,
+              "reason": "only one valid continuation",
+              "ratio": null,
+              "angleDeg": null
+            }
+          },
+          {
+            "round": 3,
+            "energy": 0.7,
+            "evaluateMs": 1,
+            "candidates": [
+              {
+                "gx": -2,
+                "gy": 0,
+                "parentChunkId": "c_-3_0",
+                "influence": 1,
+                "score": 0.6936,
+                "rank": 0.5928,
+                "hardConstraint": "refused earlier in this event",
+                "considered": true
+              },
+              {
+                "gx": -3,
+                "gy": 1,
+                "parentChunkId": "c_-3_0",
+                "influence": 0.169,
+                "score": 0.9561,
+                "rank": 0.1157,
+                "hardConstraint": null,
+                "considered": false
+              },
+              {
+                "gx": -4,
+                "gy": 1,
+                "parentChunkId": "c_-4_0",
+                "influence": 0.169,
+                "score": 0.8981,
+                "rank": 0.1123,
+                "hardConstraint": null,
+                "considered": false
+              },
+              {
+                "gx": -4,
+                "gy": -1,
+                "parentChunkId": "c_-4_0",
+                "influence": 0.169,
+                "score": 0.8319,
+                "rank": 0.1084,
+                "hardConstraint": null,
+                "considered": false
+              },
+              {
+                "gx": -3,
+                "gy": -1,
+                "parentChunkId": "c_-3_0",
+                "influence": 0.169,
+                "score": 0.7868,
+                "rank": 0.1057,
+                "hardConstraint": null,
+                "considered": false
+              }
+            ]
+          }
+        ],
+        "attempts": [
+          {
+            "round": 1,
+            "role": "primary",
+            "gx": -3,
+            "gy": 0,
+            "parentChunkId": "c_-4_0",
+            "influence": 1,
+            "score": 0.8068,
+            "rank": 0.9034,
+            "energy": 1,
+            "ms": 3365,
+            "result": "grown",
+            "chunkId": "c_-3_0",
+            "integrity": {
+              "result": "connected",
+              "rootReachableLengthM": 18155,
+              "geographicLengthM": 0
+            },
+            "seams": [
+              {
+                "with": "c_-4_0",
+                "geometry": "continuous",
+                "hydrology": "continuous",
+                "roads": {
+                  "here": 13,
+                  "there": 12,
+                  "paired": 12,
+                  "unpaired": 1
+                }
+              }
+            ],
+            "signatures": {
+              "height": "C623029A",
+              "water": "8833952D",
+              "network": "C36E530E",
+              "blocks": "AC9DFA08",
+              "parcels": "F9FEC622",
+              "buildings": "2096D37F",
+              "ramps": "DE92104B"
+            },
+            "counts": {
+              "roadKm": 18.16,
+              "networkEdges": 148,
+              "blocks": 84,
+              "parcels": 1814,
+              "buildings": 1656
+            }
+          },
+          {
+            "round": 2,
+            "role": "primary",
+            "gx": -2,
+            "gy": 0,
+            "parentChunkId": "c_-3_0",
+            "influence": 1,
+            "score": 0.6936,
+            "rank": 0.5928,
+            "energy": 0.7,
+            "ms": 2899,
+            "result": "refused",
+            "obstacle": {
+              "kind": "other",
+              "text": "network integrity: 3 orphan road component(s), 841 m, on passable land not reachable from the city root",
+              "reason": "network integrity: 3 orphan road component(s), 841 m, on passable land not reachable from the city root"
+            }
+          }
+        ],
+        "grown": [
+          "c_-3_0"
+        ],
+        "stop": "no valid candidate inside the influence field (hard constraints)",
+        "finalEnergy": 0.7,
+        "branched": false
+      },
+      "stateHashBefore": "53a1fe4b",
+      "stateHashAfter": "e6d2869a",
+      "changed": true,
+      "ms": 8373
+    },
+    "south": {
+      "event": {
+        "id": "g01-001",
+        "policy": "GROWTH-01/v1",
+        "worldSeed": 6202,
+        "stateHash": "53a1fe4b",
+        "start": {
+          "x": -4096,
+          "z": 0
+        },
+        "direction": {
+          "x": 0,
+          "z": 1
+        },
+        "angleDeg": 90,
+        "dragLengthM": 2048,
+        "reachM": 2048,
+        "widthM": 768,
+        "tailM": 512,
+        "strength": 1,
+        "seed": "dbf6101c"
+      },
+      "input": {
+        "from": {
+          "x": -4096,
+          "z": 0
+        },
+        "to": {
+          "x": -4096,
+          "z": 2048
+        }
+      },
+      "kind": "grow",
+      "end": {
+        "x": -4096,
+        "z": 2048
+      },
+      "result": {
+        "rounds": [
+          {
+            "round": 1,
+            "energy": 1,
+            "evaluateMs": 1039,
+            "candidates": [
+              {
+                "gx": -4,
+                "gy": 1,
+                "parentChunkId": "c_-4_0",
+                "influence": 1,
+                "score": 0.9862,
+                "rank": 0.9931,
+                "hardConstraint": null,
+                "considered": true
+              },
+              {
+                "gx": -3,
+                "gy": 0,
+                "parentChunkId": "c_-4_0",
+                "influence": 0.169,
+                "score": 0.8068,
+                "rank": 0.1527,
+                "hardConstraint": null,
+                "considered": false
+              },
+              {
+                "gx": -5,
+                "gy": 0,
+                "parentChunkId": "c_-4_0",
+                "influence": 0.169,
+                "score": 0.4856,
+                "rank": 0.1255,
+                "hardConstraint": null,
+                "considered": false
+              }
+            ],
+            "branch": {
+              "taken": false,
+              "reason": "only one valid continuation",
+              "ratio": null,
+              "angleDeg": null
+            }
+          },
+          {
+            "round": 2,
+            "energy": 0.7,
+            "evaluateMs": 788,
+            "candidates": [
+              {
+                "gx": -4,
+                "gy": 2,
+                "parentChunkId": "c_-4_1",
+                "influence": 1,
+                "score": 0.9731,
+                "rank": 0.6906,
+                "hardConstraint": null,
+                "considered": true
+              },
+              {
+                "gx": -3,
+                "gy": 0,
+                "parentChunkId": "c_-4_0",
+                "influence": 0.169,
+                "score": 0.8905,
+                "rank": 0.1118,
+                "hardConstraint": null,
+                "considered": false
+              },
+              {
+                "gx": -3,
+                "gy": 1,
+                "parentChunkId": "c_-4_1",
+                "influence": 0.169,
+                "score": 0.869,
+                "rank": 0.1106,
+                "hardConstraint": null,
+                "considered": false
+              },
+              {
+                "gx": -5,
+                "gy": 1,
+                "parentChunkId": "c_-4_1",
+                "influence": 0.169,
+                "score": 0.8655,
+                "rank": 0.1103,
+                "hardConstraint": null,
+                "considered": false
+              },
+              {
+                "gx": -5,
+                "gy": 0,
+                "parentChunkId": "c_-4_0",
+                "influence": 0.169,
+                "score": 0.4776,
+                "rank": 0.0874,
+                "hardConstraint": null,
+                "considered": false
+              }
+            ],
+            "branch": {
+              "taken": false,
+              "reason": "only one valid continuation",
+              "ratio": null,
+              "angleDeg": null
+            }
+          },
+          {
+            "round": 3,
+            "energy": 0.49,
+            "evaluateMs": 788,
+            "candidates": [
+              {
+                "gx": -3,
+                "gy": 2,
+                "parentChunkId": "c_-4_2",
+                "influence": 0.169,
+                "score": 0.8658,
+                "rank": 0.0773,
+                "hardConstraint": null,
+                "considered": false
+              },
+              {
+                "gx": -3,
+                "gy": 0,
+                "parentChunkId": "c_-4_0",
+                "influence": 0.169,
+                "score": 0.8499,
+                "rank": 0.0766,
+                "hardConstraint": null,
+                "considered": false
+              },
+              {
+                "gx": -3,
+                "gy": 1,
+                "parentChunkId": "c_-4_1",
+                "influence": 0.169,
+                "score": 0.7907,
+                "rank": 0.0741,
+                "hardConstraint": null,
+                "considered": false
+              },
+              {
+                "gx": -5,
+                "gy": 1,
+                "parentChunkId": "c_-4_1",
+                "influence": 0.169,
+                "score": 0.7716,
+                "rank": 0.0734,
+                "hardConstraint": null,
+                "considered": false
+              },
+              {
+                "gx": -5,
+                "gy": 2,
+                "parentChunkId": "c_-4_2",
+                "influence": 0.169,
+                "score": 0.7716,
+                "rank": 0.0734,
+                "hardConstraint": null,
+                "considered": false
+              },
+              {
+                "gx": -5,
+                "gy": 0,
+                "parentChunkId": "c_-4_0",
+                "influence": 0.169,
+                "score": 0.4964,
+                "rank": 0.062,
+                "hardConstraint": null,
+                "considered": false
+              },
+              {
+                "gx": -4,
+                "gy": 3,
+                "parentChunkId": "c_-4_2",
+                "influence": 0.1353,
+                "score": 0.847,
+                "rank": 0.0612,
+                "hardConstraint": null,
+                "considered": false
+              }
+            ]
+          }
+        ],
+        "attempts": [
+          {
+            "round": 1,
+            "role": "primary",
+            "gx": -4,
+            "gy": 1,
+            "parentChunkId": "c_-4_0",
+            "influence": 1,
+            "score": 0.9862,
+            "rank": 0.9931,
+            "energy": 1,
+            "ms": 3175,
+            "result": "grown",
+            "chunkId": "c_-4_1",
+            "integrity": {
+              "result": "connected",
+              "rootReachableLengthM": 17052,
+              "geographicLengthM": 0
+            },
+            "seams": [
+              {
+                "with": "c_-4_0",
+                "geometry": "continuous",
+                "hydrology": "continuous",
+                "roads": {
+                  "here": 3,
+                  "there": 4,
+                  "paired": 3,
+                  "unpaired": 1
+                }
+              }
+            ],
+            "signatures": {
+              "height": "0E853714",
+              "water": "9E83711C",
+              "network": "A394194B",
+              "blocks": "2F50586B",
+              "parcels": "7DDA2AD5",
+              "buildings": "2390E7CF",
+              "ramps": "FEA05791"
+            },
+            "counts": {
+              "roadKm": 17.05,
+              "networkEdges": 144,
+              "blocks": 82,
+              "parcels": 1678,
+              "buildings": 1534
+            }
+          },
+          {
+            "round": 2,
+            "role": "primary",
+            "gx": -4,
+            "gy": 2,
+            "parentChunkId": "c_-4_1",
+            "influence": 1,
+            "score": 0.9731,
+            "rank": 0.6906,
+            "energy": 0.7,
+            "ms": 3293,
+            "result": "grown",
+            "chunkId": "c_-4_2",
+            "integrity": {
+              "result": "connected",
+              "rootReachableLengthM": 16894,
+              "geographicLengthM": 0
+            },
+            "seams": [
+              {
+                "with": "c_-4_1",
+                "geometry": "continuous",
+                "hydrology": "continuous",
+                "roads": {
+                  "here": 6,
+                  "there": 6,
+                  "paired": 6,
+                  "unpaired": 0
+                }
+              }
+            ],
+            "signatures": {
+              "height": "2010A2F5",
+              "water": "D03A151F",
+              "network": "83D975D7",
+              "blocks": "26C51461",
+              "parcels": "7E17CB93",
+              "buildings": "6C2FC749",
+              "ramps": "CA3012A9"
+            },
+            "counts": {
+              "roadKm": 16.89,
+              "networkEdges": 141,
+              "blocks": 69,
+              "parcels": 1658,
+              "buildings": 1528
+            }
+          }
+        ],
+        "grown": [
+          "c_-4_1",
+          "c_-4_2"
+        ],
+        "stop": "no frontier candidate inside the influence field",
+        "finalEnergy": 0.49,
+        "branched": false
+      },
+      "stateHashBefore": "53a1fe4b",
+      "stateHashAfter": "75dcceaa",
+      "changed": true,
+      "ms": 9084
+    },
+    "west": {
+      "event": {
+        "id": "g01-001",
+        "policy": "GROWTH-01/v1",
+        "worldSeed": 6202,
+        "stateHash": "53a1fe4b",
+        "start": {
+          "x": -4096,
+          "z": 0
+        },
+        "direction": {
+          "x": -1,
+          "z": 0
+        },
+        "angleDeg": 180,
+        "dragLengthM": 1704,
+        "reachM": 1704,
+        "widthM": 639,
+        "tailM": 512,
+        "strength": 1,
+        "seed": "e3364378"
+      },
+      "input": {
+        "from": {
+          "x": -4096,
+          "z": 0
+        },
+        "to": {
+          "x": -5800,
+          "z": 0
+        }
+      },
+      "kind": "grow",
+      "end": {
+        "x": -5800,
+        "z": 0
+      },
+      "result": {
+        "rounds": [
+          {
+            "round": 1,
+            "energy": 1,
+            "evaluateMs": 1028,
+            "candidates": [
+              {
+                "gx": -5,
+                "gy": 0,
+                "parentChunkId": "c_-4_0",
+                "influence": 1,
+                "score": 0.4856,
+                "rank": 0.7428,
+                "hardConstraint": null,
+                "considered": true
+              },
+              {
+                "gx": -4,
+                "gy": 1,
+                "parentChunkId": "c_-4_0",
+                "influence": 0.0767,
+                "score": 0.9862,
+                "rank": 0.0762,
+                "hardConstraint": null,
+                "considered": false
+              },
+              {
+                "gx": -4,
+                "gy": -1,
+                "parentChunkId": "c_-4_0",
+                "influence": 0.0767,
+                "score": 0.7957,
+                "rank": 0.0689,
+                "hardConstraint": null,
+                "considered": false
+              }
+            ],
+            "branch": {
+              "taken": false,
+              "reason": "only one valid continuation",
+              "ratio": null,
+              "angleDeg": null
+            }
+          },
+          {
+            "round": 2,
+            "energy": 1,
+            "evaluateMs": 1,
+            "candidates": [
+              {
+                "gx": -5,
+                "gy": 0,
+                "parentChunkId": "c_-4_0",
+                "influence": 1,
+                "score": 0.4856,
+                "rank": 0.7428,
+                "hardConstraint": "refused earlier in this event",
+                "considered": true
+              },
+              {
+                "gx": -4,
+                "gy": 1,
+                "parentChunkId": "c_-4_0",
+                "influence": 0.0767,
+                "score": 0.9862,
+                "rank": 0.0762,
+                "hardConstraint": null,
+                "considered": false
+              },
+              {
+                "gx": -4,
+                "gy": -1,
+                "parentChunkId": "c_-4_0",
+                "influence": 0.0767,
+                "score": 0.7957,
+                "rank": 0.0689,
+                "hardConstraint": null,
+                "considered": false
+              }
+            ]
+          }
+        ],
+        "attempts": [
+          {
+            "round": 1,
+            "role": "primary",
+            "gx": -5,
+            "gy": 0,
+            "parentChunkId": "c_-4_0",
+            "influence": 1,
+            "score": 0.4856,
+            "rank": 0.7428,
+            "energy": 1,
+            "ms": 2218,
+            "result": "refused",
+            "obstacle": {
+              "kind": "water barrier",
+              "text": "Water cuts this land off from your city: 3 of 3 entering road(s) meet water 8 m inside (narrowest 60 m).",
+              "reason": "no parent road joined a child road (0 usable entries unmatched)"
+            }
+          }
+        ],
+        "grown": [],
+        "stop": "no valid candidate inside the influence field (hard constraints)",
+        "finalEnergy": 1,
+        "branched": false
+      },
+      "stateHashBefore": "53a1fe4b",
+      "stateHashAfter": "53a1fe4b",
+      "changed": false,
+      "ms": 3247
+    },
+    "intensify": {
+      "event": {
+        "id": "g01-002",
+        "policy": "GROWTH-01/v1",
+        "worldSeed": 6202,
+        "stateHash": "e6d2869a",
+        "start": {
+          "x": -4250,
+          "z": -150
+        },
+        "direction": {
+          "x": 1,
+          "z": 0
+        },
+        "angleDeg": 0,
+        "dragLengthM": 300,
+        "reachM": 304,
+        "widthM": 114,
+        "tailM": 152,
+        "strength": 1,
+        "seed": "1144f409"
+      },
+      "input": {
+        "from": {
+          "x": -4250,
+          "z": -150
+        },
+        "to": {
+          "x": -3950,
+          "z": -150
+        }
+      },
+      "kind": "intensify",
+      "end": {
+        "x": -3946,
+        "z": -150
+      },
+      "result": {
+        "regions": [
+          {
+            "chunkId": "c_-3_0",
+            "status": "not supported",
+            "reason": "growth region: building rule comes from the Local DNA trait field inside WorldContext (not exported)",
+            "parcelsInField": 29
+          },
+          {
+            "chunkId": "c_-4_0",
+            "status": "regenerated",
+            "ms": 1062,
+            "parcelsInField": 361,
+            "kept": {
+              "roadsSignature": "85967557",
+              "parcelsSignature": "19719F21",
+              "sameParcelObject": true
+            },
+            "buildingsSignature": {
+              "before": "D47D3180",
+              "after": "13417C45"
+            },
+            "changes": {
+              "unchanged": 1000,
+              "changed": {
+                "n": 316,
+                "inField": 316
+              },
+              "added": {
+                "n": 4,
+                "inField": 4
+              },
+              "removed": {
+                "n": 2,
+                "inField": 2
+              }
+            },
+            "floors": {
+              "before": 23171,
+              "after": 23824
+            },
+            "changedGeometry": "322 polygons"
+          }
+        ]
+      },
+      "stateHashBefore": "e6d2869a",
+      "stateHashAfter": "d2aeaaa5",
+      "changed": true,
+      "ms": 2072
+    }
+  },
+  "page": {
+    "sA": {
+      "hash": "e6d2869a",
+      "regions": [
+        "c_-3_0",
+        "c_-4_0"
+      ],
+      "last": {
+        "id": "g01-001",
+        "kind": "grow",
+        "grown": [
+          "c_-3_0"
+        ],
+        "stop": "no valid candidate inside the influence field (hard constraints)"
+      },
+      "metrics": {
+        "readyMs": 4474,
+        "events": [
+          {
+            "id": "g01-001",
+            "kind": "grow",
+            "releaseToFirstRegionMs": 3401,
+            "releaseToSettledMs": 7479,
+            "workerMs": 7478,
+            "changed": true
+          }
+        ],
+        "frameGapsMs": [
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          8,
+          6,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          12,
+          2,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          14,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          10,
+          4,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          12,
+          2,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          11,
+          4,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          8,
+          6,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          8,
+          6,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          10,
+          5,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          6,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          8,
+          6,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          10,
+          4,
+          7,
+          8,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          10,
+          4,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          8,
+          6,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          11,
+          3,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          8,
+          6,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          15,
+          6,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          14,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          8,
+          6,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          12,
+          2,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "longTasks": [],
+        "previewMs": [
+          0.2,
+          0.1,
+          0.2,
+          0,
+          0.2,
+          0.2,
+          0,
+          0.1,
+          0,
+          0.2,
+          0.2,
+          0.1
+        ]
+      }
+    },
+    "sB": {
+      "last": {
+        "id": "g01-002",
+        "kind": "grow",
+        "grown": [],
+        "stop": "no valid candidate inside the influence field (hard constraints)"
+      },
+      "hash": "e6d2869a"
+    },
+    "sE": {
+      "hash": "53a1fe4b",
+      "regions": [
+        "c_-4_0"
+      ]
+    },
+    "sC": {
+      "hash": "9aeb6fa9",
+      "regions": [
+        "c_-3_0",
+        "c_-3_1",
+        "c_-4_0",
+        "c_-4_1"
+      ],
+      "last": {
+        "id": "g01-001",
+        "kind": "grow",
+        "grown": [
+          "c_-4_1",
+          "c_-3_0",
+          "c_-3_1"
+        ],
+        "stop": "maximum 3 regions per event reached"
+      }
+    },
+    "sD": {
+      "last": {
+        "id": "g01-002",
+        "kind": "intensify",
+        "grown": null,
+        "stop": null
+      }
+    }
+  }
+}

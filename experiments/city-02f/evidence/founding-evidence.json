@@ -1,0 +1,403 @@
+{
+  "task": "CITY-02F founding world (Node evidence)",
+  "node": "v24.19.0",
+  "checks": [
+    {
+      "id": "founding-rollback",
+      "text": "a failure inside the founding after the core chunk was generated is refused and leaves hash, history, chunks, cities, terrain and terrain events unchanged (the inherited rollback alone left residue, which the session snapshot removes); the origin stays planted",
+      "pass": true,
+      "detail": {
+        "armed": {
+          "armed": true
+        },
+        "reason": "City generation failed on the new terrain: injected founding fault (after core-chunk generation)",
+        "before": {
+          "hash": "1db8cb8e",
+          "history": 3,
+          "chunks": 1,
+          "cities": [
+            "manhattanGrid"
+          ],
+          "terrain": "c749fca5",
+          "events": 1
+        },
+        "after": {
+          "hash": "1db8cb8e",
+          "history": 3,
+          "chunks": 1,
+          "cities": [
+            "manhattanGrid"
+          ],
+          "terrain": "c749fca5",
+          "events": 1
+        },
+        "residueBeforeRestore": true,
+        "restored": true,
+        "originStillPlanted": true,
+        "retry": {
+          "accepted": true,
+          "hash": "30c3567f"
+        },
+        "control": "30c3567f"
+      }
+    },
+    {
+      "id": "founding-retry",
+      "text": "confirming again founds the city once, with exactly the hash of a world that never failed",
+      "pass": true,
+      "detail": {
+        "armed": {
+          "armed": true
+        },
+        "reason": "City generation failed on the new terrain: injected founding fault (after core-chunk generation)",
+        "before": {
+          "hash": "1db8cb8e",
+          "history": 3,
+          "chunks": 1,
+          "cities": [
+            "manhattanGrid"
+          ],
+          "terrain": "c749fca5",
+          "events": 1
+        },
+        "after": {
+          "hash": "1db8cb8e",
+          "history": 3,
+          "chunks": 1,
+          "cities": [
+            "manhattanGrid"
+          ],
+          "terrain": "c749fca5",
+          "events": 1
+        },
+        "residueBeforeRestore": true,
+        "restored": true,
+        "originStillPlanted": true,
+        "retry": {
+          "accepted": true,
+          "hash": "30c3567f"
+        },
+        "control": "30c3567f"
+      }
+    },
+    {
+      "id": "single-founding",
+      "text": "a repeated founding of an established origin is refused and creates no event (one double-click = one founding)",
+      "pass": true,
+      "detail": {
+        "reason": "Only a planted, unfounded origin can be founded.",
+        "n": 1
+      }
+    },
+    {
+      "id": "city3d-read-only",
+      "text": "exporting 3D geometry never changes the World State (hash before = after, the packet reports unchanged) and is deterministic: two exports and an export of the replayed world carry identical chunk keys",
+      "pass": true,
+      "detail": {
+        "h0": "30c3567f",
+        "h1": "30c3567f",
+        "a": [
+          [
+            "c_-5_2",
+            "f04b5361",
+            1721,
+            159
+          ],
+          [
+            "c_0_-1",
+            "777636d9",
+            737,
+            83
+          ]
+        ],
+        "c": [
+          [
+            "c_-5_2",
+            "f04b5361",
+            1721,
+            159
+          ],
+          [
+            "c_0_-1",
+            "777636d9",
+            737,
+            83
+          ]
+        ]
+      }
+    },
+    {
+      "id": "city3d-authoritative",
+      "text": "the exported buildings are the committed buildings (same count, footprints, heights and elevations) and the terrain grid samples the committed terrain",
+      "pass": true,
+      "detail": {
+        "exported": 1721,
+        "committed": 1721
+      }
+    },
+    {
+      "id": "replay",
+      "text": "plants, a failed founding (not recorded) and two foundings replay to the identical hash and terrain",
+      "pass": true,
+      "detail": {
+        "hash": "30c3567f",
+        "events": [
+          "plant",
+          "plant",
+          "found",
+          "found"
+        ]
+      }
+    },
+    {
+      "id": "undo",
+      "text": "Undo removes the last founding exactly (previous hash) and its origin is planted again",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "regression",
+      "text": "earlier worlds are unchanged: PLAY-01E aa1a5d19, CITY-01 6b657cc9, CITY-02A d584373f, CITY-02B 5cba09d4, CITY-02C ebeab1d2, CITY-02D 2978ecb4, CITY-02E be02a65e",
+      "pass": true,
+      "detail": {
+        "playE": "aa1a5d19",
+        "city01": "6b657cc9",
+        "city02a": "d584373f",
+        "city02b": "5cba09d4",
+        "city02c": "ebeab1d2",
+        "city02d": "2978ecb4",
+        "city02e": "be02a65e"
+      }
+    }
+  ],
+  "rollback": {
+    "armed": {
+      "armed": true
+    },
+    "reason": "City generation failed on the new terrain: injected founding fault (after core-chunk generation)",
+    "before": {
+      "hash": "1db8cb8e",
+      "history": 3,
+      "chunks": 1,
+      "cities": [
+        "manhattanGrid"
+      ],
+      "terrain": "c749fca5",
+      "events": 1
+    },
+    "after": {
+      "hash": "1db8cb8e",
+      "history": 3,
+      "chunks": 1,
+      "cities": [
+        "manhattanGrid"
+      ],
+      "terrain": "c749fca5",
+      "events": 1
+    },
+    "residueBeforeRestore": true,
+    "restored": true,
+    "originStillPlanted": true,
+    "retry": {
+      "accepted": true,
+      "hash": "30c3567f"
+    },
+    "control": "30c3567f"
+  },
+  "packets": {
+    "chunks": [
+      [
+        "c_-5_2",
+        "f04b5361",
+        1721,
+        159
+      ],
+      [
+        "c_0_-1",
+        "777636d9",
+        737,
+        83
+      ]
+    ],
+    "bytes": 479596,
+    "signatures": [
+      [
+        "c_-5_2",
+        {
+          "height": "A60A444D",
+          "water": "B6CBA1B5",
+          "network": "2A5BAF92",
+          "blocks": "5EA1781F",
+          "parcels": "67BBB779",
+          "buildings": "0E007C35"
+        }
+      ],
+      [
+        "c_0_-1",
+        {
+          "height": "5A210258",
+          "water": "D90780AD",
+          "network": "4D140553",
+          "blocks": "53233F48",
+          "parcels": "CFE9EA06",
+          "buildings": "72D79183"
+        }
+      ]
+    ]
+  },
+  "performance": {
+    "foundManhattanMs": 6290,
+    "foundVeniceMs": 2836,
+    "city3dMs": 6,
+    "replayMs": 9939,
+    "undoMs": 7010,
+    "heapMB": 819
+  },
+  "regression": {
+    "playE": "aa1a5d19",
+    "city01": "6b657cc9",
+    "city02a": "d584373f",
+    "city02b": "5cba09d4",
+    "city02c": "ebeab1d2",
+    "city02d": "2978ecb4",
+    "city02e": "be02a65e"
+  },
+  "history": {
+    "version": "CITY-02F/founding-world/v1",
+    "config": {
+      "version": "CITY-02F/founding-world/v1",
+      "base": "CITY-02C/origin-world/v1",
+      "worldSeed": 6202,
+      "grid": {
+        "version": "CITY-02B/canonical-grid/v1",
+        "dna": "manhattanGrid",
+        "axisDeg": 0
+      },
+      "placement": {
+        "version": "CITY-02C/chunk-placement/v1",
+        "chunkM": 1024,
+        "anchor": "chunk centre",
+        "exclusionChebyshev": 2,
+        "differentDNASpacingM": 4096,
+        "sameDNASpacingM": 3072,
+        "maxOrigins": 4
+      },
+      "extent": {
+        "gx0": -11,
+        "gx1": 6,
+        "gy0": -9,
+        "gy1": 8
+      },
+      "ranking": "CITY-02C/convergent-ranking/v1",
+      "policies": {
+        "network": "g01b",
+        "geometry": "g02b",
+        "transition": "off (CITY-02B: no cross-DNA negotiation)"
+      },
+      "spacing": {
+        "differentDNAM": 4096,
+        "sameDNAM": 3072
+      },
+      "terrain": "CITY-02D/origin-terrain/v1",
+      "influence": {
+        "version": "CITY-02D/dna-influence/v1",
+        "coreM": 1024,
+        "outerM": 3072,
+        "minStrength": 0.05
+      },
+      "placementTerrainRules": "none (latent terrain never blocks an origin)",
+      "studyWorld": {
+        "version": "CITY-02E/study-world/v1",
+        "gx0": -10,
+        "gx1": 5,
+        "gy0": -8,
+        "gy1": 7,
+        "chunkM": 1024
+      },
+      "capacity": {
+        "maxOrigins": 4,
+        "supportedDNA": 2,
+        "designCapacityOrigins": 8,
+        "designCapacityNote": "eight origins is a design investigation only; at most one founded city per DNA is supported"
+      },
+      "configId": "faa3d73a"
+    },
+    "history": [
+      {
+        "index": 1,
+        "kind": "plant",
+        "dna": "manhattanGrid",
+        "gx": -5,
+        "gy": 2,
+        "parentHash": "7f2e06cf",
+        "resultHash": "26533d6c",
+        "id": "8bd52134"
+      },
+      {
+        "index": 2,
+        "kind": "plant",
+        "dna": "veniceWaterNetwork",
+        "gx": 0,
+        "gy": -1,
+        "parentHash": "26533d6c",
+        "resultHash": "fe0cdcc2",
+        "id": "c3a4c959"
+      },
+      {
+        "index": 3,
+        "kind": "found",
+        "originId": "origin-1",
+        "parentHash": "fe0cdcc2",
+        "resultHash": "1db8cb8e",
+        "id": "0f425fc4"
+      },
+      {
+        "index": 4,
+        "kind": "found",
+        "originId": "origin-2",
+        "parentHash": "1db8cb8e",
+        "resultHash": "30c3567f",
+        "id": "99db49df"
+      }
+    ],
+    "resultHash": "30c3567f",
+    "terrainEvents": [
+      {
+        "version": "CITY-02D/origin-terrain/v1",
+        "kind": "genesis",
+        "ordinal": 1,
+        "originId": "origin-1",
+        "dna": "manhattanGrid",
+        "chunk": {
+          "gx": -5,
+          "gy": 2
+        },
+        "dryM": 4,
+        "canalWidth": null,
+        "committed": [],
+        "id": "d13c00c3"
+      },
+      {
+        "version": "CITY-02D/origin-terrain/v1",
+        "kind": "genesis",
+        "ordinal": 2,
+        "originId": "origin-2",
+        "dna": "veniceWaterNetwork",
+        "chunk": {
+          "gx": 0,
+          "gy": -1
+        },
+        "dryM": 3,
+        "canalWidth": 0.1074,
+        "committed": [
+          [
+            -5,
+            2
+          ]
+        ],
+        "id": "d97d9dca"
+      }
+    ]
+  },
+  "finalHash": "30c3567f"
+}

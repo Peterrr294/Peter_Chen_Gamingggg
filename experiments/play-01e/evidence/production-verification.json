@@ -1,0 +1,48 @@
+{
+  "testedAt": "2026-11-22T04:12:21.750Z",
+  "errors": [],
+  "checks": [
+    {
+      "name": "built negotiation-v2 worker, two-city world and rectangular coverage initialize",
+      "pass": true,
+      "detail": {
+        "hash": "aa1a5d19",
+        "regions": 2,
+        "maskRegions": 2,
+        "fog": "d",
+        "frontierLots": 161
+      }
+    },
+    {
+      "name": "production Touch commits actual geometry; prediction equals committed lot",
+      "pass": true
+    },
+    {
+      "name": "production Undo restores exact state",
+      "pass": true
+    },
+    {
+      "name": "production survey of c_-3_0 runs the transition policy (recorded rules)",
+      "pass": true,
+      "detail": {
+        "chunkId": "c_-3_0",
+        "status": "transition",
+        "primary": "manhattanGrid",
+        "secondary": "veniceWaterNetwork",
+        "parentSide": "minX",
+        "rules": {
+          "keep-base": 147,
+          "no-lane-block-short": 17,
+          "lane-subdivision": 13,
+          "refuse-lane": 5
+        },
+        "ms": 4062
+      }
+    },
+    {
+      "name": "no production runtime errors",
+      "pass": true,
+      "detail": []
+    }
+  ]
+}

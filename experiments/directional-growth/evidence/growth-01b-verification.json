@@ -1,0 +1,3270 @@
+{
+  "task": "GROWTH-01B verification",
+  "testedAt": "2026-11-18T05:31:20.311Z",
+  "node": "v24.20.0",
+  "checks": [
+    {
+      "id": "T1",
+      "what": "east c_-2_0: legacy 5 components (3 orphans 489/188/164 m) refused; G01B generator links all three with real roads (no pruning) and the region is accepted (only the water-isolated 758 m piece stays separate)",
+      "pass": true,
+      "detail": {
+        "legacy": [
+          "geographicWater:758",
+          "orphan:164",
+          "orphan:188",
+          "orphan:489",
+          "rootConnected:13192"
+        ],
+        "g01b": [
+          "geographicWater:758",
+          "rootConnected:14445"
+        ],
+        "decisions": [
+          {
+            "pieceM": 854,
+            "pass": 1,
+            "decision": "surface",
+            "reason": "detour 1.68 ≤ 3 or no tunnel eligible",
+            "linkM": 34,
+            "pruned": false,
+            "anchored": false
+          },
+          {
+            "pieceM": 757,
+            "pass": 1,
+            "decision": "skipped",
+            "reason": "water between (bridge policy, not tunnel); land route deferred to pass 2",
+            "linkM": null,
+            "pruned": false,
+            "anchored": false
+          },
+          {
+            "pieceM": 489,
+            "pass": 1,
+            "decision": "skipped",
+            "reason": "water between (bridge policy, not tunnel); land route deferred to pass 2",
+            "linkM": null,
+            "pruned": false,
+            "anchored": false
+          },
+          {
+            "pieceM": 290,
+            "pass": 1,
+            "decision": "surface",
+            "reason": "detour 1.09 ≤ 3 or no tunnel eligible",
+            "linkM": 95,
+            "pruned": false,
+            "anchored": false
+          },
+          {
+            "pieceM": 187,
+            "pass": 1,
+            "decision": "surface",
+            "reason": "detour 1.32 ≤ 3 or no tunnel eligible",
+            "linkM": 263,
+            "pruned": false,
+            "anchored": false
+          },
+          {
+            "pieceM": 164,
+            "pass": 1,
+            "decision": "surface",
+            "reason": "detour 1.01 ≤ 3 or no tunnel eligible",
+            "linkM": 127,
+            "pruned": false,
+            "anchored": true
+          },
+          {
+            "pieceM": 757,
+            "pass": 2,
+            "decision": "skipped",
+            "reason": "water between; no bounded land route (no grade-limited land route within search cost 12000); piece kept as under 03.2",
+            "linkM": null,
+            "pruned": false,
+            "anchored": false
+          },
+          {
+            "pieceM": 489,
+            "pass": 2,
+            "decision": "surface",
+            "reason": "detour 1.58 ≤ 3 or no tunnel eligible",
+            "linkM": 22,
+            "pruned": false,
+            "anchored": true
+          }
+        ],
+        "newLinks": [
+          {
+            "source": "mountain connector",
+            "roadClass": "secondary",
+            "lengthM": 167.4,
+            "maxGrade": 0.149,
+            "verticesOnWater": 0,
+            "from": {
+              "x": -2164.9,
+              "z": -504.9
+            },
+            "to": {
+              "x": -2235.9,
+              "z": -404.2
+            }
+          },
+          {
+            "source": "mountain connector",
+            "roadClass": "secondary",
+            "lengthM": 95.8,
+            "maxGrade": 0.144,
+            "verticesOnWater": 0,
+            "from": {
+              "x": -2235.9,
+              "z": -404.2
+            },
+            "to": {
+              "x": -2279.5,
+              "z": -342.4
+            }
+          },
+          {
+            "source": "mountain connector, anchored at contact (G01B)",
+            "roadClass": "secondary",
+            "lengthM": 126.8,
+            "maxGrade": 0.13,
+            "verticesOnWater": 0,
+            "from": {
+              "x": -2144.9,
+              "z": -317.3
+            },
+            "to": {
+              "x": -2235.9,
+              "z": -404.2
+            }
+          },
+          {
+            "source": "mountain connector, anchored at contact (G01B)",
+            "roadClass": "secondary",
+            "lengthM": 22,
+            "maxGrade": 0.136,
+            "verticesOnWater": 0,
+            "from": {
+              "x": -1944.1,
+              "z": -279.5
+            },
+            "to": {
+              "x": -1943.8,
+              "z": -265.6
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "T2",
+      "what": "north c_-4_-2: legacy validator calls the 3,692 m piece an orphan (edge shortcut); G01B classifies it geographic water by land traversal into c_-4_-1, keeps it (no link across water) and accepts the region with geographic isolation",
+      "pass": true,
+      "detail": {
+        "legacy": {
+          "result": "rejected",
+          "policy": "G02c-R1",
+          "components": [
+            {
+              "id": "c_-4_-2:n0",
+              "class": "rootConnected",
+              "lengthM": 12812
+            },
+            {
+              "id": "c_-4_-2:n2",
+              "class": "orphan",
+              "lengthM": 3692
+            }
+          ]
+        },
+        "g01b": {
+          "result": "acceptedWithGeographicIsolation",
+          "policy": "G01B",
+          "components": [
+            {
+              "id": "c_-4_-2:n0",
+              "class": "rootConnected",
+              "lengthM": 12812
+            },
+            {
+              "id": "c_-4_-2:n2",
+              "class": "geographicWater",
+              "lengthM": 3692
+            }
+          ]
+        },
+        "decisions": [
+          {
+            "pieceM": 3693,
+            "pass": 1,
+            "decision": "skipped",
+            "reason": "water between (bridge policy, not tunnel); land route deferred to pass 2",
+            "linkM": null,
+            "pruned": false,
+            "anchored": false
+          },
+          {
+            "pieceM": 3693,
+            "pass": 2,
+            "decision": "skipped",
+            "reason": "water between; no bounded land route (no grade-limited land route within search cost 12000); piece kept as under 03.2",
+            "linkM": null,
+            "pruned": false,
+            "anchored": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "T3",
+      "what": "every region accepted under G01B has a root-connected component and only root-connected or geographic pieces (no orphan, no unresolved)",
+      "pass": true,
+      "detail": [
+        [
+          "c_-3_0",
+          "connected",
+          [
+            "rootConnected"
+          ]
+        ],
+        [
+          "c_-2_0",
+          "acceptedWithGeographicIsolation",
+          [
+            "rootConnected",
+            "geographicWater"
+          ]
+        ],
+        [
+          "c_-4_-1",
+          "acceptedWithGeographicIsolation",
+          [
+            "geographicWater",
+            "rootConnected"
+          ]
+        ],
+        [
+          "c_-4_-2",
+          "acceptedWithGeographicIsolation",
+          [
+            "rootConnected",
+            "geographicWater"
+          ]
+        ],
+        [
+          "c_-4_1",
+          "connected",
+          [
+            "rootConnected"
+          ]
+        ],
+        [
+          "c_-4_2",
+          "connected",
+          [
+            "rootConnected"
+          ]
+        ],
+        [
+          "c_-4_1",
+          "connected",
+          [
+            "rootConnected"
+          ]
+        ],
+        [
+          "c_-3_0",
+          "connected",
+          [
+            "rootConnected"
+          ]
+        ],
+        [
+          "c_-3_1",
+          "connected",
+          [
+            "rootConnected",
+            "rootConnected"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "T4",
+      "what": "invalid orphan networks stay invalid: with the legacy generator the G01B validator still refuses c_-2_0 (3 orphans); without neighbour terrain a piece is \"unresolved\" and refused (validator-only stage, 7/7)",
+      "pass": true,
+      "detail": {
+        "stage": [
+          [
+            "V1",
+            true
+          ],
+          [
+            "V2",
+            true
+          ],
+          [
+            "V3",
+            true
+          ],
+          [
+            "V4",
+            true
+          ],
+          [
+            "V5",
+            true
+          ],
+          [
+            "V6",
+            true
+          ],
+          [
+            "V7",
+            true
+          ]
+        ],
+        "east": "network integrity: 3 orphan road component(s), 841 m, on passable land not reachable from the city root"
+      }
+    },
+    {
+      "id": "T5",
+      "what": "threshold boundaries: 149 m pruned by cleanup in both; 150 and 199 m kept but never linked under 03.2, linked under G01B; 200 and 201 m linked under G01B (03.2 loses 201 m to the own-node near-touch)",
+      "pass": true,
+      "detail": {
+        "legacy": [
+          {
+            "name": "149 m",
+            "result": "pruned"
+          },
+          {
+            "name": "150 m",
+            "result": "kept separate"
+          },
+          {
+            "name": "199 m",
+            "result": "kept separate"
+          },
+          {
+            "name": "200 m",
+            "result": "linked"
+          },
+          {
+            "name": "201 m",
+            "result": "pruned"
+          }
+        ],
+        "g01b": [
+          {
+            "name": "149 m",
+            "result": "pruned"
+          },
+          {
+            "name": "150 m",
+            "result": "linked"
+          },
+          {
+            "name": "199 m",
+            "result": "linked"
+          },
+          {
+            "name": "200 m",
+            "result": "linked"
+          },
+          {
+            "name": "201 m",
+            "result": "linked"
+          }
+        ],
+        "g01bDecisions": [
+          {
+            "type": "component",
+            "side": null,
+            "length": 201,
+            "pass": 1,
+            "decision": "surface",
+            "reason": "detour 1.00 ≤ 3 or no tunnel eligible",
+            "surface": null,
+            "cross": null,
+            "pruned": false
+          },
+          {
+            "type": "component",
+            "side": null,
+            "length": 200,
+            "pass": 1,
+            "decision": "surface",
+            "reason": "detour 1.04 ≤ 3 or no tunnel eligible",
+            "surface": null,
+            "cross": null,
+            "pruned": false
+          },
+          {
+            "type": "component",
+            "side": null,
+            "length": 199,
+            "pass": 1,
+            "decision": "surface",
+            "reason": "detour 1.00 ≤ 3 or no tunnel eligible",
+            "surface": null,
+            "cross": null,
+            "pruned": false
+          },
+          {
+            "type": "component",
+            "side": null,
+            "length": 150,
+            "pass": 1,
+            "decision": "surface",
+            "reason": "detour 1.04 ≤ 3 or no tunnel eligible",
+            "surface": null,
+            "cross": null,
+            "pruned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "T6",
+      "what": "valid water-aware rerouting: a piece behind a pond (straight line over water) is linked under G01B by a land road around the pond (no vertex on water, within the 400 m bound); 03.2 keeps it separate",
+      "pass": true,
+      "detail": {
+        "legacy": [
+          {
+            "name": "piece behind pond",
+            "result": "kept separate"
+          }
+        ],
+        "g01b": [
+          {
+            "name": "piece behind pond",
+            "result": "linked"
+          }
+        ],
+        "g01bLinks": [
+          {
+            "source": "land connector around water (G01B)",
+            "lengthM": 305
+          },
+          {
+            "source": "mountain connector",
+            "lengthM": 329
+          },
+          {
+            "source": "mountain connector",
+            "lengthM": 329
+          },
+          {
+            "source": "mountain connector",
+            "lengthM": 212
+          },
+          {
+            "source": "mountain connector",
+            "lengthM": 352
+          }
+        ],
+        "decisions": [
+          {
+            "type": "component",
+            "side": null,
+            "length": 200,
+            "pass": 1,
+            "decision": "skipped",
+            "reason": "water between (bridge policy, not tunnel); land route deferred to pass 2",
+            "surface": null,
+            "cross": null,
+            "pruned": false
+          },
+          {
+            "type": "component",
+            "side": null,
+            "length": 200,
+            "pass": 2,
+            "decision": "surface",
+            "reason": "land route around water: 305 m (straight gap 260 m)",
+            "surface": null,
+            "cross": null,
+            "pruned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "T7",
+      "what": "water barriers with no alternative: a full-width river keeps the piece separate under both policies (no bridge, no virtual link, not pruned); real cases c_-2_0 758 m and c_-4_-2 3,692 m: no grade-limited land route, piece kept",
+      "pass": true,
+      "detail": {
+        "river": {
+          "legacy": [
+            {
+              "name": "piece across river",
+              "result": "kept separate"
+            }
+          ],
+          "g01b": [
+            {
+              "name": "piece across river",
+              "result": "kept separate"
+            }
+          ],
+          "decisions": [
+            {
+              "type": "component",
+              "side": null,
+              "length": 200,
+              "pass": 1,
+              "decision": "skipped",
+              "reason": "water between (bridge policy, not tunnel); land route deferred to pass 2",
+              "surface": null,
+              "cross": null,
+              "pruned": false
+            },
+            {
+              "type": "component",
+              "side": null,
+              "length": 200,
+              "pass": 2,
+              "decision": "skipped",
+              "reason": "water between; no bounded land route (no grade-limited land route within search cost 12000); piece kept as under 03.2",
+              "surface": "no grade-limited land route within search cost 12000",
+              "cross": null,
+              "pruned": false
+            }
+          ]
+        },
+        "real": [
+          {
+            "pieceM": 757,
+            "pass": 2,
+            "decision": "skipped",
+            "reason": "water between; no bounded land route (no grade-limited land route within search cost 12000); piece kept as under 03.2",
+            "linkM": null,
+            "pruned": false,
+            "anchored": false
+          },
+          {
+            "pieceM": 3693,
+            "pass": 2,
+            "decision": "skipped",
+            "reason": "water between; no bounded land route (no grade-limited land route within search cost 12000); piece kept as under 03.2",
+            "linkM": null,
+            "pruned": false,
+            "anchored": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "T13a",
+      "what": "no loops: linking separate pieces leaves the cycle rank (E − V + C) unchanged in every synthetic case",
+      "pass": true,
+      "detail": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "T8",
+      "what": "cross-cell port consistency under G01B: every grown region has continuous terrain and water on each new shared edge, ≥ 1 paired road with its parent, and every recorded join within the 0.5 m port tolerance",
+      "pass": true,
+      "detail": [
+        {
+          "drag": "east",
+          "chunkId": "c_-3_0",
+          "seams": [
+            {
+              "with": "c_-4_0",
+              "geometry": "continuous",
+              "hydrology": "continuous",
+              "roads": {
+                "here": 13,
+                "there": 12,
+                "paired": 12,
+                "unpaired": 1
+              }
+            }
+          ],
+          "joins": 12,
+          "maxJoinOffsetM": 0
+        },
+        {
+          "drag": "east",
+          "chunkId": "c_-2_0",
+          "seams": [
+            {
+              "with": "c_-3_0",
+              "geometry": "continuous",
+              "hydrology": "continuous",
+              "roads": {
+                "here": 13,
+                "there": 13,
+                "paired": 13,
+                "unpaired": 0
+              }
+            }
+          ],
+          "joins": 13,
+          "maxJoinOffsetM": 0
+        },
+        {
+          "drag": "north",
+          "chunkId": "c_-4_-1",
+          "seams": [
+            {
+              "with": "c_-4_0",
+              "geometry": "continuous",
+              "hydrology": "continuous",
+              "roads": {
+                "here": 4,
+                "there": 4,
+                "paired": 4,
+                "unpaired": 0
+              }
+            }
+          ],
+          "joins": 4,
+          "maxJoinOffsetM": 0
+        },
+        {
+          "drag": "north",
+          "chunkId": "c_-4_-2",
+          "seams": [
+            {
+              "with": "c_-4_-1",
+              "geometry": "continuous",
+              "hydrology": "continuous",
+              "roads": {
+                "here": 5,
+                "there": 5,
+                "paired": 5,
+                "unpaired": 0
+              }
+            }
+          ],
+          "joins": 5,
+          "maxJoinOffsetM": 0
+        },
+        {
+          "drag": "south",
+          "chunkId": "c_-4_1",
+          "seams": [
+            {
+              "with": "c_-4_0",
+              "geometry": "continuous",
+              "hydrology": "continuous",
+              "roads": {
+                "here": 3,
+                "there": 4,
+                "paired": 3,
+                "unpaired": 1
+              }
+            }
+          ],
+          "joins": 3,
+          "maxJoinOffsetM": 0
+        },
+        {
+          "drag": "south",
+          "chunkId": "c_-4_2",
+          "seams": [
+            {
+              "with": "c_-4_1",
+              "geometry": "continuous",
+              "hydrology": "continuous",
+              "roads": {
+                "here": 6,
+                "there": 6,
+                "paired": 6,
+                "unpaired": 0
+              }
+            }
+          ],
+          "joins": 6,
+          "maxJoinOffsetM": 0
+        },
+        {
+          "drag": "diagonal",
+          "chunkId": "c_-4_1",
+          "seams": [
+            {
+              "with": "c_-4_0",
+              "geometry": "continuous",
+              "hydrology": "continuous",
+              "roads": {
+                "here": 3,
+                "there": 4,
+                "paired": 3,
+                "unpaired": 1
+              }
+            }
+          ],
+          "joins": 3,
+          "maxJoinOffsetM": 0
+        },
+        {
+          "drag": "diagonal",
+          "chunkId": "c_-3_0",
+          "seams": [
+            {
+              "with": "c_-4_0",
+              "geometry": "continuous",
+              "hydrology": "continuous",
+              "roads": {
+                "here": 13,
+                "there": 12,
+                "paired": 12,
+                "unpaired": 1
+              }
+            }
+          ],
+          "joins": 12,
+          "maxJoinOffsetM": 0
+        },
+        {
+          "drag": "diagonal",
+          "chunkId": "c_-3_1",
+          "seams": [
+            {
+              "with": "c_-3_0",
+              "geometry": "continuous",
+              "hydrology": "continuous",
+              "roads": {
+                "here": 5,
+                "there": 5,
+                "paired": 5,
+                "unpaired": 0
+              }
+            },
+            {
+              "with": "c_-4_1",
+              "geometry": "continuous",
+              "hydrology": "continuous",
+              "roads": {
+                "here": 13,
+                "there": 11,
+                "paired": 11,
+                "unpaired": 2
+              }
+            }
+          ],
+          "joins": 16,
+          "maxJoinOffsetM": 0
+        }
+      ]
+    },
+    {
+      "id": "T9",
+      "what": "parcel access classification (origin c_-4_0, not regenerated): initially 1,379 root access, 41 truly orphaned (pieces 234 / 285 m, connectable land), 25 valid isolated land (251 m piece n48, slope), 0 misclassified; no change after east; after north the city root reaches n48 through c_-4_-1 (recorded join), so its 25 parcels gain root access, while the 41 orphaned stay orphaned",
+      "pass": true,
+      "detail": [
+        [
+          "initial",
+          {
+            "total": 1445,
+            "rootAccess": 1379,
+            "rootViaSecondaryFrontage": 0,
+            "orphanOnly": 41,
+            "geographicOnly": 25,
+            "unresolvedOnly": 0,
+            "other": 0
+          },
+          "geographicSlope"
+        ],
+        [
+          "after east (g01b)",
+          {
+            "total": 1445,
+            "rootAccess": 1379,
+            "rootViaSecondaryFrontage": 0,
+            "orphanOnly": 41,
+            "geographicOnly": 25,
+            "unresolvedOnly": 0,
+            "other": 0
+          },
+          "geographicSlope"
+        ],
+        [
+          "after north (g01b)",
+          {
+            "total": 1445,
+            "rootAccess": 1404,
+            "rootViaSecondaryFrontage": 0,
+            "orphanOnly": 41,
+            "geographicOnly": 0,
+            "unresolvedOnly": 0,
+            "other": 0
+          },
+          "rootConnected"
+        ],
+        [
+          "after south (g01b)",
+          {
+            "total": 1445,
+            "rootAccess": 1404,
+            "rootViaSecondaryFrontage": 0,
+            "orphanOnly": 41,
+            "geographicOnly": 0,
+            "unresolvedOnly": 0,
+            "other": 0
+          },
+          "rootConnected"
+        ]
+      ]
+    },
+    {
+      "id": "T10",
+      "what": "unaffected regions stable: the origin is identical to legacy (never regenerated); c_-3_0 (no link demand) is identical to legacy; regions committed before an event keep every signature after it",
+      "pass": true,
+      "detail": {
+        "regionsAfterEast": [
+          "c_-4_0",
+          "c_-3_0",
+          "c_-2_0"
+        ],
+        "stable": true
+      }
+    },
+    {
+      "id": "T11",
+      "what": "deterministic regeneration and replay under G01B: a fresh east drag gives the same hash; replay of [east, north] twice gives the same hash",
+      "pass": true,
+      "detail": {
+        "east": [
+          "a080c15b",
+          "a080c15b"
+        ],
+        "replay": [
+          "30afeb9e",
+          "30afeb9e"
+        ]
+      }
+    },
+    {
+      "id": "T12",
+      "what": "undo under G01B: east then undo restores the initial state exactly; re-applying gives the same result",
+      "pass": true,
+      "detail": {
+        "after": "a080c15b",
+        "undo": "53a1fe4b",
+        "again": "a080c15b"
+      }
+    },
+    {
+      "id": "T13",
+      "what": "bounded routing: search cost, link length, passes (2) and connectors per region are capped; total event time under G01B ≤ 1.5 × legacy; synthetic planning < 2 s",
+      "pass": true,
+      "detail": {
+        "perDrag": {
+          "east": {
+            "legacyEventMs": 10128,
+            "g01bEventMs": 10601,
+            "legacyNetworkMs": [
+              7,
+              38
+            ],
+            "g01bNetworkMs": [
+              10,
+              113
+            ]
+          },
+          "north": {
+            "legacyEventMs": 9552,
+            "g01bEventMs": 10264,
+            "legacyNetworkMs": [
+              318,
+              20
+            ],
+            "g01bNetworkMs": [
+              59,
+              72
+            ]
+          },
+          "south": {
+            "legacyEventMs": 11375,
+            "g01bEventMs": 9527,
+            "legacyNetworkMs": [
+              9,
+              15
+            ],
+            "g01bNetworkMs": [
+              9,
+              8
+            ]
+          },
+          "west": {
+            "legacyEventMs": 3643,
+            "g01bEventMs": 4205,
+            "legacyNetworkMs": [
+              11
+            ],
+            "g01bNetworkMs": [
+              159
+            ]
+          },
+          "diagonal": {
+            "legacyEventMs": 14330,
+            "g01bEventMs": 14609,
+            "legacyNetworkMs": [
+              9,
+              11,
+              13
+            ],
+            "g01bNetworkMs": [
+              17,
+              14,
+              89
+            ]
+          }
+        },
+        "totalEventRatio": 1.004,
+        "bounds": {
+          "searchCost": 12000,
+          "maxLinkLengthM": 400,
+          "passes": 2,
+          "maxSurfaceConnectors": 6
+        },
+        "synthetic": {
+          "legacy": 536.2,
+          "g01b": 388.5
+        }
+      }
+    },
+    {
+      "id": "T14",
+      "what": "backward compatibility: with default policies, the G01 multi-origin worlds (seeds 6202, 1009), the HYBRID study network and the five GROWTH-01 drags (hashes, attempts, integrity report) are identical before and after the shared changes",
+      "pass": true,
+      "detail": {
+        "multiOriginChunks": 12,
+        "growth01": {
+          "east": "e6d2869a",
+          "north": "71826a8f",
+          "south": "75dcceaa",
+          "west": "53a1fe4b",
+          "diagonal": "280531d6"
+        }
+      }
+    },
+    {
+      "id": "B1",
+      "what": "page = Node: legacy and G01B pages reach the same regions as Node, and every region equals Node in height, water, blocks, parcels and buildings signatures (network signature compared and reported: engine atan2 caveat, HYBRID-11/12)",
+      "pass": true,
+      "detail": {
+        "hashes": {
+          "legacyPage": "e6d2869a",
+          "legacyNode": "e6d2869a",
+          "g01bPage": "a080c15b",
+          "g01bNode": "a080c15b",
+          "northPage": "e322b7ee",
+          "northNode": "e322b7ee"
+        },
+        "regions": {
+          "east": [
+            {
+              "id": "c_-4_0",
+              "equalExceptNetwork": true,
+              "networkEqual": true
+            },
+            {
+              "id": "c_-3_0",
+              "equalExceptNetwork": true,
+              "networkEqual": true
+            },
+            {
+              "id": "c_-2_0",
+              "equalExceptNetwork": true,
+              "networkEqual": true
+            }
+          ],
+          "north": [
+            {
+              "id": "c_-4_0",
+              "equalExceptNetwork": true,
+              "networkEqual": true
+            },
+            {
+              "id": "c_-4_-1",
+              "equalExceptNetwork": true,
+              "networkEqual": true
+            },
+            {
+              "id": "c_-4_-2",
+              "equalExceptNetwork": true,
+              "networkEqual": true
+            }
+          ],
+          "legacy": [
+            {
+              "id": "c_-4_0",
+              "equalExceptNetwork": true,
+              "networkEqual": true
+            },
+            {
+              "id": "c_-3_0",
+              "equalExceptNetwork": true,
+              "networkEqual": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "T15",
+      "what": "production build: the page loads, uses G01B, and the east drag grows c_-3_0 and c_-2_0 with the same signatures as the dev page",
+      "pass": true,
+      "detail": {
+        "hash": "a080c15b"
+      }
+    },
+    {
+      "id": "B2",
+      "what": "no page errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "cases": {
+    "east": {
+      "legacy": {
+        "stateHash": "e6d2869a",
+        "attempts": [
+          {
+            "cell": [
+              -3,
+              0
+            ],
+            "result": "grown",
+            "reason": null,
+            "ms": 4245,
+            "seams": [
+              {
+                "with": "c_-4_0",
+                "geometry": "continuous",
+                "hydrology": "continuous",
+                "roads": {
+                  "here": 13,
+                  "there": 12,
+                  "paired": 12,
+                  "unpaired": 1
+                }
+              }
+            ]
+          },
+          {
+            "cell": [
+              -2,
+              0
+            ],
+            "result": "refused",
+            "reason": "network integrity: 3 orphan road component(s), 841 m, on passable land not reachable from the city root",
+            "ms": 3481,
+            "seams": null
+          }
+        ],
+        "stop": "no valid candidate inside the influence field (hard constraints)",
+        "ms": 10128,
+        "validated": [
+          {
+            "candidate": "c_-3_0",
+            "accepted": true,
+            "reason": null,
+            "integrity": {
+              "result": "connected",
+              "policy": "G02c-R1",
+              "components": [
+                {
+                  "id": "c_-3_0:n0",
+                  "class": "rootConnected",
+                  "lengthM": 18155
+                }
+              ]
+            },
+            "componentCount": 1,
+            "network": {
+              "roadKm": 18.156,
+              "edges": 148,
+              "links": []
+            },
+            "decisions": [],
+            "joins": 12,
+            "maxJoinOffsetM": 0,
+            "signatures": {
+              "height": "C623029A",
+              "water": "8833952D",
+              "network": "C36E530E",
+              "blocks": "AC9DFA08",
+              "parcels": "F9FEC622",
+              "buildings": "2096D37F",
+              "ramps": "DE92104B"
+            },
+            "networkMs": 7
+          },
+          {
+            "candidate": "c_-2_0",
+            "accepted": false,
+            "reason": "network integrity: 3 orphan road component(s), 841 m, on passable land not reachable from the city root",
+            "integrity": {
+              "result": "rejected",
+              "policy": "G02c-R1",
+              "components": [
+                {
+                  "id": "c_-2_0:n0",
+                  "class": "rootConnected",
+                  "lengthM": 13192
+                },
+                {
+                  "id": "c_-2_0:n26",
+                  "class": "geographicWater",
+                  "lengthM": 758
+                },
+                {
+                  "id": "c_-2_0:n29",
+                  "class": "orphan",
+                  "lengthM": 489
+                },
+                {
+                  "id": "c_-2_0:n44",
+                  "class": "orphan",
+                  "lengthM": 188
+                },
+                {
+                  "id": "c_-2_0:n47",
+                  "class": "orphan",
+                  "lengthM": 164
+                }
+              ]
+            },
+            "componentCount": 5,
+            "network": {
+              "roadKm": 14.792,
+              "edges": 156,
+              "links": [
+                {
+                  "source": "mountain connector",
+                  "roadClass": "secondary",
+                  "lengthM": 33.6,
+                  "maxGrade": 0.135,
+                  "verticesOnWater": 0,
+                  "from": {
+                    "x": -1545.2,
+                    "z": -335.8
+                  },
+                  "to": {
+                    "x": -1544.8,
+                    "z": -315.8
+                  }
+                },
+                {
+                  "source": "mountain connector",
+                  "roadClass": "secondary",
+                  "lengthM": 95.1,
+                  "maxGrade": 0.148,
+                  "verticesOnWater": 0,
+                  "from": {
+                    "x": -1792.2,
+                    "z": -192.6
+                  },
+                  "to": {
+                    "x": -1704.7,
+                    "z": -194.5
+                  }
+                }
+              ]
+            },
+            "decisions": [
+              {
+                "pieceM": 854,
+                "pass": 1,
+                "decision": "surface",
+                "reason": "detour 1.68 ≤ 3 or no tunnel eligible",
+                "linkM": 34,
+                "pruned": false,
+                "anchored": false
+              },
+              {
+                "pieceM": 757,
+                "pass": 1,
+                "decision": "skipped",
+                "reason": "water between (bridge policy, not tunnel)",
+                "linkM": null,
+                "pruned": false,
+                "anchored": false
+              },
+              {
+                "pieceM": 489,
+                "pass": 1,
+                "decision": "skipped",
+                "reason": "water between (bridge policy, not tunnel)",
+                "linkM": null,
+                "pruned": false,
+                "anchored": false
+              },
+              {
+                "pieceM": 290,
+                "pass": 1,
+                "decision": "surface",
+                "reason": "detour 1.09 ≤ 3 or no tunnel eligible",
+                "linkM": 95,
+                "pruned": false,
+                "anchored": false
+              }
+            ],
+            "joins": 13,
+            "maxJoinOffsetM": 0,
+            "signatures": {
+              "height": "FDF39515",
+              "water": "01074180",
+              "network": "399C8969",
+              "blocks": "21004A8E",
+              "parcels": "92EBAF23",
+              "buildings": "85D78ECB",
+              "ramps": "2A4ECB09"
+            },
+            "networkMs": 38
+          }
+        ]
+      },
+      "g01b": {
+        "stateHash": "a080c15b",
+        "attempts": [
+          {
+            "cell": [
+              -3,
+              0
+            ],
+            "result": "grown",
+            "reason": null,
+            "ms": 3914,
+            "seams": [
+              {
+                "with": "c_-4_0",
+                "geometry": "continuous",
+                "hydrology": "continuous",
+                "roads": {
+                  "here": 13,
+                  "there": 12,
+                  "paired": 12,
+                  "unpaired": 1
+                }
+              }
+            ]
+          },
+          {
+            "cell": [
+              -2,
+              0
+            ],
+            "result": "grown",
+            "reason": null,
+            "ms": 3313,
+            "seams": [
+              {
+                "with": "c_-3_0",
+                "geometry": "continuous",
+                "hydrology": "continuous",
+                "roads": {
+                  "here": 13,
+                  "there": 13,
+                  "paired": 13,
+                  "unpaired": 0
+                }
+              }
+            ]
+          }
+        ],
+        "stop": "no frontier candidate inside the influence field",
+        "ms": 10601,
+        "validated": [
+          {
+            "candidate": "c_-3_0",
+            "accepted": true,
+            "reason": null,
+            "integrity": {
+              "result": "connected",
+              "policy": "G01B",
+              "components": [
+                {
+                  "id": "c_-3_0:n0",
+                  "class": "rootConnected",
+                  "lengthM": 18155
+                }
+              ]
+            },
+            "componentCount": 1,
+            "network": {
+              "roadKm": 18.156,
+              "edges": 148,
+              "links": []
+            },
+            "decisions": [],
+            "joins": 12,
+            "maxJoinOffsetM": 0,
+            "signatures": {
+              "height": "C623029A",
+              "water": "8833952D",
+              "network": "C36E530E",
+              "blocks": "AC9DFA08",
+              "parcels": "F9FEC622",
+              "buildings": "2096D37F",
+              "ramps": "DE92104B"
+            },
+            "networkMs": 10
+          },
+          {
+            "candidate": "c_-2_0",
+            "accepted": true,
+            "reason": null,
+            "integrity": {
+              "result": "acceptedWithGeographicIsolation",
+              "policy": "G01B",
+              "components": [
+                {
+                  "id": "c_-2_0:n0",
+                  "class": "rootConnected",
+                  "lengthM": 14445
+                },
+                {
+                  "id": "c_-2_0:n26",
+                  "class": "geographicWater",
+                  "lengthM": 758
+                }
+              ]
+            },
+            "componentCount": 2,
+            "network": {
+              "roadKm": 15.204,
+              "edges": 160,
+              "links": [
+                {
+                  "source": "mountain connector",
+                  "roadClass": "secondary",
+                  "lengthM": 33.6,
+                  "maxGrade": 0.135,
+                  "verticesOnWater": 0,
+                  "from": {
+                    "x": -1545.2,
+                    "z": -335.8
+                  },
+                  "to": {
+                    "x": -1544.8,
+                    "z": -315.8
+                  }
+                },
+                {
+                  "source": "mountain connector",
+                  "roadClass": "secondary",
+                  "lengthM": 95.1,
+                  "maxGrade": 0.148,
+                  "verticesOnWater": 0,
+                  "from": {
+                    "x": -1792.2,
+                    "z": -192.6
+                  },
+                  "to": {
+                    "x": -1704.7,
+                    "z": -194.5
+                  }
+                },
+                {
+                  "source": "mountain connector",
+                  "roadClass": "secondary",
+                  "lengthM": 167.4,
+                  "maxGrade": 0.149,
+                  "verticesOnWater": 0,
+                  "from": {
+                    "x": -2164.9,
+                    "z": -504.9
+                  },
+                  "to": {
+                    "x": -2235.9,
+                    "z": -404.2
+                  }
+                },
+                {
+                  "source": "mountain connector",
+                  "roadClass": "secondary",
+                  "lengthM": 95.8,
+                  "maxGrade": 0.144,
+                  "verticesOnWater": 0,
+                  "from": {
+                    "x": -2235.9,
+                    "z": -404.2
+                  },
+                  "to": {
+                    "x": -2279.5,
+                    "z": -342.4
+                  }
+                },
+                {
+                  "source": "mountain connector, anchored at contact (G01B)",
+                  "roadClass": "secondary",
+                  "lengthM": 126.8,
+                  "maxGrade": 0.13,
+                  "verticesOnWater": 0,
+                  "from": {
+                    "x": -2144.9,
+                    "z": -317.3
+                  },
+                  "to": {
+                    "x": -2235.9,
+                    "z": -404.2
+                  }
+                },
+                {
+                  "source": "mountain connector, anchored at contact (G01B)",
+                  "roadClass": "secondary",
+                  "lengthM": 22,
+                  "maxGrade": 0.136,
+                  "verticesOnWater": 0,
+                  "from": {
+                    "x": -1944.1,
+                    "z": -279.5
+                  },
+                  "to": {
+                    "x": -1943.8,
+                    "z": -265.6
+                  }
+                }
+              ]
+            },
+            "decisions": [
+              {
+                "pieceM": 854,
+                "pass": 1,
+                "decision": "surface",
+                "reason": "detour 1.68 ≤ 3 or no tunnel eligible",
+                "linkM": 34,
+                "pruned": false,
+                "anchored": false
+              },
+              {
+                "pieceM": 757,
+                "pass": 1,
+                "decision": "skipped",
+                "reason": "water between (bridge policy, not tunnel); land route deferred to pass 2",
+                "linkM": null,
+                "pruned": false,
+                "anchored": false
+              },
+              {
+                "pieceM": 489,
+                "pass": 1,
+                "decision": "skipped",
+                "reason": "water between (bridge policy, not tunnel); land route deferred to pass 2",
+                "linkM": null,
+                "pruned": false,
+                "anchored": false
+              },
+              {
+                "pieceM": 290,
+                "pass": 1,
+                "decision": "surface",
+                "reason": "detour 1.09 ≤ 3 or no tunnel eligible",
+                "linkM": 95,
+                "pruned": false,
+                "anchored": false
+              },
+              {
+                "pieceM": 187,
+                "pass": 1,
+                "decision": "surface",
+                "reason": "detour 1.32 ≤ 3 or no tunnel eligible",
+                "linkM": 263,
+                "pruned": false,
+                "anchored": false
+              },
+              {
+                "pieceM": 164,
+                "pass": 1,
+                "decision": "surface",
+                "reason": "detour 1.01 ≤ 3 or no tunnel eligible",
+                "linkM": 127,
+                "pruned": false,
+                "anchored": true
+              },
+              {
+                "pieceM": 757,
+                "pass": 2,
+                "decision": "skipped",
+                "reason": "water between; no bounded land route (no grade-limited land route within search cost 12000); piece kept as under 03.2",
+                "linkM": null,
+                "pruned": false,
+                "anchored": false
+              },
+              {
+                "pieceM": 489,
+                "pass": 2,
+                "decision": "surface",
+                "reason": "detour 1.58 ≤ 3 or no tunnel eligible",
+                "linkM": 22,
+                "pruned": false,
+                "anchored": true
+              }
+            ],
+            "joins": 13,
+            "maxJoinOffsetM": 0,
+            "signatures": {
+              "height": "FDF39515",
+              "water": "01074180",
+              "network": "EBEB0069",
+              "blocks": "3084EE02",
+              "parcels": "B0A586FC",
+              "buildings": "2555EC1A",
+              "ramps": "2A4ECB09"
+            },
+            "networkMs": 113
+          }
+        ]
+      }
+    },
+    "north": {
+      "legacy": {
+        "stateHash": "71826a8f",
+        "attempts": [
+          {
+            "cell": [
+              -4,
+              -1
+            ],
+            "result": "grown",
+            "reason": null,
+            "ms": 3690,
+            "seams": [
+              {
+                "with": "c_-4_0",
+                "geometry": "continuous",
+                "hydrology": "continuous",
+                "roads": {
+                  "here": 3,
+                  "there": 4,
+                  "paired": 3,
+                  "unpaired": 1
+                }
+              }
+            ]
+          },
+          {
+            "cell": [
+              -4,
+              -2
+            ],
+            "result": "refused",
+            "reason": "network integrity: 1 orphan road component(s), 3692 m, on passable land not reachable from the city root",
+            "ms": 3618,
+            "seams": null
+          }
+        ],
+        "stop": "no valid candidate inside the influence field (hard constraints)",
+        "ms": 9552,
+        "validated": [
+          {
+            "candidate": "c_-4_-1",
+            "accepted": true,
+            "reason": null,
+            "integrity": {
+              "result": "acceptedWithGeographicIsolation",
+              "policy": "G02c-R1",
+              "components": [
+                {
+                  "id": "c_-4_-1:n0",
+                  "class": "geographicWater",
+                  "lengthM": 567
+                },
+                {
+                  "id": "c_-4_-1:n4",
+                  "class": "rootConnected",
+                  "lengthM": 14379
+                }
+              ]
+            },
+            "componentCount": 2,
+            "network": {
+              "roadKm": 14.943,
+              "edges": 130,
+              "links": []
+            },
+            "decisions": [
+              {
+                "pieceM": 567,
+                "pass": 1,
+                "decision": "skipped",
+                "reason": "water between (bridge policy, not tunnel)",
+                "linkM": null,
+                "pruned": false,
+                "anchored": false
+              },
+              {
+                "pieceM": 228,
+                "pass": 1,
+                "decision": "unresolved",
+                "reason": "no surface route and no valid tunnel; not built (no legal link to the inherited roads)",
+                "linkM": 274,
+                "pruned": true,
+                "anchored": false
+              }
+            ],
+            "joins": 3,
+            "maxJoinOffsetM": 0,
+            "signatures": {
+              "height": "2F1DDBAA",
+              "water": "F9790CA2",
+              "network": "E992EE4D",
+              "blocks": "C3646914",
+              "parcels": "179A8F17",
+              "buildings": "B842E099",
+              "ramps": "9B6458F6"
+            },
+            "networkMs": 318
+          },
+          {
+            "candidate": "c_-4_-2",
+            "accepted": false,
+            "reason": "network integrity: 1 orphan road component(s), 3692 m, on passable land not reachable from the city root",
+            "integrity": {
+              "result": "rejected",
+              "policy": "G02c-R1",
+              "components": [
+                {
+                  "id": "c_-4_-2:n0",
+                  "class": "rootConnected",
+                  "lengthM": 12812
+                },
+                {
+                  "id": "c_-4_-2:n2",
+                  "class": "orphan",
+                  "lengthM": 3692
+                }
+              ]
+            },
+            "componentCount": 2,
+            "network": {
+              "roadKm": 16.505,
+              "edges": 147,
+              "links": []
+            },
+            "decisions": [
+              {
+                "pieceM": 3693,
+                "pass": 1,
+                "decision": "skipped",
+                "reason": "water between (bridge policy, not tunnel)",
+                "linkM": null,
+                "pruned": false,
+                "anchored": false
+              }
+            ],
+            "joins": 5,
+            "maxJoinOffsetM": 0,
+            "signatures": {
+              "height": "F8A46BB8",
+              "water": "00771DB3",
+              "network": "9FC9CEF0",
+              "blocks": "3B41F93E",
+              "parcels": "EA0E10F8",
+              "buildings": "27CF4F4B",
+              "ramps": "76FE1BFD"
+            },
+            "networkMs": 20
+          }
+        ]
+      },
+      "g01b": {
+        "stateHash": "e322b7ee",
+        "attempts": [
+          {
+            "cell": [
+              -4,
+              -1
+            ],
+            "result": "grown",
+            "reason": null,
+            "ms": 3365,
+            "seams": [
+              {
+                "with": "c_-4_0",
+                "geometry": "continuous",
+                "hydrology": "continuous",
+                "roads": {
+                  "here": 4,
+                  "there": 4,
+                  "paired": 4,
+                  "unpaired": 0
+                }
+              }
+            ]
+          },
+          {
+            "cell": [
+              -4,
+              -2
+            ],
+            "result": "grown",
+            "reason": null,
+            "ms": 3527,
+            "seams": [
+              {
+                "with": "c_-4_-1",
+                "geometry": "continuous",
+                "hydrology": "continuous",
+                "roads": {
+                  "here": 5,
+                  "there": 5,
+                  "paired": 5,
+                  "unpaired": 0
+                }
+              }
+            ]
+          }
+        ],
+        "stop": "no frontier candidate inside the influence field",
+        "ms": 10264,
+        "validated": [
+          {
+            "candidate": "c_-4_-1",
+            "accepted": true,
+            "reason": null,
+            "integrity": {
+              "result": "acceptedWithGeographicIsolation",
+              "policy": "G01B",
+              "components": [
+                {
+                  "id": "c_-4_-1:n0",
+                  "class": "geographicWater",
+                  "lengthM": 567
+                },
+                {
+                  "id": "c_-4_-1:n4",
+                  "class": "rootConnected",
+                  "lengthM": 14880
+                }
+              ]
+            },
+            "componentCount": 2,
+            "network": {
+              "roadKm": 15.443,
+              "edges": 136,
+              "links": [
+                {
+                  "source": "mountain connector, anchored at contact (G01B)",
+                  "roadClass": "secondary",
+                  "lengthM": 272.7,
+                  "maxGrade": 0.15,
+                  "verticesOnWater": 0,
+                  "from": {
+                    "x": -4351.7,
+                    "z": -616
+                  },
+                  "to": {
+                    "x": -4356.1,
+                    "z": -828
+                  }
+                }
+              ]
+            },
+            "decisions": [
+              {
+                "pieceM": 567,
+                "pass": 1,
+                "decision": "skipped",
+                "reason": "water between (bridge policy, not tunnel); land route deferred to pass 2",
+                "linkM": null,
+                "pruned": false,
+                "anchored": false
+              },
+              {
+                "pieceM": 228,
+                "pass": 1,
+                "decision": "surface",
+                "reason": "detour 1.29 ≤ 3 or no tunnel eligible",
+                "linkM": 273,
+                "pruned": false,
+                "anchored": true
+              },
+              {
+                "pieceM": 567,
+                "pass": 2,
+                "decision": "skipped",
+                "reason": "water between; no bounded land route (no grade-limited land route within search cost 12000); piece kept as under 03.2",
+                "linkM": null,
+                "pruned": false,
+                "anchored": false
+              }
+            ],
+            "joins": 4,
+            "maxJoinOffsetM": 0,
+            "signatures": {
+              "height": "2F1DDBAA",
+              "water": "F9790CA2",
+              "network": "09BD8B24",
+              "blocks": "FEB71B56",
+              "parcels": "2247BD46",
+              "buildings": "3B026D2D",
+              "ramps": "9ABD191A"
+            },
+            "networkMs": 59
+          },
+          {
+            "candidate": "c_-4_-2",
+            "accepted": true,
+            "reason": null,
+            "integrity": {
+              "result": "acceptedWithGeographicIsolation",
+              "policy": "G01B",
+              "components": [
+                {
+                  "id": "c_-4_-2:n0",
+                  "class": "rootConnected",
+                  "lengthM": 12812
+                },
+                {
+                  "id": "c_-4_-2:n2",
+                  "class": "geographicWater",
+                  "lengthM": 3692
+                }
+              ]
+            },
+            "componentCount": 2,
+            "network": {
+              "roadKm": 16.505,
+              "edges": 147,
+              "links": []
+            },
+            "decisions": [
+              {
+                "pieceM": 3693,
+                "pass": 1,
+                "decision": "skipped",
+                "reason": "water between (bridge policy, not tunnel); land route deferred to pass 2",
+                "linkM": null,
+                "pruned": false,
+                "anchored": false
+              },
+              {
+                "pieceM": 3693,
+                "pass": 2,
+                "decision": "skipped",
+                "reason": "water between; no bounded land route (no grade-limited land route within search cost 12000); piece kept as under 03.2",
+                "linkM": null,
+                "pruned": false,
+                "anchored": false
+              }
+            ],
+            "joins": 5,
+            "maxJoinOffsetM": 0,
+            "signatures": {
+              "height": "F8A46BB8",
+              "water": "00771DB3",
+              "network": "9FC9CEF0",
+              "blocks": "3B41F93E",
+              "parcels": "EA0E10F8",
+              "buildings": "27CF4F4B",
+              "ramps": "76FE1BFD"
+            },
+            "networkMs": 72
+          }
+        ]
+      }
+    },
+    "south": {
+      "legacy": {
+        "stateHash": "75dcceaa",
+        "attempts": [
+          {
+            "cell": [
+              -4,
+              1
+            ],
+            "result": "grown",
+            "reason": null,
+            "ms": 4099,
+            "seams": [
+              {
+                "with": "c_-4_0",
+                "geometry": "continuous",
+                "hydrology": "continuous",
+                "roads": {
+                  "here": 3,
+                  "there": 4,
+                  "paired": 3,
+                  "unpaired": 1
+                }
+              }
+            ]
+          },
+          {
+            "cell": [
+              -4,
+              2
+            ],
+            "result": "grown",
+            "reason": null,
+            "ms": 3848,
+            "seams": [
+              {
+                "with": "c_-4_1",
+                "geometry": "continuous",
+                "hydrology": "continuous",
+                "roads": {
+                  "here": 6,
+                  "there": 6,
+                  "paired": 6,
+                  "unpaired": 0
+                }
+              }
+            ]
+          }
+        ],
+        "stop": "no frontier candidate inside the influence field",
+        "ms": 11375,
+        "validated": [
+          {
+            "candidate": "c_-4_1",
+            "accepted": true,
+            "reason": null,
+            "integrity": {
+              "result": "connected",
+              "policy": "G02c-R1",
+              "components": [
+                {
+                  "id": "c_-4_1:n0",
+                  "class": "rootConnected",
+                  "lengthM": 17052
+                }
+              ]
+            },
+            "componentCount": 1,
+            "network": {
+              "roadKm": 17.055,
+              "edges": 144,
+              "links": []
+            },
+            "decisions": [],
+            "joins": 3,
+            "maxJoinOffsetM": 0,
+            "signatures": {
+              "height": "0E853714",
+              "water": "9E83711C",
+              "network": "A394194B",
+              "blocks": "2F50586B",
+              "parcels": "7DDA2AD5",
+              "buildings": "2390E7CF",
+              "ramps": "FEA05791"
+            },
+            "networkMs": 9
+          },
+          {
+            "candidate": "c_-4_2",
+            "accepted": true,
+            "reason": null,
+            "integrity": {
+              "result": "connected",
+              "policy": "G02c-R1",
+              "components": [
+                {
+                  "id": "c_-4_2:n0",
+                  "class": "rootConnected",
+                  "lengthM": 16894
+                }
+              ]
+            },
+            "componentCount": 1,
+            "network": {
+              "roadKm": 16.892,
+              "edges": 141,
+              "links": []
+            },
+            "decisions": [],
+            "joins": 6,
+            "maxJoinOffsetM": 0,
+            "signatures": {
+              "height": "2010A2F5",
+              "water": "D03A151F",
+              "network": "83D975D7",
+              "blocks": "26C51461",
+              "parcels": "7E17CB93",
+              "buildings": "6C2FC749",
+              "ramps": "CA3012A9"
+            },
+            "networkMs": 15
+          }
+        ]
+      },
+      "g01b": {
+        "stateHash": "75dcceaa",
+        "attempts": [
+          {
+            "cell": [
+              -4,
+              1
+            ],
+            "result": "grown",
+            "reason": null,
+            "ms": 3387,
+            "seams": [
+              {
+                "with": "c_-4_0",
+                "geometry": "continuous",
+                "hydrology": "continuous",
+                "roads": {
+                  "here": 3,
+                  "there": 4,
+                  "paired": 3,
+                  "unpaired": 1
+                }
+              }
+            ]
+          },
+          {
+            "cell": [
+              -4,
+              2
+            ],
+            "result": "grown",
+            "reason": null,
+            "ms": 3014,
+            "seams": [
+              {
+                "with": "c_-4_1",
+                "geometry": "continuous",
+                "hydrology": "continuous",
+                "roads": {
+                  "here": 6,
+                  "there": 6,
+                  "paired": 6,
+                  "unpaired": 0
+                }
+              }
+            ]
+          }
+        ],
+        "stop": "no frontier candidate inside the influence field",
+        "ms": 9527,
+        "validated": [
+          {
+            "candidate": "c_-4_1",
+            "accepted": true,
+            "reason": null,
+            "integrity": {
+              "result": "connected",
+              "policy": "G01B",
+              "components": [
+                {
+                  "id": "c_-4_1:n0",
+                  "class": "rootConnected",
+                  "lengthM": 17052
+                }
+              ]
+            },
+            "componentCount": 1,
+            "network": {
+              "roadKm": 17.055,
+              "edges": 144,
+              "links": []
+            },
+            "decisions": [],
+            "joins": 3,
+            "maxJoinOffsetM": 0,
+            "signatures": {
+              "height": "0E853714",
+              "water": "9E83711C",
+              "network": "A394194B",
+              "blocks": "2F50586B",
+              "parcels": "7DDA2AD5",
+              "buildings": "2390E7CF",
+              "ramps": "FEA05791"
+            },
+            "networkMs": 9
+          },
+          {
+            "candidate": "c_-4_2",
+            "accepted": true,
+            "reason": null,
+            "integrity": {
+              "result": "connected",
+              "policy": "G01B",
+              "components": [
+                {
+                  "id": "c_-4_2:n0",
+                  "class": "rootConnected",
+                  "lengthM": 16894
+                }
+              ]
+            },
+            "componentCount": 1,
+            "network": {
+              "roadKm": 16.892,
+              "edges": 141,
+              "links": []
+            },
+            "decisions": [],
+            "joins": 6,
+            "maxJoinOffsetM": 0,
+            "signatures": {
+              "height": "2010A2F5",
+              "water": "D03A151F",
+              "network": "83D975D7",
+              "blocks": "26C51461",
+              "parcels": "7E17CB93",
+              "buildings": "6C2FC749",
+              "ramps": "CA3012A9"
+            },
+            "networkMs": 8
+          }
+        ]
+      }
+    },
+    "west": {
+      "legacy": {
+        "stateHash": "53a1fe4b",
+        "attempts": [
+          {
+            "cell": [
+              -5,
+              0
+            ],
+            "result": "refused",
+            "reason": "no parent road joined a child road (0 usable entries unmatched)",
+            "ms": 2491,
+            "seams": null
+          }
+        ],
+        "stop": "no valid candidate inside the influence field (hard constraints)",
+        "ms": 3643,
+        "validated": [
+          {
+            "candidate": "c_-5_0",
+            "accepted": false,
+            "reason": "no parent road joined a child road (0 usable entries unmatched)",
+            "integrity": null,
+            "componentCount": 5,
+            "network": {
+              "roadKm": 9.86,
+              "edges": 101,
+              "links": []
+            },
+            "decisions": [
+              {
+                "pieceM": 2383,
+                "pass": 1,
+                "decision": "skipped",
+                "reason": "water between (bridge policy, not tunnel)",
+                "linkM": null,
+                "pruned": false,
+                "anchored": false
+              },
+              {
+                "pieceM": 249,
+                "pass": 1,
+                "decision": "skipped",
+                "reason": "water between (bridge policy, not tunnel)",
+                "linkM": null,
+                "pruned": false,
+                "anchored": false
+              }
+            ],
+            "joins": 0,
+            "maxJoinOffsetM": 0,
+            "signatures": {
+              "height": "783A9827",
+              "water": "549BB990",
+              "network": "6B307900",
+              "blocks": "682D284C",
+              "parcels": "3F80081E",
+              "buildings": "89F3A7E0",
+              "ramps": "C377C7FB"
+            },
+            "networkMs": 11
+          }
+        ]
+      },
+      "g01b": {
+        "stateHash": "53a1fe4b",
+        "attempts": [
+          {
+            "cell": [
+              -5,
+              0
+            ],
+            "result": "refused",
+            "reason": "no parent road joined a child road (0 usable entries unmatched)",
+            "ms": 2975,
+            "seams": null
+          }
+        ],
+        "stop": "no valid candidate inside the influence field (hard constraints)",
+        "ms": 4205,
+        "validated": [
+          {
+            "candidate": "c_-5_0",
+            "accepted": false,
+            "reason": "no parent road joined a child road (0 usable entries unmatched)",
+            "integrity": null,
+            "componentCount": 5,
+            "network": {
+              "roadKm": 9.86,
+              "edges": 101,
+              "links": []
+            },
+            "decisions": [
+              {
+                "pieceM": 2383,
+                "pass": 1,
+                "decision": "skipped",
+                "reason": "water between (bridge policy, not tunnel); land route deferred to pass 2",
+                "linkM": null,
+                "pruned": false,
+                "anchored": false
+              },
+              {
+                "pieceM": 249,
+                "pass": 1,
+                "decision": "skipped",
+                "reason": "water between (bridge policy, not tunnel); land route deferred to pass 2",
+                "linkM": null,
+                "pruned": false,
+                "anchored": false
+              },
+              {
+                "pieceM": 185,
+                "pass": 1,
+                "decision": "skipped",
+                "reason": "water between (bridge policy, not tunnel); land route deferred to pass 2",
+                "linkM": null,
+                "pruned": false,
+                "anchored": false
+              },
+              {
+                "pieceM": 173,
+                "pass": 1,
+                "decision": "skipped",
+                "reason": "water between (bridge policy, not tunnel); land route deferred to pass 2",
+                "linkM": null,
+                "pruned": false,
+                "anchored": false
+              },
+              {
+                "pieceM": 2383,
+                "pass": 2,
+                "decision": "skipped",
+                "reason": "water between; no bounded land route (no grade-limited land route within search cost 12000); piece kept as under 03.2",
+                "linkM": null,
+                "pruned": false,
+                "anchored": false
+              },
+              {
+                "pieceM": 249,
+                "pass": 2,
+                "decision": "skipped",
+                "reason": "water between; no bounded land route (no grade-limited land route within search cost 12000); piece kept as under 03.2",
+                "linkM": null,
+                "pruned": false,
+                "anchored": false
+              },
+              {
+                "pieceM": 185,
+                "pass": 2,
+                "decision": "skipped",
+                "reason": "water between; no bounded land route (no grade-limited land route within search cost 12000); piece kept as under 03.2",
+                "linkM": null,
+                "pruned": false,
+                "anchored": false
+              },
+              {
+                "pieceM": 173,
+                "pass": 2,
+                "decision": "skipped",
+                "reason": "water between; no bounded land route (no grade-limited land route within search cost 12000); piece kept as under 03.2",
+                "linkM": null,
+                "pruned": false,
+                "anchored": false
+              }
+            ],
+            "joins": 0,
+            "maxJoinOffsetM": 0,
+            "signatures": {
+              "height": "783A9827",
+              "water": "549BB990",
+              "network": "6B307900",
+              "blocks": "682D284C",
+              "parcels": "3F80081E",
+              "buildings": "89F3A7E0",
+              "ramps": "C377C7FB"
+            },
+            "networkMs": 159
+          }
+        ]
+      }
+    },
+    "diagonal": {
+      "legacy": {
+        "stateHash": "280531d6",
+        "attempts": [
+          {
+            "cell": [
+              -4,
+              1
+            ],
+            "result": "grown",
+            "reason": null,
+            "ms": 3781,
+            "seams": [
+              {
+                "with": "c_-4_0",
+                "geometry": "continuous",
+                "hydrology": "continuous",
+                "roads": {
+                  "here": 3,
+                  "there": 4,
+                  "paired": 3,
+                  "unpaired": 1
+                }
+              }
+            ]
+          },
+          {
+            "cell": [
+              -3,
+              0
+            ],
+            "result": "grown",
+            "reason": null,
+            "ms": 4912,
+            "seams": [
+              {
+                "with": "c_-4_0",
+                "geometry": "continuous",
+                "hydrology": "continuous",
+                "roads": {
+                  "here": 13,
+                  "there": 12,
+                  "paired": 12,
+                  "unpaired": 1
+                }
+              }
+            ]
+          },
+          {
+            "cell": [
+              -3,
+              1
+            ],
+            "result": "grown",
+            "reason": null,
+            "ms": 3659,
+            "seams": [
+              {
+                "with": "c_-3_0",
+                "geometry": "continuous",
+                "hydrology": "continuous",
+                "roads": {
+                  "here": 5,
+                  "there": 5,
+                  "paired": 5,
+                  "unpaired": 0
+                }
+              },
+              {
+                "with": "c_-4_1",
+                "geometry": "continuous",
+                "hydrology": "continuous",
+                "roads": {
+                  "here": 13,
+                  "there": 11,
+                  "paired": 11,
+                  "unpaired": 2
+                }
+              }
+            ]
+          }
+        ],
+        "stop": "maximum 3 regions per event reached",
+        "ms": 14330,
+        "validated": [
+          {
+            "candidate": "c_-4_1",
+            "accepted": true,
+            "reason": null,
+            "integrity": {
+              "result": "connected",
+              "policy": "G02c-R1",
+              "components": [
+                {
+                  "id": "c_-4_1:n0",
+                  "class": "rootConnected",
+                  "lengthM": 17052
+                }
+              ]
+            },
+            "componentCount": 1,
+            "network": {
+              "roadKm": 17.055,
+              "edges": 144,
+              "links": []
+            },
+            "decisions": [],
+            "joins": 3,
+            "maxJoinOffsetM": 0,
+            "signatures": {
+              "height": "0E853714",
+              "water": "9E83711C",
+              "network": "A394194B",
+              "blocks": "2F50586B",
+              "parcels": "7DDA2AD5",
+              "buildings": "2390E7CF",
+              "ramps": "FEA05791"
+            },
+            "networkMs": 9
+          },
+          {
+            "candidate": "c_-3_0",
+            "accepted": true,
+            "reason": null,
+            "integrity": {
+              "result": "connected",
+              "policy": "G02c-R1",
+              "components": [
+                {
+                  "id": "c_-3_0:n0",
+                  "class": "rootConnected",
+                  "lengthM": 18155
+                }
+              ]
+            },
+            "componentCount": 1,
+            "network": {
+              "roadKm": 18.156,
+              "edges": 148,
+              "links": []
+            },
+            "decisions": [],
+            "joins": 12,
+            "maxJoinOffsetM": 0,
+            "signatures": {
+              "height": "C623029A",
+              "water": "8833952D",
+              "network": "C36E530E",
+              "blocks": "AC9DFA08",
+              "parcels": "F9FEC622",
+              "buildings": "2096D37F",
+              "ramps": "DE92104B"
+            },
+            "networkMs": 11
+          },
+          {
+            "candidate": "c_-3_1",
+            "accepted": true,
+            "reason": null,
+            "integrity": {
+              "result": "connected",
+              "policy": "G02c-R1",
+              "components": [
+                {
+                  "id": "c_-3_1:n0",
+                  "class": "rootConnected",
+                  "lengthM": 7381
+                },
+                {
+                  "id": "c_-3_1:n8",
+                  "class": "rootConnected",
+                  "lengthM": 10367
+                }
+              ]
+            },
+            "componentCount": 2,
+            "network": {
+              "roadKm": 17.747,
+              "edges": 149,
+              "links": []
+            },
+            "decisions": [
+              {
+                "pieceM": 10366,
+                "pass": 1,
+                "decision": "skipped",
+                "reason": "water between (bridge policy, not tunnel)",
+                "linkM": null,
+                "pruned": false,
+                "anchored": false
+              }
+            ],
+            "joins": 16,
+            "maxJoinOffsetM": 0,
+            "signatures": {
+              "height": "73CB1787",
+              "water": "DA6E17E0",
+              "network": "F8853E0B",
+              "blocks": "41B870A5",
+              "parcels": "396A1620",
+              "buildings": "0260B154",
+              "ramps": "8D6CF881"
+            },
+            "networkMs": 13
+          }
+        ]
+      },
+      "g01b": {
+        "stateHash": "280531d6",
+        "attempts": [
+          {
+            "cell": [
+              -4,
+              1
+            ],
+            "result": "grown",
+            "reason": null,
+            "ms": 3900,
+            "seams": [
+              {
+                "with": "c_-4_0",
+                "geometry": "continuous",
+                "hydrology": "continuous",
+                "roads": {
+                  "here": 3,
+                  "there": 4,
+                  "paired": 3,
+                  "unpaired": 1
+                }
+              }
+            ]
+          },
+          {
+            "cell": [
+              -3,
+              0
+            ],
+            "result": "grown",
+            "reason": null,
+            "ms": 4901,
+            "seams": [
+              {
+                "with": "c_-4_0",
+                "geometry": "continuous",
+                "hydrology": "continuous",
+                "roads": {
+                  "here": 13,
+                  "there": 12,
+                  "paired": 12,
+                  "unpaired": 1
+                }
+              }
+            ]
+          },
+          {
+            "cell": [
+              -3,
+              1
+            ],
+            "result": "grown",
+            "reason": null,
+            "ms": 3904,
+            "seams": [
+              {
+                "with": "c_-3_0",
+                "geometry": "continuous",
+                "hydrology": "continuous",
+                "roads": {
+                  "here": 5,
+                  "there": 5,
+                  "paired": 5,
+                  "unpaired": 0
+                }
+              },
+              {
+                "with": "c_-4_1",
+                "geometry": "continuous",
+                "hydrology": "continuous",
+                "roads": {
+                  "here": 13,
+                  "there": 11,
+                  "paired": 11,
+                  "unpaired": 2
+                }
+              }
+            ]
+          }
+        ],
+        "stop": "maximum 3 regions per event reached",
+        "ms": 14609,
+        "validated": [
+          {
+            "candidate": "c_-4_1",
+            "accepted": true,
+            "reason": null,
+            "integrity": {
+              "result": "connected",
+              "policy": "G01B",
+              "components": [
+                {
+                  "id": "c_-4_1:n0",
+                  "class": "rootConnected",
+                  "lengthM": 17052
+                }
+              ]
+            },
+            "componentCount": 1,
+            "network": {
+              "roadKm": 17.055,
+              "edges": 144,
+              "links": []
+            },
+            "decisions": [],
+            "joins": 3,
+            "maxJoinOffsetM": 0,
+            "signatures": {
+              "height": "0E853714",
+              "water": "9E83711C",
+              "network": "A394194B",
+              "blocks": "2F50586B",
+              "parcels": "7DDA2AD5",
+              "buildings": "2390E7CF",
+              "ramps": "FEA05791"
+            },
+            "networkMs": 17
+          },
+          {
+            "candidate": "c_-3_0",
+            "accepted": true,
+            "reason": null,
+            "integrity": {
+              "result": "connected",
+              "policy": "G01B",
+              "components": [
+                {
+                  "id": "c_-3_0:n0",
+                  "class": "rootConnected",
+                  "lengthM": 18155
+                }
+              ]
+            },
+            "componentCount": 1,
+            "network": {
+              "roadKm": 18.156,
+              "edges": 148,
+              "links": []
+            },
+            "decisions": [],
+            "joins": 12,
+            "maxJoinOffsetM": 0,
+            "signatures": {
+              "height": "C623029A",
+              "water": "8833952D",
+              "network": "C36E530E",
+              "blocks": "AC9DFA08",
+              "parcels": "F9FEC622",
+              "buildings": "2096D37F",
+              "ramps": "DE92104B"
+            },
+            "networkMs": 14
+          },
+          {
+            "candidate": "c_-3_1",
+            "accepted": true,
+            "reason": null,
+            "integrity": {
+              "result": "connected",
+              "policy": "G01B",
+              "components": [
+                {
+                  "id": "c_-3_1:n0",
+                  "class": "rootConnected",
+                  "lengthM": 7381
+                },
+                {
+                  "id": "c_-3_1:n8",
+                  "class": "rootConnected",
+                  "lengthM": 10367
+                }
+              ]
+            },
+            "componentCount": 2,
+            "network": {
+              "roadKm": 17.747,
+              "edges": 149,
+              "links": []
+            },
+            "decisions": [
+              {
+                "pieceM": 10366,
+                "pass": 1,
+                "decision": "skipped",
+                "reason": "water between (bridge policy, not tunnel); land route deferred to pass 2",
+                "linkM": null,
+                "pruned": false,
+                "anchored": false
+              },
+              {
+                "pieceM": 10366,
+                "pass": 2,
+                "decision": "skipped",
+                "reason": "water between; no bounded land route (no grade-limited land route within search cost 12000); piece kept as under 03.2",
+                "linkM": null,
+                "pruned": false,
+                "anchored": false
+              }
+            ],
+            "joins": 16,
+            "maxJoinOffsetM": 0,
+            "signatures": {
+              "height": "73CB1787",
+              "water": "DA6E17E0",
+              "network": "F8853E0B",
+              "blocks": "41B870A5",
+              "parcels": "396A1620",
+              "buildings": "0260B154",
+              "ramps": "8D6CF881"
+            },
+            "networkMs": 89
+          }
+        ]
+      }
+    }
+  },
+  "screenshots": {
+    "growth-01b-east-before-legacy-debug.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-01b-east-before-legacy-debug.png",
+      "caption": "GROWTH-01B · seed 6202 · Manhattan · ?network=legacy&debug=network · east drag (-4096,0)→(-2048,0): c_-2_0 refused, 3 orphan pieces (dashed; 489 / 188 / 164 m) and 1 water-isolated piece (758 m)"
+    },
+    "growth-01b-east-after-debug.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-01b-east-after-debug.png",
+      "caption": "GROWTH-01B · same drag, G01B policy (page default): c_-2_0 grown; green = the three new links (anchored at real contacts, around no water); the 758 m piece stays separate (water, geographic isolation)"
+    },
+    "growth-01b-east-links-detail.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-01b-east-links-detail.png",
+      "caption": "GROWTH-01B · detail of c_-2_0 under G01B: new links (green) join the former orphan pieces to root-reached roads; resulting blocks, parcels and buildings around them"
+    },
+    "growth-01b-north-classification-debug.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-01b-north-classification-debug.png",
+      "caption": "GROWTH-01B · north drag (-4096,0)→(-4096,-2048), G01B: c_-4_-2 grown with geographic isolation; its 3.7 km piece (warm colour) is water-isolated, joined only to the water-isolated piece of c_-4_-1 — kept, not linked across water"
+    },
+    "growth-01b-east-urban-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-01b-east-urban-after.png",
+      "caption": "GROWTH-01B · east drag, G01B, no debug layer: generated urban fabric of c_-2_0 with its new links (coastline from the generator shoreline, GROWTH-01A)"
+    }
+  },
+  "eastGeometry": {
+    "legacy": {
+      "components": 5,
+      "classes": [
+        "geographicWater:758",
+        "orphan:164",
+        "orphan:188",
+        "orphan:489",
+        "rootConnected:13192"
+      ],
+      "roadKm": 14.792,
+      "links": [
+        {
+          "source": "mountain connector",
+          "roadClass": "secondary",
+          "lengthM": 33.6,
+          "maxGrade": 0.135,
+          "verticesOnWater": 0,
+          "from": {
+            "x": -1545.2,
+            "z": -335.8
+          },
+          "to": {
+            "x": -1544.8,
+            "z": -315.8
+          }
+        },
+        {
+          "source": "mountain connector",
+          "roadClass": "secondary",
+          "lengthM": 95.1,
+          "maxGrade": 0.148,
+          "verticesOnWater": 0,
+          "from": {
+            "x": -1792.2,
+            "z": -192.6
+          },
+          "to": {
+            "x": -1704.7,
+            "z": -194.5
+          }
+        }
+      ],
+      "result": "rejected"
+    },
+    "g01b": {
+      "components": 2,
+      "classes": [
+        "geographicWater:758",
+        "rootConnected:14445"
+      ],
+      "roadKm": 15.204,
+      "links": [
+        {
+          "source": "mountain connector",
+          "roadClass": "secondary",
+          "lengthM": 33.6,
+          "maxGrade": 0.135,
+          "verticesOnWater": 0,
+          "from": {
+            "x": -1545.2,
+            "z": -335.8
+          },
+          "to": {
+            "x": -1544.8,
+            "z": -315.8
+          }
+        },
+        {
+          "source": "mountain connector",
+          "roadClass": "secondary",
+          "lengthM": 95.1,
+          "maxGrade": 0.148,
+          "verticesOnWater": 0,
+          "from": {
+            "x": -1792.2,
+            "z": -192.6
+          },
+          "to": {
+            "x": -1704.7,
+            "z": -194.5
+          }
+        },
+        {
+          "source": "mountain connector",
+          "roadClass": "secondary",
+          "lengthM": 167.4,
+          "maxGrade": 0.149,
+          "verticesOnWater": 0,
+          "from": {
+            "x": -2164.9,
+            "z": -504.9
+          },
+          "to": {
+            "x": -2235.9,
+            "z": -404.2
+          }
+        },
+        {
+          "source": "mountain connector",
+          "roadClass": "secondary",
+          "lengthM": 95.8,
+          "maxGrade": 0.144,
+          "verticesOnWater": 0,
+          "from": {
+            "x": -2235.9,
+            "z": -404.2
+          },
+          "to": {
+            "x": -2279.5,
+            "z": -342.4
+          }
+        },
+        {
+          "source": "mountain connector, anchored at contact (G01B)",
+          "roadClass": "secondary",
+          "lengthM": 126.8,
+          "maxGrade": 0.13,
+          "verticesOnWater": 0,
+          "from": {
+            "x": -2144.9,
+            "z": -317.3
+          },
+          "to": {
+            "x": -2235.9,
+            "z": -404.2
+          }
+        },
+        {
+          "source": "mountain connector, anchored at contact (G01B)",
+          "roadClass": "secondary",
+          "lengthM": 22,
+          "maxGrade": 0.136,
+          "verticesOnWater": 0,
+          "from": {
+            "x": -1944.1,
+            "z": -279.5
+          },
+          "to": {
+            "x": -1943.8,
+            "z": -265.6
+          }
+        }
+      ],
+      "result": "acceptedWithGeographicIsolation",
+      "decisions": [
+        {
+          "pieceM": 854,
+          "pass": 1,
+          "decision": "surface",
+          "reason": "detour 1.68 ≤ 3 or no tunnel eligible",
+          "linkM": 34,
+          "pruned": false,
+          "anchored": false
+        },
+        {
+          "pieceM": 757,
+          "pass": 1,
+          "decision": "skipped",
+          "reason": "water between (bridge policy, not tunnel); land route deferred to pass 2",
+          "linkM": null,
+          "pruned": false,
+          "anchored": false
+        },
+        {
+          "pieceM": 489,
+          "pass": 1,
+          "decision": "skipped",
+          "reason": "water between (bridge policy, not tunnel); land route deferred to pass 2",
+          "linkM": null,
+          "pruned": false,
+          "anchored": false
+        },
+        {
+          "pieceM": 290,
+          "pass": 1,
+          "decision": "surface",
+          "reason": "detour 1.09 ≤ 3 or no tunnel eligible",
+          "linkM": 95,
+          "pruned": false,
+          "anchored": false
+        },
+        {
+          "pieceM": 187,
+          "pass": 1,
+          "decision": "surface",
+          "reason": "detour 1.32 ≤ 3 or no tunnel eligible",
+          "linkM": 263,
+          "pruned": false,
+          "anchored": false
+        },
+        {
+          "pieceM": 164,
+          "pass": 1,
+          "decision": "surface",
+          "reason": "detour 1.01 ≤ 3 or no tunnel eligible",
+          "linkM": 127,
+          "pruned": false,
+          "anchored": true
+        },
+        {
+          "pieceM": 757,
+          "pass": 2,
+          "decision": "skipped",
+          "reason": "water between; no bounded land route (no grade-limited land route within search cost 12000); piece kept as under 03.2",
+          "linkM": null,
+          "pruned": false,
+          "anchored": false
+        },
+        {
+          "pieceM": 489,
+          "pass": 2,
+          "decision": "surface",
+          "reason": "detour 1.58 ≤ 3 or no tunnel eligible",
+          "linkM": 22,
+          "pruned": false,
+          "anchored": true
+        }
+      ]
+    }
+  },
+  "synthetic": {
+    "boundary": {
+      "legacy": [
+        {
+          "name": "149 m",
+          "result": "pruned"
+        },
+        {
+          "name": "150 m",
+          "result": "kept separate"
+        },
+        {
+          "name": "199 m",
+          "result": "kept separate"
+        },
+        {
+          "name": "200 m",
+          "result": "linked"
+        },
+        {
+          "name": "201 m",
+          "result": "pruned"
+        }
+      ],
+      "g01b": [
+        {
+          "name": "149 m",
+          "result": "pruned"
+        },
+        {
+          "name": "150 m",
+          "result": "linked"
+        },
+        {
+          "name": "199 m",
+          "result": "linked"
+        },
+        {
+          "name": "200 m",
+          "result": "linked"
+        },
+        {
+          "name": "201 m",
+          "result": "linked"
+        }
+      ],
+      "g01bDecisions": [
+        {
+          "type": "component",
+          "side": null,
+          "length": 201,
+          "pass": 1,
+          "decision": "surface",
+          "reason": "detour 1.00 ≤ 3 or no tunnel eligible",
+          "surface": null,
+          "cross": null,
+          "pruned": false
+        },
+        {
+          "type": "component",
+          "side": null,
+          "length": 200,
+          "pass": 1,
+          "decision": "surface",
+          "reason": "detour 1.04 ≤ 3 or no tunnel eligible",
+          "surface": null,
+          "cross": null,
+          "pruned": false
+        },
+        {
+          "type": "component",
+          "side": null,
+          "length": 199,
+          "pass": 1,
+          "decision": "surface",
+          "reason": "detour 1.00 ≤ 3 or no tunnel eligible",
+          "surface": null,
+          "cross": null,
+          "pruned": false
+        },
+        {
+          "type": "component",
+          "side": null,
+          "length": 150,
+          "pass": 1,
+          "decision": "surface",
+          "reason": "detour 1.04 ≤ 3 or no tunnel eligible",
+          "surface": null,
+          "cross": null,
+          "pruned": false
+        }
+      ]
+    },
+    "pond": {
+      "legacy": [
+        {
+          "name": "piece behind pond",
+          "result": "kept separate"
+        }
+      ],
+      "g01b": [
+        {
+          "name": "piece behind pond",
+          "result": "linked"
+        }
+      ],
+      "g01bLinks": [
+        {
+          "source": "land connector around water (G01B)",
+          "lengthM": 305
+        },
+        {
+          "source": "mountain connector",
+          "lengthM": 329
+        },
+        {
+          "source": "mountain connector",
+          "lengthM": 329
+        },
+        {
+          "source": "mountain connector",
+          "lengthM": 212
+        },
+        {
+          "source": "mountain connector",
+          "lengthM": 352
+        }
+      ],
+      "decisions": [
+        {
+          "type": "component",
+          "side": null,
+          "length": 200,
+          "pass": 1,
+          "decision": "skipped",
+          "reason": "water between (bridge policy, not tunnel); land route deferred to pass 2",
+          "surface": null,
+          "cross": null,
+          "pruned": false
+        },
+        {
+          "type": "component",
+          "side": null,
+          "length": 200,
+          "pass": 2,
+          "decision": "surface",
+          "reason": "land route around water: 305 m (straight gap 260 m)",
+          "surface": null,
+          "cross": null,
+          "pruned": false
+        }
+      ]
+    },
+    "river": {
+      "legacy": [
+        {
+          "name": "piece across river",
+          "result": "kept separate"
+        }
+      ],
+      "g01b": [
+        {
+          "name": "piece across river",
+          "result": "kept separate"
+        }
+      ],
+      "decisions": [
+        {
+          "type": "component",
+          "side": null,
+          "length": 200,
+          "pass": 1,
+          "decision": "skipped",
+          "reason": "water between (bridge policy, not tunnel); land route deferred to pass 2",
+          "surface": null,
+          "cross": null,
+          "pruned": false
+        },
+        {
+          "type": "component",
+          "side": null,
+          "length": 200,
+          "pass": 2,
+          "decision": "skipped",
+          "reason": "water between; no bounded land route (no grade-limited land route within search cost 12000); piece kept as under 03.2",
+          "surface": "no grade-limited land route within search cost 12000",
+          "cross": null,
+          "pruned": false
+        }
+      ]
+    },
+    "cycleRank": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ms": {
+      "legacy": 536.2,
+      "g01b": 388.5
+    }
+  },
+  "stability": {
+    "regionsAfterEast": [
+      "c_-4_0",
+      "c_-3_0",
+      "c_-2_0"
+    ],
+    "stableAfterSouth": true
+  },
+  "hashes": {
+    "initial": "53a1fe4b",
+    "legacy": {
+      "east": "e6d2869a",
+      "north": "71826a8f",
+      "south": "75dcceaa",
+      "west": "53a1fe4b",
+      "diagonal": "280531d6"
+    },
+    "g01b": {
+      "east": "a080c15b",
+      "north": "e322b7ee",
+      "south": "75dcceaa",
+      "west": "53a1fe4b",
+      "diagonal": "280531d6"
+    },
+    "replayEastNorthG01B": "30afeb9e"
+  },
+  "performance": {
+    "perDrag": {
+      "east": {
+        "legacyEventMs": 10128,
+        "g01bEventMs": 10601,
+        "legacyNetworkMs": [
+          7,
+          38
+        ],
+        "g01bNetworkMs": [
+          10,
+          113
+        ]
+      },
+      "north": {
+        "legacyEventMs": 9552,
+        "g01bEventMs": 10264,
+        "legacyNetworkMs": [
+          318,
+          20
+        ],
+        "g01bNetworkMs": [
+          59,
+          72
+        ]
+      },
+      "south": {
+        "legacyEventMs": 11375,
+        "g01bEventMs": 9527,
+        "legacyNetworkMs": [
+          9,
+          15
+        ],
+        "g01bNetworkMs": [
+          9,
+          8
+        ]
+      },
+      "west": {
+        "legacyEventMs": 3643,
+        "g01bEventMs": 4205,
+        "legacyNetworkMs": [
+          11
+        ],
+        "g01bNetworkMs": [
+          159
+        ]
+      },
+      "diagonal": {
+        "legacyEventMs": 14330,
+        "g01bEventMs": 14609,
+        "legacyNetworkMs": [
+          9,
+          11,
+          13
+        ],
+        "g01bNetworkMs": [
+          17,
+          14,
+          89
+        ]
+      }
+    },
+    "totalEventRatio": 1.004,
+    "bounds": {
+      "searchCost": 12000,
+      "maxLinkLengthM": 400,
+      "passes": 2,
+      "maxSurfaceConnectors": 6
+    },
+    "synthetic": {
+      "legacy": 536.2,
+      "g01b": 388.5
+    }
+  }
+}

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dual Mobility City — HYBRID-11</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../../typography.css" />
+    <link rel="stylesheet" href="./hybrid.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <section class="view">
+        <div id="massingBox" class="massingbox" hidden>
+          <div class="m3tools"><button id="m3Reset" type="button">Reset view</button><button id="m3Study" type="button">Fit study area</button><button id="m3Cell" type="button">Fit full cell</button>
+            <select id="m3Color" aria-label="Building colour"><option value="zone">Colour: Manhattan / Venice zone</option><option value="height">Colour: height</option><option value="dna">Colour: DNA weight</option><option value="landuse">Colour: land use</option></select></div>
+          <p id="m3Note" class="m3note">3D massing of the generated city (view only; edit in 2D Plan). Drag to orbit, right-drag to pan, wheel to zoom. Buildings: real footprints and heights from their real ground level. Roads are draped on the terrain; bridge-deck heights and the K1 canal bed are not modelled (decks drawn 1.5 m above their landings, K1 water at ground level).</p>
+        </div>
+        <canvas id="map" aria-label="Top-down hybrid city. In Edit mode, drag a numbered main-road point."></canvas>
+        <div class="legend" aria-hidden="true">
+          <span class="lg main">Main road (designer)</span><span class="lg grid">Manhattan grid</span><span class="lg venice">Venice lanes &amp; quays</span><span class="lg canal">Canal (water network)</span><span class="lg bridge">Bridge</span><span class="lg crossing">New crossing</span><span class="lg bad">Invalid / disconnected</span><span class="lg lu-r">Residential</span><span class="lg lu-m">Mixed Use frontage</span><span class="lg lu-w">Waterfront Commons</span><span class="lg draft">Draft preview (dashed frame)</span>
+        </div>
+        <p id="status" class="status" role="status">Loading terrain…</p>
+      </section>
+      <aside class="panel">
+        <section id="presPanel" class="pres" hidden>
+          <p class="eyebrow">A City of Cities · Manhattan × Venice · Presentation</p>
+          <h1 id="presTitle">Presentation</h1>
+          <div id="presStages" class="seg five stagebar" role="group" aria-label="Design stages"></div>
+          <p id="presProgress" class="hint"></p>
+          <h2 class="sub">Design intention</h2><p id="presIntention" class="ptext"></p>
+          <h2 class="sub">Intervention</h2><p id="presIntervention" class="ptext"></p>
+          <h2 class="sub">Spatial consequence (measured)</h2><p id="presConsequence" class="ptext"></p>
+          <dl class="kv" id="presMetrics"></dl>
+          <label>Comparison<select id="presCompare"></select></label>
+          <p id="presCompareNote" class="hint"></p>
+          <h2 class="sub">View</h2>
+          <div class="seg three"><button id="presV2d" type="button">2D Plan</button><button id="presV3d" type="button">3D Massing</button><button id="presVsplit" type="button">2D | 3D</button></div>
+          <div id="presCams" class="seg three cams"><button type="button" data-cam="overview">Full hybrid city</button><button type="button" data-cam="manhattan">Manhattan grid</button><button type="button" data-cam="venice">Venice waterfront</button><button type="button" data-cam="k1">K1 canal + crossing</button><button type="button" data-cam="commons">Waterfront Commons</button><button type="button" data-cam="massing">Massing comparison</button></div>
+          <div class="seg three"><button id="presPrev" type="button">Previous</button><button id="presNext" type="button">Next</button><button id="presExport" type="button">Export view</button></div>
+          <p id="presState" class="hint small"></p>
+          <button id="presExit" type="button" class="primary wide">Back to the design editor</button>
+          <p class="hint"><a href="../../exhibition/index.html">Back to the exhibition</a></p>
+        </section>
+        <header>
+          <p class="eyebrow">A City of Cities · HYBRID-11 · Urban design sandbox</p>
+          <h1>Dual Mobility City</h1>
+          <p class="lead">Shape the city, define its character, program the space, then compare alternatives. Edit directly on the map; nothing is generated until Apply.</p>
+          <button id="demoOpen" type="button" class="link">Guided demonstration</button> · <button id="presOpen" type="button" class="link">Presentation mode</button> · <a class="link" id="toExhibition" href="../../exhibition/index.html">Exhibition</a>
+        </header>
+        <section class="group">
+          <nav class="modes" aria-label="Design workspace">
+            <div class="mgroup"><span class="mlabel">1 · Shape the city</span><div class="seg three"><button id="modeEdit" type="button" aria-pressed="true">Roads</button><button id="modeBridges" type="button" aria-pressed="false">Bridges</button><button id="modeCanal" type="button" aria-pressed="false">Canal</button></div></div>
+            <div class="mgroup"><span class="mlabel">2 · Define urban character</span><div class="seg two"><button id="modeDensity" type="button" aria-pressed="false">Density</button><button id="modeDna" type="button" aria-pressed="false">DNA</button></div></div>
+            <div class="mgroup"><span class="mlabel">3 · Program the space</span><div class="seg one"><button id="modeLand" type="button" aria-pressed="false">Land use</button></div></div>
+            <div class="mgroup"><span class="mlabel">4 · Evaluate alternatives</span><div class="seg two"><button id="modeView" type="button" aria-pressed="false">View</button><button id="modeCompare" type="button" aria-pressed="false">Compare</button></div></div>
+            <div class="mgroup"><span class="mlabel">View</span><div class="seg two viewswitch" role="group" aria-label="View"><button id="view2d" type="button" aria-pressed="true">2D Plan</button><button id="view3d" type="button" aria-pressed="false">3D Massing</button></div></div>
+          </nav>
+          <label data-show="roads">Route preference
+            <select id="preset"><option value="grid">Grid-Oriented</option><option value="shortest">Shortest Valid</option><option value="terrain">Terrain-Sensitive</option></select>
+          </label>
+          <dl class="kv small"><dt>World seed</dt><dd id="seed"></dd><dt>Study area</dt><dd id="area"></dd></dl>
+        </section>
+        <section class="group statebar" id="stateGroup">
+          <div id="stState" class="chips"></div>
+          <p id="stText" class="hint"></p>
+        </section>
+        <section class="group" id="demoGroup" hidden>
+          <h2><span id="demoTitle"></span><button id="demoExit" type="button" class="link">Exit</button></h2>
+          <p id="demoText" class="hint"></p>
+          <div class="seg two tools"><button id="demoPrev" type="button">Previous step</button><button id="demoNext" type="button">Next step</button></div>
+        </section>
+        <section class="group" data-show="roads">
+          <h2>Candidate route <span id="routeState" class="pill"></span></h2>
+          <ul id="reasons" class="reasons"></ul>
+          <dl class="kv" id="routeInfo"></dl>
+        </section>
+        <section class="group" data-show="canal">
+          <h2>Canal <span id="canalState" class="pill"></span></h2>
+          <ul id="canalReasons" class="reasons"></ul>
+          <dl class="kv" id="canalInfo"></dl>
+          <div class="seg two tools"><button id="canalRemove" type="button" disabled>Remove canal</button><button id="proposeBtn" type="button" disabled>Propose crossings</button></div>
+          <h2 class="sub">Crossings over K1</h2>
+          <dl class="kv" id="diagnosis"></dl>
+          <div id="proposals" class="props"></div>
+          <p class="hint">Proposals are legal crossings from the bridge solver for the current draft (metrics are estimates; Apply recomputes the city). Select one on the map or here, or keep K1 without a crossing.</p>
+        </section>
+        <section class="group" id="densityGroup" data-show="density">
+          <h2>Density <span id="densityState" class="pill"></span></h2>
+          <div class="seg three tools" role="group" aria-label="Density brush"><button id="dUp" type="button" aria-pressed="true">Increase</button><button id="dDown" type="button" aria-pressed="false">Decrease</button><button id="dReset" type="button" aria-pressed="false">Reset to Procedural</button></div>
+          <label>Brush radius <span id="dRadiusV" class="hint"></span><input id="dRadius" type="range" min="20" max="160" step="5" value="60" /></label>
+          <label>Brush strength <span id="dStrengthV" class="hint"></span><input id="dStrength" type="range" min="0.1" max="1" step="0.05" value="0.6" /></label>
+          <dl class="kv" id="densityInfo"></dl>
+          <div class="seg two tools"><button id="dClear" type="button" disabled>Clear all density</button></div>
+          <p class="hint">Edit Density: click or drag on the map. The preview colours the lots under the draft field (green denser, red sparser); nothing is generated until Apply. Roads, water and bridges are never changed.</p>
+        </section>
+        <section class="group" id="dnaGroup" data-show="dna">
+          <h2>Urban DNA <span id="dnaState" class="pill"></span></h2>
+          <div class="seg three tools" role="group" aria-label="DNA brush"><button id="gMan" type="button" aria-pressed="true">Toward Manhattan</button><button id="gVen" type="button" aria-pressed="false">Toward Venice</button><button id="gReset" type="button" aria-pressed="false">Reset to Baseline</button></div>
+          <label>Brush radius <span id="gRadiusV" class="hint"></span><input id="gRadius" type="range" min="20" max="160" step="5" value="60" /></label>
+          <label>Influence strength <span id="gStrengthV" class="hint"></span><input id="gStrength" type="range" min="0.1" max="1" step="0.05" value="0.6" /></label>
+          <label>Traits painted
+            <select id="gTrait"><option value="a">Lots + buildings</option><option value="b">Buildings only</option><option value="l">Lots only</option></select>
+          </label>
+          <dl class="kv" id="dnaInfo"></dl>
+          <div class="seg two tools"><button id="gClear" type="button" disabled>Clear all DNA strokes</button></div>
+          <p class="hint">Edit DNA: click or drag on the map. The preview colours the lots under the draft field by their Manhattan weight (blue Manhattan, orange Venice, mixed in between); nothing is generated until Apply. Density, roads, water and bridges are never changed.</p>
+        </section>
+        <section class="group" id="landGroup" data-show="land">
+          <h2>Land use <span id="landState" class="pill"></span></h2>
+          <div class="seg three tools" role="group" aria-label="Program"><button id="luR" type="button" disabled>Residential</button><button id="luM" type="button" disabled>Mixed Use</button><button id="luW" type="button" disabled>Waterfront Commons</button></div>
+          <div class="seg two tools"><button id="luRestore" type="button" disabled>Restore Procedural</button><button id="luDeselect" type="button" disabled>Clear selection</button></div>
+          <dl class="kv" id="landInfo"></dl>
+          <div class="seg two tools"><button id="luClear" type="button" disabled>Clear all programs</button></div>
+          <p class="hint">Edit Land Use: click lots on the map to select or deselect them, then assign a program. Residential builds every feasible lot; Mixed Use builds a near-continuous street wall with a measured active frontage (purple); Waterfront Commons leaves the lot unbuilt as open space (green), only on lots within 20 m of water. Density and DNA are kept; nothing is generated until Apply.</p>
+        </section>
+        <section class="group" data-show="bridges">
+          <h2>Bridge <span id="bridgeState" class="pill"></span></h2>
+          <p id="bridgeSummary" class="hint"></p>
+          <ul id="bridgeReasons" class="reasons"></ul>
+          <dl class="kv" id="bridgeInfo"></dl>
+          <div class="seg two tools"><button id="bridgeToggle" type="button" disabled>Disable</button><button id="bridgeRestore" type="button" disabled>Restore default</button></div>
+          <p class="hint">Edit Bridges: click a bridge, drag its centre (move), the teal dot (alignment) or the purple squares (approach waypoints).</p>
+        </section>
+        <section class="group actions">
+          <button id="apply" class="primary" type="button">Apply</button>
+          <button id="reset" type="button">Reset</button>
+          <button id="undo" type="button">Undo</button>
+          <button id="save" type="button">Save state</button>
+          <button id="load" type="button">Load state</button>          <input id="loadFile" type="file" accept="application/json" hidden />
+        </section>
+        <section class="group" id="conseqGroup">
+          <h2>Consequences of the last Apply <span id="cqState" class="pill"></span></h2>
+          <dl class="kv" id="cqInfo"></dl>
+          <p class="hint">Measured on the generated cities before and after the last Apply (or Undo). A = in the place you edited (stroke area, programmed lots, within 40 m of changed roads / bridges / canal / block outlines); B = elsewhere in a block that also changed directly (the generators work per block); C = neither, worth investigating. Location, not proven cause.</p>
+        </section>
+        <section class="group" id="scenarioGroup">
+          <h2>Scenarios <span id="scState" class="pill"></span></h2>
+          <div class="seg two tools"><button id="scSave" type="button" disabled>Save scenario</button><button id="scCompare" type="button" disabled>Compare</button></div>
+          <div id="scList" class="props"></div>
+          <div id="scControls" hidden>
+            <h2 class="sub">Show</h2><div id="scShow" class="seg four"></div>
+            <h2 class="sub">Differences against</h2><div id="scRef" class="seg four"></div>
+            <div class="seg two"><button id="scFrameStudy" type="button" aria-pressed="true">512 m study area</button><button id="scFrameCell" type="button" aria-pressed="false">1024 m cell</button></div>
+            <label class="check"><input id="scLyDiff" type="checkbox" checked /> Added / removed roads and bridges</label>
+            <label class="check"><input id="scLyLots" type="checkbox" checked /> Changed blocks and buildings</label>
+            <label class="check"><input id="scLyRoute" type="checkbox" checked /> Land route O → D</label>
+            <h2 class="sub">Differences</h2><dl class="kv" id="scDiff"></dl>
+          </div>
+          <table id="scMetrics" class="compare"></table>
+          <p class="hint">Saved scenarios are complete generated cities (final metrics, not preview estimates). Route O → D: the shortest land route on the generated road graph between two fixed places on either side of K1, bridges and approach roads included. A difference is not a ranking: fewer buildings or a shorter route is not better by itself.</p>
+        </section>
+        <section class="group">
+          <h2>Layers</h2>
+          <label class="check"><input id="lyLand" type="checkbox" checked /> Land network</label>
+          <label class="check"><input id="lyWater" type="checkbox" checked /> Water network</label>
+          <label class="check"><input id="lyBridges" type="checkbox" checked /> Bridges</label>
+          <label class="check"><input id="lyInvalid" type="checkbox" checked /> Invalid / disconnected</label>
+          <label class="check"><input id="lyCity" type="checkbox" checked /> Parcels and buildings</label>
+        </section>
+        <section class="group" data-show="view compare">
+          <h2>Generated city (512 m study area)</h2>
+          <table id="metrics" class="compare"></table>
+        </section>
+        <section class="group" data-show="view compare">
+          <h2>Networks</h2>
+          <dl class="kv" id="networks"></dl>
+        </section>
+      </aside>
+    </main>
+    <script type="module" src="./hybrid.js"></script>
+  </body>
+</html>

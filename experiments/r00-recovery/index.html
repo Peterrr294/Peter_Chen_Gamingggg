@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A City of Cities, R00: legacy network strategies and P-Series road-front growth on the same terrain and window." />
+    <title>Legacy vs P-Series Morphology</title>
+    <link rel="icon" href="data:," />
+    <style>
+      :root { --paper: #f4f2ec; --surface: #fcfcfb; --ink: #0b0b0b; --ink2: #52514e; --line: #d6d2c8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--paper); color: var(--ink); font: 14px/1.45 "Segoe UI", Arial, sans-serif; }
+      header { padding: 14px 20px 8px; border-bottom: 1px solid var(--line); }
+      header h1 { margin: 0; font-size: 20px; font-weight: 600; }
+      header p { margin: 2px 0 0; color: var(--ink2); }
+      #bar { padding: 10px 20px; display: flex; gap: 8px; align-items: center; }
+      #bar select { font: inherit; padding: 3px 8px; border: 1px solid var(--line); background: var(--surface); }
+      main { padding: 0 20px 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      section { background: var(--surface); border: 1px solid var(--line); padding: 10px 12px; }
+      section h2 { margin: 0; font-size: 15px; font-weight: 600; }
+      p.cap { margin: 4px 0 0; color: var(--ink2); font-size: 12px; white-space: pre-line; }
+      canvas { display: block; width: 100%; height: auto; }
+      @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Legacy vs P-Series morphology</h1>
+      <p>R00 · same continuous terrain, same 1024 m window, same scale · left: legacy network strategy (unchanged chain) · right: P-Series road-front growth (40 decisions) · red: road grade above 8 % · <span id="status">RUNNING</span></p>
+    </header>
+    <div id="bar"><label for="seed">World seed</label><select id="seed"><option>6201</option><option>6202</option><option>6203</option></select></div>
+    <main id="panels"></main>
+    <script type="module" src="./view.js"></script>
+  </body>
+</html>

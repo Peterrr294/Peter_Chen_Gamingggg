@@ -1,0 +1,63 @@
+{
+  "task": "CITY-01 production verification",
+  "testedAt": "2026-11-22T06:17:34.250Z",
+  "checks": [
+    {
+      "id": "built-map",
+      "text": "the built page opens the shared terrain map from its worker",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "built-validation",
+      "text": "the built page refuses a too-close placement with a reason",
+      "pass": true,
+      "detail": [
+        "Too close to Manhattan: 2,078 m between origins, 4,096 m required so each city can establish its own identity first."
+      ]
+    },
+    {
+      "id": "built-world",
+      "text": "the built page grows both cities to a verified encounter and reaches the same final hash as Node",
+      "pass": true,
+      "detail": {
+        "hash": "6b657cc9",
+        "result": {
+          "done": true,
+          "partial": false,
+          "reason": "encounter reached: verified road connection",
+          "step": null,
+          "accepted": false,
+          "event": null,
+          "timing": null,
+          "encounters": [
+            {
+              "pair": [
+                "manhattanGrid",
+                "veniceWaterNetwork"
+              ],
+              "level": "verified road connection",
+              "levels": {
+                "influenceOverlap": true,
+                "adjacentTerritory": true,
+                "adjacentBlocks": true,
+                "potentialConnection": true,
+                "verifiedConnection": true,
+                "terrainSeparated": false
+              }
+            }
+          ]
+        },
+        "node": "6b657cc9",
+        "ms": 39857
+      }
+    },
+    {
+      "id": "built-errors",
+      "text": "no page errors in the built page",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "errors": []
+}

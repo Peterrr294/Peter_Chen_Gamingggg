@@ -22,6 +22,18 @@ export const INTEGRITY_CLASS = Object.freeze({ root: 'rootConnected', water: 'ge
 // pending geographic isolation (no separate-settlement growth exists yet); 'reject' refuses it.
 export const INTEGRITY_RULES = Object.freeze({ geographicIsolation: 'record' });
 
+// GROWTH-01B: versioned validation policy (opt-in; legacy G02c-R1 stays the default for every existing caller).
+// Policy 'G01B' replaces the edge shortcut above ("land that runs to an edge shared with a root-connected chunk is not
+// isolated") with the traversal it stands for: the piece's land is followed ACROSS shared edges, through the terrain of
+// committed same-city regions, until it meets a root-reached road (orphan) or runs out (geographic). A region whose
+// terrain the caller cannot supply makes the piece 'unresolved', and the candidate is refused (never silently accepted).
+// Scope: the policy is active only inside withIntegrityPolicy(policy, fn) (synchronous), so other experiments in the same
+// process keep G02c-R1. policy = { version: 'G01B', layersOf(chunkId) -> { fields, network } | null }.
+export const INTEGRITY_CLASS_G01B = Object.freeze({ ...INTEGRITY_CLASS, unresolved: 'unresolved' });
+let activePolicy = null;
+export function withIntegrityPolicy(policy, fn) { const before = activePolicy; activePolicy = policy; try { return fn(); } finally { activePolicy = before; } }
+export const integrityPolicy = () => activePolicy;
+
 const key = (chunkId, nodeId) => `${chunkId}:${nodeId}`;
 const round = v => Math.round(v);
 
@@ -130,19 +142,91 @@ export function analyseChunk(chunk, network, fields, reach, sides = {}) {
   return comps.map(({ nodes, ...c }) => ({ ...c, nodeCount: nodes.length }));
 }
 
+// ---------- GROWTH-01B: classification by land traversal across shared edges ----------
+const SIDE_STEP = [['minX', -1, 0], ['maxX', 1, 0], ['minZ', 0, -1], ['maxZ', 0, 1]];
+// Breadth-first search over terrain nodes of one or more regions. ok(regionData, i) decides traversable nodes; a node on a
+// region edge continues into the committed same-city region across it (the shared edge row is the same world line).
+function traverse(world, startChunk, startCells, data, ok) {
+  const visited = new Map(); const q = []; const unresolved = new Set(); const regions = new Set([startChunk.chunkId]);
+  const seen = (id, i) => { let v = visited.get(id); if (!v) { const g = data(id).fields.grid; v = new Uint8Array(g.columns * g.columns); visited.set(id, v); } if (v[i]) return true; v[i] = 1; return false; };
+  for (const i of startCells) if (ok(data(startChunk.chunkId), i) && !seen(startChunk.chunkId, i)) q.push([startChunk, i]);
+  for (let h = 0; h < q.length; h += 1) {
+    const [chunk, i] = q[h]; const d = data(chunk.chunkId);
+    if (d.goal.has(i)) return { reached: true, at: chunk.chunkId, regions: [...regions].sort(), nodesVisited: h + 1, unresolved: [...unresolved].sort() };
+    const { columns, segments } = d.fields.grid; const r = Math.floor(i / columns); const c = i % columns;
+    for (const m of [r > 0 ? i - columns : -1, r < segments ? i + columns : -1, c > 0 ? i - 1 : -1, c < segments ? i + 1 : -1]) if (m >= 0 && ok(d, m) && !seen(chunk.chunkId, m)) q.push([chunk, m]);
+    for (const [side, dx, dz] of SIDE_STEP) {
+      const onEdge = side === 'minX' ? c === 0 : side === 'maxX' ? c === segments : side === 'minZ' ? r === 0 : r === segments;
+      if (!onEdge) continue;
+      const nb = world.chunkAt(chunk.worldCoordinate.gx + dx, chunk.worldCoordinate.gy + dz);
+      if (!nb || nb.cityId !== startChunk.cityId) continue; // empty cell or another city: land may connect later; not counted
+      if (nb.chunkId !== startChunk.chunkId && !nb.outputs) continue;
+      const nd = data(nb.chunkId); if (!nd) { unresolved.add(nb.chunkId); continue; }
+      const m = side === 'minX' ? r * columns + segments : side === 'maxX' ? r * columns : side === 'minZ' ? segments * columns + c : c;
+      if (ok(nd, m) && !seen(nb.chunkId, m)) { regions.add(nb.chunkId); q.push([nb, m]); }
+    }
+  }
+  return { reached: false, regions: [...regions].sort(), nodesVisited: q.length, unresolved: [...unresolved].sort() };
+}
+
+// Components of one candidate with reach and a G01B class. layersOf(chunkId) -> { fields, network } of a committed region.
+export function analyseChunkTraversal(world, chunk, network, fields, reach, layersOf) {
+  const comps = chunkComponents(chunk.chunkId, chunk.outputs.roadGraph);
+  const nodeById = new Map(network.nodes.map(n => [n.id, n]));
+  const sourceOf = new Map(); for (const e of network.edges) if (e.kind !== 'canal') sourceOf.set(e.from, [...(sourceOf.get(e.from) ?? []), e.source]);
+  for (const c of comps) {
+    c.rootReachable = c.nodes.some(n => reach.has(key(chunk.chunkId, n)));
+    c.lengthM = round(c.lengthM);
+    c.sources = {}; for (const n of c.nodes) for (const s of sourceOf.get(n) ?? []) c.sources[s] = (c.sources[s] ?? 0) + 1;
+    c.boundaryPorts = c.nodes.filter(n => nodeById.get(n)?.onBoundary).length;
+  }
+  const rooted = comps.filter(c => c.rootReachable);
+  const cache = new Map();
+  const data = id => {
+    if (cache.has(id)) return cache.get(id);
+    const l = id === chunk.chunkId ? { fields, network } : layersOf?.(id) ?? null;
+    if (!l) { cache.set(id, null); return null; }
+    const sampler = createSampler(l.fields); const goal = new Set();
+    for (const n of l.network.nodes) if (reach.has(key(id, n.id))) goal.add(sampler.indexAt(n.x, n.z));
+    const d = { fields: l.fields, sampler, goal, maxSlopeDeg: l.network.params?.maxSlopeDeg ?? 90 }; cache.set(id, d); return d;
+  };
+  const passable = (d, i) => !d.fields.waterMask[i] && d.fields.slope[i] <= d.maxSlopeDeg;
+  const land = (d, i) => !d.fields.waterMask[i];
+  for (const c of comps) {
+    if (c.rootReachable) { c.class = INTEGRITY_CLASS.root; c.reason = null; continue; }
+    if (!rooted.length) { c.class = null; c.reason = 'no road of this chunk reaches the city root'; continue; }
+    const own = data(chunk.chunkId);
+    const start = c.nodes.map(n => nodeById.get(n)).filter(Boolean).map(p => own.sampler.indexAt(p.x, p.z));
+    const via = t => (t.regions.length > 1 ? ` (land followed through ${t.regions.join(', ')})` : ` (inside ${chunk.chunkId})`);
+    const pass = traverse(world, chunk, start, data, passable);
+    c.evidence = { passable: { reached: pass.reached, at: pass.at ?? null, regions: pass.regions, nodesVisited: pass.nodesVisited } };
+    if (pass.reached) { c.class = INTEGRITY_CLASS.orphan; c.reason = `passable land (no water, slope ≤ ${own.maxSlopeDeg}°) joins it to a root-reached road of ${pass.at}${via(pass)}; the generator left it unlinked`; continue; }
+    const dry = traverse(world, chunk, start, data, land);
+    c.evidence.land = { reached: dry.reached, at: dry.at ?? null, regions: dry.regions, nodesVisited: dry.nodesVisited };
+    if (dry.reached) { c.class = INTEGRITY_CLASS.slope; c.reason = `land joins it to a root-reached road of ${dry.at}${via(dry)}, but every such path crosses slopes above ${own.maxSlopeDeg}° (the DNA road limit)`; continue; }
+    const unresolved = [...new Set([...pass.unresolved, ...dry.unresolved])].sort();
+    if (unresolved.length) { c.class = 'unresolved'; c.reason = `its land continues into ${unresolved.join(', ')}, whose terrain was not supplied to the validator`; c.evidence.unresolved = unresolved; continue; }
+    c.class = INTEGRITY_CLASS.water; c.reason = `water separates its land from every root-reached road (land followed through ${dry.regions.join(', ')})`;
+  }
+  return comps.map(({ nodes, ...c }) => ({ ...c, nodeCount: nodes.length }));
+}
+
 // Gate for one uncommitted growth candidate (already generated). joins: its parent and neighbour joins.
 export function integrityOfCandidate(world, built, joins, rules = INTEGRITY_RULES) {
   const { chunk, layers } = built;
   const root = cityRoot(world, chunk.cityId, joins);
   const base = { rootComponentId: root.rootComponentId, rootStatus: root.status };
   if (root.status !== 'ok') return { ...base, components: [], result: 'rejected', reason: `network integrity: ${chunk.cityId} has no road network root (core ${world.cities.get(chunk.cityId).originChunkId} has no road edge)` };
-  const comps = analyseChunk(chunk, layers.city.network, (layers.worldTerrain ?? layers.terrain).fields, root.reach, rootedSides(world, chunk, root.reach));
+  const g01b = activePolicy?.version === 'G01B';
+  const comps = g01b ? analyseChunkTraversal(world, chunk, layers.city.network, (layers.worldTerrain ?? layers.terrain).fields, root.reach, activePolicy.layersOf)
+    : analyseChunk(chunk, layers.city.network, (layers.worldTerrain ?? layers.terrain).fields, root.reach, rootedSides(world, chunk, root.reach));
   const parentJoins = joins.filter(j => j.parent.chunkId === built.event.parentChunkId);
   const parentOnRoot = parentJoins.filter(j => root.reach.has(key(j.parent.chunkId, j.parent.nodeId))).length;
   const sum = list => list.reduce((s, c) => s + c.lengthM, 0);
   const of = cls => comps.filter(c => c.class === cls);
-  const summary = { ...base, components: comps, totalComponents: comps.length, rootConnected: of(INTEGRITY_CLASS.root).length, rootReachableLengthM: sum(of(INTEGRITY_CLASS.root)), disconnectedLengthM: sum(comps.filter(c => !c.rootReachable)), orphan: of(INTEGRITY_CLASS.orphan).length, orphanLengthM: sum(of(INTEGRITY_CLASS.orphan)), geographic: of(INTEGRITY_CLASS.water).length + of(INTEGRITY_CLASS.slope).length, geographicLengthM: sum([...of(INTEGRITY_CLASS.water), ...of(INTEGRITY_CLASS.slope)]), parentJoins: parentJoins.length, parentJoinsOnRoot: parentOnRoot };
+  const summary = { ...base, ...(g01b ? { policy: 'G01B', unresolved: of('unresolved').length } : {}), components: comps, totalComponents: comps.length, rootConnected: of(INTEGRITY_CLASS.root).length, rootReachableLengthM: sum(of(INTEGRITY_CLASS.root)), disconnectedLengthM: sum(comps.filter(c => !c.rootReachable)), orphan: of(INTEGRITY_CLASS.orphan).length, orphanLengthM: sum(of(INTEGRITY_CLASS.orphan)), geographic: of(INTEGRITY_CLASS.water).length + of(INTEGRITY_CLASS.slope).length, geographicLengthM: sum([...of(INTEGRITY_CLASS.water), ...of(INTEGRITY_CLASS.slope)]), parentJoins: parentJoins.length, parentJoinsOnRoot: parentOnRoot };
   if (!summary.rootConnected) return { ...summary, result: 'rejected', reason: `network integrity: no road of ${chunk.chunkId} reaches the city root (${parentJoins.length} parent join(s), ${parentOnRoot} on a root-reached road)` };
+  if (summary.unresolved) return { ...summary, result: 'rejected', reason: `network integrity: ${summary.unresolved} road component(s) could not be classified (${comps.filter(c => c.class === 'unresolved').map(c => c.reason).join('; ')})` };
   if (summary.orphan) return { ...summary, result: 'rejected', reason: `network integrity: ${summary.orphan} orphan road component(s), ${summary.orphanLengthM} m, on passable land not reachable from the city root` };
   if (summary.geographic && rules.geographicIsolation === 'reject') return { ...summary, result: 'rejected', reason: `network integrity: ${summary.geographic} geographically isolated component(s), ${summary.geographicLengthM} m` };
   return { ...summary, result: summary.geographic ? 'acceptedWithGeographicIsolation' : 'connected', pending: summary.geographic ? 'geographic isolation: separate-settlement growth is not implemented; these pieces are not counted as root-connected' : null };

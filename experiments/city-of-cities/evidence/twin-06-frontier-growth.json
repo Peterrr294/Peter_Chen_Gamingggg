@@ -1,0 +1,772 @@
+{
+  "task": "TWIN-06 frontier-based urban growth",
+  "testedAt": "2026-11-11T08:59:34.399Z",
+  "node": "v24.20.0",
+  "checks": [
+    {
+      "name": "default demo unchanged: TWIN-04 regenerates all 36 saved signatures; its Manhattan–Fez RoadGraph path is intact",
+      "pass": true,
+      "detail": "path 6495 m, 1 cross-city join(s)"
+    },
+    {
+      "name": "TWIN-05 zoning unchanged on the TWIN-04 world (same land-use counts as the TWIN-05 evidence)",
+      "pass": true,
+      "detail": "Manhattan {\"urban\":21600,\"low\":10234,\"productive\":2196,\"natural\":1787}"
+    },
+    {
+      "name": "TWIN-06 replay is deterministic: all regions regenerate to their saved signatures in growth order and in reverse order",
+      "pass": true,
+      "detail": "30 regions, step 28"
+    },
+    {
+      "name": "same seed and growth sequence: a rebuild of the TWIN-06 run is identical outside timing fields; committed regions never change when neighbours grow (each region is generated once from its saved context)",
+      "pass": true,
+      "detail": "0 differences "
+    },
+    {
+      "name": "roads of every new region start from its real frontier connections (entry nodes found) and part of the generated network is not built",
+      "pass": true,
+      "detail": "28 growth regions; edges kept 1494 of 2793; through-road edges kept 107"
+    },
+    {
+      "name": "the urban footprint no longer follows the chunk outline: less of the outer territory boundary has buildings within 40 m of the chunk edge",
+      "pass": true,
+      "detail": "edge coincidence 0.302 → 0.023 (with zoning 0.02)"
+    },
+    {
+      "name": "edge profile: road density and building coverage now rise from the outer edge inward (TWIN-04 is nearly flat)",
+      "pass": true,
+      "detail": "TWIN-04 0-64 m: 8.64 km/km², cover 0.221; 64-160 m: 9.71 km/km², cover 0.25; 160-320 m: 11.11 km/km², cover 0.26; 320-512 m: 11 km/km², cover 0.27 | TWIN-06 0-64 m: 0.54 km/km², cover 0.015; 64-160 m: 0.81 km/km², cover 0.026; 160-320 m: 2.02 km/km², cover 0.048; 320-512 m: 3.81 km/km², cover 0.09"
+    },
+    {
+      "name": "urban and natural land coexist inside new regions (growth regions with parcels on less than half of their buildable land)",
+      "pass": true,
+      "detail": "Manhattan parcel share of buildable land 0.606 → 0.264 (regions below 50 %: 0 → 15 of 16); Fez 0.15 → 0.135"
+    },
+    {
+      "name": "zoning on the frontier world (frontier profile): deterministic in both orders; buildings only on urban / low parcels, none on water",
+      "pass": true,
+      "detail": "Manhattan {\"urban\":11180,\"low\":846,\"productive\":233,\"natural\":367}; Fez {\"urban\":5184,\"low\":701,\"productive\":269,\"natural\":391}"
+    },
+    {
+      "name": "RoadGraph in the frontier world is measured (Manhattan root → Fez root)",
+      "pass": true,
+      "detail": "NO PATH: 0 cross-city joins in this run; first contact step 19"
+    },
+    {
+      "name": "browser: &frontierGrowth=1&showcase=twin-06 loads the TWIN-06 run with the worker loader and reproduces its saved signatures (network excluded: known axisDeg rounding)",
+      "pass": true,
+      "detail": "30 regions; ready 14675 ms (TWIN-04 24031 ms); longest frame gap 363 ms"
+    },
+    {
+      "name": "browser: Grow from the frontier contact stage adds the same region as the saved run; Reset reloads the stage",
+      "pass": true,
+      "detail": "step 20: c_-2_2 (saved c_-2_2); after Reset step 19"
+    },
+    {
+      "name": "no browser errors",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "rules": {
+    "reachM": {
+      "grid": 800,
+      "organic": 900
+    },
+    "variation": 0.45,
+    "noiseScaleM": 520,
+    "classCost": {
+      "primary": 0.6,
+      "bridge": 0.6,
+      "secondary": 1,
+      "lane": 1.2
+    }
+  },
+  "twin04Path": {
+    "reachable": true,
+    "crossings": 1,
+    "lengthM": 6495,
+    "from": "c_-4_0:109",
+    "to": "c_-1_-3:47",
+    "nodes": 80,
+    "chunks": [
+      "c_-4_0",
+      "c_-3_0",
+      "c_-3_1",
+      "c_-2_1",
+      "c_-2_0",
+      "c_-2_-1",
+      "c_-2_-2",
+      "c_-2_-3",
+      "c_-1_-3"
+    ],
+    "invalidJoins": [],
+    "joinsUsed": 237
+  },
+  "frontier": [
+    {
+      "chunkId": "c_-4_1",
+      "cityId": "manhattanGrid",
+      "entries": 4,
+      "frontierNodes": 3,
+      "edgesBefore": 144,
+      "removed": 29,
+      "keptThrough": 5,
+      "corridors": [],
+      "edgesAfter": 115,
+      "outwardPorts": {
+        "minX": 2,
+        "maxX": 8,
+        "minZ": 3,
+        "maxZ": 5
+      }
+    },
+    {
+      "chunkId": "c_-1_-4",
+      "cityId": "fezOrganicCore",
+      "entries": 1,
+      "frontierNodes": 1,
+      "edgesBefore": 23,
+      "removed": 2,
+      "keptThrough": 0,
+      "corridors": [],
+      "edgesAfter": 21,
+      "outwardPorts": {
+        "minX": 0,
+        "maxX": 1,
+        "minZ": 0,
+        "maxZ": 1
+      }
+    },
+    {
+      "chunkId": "c_-3_0",
+      "cityId": "manhattanGrid",
+      "entries": 12,
+      "frontierNodes": 12,
+      "edgesBefore": 148,
+      "removed": 36,
+      "keptThrough": 23,
+      "corridors": [],
+      "edgesAfter": 112,
+      "outwardPorts": {
+        "minX": 13,
+        "maxX": 0,
+        "minZ": 3,
+        "maxZ": 3
+      }
+    },
+    {
+      "chunkId": "c_0_-3",
+      "cityId": "fezOrganicCore",
+      "entries": 1,
+      "frontierNodes": 1,
+      "edgesBefore": 65,
+      "removed": 0,
+      "keptThrough": 0,
+      "corridors": [],
+      "edgesAfter": 65,
+      "outwardPorts": {
+        "minX": 1,
+        "maxX": 1,
+        "minZ": 1,
+        "maxZ": 1
+      }
+    },
+    {
+      "chunkId": "c_-3_1",
+      "cityId": "manhattanGrid",
+      "entries": 3,
+      "frontierNodes": 3,
+      "edgesBefore": 149,
+      "removed": 93,
+      "keptThrough": 5,
+      "corridors": [],
+      "edgesAfter": 56,
+      "outwardPorts": {
+        "minX": 6,
+        "maxX": 3,
+        "minZ": 5,
+        "maxZ": 0
+      }
+    },
+    {
+      "chunkId": "c_-4_2",
+      "cityId": "manhattanGrid",
+      "entries": 5,
+      "frontierNodes": 5,
+      "edgesBefore": 141,
+      "removed": 47,
+      "keptThrough": 9,
+      "corridors": [],
+      "edgesAfter": 94,
+      "outwardPorts": {
+        "minX": 6,
+        "maxX": 12,
+        "minZ": 6,
+        "maxZ": 2
+      }
+    },
+    {
+      "chunkId": "c_-5_1",
+      "cityId": "manhattanGrid",
+      "entries": 2,
+      "frontierNodes": 2,
+      "edgesBefore": 138,
+      "removed": 91,
+      "keptThrough": 3,
+      "corridors": [],
+      "edgesAfter": 47,
+      "outwardPorts": {
+        "minX": 0,
+        "maxX": 11,
+        "minZ": 0,
+        "maxZ": 1
+      }
+    },
+    {
+      "chunkId": "c_-2_-3",
+      "cityId": "fezOrganicCore",
+      "entries": 1,
+      "frontierNodes": 1,
+      "edgesBefore": 40,
+      "removed": 5,
+      "keptThrough": 0,
+      "corridors": [],
+      "edgesAfter": 35,
+      "outwardPorts": {
+        "minX": 0,
+        "maxX": 1,
+        "minZ": 0,
+        "maxZ": 1
+      }
+    },
+    {
+      "chunkId": "c_-2_1",
+      "cityId": "manhattanGrid",
+      "entries": 3,
+      "frontierNodes": 3,
+      "edgesBefore": 151,
+      "removed": 130,
+      "keptThrough": 5,
+      "corridors": [],
+      "edgesAfter": 21,
+      "outwardPorts": {
+        "minX": 6,
+        "maxX": 0,
+        "minZ": 2,
+        "maxZ": 0
+      }
+    },
+    {
+      "chunkId": "c_0_-4",
+      "cityId": "fezOrganicCore",
+      "entries": 1,
+      "frontierNodes": 1,
+      "edgesBefore": 60,
+      "removed": 3,
+      "keptThrough": 0,
+      "corridors": [],
+      "edgesAfter": 57,
+      "outwardPorts": {
+        "minX": 1,
+        "maxX": 1,
+        "minZ": 1,
+        "maxZ": 1
+      }
+    },
+    {
+      "chunkId": "c_-5_2",
+      "cityId": "manhattanGrid",
+      "entries": 1,
+      "frontierNodes": 1,
+      "edgesBefore": 107,
+      "removed": 102,
+      "keptThrough": 0,
+      "corridors": [],
+      "edgesAfter": 5,
+      "outwardPorts": {
+        "minX": 0,
+        "maxX": 2,
+        "minZ": 1,
+        "maxZ": 0
+      }
+    },
+    {
+      "chunkId": "c_-3_-1",
+      "cityId": "manhattanGrid",
+      "entries": 3,
+      "frontierNodes": 2,
+      "edgesBefore": 148,
+      "removed": 130,
+      "keptThrough": 3,
+      "corridors": [],
+      "edgesAfter": 18,
+      "outwardPorts": {
+        "minX": 0,
+        "maxX": 3,
+        "minZ": 0,
+        "maxZ": 3
+      }
+    },
+    {
+      "chunkId": "c_0_-2",
+      "cityId": "fezOrganicCore",
+      "entries": 1,
+      "frontierNodes": 1,
+      "edgesBefore": 50,
+      "removed": 3,
+      "keptThrough": 0,
+      "corridors": [],
+      "edgesAfter": 47,
+      "outwardPorts": {
+        "minX": 0,
+        "maxX": 0,
+        "minZ": 1,
+        "maxZ": 0
+      }
+    },
+    {
+      "chunkId": "c_0_-5",
+      "cityId": "fezOrganicCore",
+      "entries": 1,
+      "frontierNodes": 1,
+      "edgesBefore": 53,
+      "removed": 0,
+      "keptThrough": 0,
+      "corridors": [],
+      "edgesAfter": 53,
+      "outwardPorts": {
+        "minX": 1,
+        "maxX": 1,
+        "minZ": 0,
+        "maxZ": 1
+      }
+    },
+    {
+      "chunkId": "c_-2_0",
+      "cityId": "manhattanGrid",
+      "entries": 2,
+      "frontierNodes": 2,
+      "edgesBefore": 156,
+      "removed": 72,
+      "keptThrough": 3,
+      "corridors": [],
+      "edgesAfter": 84,
+      "outwardPorts": {
+        "minX": 11,
+        "maxX": 1,
+        "minZ": 0,
+        "maxZ": 2
+      }
+    },
+    {
+      "chunkId": "c_-3_2",
+      "cityId": "manhattanGrid",
+      "entries": 12,
+      "frontierNodes": 12,
+      "edgesBefore": 147,
+      "removed": 29,
+      "keptThrough": 23,
+      "corridors": [],
+      "edgesAfter": 118,
+      "outwardPorts": {
+        "minX": 12,
+        "maxX": 7,
+        "minZ": 5,
+        "maxZ": 4
+      }
+    },
+    {
+      "chunkId": "c_-3_3",
+      "cityId": "manhattanGrid",
+      "entries": 4,
+      "frontierNodes": 4,
+      "edgesBefore": 139,
+      "removed": 59,
+      "keptThrough": 7,
+      "corridors": [],
+      "edgesAfter": 80,
+      "outwardPorts": {
+        "minX": 12,
+        "maxX": 1,
+        "minZ": 6,
+        "maxZ": 0
+      }
+    },
+    {
+      "chunkId": "c_-2_-2",
+      "cityId": "fezOrganicCore",
+      "entries": 1,
+      "frontierNodes": 1,
+      "edgesBefore": 50,
+      "removed": 7,
+      "keptThrough": 0,
+      "corridors": [],
+      "edgesAfter": 43,
+      "outwardPorts": {
+        "minX": 0,
+        "maxX": 0,
+        "minZ": 1,
+        "maxZ": 1
+      }
+    },
+    {
+      "chunkId": "c_-2_-1",
+      "cityId": "manhattanGrid",
+      "entries": 4,
+      "frontierNodes": 3,
+      "edgesBefore": 121,
+      "removed": 97,
+      "keptThrough": 5,
+      "corridors": [],
+      "edgesAfter": 24,
+      "outwardPorts": {
+        "minX": 4,
+        "maxX": 0,
+        "minZ": 0,
+        "maxZ": 1
+      }
+    },
+    {
+      "chunkId": "c_-2_2",
+      "cityId": "manhattanGrid",
+      "entries": 7,
+      "frontierNodes": 7,
+      "edgesBefore": 148,
+      "removed": 70,
+      "keptThrough": 13,
+      "corridors": [],
+      "edgesAfter": 78,
+      "outwardPorts": {
+        "minX": 11,
+        "maxX": 0,
+        "minZ": 5,
+        "maxZ": 0
+      }
+    },
+    {
+      "chunkId": "c_-4_3",
+      "cityId": "manhattanGrid",
+      "entries": 2,
+      "frontierNodes": 2,
+      "edgesBefore": 149,
+      "removed": 59,
+      "keptThrough": 3,
+      "corridors": [],
+      "edgesAfter": 90,
+      "outwardPorts": {
+        "minX": 0,
+        "maxX": 12,
+        "minZ": 4,
+        "maxZ": 0
+      }
+    },
+    {
+      "chunkId": "c_1_-4",
+      "cityId": "fezOrganicCore",
+      "entries": 1,
+      "frontierNodes": 1,
+      "edgesBefore": 68,
+      "removed": 4,
+      "keptThrough": 0,
+      "corridors": [],
+      "edgesAfter": 64,
+      "outwardPorts": {
+        "minX": 1,
+        "maxX": 0,
+        "minZ": 0,
+        "maxZ": 1
+      }
+    },
+    {
+      "chunkId": "c_-1_-5",
+      "cityId": "fezOrganicCore",
+      "entries": 1,
+      "frontierNodes": 1,
+      "edgesBefore": 16,
+      "removed": 0,
+      "keptThrough": 0,
+      "corridors": [],
+      "edgesAfter": 16,
+      "outwardPorts": {
+        "minX": 0,
+        "maxX": 1,
+        "minZ": 0,
+        "maxZ": 0
+      }
+    },
+    {
+      "chunkId": "c_-2_3",
+      "cityId": "manhattanGrid",
+      "entries": 1,
+      "frontierNodes": 1,
+      "edgesBefore": 147,
+      "removed": 128,
+      "keptThrough": 0,
+      "corridors": [],
+      "edgesAfter": 19,
+      "outwardPorts": {
+        "minX": 2,
+        "maxX": 0,
+        "minZ": 2,
+        "maxZ": 0
+      }
+    },
+    {
+      "chunkId": "c_1_-5",
+      "cityId": "fezOrganicCore",
+      "entries": 1,
+      "frontierNodes": 1,
+      "edgesBefore": 54,
+      "removed": 6,
+      "keptThrough": 0,
+      "corridors": [],
+      "edgesAfter": 48,
+      "outwardPorts": {
+        "minX": 1,
+        "maxX": 0,
+        "minZ": 0,
+        "maxZ": 1
+      }
+    },
+    {
+      "chunkId": "c_-1_0",
+      "cityId": "manhattanGrid",
+      "entries": 1,
+      "frontierNodes": 1,
+      "edgesBefore": 141,
+      "removed": 97,
+      "keptThrough": 0,
+      "corridors": [],
+      "edgesAfter": 44,
+      "outwardPorts": {
+        "minX": 8,
+        "maxX": 0,
+        "minZ": 0,
+        "maxZ": 0
+      }
+    },
+    {
+      "chunkId": "c_1_-3",
+      "cityId": "fezOrganicCore",
+      "entries": 1,
+      "frontierNodes": 1,
+      "edgesBefore": 3,
+      "removed": 0,
+      "keptThrough": 0,
+      "corridors": [],
+      "edgesAfter": 3,
+      "outwardPorts": {
+        "minX": 1,
+        "maxX": 0,
+        "minZ": 0,
+        "maxZ": 0
+      }
+    },
+    {
+      "chunkId": "c_-1_-2",
+      "cityId": "fezOrganicCore",
+      "entries": 1,
+      "frontierNodes": 1,
+      "edgesBefore": 37,
+      "removed": 0,
+      "keptThrough": 0,
+      "corridors": [],
+      "edgesAfter": 37,
+      "outwardPorts": {
+        "minX": 0,
+        "maxX": 0,
+        "minZ": 1,
+        "maxZ": 0
+      }
+    }
+  ],
+  "footprint": {
+    "twin04": {
+      "edgeCoincidence": 0.302,
+      "outerSides": 48,
+      "edgeProfile": [
+        {
+          "band": "0-64 m",
+          "roadKmPerKm2": 8.64,
+          "buildingCoverage": 0.221
+        },
+        {
+          "band": "64-160 m",
+          "roadKmPerKm2": 9.71,
+          "buildingCoverage": 0.25
+        },
+        {
+          "band": "160-320 m",
+          "roadKmPerKm2": 11.11,
+          "buildingCoverage": 0.26
+        },
+        {
+          "band": "320-512 m",
+          "roadKmPerKm2": 11,
+          "buildingCoverage": 0.27
+        }
+      ],
+      "manhattan": {
+        "regions": 21,
+        "parcelOfBuildable": 0.606,
+        "below50": 0
+      },
+      "fez": {
+        "regions": 13,
+        "parcelOfBuildable": 0.15,
+        "below50": 13
+      }
+    },
+    "twin06": {
+      "edgeCoincidence": 0.023,
+      "outerSides": 34,
+      "edgeProfile": [
+        {
+          "band": "0-64 m",
+          "roadKmPerKm2": 0.54,
+          "buildingCoverage": 0.015
+        },
+        {
+          "band": "64-160 m",
+          "roadKmPerKm2": 0.81,
+          "buildingCoverage": 0.026
+        },
+        {
+          "band": "160-320 m",
+          "roadKmPerKm2": 2.02,
+          "buildingCoverage": 0.048
+        },
+        {
+          "band": "320-512 m",
+          "roadKmPerKm2": 3.81,
+          "buildingCoverage": 0.09
+        }
+      ],
+      "manhattan": {
+        "regions": 16,
+        "parcelOfBuildable": 0.264,
+        "below50": 15
+      },
+      "fez": {
+        "regions": 12,
+        "parcelOfBuildable": 0.135,
+        "below50": 12
+      }
+    },
+    "twin06Zoning": {
+      "edgeCoincidence": 0.02,
+      "edgeProfile": [
+        {
+          "band": "0-64 m",
+          "roadKmPerKm2": 0.54,
+          "buildingCoverage": 0.012
+        },
+        {
+          "band": "64-160 m",
+          "roadKmPerKm2": 0.81,
+          "buildingCoverage": 0.022
+        },
+        {
+          "band": "160-320 m",
+          "roadKmPerKm2": 2.02,
+          "buildingCoverage": 0.038
+        },
+        {
+          "band": "320-512 m",
+          "roadKmPerKm2": 3.81,
+          "buildingCoverage": 0.079
+        }
+      ]
+    }
+  },
+  "zoning": {
+    "profile": "frontier",
+    "counts": {
+      "fezOrganicCore": {
+        "urban": 5184,
+        "low": 701,
+        "productive": 269,
+        "natural": 391
+      },
+      "manhattanGrid": {
+        "urban": 11180,
+        "low": 846,
+        "productive": 233,
+        "natural": 367
+      }
+    }
+  },
+  "twin06Path": {
+    "reachable": false,
+    "crossings": 0,
+    "lengthM": null,
+    "chunks": [],
+    "invalidJoins": [],
+    "joinsUsed": 93
+  },
+  "showcaseRegion": {
+    "chunkId": "c_-2_1",
+    "gx": -2,
+    "gy": 1,
+    "parcelOfBuildable": [
+      0.637,
+      0.052
+    ]
+  },
+  "step20": {
+    "chunkId": "c_-2_2",
+    "signatures": {
+      "height": "66F19986",
+      "water": "D03A151F",
+      "network": "053B21A5",
+      "blocks": "34DE083A",
+      "parcels": "14002DB2",
+      "buildings": "2DFF117B",
+      "ramps": "1408A4D3"
+    }
+  },
+  "screenshots": {
+    "twin-06-overview-before.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/twin-06-overview-before.png",
+      "caption": "Seed 6202, Manhattan x Fez; BEFORE: TWIN-04 default (step 34), top view"
+    },
+    "twin-06-frontier-before.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/twin-06-frontier-before.png",
+      "caption": "Seed 6202, Manhattan x Fez; BEFORE: TWIN-04 default, Manhattan around c_-2_1"
+    },
+    "twin-06-overview-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/twin-06-overview-after.png",
+      "caption": "Seed 6202, Manhattan x Fez; AFTER: TWIN-06 frontier growth (step 28), top view"
+    },
+    "twin-06-frontier-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/twin-06-frontier-after.png",
+      "caption": "Seed 6202, Manhattan x Fez; AFTER: TWIN-06, same camera around c_-2_1"
+    },
+    "twin-06-frontier-zoning-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/twin-06-frontier-zoning-after.png",
+      "caption": "Seed 6202, Manhattan x Fez; AFTER: TWIN-06 with zoning (frontier profile), same camera around c_-2_1"
+    },
+    "twin-06-zoning-debug.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/twin-06-zoning-debug.png",
+      "caption": "Seed 6202, Manhattan x Fez; TWIN-06 with zoning: land-use debug, top view"
+    }
+  },
+  "browser": {
+    "twin04": {
+      "regions": 36,
+      "firstRegionMs": 1791,
+      "observationMs": 4245,
+      "worldReadyMs": 24031,
+      "longestFrameGapMs": 408
+    },
+    "twin06": {
+      "regions": 30,
+      "firstRegionMs": 1148,
+      "observationMs": 3157,
+      "worldReadyMs": 14675,
+      "longestFrameGapMs": 363
+    }
+  }
+}

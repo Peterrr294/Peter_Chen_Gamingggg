@@ -1,0 +1,3695 @@
+{
+ "task": "GROWTH-01D seam evidence",
+ "policy": {
+  "network": "g01b",
+  "geometry": "g01d"
+ },
+ "worlds": [
+  {
+   "seed": 6202,
+   "drags": [
+    "east",
+    "south",
+    "north"
+   ],
+   "origin": "c_-4_0",
+   "regions": [
+    "c_-2_0",
+    "c_-3_0",
+    "c_-4_-1",
+    "c_-4_-2",
+    "c_-4_0",
+    "c_-4_1",
+    "c_-4_2"
+   ],
+   "dna": [
+    "manhattanGrid"
+   ],
+   "localDNA": [
+    [
+     "c_-4_0",
+     "origin"
+    ],
+    [
+     "c_-3_0",
+     {
+      "manhattan": 1
+     }
+    ],
+    [
+     "c_-2_0",
+     {
+      "manhattan": 1
+     }
+    ],
+    [
+     "c_-4_1",
+     {
+      "manhattan": 1
+     }
+    ],
+    [
+     "c_-4_2",
+     {
+      "manhattan": 1
+     }
+    ],
+    [
+     "c_-4_-1",
+     {
+      "manhattan": 1
+     }
+    ],
+    [
+     "c_-4_-2",
+     {
+      "manhattan": 1
+     }
+    ]
+   ],
+   "stateHash": "7d60df5b",
+   "events": [
+    {
+     "drag": "east",
+     "ms": 24269,
+     "grown": [
+      "c_-3_0",
+      "c_-2_0"
+     ],
+     "seams": [
+      {
+       "edge": "c_-3_0|c_-2_0",
+       "status": "healed",
+       "reason": null,
+       "ms": 9065,
+       "metrics": {
+        "blocks": 12,
+        "reserveStripsBefore": 23,
+        "reserveAreaBeforeM2": 3830,
+        "parcelsBefore": 305,
+        "shallowSeamParcelsBefore": 0,
+        "parcelsAfter": 317,
+        "buildableAreaBeforeM2": 119378.3,
+        "buildableAreaAfterM2": 124109.1,
+        "buildingsBefore": 274,
+        "buildingsAfter": 288,
+        "floorAreaBeforeM2": 873396,
+        "floorAreaAfterM2": 954839,
+        "reserveAfter": [],
+        "invalidParcels": 0,
+        "parcelsWithoutStreetAccess": 0,
+        "blockAreas": [
+         12222.4,
+         12229.5,
+         12196.3,
+         12227.1,
+         12233.3,
+         12207.7,
+         12202.6,
+         12236,
+         12222.2,
+         12189.7,
+         12231.9,
+         12226.3
+        ],
+        "areaDiffPctMax": 0.25
+       },
+       "refusedBlocks": [
+        {
+         "reason": "the block also reaches another region edge (corner block): it cannot be completed from these two regions",
+         "area": 2025.5,
+         "at": {
+          "x": -2661.8,
+          "z": -503.9
+         }
+        },
+        {
+         "reason": "the block also reaches another region edge (corner block): it cannot be completed from these two regions",
+         "area": 7372.2,
+         "at": {
+          "x": -2620.8,
+          "z": 482.9
+         }
+        }
+       ],
+       "boundaries": [
+        {
+         "region": "c_-3_0",
+         "reason": "corner block (another region edge)",
+         "area": 2016.6,
+         "at": {
+          "x": -2679.1,
+          "z": -504.1
+         }
+        },
+        {
+         "region": "c_-3_0",
+         "reason": "corner block (another region edge)",
+         "area": 6441.3,
+         "at": {
+          "x": -2641.7,
+          "z": 485.1
+         }
+        },
+        {
+         "region": "c_-2_0",
+         "reason": "corner block (another region edge)",
+         "area": 932.7,
+         "at": {
+          "x": -2545.9,
+          "z": 483.7
+         }
+        }
+       ],
+       "mappingSample": [
+        {
+         "from": "c_-3_0/B0ab8fpe0mauj9f-P14zu57516u229y",
+         "to": [
+          "B0pve5uv0fje84u-P09ev1270b7gvmw",
+          "B0pve5uv0fje84u-P1nifzba1yf1bwd"
+         ]
+        },
+        {
+         "from": "c_-3_0/B0ab8fpe0mauj9f-P191yu8c1ulhipv",
+         "to": [
+          "B0pve5uv0fje84u-P1nifzba1yf1bwd",
+          "B0pve5uv0fje84u-P1prfavj12w3qu8"
+         ]
+        },
+        {
+         "from": "c_-3_0/B0ab8fpe0mauj9f-P16wdlj11aqy83y",
+         "to": [
+          "B0pve5uv0fje84u-P16wdlj11aqy83y"
+         ]
+        }
+       ]
+      },
+      {
+       "edge": "c_-4_0|c_-3_0",
+       "status": "healed",
+       "reason": null,
+       "ms": 5344,
+       "metrics": {
+        "blocks": 11,
+        "reserveStripsBefore": 0,
+        "reserveAreaBeforeM2": 0,
+        "parcelsBefore": 303,
+        "shallowSeamParcelsBefore": 0,
+        "parcelsAfter": 281,
+        "buildableAreaBeforeM2": 113804.9,
+        "buildableAreaAfterM2": 113716.3,
+        "buildingsBefore": 273,
+        "buildingsAfter": 258,
+        "floorAreaBeforeM2": 1135043,
+        "floorAreaAfterM2": 1058257,
+        "reserveAfter": [
+         {
+          "area": 0,
+          "reason": "disconnected part of a lot (separated by unbuildable land)"
+         },
+         {
+          "area": 0,
+          "reason": "disconnected part of a lot (separated by unbuildable land)"
+         },
+         {
+          "area": 106,
+          "reason": "disconnected part of a lot (separated by unbuildable land)"
+         }
+        ],
+        "invalidParcels": 0,
+        "parcelsWithoutStreetAccess": 0,
+        "blockAreas": [
+         12234.2,
+         12238.1,
+         12215.4,
+         12214,
+         12237.7,
+         12224.1,
+         12186.3,
+         12234.6,
+         12230.2,
+         12191.3,
+         12226.5
+        ],
+        "areaDiffPctMax": 0.15
+       },
+       "refusedBlocks": [
+        {
+         "reason": "the block also reaches another region edge (corner block): it cannot be completed from these two regions",
+         "area": 18592.9,
+         "at": {
+          "x": -3627.7,
+          "z": -471.4
+         }
+        },
+        {
+         "reason": "the block also reaches another region edge (corner block): it cannot be completed from these two regions",
+         "area": 3600.4,
+         "at": {
+          "x": -3605.2,
+          "z": 498.3
+         }
+        }
+       ],
+       "boundaries": [
+        {
+         "region": "c_-4_0",
+         "reason": "no window block at the fragment (water or unbuildable land in the window)",
+         "area": 16129.3,
+         "at": {
+          "x": -3668,
+          "z": -469.2
+         }
+        },
+        {
+         "region": "c_-4_0",
+         "reason": "corner block (another region edge)",
+         "area": 2618.1,
+         "at": {
+          "x": -3646.4,
+          "z": 500.2
+         }
+        },
+        {
+         "region": "c_-3_0",
+         "reason": "corner block (another region edge)",
+         "area": 759.3,
+         "at": {
+          "x": -3571.6,
+          "z": -496.7
+         }
+        },
+        {
+         "region": "c_-3_0",
+         "reason": "corner block (another region edge)",
+         "area": 1780.3,
+         "at": {
+          "x": -3567.1,
+          "z": -446.8
+         }
+        },
+        {
+         "region": "c_-3_0",
+         "reason": "corner block (another region edge)",
+         "area": 982.3,
+         "at": {
+          "x": -3560.5,
+          "z": 497.9
+         }
+        }
+       ],
+       "mappingSample": [
+        {
+         "from": "c_-4_0/B02aeral1neduga-P17e1ul20sgjkev",
+         "to": [
+          "B1e0tn4010hz0ij-P0v87s860082h0j",
+          "B1e0tn4010hz0ij-P0cv2ib30fq56ws"
+         ]
+        },
+        {
+         "from": "c_-4_0/B02aeral1neduga-P0t0eocg1381x7h",
+         "to": [
+          "B1e0tn4010hz0ij-P0t0eocg1381x7h"
+         ]
+        },
+        {
+         "from": "c_-4_0/B02aeral1neduga-P0f47rp80zk6jsd",
+         "to": [
+          "B1e0tn4010hz0ij-P0f47rp80zk6jsd"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "drag": "south",
+     "ms": 19425,
+     "grown": [
+      "c_-4_1",
+      "c_-4_2"
+     ],
+     "seams": [
+      {
+       "edge": "c_-4_0|c_-4_1",
+       "status": "healed",
+       "reason": null,
+       "ms": 5346,
+       "metrics": {
+        "blocks": 3,
+        "reserveStripsBefore": 0,
+        "reserveAreaBeforeM2": 0,
+        "parcelsBefore": 73,
+        "shallowSeamParcelsBefore": 23,
+        "parcelsAfter": 87,
+        "buildableAreaBeforeM2": 21583.1,
+        "buildableAreaAfterM2": 34543.3,
+        "buildingsBefore": 68,
+        "buildingsAfter": 82,
+        "floorAreaBeforeM2": 200575,
+        "floorAreaAfterM2": 291046,
+        "reserveAfter": [],
+        "invalidParcels": 0,
+        "parcelsWithoutStreetAccess": 0,
+        "blockAreas": [
+         12205.6,
+         12173.6,
+         23103
+        ],
+        "areaDiffPctMax": 0.81
+       },
+       "refusedBlocks": [
+        {
+         "reason": "the block also reaches another region edge (corner block): it cannot be completed from these two regions",
+         "area": 9075.5,
+         "at": {
+          "x": -3657.8,
+          "z": 526.5
+         }
+        }
+       ],
+       "boundaries": [
+        {
+         "region": "c_-4_0",
+         "reason": "corner block (another region edge)",
+         "area": 2618.1,
+         "at": {
+          "x": -3646.4,
+          "z": 500.2
+         }
+        },
+        {
+         "region": "c_-4_1",
+         "reason": "corner block (another region edge)",
+         "area": 6464.9,
+         "at": {
+          "x": -3663.8,
+          "z": 541.2
+         }
+        }
+       ],
+       "mappingSample": [
+        {
+         "from": "c_-4_0/B0gak15v0r6igti-P1qgfuss05t2q01",
+         "to": [
+          "B1804lc60cmjj37-P1dztkkd0fcbt88"
+         ]
+        },
+        {
+         "from": "c_-4_0/B0gak15v0r6igti-P0rbavuh0b3d75o",
+         "to": [
+          "B1804lc60cmjj37-P1hzc2h01jkna8h"
+         ]
+        },
+        {
+         "from": "c_-4_0/B0gak15v0r6igti-P1cm5ydg0tpimd5",
+         "to": [
+          "B1804lc60cmjj37-P1gox6vx1h3iej8"
+         ]
+        }
+       ]
+      },
+      {
+       "edge": "c_-4_1|c_-4_2",
+       "status": "healed",
+       "reason": null,
+       "ms": 5531,
+       "metrics": {
+        "blocks": 1,
+        "reserveStripsBefore": 0,
+        "reserveAreaBeforeM2": 0,
+        "parcelsBefore": 19,
+        "shallowSeamParcelsBefore": 0,
+        "parcelsAfter": 28,
+        "buildableAreaBeforeM2": 7081.4,
+        "buildableAreaAfterM2": 10305.3,
+        "buildingsBefore": 16,
+        "buildingsAfter": 25,
+        "floorAreaBeforeM2": 48991,
+        "floorAreaAfterM2": 79008,
+        "reserveAfter": [],
+        "invalidParcels": 0,
+        "parcelsWithoutStreetAccess": 0,
+        "blockAreas": [
+         12219.6
+        ],
+        "areaDiffPctMax": 0.51
+       },
+       "refusedBlocks": [
+        {
+         "reason": "the block also reaches another region edge (corner block): it cannot be completed from these two regions",
+         "area": 6162.1,
+         "at": {
+          "x": -4541.2,
+          "z": 1496.8
+         }
+        },
+        {
+         "reason": "the block also reaches another region edge (corner block): it cannot be completed from these two regions",
+         "area": 7598.2,
+         "at": {
+          "x": -3652.3,
+          "z": 1561.9
+         }
+        },
+        {
+         "reason": "no fragment on c_-4_1 inside the window block",
+         "area": 12230.9,
+         "at": {
+          "x": -3800.5,
+          "z": 1566.1
+         }
+        }
+       ],
+       "boundaries": [
+        {
+         "region": "c_-4_1",
+         "reason": "the window block stays on one side: a road corridor, water or unbuildable land lies on the shared edge",
+         "area": 12899.5,
+         "at": {
+          "x": -4198.3,
+          "z": 1484.8
+         }
+        },
+        {
+         "region": "c_-4_1",
+         "reason": "corner block (another region edge)",
+         "area": 5820.9,
+         "at": {
+          "x": -4555.1,
+          "z": 1497.3
+         }
+        },
+        {
+         "region": "c_-4_1",
+         "reason": "corner block (another region edge)",
+         "area": 398.1,
+         "at": {
+          "x": -3645.7,
+          "z": 1533.8
+         }
+        },
+        {
+         "region": "c_-4_2",
+         "reason": "corner block (another region edge)",
+         "area": 344.4,
+         "at": {
+          "x": -4547.4,
+          "z": 1538
+         }
+        },
+        {
+         "region": "c_-4_2",
+         "reason": "the window block stays on one side: a road corridor, water or unbuildable land lies on the shared edge",
+         "area": 12925.8,
+         "at": {
+          "x": -4053.7,
+          "z": 1554.7
+         }
+        },
+        {
+         "region": "c_-4_2",
+         "reason": "refused (see blocks)",
+         "area": 12228.8,
+         "at": {
+          "x": -3805.5,
+          "z": 1581
+         }
+        },
+        {
+         "region": "c_-4_2",
+         "reason": "corner block (another region edge)",
+         "area": 7202.9,
+         "at": {
+          "x": -3650.7,
+          "z": 1574.8
+         }
+        }
+       ],
+       "mappingSample": [
+        {
+         "from": "c_-4_1/B1w6dbpj1qov0ps-P1f45wc118f5lig",
+         "to": [
+          "B0pi13v512dih5u-P1tv8v0p0hz9ers"
+         ]
+        },
+        {
+         "from": "c_-4_1/B1w6dbpj1qov0ps-P0fzymyi082eetj",
+         "to": [
+          "B0pi13v512dih5u-P1tv8v0p0hz9ers",
+          "B0pi13v512dih5u-P1otb90m09kpj9z"
+         ]
+        },
+        {
+         "from": "c_-4_1/B1w6dbpj1qov0ps-P00ux9mc0w96atb",
+         "to": [
+          "B0pi13v512dih5u-P1pt31xr03x900e",
+          "B0pi13v512dih5u-P0e6ixip1gmnjci",
+          "B0pi13v512dih5u-P1otb90m09kpj9z",
+          "B0pi13v512dih5u-P1n78q2r1mhasyi"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "drag": "north",
+     "ms": 18109,
+     "grown": [
+      "c_-4_-1",
+      "c_-4_-2"
+     ],
+     "seams": [
+      {
+       "edge": "c_-4_-1|c_-4_0",
+       "status": "healed",
+       "reason": null,
+       "ms": 4879,
+       "metrics": {
+        "blocks": 2,
+        "reserveStripsBefore": 0,
+        "reserveAreaBeforeM2": 0,
+        "parcelsBefore": 107,
+        "shallowSeamParcelsBefore": 0,
+        "parcelsAfter": 103,
+        "buildableAreaBeforeM2": 38590.2,
+        "buildableAreaAfterM2": 39026.4,
+        "buildingsBefore": 98,
+        "buildingsAfter": 93,
+        "floorAreaBeforeM2": 413865,
+        "floorAreaAfterM2": 371924,
+        "reserveAfter": [
+         {
+          "area": 87.5,
+          "reason": "disconnected part of a lot (separated by unbuildable land)"
+         },
+         {
+          "area": 507,
+          "reason": "buildable land starts 4.0 m behind the road edge (no real frontage)"
+         },
+         {
+          "area": 47,
+          "reason": "area 42 m² < 90 m²"
+         },
+         {
+          "area": 3,
+          "reason": "area 1 m² < 90 m²"
+         },
+         {
+          "area": 165,
+          "reason": "buildable land starts 13.4 m behind the road edge (no real frontage)"
+         },
+         {
+          "area": 237,
+          "reason": "frontage contact 3.0 m < 6 m"
+         }
+        ],
+        "invalidParcels": 0,
+        "parcelsWithoutStreetAccess": 0,
+        "blockAreas": [
+         12197.1,
+         36913.3
+        ],
+        "areaDiffPctMax": 0.33
+       },
+       "refusedBlocks": [
+        {
+         "reason": "the block also reaches another region edge (corner block): it cannot be completed from these two regions",
+         "area": 455059.1,
+         "at": {
+          "x": -4255.6,
+          "z": -422.6
+         }
+        },
+        {
+         "reason": "the block also reaches another region edge (corner block): it cannot be completed from these two regions",
+         "area": 71770.4,
+         "at": {
+          "x": -3654.6,
+          "z": -701
+         }
+        }
+       ],
+       "boundaries": [
+        {
+         "region": "c_-4_-1",
+         "reason": "corner block (another region edge)",
+         "area": 99476.9,
+         "at": {
+          "x": -4425.9,
+          "z": -772
+         }
+        },
+        {
+         "region": "c_-4_-1",
+         "reason": "corner block (another region edge)",
+         "area": 55646.1,
+         "at": {
+          "x": -3653.3,
+          "z": -723
+         }
+        },
+        {
+         "region": "c_-4_-1",
+         "reason": "corner block (another region edge)",
+         "area": 62775.5,
+         "at": {
+          "x": -4297.4,
+          "z": -706.6
+         }
+        },
+        {
+         "region": "c_-4_0",
+         "reason": "corner block (another region edge)",
+         "area": 299252.9,
+         "at": {
+          "x": -4204.9,
+          "z": -232.8
+         }
+        },
+        {
+         "region": "c_-4_0",
+         "reason": "no window block at the fragment (water or unbuildable land in the window)",
+         "area": 16129.3,
+         "at": {
+          "x": -3668,
+          "z": -469.2
+         }
+        }
+       ],
+       "mappingSample": [
+        {
+         "from": "c_-4_-1/B10bhn7k1gvrrll-P151nuv31f3zlmo",
+         "to": [
+          "B0vr22uw06h4zwn-P1vrao9d163b9qi"
+         ]
+        },
+        {
+         "from": "c_-4_-1/B10bhn7k1gvrrll-P1udk1zc1g8gxf9",
+         "to": [
+          "B0vr22uw06h4zwn-P1yjvilv0oh3qps"
+         ]
+        },
+        {
+         "from": "c_-4_-1/B10bhn7k1gvrrll-P1ph3p3k18fwqrt",
+         "to": [
+          "B0vr22uw06h4zwn-P1ph3p3k18fwqrt"
+         ]
+        }
+       ]
+      },
+      {
+       "edge": "c_-4_-2|c_-4_-1",
+       "status": "healed",
+       "reason": null,
+       "ms": 5152,
+       "metrics": {
+        "blocks": 5,
+        "reserveStripsBefore": 0,
+        "reserveAreaBeforeM2": 0,
+        "parcelsBefore": 110,
+        "shallowSeamParcelsBefore": 0,
+        "parcelsAfter": 102,
+        "buildableAreaBeforeM2": 37889.3,
+        "buildableAreaAfterM2": 39684.7,
+        "buildingsBefore": 101,
+        "buildingsAfter": 95,
+        "floorAreaBeforeM2": 292773,
+        "floorAreaAfterM2": 276365,
+        "reserveAfter": [
+         {
+          "area": 0,
+          "reason": "disconnected part of a lot (separated by unbuildable land)"
+         },
+         {
+          "area": 0,
+          "reason": "disconnected part of a lot (separated by unbuildable land)"
+         },
+         {
+          "area": 0,
+          "reason": "disconnected part of a lot (separated by unbuildable land)"
+         }
+        ],
+        "invalidParcels": 0,
+        "parcelsWithoutStreetAccess": 0,
+        "blockAreas": [
+         7207.9,
+         3335.4,
+         12235.9,
+         12194.8,
+         12225.6
+        ],
+        "areaDiffPctMax": 0.17
+       },
+       "refusedBlocks": [
+        {
+         "reason": "the block also reaches another region edge (corner block): it cannot be completed from these two regions",
+         "area": 24031.4,
+         "at": {
+          "x": -3654,
+          "z": -1521.8
+         }
+        },
+        {
+         "reason": "the block also reaches another region edge (corner block): it cannot be completed from these two regions",
+         "area": 1837.8,
+         "at": {
+          "x": -4590.9,
+          "z": -1534.5
+         }
+        }
+       ],
+       "boundaries": [
+        {
+         "region": "c_-4_-2",
+         "reason": "corner block (another region edge)",
+         "area": 9140.9,
+         "at": {
+          "x": -3687.9,
+          "z": -1572.2
+         }
+        },
+        {
+         "region": "c_-4_-2",
+         "reason": "corner block (another region edge)",
+         "area": 858.9,
+         "at": {
+          "x": -4594.4,
+          "z": -1557.4
+         }
+        },
+        {
+         "region": "c_-4_-1",
+         "reason": "corner block (another region edge)",
+         "area": 977.5,
+         "at": {
+          "x": -4591.7,
+          "z": -1514.7
+         }
+        },
+        {
+         "region": "c_-4_-1",
+         "reason": "no window block at the fragment (water or unbuildable land in the window)",
+         "area": 14891.4,
+         "at": {
+          "x": -3650.7,
+          "z": -1508
+         }
+        }
+       ],
+       "mappingSample": [
+        {
+         "from": "c_-4_-2/B04diosr15nda66-P1ec5zst1jkvr7c",
+         "to": [
+          "B1qvq9h806m7w1p-P1ec5zst1jkvr7c"
+         ]
+        },
+        {
+         "from": "c_-4_-2/B04diosr15nda66-P1yfnw5f1pjhmtu",
+         "to": [
+          "B1qvq9h806m7w1p-P1e0zq3m028ya2b"
+         ]
+        },
+        {
+         "from": "c_-4_-2/B04diosr15nda66-P0kwanrn1n9eh8y",
+         "to": [
+          "B1qvq9h806m7w1p-P0n6sc2r1kxfkb2",
+          "B1qvq9h806m7w1p-P17td969031z60w"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "seamId": "seam:c_-3_0|c_-2_0",
+     "parcels": 317,
+     "buildings": 288,
+     "parcelsOutsideApproved": 0,
+     "buildingsOutsideApproved": 0,
+     "buildingsOutsideParcel": 0,
+     "buildingsBelowShoreline": 0,
+     "parcelsOnWater": 0,
+     "parcelsWithoutFrontage": 0,
+     "frontageRefsMissing": 0,
+     "frontageAxisVsRoadMaxDeg": 0,
+     "roadPointsInsideCompletedBlocks": 0,
+     "buildingOverlaps": 0,
+     "removedOutsideFragments": 0,
+     "ok": true
+    },
+    {
+     "seamId": "seam:c_-4_0|c_-3_0",
+     "parcels": 281,
+     "buildings": 258,
+     "parcelsOutsideApproved": 0,
+     "buildingsOutsideApproved": 0,
+     "buildingsOutsideParcel": 0,
+     "buildingsBelowShoreline": 0,
+     "parcelsOnWater": 0,
+     "parcelsWithoutFrontage": 0,
+     "frontageRefsMissing": 0,
+     "frontageAxisVsRoadMaxDeg": 0,
+     "roadPointsInsideCompletedBlocks": 0,
+     "buildingOverlaps": 0,
+     "removedOutsideFragments": 0,
+     "ok": true
+    },
+    {
+     "seamId": "seam:c_-4_0|c_-4_1",
+     "parcels": 87,
+     "buildings": 82,
+     "parcelsOutsideApproved": 0,
+     "buildingsOutsideApproved": 0,
+     "buildingsOutsideParcel": 0,
+     "buildingsBelowShoreline": 0,
+     "parcelsOnWater": 0,
+     "parcelsWithoutFrontage": 0,
+     "frontageRefsMissing": 0,
+     "frontageAxisVsRoadMaxDeg": 0,
+     "roadPointsInsideCompletedBlocks": 0,
+     "buildingOverlaps": 0,
+     "removedOutsideFragments": 0,
+     "ok": true
+    },
+    {
+     "seamId": "seam:c_-4_1|c_-4_2",
+     "parcels": 28,
+     "buildings": 25,
+     "parcelsOutsideApproved": 0,
+     "buildingsOutsideApproved": 0,
+     "buildingsOutsideParcel": 0,
+     "buildingsBelowShoreline": 0,
+     "parcelsOnWater": 0,
+     "parcelsWithoutFrontage": 0,
+     "frontageRefsMissing": 0,
+     "frontageAxisVsRoadMaxDeg": 0,
+     "roadPointsInsideCompletedBlocks": 0,
+     "buildingOverlaps": 0,
+     "removedOutsideFragments": 0,
+     "ok": true
+    },
+    {
+     "seamId": "seam:c_-4_-1|c_-4_0",
+     "parcels": 103,
+     "buildings": 93,
+     "parcelsOutsideApproved": 0,
+     "buildingsOutsideApproved": 0,
+     "buildingsOutsideParcel": 0,
+     "buildingsBelowShoreline": 0,
+     "parcelsOnWater": 0,
+     "parcelsWithoutFrontage": 0,
+     "frontageRefsMissing": 0,
+     "frontageAxisVsRoadMaxDeg": 0,
+     "roadPointsInsideCompletedBlocks": 0,
+     "buildingOverlaps": 0,
+     "removedOutsideFragments": 0,
+     "ok": true
+    },
+    {
+     "seamId": "seam:c_-4_-2|c_-4_-1",
+     "parcels": 102,
+     "buildings": 95,
+     "parcelsOutsideApproved": 0,
+     "buildingsOutsideApproved": 0,
+     "buildingsOutsideParcel": 0,
+     "buildingsBelowShoreline": 0,
+     "parcelsOnWater": 0,
+     "parcelsWithoutFrontage": 0,
+     "frontageRefsMissing": 0,
+     "frontageAxisVsRoadMaxDeg": 0,
+     "roadPointsInsideCompletedBlocks": 0,
+     "buildingOverlaps": 0,
+     "removedOutsideFragments": 0,
+     "ok": true
+    }
+   ],
+   "leftovers": [
+    {
+     "region": "c_-4_0",
+     "origin": true,
+     "parcel": "B05hskj11jpm13c-P0p7p4aj19ryus2",
+     "depthM": 15.5,
+     "widthM": 7.1,
+     "areaM2": 202.9,
+     "frontageM": 15,
+     "type": "road",
+     "edges": [
+      "minZ:c_-4_-1"
+     ],
+     "regionEdgeRearM": null,
+     "at": {
+      "x": -4338,
+      "z": -512
+     }
+    },
+    {
+     "region": "c_-4_0",
+     "origin": true,
+     "parcel": "B1uf4zed191sk7c-P1jkxnmu0h9eckb",
+     "depthM": 20.9,
+     "widthM": 4.7,
+     "areaM2": 146.2,
+     "frontageM": 14,
+     "type": "road",
+     "edges": [
+      "minX:empty"
+     ],
+     "regionEdgeRearM": null,
+     "at": {
+      "x": -4595.3,
+      "z": 113
+     }
+    },
+    {
+     "region": "c_-3_0",
+     "origin": false,
+     "parcel": "B0cok67c0ulh2l9-P0luqu700gpl5t5",
+     "depthM": 23.3,
+     "widthM": 5.1,
+     "areaM2": 166.9,
+     "frontageM": 16,
+     "type": "road",
+     "edges": [
+      "minZ:empty"
+     ],
+     "regionEdgeRearM": null,
+     "at": {
+      "x": -3226.1,
+      "z": -512
+     }
+    },
+    {
+     "region": "c_-4_-1",
+     "origin": false,
+     "parcel": "B1k65qmu1m1jbp7-P1j570vr1pt95po",
+     "depthM": 23.6,
+     "widthM": 5,
+     "areaM2": 143.6,
+     "frontageM": 8,
+     "type": "road",
+     "edges": [
+      "maxZ:c_-4_0"
+     ],
+     "regionEdgeRearM": 6.8,
+     "at": {
+      "x": -4240.3,
+      "z": -534
+     }
+    }
+   ]
+  },
+  {
+   "seed": 6202,
+   "drags": [
+    "diagonal"
+   ],
+   "origin": "c_-4_0",
+   "regions": [
+    "c_-3_0",
+    "c_-3_1",
+    "c_-4_0",
+    "c_-4_1"
+   ],
+   "dna": [
+    "manhattanGrid"
+   ],
+   "localDNA": [
+    [
+     "c_-4_0",
+     "origin"
+    ],
+    [
+     "c_-4_1",
+     {
+      "manhattan": 1
+     }
+    ],
+    [
+     "c_-3_0",
+     {
+      "manhattan": 1
+     }
+    ],
+    [
+     "c_-3_1",
+     {
+      "manhattan": 1
+     }
+    ]
+   ],
+   "stateHash": "d0bbc2e6",
+   "events": [
+    {
+     "drag": "diagonal",
+     "ms": 28591,
+     "grown": [
+      "c_-4_1",
+      "c_-3_0",
+      "c_-3_1"
+     ],
+     "seams": [
+      {
+       "edge": "c_-3_0|c_-3_1",
+       "status": "healed",
+       "reason": null,
+       "ms": 7195,
+       "metrics": {
+        "blocks": 4,
+        "reserveStripsBefore": 0,
+        "reserveAreaBeforeM2": 0,
+        "parcelsBefore": 114,
+        "shallowSeamParcelsBefore": 0,
+        "parcelsAfter": 106,
+        "buildableAreaBeforeM2": 40333.2,
+        "buildableAreaAfterM2": 41491.4,
+        "buildingsBefore": 102,
+        "buildingsAfter": 100,
+        "floorAreaBeforeM2": 309755,
+        "floorAreaAfterM2": 293497,
+        "reserveAfter": [],
+        "invalidParcels": 0,
+        "parcelsWithoutStreetAccess": 0,
+        "blockAreas": [
+         12220.5,
+         12203.1,
+         12231.4,
+         12237.8
+        ],
+        "areaDiffPctMax": 0.21
+       },
+       "refusedBlocks": [
+        {
+         "reason": "the block also reaches another region edge (corner block): it cannot be completed from these two regions",
+         "area": 10729.5,
+         "at": {
+          "x": -2652.2,
+          "z": 500.8
+         }
+        },
+        {
+         "reason": "the block also reaches another region edge (corner block): it cannot be completed from these two regions",
+         "area": 3150.7,
+         "at": {
+          "x": -3557.5,
+          "z": 510.1
+         }
+        }
+       ],
+       "boundaries": [
+        {
+         "region": "c_-3_0",
+         "reason": "corner block (another region edge)",
+         "area": 6441.3,
+         "at": {
+          "x": -2641.7,
+          "z": 485.1
+         }
+        },
+        {
+         "region": "c_-3_0",
+         "reason": "corner block (another region edge)",
+         "area": 982.3,
+         "at": {
+          "x": -3560.5,
+          "z": 497.9
+         }
+        },
+        {
+         "region": "c_-3_1",
+         "reason": "corner block (another region edge)",
+         "area": 2168.7,
+         "at": {
+          "x": -3560.7,
+          "z": 535.3
+         }
+        },
+        {
+         "region": "c_-3_1",
+         "reason": "corner block (another region edge)",
+         "area": 4291.8,
+         "at": {
+          "x": -2664.6,
+          "z": 530.5
+         }
+        }
+       ],
+       "mappingSample": [
+        {
+         "from": "c_-3_0/B09dw2lt1u2gt1k-P1c3e95e03jk5oj",
+         "to": [
+          "B1ditz6v1h388g2-P1c3e95e03jk5oj"
+         ]
+        },
+        {
+         "from": "c_-3_0/B09dw2lt1u2gt1k-P0tdrikd1xi0a34",
+         "to": [
+          "B1ditz6v1h388g2-P0ycs0q30m6hgiq"
+         ]
+        },
+        {
+         "from": "c_-3_0/B09dw2lt1u2gt1k-P1rsvr851bo9xn4",
+         "to": [
+          "B1ditz6v1h388g2-P0c33pta12am793"
+         ]
+        }
+       ]
+      },
+      {
+       "edge": "c_-4_0|c_-3_0",
+       "status": "healed",
+       "reason": null,
+       "ms": 4465,
+       "metrics": {
+        "blocks": 11,
+        "reserveStripsBefore": 0,
+        "reserveAreaBeforeM2": 0,
+        "parcelsBefore": 303,
+        "shallowSeamParcelsBefore": 0,
+        "parcelsAfter": 281,
+        "buildableAreaBeforeM2": 113804.9,
+        "buildableAreaAfterM2": 113716.3,
+        "buildingsBefore": 273,
+        "buildingsAfter": 258,
+        "floorAreaBeforeM2": 1135043,
+        "floorAreaAfterM2": 1058257,
+        "reserveAfter": [
+         {
+          "area": 0,
+          "reason": "disconnected part of a lot (separated by unbuildable land)"
+         },
+         {
+          "area": 0,
+          "reason": "disconnected part of a lot (separated by unbuildable land)"
+         },
+         {
+          "area": 106,
+          "reason": "disconnected part of a lot (separated by unbuildable land)"
+         }
+        ],
+        "invalidParcels": 0,
+        "parcelsWithoutStreetAccess": 0,
+        "blockAreas": [
+         12234.2,
+         12238.1,
+         12215.4,
+         12214,
+         12237.7,
+         12224.1,
+         12186.3,
+         12234.6,
+         12230.2,
+         12191.3,
+         12226.5
+        ],
+        "areaDiffPctMax": 0.15
+       },
+       "refusedBlocks": [
+        {
+         "reason": "the block also reaches another region edge (corner block): it cannot be completed from these two regions",
+         "area": 18592.9,
+         "at": {
+          "x": -3627.7,
+          "z": -471.4
+         }
+        },
+        {
+         "reason": "the block also reaches another region edge (corner block): it cannot be completed from these two regions",
+         "area": 3600.4,
+         "at": {
+          "x": -3605.2,
+          "z": 498.3
+         }
+        }
+       ],
+       "boundaries": [
+        {
+         "region": "c_-4_0",
+         "reason": "no window block at the fragment (water or unbuildable land in the window)",
+         "area": 16129.3,
+         "at": {
+          "x": -3668,
+          "z": -469.2
+         }
+        },
+        {
+         "region": "c_-4_0",
+         "reason": "corner block (another region edge)",
+         "area": 2618.1,
+         "at": {
+          "x": -3646.4,
+          "z": 500.2
+         }
+        },
+        {
+         "region": "c_-3_0",
+         "reason": "corner block (another region edge)",
+         "area": 759.3,
+         "at": {
+          "x": -3571.6,
+          "z": -496.7
+         }
+        },
+        {
+         "region": "c_-3_0",
+         "reason": "corner block (another region edge)",
+         "area": 1780.3,
+         "at": {
+          "x": -3567.1,
+          "z": -446.8
+         }
+        },
+        {
+         "region": "c_-3_0",
+         "reason": "corner block (another region edge)",
+         "area": 982.3,
+         "at": {
+          "x": -3560.5,
+          "z": 497.9
+         }
+        }
+       ],
+       "mappingSample": [
+        {
+         "from": "c_-4_0/B02aeral1neduga-P17e1ul20sgjkev",
+         "to": [
+          "B1e0tn4010hz0ij-P0v87s860082h0j",
+          "B1e0tn4010hz0ij-P0cv2ib30fq56ws"
+         ]
+        },
+        {
+         "from": "c_-4_0/B02aeral1neduga-P0t0eocg1381x7h",
+         "to": [
+          "B1e0tn4010hz0ij-P0t0eocg1381x7h"
+         ]
+        },
+        {
+         "from": "c_-4_0/B02aeral1neduga-P0f47rp80zk6jsd",
+         "to": [
+          "B1e0tn4010hz0ij-P0f47rp80zk6jsd"
+         ]
+        }
+       ]
+      },
+      {
+       "edge": "c_-4_0|c_-4_1",
+       "status": "healed",
+       "reason": null,
+       "ms": 4319,
+       "metrics": {
+        "blocks": 3,
+        "reserveStripsBefore": 0,
+        "reserveAreaBeforeM2": 0,
+        "parcelsBefore": 73,
+        "shallowSeamParcelsBefore": 23,
+        "parcelsAfter": 87,
+        "buildableAreaBeforeM2": 21583.1,
+        "buildableAreaAfterM2": 34543.3,
+        "buildingsBefore": 68,
+        "buildingsAfter": 82,
+        "floorAreaBeforeM2": 200575,
+        "floorAreaAfterM2": 291046,
+        "reserveAfter": [],
+        "invalidParcels": 0,
+        "parcelsWithoutStreetAccess": 0,
+        "blockAreas": [
+         12205.6,
+         12173.6,
+         23103
+        ],
+        "areaDiffPctMax": 0.81
+       },
+       "refusedBlocks": [
+        {
+         "reason": "the block also reaches another region edge (corner block): it cannot be completed from these two regions",
+         "area": 9075.5,
+         "at": {
+          "x": -3657.8,
+          "z": 526.5
+         }
+        }
+       ],
+       "boundaries": [
+        {
+         "region": "c_-4_0",
+         "reason": "corner block (another region edge)",
+         "area": 2618.1,
+         "at": {
+          "x": -3646.4,
+          "z": 500.2
+         }
+        },
+        {
+         "region": "c_-4_1",
+         "reason": "corner block (another region edge)",
+         "area": 6464.9,
+         "at": {
+          "x": -3663.8,
+          "z": 541.2
+         }
+        }
+       ],
+       "mappingSample": [
+        {
+         "from": "c_-4_0/B0gak15v0r6igti-P1qgfuss05t2q01",
+         "to": [
+          "B1804lc60cmjj37-P1dztkkd0fcbt88"
+         ]
+        },
+        {
+         "from": "c_-4_0/B0gak15v0r6igti-P0rbavuh0b3d75o",
+         "to": [
+          "B1804lc60cmjj37-P1hzc2h01jkna8h"
+         ]
+        },
+        {
+         "from": "c_-4_0/B0gak15v0r6igti-P1cm5ydg0tpimd5",
+         "to": [
+          "B1804lc60cmjj37-P1gox6vx1h3iej8"
+         ]
+        }
+       ]
+      },
+      {
+       "edge": "c_-4_1|c_-3_1",
+       "status": "healed",
+       "reason": null,
+       "ms": 1892,
+       "metrics": {
+        "blocks": 10,
+        "reserveStripsBefore": 0,
+        "reserveAreaBeforeM2": 0,
+        "parcelsBefore": 280,
+        "shallowSeamParcelsBefore": 0,
+        "parcelsAfter": 261,
+        "buildableAreaBeforeM2": 104438.7,
+        "buildableAreaAfterM2": 106911.8,
+        "buildingsBefore": 257,
+        "buildingsAfter": 232,
+        "floorAreaBeforeM2": 792387,
+        "floorAreaAfterM2": 689905,
+        "reserveAfter": [
+         {
+          "area": 103.2,
+          "reason": "disconnected part of a lot (separated by unbuildable land)"
+         }
+        ],
+        "invalidParcels": 0,
+        "parcelsWithoutStreetAccess": 0,
+        "blockAreas": [
+         12199.3,
+         12221.3,
+         12225.6,
+         21023.8,
+         12238.1,
+         12204.8,
+         12196.5,
+         12237.8,
+         12233,
+         12187.7
+        ],
+        "areaDiffPctMax": 0.49
+       },
+       "refusedBlocks": [
+        {
+         "reason": "the block also reaches another region edge (corner block): it cannot be completed from these two regions",
+         "area": 8628.1,
+         "at": {
+          "x": -3645.1,
+          "z": 541
+         }
+        },
+        {
+         "reason": "no fragment on c_-3_1 inside the window block",
+         "area": 7655,
+         "at": {
+          "x": -3601.8,
+          "z": 1007.9
+         }
+        },
+        {
+         "reason": "the block also reaches another region edge (corner block): it cannot be completed from these two regions",
+         "area": 763.2,
+         "at": {
+          "x": -3607.2,
+          "z": 1533.3
+         }
+        }
+       ],
+       "boundaries": [
+        {
+         "region": "c_-4_1",
+         "reason": "corner block (another region edge)",
+         "area": 6464.9,
+         "at": {
+          "x": -3663.8,
+          "z": 541.2
+         }
+        },
+        {
+         "region": "c_-4_1",
+         "reason": "refused (see blocks)",
+         "area": 7134.7,
+         "at": {
+          "x": -3621,
+          "z": 997.2
+         }
+        },
+        {
+         "region": "c_-4_1",
+         "reason": "corner block (another region edge)",
+         "area": 398.1,
+         "at": {
+          "x": -3645.7,
+          "z": 1533.8
+         }
+        },
+        {
+         "region": "c_-3_1",
+         "reason": "corner block (another region edge)",
+         "area": 2168.7,
+         "at": {
+          "x": -3560.7,
+          "z": 535.3
+         }
+        },
+        {
+         "region": "c_-3_1",
+         "reason": "no window block at the fragment (water or unbuildable land in the window)",
+         "area": 521.2,
+         "at": {
+          "x": -3560,
+          "z": 1028.6
+         }
+        },
+        {
+         "region": "c_-3_1",
+         "reason": "corner block (another region edge)",
+         "area": 365.2,
+         "at": {
+          "x": -3544.5,
+          "z": 1532.6
+         }
+        }
+       ],
+       "mappingSample": [
+        {
+         "from": "c_-4_1/B03nwdzx0imnpa8-P1qy804h0pksoie",
+         "to": [
+          "B1e2zwj91nsvlzq-P0r0g60218e9qt9"
+         ]
+        },
+        {
+         "from": "c_-4_1/B03nwdzx0imnpa8-P1y7yinw1o39o9h",
+         "to": [
+          "B1e2zwj91nsvlzq-P0l93aaz1h99r16"
+         ]
+        },
+        {
+         "from": "c_-4_1/B03nwdzx0imnpa8-P1e5nac409dtm47",
+         "to": [
+          "B1e2zwj91nsvlzq-P0u3omi91coc1u4"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "seamId": "seam:c_-3_0|c_-3_1",
+     "parcels": 106,
+     "buildings": 100,
+     "parcelsOutsideApproved": 0,
+     "buildingsOutsideApproved": 0,
+     "buildingsOutsideParcel": 0,
+     "buildingsBelowShoreline": 0,
+     "parcelsOnWater": 0,
+     "parcelsWithoutFrontage": 0,
+     "frontageRefsMissing": 0,
+     "frontageAxisVsRoadMaxDeg": 0,
+     "roadPointsInsideCompletedBlocks": 0,
+     "buildingOverlaps": 0,
+     "removedOutsideFragments": 0,
+     "ok": true
+    },
+    {
+     "seamId": "seam:c_-4_0|c_-3_0",
+     "parcels": 281,
+     "buildings": 258,
+     "parcelsOutsideApproved": 0,
+     "buildingsOutsideApproved": 0,
+     "buildingsOutsideParcel": 0,
+     "buildingsBelowShoreline": 0,
+     "parcelsOnWater": 0,
+     "parcelsWithoutFrontage": 0,
+     "frontageRefsMissing": 0,
+     "frontageAxisVsRoadMaxDeg": 0,
+     "roadPointsInsideCompletedBlocks": 0,
+     "buildingOverlaps": 0,
+     "removedOutsideFragments": 0,
+     "ok": true
+    },
+    {
+     "seamId": "seam:c_-4_0|c_-4_1",
+     "parcels": 87,
+     "buildings": 82,
+     "parcelsOutsideApproved": 0,
+     "buildingsOutsideApproved": 0,
+     "buildingsOutsideParcel": 0,
+     "buildingsBelowShoreline": 0,
+     "parcelsOnWater": 0,
+     "parcelsWithoutFrontage": 0,
+     "frontageRefsMissing": 0,
+     "frontageAxisVsRoadMaxDeg": 0,
+     "roadPointsInsideCompletedBlocks": 0,
+     "buildingOverlaps": 0,
+     "removedOutsideFragments": 0,
+     "ok": true
+    },
+    {
+     "seamId": "seam:c_-4_1|c_-3_1",
+     "parcels": 261,
+     "buildings": 232,
+     "parcelsOutsideApproved": 0,
+     "buildingsOutsideApproved": 0,
+     "buildingsOutsideParcel": 0,
+     "buildingsBelowShoreline": 0,
+     "parcelsOnWater": 0,
+     "parcelsWithoutFrontage": 0,
+     "frontageRefsMissing": 0,
+     "frontageAxisVsRoadMaxDeg": 0,
+     "roadPointsInsideCompletedBlocks": 0,
+     "buildingOverlaps": 0,
+     "removedOutsideFragments": 0,
+     "ok": true
+    }
+   ],
+   "leftovers": [
+    {
+     "region": "c_-4_0",
+     "origin": true,
+     "parcel": "B05hskj11jpm13c-P0p7p4aj19ryus2",
+     "depthM": 15.5,
+     "widthM": 7.1,
+     "areaM2": 202.9,
+     "frontageM": 15,
+     "type": "road",
+     "edges": [
+      "minZ:empty"
+     ],
+     "regionEdgeRearM": null,
+     "at": {
+      "x": -4338,
+      "z": -512
+     }
+    },
+    {
+     "region": "c_-4_0",
+     "origin": true,
+     "parcel": "B1uf4zed191sk7c-P1jkxnmu0h9eckb",
+     "depthM": 20.9,
+     "widthM": 4.7,
+     "areaM2": 146.2,
+     "frontageM": 14,
+     "type": "road",
+     "edges": [
+      "minX:empty"
+     ],
+     "regionEdgeRearM": null,
+     "at": {
+      "x": -4595.3,
+      "z": 113
+     }
+    },
+    {
+     "region": "c_-3_0",
+     "origin": false,
+     "parcel": "B0cok67c0ulh2l9-P0luqu700gpl5t5",
+     "depthM": 23.3,
+     "widthM": 5.1,
+     "areaM2": 166.9,
+     "frontageM": 16,
+     "type": "road",
+     "edges": [
+      "minZ:empty"
+     ],
+     "regionEdgeRearM": null,
+     "at": {
+      "x": -3226.1,
+      "z": -512
+     }
+    }
+   ]
+  },
+  {
+   "seed": 1009,
+   "drags": [
+    "east",
+    "south",
+    "diagonal"
+   ],
+   "origin": "c_0_-1",
+   "regions": [
+    "c_0_-1",
+    "c_0_0",
+    "c_1_-1",
+    "c_1_0",
+    "c_1_1",
+    "c_2_-1",
+    "c_2_0"
+   ],
+   "dna": [
+    "manhattanGrid"
+   ],
+   "localDNA": [
+    [
+     "c_0_-1",
+     "origin"
+    ],
+    [
+     "c_1_-1",
+     {
+      "manhattan": 1
+     }
+    ],
+    [
+     "c_2_-1",
+     {
+      "manhattan": 1
+     }
+    ],
+    [
+     "c_0_0",
+     {
+      "manhattan": 1
+     }
+    ],
+    [
+     "c_1_0",
+     {
+      "manhattan": 1
+     }
+    ],
+    [
+     "c_2_0",
+     {
+      "manhattan": 1
+     }
+    ],
+    [
+     "c_1_1",
+     {
+      "manhattan": 1
+     }
+    ]
+   ],
+   "stateHash": "43c5a52b",
+   "events": [
+    {
+     "drag": "east",
+     "ms": 18835,
+     "grown": [
+      "c_1_-1",
+      "c_2_-1"
+     ],
+     "seams": [
+      {
+       "edge": "c_0_-1|c_1_-1",
+       "status": "healed",
+       "reason": null,
+       "ms": 6845,
+       "metrics": {
+        "blocks": 5,
+        "reserveStripsBefore": 43,
+        "reserveAreaBeforeM2": 8122,
+        "parcelsBefore": 63,
+        "shallowSeamParcelsBefore": 1,
+        "parcelsAfter": 98,
+        "buildableAreaBeforeM2": 25050.2,
+        "buildableAreaAfterM2": 39511.9,
+        "buildingsBefore": 61,
+        "buildingsAfter": 88,
+        "floorAreaBeforeM2": 286338,
+        "floorAreaAfterM2": 387016,
+        "reserveAfter": [],
+        "invalidParcels": 0,
+        "parcelsWithoutStreetAccess": 0,
+        "blockAreas": [
+         4014.9,
+         6060.5,
+         12214.5,
+         12214.5,
+         12214.5
+        ],
+        "areaDiffPctMax": 0.47
+       },
+       "refusedBlocks": [
+        {
+         "reason": "the block also reaches another region edge (corner block): it cannot be completed from these two regions",
+         "area": 3260.8,
+         "at": {
+          "x": 485.5,
+          "z": -1507.4
+         }
+        },
+        {
+         "reason": "the block also reaches another region edge (corner block): it cannot be completed from these two regions",
+         "area": 10571.5,
+         "at": {
+          "x": 481.3,
+          "z": -615.7
+         }
+        }
+       ],
+       "boundaries": [
+        {
+         "region": "c_0_-1",
+         "reason": "corner block (another region edge)",
+         "area": 2585.3,
+         "at": {
+          "x": 476.4,
+          "z": -1504.1
+         }
+        },
+        {
+         "region": "c_0_-1",
+         "reason": "corner block (another region edge)",
+         "area": 8374.2,
+         "at": {
+          "x": 476.6,
+          "z": -615.8
+         }
+        },
+        {
+         "region": "c_1_-1",
+         "reason": "corner block (another region edge)",
+         "area": 686.9,
+         "at": {
+          "x": 521.4,
+          "z": -1504.1
+         }
+        },
+        {
+         "region": "c_1_-1",
+         "reason": "corner block (another region edge)",
+         "area": 2224.7,
+         "at": {
+          "x": 521.3,
+          "z": -615.7
+         }
+        }
+       ],
+       "mappingSample": [
+        {
+         "from": "c_0_-1/B0844zw30cdy5p6-P0mx0ygi15h653f",
+         "to": [
+          "B027jiwk115j8i5-P1nci0xo1opr59p"
+         ]
+        },
+        {
+         "from": "c_0_-1/B0844zw30cdy5p6-P0yebn8a06g0zkv",
+         "to": [
+          "B027jiwk115j8i5-P02emlki08ldfo7"
+         ]
+        },
+        {
+         "from": "c_0_-1/B0844zw30cdy5p6-P19xx5k31dt3aya",
+         "to": [
+          "B027jiwk115j8i5-P0xblu9u0nru92r",
+          "B027jiwk115j8i5-P0j81l220okatov",
+          "B027jiwk115j8i5-P0pztoz30m6zod6"
+         ]
+        }
+       ]
+      },
+      {
+       "edge": "c_1_-1|c_2_-1",
+       "status": "healed",
+       "reason": null,
+       "ms": 4282,
+       "metrics": {
+        "blocks": 4,
+        "reserveStripsBefore": 0,
+        "reserveAreaBeforeM2": 0,
+        "parcelsBefore": 112,
+        "shallowSeamParcelsBefore": 0,
+        "parcelsAfter": 104,
+        "buildableAreaBeforeM2": 41135.7,
+        "buildableAreaAfterM2": 41728.1,
+        "buildingsBefore": 104,
+        "buildingsAfter": 99,
+        "floorAreaBeforeM2": 320681,
+        "floorAreaAfterM2": 292275,
+        "reserveAfter": [],
+        "invalidParcels": 0,
+        "parcelsWithoutStreetAccess": 0,
+        "blockAreas": [
+         12214.5,
+         12214.5,
+         12214.5,
+         12214.5
+        ],
+        "areaDiffPctMax": 0
+       },
+       "refusedBlocks": [
+        {
+         "reason": "the block also reaches another region edge (corner block): it cannot be completed from these two regions",
+         "area": 3260.8,
+         "at": {
+          "x": 1525.5,
+          "z": -1507.4
+         }
+        },
+        {
+         "reason": "the block also reaches another region edge (corner block): it cannot be completed from these two regions",
+         "area": 10571.5,
+         "at": {
+          "x": 1521.3,
+          "z": -615.7
+         }
+        }
+       ],
+       "boundaries": [
+        {
+         "region": "c_1_-1",
+         "reason": "corner block (another region edge)",
+         "area": 1815.3,
+         "at": {
+          "x": 1511,
+          "z": -1504.1
+         }
+        },
+        {
+         "region": "c_1_-1",
+         "reason": "corner block (another region edge)",
+         "area": 5880.2,
+         "at": {
+          "x": 1511.3,
+          "z": -615.8
+         }
+        },
+        {
+         "region": "c_2_-1",
+         "reason": "corner block (another region edge)",
+         "area": 1456.9,
+         "at": {
+          "x": 1556.1,
+          "z": -1504.1
+         }
+        },
+        {
+         "region": "c_2_-1",
+         "reason": "corner block (another region edge)",
+         "area": 4718.7,
+         "at": {
+          "x": 1555.9,
+          "z": -615.7
+         }
+        }
+       ],
+       "mappingSample": [
+        {
+         "from": "c_1_-1/B03b7t2703ab6o2-P047hnux0cxh56g",
+         "to": [
+          "B16r2how1b1ptcr-P11q9mkx1wymdx8"
+         ]
+        },
+        {
+         "from": "c_1_-1/B03b7t2703ab6o2-P175vmyz03k32fo",
+         "to": [
+          "B16r2how1b1ptcr-P175vmyz03k32fo"
+         ]
+        },
+        {
+         "from": "c_1_-1/B03b7t2703ab6o2-P11zba5x1przuwg",
+         "to": [
+          "B16r2how1b1ptcr-P11zba5x1przuwg"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "drag": "south",
+     "ms": 6711,
+     "grown": [
+      "c_0_0"
+     ],
+     "seams": [
+      {
+       "edge": "c_0_-1|c_0_0",
+       "status": "healed",
+       "reason": null,
+       "ms": 4009,
+       "metrics": {
+        "blocks": 12,
+        "reserveStripsBefore": 0,
+        "reserveAreaBeforeM2": 0,
+        "parcelsBefore": 336,
+        "shallowSeamParcelsBefore": 0,
+        "parcelsAfter": 312,
+        "buildableAreaBeforeM2": 124870.6,
+        "buildableAreaAfterM2": 125126.2,
+        "buildingsBefore": 313,
+        "buildingsAfter": 292,
+        "floorAreaBeforeM2": 1703096,
+        "floorAreaAfterM2": 1648111,
+        "reserveAfter": [],
+        "invalidParcels": 0,
+        "parcelsWithoutStreetAccess": 0,
+        "blockAreas": [
+         12214.5,
+         12214.5,
+         12214.5,
+         12214.5,
+         12214.5,
+         12214.5,
+         12214.5,
+         12214.5,
+         12214.5,
+         12214.5,
+         12214.5,
+         12214.5
+        ],
+        "areaDiffPctMax": 0.07
+       },
+       "refusedBlocks": [
+        {
+         "reason": "the block also reaches another region edge (corner block): it cannot be completed from these two regions",
+         "area": 9669.9,
+         "at": {
+          "x": 474.1,
+          "z": -590.8
+         }
+        }
+       ],
+       "boundaries": [
+        {
+         "region": "c_0_-1",
+         "reason": "corner block (another region edge)",
+         "area": 8374.2,
+         "at": {
+          "x": 476.6,
+          "z": -615.8
+         }
+        },
+        {
+         "region": "c_0_0",
+         "reason": "corner block (another region edge)",
+         "area": 1295.9,
+         "at": {
+          "x": 476.4,
+          "z": -496.1
+         }
+        }
+       ],
+       "mappingSample": [
+        {
+         "from": "c_0_-1/B00grbf70dzae7e-P1bdxv8a12z2irp",
+         "to": [
+          "B1axmv280frgy2f-P0o68bl61lcq5gp"
+         ]
+        },
+        {
+         "from": "c_0_-1/B00grbf70dzae7e-P095gxyl1qzjyhy",
+         "to": [
+          "B1axmv280frgy2f-P095gxyl1qzjyhy"
+         ]
+        },
+        {
+         "from": "c_0_-1/B00grbf70dzae7e-P1sjmc4b1cg072i",
+         "to": [
+          "B1axmv280frgy2f-P1sjmc4b1cg072i"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "drag": "diagonal",
+     "ms": 21996,
+     "grown": [
+      "c_1_0",
+      "c_2_0",
+      "c_1_1"
+     ],
+     "seams": [
+      {
+       "edge": "c_0_0|c_1_0",
+       "status": "healed",
+       "reason": null,
+       "ms": 3514,
+       "metrics": {
+        "blocks": 4,
+        "reserveStripsBefore": 43,
+        "reserveAreaBeforeM2": 8257.5,
+        "parcelsBefore": 57,
+        "shallowSeamParcelsBefore": 0,
+        "parcelsAfter": 93,
+        "buildableAreaBeforeM2": 22983.9,
+        "buildableAreaAfterM2": 37752.9,
+        "buildingsBefore": 55,
+        "buildingsAfter": 86,
+        "floorAreaBeforeM2": 194115,
+        "floorAreaAfterM2": 288189,
+        "reserveAfter": [],
+        "invalidParcels": 0,
+        "parcelsWithoutStreetAccess": 0,
+        "blockAreas": [
+         12214.5,
+         12214.5,
+         12214.5,
+         7714.5
+        ],
+        "areaDiffPctMax": 0.29
+       },
+       "refusedBlocks": [
+        {
+         "reason": "the block also reaches another region edge (corner block): it cannot be completed from these two regions",
+         "area": 1634.4,
+         "at": {
+          "x": 485.6,
+          "z": -497.8
+         }
+        },
+        {
+         "reason": "the block also reaches another region edge (corner block): it cannot be completed from these two regions",
+         "area": 257636.7,
+         "at": {
+          "x": 367.7,
+          "z": 136.4
+         }
+        }
+       ],
+       "boundaries": [
+        {
+         "region": "c_0_0",
+         "reason": "corner block (another region edge)",
+         "area": 1295.9,
+         "at": {
+          "x": 476.4,
+          "z": -496.1
+         }
+        },
+        {
+         "region": "c_0_0",
+         "reason": "corner block (another region edge)",
+         "area": 223560.9,
+         "at": {
+          "x": 70.9,
+          "z": 4.1
+         }
+        },
+        {
+         "region": "c_1_0",
+         "reason": "corner block (another region edge)",
+         "area": 344.3,
+         "at": {
+          "x": 521.4,
+          "z": -496.1
+         }
+        },
+        {
+         "region": "c_1_0",
+         "reason": "no window block at the fragment (water or unbuildable land in the window)",
+         "area": 194858.4,
+         "at": {
+          "x": 1034.9,
+          "z": 286.5
+         }
+        }
+       ],
+       "mappingSample": [
+        {
+         "from": "c_0_0/B01mwha413ouajt-P1dnwxqs0x1jith",
+         "to": [
+          "B00l0b0g1rsf6ep-P1dnwxqs0x1jith"
+         ]
+        },
+        {
+         "from": "c_0_0/B01mwha413ouajt-P02b6p091he5hck",
+         "to": [
+          "B00l0b0g1rsf6ep-P02b6p091he5hck"
+         ]
+        },
+        {
+         "from": "c_0_0/B01mwha413ouajt-P1jbn88t0ju30zs",
+         "to": [
+          "B00l0b0g1rsf6ep-P1jbn88t0ju30zs"
+         ]
+        }
+       ]
+      },
+      {
+       "edge": "c_1_-1|c_1_0",
+       "status": "healed",
+       "reason": null,
+       "ms": 2037,
+       "metrics": {
+        "blocks": 12,
+        "reserveStripsBefore": 0,
+        "reserveAreaBeforeM2": 0,
+        "parcelsBefore": 336,
+        "shallowSeamParcelsBefore": 0,
+        "parcelsAfter": 312,
+        "buildableAreaBeforeM2": 124863.1,
+        "buildableAreaAfterM2": 125120.3,
+        "buildingsBefore": 308,
+        "buildingsAfter": 277,
+        "floorAreaBeforeM2": 983560,
+        "floorAreaAfterM2": 905347,
+        "reserveAfter": [],
+        "invalidParcels": 0,
+        "parcelsWithoutStreetAccess": 0,
+        "blockAreas": [
+         12214.5,
+         12214.5,
+         12214.5,
+         12214.5,
+         12214.5,
+         12214.5,
+         12214.5,
+         12214.5,
+         12214.5,
+         12214.5,
+         12214.5,
+         12214.5
+        ],
+        "areaDiffPctMax": 0.07
+       },
+       "refusedBlocks": [
+        {
+         "reason": "the block also reaches another region edge (corner block): it cannot be completed from these two regions",
+         "area": 2544.5,
+         "at": {
+          "x": 521.2,
+          "z": -607.7
+         }
+        },
+        {
+         "reason": "the block also reaches another region edge (corner block): it cannot be completed from these two regions",
+         "area": 6789.5,
+         "at": {
+          "x": 1511.1,
+          "z": -577.9
+         }
+        }
+       ],
+       "boundaries": [
+        {
+         "region": "c_1_-1",
+         "reason": "corner block (another region edge)",
+         "area": 2224.7,
+         "at": {
+          "x": 521.3,
+          "z": -615.7
+         }
+        },
+        {
+         "region": "c_1_-1",
+         "reason": "corner block (another region edge)",
+         "area": 5880.2,
+         "at": {
+          "x": 1511.3,
+          "z": -615.8
+         }
+        },
+        {
+         "region": "c_1_0",
+         "reason": "corner block (another region edge)",
+         "area": 344.3,
+         "at": {
+          "x": 521.4,
+          "z": -496.1
+         }
+        },
+        {
+         "region": "c_1_0",
+         "reason": "corner block (another region edge)",
+         "area": 909.9,
+         "at": {
+          "x": 1511,
+          "z": -496.1
+         }
+        }
+       ],
+       "mappingSample": [
+        {
+         "from": "c_1_-1/B00yvcjs1dnegjx-P13ccz1305z7b8i",
+         "to": [
+          "B11g00fl17odx7c-P182r1ez13bb3mu"
+         ]
+        },
+        {
+         "from": "c_1_-1/B00yvcjs1dnegjx-P1o94bvj1nkpk6m",
+         "to": [
+          "B11g00fl17odx7c-P1o94bvj1nkpk6m"
+         ]
+        },
+        {
+         "from": "c_1_-1/B00yvcjs1dnegjx-P1tumz1e03n2bdf",
+         "to": [
+          "B11g00fl17odx7c-P1tumz1e03n2bdf"
+         ]
+        }
+       ]
+      },
+      {
+       "edge": "c_1_0|c_1_1",
+       "status": "none",
+       "reason": "no cross-region block passed the checks",
+       "ms": 3071,
+       "metrics": null,
+       "refusedBlocks": [
+        {
+         "reason": "the block also reaches another region edge (corner block): it cannot be completed from these two regions",
+         "area": 360222.8,
+         "at": {
+          "x": 1026.4,
+          "z": 502.7
+         }
+        },
+        {
+         "reason": "the block also reaches another region edge (corner block): it cannot be completed from these two regions",
+         "area": 111561.7,
+         "at": {
+          "x": 1285.3,
+          "z": 710.5
+         }
+        }
+       ],
+       "boundaries": [
+        {
+         "region": "c_1_0",
+         "reason": "corner block (another region edge)",
+         "area": 194858.4,
+         "at": {
+          "x": 1034.9,
+          "z": 286.5
+         }
+        },
+        {
+         "region": "c_1_0",
+         "reason": "corner block (another region edge)",
+         "area": 5640.1,
+         "at": {
+          "x": 1379.3,
+          "z": 402.3
+         }
+        },
+        {
+         "region": "c_1_0",
+         "reason": "the window block stays on one side: a road corridor, water or unbuildable land lies on the shared edge",
+         "area": 12230.9,
+         "at": {
+          "x": 1452.4,
+          "z": 377.3
+         }
+        },
+        {
+         "region": "c_1_0",
+         "reason": "the window block stays on one side: a road corridor, water or unbuildable land lies on the shared edge",
+         "area": 6785.6,
+         "at": {
+          "x": 1511.3,
+          "z": 392.2
+         }
+        },
+        {
+         "region": "c_1_1",
+         "reason": "corner block (another region edge)",
+         "area": 95630.3,
+         "at": {
+          "x": 670.9,
+          "z": 682.8
+         }
+        },
+        {
+         "region": "c_1_1",
+         "reason": "corner block (another region edge)",
+         "area": 12833,
+         "at": {
+          "x": 971.7,
+          "z": 540.9
+         }
+        },
+        {
+         "region": "c_1_1",
+         "reason": "corner block (another region edge)",
+         "area": 57089.8,
+         "at": {
+          "x": 1204,
+          "z": 692.4
+         }
+        },
+        {
+         "region": "c_1_1",
+         "reason": "corner block (another region edge)",
+         "area": 156474.1,
+         "at": {
+          "x": 1245.9,
+          "z": 915.3
+         }
+        }
+       ],
+       "mappingSample": []
+      },
+      {
+       "edge": "c_1_0|c_2_0",
+       "status": "healed",
+       "reason": null,
+       "ms": 3980,
+       "metrics": {
+        "blocks": 4,
+        "reserveStripsBefore": 0,
+        "reserveAreaBeforeM2": 0,
+        "parcelsBefore": 87,
+        "shallowSeamParcelsBefore": 0,
+        "parcelsAfter": 83,
+        "buildableAreaBeforeM2": 35384.8,
+        "buildableAreaAfterM2": 36202.8,
+        "buildingsBefore": 82,
+        "buildingsAfter": 78,
+        "floorAreaBeforeM2": 252230,
+        "floorAreaAfterM2": 245466,
+        "reserveAfter": [],
+        "invalidParcels": 0,
+        "parcelsWithoutStreetAccess": 0,
+        "blockAreas": [
+         12253.4,
+         10059.5,
+         9163.4,
+         12061.8
+        ],
+        "areaDiffPctMax": 1.3
+       },
+       "refusedBlocks": [
+        {
+         "reason": "the block also reaches another region edge (corner block): it cannot be completed from these two regions",
+         "area": 1634.4,
+         "at": {
+          "x": 1525.6,
+          "z": -497.8
+         }
+        },
+        {
+         "reason": "no fragment on c_2_0 inside the window block",
+         "area": 1175.7,
+         "at": {
+          "x": 1518.6,
+          "z": -242.7
+         }
+        },
+        {
+         "reason": "the block also reaches another region edge (corner block): it cannot be completed from these two regions",
+         "area": 12230.9,
+         "at": {
+          "x": 1532.4,
+          "z": 377.3
+         }
+        }
+       ],
+       "boundaries": [
+        {
+         "region": "c_1_0",
+         "reason": "corner block (another region edge)",
+         "area": 909.9,
+         "at": {
+          "x": 1511,
+          "z": -496.1
+         }
+        },
+        {
+         "region": "c_1_0",
+         "reason": "refused (see blocks)",
+         "area": 1166.3,
+         "at": {
+          "x": 1516.9,
+          "z": -240.8
+         }
+        },
+        {
+         "region": "c_1_0",
+         "reason": "corner block (another region edge)",
+         "area": 6785.6,
+         "at": {
+          "x": 1511.3,
+          "z": 392.2
+         }
+        },
+        {
+         "region": "c_2_0",
+         "reason": "corner block (another region edge)",
+         "area": 730.3,
+         "at": {
+          "x": 1556.1,
+          "z": -496.1
+         }
+        },
+        {
+         "region": "c_2_0",
+         "reason": "corner block (another region edge)",
+         "area": 5445.3,
+         "at": {
+          "x": 1555.9,
+          "z": 392.3
+         }
+        }
+       ],
+       "mappingSample": [
+        {
+         "from": "c_1_0/B19mafx70i25vva-P1flvf3l1a1fn0k",
+         "to": [
+          "B114za4k0kkag4b-P1etj51c1r9ujfd"
+         ]
+        },
+        {
+         "from": "c_1_0/B19mafx70i25vva-P0dvlla81ir0g7z",
+         "to": [
+          "B114za4k0kkag4b-P0dvlla81ir0g7z"
+         ]
+        },
+        {
+         "from": "c_1_0/B19mafx70i25vva-P1r9pzjt1crt43k",
+         "to": [
+          "B114za4k0kkag4b-P1r9pzjt1crt43k"
+         ]
+        }
+       ]
+      },
+      {
+       "edge": "c_2_-1|c_2_0",
+       "status": "healed",
+       "reason": null,
+       "ms": 1704,
+       "metrics": {
+        "blocks": 3,
+        "reserveStripsBefore": 0,
+        "reserveAreaBeforeM2": 0,
+        "parcelsBefore": 102,
+        "shallowSeamParcelsBefore": 0,
+        "parcelsAfter": 97,
+        "buildableAreaBeforeM2": 39531.3,
+        "buildableAreaAfterM2": 39582.4,
+        "buildingsBefore": 98,
+        "buildingsAfter": 93,
+        "floorAreaBeforeM2": 296994,
+        "floorAreaAfterM2": 275550,
+        "reserveAfter": [],
+        "invalidParcels": 0,
+        "parcelsWithoutStreetAccess": 0,
+        "blockAreas": [
+         12214.5,
+         22105.2,
+         12214.5
+        ],
+        "areaDiffPctMax": 0.35
+       },
+       "refusedBlocks": [
+        {
+         "reason": "the block also reaches another region edge (corner block): it cannot be completed from these two regions",
+         "area": 5424.5,
+         "at": {
+          "x": 1555.9,
+          "z": -607.7
+         }
+        },
+        {
+         "reason": "no fragment on c_2_0 inside the window block",
+         "area": 23570.6,
+         "at": {
+          "x": 1734.1,
+          "z": -526.8
+         }
+        },
+        {
+         "reason": "no fragment on c_2_0 inside the window block",
+         "area": 10735,
+         "at": {
+          "x": 1857.3,
+          "z": -568.6
+         }
+        },
+        {
+         "reason": "the block also reaches another region edge (corner block): it cannot be completed from these two regions",
+         "area": 3909.7,
+         "at": {
+          "x": 2545.8,
+          "z": -577.9
+         }
+        },
+        {
+         "reason": "fragments (21411.2 m²) do not make up the window block (22674.6 m², 5.6 % apart)",
+         "area": 22674.6,
+         "at": {
+          "x": 2129.1,
+          "z": -523.9
+         }
+        }
+       ],
+       "boundaries": [
+        {
+         "region": "c_2_-1",
+         "reason": "corner block (another region edge)",
+         "area": 4718.7,
+         "at": {
+          "x": 1555.9,
+          "z": -615.7
+         }
+        },
+        {
+         "region": "c_2_-1",
+         "reason": "refused (see blocks)",
+         "area": 10571.5,
+         "at": {
+          "x": 1681.3,
+          "z": -615.7
+         }
+        },
+        {
+         "region": "c_2_-1",
+         "reason": "refused (see blocks)",
+         "area": 10571.5,
+         "at": {
+          "x": 1761.3,
+          "z": -615.7
+         }
+        },
+        {
+         "region": "c_2_-1",
+         "reason": "refused (see blocks)",
+         "area": 10557.7,
+         "at": {
+          "x": 1856.3,
+          "z": -575
+         }
+        },
+        {
+         "region": "c_2_-1",
+         "reason": "corner block (another region edge)",
+         "area": 3386.2,
+         "at": {
+          "x": 2545.9,
+          "z": -615.8
+         }
+        },
+        {
+         "region": "c_2_-1",
+         "reason": "refused (see blocks)",
+         "area": 13985.5,
+         "at": {
+          "x": 2143.9,
+          "z": -542.4
+         }
+        },
+        {
+         "region": "c_2_0",
+         "reason": "corner block (another region edge)",
+         "area": 730.3,
+         "at": {
+          "x": 1556.1,
+          "z": -496.1
+         }
+        },
+        {
+         "region": "c_2_0",
+         "reason": "no window block at the fragment (water or unbuildable land in the window)",
+         "area": 2673.3,
+         "at": {
+          "x": 1743,
+          "z": -495.2
+         }
+        },
+        {
+         "region": "c_2_0",
+         "reason": "no window block at the fragment (water or unbuildable land in the window)",
+         "area": 1535.5,
+         "at": {
+          "x": 1908,
+          "z": -500.5
+         }
+        },
+        {
+         "region": "c_2_0",
+         "reason": "refused (see blocks)",
+         "area": 1634.4,
+         "at": {
+          "x": 2005.6,
+          "z": -497.8
+         }
+        },
+        {
+         "region": "c_2_0",
+         "reason": "refused (see blocks)",
+         "area": 1634.4,
+         "at": {
+          "x": 2085.6,
+          "z": -497.8
+         }
+        },
+        {
+         "region": "c_2_0",
+         "reason": "refused (see blocks)",
+         "area": 1634.4,
+         "at": {
+          "x": 2165.6,
+          "z": -497.8
+         }
+        },
+        {
+         "region": "c_2_0",
+         "reason": "refused (see blocks)",
+         "area": 1634.4,
+         "at": {
+          "x": 2245.6,
+          "z": -497.8
+         }
+        },
+        {
+         "region": "c_2_0",
+         "reason": "refused (see blocks)",
+         "area": 888.2,
+         "at": {
+          "x": 2327.9,
+          "z": -500.3
+         }
+        },
+        {
+         "region": "c_2_0",
+         "reason": "corner block (another region edge)",
+         "area": 523.9,
+         "at": {
+          "x": 2545.7,
+          "z": -496.1
+         }
+        }
+       ],
+       "mappingSample": [
+        {
+         "from": "c_2_-1/B0aimw0t1xsdev4-P19dwrl910cujmc",
+         "to": [
+          "B0aqr2bq1rjuoor-P19dwrl910cujmc"
+         ]
+        },
+        {
+         "from": "c_2_-1/B0aimw0t1xsdev4-P0fh16cu1d9vjcf",
+         "to": [
+          "B0aqr2bq1rjuoor-P0fh16cu1d9vjcf"
+         ]
+        },
+        {
+         "from": "c_2_-1/B0aimw0t1xsdev4-P1uqhqnx0q8wk7k",
+         "to": [
+          "B0aqr2bq1rjuoor-P1uqhqnx0q8wk7k"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "seamId": "seam:c_0_-1|c_1_-1",
+     "parcels": 98,
+     "buildings": 88,
+     "parcelsOutsideApproved": 0,
+     "buildingsOutsideApproved": 0,
+     "buildingsOutsideParcel": 0,
+     "buildingsBelowShoreline": 0,
+     "parcelsOnWater": 0,
+     "parcelsWithoutFrontage": 0,
+     "frontageRefsMissing": 0,
+     "frontageAxisVsRoadMaxDeg": 0,
+     "roadPointsInsideCompletedBlocks": 0,
+     "buildingOverlaps": 0,
+     "removedOutsideFragments": 0,
+     "ok": true
+    },
+    {
+     "seamId": "seam:c_1_-1|c_2_-1",
+     "parcels": 104,
+     "buildings": 99,
+     "parcelsOutsideApproved": 0,
+     "buildingsOutsideApproved": 0,
+     "buildingsOutsideParcel": 0,
+     "buildingsBelowShoreline": 0,
+     "parcelsOnWater": 0,
+     "parcelsWithoutFrontage": 0,
+     "frontageRefsMissing": 0,
+     "frontageAxisVsRoadMaxDeg": 0,
+     "roadPointsInsideCompletedBlocks": 0,
+     "buildingOverlaps": 0,
+     "removedOutsideFragments": 0,
+     "ok": true
+    },
+    {
+     "seamId": "seam:c_0_-1|c_0_0",
+     "parcels": 312,
+     "buildings": 292,
+     "parcelsOutsideApproved": 0,
+     "buildingsOutsideApproved": 0,
+     "buildingsOutsideParcel": 0,
+     "buildingsBelowShoreline": 0,
+     "parcelsOnWater": 0,
+     "parcelsWithoutFrontage": 0,
+     "frontageRefsMissing": 0,
+     "frontageAxisVsRoadMaxDeg": 0,
+     "roadPointsInsideCompletedBlocks": 0,
+     "buildingOverlaps": 0,
+     "removedOutsideFragments": 0,
+     "ok": true
+    },
+    {
+     "seamId": "seam:c_0_0|c_1_0",
+     "parcels": 93,
+     "buildings": 86,
+     "parcelsOutsideApproved": 0,
+     "buildingsOutsideApproved": 0,
+     "buildingsOutsideParcel": 0,
+     "buildingsBelowShoreline": 0,
+     "parcelsOnWater": 0,
+     "parcelsWithoutFrontage": 0,
+     "frontageRefsMissing": 0,
+     "frontageAxisVsRoadMaxDeg": 0,
+     "roadPointsInsideCompletedBlocks": 0,
+     "buildingOverlaps": 0,
+     "removedOutsideFragments": 0,
+     "ok": true
+    },
+    {
+     "seamId": "seam:c_1_-1|c_1_0",
+     "parcels": 312,
+     "buildings": 277,
+     "parcelsOutsideApproved": 0,
+     "buildingsOutsideApproved": 0,
+     "buildingsOutsideParcel": 0,
+     "buildingsBelowShoreline": 0,
+     "parcelsOnWater": 0,
+     "parcelsWithoutFrontage": 0,
+     "frontageRefsMissing": 0,
+     "frontageAxisVsRoadMaxDeg": 0,
+     "roadPointsInsideCompletedBlocks": 0,
+     "buildingOverlaps": 0,
+     "removedOutsideFragments": 0,
+     "ok": true
+    },
+    {
+     "seamId": "seam:c_1_0|c_2_0",
+     "parcels": 83,
+     "buildings": 78,
+     "parcelsOutsideApproved": 0,
+     "buildingsOutsideApproved": 0,
+     "buildingsOutsideParcel": 0,
+     "buildingsBelowShoreline": 0,
+     "parcelsOnWater": 0,
+     "parcelsWithoutFrontage": 0,
+     "frontageRefsMissing": 0,
+     "frontageAxisVsRoadMaxDeg": 0,
+     "roadPointsInsideCompletedBlocks": 0,
+     "buildingOverlaps": 0,
+     "removedOutsideFragments": 0,
+     "ok": true
+    },
+    {
+     "seamId": "seam:c_2_-1|c_2_0",
+     "parcels": 97,
+     "buildings": 93,
+     "parcelsOutsideApproved": 0,
+     "buildingsOutsideApproved": 0,
+     "buildingsOutsideParcel": 0,
+     "buildingsBelowShoreline": 0,
+     "parcelsOnWater": 0,
+     "parcelsWithoutFrontage": 0,
+     "frontageRefsMissing": 0,
+     "frontageAxisVsRoadMaxDeg": 0,
+     "roadPointsInsideCompletedBlocks": 0,
+     "buildingOverlaps": 0,
+     "removedOutsideFragments": 0,
+     "ok": true
+    }
+   ],
+   "leftovers": [
+    {
+     "region": "c_0_-1",
+     "origin": true,
+     "parcel": "B0urn3ff1qc2liq-P0u3kmzd02cwqug",
+     "depthM": 31.7,
+     "widthM": 5.5,
+     "areaM2": 140.8,
+     "frontageM": 15,
+     "type": "road",
+     "edges": [
+      "minZ:empty"
+     ],
+     "regionEdgeRearM": null,
+     "at": {
+      "x": 299.2,
+      "z": -1536
+     }
+    }
+   ]
+  },
+  {
+   "seed": 4242,
+   "drags": [
+    "east",
+    "south",
+    "diagonal"
+   ],
+   "origin": "c_-5_2",
+   "regions": [
+    "c_-3_2",
+    "c_-3_3",
+    "c_-4_2",
+    "c_-5_2",
+    "c_-5_3"
+   ],
+   "dna": [
+    "manhattanGrid"
+   ],
+   "localDNA": [
+    [
+     "c_-5_2",
+     "origin"
+    ],
+    [
+     "c_-4_2",
+     {
+      "manhattan": 1
+     }
+    ],
+    [
+     "c_-3_2",
+     {
+      "manhattan": 1
+     }
+    ],
+    [
+     "c_-5_3",
+     {
+      "manhattan": 1
+     }
+    ],
+    [
+     "c_-3_3",
+     {
+      "manhattan": 0.8672,
+      "venice": 0.1328
+     }
+    ]
+   ],
+   "stateHash": "f89582b2",
+   "events": [
+    {
+     "drag": "east",
+     "ms": 14900,
+     "grown": [
+      "c_-4_2",
+      "c_-3_2"
+     ],
+     "seams": [
+      {
+       "edge": "c_-4_2|c_-3_2",
+       "status": "healed",
+       "reason": null,
+       "ms": 4699,
+       "metrics": {
+        "blocks": 1,
+        "reserveStripsBefore": 0,
+        "reserveAreaBeforeM2": 0,
+        "parcelsBefore": 14,
+        "shallowSeamParcelsBefore": 0,
+        "parcelsAfter": 25,
+        "buildableAreaBeforeM2": 6230.9,
+        "buildableAreaAfterM2": 10801.1,
+        "buildingsBefore": 14,
+        "buildingsAfter": 22,
+        "floorAreaBeforeM2": 45576,
+        "floorAreaAfterM2": 65002,
+        "reserveAfter": [],
+        "invalidParcels": 0,
+        "parcelsWithoutStreetAccess": 0,
+        "blockAreas": [
+         12922
+        ],
+        "areaDiffPctMax": 1.11
+       },
+       "refusedBlocks": [
+        {
+         "reason": "the block also reaches another region edge (corner block): it cannot be completed from these two regions",
+         "area": 575.1,
+         "at": {
+          "x": -3555.1,
+          "z": 2554.5
+         }
+        }
+       ],
+       "boundaries": [
+        {
+         "region": "c_-3_2",
+         "reason": "corner block (another region edge)",
+         "area": 532,
+         "at": {
+          "x": -3542.3,
+          "z": 2554.7
+         }
+        }
+       ],
+       "mappingSample": [
+        {
+         "from": "c_-3_2/B14726oj1c1mbge-P10iav791068g42",
+         "to": [
+          "B1edtltj1dj466o-P10iav791068g42"
+         ]
+        },
+        {
+         "from": "c_-3_2/B14726oj1c1mbge-P1ps1z1f16ap3bu",
+         "to": [
+          "B1edtltj1dj466o-P1ps1z1f16ap3bu"
+         ]
+        },
+        {
+         "from": "c_-3_2/B14726oj1c1mbge-P11b1qyq12mqy1n",
+         "to": [
+          "B1edtltj1dj466o-P11b1qyq12mqy1n"
+         ]
+        }
+       ]
+      },
+      {
+       "edge": "c_-5_2|c_-4_2",
+       "status": "healed",
+       "reason": null,
+       "ms": 4157,
+       "metrics": {
+        "blocks": 4,
+        "reserveStripsBefore": 0,
+        "reserveAreaBeforeM2": 0,
+        "parcelsBefore": 136,
+        "shallowSeamParcelsBefore": 0,
+        "parcelsAfter": 128,
+        "buildableAreaBeforeM2": 45881.9,
+        "buildableAreaAfterM2": 50352.8,
+        "buildingsBefore": 127,
+        "buildingsAfter": 115,
+        "floorAreaBeforeM2": 401265,
+        "floorAreaAfterM2": 349445,
+        "reserveAfter": [
+         {
+          "area": 403,
+          "reason": "frontage contact 5.0 m < 6 m"
+         },
+         {
+          "area": 477,
+          "reason": "buildable land starts 6.4 m behind the road edge (no real frontage)"
+         }
+        ],
+        "invalidParcels": 0,
+        "parcelsWithoutStreetAccess": 0,
+        "blockAreas": [
+         12230.5,
+         24489.6,
+         12230.5,
+         12230.5
+        ],
+        "areaDiffPctMax": 0.14
+       },
+       "refusedBlocks": [
+        {
+         "reason": "the block also reaches another region edge (corner block): it cannot be completed from these two regions",
+         "area": 93448.2,
+         "at": {
+          "x": -4846.7,
+          "z": 2495.5
+         }
+        },
+        {
+         "reason": "the block also reaches another region edge (corner block): it cannot be completed from these two regions",
+         "area": 1814.7,
+         "at": {
+          "x": -4649.7,
+          "z": 2550.1
+         }
+        }
+       ],
+       "boundaries": [
+        {
+         "region": "c_-5_2",
+         "reason": "corner block (another region edge)",
+         "area": 86388.2,
+         "at": {
+          "x": -4865.1,
+          "z": 2497.1
+         }
+        },
+        {
+         "region": "c_-5_2",
+         "reason": "corner block (another region edge)",
+         "area": 1418,
+         "at": {
+          "x": -4675.4,
+          "z": 2550.6
+         }
+        },
+        {
+         "region": "c_-4_2",
+         "reason": "corner block (another region edge)",
+         "area": 7659.3,
+         "at": {
+          "x": -4584.1,
+          "z": 2454.5
+         }
+        },
+        {
+         "region": "c_-4_2",
+         "reason": "corner block (another region edge)",
+         "area": 406.9,
+         "at": {
+          "x": -4586.6,
+          "z": 2553.3
+         }
+        }
+       ],
+       "mappingSample": [
+        {
+         "from": "c_-5_2/B0d5lj0t0oad1ys-P04p33e80qco67p",
+         "to": [
+          "B1hgd2ty0gsv891-P01ow14y055qpbl"
+         ]
+        },
+        {
+         "from": "c_-5_2/B0d5lj0t0oad1ys-P0gz5j7j1qihdea",
+         "to": [
+          "B1hgd2ty0gsv891-P11apni9115vj36"
+         ]
+        },
+        {
+         "from": "c_-5_2/B0d5lj0t0oad1ys-P0oy0k661gkw799",
+         "to": [
+          "B1hgd2ty0gsv891-P1m5a3di1filgcr"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "drag": "south",
+     "ms": 9810,
+     "grown": [
+      "c_-5_3"
+     ],
+     "seams": [
+      {
+       "edge": "c_-5_2|c_-5_3",
+       "status": "none",
+       "reason": "no cross-region block passed the checks",
+       "ms": 3835,
+       "metrics": null,
+       "refusedBlocks": [
+        {
+         "reason": "the block also reaches another region edge (corner block): it cannot be completed from these two regions",
+         "area": 139195.4,
+         "at": {
+          "x": -5091.2,
+          "z": 2575.6
+         }
+        },
+        {
+         "reason": "the block also reaches another region edge (corner block): it cannot be completed from these two regions",
+         "area": 16577.2,
+         "at": {
+          "x": -4660.3,
+          "z": 2585
+         }
+        },
+        {
+         "reason": "the block also reaches another region edge (corner block): it cannot be completed from these two regions",
+         "area": 18146.7,
+         "at": {
+          "x": -5587,
+          "z": 2611.7
+         }
+        },
+        {
+         "reason": "no fragment on c_-5_2 inside the window block",
+         "area": 33422.9,
+         "at": {
+          "x": -4814.5,
+          "z": 2617.4
+         }
+        }
+       ],
+       "boundaries": [
+        {
+         "region": "c_-5_2",
+         "reason": "corner block (another region edge)",
+         "area": 86388.2,
+         "at": {
+          "x": -4865.1,
+          "z": 2497.1
+         }
+        },
+        {
+         "region": "c_-5_2",
+         "reason": "corner block (another region edge)",
+         "area": 1418,
+         "at": {
+          "x": -4675.4,
+          "z": 2550.6
+         }
+        },
+        {
+         "region": "c_-5_2",
+         "reason": "corner block (another region edge)",
+         "area": 262.1,
+         "at": {
+          "x": -5616.1,
+          "z": 2554.3
+         }
+        },
+        {
+         "region": "c_-5_2",
+         "reason": "corner block (another region edge)",
+         "area": 575.1,
+         "at": {
+          "x": -5555.1,
+          "z": 2554.5
+         }
+        },
+        {
+         "region": "c_-5_2",
+         "reason": "corner block (another region edge)",
+         "area": 575.1,
+         "at": {
+          "x": -5475.1,
+          "z": 2554.5
+         }
+        },
+        {
+         "region": "c_-5_2",
+         "reason": "corner block (another region edge)",
+         "area": 575.1,
+         "at": {
+          "x": -5395.1,
+          "z": 2554.5
+         }
+        },
+        {
+         "region": "c_-5_2",
+         "reason": "corner block (another region edge)",
+         "area": 575.1,
+         "at": {
+          "x": -5315.1,
+          "z": 2554.5
+         }
+        },
+        {
+         "region": "c_-5_2",
+         "reason": "corner block (another region edge)",
+         "area": 575.1,
+         "at": {
+          "x": -5235.1,
+          "z": 2554.5
+         }
+        },
+        {
+         "region": "c_-5_3",
+         "reason": "corner block (another region edge)",
+         "area": 17371.5,
+         "at": {
+          "x": -5583.5,
+          "z": 2649.4
+         }
+        },
+        {
+         "region": "c_-5_3",
+         "reason": "corner block (another region edge)",
+         "area": 50768.7,
+         "at": {
+          "x": -5241.4,
+          "z": 2654.9
+         }
+        },
+        {
+         "region": "c_-5_3",
+         "reason": "refused (see blocks)",
+         "area": 33407.3,
+         "at": {
+          "x": -4820.5,
+          "z": 2621.3
+         }
+        },
+        {
+         "region": "c_-5_3",
+         "reason": "corner block (another region edge)",
+         "area": 11663.4,
+         "at": {
+          "x": -4670.3,
+          "z": 2682.2
+         }
+        },
+        {
+         "region": "c_-5_3",
+         "reason": "corner block (another region edge)",
+         "area": 3630.2,
+         "at": {
+          "x": -4621.9,
+          "z": 2674.2
+         }
+        }
+       ],
+       "mappingSample": []
+      }
+     ]
+    },
+    {
+     "drag": "diagonal",
+     "ms": 5828,
+     "grown": [
+      "c_-3_3"
+     ],
+     "seams": [
+      {
+       "edge": "c_-3_2|c_-3_3",
+       "status": "refused",
+       "reason": "reproduction gate: parcels of c_-3_3 need a rule that is not public (Local DNA {\"manhattan\":0.8672,\"venice\":0.1328})",
+       "ms": 1044,
+       "metrics": null,
+       "refusedBlocks": [],
+       "boundaries": [],
+       "mappingSample": []
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "seamId": "seam:c_-4_2|c_-3_2",
+     "parcels": 25,
+     "buildings": 22,
+     "parcelsOutsideApproved": 0,
+     "buildingsOutsideApproved": 0,
+     "buildingsOutsideParcel": 0,
+     "buildingsBelowShoreline": 0,
+     "parcelsOnWater": 0,
+     "parcelsWithoutFrontage": 0,
+     "frontageRefsMissing": 0,
+     "frontageAxisVsRoadMaxDeg": 0,
+     "roadPointsInsideCompletedBlocks": 0,
+     "buildingOverlaps": 0,
+     "removedOutsideFragments": 0,
+     "ok": true
+    },
+    {
+     "seamId": "seam:c_-5_2|c_-4_2",
+     "parcels": 128,
+     "buildings": 115,
+     "parcelsOutsideApproved": 0,
+     "buildingsOutsideApproved": 0,
+     "buildingsOutsideParcel": 0,
+     "buildingsBelowShoreline": 0,
+     "parcelsOnWater": 0,
+     "parcelsWithoutFrontage": 0,
+     "frontageRefsMissing": 0,
+     "frontageAxisVsRoadMaxDeg": 0,
+     "roadPointsInsideCompletedBlocks": 0,
+     "buildingOverlaps": 0,
+     "removedOutsideFragments": 0,
+     "ok": true
+    }
+   ],
+   "leftovers": [
+    {
+     "region": "c_-5_2",
+     "origin": true,
+     "parcel": "B00illll08pp30k-P1mw9oig1102c75",
+     "depthM": 8.5,
+     "widthM": 4.8,
+     "areaM2": 104,
+     "frontageM": 22,
+     "type": "corner",
+     "edges": [
+      "maxZ:c_-5_3"
+     ],
+     "regionEdgeRearM": null,
+     "at": {
+      "x": -5588,
+      "z": 2553
+     }
+    },
+    {
+     "region": "c_-5_2",
+     "origin": true,
+     "parcel": "B00illll08pp30k-P1u12q1107lkmms",
+     "depthM": 8.5,
+     "widthM": 4.8,
+     "areaM2": 108.6,
+     "frontageM": 16,
+     "type": "road",
+     "edges": [
+      "maxZ:c_-5_3"
+     ],
+     "regionEdgeRearM": null,
+     "at": {
+      "x": -5572.2,
+      "z": 2553
+     }
+    },
+    {
+     "region": "c_-5_2",
+     "origin": true,
+     "parcel": "B03myl1q1w9bp47-P1injgo810kbaxd",
+     "depthM": 8.5,
+     "widthM": 5,
+     "areaM2": 119.5,
+     "frontageM": 23,
+     "type": "corner",
+     "edges": [
+      "maxZ:c_-5_3"
+     ],
+     "regionEdgeRearM": null,
+     "at": {
+      "x": -5459.2,
+      "z": 2553
+     }
+    },
+    {
+     "region": "c_-5_2",
+     "origin": true,
+     "parcel": "B03myl1q1w9bp47-P1msqjbh0uip1sk",
+     "depthM": 8.5,
+     "widthM": 4.8,
+     "areaM2": 108.6,
+     "frontageM": 16,
+     "type": "road",
+     "edges": [
+      "maxZ:c_-5_3"
+     ],
+     "regionEdgeRearM": null,
+     "at": {
+      "x": -5492.2,
+      "z": 2553
+     }
+    },
+    {
+     "region": "c_-5_2",
+     "origin": true,
+     "parcel": "B03myl1q1w9bp47-P0vid43b0br7u3e",
+     "depthM": 8.5,
+     "widthM": 4.8,
+     "areaM2": 108.6,
+     "frontageM": 15,
+     "type": "road",
+     "edges": [
+      "maxZ:c_-5_3"
+     ],
+     "regionEdgeRearM": null,
+     "at": {
+      "x": -5475.7,
+      "z": 2553
+     }
+    },
+    {
+     "region": "c_-5_2",
+     "origin": true,
+     "parcel": "B0g2ez5v00fq7hu-P0fts2xv10nvc32",
+     "depthM": 8.5,
+     "widthM": 5,
+     "areaM2": 119.6,
+     "frontageM": 23,
+     "type": "corner",
+     "edges": [
+      "maxZ:c_-5_3"
+     ],
+     "regionEdgeRearM": null,
+     "at": {
+      "x": -5219.2,
+      "z": 2553
+     }
+    },
+    {
+     "region": "c_-5_2",
+     "origin": true,
+     "parcel": "B0g2ez5v00fq7hu-P0khsh581n1xyct",
+     "depthM": 8.5,
+     "widthM": 4.8,
+     "areaM2": 104,
+     "frontageM": 22,
+     "type": "corner",
+     "edges": [
+      "maxZ:c_-5_3"
+     ],
+     "regionEdgeRearM": null,
+     "at": {
+      "x": -5268,
+      "z": 2553
+     }
+    },
+    {
+     "region": "c_-5_2",
+     "origin": true,
+     "parcel": "B0g2ez5v00fq7hu-P0tzugap1uf9ag0",
+     "depthM": 8.5,
+     "widthM": 4.8,
+     "areaM2": 108.6,
+     "frontageM": 16,
+     "type": "road",
+     "edges": [
+      "maxZ:c_-5_3"
+     ],
+     "regionEdgeRearM": null,
+     "at": {
+      "x": -5252.2,
+      "z": 2553
+     }
+    },
+    {
+     "region": "c_-5_2",
+     "origin": true,
+     "parcel": "B0g2ez5v00fq7hu-P19sxik31dpnfnq",
+     "depthM": 8.5,
+     "widthM": 4.8,
+     "areaM2": 108.6,
+     "frontageM": 15,
+     "type": "road",
+     "edges": [
+      "maxZ:c_-5_3"
+     ],
+     "regionEdgeRearM": null,
+     "at": {
+      "x": -5235.7,
+      "z": 2553
+     }
+    },
+    {
+     "region": "c_-5_2",
+     "origin": true,
+     "parcel": "B11dsf880tdi8sx-P0ctel7308oju7m",
+     "depthM": 9.3,
+     "widthM": 4.9,
+     "areaM2": 117.7,
+     "frontageM": 13,
+     "type": "road",
+     "edges": [
+      "minX:empty",
+      "maxZ:c_-5_3"
+     ],
+     "regionEdgeRearM": null,
+     "at": {
+      "x": -5632,
+      "z": 2552
+     }
+    },
+    {
+     "region": "c_-5_2",
+     "origin": true,
+     "parcel": "B1bku6uy155zqvv-P13cgoh51kutf2g",
+     "depthM": 8.5,
+     "widthM": 5,
+     "areaM2": 119.7,
+     "frontageM": 23,
+     "type": "corner",
+     "edges": [
+      "maxZ:c_-5_3"
+     ],
+     "regionEdgeRearM": null,
+     "at": {
+      "x": -5379.2,
+      "z": 2553
+     }
+    },
+    {
+     "region": "c_-5_2",
+     "origin": true,
+     "parcel": "B1bku6uy155zqvv-P0rcf20g13reyol",
+     "depthM": 8.5,
+     "widthM": 4.8,
+     "areaM2": 103.9,
+     "frontageM": 22,
+     "type": "corner",
+     "edges": [
+      "maxZ:c_-5_3"
+     ],
+     "regionEdgeRearM": null,
+     "at": {
+      "x": -5428,
+      "z": 2553
+     }
+    },
+    {
+     "region": "c_-5_2",
+     "origin": true,
+     "parcel": "B1bku6uy155zqvv-P02t13jj11za1gy",
+     "depthM": 8.5,
+     "widthM": 4.8,
+     "areaM2": 108.6,
+     "frontageM": 16,
+     "type": "road",
+     "edges": [
+      "maxZ:c_-5_3"
+     ],
+     "regionEdgeRearM": null,
+     "at": {
+      "x": -5412.2,
+      "z": 2553
+     }
+    },
+    {
+     "region": "c_-5_2",
+     "origin": true,
+     "parcel": "B1bku6uy155zqvv-P1ei5f4z1e4ud3y",
+     "depthM": 8.5,
+     "widthM": 4.8,
+     "areaM2": 108.6,
+     "frontageM": 15,
+     "type": "road",
+     "edges": [
+      "maxZ:c_-5_3"
+     ],
+     "regionEdgeRearM": null,
+     "at": {
+      "x": -5395.7,
+      "z": 2553
+     }
+    },
+    {
+     "region": "c_-5_2",
+     "origin": true,
+     "parcel": "B1is785u1a80ig7-P0vratvd06z2f00",
+     "depthM": 8.5,
+     "widthM": 5,
+     "areaM2": 119.7,
+     "frontageM": 23,
+     "type": "corner",
+     "edges": [
+      "maxZ:c_-5_3"
+     ],
+     "regionEdgeRearM": null,
+     "at": {
+      "x": -5299.2,
+      "z": 2553
+     }
+    },
+    {
+     "region": "c_-5_2",
+     "origin": true,
+     "parcel": "B1is785u1a80ig7-P1g5ayko00zg92x",
+     "depthM": 8.5,
+     "widthM": 4.8,
+     "areaM2": 104,
+     "frontageM": 22,
+     "type": "corner",
+     "edges": [
+      "maxZ:c_-5_3"
+     ],
+     "regionEdgeRearM": null,
+     "at": {
+      "x": -5348,
+      "z": 2553
+     }
+    },
+    {
+     "region": "c_-5_2",
+     "origin": true,
+     "parcel": "B1is785u1a80ig7-P0pb55mh08db9kg",
+     "depthM": 8.5,
+     "widthM": 4.8,
+     "areaM2": 108.6,
+     "frontageM": 16,
+     "type": "road",
+     "edges": [
+      "maxZ:c_-5_3"
+     ],
+     "regionEdgeRearM": null,
+     "at": {
+      "x": -5332.2,
+      "z": 2553
+     }
+    },
+    {
+     "region": "c_-5_2",
+     "origin": true,
+     "parcel": "B1is785u1a80ig7-P0co58kj1tmxr66",
+     "depthM": 8.5,
+     "widthM": 4.8,
+     "areaM2": 108.6,
+     "frontageM": 15,
+     "type": "road",
+     "edges": [
+      "maxZ:c_-5_3"
+     ],
+     "regionEdgeRearM": null,
+     "at": {
+      "x": -5315.7,
+      "z": 2553
+     }
+    },
+    {
+     "region": "c_-5_2",
+     "origin": true,
+     "parcel": "B1wtpwnq149sajl-P1ynf6hk1u70k4d",
+     "depthM": 22.5,
+     "widthM": 3.5,
+     "areaM2": 130.5,
+     "frontageM": 14,
+     "type": "road",
+     "edges": [
+      "minX:empty"
+     ],
+     "regionEdgeRearM": null,
+     "at": {
+      "x": -5632,
+      "z": 2308.7
+     }
+    },
+    {
+     "region": "c_-5_3",
+     "origin": false,
+     "parcel": "B05ut33w0gyh497-P0pybvy61n0gshh",
+     "depthM": 31.2,
+     "widthM": 5.4,
+     "areaM2": 198.1,
+     "frontageM": 10,
+     "type": "road",
+     "edges": [
+      "minZ:c_-5_2"
+     ],
+     "regionEdgeRearM": 31.2,
+     "at": {
+      "x": -4708,
+      "z": 2560
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+  "task": "CITY-02C production verification",
+  "testedAt": "2026-11-22T22:49:28.399Z",
+  "checks": [
+    {
+      "id": "built-exclusion",
+      "text": "the built page refuses a chunk inside a 5 x 5 exclusion",
+      "pass": true,
+      "detail": [
+        "Inside the 5 x 5 exclusion of origin-1 (+2, +1 cells).",
+        "Venice needs usable waterfront in this chunk."
+      ]
+    },
+    {
+      "id": "built-world",
+      "text": "the built page plants, moves, founds and grows the preferred chunk toward the other city",
+      "pass": true,
+      "detail": [
+        "plant",
+        "plant",
+        "move",
+        "found",
+        "found",
+        "grow"
+      ]
+    },
+    {
+      "id": "built-errors",
+      "text": "no page errors in the built page",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "built-replay",
+      "text": "the built page history replays exactly in Node",
+      "pass": true,
+      "detail": "66d43737"
+    }
+  ],
+  "errors": []
+}

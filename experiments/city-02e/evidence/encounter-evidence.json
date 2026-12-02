@@ -1,0 +1,211 @@
+{
+  "task": "CITY-02E encounter states on the CITY-02D reference world",
+  "source": "experiments/city-02d/evidence/world-history.json",
+  "steps": [
+    {
+      "kind": "plant",
+      "at": [
+        -4,
+        0
+      ],
+      "accepted": true,
+      "state": null,
+      "flags": null,
+      "nearestRegionsM": null,
+      "negotiatedRegions": []
+    },
+    {
+      "kind": "plant",
+      "at": [
+        -4,
+        -4
+      ],
+      "accepted": true,
+      "state": null,
+      "flags": null,
+      "nearestRegionsM": null,
+      "negotiatedRegions": []
+    },
+    {
+      "kind": "found",
+      "at": [
+        "origin-1",
+        ""
+      ],
+      "accepted": true,
+      "state": null,
+      "flags": null,
+      "nearestRegionsM": null,
+      "negotiatedRegions": []
+    },
+    {
+      "kind": "found",
+      "at": [
+        "origin-2",
+        ""
+      ],
+      "accepted": true,
+      "state": "APART",
+      "flags": {
+        "approaching": false,
+        "adjacent": false,
+        "networkConnected": false,
+        "morphologicallyNegotiated": false,
+        "fused": false
+      },
+      "nearestRegionsM": 4096,
+      "negotiatedRegions": []
+    },
+    {
+      "kind": "grow",
+      "at": [
+        -4,
+        -1
+      ],
+      "accepted": true,
+      "state": "APART",
+      "flags": {
+        "approaching": false,
+        "adjacent": false,
+        "networkConnected": false,
+        "morphologicallyNegotiated": false,
+        "fused": false
+      },
+      "nearestRegionsM": 3072,
+      "negotiatedRegions": []
+    },
+    {
+      "kind": "grow",
+      "at": [
+        -4,
+        -3
+      ],
+      "accepted": true,
+      "state": "APPROACHING",
+      "flags": {
+        "approaching": true,
+        "adjacent": false,
+        "networkConnected": false,
+        "morphologicallyNegotiated": false,
+        "fused": false
+      },
+      "nearestRegionsM": 2048,
+      "negotiatedRegions": []
+    },
+    {
+      "kind": "grow",
+      "at": [
+        -4,
+        -2
+      ],
+      "accepted": true,
+      "state": "MORPHOLOGICALLY_NEGOTIATED",
+      "flags": {
+        "approaching": true,
+        "adjacent": true,
+        "networkConnected": false,
+        "morphologicallyNegotiated": true,
+        "fused": false
+      },
+      "nearestRegionsM": 1024,
+      "negotiatedRegions": [
+        "c_-4_-2"
+      ]
+    },
+    {
+      "kind": "grow",
+      "at": [
+        -5,
+        -4
+      ],
+      "accepted": true,
+      "state": "MORPHOLOGICALLY_NEGOTIATED",
+      "flags": {
+        "approaching": true,
+        "adjacent": true,
+        "networkConnected": false,
+        "morphologicallyNegotiated": true,
+        "fused": false
+      },
+      "nearestRegionsM": 1024,
+      "negotiatedRegions": [
+        "c_-4_-2"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "contact-states",
+      "text": "on a world whose cities meet, the encounter state reaches contact (ADJACENT or beyond) from real flags, and negotiated regions are reported by id",
+      "pass": true,
+      "detail": {
+        "reached": [
+          "APART",
+          "APPROACHING",
+          "MORPHOLOGICALLY_NEGOTIATED"
+        ],
+        "final": {
+          "pair": [
+            "manhattanGrid",
+            "veniceWaterNetwork"
+          ],
+          "state": "MORPHOLOGICALLY_NEGOTIATED",
+          "flags": {
+            "approaching": true,
+            "adjacent": true,
+            "networkConnected": false,
+            "morphologicallyNegotiated": true,
+            "fused": false
+          },
+          "nearestRegionsM": 1024,
+          "negotiatedRegions": [
+            "c_-4_-2"
+          ],
+          "fusedBlocker": "FUSED requires a verified road join, negotiated morphology on both sides and a mixed-DNA seam rule; the seam rule is not implemented (see CITY-02D residual)"
+        }
+      }
+    },
+    {
+      "id": "monotone",
+      "text": "the state never moves backwards while both cities only grow",
+      "pass": true,
+      "detail": [
+        "APART",
+        "APART",
+        "APPROACHING",
+        "MORPHOLOGICALLY_NEGOTIATED",
+        "MORPHOLOGICALLY_NEGOTIATED"
+      ]
+    },
+    {
+      "id": "no-fake-fusion",
+      "text": "FUSED is never reported; the blocker (no mixed-DNA seam rule) is stated",
+      "pass": true,
+      "detail": "FUSED requires a verified road join, negotiated morphology on both sides and a mixed-DNA seam rule; the seam rule is not implemented (see CITY-02D residual)"
+    }
+  ],
+  "final": {
+    "pair": [
+      "manhattanGrid",
+      "veniceWaterNetwork"
+    ],
+    "state": "MORPHOLOGICALLY_NEGOTIATED",
+    "flags": {
+      "approaching": true,
+      "adjacent": true,
+      "networkConnected": false,
+      "morphologicallyNegotiated": true,
+      "fused": false
+    },
+    "nearestRegionsM": 1024,
+    "negotiatedRegions": [
+      "c_-4_-2"
+    ],
+    "fusedBlocker": "FUSED requires a verified road join, negotiated morphology on both sides and a mixed-DNA seam rule; the seam rule is not implemented (see CITY-02D residual)"
+  },
+  "reached": [
+    "APART",
+    "APPROACHING",
+    "MORPHOLOGICALLY_NEGOTIATED"
+  ]
+}

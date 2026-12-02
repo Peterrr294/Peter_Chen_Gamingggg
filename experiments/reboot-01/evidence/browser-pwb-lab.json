@@ -1,0 +1,341 @@
+{
+ "task": "REBOOT-01-PWB lab",
+ "testedAt": "2026-12-01T05:41:20.683Z",
+ "port": 4541,
+ "seed": 6202,
+ "checks": [
+  {
+   "id": "defaults",
+   "pass": true,
+   "detail": {
+    "viz": "painterly",
+    "tc": {
+     "paused": false,
+     "scale": 1,
+     "effective": 1,
+     "simTime": 3.2519,
+     "pendingSteps": 0,
+     "fixedDt": 0.016666666666666666
+    },
+    "particles": 1600,
+    "kinds": {
+     "mist": 736,
+     "alpine": 352,
+     "breeze": 512
+    }
+   }
+  },
+  {
+   "id": "pause freezes sim clock and agents",
+   "pass": true,
+   "detail": {
+    "p0": 7.2197,
+    "p1": 7.2197
+   }
+  },
+  {
+   "id": "step advances exactly one 1/60 s frame",
+   "pass": true,
+   "detail": {
+    "before": 7.2197,
+    "after": 7.2364
+   }
+  },
+  {
+   "id": "time scale 0.25x / 1x / 4x",
+   "pass": true,
+   "detail": {
+    "r025": 0.25,
+    "r1": 0.999,
+    "r4": 4
+   }
+  },
+  {
+   "id": "Auto-Grow waits while paused",
+   "pass": true,
+   "detail": {
+    "n0": 102,
+    "n1": 102
+   }
+  },
+  {
+   "id": "Painterly re-render noise floor (no mode change)",
+   "pass": true,
+   "detail": [
+    {
+     "px": 19,
+     "maxDelta": 1,
+     "share": 0.000014
+    },
+    {
+     "px": 54,
+     "maxDelta": 1,
+     "share": 0.000038
+    },
+    {
+     "px": 26,
+     "maxDelta": 1,
+     "share": 0.000019
+    }
+   ]
+  },
+  {
+   "id": "every analytic viz mode repaints the frame; no GL error",
+   "pass": true,
+   "detail": {
+    "slope": 0.862696,
+    "hypsometric": 0.862696,
+    "normals": 0.862696,
+    "wireframe": 0.443468,
+    "dna": 0.862696,
+    "painterly": 0.000014
+   }
+  },
+  {
+   "id": "Painterly after a full mode cycle is within the re-render noise floor",
+   "pass": true,
+   "detail": {
+    "px": 19,
+    "maxDelta": 1,
+    "share": 0.000014,
+    "uViz": 0,
+    "wire": false,
+    "dnaN": 1,
+    "legend": false,
+    "gl": 0
+   }
+  },
+  {
+   "id": "wireframe flag only in Wireframe; DNA field uploaded",
+   "pass": true,
+   "detail": {
+    "dnaN": 1
+   }
+  },
+  {
+   "id": "World hash unchanged by every lab control and equal to Node replay",
+   "pass": true,
+   "detail": {
+    "hash0": "e430f347",
+    "hash1": "e430f347",
+    "exported": "e430f347"
+   }
+  },
+  {
+   "id": "agent vision draws perception helpers",
+   "pass": true,
+   "detail": {
+    "on": true,
+    "drawn": 115,
+    "yielding": 1
+   }
+  },
+  {
+   "id": "0 page / console / WebGL errors",
+   "pass": true,
+   "detail": []
+  }
+ ],
+ "world": {
+  "origins": [
+   "venice"
+  ],
+  "blocks": 102,
+  "hash": "e430f347"
+ },
+ "vizCycle": {
+  "frame": [
+   1707,
+   822
+  ],
+  "noise": [
+   {
+    "px": 19,
+    "maxDelta": 1,
+    "share": 0.000014
+   },
+   {
+    "px": 54,
+    "maxDelta": 1,
+    "share": 0.000038
+   },
+   {
+    "px": 26,
+    "maxDelta": 1,
+    "share": 0.000019
+   }
+  ],
+  "modes": {
+   "slope": {
+    "px": 1210496,
+    "maxDelta": 128,
+    "share": 0.862696,
+    "uViz": 1,
+    "wire": false,
+    "dnaN": 1,
+    "legend": true,
+    "gl": 0
+   },
+   "hypsometric": {
+    "px": 1210496,
+    "maxDelta": 133,
+    "share": 0.862696,
+    "uViz": 2,
+    "wire": false,
+    "dnaN": 1,
+    "legend": true,
+    "gl": 0
+   },
+   "normals": {
+    "px": 1210496,
+    "maxDelta": 226,
+    "share": 0.862696,
+    "uViz": 3,
+    "wire": false,
+    "dnaN": 1,
+    "legend": true,
+    "gl": 0
+   },
+   "wireframe": {
+    "px": 622254,
+    "maxDelta": 208,
+    "share": 0.443468,
+    "uViz": 0,
+    "wire": true,
+    "dnaN": 1,
+    "legend": true,
+    "gl": 0
+   },
+   "dna": {
+    "px": 1210496,
+    "maxDelta": 225,
+    "share": 0.862696,
+    "uViz": 4,
+    "wire": false,
+    "dnaN": 1,
+    "legend": true,
+    "gl": 0
+   },
+   "painterly": {
+    "px": 19,
+    "maxDelta": 1,
+    "share": 0.000014,
+    "uViz": 0,
+    "wire": false,
+    "dnaN": 1,
+    "legend": false,
+    "gl": 0
+   }
+  }
+ },
+ "shots": [
+  {
+   "file": "reboot-01-pwb-viz-slope-after.png",
+   "viz": "slope",
+   "camera": {
+    "target": {
+     "x": 2533.5,
+     "z": 2358.5
+    },
+    "yaw": 0,
+    "pitchDeg": -46,
+    "dist": 4300
+   },
+   "peak": {
+    "x": 2814,
+    "z": 1314,
+    "h": 86.36567687988281
+   },
+   "perf": {
+    "fps": 143.9,
+    "drawCalls": 178,
+    "triangles": 2290847,
+    "lines": 17628,
+    "points": 1600,
+    "agents": 164,
+    "particles": 1600,
+    "vision": 0
+   },
+   "wind": {
+    "on": true,
+    "particles": 1600,
+    "kinds": {
+     "mist": 736,
+     "alpine": 352,
+     "breeze": 512
+    },
+    "simTime": 19.32,
+    "params": {
+     "count": 1600,
+     "speed": 6.5,
+     "heading": 0.55,
+     "coastBand": 180,
+     "alpineY": 45,
+     "deflect": 0.85,
+     "ridgeLift": 1,
+     "eddy": 1.6
+    }
+   }
+  },
+  {
+   "file": "reboot-01-pwb-agents-vision-after.png",
+   "viz": "painterly",
+   "dna": "venice",
+   "timeScale": 0.25,
+   "camera": {
+    "target": {
+     "x": 2294.901777397137,
+     "z": 2531.1770399731504,
+     "n": 29
+    },
+    "yaw": 0.35,
+    "pitchDeg": -52,
+    "dist": 270
+   },
+   "vision": {
+    "on": true,
+    "drawn": 115,
+    "yielding": 1
+   },
+   "agents": {
+    "total": 164,
+    "states": {
+     "commute": 97,
+     "gather": 13,
+     "wander": 50,
+     "canal": 4
+    },
+    "yieldingNow": 1
+   },
+   "perf": {
+    "fps": 141.6,
+    "drawCalls": 41,
+    "triangles": 2288711,
+    "lines": 19008,
+    "points": 1600,
+    "agents": 164,
+    "particles": 1600,
+    "vision": 115
+   }
+  }
+ ],
+ "layout": {
+  "scrollW": 1707,
+  "innerW": 1680,
+  "overflowing": [
+   "NAV:1689",
+   "tool-cluster:1689",
+   "export:1689"
+  ],
+  "labBar": [
+   379,
+   1368
+  ]
+ },
+ "gl": {
+  "error": 0,
+  "lost": false,
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+ },
+ "errors": []
+}

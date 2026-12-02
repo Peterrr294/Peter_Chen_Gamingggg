@@ -18,6 +18,7 @@
 import { computeMatchMetrics, matchCity } from '../seed-terrain/CityMatcher.js';
 import { generateRawLayer, generateTerrainLayer, generateNetworkLayer } from '../world-grid/WorldGrid.js';
 import { CITY_DNA } from '../seed-terrain/cityMatchRules.js';
+import { createEnvironment } from '../p00b-road-front/environment.js';
 import { TRANSITION } from '../seed-terrain/config.js';
 import { CITY_GROWTH, CITY_ORDER, GROWTH_VERSION, RULES, cellKey, cellOf, normaliseParams, unit } from './growthConfig.js';
 
@@ -33,11 +34,25 @@ const worldOf = cell => ({ variation: cell.variation, transitionWidth: TRANSITIO
 const slotOf = (cell, cityId) => ({ chunkId: cell.chunkId, landform: cell.landform, terrainSeed: cell.terrainSeed, worldOrigin: cell.worldOrigin, cityId });
 
 // Single-chunk chain for one cell: raw terrain → fields + analysis (the terrain layer) → optional network.
-export function terrainOf(cell) {
+// WORLD-01 (optional): continuousSeed = world seed → height and water are sampled from one continuous world function
+// (p00b-road-front/environment.js) on the same 4 m grid, so neighbouring chunks share their edge samples exactly (no
+// seams). Without it (default) the landform template is used as before.
+const environments = new Map();
+// CITY-02A (opt-in, additive): a scoped continuous terrain source for one synchronous call tree (Terrain Genesis worlds).
+// `source` = { seed, key, point(x, z) -> { elevation, water } }. It is used only while `fn` runs and only for its own seed;
+// without an active scope (the default) terrainOf is unchanged.
+let scopedSource = null;
+export function withContinuousTerrain(source, fn) { const prev = scopedSource; scopedSource = source; try { return fn(); } finally { scopedSource = prev; } }
+export function terrainOf(cell, continuousSeed = null) {
   const world = worldOf(cell);
   const slot = slotOf(cell, null);
   const raw = generateRawLayer(world, slot);
-  return generateTerrainLayer(world, slot, raw, { height: raw.chunk.height, waterSurface: raw.chunk.waterSurface }, `${cell.chunkId}|${cell.landform}|${cell.terrainSeed}|${cell.variation}`);
+  if (continuousSeed === null) return generateTerrainLayer(world, slot, raw, { height: raw.chunk.height, waterSurface: raw.chunk.waterSurface }, `${cell.chunkId}|${cell.landform}|${cell.terrainSeed}|${cell.variation}`);
+  if (!environments.has(continuousSeed)) environments.set(continuousSeed, createEnvironment(continuousSeed));
+  const scoped = scopedSource && scopedSource.seed === continuousSeed ? scopedSource : null;
+  const env = scoped ?? environments.get(continuousSeed); const g = raw.chunk.grid; const n = g.columns * g.columns; const height = new Float32Array(n); const waterSurface = new Float32Array(n).fill(NaN);
+  for (let r = 0; r < g.columns; r += 1) for (let c = 0; c < g.columns; c += 1) { const p = env.point(g.originX - g.size / 2 + c * g.spacing, g.originZ - g.size / 2 + r * g.spacing); height[r * g.columns + c] = p.elevation; if (p.water) waterSurface[r * g.columns + c] = p.elevation + 1; }
+  return generateTerrainLayer(world, slot, raw, { height, waterSurface }, `${cell.chunkId}|continuous:${continuousSeed}${scoped ? `|${scoped.key}` : ''}`);
 }
 export const networkOf = (cell, cityId, terrain) => generateNetworkLayer(worldOf(cell), slotOf(cell, cityId), terrain);
 

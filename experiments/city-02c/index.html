@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="page-type" content="software" />
+  <meta name="description" content="Plant Urban DNA origins on an unknown grid world, found cities, and guide their growth." />
+  <meta name="theme-color" content="#d0d4d8" />
+  <title>A City of Cities — Grid Origins</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./grid.css" />
+</head>
+<body>
+  <a class="skip-link" href="#world">Skip to map</a>
+  <header>
+    <div class="identity"><h1>A City of Cities</h1><output id="worldLabel">Unknown world · plant Urban DNA origins</output></div>
+    <nav aria-label="World actions">
+      <button id="undo" type="button" title="Undo the last event (exact re-execution of the history)" disabled>Undo</button>
+      <button id="replay" type="button" disabled>Replay</button>
+      <button id="skip" type="button" hidden>Skip</button>
+      <button id="animation" type="button" aria-pressed="true">Animation</button>
+      <button id="export" type="button">Export</button>
+    </nav>
+  </header>
+  <main id="world" tabindex="0" aria-label="World map. Plant: click the map to plant the selected DNA seed. Grow: click a lot to grow, hold and move to pull. Right drag or Space drag pans; wheel zooms.">
+    <canvas id="map" aria-label="Generated cells, city origins, streets, parcels and buildings"></canvas>
+    <aside id="composer" aria-label="Ocean seeds">
+      <section>
+        <h2>Grid Origins</h2>
+        <form id="seedForm" class="seed-row"><input id="seed" type="number" min="1" max="99999" step="1" value="6202" aria-label="World Seed" /><button id="loadSeed" type="submit">New world</button></form>
+        <div class="row" role="group" aria-label="Tool"><button type="button" data-tool="setup" aria-pressed="true">Plant</button><button type="button" data-tool="world" aria-pressed="false">Grow</button></div>
+        <fieldset><legend>Urban DNA</legend>
+          <label><input type="radio" name="dna" value="manhattanGrid" checked /> Manhattan</label>
+          <label><input type="radio" name="dna" value="veniceWaterNetwork" /> Venice</label>
+        </fieldset>
+        <ol id="originList" aria-label="City origins"></ol>
+        <p id="placementMsg" role="status"></p>
+        <p class="muted">The grid is the 1,024 m growth-chunk grid. An origin occupies one chunk; no other origin may use the 5 x 5 chunks around it, and different DNAs also keep 4,096 m apart (tinted cells). Drag a planted origin to move it.</p><button id="branch" type="button" disabled>Branch plan (re-plan founded origins)</button>
+        <p id="tileInfo" class="muted"></p>
+        <h3>Event history</h3>
+        <ol id="growthLog" aria-label="World events"></ol>
+      </section>
+    </aside>
+    <div id="hint">Plant: choose a DNA and click the map.</div>
+    <div id="integration" hidden></div>
+    <div id="commitCount" aria-live="off">0 events</div>
+    <div id="transition" role="status" hidden></div>
+  </main>
+  <footer><p id="status" role="status" aria-live="polite">Preparing the world grid…</p><p class="keys">Pan: right drag / Space + drag · Zoom: wheel · Undo: Ctrl+Z</p></footer>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

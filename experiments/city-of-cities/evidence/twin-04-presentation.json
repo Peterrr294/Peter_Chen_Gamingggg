@@ -1,0 +1,146 @@
+{
+  "task": "TWIN-04 presentation readiness",
+  "testedAt": "2026-11-11T15:26:35.904Z",
+  "checks": [
+    {
+      "name": "page loads the demo: 36 regions, step 34, two cities, RoadGraph connected",
+      "pass": true,
+      "detail": "{\"fezOrganicCore\":14,\"manhattanGrid\":22}; path 6495 m, 1 cross-city join(s); ready 42385 ms"
+    },
+    {
+      "name": "camera controls work after loading (drag and zoom move the camera)",
+      "pass": true,
+      "detail": "[-2560,4201.49,1] → [-2560,3493.08,0]"
+    },
+    {
+      "name": "Grow works after loading: step 35 adds the Node reference region (network excluded: known axisDeg rounding)",
+      "pass": true,
+      "detail": "READY · 2 CITIES · 37 CHUNKS · GROWTH STEP 35"
+    },
+    {
+      "name": "Reset reloads the saved stage: step 34, 36 regions, same signatures, same vegetation, path intact; Grow enabled again",
+      "pass": true,
+      "detail": "READY · 2 CITIES · 36 CHUNKS · GROWTH STEP 34; ready 44863 ms"
+    },
+    {
+      "name": "reloading the page produces the same result (signatures, vegetation hash, RoadGraph path)",
+      "pass": true,
+      "detail": "vegetation hash 255180679; path 6495 m; ready 46257 ms"
+    },
+    {
+      "name": "no console or page errors during the whole demo sequence",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "screenshots": {
+    "twin-04-presentation-world-axo.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/twin-04-presentation-world-axo.png",
+      "caption": "Seed 6202, Manhattan x Fez, TWIN-04 snapshot, full twin world, axonometric view (Manhattan grid south, Fez organic north, river between)"
+    },
+    "twin-04-presentation-roads-top.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/twin-04-presentation-roads-top.png",
+      "caption": "Seed 6202, Manhattan x Fez, TWIN-04 snapshot, road network, top view (buildings and vegetation switched off)"
+    },
+    "twin-04-presentation-boundary-closeup.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/twin-04-presentation-boundary-closeup.png",
+      "caption": "Seed 6202, Manhattan x Fez, TWIN-04 snapshot, inter-city boundary close-up: Fez c_-2_0 (north) meets Manhattan c_-2_1 (south); the recorded join sits on this edge"
+    },
+    "twin-04-presentation-roadgraph-debug.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/twin-04-presentation-roadgraph-debug.png",
+      "caption": "Seed 6202, Manhattan x Fez, TWIN-04 snapshot, RoadGraph debug: path Manhattan root → Fez root (yellow), recorded join (magenta), bridge (cyan)"
+    },
+    "twin-04-presentation-morphology-contrast.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/twin-04-presentation-morphology-contrast.png",
+      "caption": "Seed 6202, Manhattan x Fez, TWIN-04 snapshot, morphology contrast at the meeting edge: Manhattan grid (west) and Fez organic lanes (east), same terrain function"
+    },
+    "twin-04-presentation-grow-before.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/twin-04-presentation-grow-before.png",
+      "caption": "Seed 6202, Manhattan x Fez, TWIN-04 snapshot, growth before: step 34, the cell of the next step (c_-4_5) still empty"
+    },
+    "twin-04-presentation-grow-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/twin-04-presentation-grow-after.png",
+      "caption": "Seed 6202, Manhattan x Fez, TWIN-04 snapshot, growth after: step 35 adds c_-4_5 (manhattanGrid), same camera"
+    }
+  },
+  "demo": {
+    "url": "/experiments/city-of-cities/index.html?world=twin",
+    "seed": 6202,
+    "stage": "after contact",
+    "growthStep": 34,
+    "regions": 36,
+    "regionsByCity": {
+      "fezOrganicCore": 14,
+      "manhattanGrid": 22
+    },
+    "activeDNA": [
+      {
+        "cityId": "fezOrganicCore",
+        "origin": "c_-1_-3",
+        "morphology": {
+          "strategy": "organic",
+          "networkRegularity": 0.15,
+          "streetDensity": "measured on the generated network",
+          "parcelRegularity": 0,
+          "parcelScale": "10 × 22",
+          "buildingDensity": 0.85,
+          "buildingHeight": 8,
+          "waterfrontPreference": 0.3,
+          "organicity": 0.85
+        }
+      },
+      {
+        "cityId": "manhattanGrid",
+        "origin": "c_-4_0",
+        "morphology": {
+          "strategy": "grid",
+          "networkRegularity": 1,
+          "streetDensity": "measured on the generated network",
+          "parcelRegularity": 1,
+          "parcelScale": "15 × 32",
+          "buildingDensity": 0.92,
+          "buildingHeight": 63,
+          "waterfrontPreference": 0.2,
+          "organicity": 0
+        }
+      }
+    ],
+    "roadGraph": {
+      "reachable": true,
+      "crossings": 1,
+      "lengthM": 6495,
+      "from": "c_-4_0:109",
+      "to": "c_-1_-3:47",
+      "nodes": 80,
+      "chunks": [
+        "c_-4_0",
+        "c_-3_0",
+        "c_-3_1",
+        "c_-2_1",
+        "c_-2_0",
+        "c_-2_-1",
+        "c_-2_-2",
+        "c_-2_-3",
+        "c_-1_-3"
+      ],
+      "invalidJoins": [],
+      "joinsUsed": 237,
+      "routeNodes": 80
+    },
+    "load": {
+      "firstRegionMs": 2536,
+      "observationMs": 6423,
+      "observationRegions": 5,
+      "allRegionsMs": 31280,
+      "worldReadyMs": 42385,
+      "workers": 6,
+      "longestFrameGapMs": 502,
+      "framesOver200Ms": 31
+    },
+    "reloadLoad": {
+      "observationMs": 6850,
+      "worldReadyMs": 46257,
+      "longestFrameGapMs": 418
+    }
+  }
+}

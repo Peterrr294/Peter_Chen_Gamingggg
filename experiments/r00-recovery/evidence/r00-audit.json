@@ -1,0 +1,483 @@
+{
+  "task": "R00 original growth recovery audit",
+  "testedAt": "2026-11-08T04:24:26.735Z",
+  "node": "v24.20.0",
+  "checks": [
+    {
+      "name": "legacy generators unchanged (seed-terrain, world-grid, city-of-cities, growing-world); the R00 adapter calls the legacy chain as written and only supplies height and water from the continuous environment",
+      "pass": true,
+      "detail": "git diff empty; adapter imports ../p00b-road-front/environment.js, ../world-grid/WorldGrid.js, ../seed-terrain/config.js"
+    },
+    {
+      "name": "P-Series growth unchanged in this round (the six P02-02a runs reproduce every recorded metric)",
+      "pass": true,
+      "detail": "6 rows compared"
+    },
+    {
+      "name": "6201: legacy and P-Series compared on the same terrain and window (Chicago, Fez at the P-Series origin; Venice at the nearest 15-50 % water window); deterministic",
+      "pass": true,
+      "detail": "Chicago: legacy 15.36 km, orthogonal 1, above 8 % 1.3 %, components 1 | P 6.117 km, orthogonal 0.53, above 8 % 0 · Fez: legacy 5.386 km, orthogonal 0.971, above 8 % 1.6 %, components 1 | P 2.774 km, orthogonal 0.257, above 8 % 0 · Venice: legacy 9.619 km, orthogonal 0.566, above 8 % 4.3 %, components 2 | P none"
+    },
+    {
+      "name": "6202: legacy and P-Series compared on the same terrain and window (Chicago, Fez at the P-Series origin; Venice at the nearest 15-50 % water window); deterministic",
+      "pass": true,
+      "detail": "Chicago: legacy 15.36 km, orthogonal 1, above 8 % 3.4 %, components 1 | P 3.236 km, orthogonal 0.262, above 8 % 0 · Fez: legacy 6.063 km, orthogonal 0.964, above 8 % 3.2 %, components 1 | P 2.971 km, orthogonal 0.212, above 8 % 0 · Venice: legacy 6.093 km, orthogonal 0.768, above 8 % 0.8 %, components 3 | P none"
+    },
+    {
+      "name": "6203: legacy and P-Series compared on the same terrain and window (Chicago, Fez at the P-Series origin; Venice at the nearest 15-50 % water window); deterministic",
+      "pass": true,
+      "detail": "Chicago: legacy 15.36 km, orthogonal 1, above 8 % 5.2 %, components 1 | P 4.181 km, orthogonal 0.329, above 8 % 0 · Fez: legacy 6.167 km, orthogonal 0.977, above 8 % 3.6 %, components 1 | P 2.852 km, orthogonal 0.176, above 8 % 0 · Venice: legacy 8.744 km, orthogonal 0.837, above 8 % 6 %, components 3 | P none"
+    },
+    {
+      "name": "6201: Chrome computes the same comparison as Node (real seed selection)",
+      "pass": true,
+      "detail": "3 cases"
+    },
+    {
+      "name": "6202: Chrome computes the same comparison as Node (real seed selection)",
+      "pass": true,
+      "detail": "3 cases"
+    },
+    {
+      "name": "6203: Chrome computes the same comparison as Node (real seed selection)",
+      "pass": true,
+      "detail": "3 cases"
+    },
+    {
+      "name": "P00b viewer: terrain is built on demand (step 0 only around the origin; tiles added when the replay reaches new cells); adjacent tiles are continuous",
+      "pass": true,
+      "detail": "step 0: 9 tiles; step 30: 15 built, 15 shown; 22 shared edges, max height step 0 m"
+    },
+    {
+      "name": "no browser errors",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "comparison": {
+    "6201": [
+      {
+        "city": "Chicago",
+        "centre": {
+          "x": -5000,
+          "z": -4000
+        },
+        "legacy": {
+          "roadKm": 15.36,
+          "entropy": 0.256,
+          "orthogonal": 1,
+          "maxGrade": 0.107,
+          "shareAbove8pct": 0.013,
+          "classesKm": {
+            "primary": 5.12,
+            "secondary": 10.24
+          },
+          "edges": 115,
+          "strategy": "grid",
+          "components": 1,
+          "unresolvedCrossings": 0,
+          "blocks": 66,
+          "parcels": 2210,
+          "buildings": 1962,
+          "widths": [
+            20,
+            30
+          ]
+        },
+        "pseries": {
+          "roadKm": 6.117,
+          "entropy": 0.773,
+          "orthogonal": 0.53,
+          "maxGrade": 0.077,
+          "shareAbove8pct": 0,
+          "classesKm": {
+            "order 0": 0.96,
+            "order ≥1": 5.157
+          },
+          "edges": 43,
+          "blocks": 12,
+          "parcels": 300,
+          "buildings": "Pending (P02-01a)",
+          "widths": [
+            8,
+            12
+          ]
+        }
+      },
+      {
+        "city": "Fez",
+        "centre": {
+          "x": -5000,
+          "z": -4000
+        },
+        "legacy": {
+          "roadKm": 5.386,
+          "entropy": 0.374,
+          "orthogonal": 0.971,
+          "maxGrade": 0.104,
+          "shareAbove8pct": 0.016,
+          "classesKm": {
+            "primary": 2.048,
+            "lane": 3.338
+          },
+          "edges": 51,
+          "strategy": "organic",
+          "components": 1,
+          "unresolvedCrossings": 0,
+          "blocks": 9,
+          "parcels": 888,
+          "buildings": 731,
+          "widths": [
+            4,
+            8
+          ]
+        },
+        "pseries": {
+          "roadKm": 2.774,
+          "entropy": 0.893,
+          "orthogonal": 0.257,
+          "maxGrade": 0.075,
+          "shareAbove8pct": 0,
+          "classesKm": {
+            "order 0": 0.53,
+            "order ≥1": 2.244
+          },
+          "edges": 45,
+          "blocks": 10,
+          "parcels": 179,
+          "buildings": "Pending (P02-01a)",
+          "widths": [
+            8,
+            12
+          ]
+        }
+      },
+      {
+        "city": "Venice",
+        "centre": {
+          "x": -5512,
+          "z": -3488,
+          "waterShare": 0.151
+        },
+        "legacy": {
+          "roadKm": 9.619,
+          "entropy": 0.696,
+          "orthogonal": 0.566,
+          "maxGrade": 0.137,
+          "shareAbove8pct": 0.043,
+          "classesKm": {
+            "canal": 2.587,
+            "primary": 4.992,
+            "lane": 1.752,
+            "secondary": 0.065,
+            "bridge": 0.222
+          },
+          "edges": 76,
+          "strategy": "canalStreet",
+          "components": 2,
+          "unresolvedCrossings": 0,
+          "blocks": 51,
+          "parcels": 821,
+          "buildings": 671,
+          "widths": [
+            4,
+            6,
+            10,
+            null
+          ]
+        },
+        "pseries": null
+      }
+    ],
+    "6202": [
+      {
+        "city": "Chicago",
+        "centre": {
+          "x": 4000,
+          "z": -6000
+        },
+        "legacy": {
+          "roadKm": 15.36,
+          "entropy": 0.256,
+          "orthogonal": 1,
+          "maxGrade": 0.129,
+          "shareAbove8pct": 0.034,
+          "classesKm": {
+            "primary": 5.12,
+            "secondary": 10.24
+          },
+          "edges": 115,
+          "strategy": "grid",
+          "components": 1,
+          "unresolvedCrossings": 0,
+          "blocks": 66,
+          "parcels": 2429,
+          "buildings": 2207,
+          "widths": [
+            20,
+            30
+          ]
+        },
+        "pseries": {
+          "roadKm": 3.236,
+          "entropy": 0.759,
+          "orthogonal": 0.262,
+          "maxGrade": 0.075,
+          "shareAbove8pct": 0,
+          "classesKm": {
+            "order 0": 0.48,
+            "order ≥1": 2.756
+          },
+          "edges": 41,
+          "blocks": 9,
+          "parcels": 180,
+          "buildings": "Pending (P02-01a)",
+          "widths": [
+            8,
+            12
+          ]
+        }
+      },
+      {
+        "city": "Fez",
+        "centre": {
+          "x": 4000,
+          "z": -6000
+        },
+        "legacy": {
+          "roadKm": 6.063,
+          "entropy": 0.332,
+          "orthogonal": 0.964,
+          "maxGrade": 0.151,
+          "shareAbove8pct": 0.032,
+          "classesKm": {
+            "primary": 2.058,
+            "lane": 4.005
+          },
+          "edges": 48,
+          "strategy": "organic",
+          "components": 1,
+          "unresolvedCrossings": 0,
+          "blocks": 10,
+          "parcels": 1023,
+          "buildings": 874,
+          "widths": [
+            4,
+            8
+          ]
+        },
+        "pseries": {
+          "roadKm": 2.971,
+          "entropy": 0.952,
+          "orthogonal": 0.212,
+          "maxGrade": 0.077,
+          "shareAbove8pct": 0,
+          "classesKm": {
+            "order 0": 0.14,
+            "order ≥1": 2.831
+          },
+          "edges": 42,
+          "blocks": 10,
+          "parcels": 187,
+          "buildings": "Pending (P02-01a)",
+          "widths": [
+            8,
+            12
+          ]
+        }
+      },
+      {
+        "city": "Venice",
+        "centre": {
+          "x": 4512,
+          "z": -4976,
+          "waterShare": 0.158
+        },
+        "legacy": {
+          "roadKm": 6.093,
+          "entropy": 0.622,
+          "orthogonal": 0.768,
+          "maxGrade": 0.098,
+          "shareAbove8pct": 0.008,
+          "classesKm": {
+            "canal": 0.669,
+            "primary": 3.511,
+            "lane": 1.857,
+            "secondary": 0.008,
+            "bridge": 0.049
+          },
+          "edges": 49,
+          "strategy": "canalStreet",
+          "components": 3,
+          "unresolvedCrossings": 0,
+          "blocks": 24,
+          "parcels": 780,
+          "buildings": 645,
+          "widths": [
+            4,
+            6,
+            10,
+            null
+          ]
+        },
+        "pseries": null
+      }
+    ],
+    "6203": [
+      {
+        "city": "Chicago",
+        "centre": {
+          "x": 3500,
+          "z": -2500
+        },
+        "legacy": {
+          "roadKm": 15.36,
+          "entropy": 0.256,
+          "orthogonal": 1,
+          "maxGrade": 0.13,
+          "shareAbove8pct": 0.052,
+          "classesKm": {
+            "primary": 5.12,
+            "secondary": 10.24
+          },
+          "edges": 115,
+          "strategy": "grid",
+          "components": 1,
+          "unresolvedCrossings": 0,
+          "blocks": 66,
+          "parcels": 2360,
+          "buildings": 2125,
+          "widths": [
+            20,
+            30
+          ]
+        },
+        "pseries": {
+          "roadKm": 4.181,
+          "entropy": 0.809,
+          "orthogonal": 0.329,
+          "maxGrade": 0.072,
+          "shareAbove8pct": 0,
+          "classesKm": {
+            "order 0": 0.699,
+            "order ≥1": 3.482
+          },
+          "edges": 43,
+          "blocks": 8,
+          "parcels": 210,
+          "buildings": "Pending (P02-01a)",
+          "widths": [
+            8,
+            12
+          ]
+        }
+      },
+      {
+        "city": "Fez",
+        "centre": {
+          "x": 3500,
+          "z": -2500
+        },
+        "legacy": {
+          "roadKm": 6.167,
+          "entropy": 0.318,
+          "orthogonal": 0.977,
+          "maxGrade": 0.15,
+          "shareAbove8pct": 0.036,
+          "classesKm": {
+            "primary": 2.06,
+            "lane": 4.107
+          },
+          "edges": 56,
+          "strategy": "organic",
+          "components": 1,
+          "unresolvedCrossings": 0,
+          "blocks": 11,
+          "parcels": 1020,
+          "buildings": 864,
+          "widths": [
+            4,
+            8
+          ]
+        },
+        "pseries": {
+          "roadKm": 2.852,
+          "entropy": 0.924,
+          "orthogonal": 0.176,
+          "maxGrade": 0.077,
+          "shareAbove8pct": 0,
+          "classesKm": {
+            "order 0": 0.21,
+            "order ≥1": 2.642
+          },
+          "edges": 43,
+          "blocks": 9,
+          "parcels": 165,
+          "buildings": "Pending (P02-01a)",
+          "widths": [
+            8,
+            12
+          ]
+        }
+      },
+      {
+        "city": "Venice",
+        "centre": {
+          "x": 2476,
+          "z": -4548,
+          "waterShare": 0.304
+        },
+        "legacy": {
+          "roadKm": 8.744,
+          "entropy": 0.505,
+          "orthogonal": 0.837,
+          "maxGrade": 0.122,
+          "shareAbove8pct": 0.06,
+          "classesKm": {
+            "canal": 2.258,
+            "primary": 3.73,
+            "lane": 1.706,
+            "secondary": 0.848,
+            "bridge": 0.202
+          },
+          "edges": 83,
+          "strategy": "canalStreet",
+          "components": 3,
+          "unresolvedCrossings": 0,
+          "blocks": 29,
+          "parcels": 765,
+          "buildings": 658,
+          "widths": [
+            4,
+            6,
+            10,
+            null
+          ]
+        },
+        "pseries": null
+      }
+    ]
+  },
+  "screenshots": {
+    "r00-compare-seed6201.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/r00-compare-seed6201.png",
+      "caption": "seed 6201: legacy strategy (left) and P-Series growth (right) on the same terrain and 1024 m window; red = road grade above 8 %"
+    },
+    "r00-compare-seed6202.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/r00-compare-seed6202.png",
+      "caption": "seed 6202: legacy strategy (left) and P-Series growth (right) on the same terrain and 1024 m window; red = road grade above 8 %"
+    },
+    "r00-compare-seed6203.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/r00-compare-seed6203.png",
+      "caption": "seed 6203: legacy strategy (left) and P-Series growth (right) on the same terrain and 1024 m window; red = road grade above 8 %"
+    },
+    "r00-terrain-on-demand-step0.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/r00-terrain-on-demand-step0.png",
+      "caption": "P00b viewer, seed 6202, step 0: terrain tiles only around the origin (3 x 3 storage cells); the camera keeps the run frame"
+    },
+    "r00-terrain-on-demand-step30.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/r00-terrain-on-demand-step30.png",
+      "caption": "P00b viewer, seed 6202, step 30 (real slider click): tiles added only where roads and candidates reached"
+    }
+  }
+}

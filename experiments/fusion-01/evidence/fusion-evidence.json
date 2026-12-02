@@ -1,0 +1,853 @@
+{
+  "task": "FUSION-01 evidence",
+  "node": "v24.19.0",
+  "checks": [
+    {
+      "id": "initiator-independent",
+      "text": "the same target chunk generated from a Manhattan request and from a Venice request on identical copies of the pre-growth world has identical terrain, roads, blocks, parcels, buildings and ramps (signatures), and the same world hash; only the event metadata (initiatedBy, event id) differs",
+      "pass": true,
+      "detail": {
+        "A": [
+          "height:944606AE water:DA6E17E0 network:4738B833 blocks:02D4B412 parcels:4CBA1D07 buildings:449B91E5 ramps:C8D300E4",
+          "3dc20350",
+          "c90ae612"
+        ],
+        "B": [
+          "height:944606AE water:DA6E17E0 network:4738B833 blocks:02D4B412 parcels:4CBA1D07 buildings:449B91E5 ramps:C8D300E4",
+          "3dc20350",
+          "8dcca479"
+        ]
+      }
+    },
+    {
+      "id": "continuous-relations",
+      "text": "the fused region is joined by real road connections to the Manhattan neighbour (parent joins) and the Venice neighbour (cross-city joins through interCityPlan); every join is a port-identity join validated by the existing integrity check, none invented",
+      "pass": true,
+      "detail": {
+        "interCity": [
+          {
+            "id": "icx:manhattanGrid|veniceWaterNetwork:c_-2_1:maxZ:-2277.9",
+            "status": null,
+            "cityA": "manhattanGrid",
+            "cityB": "veniceWaterNetwork",
+            "path": null
+          },
+          {
+            "id": "icx:manhattanGrid|veniceWaterNetwork:c_-2_1:maxZ:-2048",
+            "status": null,
+            "cityA": "manhattanGrid",
+            "cityB": "veniceWaterNetwork",
+            "path": null
+          },
+          {
+            "id": "icx:manhattanGrid|veniceWaterNetwork:c_-2_1:minX:660.3",
+            "status": null,
+            "cityA": "manhattanGrid",
+            "cityB": "veniceWaterNetwork",
+            "path": null
+          },
+          {
+            "id": "icx:manhattanGrid|veniceWaterNetwork:c_-2_1:minX:1060.3",
+            "status": null,
+            "cityA": "manhattanGrid",
+            "cityB": "veniceWaterNetwork",
+            "path": null
+          },
+          {
+            "id": "icx:manhattanGrid|veniceWaterNetwork:c_-2_1:minX:1460.3",
+            "status": null,
+            "cityA": "manhattanGrid",
+            "cityB": "veniceWaterNetwork",
+            "path": null
+          },
+          {
+            "id": "icx:manhattanGrid|veniceWaterNetwork:c_-2_1:minX:972",
+            "status": null,
+            "cityA": "manhattanGrid",
+            "cityB": "veniceWaterNetwork",
+            "path": null
+          },
+          {
+            "id": "icx:manhattanGrid|veniceWaterNetwork:c_-2_1:minX:1000",
+            "status": null,
+            "cityA": "manhattanGrid",
+            "cityB": "veniceWaterNetwork",
+            "path": null
+          },
+          {
+            "id": "icx:manhattanGrid|veniceWaterNetwork:c_-2_1:minX:1268",
+            "status": null,
+            "cityA": "manhattanGrid",
+            "cityB": "veniceWaterNetwork",
+            "path": null
+          }
+        ],
+        "lastEvent": [
+          "xconn:c_-2_1:minX:660.3",
+          "xconn:c_-2_1:minX:1060.3",
+          "xconn:c_-2_1:minX:1460.3",
+          "xconn:c_-2_1:minX:972",
+          "xconn:c_-2_1:minX:1000",
+          "xconn:c_-2_1:minX:1268"
+        ],
+        "joins": {
+          "manhattanGrid": true,
+          "veniceWaterNetwork": true
+        }
+      }
+    },
+    {
+      "id": "field-continuity",
+      "text": "the geometric DNA share is identical on both sides of every shared edge of the fused region (one world-space field, never one sample per chunk)",
+      "pass": true,
+      "detail": {
+        "c_-3_1|c_-3_2": {
+          "edge": "z=1536",
+          "maxGeometricDiff": 0,
+          "maxVeniceShareDiff": 0
+        },
+        "c_-3_1|c_-2_1": {
+          "edge": "x=-2560",
+          "maxGeometricDiff": 0,
+          "maxVeniceShareDiff": 0
+        },
+        "compositions": {
+          "c_-4_2": {
+            "owner": "manhattanGrid",
+            "fused": true,
+            "composition": {
+              "veniceMin": 0,
+              "veniceMax": 0.222,
+              "veniceMean": 0.059
+            },
+            "lengthByOrigin": {
+              "manhattanGrid": 18316,
+              "veniceWaterNetwork": 0,
+              "lane": 0,
+              "stitch": 0
+            }
+          },
+          "c_-3_2": {
+            "owner": "manhattanGrid",
+            "fused": true,
+            "composition": {
+              "veniceMin": 0.088,
+              "veniceMax": 0.561,
+              "veniceMean": 0.316
+            },
+            "lengthByOrigin": {
+              "manhattanGrid": 18350,
+              "veniceWaterNetwork": 4,
+              "lane": 240,
+              "stitch": 20
+            }
+          },
+          "c_-2_2": {
+            "owner": "manhattanGrid",
+            "fused": true,
+            "composition": {
+              "veniceMin": 0.5,
+              "veniceMax": 0.976,
+              "veniceMean": 0.8
+            },
+            "lengthByOrigin": {
+              "manhattanGrid": 3332,
+              "veniceWaterNetwork": 8544,
+              "lane": 573,
+              "stitch": 135
+            }
+          },
+          "c_-3_1": {
+            "owner": "manhattanGrid",
+            "fused": true,
+            "composition": {
+              "veniceMin": 0.275,
+              "veniceMax": 0.879,
+              "veniceMean": 0.543
+            },
+            "lengthByOrigin": {
+              "manhattanGrid": 13934,
+              "veniceWaterNetwork": 4747,
+              "lane": 1308,
+              "stitch": 99
+            }
+          },
+          "c_-2_1": {
+            "owner": "veniceWaterNetwork",
+            "fused": true,
+            "composition": {
+              "veniceMin": 0.62,
+              "veniceMax": 0.994,
+              "veniceMean": 0.842
+            },
+            "lengthByOrigin": {
+              "manhattanGrid": 2669,
+              "veniceWaterNetwork": 6183,
+              "lane": 1000,
+              "stitch": 73
+            }
+          },
+          "c_-2_0": {
+            "owner": "veniceWaterNetwork",
+            "fused": true,
+            "composition": {
+              "veniceMin": 0.778,
+              "veniceMax": 1,
+              "veniceMean": 0.945
+            },
+            "lengthByOrigin": {
+              "manhattanGrid": 491,
+              "veniceWaterNetwork": 6615,
+              "lane": 83,
+              "stitch": 17
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "dna-sensitivity",
+      "text": "the five compositions give five different road graphs, block sets and parcel sets on the same target and inputs; road topology, block size and parcel organisation move monotonically from the Manhattan-only to the Venice-only case",
+      "pass": true,
+      "detail": {
+        "A": {
+          "len": {
+            "manhattanGrid": 17866,
+            "veniceWaterNetwork": 0,
+            "lane": 0,
+            "stitch": 0
+          },
+          "junctions": 64,
+          "blocks": {
+            "n": 96,
+            "areaP50": 11653.6,
+            "areaP90": 12207.1
+          },
+          "frontage": 15
+        },
+        "B": {
+          "len": {
+            "manhattanGrid": 17234,
+            "veniceWaterNetwork": 2200,
+            "lane": 240,
+            "stitch": 53
+          },
+          "junctions": 101,
+          "blocks": {
+            "n": 106,
+            "areaP50": 7079.6,
+            "areaP90": 12207.1
+          },
+          "frontage": 13
+        },
+        "C": {
+          "len": {
+            "manhattanGrid": 14301,
+            "veniceWaterNetwork": 4747,
+            "lane": 1468,
+            "stitch": 99
+          },
+          "junctions": 137,
+          "blocks": {
+            "n": 119,
+            "areaP50": 5768,
+            "areaP90": 12207.1
+          },
+          "frontage": 11
+        },
+        "D": {
+          "len": {
+            "manhattanGrid": 5079,
+            "veniceWaterNetwork": 6954,
+            "lane": 1475,
+            "stitch": 89
+          },
+          "junctions": 104,
+          "blocks": {
+            "n": 67,
+            "areaP50": 1674.5,
+            "areaP90": 13306.5
+          },
+          "frontage": 10
+        },
+        "E": {
+          "len": {
+            "manhattanGrid": 0,
+            "veniceWaterNetwork": 6954,
+            "lane": 0,
+            "stitch": 0
+          },
+          "junctions": 38,
+          "blocks": {
+            "n": 30,
+            "areaP50": 354.6,
+            "areaP90": 196938
+          },
+          "frontage": 8
+        }
+      }
+    },
+    {
+      "id": "mixed-both",
+      "text": "in the balanced mixed case both DNAs contribute real network structure: Manhattan streets, Venice streets (or canals) and Venice lanes, joined at fused junctions",
+      "pass": true,
+      "detail": {
+        "len": {
+          "manhattanGrid": 14301,
+          "veniceWaterNetwork": 4747,
+          "lane": 1468,
+          "stitch": 99
+        },
+        "rules": {
+          "keep-manhattan": 133,
+          "refuse-low-share": 50,
+          "keep-venice": 59,
+          "refuse-duplicate": 10,
+          "fused-junction": 15,
+          "refuse-shallow-crossing": 2,
+          "stitch-connector": 9,
+          "lane-subdivision": 19,
+          "refuse-lane": 5
+        }
+      }
+    },
+    {
+      "id": "replay-undo",
+      "text": "the world with the fused region replays to the identical hash; undo returns the exact pre-growth hash",
+      "pass": true,
+      "detail": {
+        "final": "3dc20350",
+        "undo": "21deb16a",
+        "pre": "21deb16a"
+      }
+    }
+  ],
+  "decisive": {
+    "A": {
+      "initiatedBy": "manhattanGrid",
+      "accepted": true,
+      "reason": null,
+      "steward": "manhattanGrid",
+      "owner": "manhattanGrid",
+      "geometry": "height:944606AE water:DA6E17E0 network:4738B833 blocks:02D4B412 parcels:4CBA1D07 buildings:449B91E5 ramps:C8D300E4",
+      "fusion": {
+        "composition": {
+          "veniceMin": 0.275,
+          "veniceMax": 0.879,
+          "veniceMean": 0.543
+        },
+        "rules": {
+          "keep-manhattan": 130,
+          "refuse-low-share": 53,
+          "keep-venice": 59,
+          "refuse-duplicate": 9,
+          "fused-junction": 15,
+          "refuse-shallow-crossing": 2,
+          "stitch-connector": 9,
+          "lane-subdivision": 17,
+          "refuse-lane": 5
+        },
+        "lengthByOrigin": {
+          "manhattanGrid": 13934,
+          "veniceWaterNetwork": 4747,
+          "lane": 1308,
+          "stitch": 99
+        }
+      },
+      "counts": {
+        "roadKm": 20.09,
+        "networkEdges": 276,
+        "blocks": 115,
+        "parcels": 2223,
+        "buildings": 1957
+      },
+      "worldHash": "3dc20350",
+      "preHash": "21deb16a",
+      "eventId": "c90ae612",
+      "ms": 13513,
+      "replayMs": 74660
+    },
+    "B": {
+      "initiatedBy": "veniceWaterNetwork",
+      "accepted": true,
+      "reason": null,
+      "steward": "manhattanGrid",
+      "owner": "manhattanGrid",
+      "geometry": "height:944606AE water:DA6E17E0 network:4738B833 blocks:02D4B412 parcels:4CBA1D07 buildings:449B91E5 ramps:C8D300E4",
+      "fusion": {
+        "composition": {
+          "veniceMin": 0.275,
+          "veniceMax": 0.879,
+          "veniceMean": 0.543
+        },
+        "rules": {
+          "keep-manhattan": 130,
+          "refuse-low-share": 53,
+          "keep-venice": 59,
+          "refuse-duplicate": 9,
+          "fused-junction": 15,
+          "refuse-shallow-crossing": 2,
+          "stitch-connector": 9,
+          "lane-subdivision": 17,
+          "refuse-lane": 5
+        },
+        "lengthByOrigin": {
+          "manhattanGrid": 13934,
+          "veniceWaterNetwork": 4747,
+          "lane": 1308,
+          "stitch": 99
+        }
+      },
+      "counts": {
+        "roadKm": 20.09,
+        "networkEdges": 276,
+        "blocks": 115,
+        "parcels": 2223,
+        "buildings": 1957
+      },
+      "worldHash": "3dc20350",
+      "preHash": "21deb16a",
+      "eventId": "8dcca479",
+      "ms": 13837,
+      "replayMs": 75907
+    }
+  },
+  "sensitivity": {
+    "A": {
+      "name": "Manhattan-only",
+      "composition": {
+        "veniceMin": 0,
+        "veniceMax": 0,
+        "veniceMean": 0
+      },
+      "lengthByOriginM": {
+        "manhattanGrid": 17866,
+        "veniceWaterNetwork": 0,
+        "lane": 0,
+        "stitch": 0
+      },
+      "canals": 0,
+      "rules": {
+        "keep-manhattan": 159,
+        "refuse-low-share": 83
+      },
+      "roads": {
+        "edges": 159,
+        "junctions": 64,
+        "deadEnds": 28,
+        "km": 17.87
+      },
+      "blocks": {
+        "n": 96,
+        "areaP50": 11653.6,
+        "areaP90": 12207.1
+      },
+      "parcels": {
+        "n": 1762,
+        "areaP50": 419,
+        "frontageP50": 15,
+        "depthP50": 30.9
+      },
+      "buildings": {
+        "n": 1617,
+        "heightP50": 36
+      },
+      "signatures": {
+        "network": "B10549C1",
+        "blocks": "517657D5",
+        "parcels": "6F176A66"
+      },
+      "ms": 3597
+    },
+    "B": {
+      "name": "Manhattan-dominant mixed",
+      "composition": {
+        "veniceMin": 0.05,
+        "veniceMax": 0.727,
+        "veniceMean": 0.293
+      },
+      "lengthByOriginM": {
+        "manhattanGrid": 17234,
+        "veniceWaterNetwork": 2200,
+        "lane": 240,
+        "stitch": 53
+      },
+      "canals": 1,
+      "rules": {
+        "keep-manhattan": 152,
+        "refuse-low-share": 65,
+        "keep-venice": 25,
+        "refuse-duplicate": 2,
+        "fused-junction": 13,
+        "refuse-shallow-crossing": 1,
+        "stitch-connector": 11,
+        "refuse-stitch": 1,
+        "lane-subdivision": 3
+      },
+      "roads": {
+        "edges": 230,
+        "junctions": 101,
+        "deadEnds": 14,
+        "km": 19.73
+      },
+      "blocks": {
+        "n": 106,
+        "areaP50": 7079.6,
+        "areaP90": 12207.1
+      },
+      "parcels": {
+        "n": 2081,
+        "areaP50": 300.3,
+        "frontageP50": 13,
+        "depthP50": 26.9
+      },
+      "buildings": {
+        "n": 1866,
+        "heightP50": 28.4
+      },
+      "signatures": {
+        "network": "87848DDF",
+        "blocks": "91859330",
+        "parcels": "2755A361"
+      },
+      "ms": 3532
+    },
+    "C": {
+      "name": "balanced mixed",
+      "composition": {
+        "veniceMin": 0.3,
+        "veniceMax": 0.881,
+        "veniceMean": 0.543
+      },
+      "lengthByOriginM": {
+        "manhattanGrid": 14301,
+        "veniceWaterNetwork": 4747,
+        "lane": 1468,
+        "stitch": 99
+      },
+      "canals": 1,
+      "rules": {
+        "keep-manhattan": 133,
+        "refuse-low-share": 50,
+        "keep-venice": 59,
+        "refuse-duplicate": 10,
+        "fused-junction": 15,
+        "refuse-shallow-crossing": 2,
+        "stitch-connector": 9,
+        "lane-subdivision": 19,
+        "refuse-lane": 5
+      },
+      "roads": {
+        "edges": 283,
+        "junctions": 137,
+        "deadEnds": 11,
+        "km": 20.62
+      },
+      "blocks": {
+        "n": 119,
+        "areaP50": 5768,
+        "areaP90": 12207.1
+      },
+      "parcels": {
+        "n": 2293,
+        "areaP50": 229,
+        "frontageP50": 11,
+        "depthP50": 23.3
+      },
+      "buildings": {
+        "n": 2015,
+        "heightP50": 20.8
+      },
+      "signatures": {
+        "network": "E14D7EDC",
+        "blocks": "ADED0D50",
+        "parcels": "CF0C68E5"
+      },
+      "ms": 3537
+    },
+    "D": {
+      "name": "Venice-dominant mixed",
+      "composition": {
+        "veniceMin": 0.55,
+        "veniceMax": 0.972,
+        "veniceMean": 0.775
+      },
+      "lengthByOriginM": {
+        "manhattanGrid": 5079,
+        "veniceWaterNetwork": 6954,
+        "lane": 1475,
+        "stitch": 89
+      },
+      "canals": 1,
+      "rules": {
+        "keep-manhattan": 67,
+        "refuse-low-share": 92,
+        "keep-venice": 83,
+        "refuse-duplicate": 8,
+        "fused-junction": 13,
+        "stitch-connector": 5,
+        "refuse-lane": 13,
+        "lane-subdivision": 19
+      },
+      "roads": {
+        "edges": 233,
+        "junctions": 104,
+        "deadEnds": 17,
+        "km": 13.6
+      },
+      "blocks": {
+        "n": 67,
+        "areaP50": 1674.5,
+        "areaP90": 13306.5
+      },
+      "parcels": {
+        "n": 1532,
+        "areaP50": 185.8,
+        "frontageP50": 10,
+        "depthP50": 21
+      },
+      "buildings": {
+        "n": 1304,
+        "heightP50": 16.9
+      },
+      "signatures": {
+        "network": "82B55DCB",
+        "blocks": "D8EBC4CC",
+        "parcels": "F7B34291"
+      },
+      "ms": 2233
+    },
+    "E": {
+      "name": "Venice-only",
+      "composition": {
+        "veniceMin": 1,
+        "veniceMax": 1,
+        "veniceMean": 1
+      },
+      "lengthByOriginM": {
+        "manhattanGrid": 0,
+        "veniceWaterNetwork": 6954,
+        "lane": 0,
+        "stitch": 0
+      },
+      "canals": 1,
+      "rules": {
+        "refuse-low-share": 159,
+        "keep-venice": 83,
+        "refuse-lane": 14
+      },
+      "roads": {
+        "edges": 82,
+        "junctions": 38,
+        "deadEnds": 16,
+        "km": 6.95
+      },
+      "blocks": {
+        "n": 30,
+        "areaP50": 354.6,
+        "areaP90": 196938
+      },
+      "parcels": {
+        "n": 815,
+        "areaP50": 151.7,
+        "frontageP50": 8,
+        "depthP50": 19
+      },
+      "buildings": {
+        "n": 691,
+        "heightP50": 9.9
+      },
+      "signatures": {
+        "network": "99793BDC",
+        "blocks": "5228291E",
+        "parcels": "DAA06FE6"
+      },
+      "ms": 1737
+    }
+  },
+  "continuity": {
+    "c_-3_1|c_-3_2": {
+      "edge": "z=1536",
+      "maxGeometricDiff": 0,
+      "maxVeniceShareDiff": 0
+    },
+    "c_-3_1|c_-2_1": {
+      "edge": "x=-2560",
+      "maxGeometricDiff": 0,
+      "maxVeniceShareDiff": 0
+    },
+    "compositions": {
+      "c_-4_2": {
+        "owner": "manhattanGrid",
+        "fused": true,
+        "composition": {
+          "veniceMin": 0,
+          "veniceMax": 0.222,
+          "veniceMean": 0.059
+        },
+        "lengthByOrigin": {
+          "manhattanGrid": 18316,
+          "veniceWaterNetwork": 0,
+          "lane": 0,
+          "stitch": 0
+        }
+      },
+      "c_-3_2": {
+        "owner": "manhattanGrid",
+        "fused": true,
+        "composition": {
+          "veniceMin": 0.088,
+          "veniceMax": 0.561,
+          "veniceMean": 0.316
+        },
+        "lengthByOrigin": {
+          "manhattanGrid": 18350,
+          "veniceWaterNetwork": 4,
+          "lane": 240,
+          "stitch": 20
+        }
+      },
+      "c_-2_2": {
+        "owner": "manhattanGrid",
+        "fused": true,
+        "composition": {
+          "veniceMin": 0.5,
+          "veniceMax": 0.976,
+          "veniceMean": 0.8
+        },
+        "lengthByOrigin": {
+          "manhattanGrid": 3332,
+          "veniceWaterNetwork": 8544,
+          "lane": 573,
+          "stitch": 135
+        }
+      },
+      "c_-3_1": {
+        "owner": "manhattanGrid",
+        "fused": true,
+        "composition": {
+          "veniceMin": 0.275,
+          "veniceMax": 0.879,
+          "veniceMean": 0.543
+        },
+        "lengthByOrigin": {
+          "manhattanGrid": 13934,
+          "veniceWaterNetwork": 4747,
+          "lane": 1308,
+          "stitch": 99
+        }
+      },
+      "c_-2_1": {
+        "owner": "veniceWaterNetwork",
+        "fused": true,
+        "composition": {
+          "veniceMin": 0.62,
+          "veniceMax": 0.994,
+          "veniceMean": 0.842
+        },
+        "lengthByOrigin": {
+          "manhattanGrid": 2669,
+          "veniceWaterNetwork": 6183,
+          "lane": 1000,
+          "stitch": 73
+        }
+      },
+      "c_-2_0": {
+        "owner": "veniceWaterNetwork",
+        "fused": true,
+        "composition": {
+          "veniceMin": 0.778,
+          "veniceMax": 1,
+          "veniceMean": 0.945
+        },
+        "lengthByOrigin": {
+          "manhattanGrid": 491,
+          "veniceWaterNetwork": 6615,
+          "lane": 83,
+          "stitch": 17
+        }
+      }
+    }
+  },
+  "connections": {
+    "interCity": [
+      {
+        "id": "icx:manhattanGrid|veniceWaterNetwork:c_-2_1:maxZ:-2277.9",
+        "status": null,
+        "cityA": "manhattanGrid",
+        "cityB": "veniceWaterNetwork",
+        "path": null
+      },
+      {
+        "id": "icx:manhattanGrid|veniceWaterNetwork:c_-2_1:maxZ:-2048",
+        "status": null,
+        "cityA": "manhattanGrid",
+        "cityB": "veniceWaterNetwork",
+        "path": null
+      },
+      {
+        "id": "icx:manhattanGrid|veniceWaterNetwork:c_-2_1:minX:660.3",
+        "status": null,
+        "cityA": "manhattanGrid",
+        "cityB": "veniceWaterNetwork",
+        "path": null
+      },
+      {
+        "id": "icx:manhattanGrid|veniceWaterNetwork:c_-2_1:minX:1060.3",
+        "status": null,
+        "cityA": "manhattanGrid",
+        "cityB": "veniceWaterNetwork",
+        "path": null
+      },
+      {
+        "id": "icx:manhattanGrid|veniceWaterNetwork:c_-2_1:minX:1460.3",
+        "status": null,
+        "cityA": "manhattanGrid",
+        "cityB": "veniceWaterNetwork",
+        "path": null
+      },
+      {
+        "id": "icx:manhattanGrid|veniceWaterNetwork:c_-2_1:minX:972",
+        "status": null,
+        "cityA": "manhattanGrid",
+        "cityB": "veniceWaterNetwork",
+        "path": null
+      },
+      {
+        "id": "icx:manhattanGrid|veniceWaterNetwork:c_-2_1:minX:1000",
+        "status": null,
+        "cityA": "manhattanGrid",
+        "cityB": "veniceWaterNetwork",
+        "path": null
+      },
+      {
+        "id": "icx:manhattanGrid|veniceWaterNetwork:c_-2_1:minX:1268",
+        "status": null,
+        "cityA": "manhattanGrid",
+        "cityB": "veniceWaterNetwork",
+        "path": null
+      }
+    ],
+    "lastEvent": [
+      "xconn:c_-2_1:minX:660.3",
+      "xconn:c_-2_1:minX:1060.3",
+      "xconn:c_-2_1:minX:1460.3",
+      "xconn:c_-2_1:minX:972",
+      "xconn:c_-2_1:minX:1000",
+      "xconn:c_-2_1:minX:1268"
+    ],
+    "joins": {
+      "manhattanGrid": true,
+      "veniceWaterNetwork": true
+    }
+  },
+  "performance": {
+    "inputNetworksMs": 5681,
+    "replayMs": 93435,
+    "decisiveGrowMs": {
+      "A": 13513,
+      "B": 13837
+    },
+    "heapMB": 376
+  }
+}

@@ -1,0 +1,1793 @@
+{
+  "task": "HYBRID-05 Scenario Comparison Lab",
+  "testedAt": "2026-11-15T05:38:22.870Z",
+  "checks": [
+    {
+      "name": "N1 · A, B and C are complete valid cities from the same environment, main road, canal K1 and unrelated bridge edit C1; they differ only in the co-design crossing (none / P1 / P2); no water conflict (authoritative field)",
+      "pass": true,
+      "detail": "P1 anchor {\"x\":2060,\"z\":1213}, P2 anchor {\"x\":2020,\"z\":1214}; generation 2339 / 2881 / 2545 ms"
+    },
+    {
+      "name": "N2 · RoadGraph supports reliable routing (every land edge carries generator node ids; edge ends sharing a node coincide) and the same physical access places are compared (same fixed O / D, identical snapped road points)",
+      "pass": true,
+      "detail": "{\"edges\":150,\"nodes\":130,\"edgesWithoutNodeIds\":0,\"maxNodeSpreadM\":0,\"reliable\":true}; O snapped {\"point\":{\"x\":2030,\"z\":1180},\"offsetM\":4,\"roadClass\":\"primary\",\"origin\":\"grid\"}, D snapped {\"point\":{\"x\":2029,\"z\":1226.2},\"offsetM\":17.9,\"roadClass\":\"primary\",\"origin\":\"venice\"}"
+    },
+    {
+      "name": "N3 · the shortest land route is computed on the actual RoadGraph: equal to an independent coordinate-graph Dijkstra (±0.2 m), the drawn polyline has the same length and lies on generated land edges; bridges and approach roads are included (B, C use C2; A uses no crossing over K1)",
+      "pass": true,
+      "detail": "{\"A\":{\"networkM\":398.7,\"independentM\":398.7,\"polylineM\":398.7,\"onEdges\":true,\"bridgesUsed\":[]},\"B\":{\"networkM\":126.4,\"independentM\":126.4,\"polylineM\":126.4,\"onEdges\":true,\"bridgesUsed\":[\"C2\"]},\"C\":{\"networkM\":124.4,\"independentM\":124.4,\"polylineM\":124.4,\"onEdges\":true,\"bridgesUsed\":[\"C2\"]}}"
+    },
+    {
+      "name": "N4 · unreachable locations are reported explicitly (an access place far from every land road; a place on another land component), never as a distance",
+      "pass": true,
+      "detail": "{\"far\":{\"reachable\":false,\"reason\":\"destination: nearest land road is 50 m away (> 40 m)\"},\"otherComponent\":{\"at\":{\"x\":1670,\"z\":1180},\"reachable\":false,\"reason\":\"the two access locations are on different land components (no land route exists)\"}}"
+    },
+    {
+      "name": "N5 · difference highlights are real changes: identical cities give an empty diff; A → B / A → C add exactly bridge C2 (stable id) and its approach roads next to the deck, remove no road; B → C reports C2 moved; parcels / buildings compared by geometry, not array index",
+      "pass": true,
+      "detail": "{\"AB\":{\"bridges\":{\"added\":[\"C2\"],\"removed\":[],\"moved\":[]},\"roadM\":{\"added\":{\"study\":8,\"cell\":8},\"removed\":{\"study\":0,\"cell\":0}},\"bridgeDeckM\":{\"added\":{\"study\":15,\"cell\":15},\"removed\":{\"study\":0,\"cell\":0}}},\"BC\":{\"added\":[],\"removed\":[],\"moved\":[{\"id\":\"C2\",\"shiftM\":55.9}]}}"
+    },
+    {
+      "name": "N6 · (updated by HYBRID-05.1) changed parcels / buildings are attributed: with the stable parcel identity no change between A, B and C is an unexplained re-layout (every changed lot is in a new or split block, near changed geometry, or along a changed street / reshaped block); legacy behaviour is diagnosed in verify-hybrid-05-1",
+      "pass": true,
+      "detail": "{\"AB\":{\"parcels\":[1,1],\"unexplained\":0,\"identityOnly\":15},\"AC\":{\"parcels\":[0,0],\"unexplained\":0,\"identityOnly\":16},\"BC\":{\"parcels\":[4,4],\"unexplained\":0,\"identityOnly\":14}}"
+    },
+    {
+      "name": "N7 · scenario snapshot = Save State fields (controlPoints, preset, bridgeEdits, canal) + scenario block (effective input, generator version, signatures, geometry hash, final metrics, route); regenerating it gives the same signatures and geometry hash",
+      "pass": true,
+      "detail": "hash 1172eff9"
+    },
+    {
+      "name": "P1 · Twin World, film, shared generators, environment.js and hybrid-core unchanged (sha256 vs the snapshot before HYBRID-05)",
+      "pass": true,
+      "detail": "95 files; changed []"
+    },
+    {
+      "name": "B1 · A, B and C captured with the real UI (Save scenario after each Apply) as complete valid cities = Node (signatures and geometry hash); labels name the selected proposal; capturing did not change the applied city or the draft",
+      "pass": true,
+      "detail": "labels [\"A: K1 · no crossing over K1 · C1 edited\",\"B: K1 · P1 crossing · C1 edited\",\"C: K1 · P2 crossing · C1 edited\"]; capture 36 / 29 / 39 ms"
+    },
+    {
+      "name": "B2 · final metrics in the page = Node for every scenario (same definitions and boundaries: water area, land-road length, components, bridges, blocks, parcels, buildings, route, conflicts)",
+      "pass": true,
+      "detail": "{\"A\":{\"roads\":{\"study\":4904,\"cell\":11141},\"bridges\":{\"cell\":9,\"study\":5},\"blocks\":{\"cell\":52},\"parcels\":{\"study\":451,\"cell\":1420},\"buildings\":{\"study\":398,\"cell\":1222},\"route\":398.7},\"B\":{\"roads\":{\"study\":4913,\"cell\":11150},\"bridges\":{\"cell\":10,\"study\":6},\"blocks\":{\"cell\":53},\"parcels\":{\"study\":451,\"cell\":1420},\"buildings\":{\"study\":398,\"cell\":1222},\"route\":126.4},\"C\":{\"roads\":{\"study\":4912,\"cell\":11150},\"bridges\":{\"cell\":10,\"study\":6},\"blocks\":{\"cell\":53},\"parcels\":{\"study\":451,\"cell\":1420},\"buildings\":{\"study\":398,\"cell\":1222},\"route\":124.4}}"
+    },
+    {
+      "name": "B3 · comparison views use identical coordinates and scale for every scenario (same camera); switching shows the requested scenario",
+      "pass": true,
+      "detail": "{\"scale\":1.6535714285714285,\"vx0\":1768,\"vz0\":744,\"size\":926,\"framing\":\"study\"}"
+    },
+    {
+      "name": "B4 · page difference C → B = Node (bridges by stable id, added / removed road and deck length, changed blocks, parcels, buildings)",
+      "pass": true,
+      "detail": "{\"bridges\":{\"added\":[],\"removed\":[],\"moved\":[{\"id\":\"C2\",\"shiftM\":55.9}]},\"roadM\":{\"added\":{\"study\":9,\"cell\":9},\"removed\":{\"study\":8,\"cell\":8}}}"
+    },
+    {
+      "name": "B5 · the 512 m research area and the 1024 m cell stay distinct (frame toggle changes only the view: study frame 560 m around the 512 m area, cell frame 1048 m around the 1024 m cell; metric boundaries labelled in the table)",
+      "pass": true,
+      "detail": "{\"study\":{\"minX\":1768,\"minZ\":744,\"spanM\":560},\"cell\":{\"minX\":1524,\"minZ\":500,\"spanM\":1048}}"
+    },
+    {
+      "name": "B6 · restoring a scenario reproduces the same city (B: applied signatures = B, draft = B's input, nothing to Apply); Undo returns to C; Verify regenerates A from its saved input: identical signatures and geometry hash",
+      "pass": true,
+      "detail": "verify 2426 ms"
+    },
+    {
+      "name": "B7 · saved states load again: the exported scenario file (Save State format) loads in a new page; Apply regenerates it and it matches the saved signatures and geometry hash exactly; it is kept as scenario B",
+      "pass": true,
+      "detail": "load + Apply 3116 ms"
+    },
+    {
+      "name": "B8 · Edit Roads, Edit Bridges and Edit Canal still work after comparing (road point dragged → valid preview; a bridge selected; K2 dragged → valid canal preview); Apply / Undo / Reset stay valid; saved scenarios are kept",
+      "pass": true,
+      "detail": "apply 3086 ms"
+    },
+    {
+      "name": "B9 · performance: scenario switching uses stored results and cached differences (≤ 50 ms, no regeneration); capture ≤ 200 ms; Apply in the HYBRID-04 range (≤ 4 s); drag frames ≤ 50 ms (no route computation while dragging)",
+      "pass": true,
+      "detail": "{\"switchMs\":[3,2.3,3.5,2.1,1.9,40.7,1.8,3.3,2.6,3.6,2.7],\"capture\":[10,4,6],\"maxDragFrameMs\":5.6,\"applies\":[1975,3031,2694,2746,3124,2909,2659]}"
+    },
+    {
+      "name": "B10 · no browser errors",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "inputs": {
+    "worldSeed": 6202,
+    "cell": {
+      "gx": 2,
+      "gy": 1
+    },
+    "generatorVersion": "HYBRID-01.5 v1 (refine on by default; refine: false = HYBRID-01 v1) · Venice canalStreet 03.3 + Manhattan grid (anchor) + routePlanner v1 · Blocks 04.1b · Parcels 04.2 · Buildings 05.1 (ruleAt) · parcel identity: block anchors + frontage strokes + parcel anchors (HYBRID-05.1; parcelIdentity shape = HYBRID-05)",
+    "controlPoints": [
+      {
+        "x": 1830,
+        "z": 1180
+      },
+      {
+        "x": 1990,
+        "z": 1110
+      },
+      {
+        "x": 2210,
+        "z": 1050
+      },
+      {
+        "x": 2240,
+        "z": 820
+      }
+    ],
+    "preset": "grid",
+    "canal": {
+      "points": [
+        {
+          "x": 2090,
+          "z": 1212
+        },
+        {
+          "x": 1990,
+          "z": 1215
+        },
+        {
+          "x": 1860,
+          "z": 1225
+        }
+      ]
+    },
+    "unrelatedEdits": {
+      "C1": {
+        "anchor": {
+          "x": 1950,
+          "z": 925
+        }
+      }
+    },
+    "P1": {
+      "anchor": {
+        "x": 2060,
+        "z": 1213
+      },
+      "deck": {
+        "a": {
+          "x": 2058.7,
+          "z": 1205.61
+        },
+        "b": {
+          "x": 2061.22,
+          "z": 1219.89
+        },
+        "spanM": 14.5,
+        "grade": 0.0296,
+        "angleDeg": 80
+      }
+    },
+    "P2": {
+      "anchor": {
+        "x": 2020,
+        "z": 1214
+      },
+      "deck": {
+        "a": {
+          "x": 2002.87,
+          "z": 1207.6
+        },
+        "b": {
+          "x": 2005.48,
+          "z": 1222.37
+        },
+        "spanM": 15,
+        "grade": 0.0156,
+        "angleDeg": 80
+      }
+    },
+    "access": [
+      {
+        "id": "O",
+        "label": "Origin (north of K1)",
+        "x": 2030,
+        "z": 1184
+      },
+      {
+        "id": "D",
+        "label": "Destination (south of K1)",
+        "x": 2030,
+        "z": 1244
+      }
+    ]
+  },
+  "node": {
+    "A": {
+      "valid": true,
+      "signatures": {
+        "network": "F3FF553F",
+        "blocks": "94D36D77",
+        "parcels": "BAD6DCB8",
+        "buildings": "16131B98"
+      },
+      "geometryHash": "6b9d3084",
+      "generationMs": 2339,
+      "metrics": {
+        "boundary": {
+          "study": "512 m research area",
+          "cell": "1024 m generated cell"
+        },
+        "waterAreaM2": {
+          "study": 37104
+        },
+        "landRoadM": {
+          "study": 4904,
+          "cell": 11141
+        },
+        "landComponents": {
+          "cell": 2,
+          "generator": 2
+        },
+        "bridges": {
+          "cell": 9,
+          "study": 5
+        },
+        "blocks": {
+          "cell": 52
+        },
+        "parcels": {
+          "study": 451,
+          "cell": 1420
+        },
+        "buildings": {
+          "study": 398,
+          "cell": 1222
+        },
+        "buildingsStudyByCentroid": 398,
+        "route": {
+          "networkM": 398.7,
+          "completeM": 420.6,
+          "straightM": 60,
+          "snappedStraightM": 46.2,
+          "detourRatio": 8.63,
+          "completeRatio": 7.01,
+          "bridgesUsed": []
+        },
+        "conflicts": {
+          "exact": {
+            "field": "phi_total (authoritative water incl. the designer canal), whole cell",
+            "roadSamplesInWater": 0,
+            "buildingsInWater": 0
+          },
+          "planningGrid": {
+            "roadSamplesInWater": 0,
+            "roadsCrossingCanals": 0,
+            "buildingsInWater": 0,
+            "buildingsTouchingBankCells": 1
+          }
+        }
+      },
+      "route": {
+        "access": [
+          {
+            "id": "O",
+            "x": 2030,
+            "z": 1184
+          },
+          {
+            "id": "D",
+            "x": 2030,
+            "z": 1244
+          }
+        ],
+        "straightM": 60,
+        "graph": {
+          "edges": 150,
+          "nodes": 130,
+          "edgesWithoutNodeIds": 0,
+          "maxNodeSpreadM": 0,
+          "reliable": true
+        },
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 2030,
+              "z": 1180
+            },
+            "offsetM": 4,
+            "roadClass": "primary",
+            "origin": "grid"
+          },
+          "destination": {
+            "point": {
+              "x": 2029,
+              "z": 1226.2
+            },
+            "offsetM": 17.9,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "reachable": true,
+        "networkM": 398.7,
+        "completeM": 420.6,
+        "accessOffsetM": {
+          "origin": 4,
+          "destination": 17.9
+        },
+        "snappedStraightM": 46.2,
+        "detourRatio": 8.63,
+        "completeRatio": 7.01,
+        "edges": 5,
+        "bridgeDeckM": 0,
+        "roadM": 398.7,
+        "bridgesUsed": [],
+        "byOrigin": {
+          "main": 0,
+          "grid": 64.5,
+          "venice": 334.2,
+          "crossing": 0
+        },
+        "polylineM": 398.7,
+        "ms": 2.2
+      }
+    },
+    "B": {
+      "valid": true,
+      "signatures": {
+        "network": "28B1176C",
+        "blocks": "09F5E08D",
+        "parcels": "A3BE9381",
+        "buildings": "FF4C57FF"
+      },
+      "geometryHash": "1172eff9",
+      "generationMs": 2881,
+      "metrics": {
+        "boundary": {
+          "study": "512 m research area",
+          "cell": "1024 m generated cell"
+        },
+        "waterAreaM2": {
+          "study": 37104
+        },
+        "landRoadM": {
+          "study": 4913,
+          "cell": 11150
+        },
+        "landComponents": {
+          "cell": 2,
+          "generator": 2
+        },
+        "bridges": {
+          "cell": 10,
+          "study": 6
+        },
+        "blocks": {
+          "cell": 53
+        },
+        "parcels": {
+          "study": 451,
+          "cell": 1420
+        },
+        "buildings": {
+          "study": 398,
+          "cell": 1222
+        },
+        "buildingsStudyByCentroid": 398,
+        "route": {
+          "networkM": 126.4,
+          "completeM": 148.3,
+          "straightM": 60,
+          "snappedStraightM": 46.2,
+          "detourRatio": 2.74,
+          "completeRatio": 2.47,
+          "bridgesUsed": [
+            "C2"
+          ]
+        },
+        "conflicts": {
+          "exact": {
+            "field": "phi_total (authoritative water incl. the designer canal), whole cell",
+            "roadSamplesInWater": 0,
+            "buildingsInWater": 0
+          },
+          "planningGrid": {
+            "roadSamplesInWater": 0,
+            "roadsCrossingCanals": 0,
+            "buildingsInWater": 0,
+            "buildingsTouchingBankCells": 1
+          }
+        }
+      },
+      "route": {
+        "access": [
+          {
+            "id": "O",
+            "x": 2030,
+            "z": 1184
+          },
+          {
+            "id": "D",
+            "x": 2030,
+            "z": 1244
+          }
+        ],
+        "straightM": 60,
+        "graph": {
+          "edges": 155,
+          "nodes": 134,
+          "edgesWithoutNodeIds": 0,
+          "maxNodeSpreadM": 0,
+          "reliable": true
+        },
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 2030,
+              "z": 1180
+            },
+            "offsetM": 4,
+            "roadClass": "primary",
+            "origin": "grid"
+          },
+          "destination": {
+            "point": {
+              "x": 2029,
+              "z": 1226.2
+            },
+            "offsetM": 17.9,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "reachable": true,
+        "networkM": 126.4,
+        "completeM": 148.3,
+        "accessOffsetM": {
+          "origin": 4,
+          "destination": 17.9
+        },
+        "snappedStraightM": 46.2,
+        "detourRatio": 2.74,
+        "completeRatio": 2.47,
+        "edges": 7,
+        "bridgeDeckM": 14.5,
+        "roadM": 111.9,
+        "bridgesUsed": [
+          "C2"
+        ],
+        "byOrigin": {
+          "main": 0,
+          "grid": 50.7,
+          "venice": 51.7,
+          "crossing": 24
+        },
+        "polylineM": 126.4,
+        "ms": 1.2
+      }
+    },
+    "C": {
+      "valid": true,
+      "signatures": {
+        "network": "6B58C97B",
+        "blocks": "462A7885",
+        "parcels": "C838D5D4",
+        "buildings": "0307F56D"
+      },
+      "geometryHash": "321b747b",
+      "generationMs": 2545,
+      "metrics": {
+        "boundary": {
+          "study": "512 m research area",
+          "cell": "1024 m generated cell"
+        },
+        "waterAreaM2": {
+          "study": 37104
+        },
+        "landRoadM": {
+          "study": 4912,
+          "cell": 11150
+        },
+        "landComponents": {
+          "cell": 2,
+          "generator": 2
+        },
+        "bridges": {
+          "cell": 10,
+          "study": 6
+        },
+        "blocks": {
+          "cell": 53
+        },
+        "parcels": {
+          "study": 451,
+          "cell": 1420
+        },
+        "buildings": {
+          "study": 398,
+          "cell": 1222
+        },
+        "buildingsStudyByCentroid": 398,
+        "route": {
+          "networkM": 124.4,
+          "completeM": 146.3,
+          "straightM": 60,
+          "snappedStraightM": 46.2,
+          "detourRatio": 2.69,
+          "completeRatio": 2.44,
+          "bridgesUsed": [
+            "C2"
+          ]
+        },
+        "conflicts": {
+          "exact": {
+            "field": "phi_total (authoritative water incl. the designer canal), whole cell",
+            "roadSamplesInWater": 0,
+            "buildingsInWater": 0
+          },
+          "planningGrid": {
+            "roadSamplesInWater": 0,
+            "roadsCrossingCanals": 0,
+            "buildingsInWater": 0,
+            "buildingsTouchingBankCells": 1
+          }
+        }
+      },
+      "route": {
+        "access": [
+          {
+            "id": "O",
+            "x": 2030,
+            "z": 1184
+          },
+          {
+            "id": "D",
+            "x": 2030,
+            "z": 1244
+          }
+        ],
+        "straightM": 60,
+        "graph": {
+          "edges": 155,
+          "nodes": 134,
+          "edgesWithoutNodeIds": 0,
+          "maxNodeSpreadM": 0,
+          "reliable": true
+        },
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 2030,
+              "z": 1180
+            },
+            "offsetM": 4,
+            "roadClass": "primary",
+            "origin": "grid"
+          },
+          "destination": {
+            "point": {
+              "x": 2029,
+              "z": 1226.2
+            },
+            "offsetM": 17.9,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "reachable": true,
+        "networkM": 124.4,
+        "completeM": 146.3,
+        "accessOffsetM": {
+          "origin": 4,
+          "destination": 17.9
+        },
+        "snappedStraightM": 46.2,
+        "detourRatio": 2.69,
+        "completeRatio": 2.44,
+        "edges": 7,
+        "bridgeDeckM": 15,
+        "roadM": 109.4,
+        "bridgesUsed": [
+          "C2"
+        ],
+        "byOrigin": {
+          "main": 0,
+          "grid": 64.5,
+          "venice": 36,
+          "crossing": 23.9
+        },
+        "polylineM": 124.4,
+        "ms": 0.4
+      }
+    }
+  },
+  "routeCheck": {
+    "A": {
+      "networkM": 398.7,
+      "independentM": 398.7,
+      "polylineM": 398.7,
+      "onEdges": true,
+      "bridgesUsed": []
+    },
+    "B": {
+      "networkM": 126.4,
+      "independentM": 126.4,
+      "polylineM": 126.4,
+      "onEdges": true,
+      "bridgesUsed": [
+        "C2"
+      ]
+    },
+    "C": {
+      "networkM": 124.4,
+      "independentM": 124.4,
+      "polylineM": 124.4,
+      "onEdges": true,
+      "bridgesUsed": [
+        "C2"
+      ]
+    }
+  },
+  "unreachable": {
+    "far": {
+      "reachable": false,
+      "reason": "destination: nearest land road is 50 m away (> 40 m)"
+    },
+    "otherComponent": {
+      "at": {
+        "x": 1670,
+        "z": 1180
+      },
+      "reachable": false,
+      "reason": "the two access locations are on different land components (no land route exists)"
+    }
+  },
+  "diffs": {
+    "AA": {
+      "identical": true,
+      "bridges": {
+        "added": [],
+        "removed": [],
+        "moved": []
+      },
+      "roadM": {
+        "added": {
+          "study": 0,
+          "cell": 0
+        },
+        "removed": {
+          "study": 0,
+          "cell": 0
+        }
+      },
+      "bridgeDeckM": {
+        "added": {
+          "study": 0,
+          "cell": 0
+        },
+        "removed": {
+          "study": 0,
+          "cell": 0
+        }
+      },
+      "canalM": {
+        "added": 0,
+        "removed": 0
+      },
+      "parcels": {
+        "added": {
+          "cell": 0,
+          "study": 0
+        },
+        "removed": {
+          "cell": 0,
+          "study": 0
+        },
+        "perturbedWithin5cm": 0
+      },
+      "buildings": {
+        "added": {
+          "cell": 0,
+          "study": 0
+        },
+        "removed": {
+          "cell": 0,
+          "study": 0
+        },
+        "perturbedWithin5cm": 0
+      },
+      "blocks": {
+        "added": {
+          "cell": 0,
+          "study": 0,
+          "new or split outline": 0,
+          "reshaped": 0,
+          "re-identified": 0,
+          "reshaped, same id": 0,
+          "perturbed": 0
+        },
+        "removed": {
+          "cell": 0,
+          "study": 0,
+          "new or split outline": 0,
+          "reshaped": 0,
+          "re-identified": 0,
+          "reshaped, same id": 0,
+          "perturbed": 0
+        },
+        "removedBlocks": [],
+        "addedBlocks": []
+      },
+      "attribution": {
+        "radiusM": 40,
+        "changedOutlineM": 0,
+        "parcels": {
+          "identityOnly": 0,
+          "removed": {
+            "total": 0,
+            "explainedByBlock": 0,
+            "explainedByNearbyChange": 0,
+            "propagatedInReshapedBlock": 0,
+            "propagatedAlongChangedStreet": 0,
+            "unexplained": 0,
+            "propagatedAreaM2": 0,
+            "unexplainedAreaM2": 0,
+            "areaM2": 0,
+            "byDistanceM": {}
+          },
+          "added": {
+            "total": 0,
+            "explainedByBlock": 0,
+            "explainedByNearbyChange": 0,
+            "propagatedInReshapedBlock": 0,
+            "propagatedAlongChangedStreet": 0,
+            "unexplained": 0,
+            "propagatedAreaM2": 0,
+            "unexplainedAreaM2": 0,
+            "areaM2": 0,
+            "byDistanceM": {}
+          }
+        },
+        "buildings": {
+          "removed": {
+            "total": 0,
+            "explainedByBlock": 0,
+            "explainedByNearbyChange": 0,
+            "propagatedInReshapedBlock": 0,
+            "propagatedAlongChangedStreet": 0,
+            "unexplained": 0,
+            "propagatedAreaM2": 0,
+            "unexplainedAreaM2": 0,
+            "areaM2": 0,
+            "byDistanceM": {}
+          },
+          "added": {
+            "total": 0,
+            "explainedByBlock": 0,
+            "explainedByNearbyChange": 0,
+            "propagatedInReshapedBlock": 0,
+            "propagatedAlongChangedStreet": 0,
+            "unexplained": 0,
+            "propagatedAreaM2": 0,
+            "unexplainedAreaM2": 0,
+            "areaM2": 0,
+            "byDistanceM": {}
+          }
+        }
+      }
+    },
+    "AB": {
+      "identical": false,
+      "bridges": {
+        "added": [
+          "C2"
+        ],
+        "removed": [],
+        "moved": []
+      },
+      "roadM": {
+        "added": {
+          "study": 8,
+          "cell": 8
+        },
+        "removed": {
+          "study": 0,
+          "cell": 0
+        }
+      },
+      "bridgeDeckM": {
+        "added": {
+          "study": 15,
+          "cell": 15
+        },
+        "removed": {
+          "study": 0,
+          "cell": 0
+        }
+      },
+      "canalM": {
+        "added": 0,
+        "removed": 0
+      },
+      "parcels": {
+        "added": {
+          "cell": 1,
+          "study": 1
+        },
+        "removed": {
+          "cell": 1,
+          "study": 1
+        },
+        "perturbedWithin5cm": 3
+      },
+      "buildings": {
+        "added": {
+          "cell": 2,
+          "study": 2
+        },
+        "removed": {
+          "cell": 2,
+          "study": 2
+        },
+        "perturbedWithin5cm": 0
+      },
+      "blocks": {
+        "added": {
+          "cell": 4,
+          "study": 3,
+          "new or split outline": 1,
+          "reshaped": 0,
+          "re-identified": 0,
+          "reshaped, same id": 2,
+          "perturbed": 1
+        },
+        "removed": {
+          "cell": 3,
+          "study": 2,
+          "new or split outline": 0,
+          "reshaped": 0,
+          "re-identified": 0,
+          "reshaped, same id": 2,
+          "perturbed": 1
+        },
+        "removedBlocks": [
+          {
+            "id": "BA506_301",
+            "areaM2": 245,
+            "centre": {
+              "x": 2031,
+              "z": 1207
+            },
+            "inStudy": true,
+            "kind": "reshaped, same id",
+            "maxShiftM": 9.513
+          },
+          {
+            "id": "BA466_307",
+            "areaM2": 964,
+            "centre": {
+              "x": 1985,
+              "z": 1225
+            },
+            "inStudy": true,
+            "kind": "reshaped, same id",
+            "maxShiftM": 31.544
+          },
+          {
+            "id": "BA483_378",
+            "areaM2": 78063,
+            "centre": {
+              "x": 1959,
+              "z": 1408
+            },
+            "inStudy": false,
+            "kind": "perturbed",
+            "maxShiftM": 0.01
+          }
+        ],
+        "addedBlocks": [
+          {
+            "id": "BA516_304",
+            "areaM2": 111,
+            "centre": {
+              "x": 2071,
+              "z": 1225
+            },
+            "inStudy": true,
+            "kind": "new or split outline"
+          },
+          {
+            "id": "BA506_301",
+            "areaM2": 212,
+            "centre": {
+              "x": 2025,
+              "z": 1208
+            },
+            "inStudy": true,
+            "kind": "reshaped, same id",
+            "maxShiftM": 9.513
+          },
+          {
+            "id": "BA466_307",
+            "areaM2": 816,
+            "centre": {
+              "x": 1963,
+              "z": 1223
+            },
+            "inStudy": true,
+            "kind": "reshaped, same id",
+            "maxShiftM": 31.544
+          },
+          {
+            "id": "BA483_378",
+            "areaM2": 78063,
+            "centre": {
+              "x": 1959,
+              "z": 1408
+            },
+            "inStudy": false,
+            "kind": "perturbed",
+            "maxShiftM": 0.01
+          }
+        ]
+      },
+      "attribution": {
+        "radiusM": 40,
+        "changedOutlineM": 219,
+        "parcels": {
+          "identityOnly": 15,
+          "removed": {
+            "total": 1,
+            "explainedByBlock": 0,
+            "explainedByNearbyChange": 1,
+            "propagatedInReshapedBlock": 0,
+            "propagatedAlongChangedStreet": 0,
+            "unexplained": 0,
+            "propagatedAreaM2": 0,
+            "unexplainedAreaM2": 0,
+            "areaM2": 119,
+            "byDistanceM": {
+              "≤10": 1
+            }
+          },
+          "added": {
+            "total": 1,
+            "explainedByBlock": 0,
+            "explainedByNearbyChange": 1,
+            "propagatedInReshapedBlock": 0,
+            "propagatedAlongChangedStreet": 0,
+            "unexplained": 0,
+            "propagatedAreaM2": 0,
+            "unexplainedAreaM2": 0,
+            "areaM2": 120,
+            "byDistanceM": {
+              "≤10": 1
+            }
+          }
+        },
+        "buildings": {
+          "removed": {
+            "total": 2,
+            "explainedByBlock": 0,
+            "explainedByNearbyChange": 2,
+            "propagatedInReshapedBlock": 0,
+            "propagatedAlongChangedStreet": 0,
+            "unexplained": 0,
+            "propagatedAreaM2": 0,
+            "unexplainedAreaM2": 0,
+            "areaM2": 197,
+            "byDistanceM": {
+              "≤10": 2
+            }
+          },
+          "added": {
+            "total": 2,
+            "explainedByBlock": 0,
+            "explainedByNearbyChange": 2,
+            "propagatedInReshapedBlock": 0,
+            "propagatedAlongChangedStreet": 0,
+            "unexplained": 0,
+            "propagatedAreaM2": 0,
+            "unexplainedAreaM2": 0,
+            "areaM2": 197,
+            "byDistanceM": {
+              "≤10": 2
+            }
+          }
+        }
+      }
+    },
+    "AC": {
+      "identical": false,
+      "bridges": {
+        "added": [
+          "C2"
+        ],
+        "removed": [],
+        "moved": []
+      },
+      "roadM": {
+        "added": {
+          "study": 9,
+          "cell": 9
+        },
+        "removed": {
+          "study": 0,
+          "cell": 0
+        }
+      },
+      "bridgeDeckM": {
+        "added": {
+          "study": 15,
+          "cell": 15
+        },
+        "removed": {
+          "study": 0,
+          "cell": 0
+        }
+      },
+      "canalM": {
+        "added": 0,
+        "removed": 0
+      },
+      "parcels": {
+        "added": {
+          "cell": 0,
+          "study": 0
+        },
+        "removed": {
+          "cell": 0,
+          "study": 0
+        },
+        "perturbedWithin5cm": 1
+      },
+      "buildings": {
+        "added": {
+          "cell": 0,
+          "study": 0
+        },
+        "removed": {
+          "cell": 0,
+          "study": 0
+        },
+        "perturbedWithin5cm": 0
+      },
+      "blocks": {
+        "added": {
+          "cell": 4,
+          "study": 3,
+          "new or split outline": 1,
+          "reshaped": 0,
+          "re-identified": 0,
+          "reshaped, same id": 3,
+          "perturbed": 0
+        },
+        "removed": {
+          "cell": 3,
+          "study": 2,
+          "new or split outline": 0,
+          "reshaped": 0,
+          "re-identified": 0,
+          "reshaped, same id": 3,
+          "perturbed": 0
+        },
+        "removedBlocks": [
+          {
+            "id": "BA506_301",
+            "areaM2": 245,
+            "centre": {
+              "x": 2031,
+              "z": 1207
+            },
+            "inStudy": true,
+            "kind": "reshaped, same id",
+            "maxShiftM": 11.671
+          },
+          {
+            "id": "BA466_307",
+            "areaM2": 964,
+            "centre": {
+              "x": 1985,
+              "z": 1225
+            },
+            "inStudy": true,
+            "kind": "reshaped, same id",
+            "maxShiftM": 76.709
+          },
+          {
+            "id": "BA483_378",
+            "areaM2": 78063,
+            "centre": {
+              "x": 1959,
+              "z": 1408
+            },
+            "inStudy": false,
+            "kind": "reshaped, same id",
+            "maxShiftM": 1.002
+          }
+        ],
+        "addedBlocks": [
+          {
+            "id": "BA506_304",
+            "areaM2": 363,
+            "centre": {
+              "x": 2047,
+              "z": 1224
+            },
+            "inStudy": true,
+            "kind": "new or split outline"
+          },
+          {
+            "id": "BA506_301",
+            "areaM2": 198,
+            "centre": {
+              "x": 2035,
+              "z": 1207
+            },
+            "inStudy": true,
+            "kind": "reshaped, same id",
+            "maxShiftM": 11.671
+          },
+          {
+            "id": "BA466_307",
+            "areaM2": 571,
+            "centre": {
+              "x": 1922,
+              "z": 1226
+            },
+            "inStudy": true,
+            "kind": "reshaped, same id",
+            "maxShiftM": 76.709
+          },
+          {
+            "id": "BA483_378",
+            "areaM2": 78063,
+            "centre": {
+              "x": 1959,
+              "z": 1408
+            },
+            "inStudy": false,
+            "kind": "reshaped, same id",
+            "maxShiftM": 1.002
+          }
+        ]
+      },
+      "attribution": {
+        "radiusM": 40,
+        "changedOutlineM": 179,
+        "parcels": {
+          "identityOnly": 16,
+          "removed": {
+            "total": 0,
+            "explainedByBlock": 0,
+            "explainedByNearbyChange": 0,
+            "propagatedInReshapedBlock": 0,
+            "propagatedAlongChangedStreet": 0,
+            "unexplained": 0,
+            "propagatedAreaM2": 0,
+            "unexplainedAreaM2": 0,
+            "areaM2": 0,
+            "byDistanceM": {}
+          },
+          "added": {
+            "total": 0,
+            "explainedByBlock": 0,
+            "explainedByNearbyChange": 0,
+            "propagatedInReshapedBlock": 0,
+            "propagatedAlongChangedStreet": 0,
+            "unexplained": 0,
+            "propagatedAreaM2": 0,
+            "unexplainedAreaM2": 0,
+            "areaM2": 0,
+            "byDistanceM": {}
+          }
+        },
+        "buildings": {
+          "removed": {
+            "total": 0,
+            "explainedByBlock": 0,
+            "explainedByNearbyChange": 0,
+            "propagatedInReshapedBlock": 0,
+            "propagatedAlongChangedStreet": 0,
+            "unexplained": 0,
+            "propagatedAreaM2": 0,
+            "unexplainedAreaM2": 0,
+            "areaM2": 0,
+            "byDistanceM": {}
+          },
+          "added": {
+            "total": 0,
+            "explainedByBlock": 0,
+            "explainedByNearbyChange": 0,
+            "propagatedInReshapedBlock": 0,
+            "propagatedAlongChangedStreet": 0,
+            "unexplained": 0,
+            "propagatedAreaM2": 0,
+            "unexplainedAreaM2": 0,
+            "areaM2": 0,
+            "byDistanceM": {}
+          }
+        }
+      }
+    },
+    "BC": {
+      "identical": false,
+      "bridges": {
+        "added": [],
+        "removed": [],
+        "moved": [
+          {
+            "id": "C2",
+            "shiftM": 55.9
+          }
+        ]
+      },
+      "roadM": {
+        "added": {
+          "study": 9,
+          "cell": 9
+        },
+        "removed": {
+          "study": 8,
+          "cell": 8
+        }
+      },
+      "bridgeDeckM": {
+        "added": {
+          "study": 15,
+          "cell": 15
+        },
+        "removed": {
+          "study": 15,
+          "cell": 15
+        }
+      },
+      "canalM": {
+        "added": 0,
+        "removed": 0
+      },
+      "parcels": {
+        "added": {
+          "cell": 4,
+          "study": 4
+        },
+        "removed": {
+          "cell": 4,
+          "study": 4
+        },
+        "perturbedWithin5cm": 1
+      },
+      "buildings": {
+        "added": {
+          "cell": 2,
+          "study": 2
+        },
+        "removed": {
+          "cell": 2,
+          "study": 2
+        },
+        "perturbedWithin5cm": 0
+      },
+      "blocks": {
+        "added": {
+          "cell": 4,
+          "study": 3,
+          "new or split outline": 1,
+          "reshaped": 0,
+          "re-identified": 0,
+          "reshaped, same id": 3,
+          "perturbed": 0
+        },
+        "removed": {
+          "cell": 4,
+          "study": 3,
+          "new or split outline": 1,
+          "reshaped": 0,
+          "re-identified": 0,
+          "reshaped, same id": 3,
+          "perturbed": 0
+        },
+        "removedBlocks": [
+          {
+            "id": "BA516_304",
+            "areaM2": 111,
+            "centre": {
+              "x": 2071,
+              "z": 1225
+            },
+            "inStudy": true,
+            "kind": "new or split outline"
+          },
+          {
+            "id": "BA506_301",
+            "areaM2": 212,
+            "centre": {
+              "x": 2025,
+              "z": 1208
+            },
+            "inStudy": true,
+            "kind": "reshaped, same id",
+            "maxShiftM": 11.671
+          },
+          {
+            "id": "BA466_307",
+            "areaM2": 816,
+            "centre": {
+              "x": 1963,
+              "z": 1223
+            },
+            "inStudy": true,
+            "kind": "reshaped, same id",
+            "maxShiftM": 55.641
+          },
+          {
+            "id": "BA483_378",
+            "areaM2": 78063,
+            "centre": {
+              "x": 1959,
+              "z": 1408
+            },
+            "inStudy": false,
+            "kind": "reshaped, same id",
+            "maxShiftM": 1.002
+          }
+        ],
+        "addedBlocks": [
+          {
+            "id": "BA506_304",
+            "areaM2": 363,
+            "centre": {
+              "x": 2047,
+              "z": 1224
+            },
+            "inStudy": true,
+            "kind": "new or split outline"
+          },
+          {
+            "id": "BA506_301",
+            "areaM2": 198,
+            "centre": {
+              "x": 2035,
+              "z": 1207
+            },
+            "inStudy": true,
+            "kind": "reshaped, same id",
+            "maxShiftM": 11.671
+          },
+          {
+            "id": "BA466_307",
+            "areaM2": 571,
+            "centre": {
+              "x": 1922,
+              "z": 1226
+            },
+            "inStudy": true,
+            "kind": "reshaped, same id",
+            "maxShiftM": 55.641
+          },
+          {
+            "id": "BA483_378",
+            "areaM2": 78063,
+            "centre": {
+              "x": 1959,
+              "z": 1408
+            },
+            "inStudy": false,
+            "kind": "reshaped, same id",
+            "maxShiftM": 1.002
+          }
+        ]
+      },
+      "attribution": {
+        "radiusM": 40,
+        "changedOutlineM": 314,
+        "parcels": {
+          "identityOnly": 14,
+          "removed": {
+            "total": 4,
+            "explainedByBlock": 0,
+            "explainedByNearbyChange": 4,
+            "propagatedInReshapedBlock": 0,
+            "propagatedAlongChangedStreet": 0,
+            "unexplained": 0,
+            "propagatedAreaM2": 0,
+            "unexplainedAreaM2": 0,
+            "areaM2": 540,
+            "byDistanceM": {
+              "≤10": 4
+            }
+          },
+          "added": {
+            "total": 4,
+            "explainedByBlock": 0,
+            "explainedByNearbyChange": 4,
+            "propagatedInReshapedBlock": 0,
+            "propagatedAlongChangedStreet": 0,
+            "unexplained": 0,
+            "propagatedAreaM2": 0,
+            "unexplainedAreaM2": 0,
+            "areaM2": 539,
+            "byDistanceM": {
+              "≤10": 4
+            }
+          }
+        },
+        "buildings": {
+          "removed": {
+            "total": 2,
+            "explainedByBlock": 0,
+            "explainedByNearbyChange": 2,
+            "propagatedInReshapedBlock": 0,
+            "propagatedAlongChangedStreet": 0,
+            "unexplained": 0,
+            "propagatedAreaM2": 0,
+            "unexplainedAreaM2": 0,
+            "areaM2": 197,
+            "byDistanceM": {
+              "≤10": 2
+            }
+          },
+          "added": {
+            "total": 2,
+            "explainedByBlock": 0,
+            "explainedByNearbyChange": 2,
+            "propagatedInReshapedBlock": 0,
+            "propagatedAlongChangedStreet": 0,
+            "unexplained": 0,
+            "propagatedAreaM2": 0,
+            "unexplainedAreaM2": 0,
+            "areaM2": 197,
+            "byDistanceM": {
+              "≤10": 2
+            }
+          }
+        }
+      }
+    },
+    "ms": {
+      "AB": 29,
+      "AC": 31,
+      "BC": 20
+    }
+  },
+  "screenshots": {
+    "hybrid-05-a-compare.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-05-a-compare.png",
+      "caption": "HYBRID-05, world seed 6202, cell (2, 1), canal K1 [{\"x\":2090,\"z\":1212},{\"x\":1990,\"z\":1215},{\"x\":1860,\"z\":1225}], C1 at (1950, 925), access O (2030, 1184) / D (2030, 1244); Compare · scenario A (K1, no additional crossing) with its land route O → D (teal)"
+    },
+    "hybrid-05-b-vs-a-compare.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-05-b-vs-a-compare.png",
+      "caption": "HYBRID-05, world seed 6202, cell (2, 1), canal K1 [{\"x\":2090,\"z\":1212},{\"x\":1990,\"z\":1215},{\"x\":1860,\"z\":1225}], C1 at (1950, 925), access O (2030, 1184) / D (2030, 1244); Compare · B (P1) against A: green = only in B (bridge C2, approach roads, re-laid buildings), red = only in A; teal = route in B, grey dashed = route in A"
+    },
+    "hybrid-05-c-vs-a-compare.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-05-c-vs-a-compare.png",
+      "caption": "HYBRID-05, world seed 6202, cell (2, 1), canal K1 [{\"x\":2090,\"z\":1212},{\"x\":1990,\"z\":1215},{\"x\":1860,\"z\":1225}], C1 at (1950, 925), access O (2030, 1184) / D (2030, 1244); Compare · C (P2) against A, same camera"
+    },
+    "hybrid-05-routes-c-vs-b-compare.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-05-routes-c-vs-b-compare.png",
+      "caption": "HYBRID-05, world seed 6202, cell (2, 1), canal K1 [{\"x\":2090,\"z\":1212},{\"x\":1990,\"z\":1215},{\"x\":1860,\"z\":1225}], C1 at (1950, 925), access O (2030, 1184) / D (2030, 1244); Compare · same O / D: route in C (teal, 124.4 m) against route in B (grey dashed, 126.4 m); A: 398.7 m without a crossing over K1"
+    },
+    "hybrid-05-metrics-debug.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-05-metrics-debug.png",
+      "caption": "HYBRID-05, world seed 6202, cell (2, 1), canal K1 [{\"x\":2090,\"z\":1212},{\"x\":1990,\"z\":1215},{\"x\":1860,\"z\":1225}], C1 at (1950, 925), access O (2030, 1184) / D (2030, 1244); Scenario panel: final metrics of A / B / C (study = 512 m research area, cell = 1024 m generated cell) and the differences C against B"
+    },
+    "hybrid-05-restore-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-05-restore-after.png",
+      "caption": "HYBRID-05, world seed 6202, cell (2, 1), canal K1 [{\"x\":2090,\"z\":1212},{\"x\":1990,\"z\":1215},{\"x\":1860,\"z\":1225}], C1 at (1950, 925), access O (2030, 1184) / D (2030, 1244); Scenario B restored as the applied city (stored, validated result) in View mode; Undo returns to C"
+    }
+  },
+  "browser": {
+    "scenarios": [
+      {
+        "id": "A",
+        "label": "K1 · no crossing over K1 · C1 edited",
+        "proposal": null,
+        "signatures": {
+          "network": "F3FF553F",
+          "blocks": "94D36D77",
+          "parcels": "BAD6DCB8",
+          "buildings": "16131B98"
+        },
+        "geometryHash": "6b9d3084",
+        "route": {
+          "access": [
+            {
+              "id": "O",
+              "x": 2030,
+              "z": 1184
+            },
+            {
+              "id": "D",
+              "x": 2030,
+              "z": 1244
+            }
+          ],
+          "straightM": 60,
+          "graph": {
+            "edges": 150,
+            "nodes": 130,
+            "edgesWithoutNodeIds": 0,
+            "maxNodeSpreadM": 0,
+            "reliable": true
+          },
+          "snapped": {
+            "origin": {
+              "point": {
+                "x": 2030,
+                "z": 1180
+              },
+              "offsetM": 4,
+              "roadClass": "primary",
+              "origin": "grid"
+            },
+            "destination": {
+              "point": {
+                "x": 2029,
+                "z": 1226.2
+              },
+              "offsetM": 17.9,
+              "roadClass": "primary",
+              "origin": "venice"
+            }
+          },
+          "reachable": true,
+          "networkM": 398.7,
+          "completeM": 420.6,
+          "accessOffsetM": {
+            "origin": 4,
+            "destination": 17.9
+          },
+          "snappedStraightM": 46.2,
+          "detourRatio": 8.63,
+          "completeRatio": 7.01,
+          "edges": 5,
+          "bridgeDeckM": 0,
+          "roadM": 398.7,
+          "bridgesUsed": [],
+          "byOrigin": {
+            "main": 0,
+            "grid": 64.5,
+            "venice": 334.2,
+            "crossing": 0
+          },
+          "polylineM": 398.7,
+          "ms": 0.9,
+          "points": 10
+        },
+        "captureMs": 10
+      },
+      {
+        "id": "B",
+        "label": "K1 · P1 crossing · C1 edited",
+        "proposal": {
+          "slot": "C2",
+          "id": "P1",
+          "anchor": {
+            "x": 2060,
+            "z": 1213
+          },
+          "target": "K1",
+          "deck": {
+            "a": {
+              "x": 2058.7,
+              "z": 1205.61
+            },
+            "b": {
+              "x": 2061.22,
+              "z": 1219.89
+            }
+          }
+        },
+        "signatures": {
+          "network": "28B1176C",
+          "blocks": "09F5E08D",
+          "parcels": "A3BE9381",
+          "buildings": "FF4C57FF"
+        },
+        "geometryHash": "1172eff9",
+        "route": {
+          "access": [
+            {
+              "id": "O",
+              "x": 2030,
+              "z": 1184
+            },
+            {
+              "id": "D",
+              "x": 2030,
+              "z": 1244
+            }
+          ],
+          "straightM": 60,
+          "graph": {
+            "edges": 155,
+            "nodes": 134,
+            "edgesWithoutNodeIds": 0,
+            "maxNodeSpreadM": 0,
+            "reliable": true
+          },
+          "snapped": {
+            "origin": {
+              "point": {
+                "x": 2030,
+                "z": 1180
+              },
+              "offsetM": 4,
+              "roadClass": "primary",
+              "origin": "grid"
+            },
+            "destination": {
+              "point": {
+                "x": 2029,
+                "z": 1226.2
+              },
+              "offsetM": 17.9,
+              "roadClass": "primary",
+              "origin": "venice"
+            }
+          },
+          "reachable": true,
+          "networkM": 126.4,
+          "completeM": 148.3,
+          "accessOffsetM": {
+            "origin": 4,
+            "destination": 17.9
+          },
+          "snappedStraightM": 46.2,
+          "detourRatio": 2.74,
+          "completeRatio": 2.47,
+          "edges": 7,
+          "bridgeDeckM": 14.5,
+          "roadM": 111.9,
+          "bridgesUsed": [
+            "C2"
+          ],
+          "byOrigin": {
+            "main": 0,
+            "grid": 50.7,
+            "venice": 51.7,
+            "crossing": 24
+          },
+          "polylineM": 126.4,
+          "ms": 0.4,
+          "points": 9
+        },
+        "captureMs": 4
+      },
+      {
+        "id": "C",
+        "label": "K1 · P2 crossing · C1 edited",
+        "proposal": {
+          "slot": "C2",
+          "id": "P2",
+          "anchor": {
+            "x": 2020,
+            "z": 1214
+          },
+          "target": "K1",
+          "deck": {
+            "a": {
+              "x": 2002.87,
+              "z": 1207.6
+            },
+            "b": {
+              "x": 2005.48,
+              "z": 1222.37
+            }
+          }
+        },
+        "signatures": {
+          "network": "6B58C97B",
+          "blocks": "462A7885",
+          "parcels": "C838D5D4",
+          "buildings": "0307F56D"
+        },
+        "geometryHash": "321b747b",
+        "route": {
+          "access": [
+            {
+              "id": "O",
+              "x": 2030,
+              "z": 1184
+            },
+            {
+              "id": "D",
+              "x": 2030,
+              "z": 1244
+            }
+          ],
+          "straightM": 60,
+          "graph": {
+            "edges": 155,
+            "nodes": 134,
+            "edgesWithoutNodeIds": 0,
+            "maxNodeSpreadM": 0,
+            "reliable": true
+          },
+          "snapped": {
+            "origin": {
+              "point": {
+                "x": 2030,
+                "z": 1180
+              },
+              "offsetM": 4,
+              "roadClass": "primary",
+              "origin": "grid"
+            },
+            "destination": {
+              "point": {
+                "x": 2029,
+                "z": 1226.2
+              },
+              "offsetM": 17.9,
+              "roadClass": "primary",
+              "origin": "venice"
+            }
+          },
+          "reachable": true,
+          "networkM": 124.4,
+          "completeM": 146.3,
+          "accessOffsetM": {
+            "origin": 4,
+            "destination": 17.9
+          },
+          "snappedStraightM": 46.2,
+          "detourRatio": 2.69,
+          "completeRatio": 2.44,
+          "edges": 7,
+          "bridgeDeckM": 15,
+          "roadM": 109.4,
+          "bridgesUsed": [
+            "C2"
+          ],
+          "byOrigin": {
+            "main": 0,
+            "grid": 64.5,
+            "venice": 36,
+            "crossing": 23.9
+          },
+          "polylineM": 124.4,
+          "ms": 0.7,
+          "points": 8
+        },
+        "captureMs": 6
+      }
+    ],
+    "captureMs": {
+      "A": 36,
+      "B": 29,
+      "C": 39
+    },
+    "scenarioCaptureMs": [
+      10,
+      4,
+      6
+    ],
+    "switchMs": [
+      3,
+      2.3,
+      3.5,
+      2.1,
+      1.9,
+      40.7,
+      1.8,
+      3.3,
+      2.6,
+      3.6,
+      2.7
+    ],
+    "verifyMs": 2426,
+    "loadAndApplyMs": 3116,
+    "applyAfterEditsMs": 3086,
+    "applies": [
+      1975,
+      3031,
+      2694,
+      2746,
+      3124,
+      2909,
+      2659
+    ],
+    "maxDragFrameMs": 5.6,
+    "diffMs": {
+      "AB": 29,
+      "AC": 31,
+      "BC": 20
+    }
+  }
+}

@@ -1,0 +1,2722 @@
+{
+  "task": "HYBRID-12 Architectural Research & Final Validation",
+  "testedAt": "2026-11-16T05:28:52.901Z",
+  "checks": [
+    {
+      "name": "A · infrastructure: K1 with no extra crossing / P1 / P2 are valid committed cities (no road or building in water, no road through a building); P1 and P2 each add exactly one bridge C2 whose span is the deck length (≈ 14–15 m) — distinct from the complete O → D route, which shortens; every changed lot / building is direct (near the new deck and approaches) or same-block secondary, none unexpected",
+      "pass": true,
+      "detail": "{\"route\":[398.7,126.4,124.4],\"complete\":[420.6,148.3,146.3],\"c2span\":[14.5,15],\"components\":[2,2,2],\"changes\":[{\"direct\":6,\"secondary\":0,\"unexpected\":0},{\"direct\":0,\"secondary\":0,\"unexpected\":0}]}"
+    },
+    {
+      "name": "B · Urban DNA: O / A / B / C valid, infrastructure identical (network and blocks signatures equal); A and B differ in measured morphology (storey height, footprint size and aspect, floors, lot grain); in C every building is classified against A and B: part of C is a patchwork of pure-rule buildings, and part consists of buildings that exist in NEITHER pure city (blended rules or new lots) — the measured share decides the hybridization claim",
+      "pass": true,
+      "detail": "{\"storey\":[3.52,3.34,3.46],\"rules\":[{\"venice\":3,\"blended\":18,\"manhattan\":39},{\"venice\":67,\"blended\":16,\"manhattan\":1},{\"venice\":24,\"blended\":27,\"manhattan\":32}],\"patchwork\":{\"buildingsOfC\":{\"sameAsBoth\":1,\"sameAsManhattanOnly\":13,\"sameAsVeniceOnly\":18,\"inNeither\":51},\"newBuildingsByRule\":{\"blended\":25,\"pure\":26},\"lotsOfC\":{\"sameAsBoth\":2,\"manhattanLot\":17,\"venice\":47,\"inNeither\":22},\"note\":\"key = footprint polygon (0.1 m) + height; \\\"inNeither\\\" = a building of the mixed city that exists neither in the Manhattan-dominant nor in the Venice-dominant city\"}}"
+    },
+    {
+      "name": "C · program: A / B / C valid with identical infrastructure and lots; B builds every feasible lot (16 buildings, coverage up), with a measured geometric active frontage; C leaves the 16 lots unbuilt (2,210 m² open-space polygons) — all changes direct, none secondary or unexpected; the commons form separate groups (measured), not one continuous space",
+      "pass": true,
+      "detail": "{\"buildings\":[12,16,0],\"coverage\":[0.621,0.891,0],\"frontage\":{\"buildings\":8,\"activeFrontageM\":56.9,\"lotFrontageM\":81.4},\"commons\":{\"spaces\":16,\"areaM2\":2210,\"waterEdgeM\":190.6,\"connected\":16,\"connectedAreaM2\":2210},\"groups\":[{\"lots\":8,\"areaM2\":966,\"side\":\"north bank\"},{\"lots\":8,\"areaM2\":1244,\"side\":\"south bank\"}]}"
+    },
+    {
+      "name": "F · integrated final design (K1 + C2 at P1 + mixed DNA + denser K1 edge + north-bank Waterfront Commons / south-bank Mixed Use) is a valid generated city, exported as a scenario file and regenerated from that file identically (signatures + geometry hash); compared with the procedural baseline every change is located (direct or same-block secondary, 0 unexpected)",
+      "pass": true,
+      "detail": "{\"signatures\":{\"network\":\"35D48E1E\",\"blocks\":\"E0B88C02\",\"parcels\":\"9471CF14\",\"buildings\":\"7B211C07\"},\"landUse\":{\"applied\":16,\"conflicts\":0,\"programs\":{\"W\":8,\"M\":8}},\"vs\":{\"direct\":3143,\"secondary\":2,\"unexpected\":0},\"route\":[395.1,126.4]}"
+    },
+    {
+      "name": "I · data integrity: every reported metric recomputed from the final generated geometry of committed cities; boundaries and the route definition recorded per experiment; lot identity stable across program changes; realised vs target density stated; shared generators, Twin World and Procedural Film unchanged",
+      "pass": true,
+      "detail": "{\"protected\":95,\"changed\":[]}"
+    },
+    {
+      "name": "E · evidence: the infrastructure, DNA and final-design cities captured in the browser are the same cities as in Node (signatures; the baseline's browser network signature differs only by the documented atan2 last-bit case); the final design reproduces through Save state → Load → Apply in a new page and through Verify; same 3D camera for A / B / C and for O / F; no browser errors",
+      "pass": true,
+      "detail": "{\"infraPageEqualsNode\":true,\"dnaPageEqualsNode\":true,\"dnaCamera\":{\"position\":[-491.688,854.924,375.385],\"target\":[-123,35.772,-64],\"zoom\":1.9,\"frustum\":[-317.44,317.44,317.44,-317.44]},\"initialLoadMs\":2752,\"finalPageEqualsNode\":true,\"baselineNetwork\":[\"48E935B5\",\"83597867\"],\"applyFinalMs\":3809,\"saveLoadReproduces\":true,\"reloadMs\":4989,\"verify\":{\"same\":true,\"ms\":2626},\"errors\":[]}"
+    }
+  ],
+  "experiments": {
+    "infrastructure": {
+      "A": {
+        "meta": {
+          "seed": 6202,
+          "cell": {
+            "gx": 2,
+            "gy": 1
+          },
+          "generator": "HYBRID-01.5 v1 (refine on by default; refine: false = HYBRID-01 v1)",
+          "scenario": "A-A",
+          "boundary": "route: fixed access O (2030, 1184) / D (2030, 1244), snapped to the nearest road ≤ 40 m; counts: 512 m study area unless \"cell\"",
+          "controlled": "seed, terrain, main road, K1, C1, density / DNA / land use none; only C2 varies",
+          "input": {
+            "canal": {
+              "points": [
+                {
+                  "x": 2090,
+                  "z": 1212
+                },
+                {
+                  "x": 1990,
+                  "z": 1215
+                },
+                {
+                  "x": 1860,
+                  "z": 1225
+                }
+              ]
+            },
+            "bridgeEdits": {
+              "C1": {
+                "anchor": {
+                  "x": 1950,
+                  "z": 925
+                }
+              }
+            },
+            "density": null,
+            "dna": null,
+            "landUse": null
+          }
+        },
+        "valid": true,
+        "signatures": {
+          "network": "F3FF553F",
+          "blocks": "94D36D77",
+          "parcels": "1A5A6F4D",
+          "buildings": "77825712"
+        },
+        "geometryHash": "a944fe88",
+        "route": {
+          "networkM": 398.7,
+          "completeM": 420.6,
+          "straightM": 60,
+          "accessOffsetM": {
+            "origin": 4,
+            "destination": 17.9
+          },
+          "bridgesUsed": [],
+          "detourRatio": 8.63,
+          "completeRatio": 7.01
+        },
+        "bridges": [
+          {
+            "id": "C1",
+            "source": "crossing",
+            "spanM": 42,
+            "deck": {
+              "a": {
+                "x": 1958,
+                "z": 892.5
+              },
+              "b": {
+                "x": 1958,
+                "z": 934.5
+              }
+            }
+          },
+          {
+            "id": "M1",
+            "source": "main",
+            "spanM": 72,
+            "deck": {
+              "a": {
+                "x": 2104,
+                "z": 1052
+              },
+              "b": {
+                "x": 2176,
+                "z": 1052
+              }
+            }
+          },
+          {
+            "id": "V1606_682",
+            "source": "venice",
+            "spanM": 28.3,
+            "deck": {
+              "a": {
+                "x": 1596,
+                "z": 672
+              },
+              "b": {
+                "x": 1616,
+                "z": 692
+              }
+            }
+          },
+          {
+            "id": "V1624_962",
+            "source": "venice",
+            "spanM": 60,
+            "deck": {
+              "a": {
+                "x": 1624,
+                "z": 992
+              },
+              "b": {
+                "x": 1624,
+                "z": 932
+              }
+            }
+          },
+          {
+            "id": "V1750_566",
+            "source": "venice",
+            "spanM": 17,
+            "deck": {
+              "a": {
+                "x": 1744,
+                "z": 560
+              },
+              "b": {
+                "x": 1756,
+                "z": 572
+              }
+            }
+          },
+          {
+            "id": "V1848_924",
+            "source": "venice",
+            "spanM": 40.8,
+            "deck": {
+              "a": {
+                "x": 1852,
+                "z": 944
+              },
+              "b": {
+                "x": 1844,
+                "z": 904
+              }
+            }
+          },
+          {
+            "id": "V2070_950",
+            "source": "venice",
+            "spanM": 50.9,
+            "deck": {
+              "a": {
+                "x": 2052,
+                "z": 968
+              },
+              "b": {
+                "x": 2088,
+                "z": 932
+              }
+            }
+          },
+          {
+            "id": "V2114_1148",
+            "source": "venice",
+            "spanM": 68,
+            "deck": {
+              "a": {
+                "x": 2080,
+                "z": 1148
+              },
+              "b": {
+                "x": 2148,
+                "z": 1148
+              }
+            }
+          },
+          {
+            "id": "V2144_1380",
+            "source": "venice",
+            "spanM": 60.9,
+            "deck": {
+              "a": {
+                "x": 2116,
+                "z": 1392
+              },
+              "b": {
+                "x": 2172,
+                "z": 1368
+              }
+            }
+          }
+        ],
+        "landComponents": {
+          "cell": 2,
+          "generator": 2
+        },
+        "blocks": 52,
+        "parcels": {
+          "study": 448,
+          "cell": 1414
+        },
+        "buildings": {
+          "study": 395,
+          "cell": 1213
+        },
+        "landRoadM": {
+          "study": 4904,
+          "cell": 11141
+        }
+      },
+      "B": {
+        "meta": {
+          "seed": 6202,
+          "cell": {
+            "gx": 2,
+            "gy": 1
+          },
+          "generator": "HYBRID-01.5 v1 (refine on by default; refine: false = HYBRID-01 v1)",
+          "scenario": "A-B",
+          "boundary": "route: fixed access O (2030, 1184) / D (2030, 1244), snapped to the nearest road ≤ 40 m; counts: 512 m study area unless \"cell\"",
+          "controlled": "seed, terrain, main road, K1, C1, density / DNA / land use none; only C2 varies",
+          "input": {
+            "canal": {
+              "points": [
+                {
+                  "x": 2090,
+                  "z": 1212
+                },
+                {
+                  "x": 1990,
+                  "z": 1215
+                },
+                {
+                  "x": 1860,
+                  "z": 1225
+                }
+              ]
+            },
+            "bridgeEdits": {
+              "C1": {
+                "anchor": {
+                  "x": 1950,
+                  "z": 925
+                }
+              },
+              "C2": {
+                "anchor": {
+                  "x": 2060,
+                  "z": 1213
+                },
+                "target": "K1"
+              }
+            },
+            "density": null,
+            "dna": null,
+            "landUse": null
+          }
+        },
+        "valid": true,
+        "signatures": {
+          "network": "28B1176C",
+          "blocks": "09F5E08D",
+          "parcels": "EA5432A4",
+          "buildings": "06DFD569"
+        },
+        "geometryHash": "39f410dd",
+        "route": {
+          "networkM": 126.4,
+          "completeM": 148.3,
+          "straightM": 60,
+          "accessOffsetM": {
+            "origin": 4,
+            "destination": 17.9
+          },
+          "bridgesUsed": [
+            "C2"
+          ],
+          "detourRatio": 2.74,
+          "completeRatio": 2.47
+        },
+        "bridges": [
+          {
+            "id": "C1",
+            "source": "crossing",
+            "spanM": 42,
+            "deck": {
+              "a": {
+                "x": 1958,
+                "z": 892.5
+              },
+              "b": {
+                "x": 1958,
+                "z": 934.5
+              }
+            }
+          },
+          {
+            "id": "C2",
+            "source": "crossing",
+            "spanM": 14.5,
+            "deck": {
+              "a": {
+                "x": 2058.7,
+                "z": 1205.61
+              },
+              "b": {
+                "x": 2061.22,
+                "z": 1219.89
+              }
+            }
+          },
+          {
+            "id": "M1",
+            "source": "main",
+            "spanM": 72,
+            "deck": {
+              "a": {
+                "x": 2104,
+                "z": 1052
+              },
+              "b": {
+                "x": 2176,
+                "z": 1052
+              }
+            }
+          },
+          {
+            "id": "V1606_682",
+            "source": "venice",
+            "spanM": 28.3,
+            "deck": {
+              "a": {
+                "x": 1596,
+                "z": 672
+              },
+              "b": {
+                "x": 1616,
+                "z": 692
+              }
+            }
+          },
+          {
+            "id": "V1624_962",
+            "source": "venice",
+            "spanM": 60,
+            "deck": {
+              "a": {
+                "x": 1624,
+                "z": 992
+              },
+              "b": {
+                "x": 1624,
+                "z": 932
+              }
+            }
+          },
+          {
+            "id": "V1750_566",
+            "source": "venice",
+            "spanM": 17,
+            "deck": {
+              "a": {
+                "x": 1744,
+                "z": 560
+              },
+              "b": {
+                "x": 1756,
+                "z": 572
+              }
+            }
+          },
+          {
+            "id": "V1848_924",
+            "source": "venice",
+            "spanM": 40.8,
+            "deck": {
+              "a": {
+                "x": 1852,
+                "z": 944
+              },
+              "b": {
+                "x": 1844,
+                "z": 904
+              }
+            }
+          },
+          {
+            "id": "V2070_950",
+            "source": "venice",
+            "spanM": 50.9,
+            "deck": {
+              "a": {
+                "x": 2052,
+                "z": 968
+              },
+              "b": {
+                "x": 2088,
+                "z": 932
+              }
+            }
+          },
+          {
+            "id": "V2114_1148",
+            "source": "venice",
+            "spanM": 68,
+            "deck": {
+              "a": {
+                "x": 2080,
+                "z": 1148
+              },
+              "b": {
+                "x": 2148,
+                "z": 1148
+              }
+            }
+          },
+          {
+            "id": "V2144_1380",
+            "source": "venice",
+            "spanM": 60.9,
+            "deck": {
+              "a": {
+                "x": 2116,
+                "z": 1392
+              },
+              "b": {
+                "x": 2172,
+                "z": 1368
+              }
+            }
+          }
+        ],
+        "landComponents": {
+          "cell": 2,
+          "generator": 2
+        },
+        "blocks": 53,
+        "parcels": {
+          "study": 448,
+          "cell": 1414
+        },
+        "buildings": {
+          "study": 395,
+          "cell": 1213
+        },
+        "landRoadM": {
+          "study": 4913,
+          "cell": 11150
+        },
+        "vsA": {
+          "totals": {
+            "direct": 6,
+            "secondary": 0,
+            "unexpected": 0
+          },
+          "classes": {
+            "direct": {
+              "building added": 2,
+              "building removed": 2,
+              "building height": 0,
+              "lot added": 1,
+              "lot removed": 1
+            },
+            "secondary": {
+              "building added": 0,
+              "building removed": 0,
+              "building height": 0,
+              "lot added": 0,
+              "lot removed": 0
+            },
+            "unexpected": {
+              "building added": 0,
+              "building removed": 0,
+              "building height": 0,
+              "lot added": 0,
+              "lot removed": 0
+            }
+          },
+          "roadM": {
+            "added": {
+              "study": 8,
+              "cell": 8
+            },
+            "removed": {
+              "study": 0,
+              "cell": 0
+            }
+          },
+          "bridges": {
+            "added": [
+              "C2"
+            ],
+            "removed": [],
+            "moved": []
+          },
+          "blocks": {
+            "added": 4,
+            "removed": 3
+          },
+          "parcels": {
+            "added": {
+              "cell": 1,
+              "study": 1
+            },
+            "removed": {
+              "cell": 1,
+              "study": 1
+            },
+            "perturbedWithin5cm": 3
+          },
+          "buildings": {
+            "added": {
+              "cell": 2,
+              "study": 2
+            },
+            "removed": {
+              "cell": 2,
+              "study": 2
+            },
+            "perturbedWithin5cm": 0,
+            "heightChanged": 0
+          }
+        }
+      },
+      "C": {
+        "meta": {
+          "seed": 6202,
+          "cell": {
+            "gx": 2,
+            "gy": 1
+          },
+          "generator": "HYBRID-01.5 v1 (refine on by default; refine: false = HYBRID-01 v1)",
+          "scenario": "A-C",
+          "boundary": "route: fixed access O (2030, 1184) / D (2030, 1244), snapped to the nearest road ≤ 40 m; counts: 512 m study area unless \"cell\"",
+          "controlled": "seed, terrain, main road, K1, C1, density / DNA / land use none; only C2 varies",
+          "input": {
+            "canal": {
+              "points": [
+                {
+                  "x": 2090,
+                  "z": 1212
+                },
+                {
+                  "x": 1990,
+                  "z": 1215
+                },
+                {
+                  "x": 1860,
+                  "z": 1225
+                }
+              ]
+            },
+            "bridgeEdits": {
+              "C1": {
+                "anchor": {
+                  "x": 1950,
+                  "z": 925
+                }
+              },
+              "C2": {
+                "anchor": {
+                  "x": 2020,
+                  "z": 1214
+                },
+                "target": "K1"
+              }
+            },
+            "density": null,
+            "dna": null,
+            "landUse": null
+          }
+        },
+        "valid": true,
+        "signatures": {
+          "network": "6B58C97B",
+          "blocks": "462A7885",
+          "parcels": "47F3556D",
+          "buildings": "32B8F18D"
+        },
+        "geometryHash": "71de35c7",
+        "route": {
+          "networkM": 124.4,
+          "completeM": 146.3,
+          "straightM": 60,
+          "accessOffsetM": {
+            "origin": 4,
+            "destination": 17.9
+          },
+          "bridgesUsed": [
+            "C2"
+          ],
+          "detourRatio": 2.69,
+          "completeRatio": 2.44
+        },
+        "bridges": [
+          {
+            "id": "C1",
+            "source": "crossing",
+            "spanM": 42,
+            "deck": {
+              "a": {
+                "x": 1958,
+                "z": 892.5
+              },
+              "b": {
+                "x": 1958,
+                "z": 934.5
+              }
+            }
+          },
+          {
+            "id": "C2",
+            "source": "crossing",
+            "spanM": 15,
+            "deck": {
+              "a": {
+                "x": 2002.87,
+                "z": 1207.6
+              },
+              "b": {
+                "x": 2005.48,
+                "z": 1222.37
+              }
+            }
+          },
+          {
+            "id": "M1",
+            "source": "main",
+            "spanM": 72,
+            "deck": {
+              "a": {
+                "x": 2104,
+                "z": 1052
+              },
+              "b": {
+                "x": 2176,
+                "z": 1052
+              }
+            }
+          },
+          {
+            "id": "V1606_682",
+            "source": "venice",
+            "spanM": 28.3,
+            "deck": {
+              "a": {
+                "x": 1596,
+                "z": 672
+              },
+              "b": {
+                "x": 1616,
+                "z": 692
+              }
+            }
+          },
+          {
+            "id": "V1624_962",
+            "source": "venice",
+            "spanM": 60,
+            "deck": {
+              "a": {
+                "x": 1624,
+                "z": 992
+              },
+              "b": {
+                "x": 1624,
+                "z": 932
+              }
+            }
+          },
+          {
+            "id": "V1750_566",
+            "source": "venice",
+            "spanM": 17,
+            "deck": {
+              "a": {
+                "x": 1744,
+                "z": 560
+              },
+              "b": {
+                "x": 1756,
+                "z": 572
+              }
+            }
+          },
+          {
+            "id": "V1848_924",
+            "source": "venice",
+            "spanM": 40.8,
+            "deck": {
+              "a": {
+                "x": 1852,
+                "z": 944
+              },
+              "b": {
+                "x": 1844,
+                "z": 904
+              }
+            }
+          },
+          {
+            "id": "V2070_950",
+            "source": "venice",
+            "spanM": 50.9,
+            "deck": {
+              "a": {
+                "x": 2052,
+                "z": 968
+              },
+              "b": {
+                "x": 2088,
+                "z": 932
+              }
+            }
+          },
+          {
+            "id": "V2114_1148",
+            "source": "venice",
+            "spanM": 68,
+            "deck": {
+              "a": {
+                "x": 2080,
+                "z": 1148
+              },
+              "b": {
+                "x": 2148,
+                "z": 1148
+              }
+            }
+          },
+          {
+            "id": "V2144_1380",
+            "source": "venice",
+            "spanM": 60.9,
+            "deck": {
+              "a": {
+                "x": 2116,
+                "z": 1392
+              },
+              "b": {
+                "x": 2172,
+                "z": 1368
+              }
+            }
+          }
+        ],
+        "landComponents": {
+          "cell": 2,
+          "generator": 2
+        },
+        "blocks": 53,
+        "parcels": {
+          "study": 448,
+          "cell": 1414
+        },
+        "buildings": {
+          "study": 395,
+          "cell": 1213
+        },
+        "landRoadM": {
+          "study": 4912,
+          "cell": 11150
+        },
+        "vsA": {
+          "totals": {
+            "direct": 0,
+            "secondary": 0,
+            "unexpected": 0
+          },
+          "classes": {
+            "direct": {
+              "building added": 0,
+              "building removed": 0,
+              "building height": 0,
+              "lot added": 0,
+              "lot removed": 0
+            },
+            "secondary": {
+              "building added": 0,
+              "building removed": 0,
+              "building height": 0,
+              "lot added": 0,
+              "lot removed": 0
+            },
+            "unexpected": {
+              "building added": 0,
+              "building removed": 0,
+              "building height": 0,
+              "lot added": 0,
+              "lot removed": 0
+            }
+          },
+          "roadM": {
+            "added": {
+              "study": 9,
+              "cell": 9
+            },
+            "removed": {
+              "study": 0,
+              "cell": 0
+            }
+          },
+          "bridges": {
+            "added": [
+              "C2"
+            ],
+            "removed": [],
+            "moved": []
+          },
+          "blocks": {
+            "added": 4,
+            "removed": 3
+          },
+          "parcels": {
+            "added": {
+              "cell": 0,
+              "study": 0
+            },
+            "removed": {
+              "cell": 0,
+              "study": 0
+            },
+            "perturbedWithin5cm": 1
+          },
+          "buildings": {
+            "added": {
+              "cell": 0,
+              "study": 0
+            },
+            "removed": {
+              "cell": 0,
+              "study": 0
+            },
+            "perturbedWithin5cm": 0,
+            "heightChanged": 0
+          }
+        }
+      },
+      "reference": {
+        "hybrid04": {
+          "A": {
+            "proposal": null,
+            "components": 2,
+            "reachableRoadM": 5147,
+            "bridges": 9,
+            "blocks": 52,
+            "parcels": 451,
+            "buildings": 398,
+            "roadCanalCrossings": 0,
+            "roadSamplesInWater": 0,
+            "buildingsTouchingWater": 0,
+            "roadsInBuildings": 0,
+            "refused": 0,
+            "crossingDeck": null,
+            "detourAcrossM": null,
+            "ms": 2540,
+            "signature": "16131B98"
+          },
+          "B": {
+            "proposal": "P1",
+            "components": 2,
+            "reachableRoadM": 5171,
+            "bridges": 10,
+            "blocks": 53,
+            "parcels": 451,
+            "buildings": 398,
+            "roadCanalCrossings": 0,
+            "roadSamplesInWater": 0,
+            "buildingsTouchingWater": 0,
+            "roadsInBuildings": 0,
+            "refused": 0,
+            "crossingDeck": {
+              "a": {
+                "x": 2058.7,
+                "z": 1205.61
+              },
+              "b": {
+                "x": 2061.22,
+                "z": 1219.89
+              }
+            },
+            "detourAcrossM": 15,
+            "ms": 2822,
+            "signature": "FF4C57FF"
+          },
+          "C": {
+            "proposal": "P2",
+            "components": 2,
+            "reachableRoadM": 5170,
+            "bridges": 10,
+            "blocks": 53,
+            "parcels": 451,
+            "buildings": 398,
+            "roadCanalCrossings": 0,
+            "roadSamplesInWater": 0,
+            "buildingsTouchingWater": 0,
+            "roadsInBuildings": 0,
+            "refused": 0,
+            "crossingDeck": {
+              "a": {
+                "x": 2002.87,
+                "z": 1207.6
+              },
+              "b": {
+                "x": 2005.48,
+                "z": 1222.37
+              }
+            },
+            "detourAcrossM": 15,
+            "ms": 2739,
+            "signature": "0307F56D"
+          }
+        },
+        "proposals": [
+          {
+            "id": "P1",
+            "anchor": {
+              "x": 2060,
+              "z": 1213
+            },
+            "spanM": 14.5,
+            "detourSavedM": 430
+          },
+          {
+            "id": "P2",
+            "anchor": {
+              "x": 2020,
+              "z": 1214
+            },
+            "spanM": 15,
+            "detourSavedM": 317
+          }
+        ]
+      }
+    },
+    "dna": {
+      "O": {
+        "meta": {
+          "seed": 6202,
+          "cell": {
+            "gx": 2,
+            "gy": 1
+          },
+          "generator": "HYBRID-01.5 v1 (refine on by default; refine: false = HYBRID-01 v1)",
+          "scenario": "B-O",
+          "boundary": "union of the nine stroke discs around (1925, 960) (same region for O, A, B, C)",
+          "controlled": "seed, terrain, K1, C1, all roads and bridges, density (1925, 960) r 120 m +0.3, no land use; only DNA varies",
+          "input": {
+            "canal": {
+              "points": [
+                {
+                  "x": 2090,
+                  "z": 1212
+                },
+                {
+                  "x": 1990,
+                  "z": 1215
+                },
+                {
+                  "x": 1860,
+                  "z": 1225
+                }
+              ]
+            },
+            "bridgeEdits": {
+              "C1": {
+                "anchor": {
+                  "x": 1950,
+                  "z": 925
+                }
+              }
+            },
+            "density": [
+              {
+                "x": 1925,
+                "z": 960,
+                "r": 120,
+                "s": 0.3
+              }
+            ],
+            "dna": null,
+            "landUse": null
+          }
+        },
+        "valid": true,
+        "signatures": {
+          "network": "F3FF553F",
+          "blocks": "94D36D77",
+          "parcels": "1A5A6F4D",
+          "buildings": "D720CF7B"
+        },
+        "morphology": {
+          "parcels": 91,
+          "buildings": 85,
+          "builtLots": 85,
+          "siteCoverage": 0.707,
+          "footprintM2": 7702,
+          "meanFootprintM2": 91,
+          "floorAreaM2": 129879,
+          "far": 11.93,
+          "meanFloors": 16.4,
+          "maxFloors": 33,
+          "meanStoreyM": 3.46,
+          "aspect": {
+            "median": 1.78,
+            "mean": 1.91
+          },
+          "shortSideM": {
+            "median": 7
+          },
+          "longSideM": {
+            "median": 12.6
+          },
+          "orientation": {
+            "gridAxisDeg": 0,
+            "meanDeviationDeg": 3.2,
+            "within15": 78,
+            "from15to30": 6,
+            "from30to45": 1
+          },
+          "roadDistanceM": {
+            "median": 12.7,
+            "mean": 13.7
+          },
+          "waterDistanceM": {
+            "median": 26.9,
+            "within20": 32
+          },
+          "lotWidthM": {
+            "median": 8.1,
+            "cv": 0.244
+          }
+        },
+        "floors": {
+          "1–5": 40,
+          "6–10": 0,
+          "11–20": 0,
+          "21–30": 38,
+          "31+": 7
+        },
+        "rules": {
+          "venice": 40,
+          "blended": 0,
+          "manhattan": 45
+        },
+        "storeyHeightsM": [
+          3.3,
+          3.6
+        ]
+      },
+      "A": {
+        "meta": {
+          "seed": 6202,
+          "cell": {
+            "gx": 2,
+            "gy": 1
+          },
+          "generator": "HYBRID-01.5 v1 (refine on by default; refine: false = HYBRID-01 v1)",
+          "scenario": "B-A",
+          "boundary": "union of the nine stroke discs around (1925, 960) (same region for O, A, B, C)",
+          "controlled": "seed, terrain, K1, C1, all roads and bridges, density (1925, 960) r 120 m +0.3, no land use; only DNA varies",
+          "input": {
+            "canal": {
+              "points": [
+                {
+                  "x": 2090,
+                  "z": 1212
+                },
+                {
+                  "x": 1990,
+                  "z": 1215
+                },
+                {
+                  "x": 1860,
+                  "z": 1225
+                }
+              ]
+            },
+            "bridgeEdits": {
+              "C1": {
+                "anchor": {
+                  "x": 1950,
+                  "z": 925
+                }
+              }
+            },
+            "density": [
+              {
+                "x": 1925,
+                "z": 960,
+                "r": 120,
+                "s": 0.3
+              }
+            ],
+            "dna": [
+              {
+                "x": 1880,
+                "z": 915,
+                "r": 60,
+                "s": 1,
+                "t": "a"
+              },
+              {
+                "x": 1880,
+                "z": 960,
+                "r": 60,
+                "s": 1,
+                "t": "a"
+              },
+              {
+                "x": 1880,
+                "z": 1005,
+                "r": 60,
+                "s": 1,
+                "t": "a"
+              },
+              {
+                "x": 1925,
+                "z": 915,
+                "r": 60,
+                "s": 1,
+                "t": "a"
+              },
+              {
+                "x": 1925,
+                "z": 960,
+                "r": 60,
+                "s": 1,
+                "t": "a"
+              },
+              {
+                "x": 1925,
+                "z": 1005,
+                "r": 60,
+                "s": 1,
+                "t": "a"
+              },
+              {
+                "x": 1970,
+                "z": 915,
+                "r": 60,
+                "s": 1,
+                "t": "a"
+              },
+              {
+                "x": 1970,
+                "z": 960,
+                "r": 60,
+                "s": 1,
+                "t": "a"
+              },
+              {
+                "x": 1970,
+                "z": 1005,
+                "r": 60,
+                "s": 1,
+                "t": "a"
+              }
+            ],
+            "landUse": null
+          }
+        },
+        "valid": true,
+        "signatures": {
+          "network": "F3FF553F",
+          "blocks": "94D36D77",
+          "parcels": "8010E969",
+          "buildings": "E255825B"
+        },
+        "morphology": {
+          "parcels": 65,
+          "buildings": 60,
+          "builtLots": 60,
+          "siteCoverage": 0.696,
+          "footprintM2": 9992,
+          "meanFootprintM2": 167,
+          "floorAreaM2": 206352,
+          "far": 14.38,
+          "meanFloors": 20,
+          "maxFloors": 33,
+          "meanStoreyM": 3.52,
+          "aspect": {
+            "median": 1.49,
+            "mean": 1.69
+          },
+          "shortSideM": {
+            "median": 10.1
+          },
+          "longSideM": {
+            "median": 15.7
+          },
+          "orientation": {
+            "gridAxisDeg": 0,
+            "meanDeviationDeg": 3.8,
+            "within15": 52,
+            "from15to30": 8,
+            "from30to45": 0
+          },
+          "roadDistanceM": {
+            "median": 13.3,
+            "mean": 14.4
+          },
+          "waterDistanceM": {
+            "median": 26.9,
+            "within20": 24
+          },
+          "lotWidthM": {
+            "median": 11.3,
+            "cv": 0.28
+          }
+        },
+        "floors": {
+          "1–5": 5,
+          "6–10": 13,
+          "11–20": 3,
+          "21–30": 34,
+          "31+": 5
+        },
+        "rules": {
+          "venice": 3,
+          "blended": 18,
+          "manhattan": 39
+        },
+        "storeyHeightsM": [
+          3.3,
+          3.315,
+          3.33,
+          3.375,
+          3.39,
+          3.435,
+          3.48,
+          3.495,
+          3.525,
+          3.6
+        ],
+        "vsO": {
+          "totals": {
+            "direct": 289,
+            "secondary": 88,
+            "unexpected": 0
+          },
+          "classes": {
+            "direct": {
+              "building added": 57,
+              "building removed": 82,
+              "building height": 0,
+              "lot added": 62,
+              "lot removed": 88
+            },
+            "secondary": {
+              "building added": 9,
+              "building removed": 11,
+              "building height": 42,
+              "lot added": 12,
+              "lot removed": 14
+            },
+            "unexpected": {
+              "building added": 0,
+              "building removed": 0,
+              "building height": 0,
+              "lot added": 0,
+              "lot removed": 0
+            }
+          }
+        }
+      },
+      "B": {
+        "meta": {
+          "seed": 6202,
+          "cell": {
+            "gx": 2,
+            "gy": 1
+          },
+          "generator": "HYBRID-01.5 v1 (refine on by default; refine: false = HYBRID-01 v1)",
+          "scenario": "B-B",
+          "boundary": "union of the nine stroke discs around (1925, 960) (same region for O, A, B, C)",
+          "controlled": "seed, terrain, K1, C1, all roads and bridges, density (1925, 960) r 120 m +0.3, no land use; only DNA varies",
+          "input": {
+            "canal": {
+              "points": [
+                {
+                  "x": 2090,
+                  "z": 1212
+                },
+                {
+                  "x": 1990,
+                  "z": 1215
+                },
+                {
+                  "x": 1860,
+                  "z": 1225
+                }
+              ]
+            },
+            "bridgeEdits": {
+              "C1": {
+                "anchor": {
+                  "x": 1950,
+                  "z": 925
+                }
+              }
+            },
+            "density": [
+              {
+                "x": 1925,
+                "z": 960,
+                "r": 120,
+                "s": 0.3
+              }
+            ],
+            "dna": [
+              {
+                "x": 1880,
+                "z": 915,
+                "r": 60,
+                "s": -1,
+                "t": "a"
+              },
+              {
+                "x": 1880,
+                "z": 960,
+                "r": 60,
+                "s": -1,
+                "t": "a"
+              },
+              {
+                "x": 1880,
+                "z": 1005,
+                "r": 60,
+                "s": -1,
+                "t": "a"
+              },
+              {
+                "x": 1925,
+                "z": 915,
+                "r": 60,
+                "s": -1,
+                "t": "a"
+              },
+              {
+                "x": 1925,
+                "z": 960,
+                "r": 60,
+                "s": -1,
+                "t": "a"
+              },
+              {
+                "x": 1925,
+                "z": 1005,
+                "r": 60,
+                "s": -1,
+                "t": "a"
+              },
+              {
+                "x": 1970,
+                "z": 915,
+                "r": 60,
+                "s": -1,
+                "t": "a"
+              },
+              {
+                "x": 1970,
+                "z": 960,
+                "r": 60,
+                "s": -1,
+                "t": "a"
+              },
+              {
+                "x": 1970,
+                "z": 1005,
+                "r": 60,
+                "s": -1,
+                "t": "a"
+              }
+            ],
+            "landUse": null
+          }
+        },
+        "valid": true,
+        "signatures": {
+          "network": "F3FF553F",
+          "blocks": "94D36D77",
+          "parcels": "1A5A6F4D",
+          "buildings": "1146913E"
+        },
+        "morphology": {
+          "parcels": 91,
+          "buildings": 84,
+          "builtLots": 84,
+          "siteCoverage": 0.668,
+          "footprintM2": 7272,
+          "meanFootprintM2": 87,
+          "floorAreaM2": 54428,
+          "far": 5,
+          "meanFloors": 7.1,
+          "maxFloors": 26,
+          "meanStoreyM": 3.34,
+          "aspect": {
+            "median": 1.74,
+            "mean": 1.81
+          },
+          "shortSideM": {
+            "median": 7
+          },
+          "longSideM": {
+            "median": 12.6
+          },
+          "orientation": {
+            "gridAxisDeg": 0,
+            "meanDeviationDeg": 3.2,
+            "within15": 77,
+            "from15to30": 6,
+            "from30to45": 1
+          },
+          "roadDistanceM": {
+            "median": 12.5,
+            "mean": 13.3
+          },
+          "waterDistanceM": {
+            "median": 26.2,
+            "within20": 32
+          },
+          "lotWidthM": {
+            "median": 8.1,
+            "cv": 0.244
+          }
+        },
+        "floors": {
+          "1–5": 68,
+          "6–10": 0,
+          "11–20": 8,
+          "21–30": 8,
+          "31+": 0
+        },
+        "rules": {
+          "venice": 67,
+          "blended": 16,
+          "manhattan": 1
+        },
+        "storeyHeightsM": [
+          3.3,
+          3.315,
+          3.42,
+          3.435,
+          3.465,
+          3.48,
+          3.525,
+          3.54,
+          3.57,
+          3.585,
+          3.6
+        ],
+        "vsO": {
+          "totals": {
+            "direct": 58,
+            "secondary": 0,
+            "unexpected": 0
+          },
+          "classes": {
+            "direct": {
+              "building added": 14,
+              "building removed": 15,
+              "building height": 29,
+              "lot added": 0,
+              "lot removed": 0
+            },
+            "secondary": {
+              "building added": 0,
+              "building removed": 0,
+              "building height": 0,
+              "lot added": 0,
+              "lot removed": 0
+            },
+            "unexpected": {
+              "building added": 0,
+              "building removed": 0,
+              "building height": 0,
+              "lot added": 0,
+              "lot removed": 0
+            }
+          }
+        }
+      },
+      "C": {
+        "meta": {
+          "seed": 6202,
+          "cell": {
+            "gx": 2,
+            "gy": 1
+          },
+          "generator": "HYBRID-01.5 v1 (refine on by default; refine: false = HYBRID-01 v1)",
+          "scenario": "B-C",
+          "boundary": "union of the nine stroke discs around (1925, 960) (same region for O, A, B, C)",
+          "controlled": "seed, terrain, K1, C1, all roads and bridges, density (1925, 960) r 120 m +0.3, no land use; only DNA varies",
+          "input": {
+            "canal": {
+              "points": [
+                {
+                  "x": 2090,
+                  "z": 1212
+                },
+                {
+                  "x": 1990,
+                  "z": 1215
+                },
+                {
+                  "x": 1860,
+                  "z": 1225
+                }
+              ]
+            },
+            "bridgeEdits": {
+              "C1": {
+                "anchor": {
+                  "x": 1950,
+                  "z": 925
+                }
+              }
+            },
+            "density": [
+              {
+                "x": 1925,
+                "z": 960,
+                "r": 120,
+                "s": 0.3
+              }
+            ],
+            "dna": [
+              {
+                "x": 1880,
+                "z": 915,
+                "r": 60,
+                "s": 1,
+                "t": "a"
+              },
+              {
+                "x": 1880,
+                "z": 960,
+                "r": 60,
+                "s": -1,
+                "t": "a"
+              },
+              {
+                "x": 1880,
+                "z": 1005,
+                "r": 60,
+                "s": 1,
+                "t": "a"
+              },
+              {
+                "x": 1925,
+                "z": 915,
+                "r": 60,
+                "s": -1,
+                "t": "a"
+              },
+              {
+                "x": 1925,
+                "z": 960,
+                "r": 60,
+                "s": 1,
+                "t": "a"
+              },
+              {
+                "x": 1925,
+                "z": 1005,
+                "r": 60,
+                "s": -1,
+                "t": "a"
+              },
+              {
+                "x": 1970,
+                "z": 915,
+                "r": 60,
+                "s": 1,
+                "t": "a"
+              },
+              {
+                "x": 1970,
+                "z": 960,
+                "r": 60,
+                "s": -1,
+                "t": "a"
+              },
+              {
+                "x": 1970,
+                "z": 1005,
+                "r": 60,
+                "s": 1,
+                "t": "a"
+              }
+            ],
+            "landUse": null
+          }
+        },
+        "valid": true,
+        "signatures": {
+          "network": "F3FF553F",
+          "blocks": "94D36D77",
+          "parcels": "4C087DD2",
+          "buildings": "8B98E6BF"
+        },
+        "morphology": {
+          "parcels": 88,
+          "buildings": 83,
+          "builtLots": 83,
+          "siteCoverage": 0.709,
+          "footprintM2": 8472,
+          "meanFootprintM2": 102,
+          "floorAreaM2": 140072,
+          "far": 11.73,
+          "meanFloors": 15.9,
+          "maxFloors": 33,
+          "meanStoreyM": 3.46,
+          "aspect": {
+            "median": 1.78,
+            "mean": 1.86
+          },
+          "shortSideM": {
+            "median": 7.7
+          },
+          "longSideM": {
+            "median": 13
+          },
+          "orientation": {
+            "gridAxisDeg": 0,
+            "meanDeviationDeg": 3.3,
+            "within15": 76,
+            "from15to30": 6,
+            "from30to45": 1
+          },
+          "roadDistanceM": {
+            "median": 12.8,
+            "mean": 14
+          },
+          "waterDistanceM": {
+            "median": 26.9,
+            "within20": 31
+          },
+          "lotWidthM": {
+            "median": 8.7,
+            "cv": 0.259
+          }
+        },
+        "floors": {
+          "1–5": 25,
+          "6–10": 13,
+          "11–20": 8,
+          "21–30": 30,
+          "31+": 7
+        },
+        "rules": {
+          "venice": 24,
+          "blended": 27,
+          "manhattan": 32
+        },
+        "storeyHeightsM": [
+          3.3,
+          3.315,
+          3.33,
+          3.345,
+          3.36,
+          3.375,
+          3.39,
+          3.405,
+          3.42,
+          3.435,
+          3.465,
+          3.48,
+          3.495,
+          3.51,
+          3.525,
+          3.54,
+          3.555,
+          3.6
+        ],
+        "vsO": {
+          "totals": {
+            "direct": 165,
+            "secondary": 28,
+            "unexpected": 0
+          },
+          "classes": {
+            "direct": {
+              "building added": 37,
+              "building removed": 39,
+              "building height": 12,
+              "lot added": 37,
+              "lot removed": 40
+            },
+            "secondary": {
+              "building added": 5,
+              "building removed": 6,
+              "building height": 3,
+              "lot added": 6,
+              "lot removed": 8
+            },
+            "unexpected": {
+              "building added": 0,
+              "building removed": 0,
+              "building height": 0,
+              "lot added": 0,
+              "lot removed": 0
+            }
+          }
+        }
+      },
+      "patchworkTest": {
+        "buildingsOfC": {
+          "sameAsBoth": 1,
+          "sameAsManhattanOnly": 13,
+          "sameAsVeniceOnly": 18,
+          "inNeither": 51
+        },
+        "newBuildingsByRule": {
+          "blended": 25,
+          "pure": 26
+        },
+        "lotsOfC": {
+          "sameAsBoth": 2,
+          "manhattanLot": 17,
+          "venice": 47,
+          "inNeither": 22
+        },
+        "note": "key = footprint polygon (0.1 m) + height; \"inNeither\" = a building of the mixed city that exists neither in the Manhattan-dominant nor in the Venice-dominant city"
+      }
+    },
+    "program": {
+      "A": {
+        "meta": {
+          "seed": 6202,
+          "cell": {
+            "gx": 2,
+            "gy": 1
+          },
+          "generator": "HYBRID-01.5 v1 (refine on by default; refine: false = HYBRID-01 v1)",
+          "scenario": "C-A",
+          "boundary": "the 16 selected K1 lots (2,210 m²); changes outside counted over the whole cell",
+          "controlled": "seed, terrain, K1, C1, all roads / bridges / blocks / lots, density (1990, 1195) r 110 m +0.3, DNA (1990, 1195) r 90 m −0.5 buildings only; only the program varies",
+          "input": {
+            "canal": {
+              "points": [
+                {
+                  "x": 2090,
+                  "z": 1212
+                },
+                {
+                  "x": 1990,
+                  "z": 1215
+                },
+                {
+                  "x": 1860,
+                  "z": 1225
+                }
+              ]
+            },
+            "bridgeEdits": {
+              "C1": {
+                "anchor": {
+                  "x": 1950,
+                  "z": 925
+                }
+              }
+            },
+            "density": [
+              {
+                "x": 1990,
+                "z": 1195,
+                "r": 110,
+                "s": 0.3
+              }
+            ],
+            "dna": [
+              {
+                "x": 1990,
+                "z": 1195,
+                "r": 90,
+                "s": -0.5,
+                "t": "b"
+              }
+            ],
+            "landUse": null
+          }
+        },
+        "valid": true,
+        "signatures": {
+          "network": "F3FF553F",
+          "blocks": "94D36D77",
+          "parcels": "1A5A6F4D",
+          "buildings": "DA8F41FA"
+        },
+        "metrics": {
+          "lots": 16,
+          "lotAreaM2": 2210,
+          "landAreaByProgramM2": {
+            "procedural": 2210,
+            "R": 0,
+            "M": 0,
+            "W": 0
+          },
+          "buildings": 12,
+          "builtLots": 12,
+          "footprintM2": 1372,
+          "siteCoverage": 0.621,
+          "unbuiltM2": 839,
+          "floorAreaM2": 27090,
+          "far": 12.26,
+          "commons": {
+            "spaces": 0,
+            "areaM2": 0,
+            "waterEdgeM": 0,
+            "connected": 0,
+            "connectedAreaM2": 0
+          },
+          "mixedUse": {
+            "buildings": 0,
+            "activeFrontageM": 0,
+            "lotFrontageM": 0
+          }
+        },
+        "report": null,
+        "commonsGroups": []
+      },
+      "B": {
+        "meta": {
+          "seed": 6202,
+          "cell": {
+            "gx": 2,
+            "gy": 1
+          },
+          "generator": "HYBRID-01.5 v1 (refine on by default; refine: false = HYBRID-01 v1)",
+          "scenario": "C-B",
+          "boundary": "the 16 selected K1 lots (2,210 m²); changes outside counted over the whole cell",
+          "controlled": "seed, terrain, K1, C1, all roads / bridges / blocks / lots, density (1990, 1195) r 110 m +0.3, DNA (1990, 1195) r 90 m −0.5 buildings only; only the program varies",
+          "input": {
+            "canal": {
+              "points": [
+                {
+                  "x": 2090,
+                  "z": 1212
+                },
+                {
+                  "x": 1990,
+                  "z": 1215
+                },
+                {
+                  "x": 1860,
+                  "z": 1225
+                }
+              ]
+            },
+            "bridgeEdits": {
+              "C1": {
+                "anchor": {
+                  "x": 1950,
+                  "z": 925
+                }
+              }
+            },
+            "density": [
+              {
+                "x": 1990,
+                "z": 1195,
+                "r": 110,
+                "s": 0.3
+              }
+            ],
+            "dna": [
+              {
+                "x": 1990,
+                "z": 1195,
+                "r": 90,
+                "s": -0.5,
+                "t": "b"
+              }
+            ],
+            "landUse": "16 overrides"
+          }
+        },
+        "valid": true,
+        "signatures": {
+          "network": "F3FF553F",
+          "blocks": "94D36D77",
+          "parcels": "1A5A6F4D",
+          "buildings": "9C4C7141"
+        },
+        "metrics": {
+          "lots": 16,
+          "lotAreaM2": 2210,
+          "landAreaByProgramM2": {
+            "procedural": 0,
+            "R": 1244,
+            "M": 966,
+            "W": 0
+          },
+          "buildings": 16,
+          "builtLots": 16,
+          "footprintM2": 1970,
+          "siteCoverage": 0.891,
+          "unbuiltM2": 240,
+          "floorAreaM2": 38024,
+          "far": 17.2,
+          "commons": {
+            "spaces": 0,
+            "areaM2": 0,
+            "waterEdgeM": 0,
+            "connected": 0,
+            "connectedAreaM2": 0
+          },
+          "mixedUse": {
+            "buildings": 8,
+            "activeFrontageM": 56.9,
+            "lotFrontageM": 81.4
+          }
+        },
+        "report": {
+          "overrides": 16,
+          "byId": 16,
+          "byAnchor": [],
+          "conflicts": [],
+          "applied": 16,
+          "programs": {
+            "M": 8,
+            "R": 8
+          }
+        },
+        "commonsGroups": [],
+        "vsA": {
+          "totals": {
+            "direct": 16,
+            "secondary": 0,
+            "unexpected": 0
+          },
+          "classes": {
+            "direct": {
+              "building added": 10,
+              "building removed": 6,
+              "building height": 0,
+              "lot added": 0,
+              "lot removed": 0
+            },
+            "secondary": {
+              "building added": 0,
+              "building removed": 0,
+              "building height": 0,
+              "lot added": 0,
+              "lot removed": 0
+            },
+            "unexpected": {
+              "building added": 0,
+              "building removed": 0,
+              "building height": 0,
+              "lot added": 0,
+              "lot removed": 0
+            }
+          }
+        }
+      },
+      "C": {
+        "meta": {
+          "seed": 6202,
+          "cell": {
+            "gx": 2,
+            "gy": 1
+          },
+          "generator": "HYBRID-01.5 v1 (refine on by default; refine: false = HYBRID-01 v1)",
+          "scenario": "C-C",
+          "boundary": "the 16 selected K1 lots (2,210 m²); changes outside counted over the whole cell",
+          "controlled": "seed, terrain, K1, C1, all roads / bridges / blocks / lots, density (1990, 1195) r 110 m +0.3, DNA (1990, 1195) r 90 m −0.5 buildings only; only the program varies",
+          "input": {
+            "canal": {
+              "points": [
+                {
+                  "x": 2090,
+                  "z": 1212
+                },
+                {
+                  "x": 1990,
+                  "z": 1215
+                },
+                {
+                  "x": 1860,
+                  "z": 1225
+                }
+              ]
+            },
+            "bridgeEdits": {
+              "C1": {
+                "anchor": {
+                  "x": 1950,
+                  "z": 925
+                }
+              }
+            },
+            "density": [
+              {
+                "x": 1990,
+                "z": 1195,
+                "r": 110,
+                "s": 0.3
+              }
+            ],
+            "dna": [
+              {
+                "x": 1990,
+                "z": 1195,
+                "r": 90,
+                "s": -0.5,
+                "t": "b"
+              }
+            ],
+            "landUse": "16 overrides"
+          }
+        },
+        "valid": true,
+        "signatures": {
+          "network": "F3FF553F",
+          "blocks": "94D36D77",
+          "parcels": "1A5A6F4D",
+          "buildings": "818CA52D"
+        },
+        "metrics": {
+          "lots": 16,
+          "lotAreaM2": 2210,
+          "landAreaByProgramM2": {
+            "procedural": 0,
+            "R": 0,
+            "M": 0,
+            "W": 2210
+          },
+          "buildings": 0,
+          "builtLots": 0,
+          "footprintM2": 0,
+          "siteCoverage": 0,
+          "unbuiltM2": 2210,
+          "floorAreaM2": 0,
+          "far": 0,
+          "commons": {
+            "spaces": 16,
+            "areaM2": 2210,
+            "waterEdgeM": 190.6,
+            "connected": 16,
+            "connectedAreaM2": 2210
+          },
+          "mixedUse": {
+            "buildings": 0,
+            "activeFrontageM": 0,
+            "lotFrontageM": 0
+          }
+        },
+        "report": {
+          "overrides": 16,
+          "byId": 16,
+          "byAnchor": [],
+          "conflicts": [],
+          "applied": 16,
+          "programs": {
+            "W": 16
+          }
+        },
+        "commonsGroups": [
+          {
+            "lots": 8,
+            "areaM2": 966,
+            "side": "north bank"
+          },
+          {
+            "lots": 8,
+            "areaM2": 1244,
+            "side": "south bank"
+          }
+        ],
+        "vsA": {
+          "totals": {
+            "direct": 12,
+            "secondary": 0,
+            "unexpected": 0
+          },
+          "classes": {
+            "direct": {
+              "building added": 0,
+              "building removed": 12,
+              "building height": 0,
+              "lot added": 0,
+              "lot removed": 0
+            },
+            "secondary": {
+              "building added": 0,
+              "building removed": 0,
+              "building height": 0,
+              "lot added": 0,
+              "lot removed": 0
+            },
+            "unexpected": {
+              "building added": 0,
+              "building removed": 0,
+              "building height": 0,
+              "lot added": 0,
+              "lot removed": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "inputsA": {
+    "A": {
+      "canal": {
+        "points": [
+          {
+            "x": 2090,
+            "z": 1212
+          },
+          {
+            "x": 1990,
+            "z": 1215
+          },
+          {
+            "x": 1860,
+            "z": 1225
+          }
+        ]
+      },
+      "bridgeEdits": {
+        "C1": {
+          "anchor": {
+            "x": 1950,
+            "z": 925
+          }
+        }
+      }
+    },
+    "B": {
+      "canal": {
+        "points": [
+          {
+            "x": 2090,
+            "z": 1212
+          },
+          {
+            "x": 1990,
+            "z": 1215
+          },
+          {
+            "x": 1860,
+            "z": 1225
+          }
+        ]
+      },
+      "bridgeEdits": {
+        "C1": {
+          "anchor": {
+            "x": 1950,
+            "z": 925
+          }
+        },
+        "C2": {
+          "anchor": {
+            "x": 2060,
+            "z": 1213
+          },
+          "target": "K1"
+        }
+      }
+    },
+    "C": {
+      "canal": {
+        "points": [
+          {
+            "x": 2090,
+            "z": 1212
+          },
+          {
+            "x": 1990,
+            "z": 1215
+          },
+          {
+            "x": 1860,
+            "z": 1225
+          }
+        ]
+      },
+      "bridgeEdits": {
+        "C1": {
+          "anchor": {
+            "x": 1950,
+            "z": 925
+          }
+        },
+        "C2": {
+          "anchor": {
+            "x": 2020,
+            "z": 1214
+          },
+          "target": "K1"
+        }
+      }
+    }
+  },
+  "final": {
+    "meta": {
+      "seed": 6202,
+      "cell": {
+        "gx": 2,
+        "gy": 1
+      },
+      "generator": "HYBRID-01.5 v1 (refine on by default; refine: false = HYBRID-01 v1)",
+      "scenario": "F",
+      "boundary": "512 m study area (metrics), 1024 m cell (changes)",
+      "controlled": "all six design dimensions set; baseline = the procedural city O",
+      "input": {
+        "canal": {
+          "points": [
+            {
+              "x": 2090,
+              "z": 1212
+            },
+            {
+              "x": 1990,
+              "z": 1215
+            },
+            {
+              "x": 1860,
+              "z": 1225
+            }
+          ]
+        },
+        "bridgeEdits": {
+          "C2": {
+            "anchor": {
+              "x": 2060,
+              "z": 1213
+            },
+            "target": "K1"
+          }
+        },
+        "density": [
+          {
+            "x": 1990,
+            "z": 1195,
+            "r": 110,
+            "s": 0.3
+          }
+        ],
+        "dna": [
+          {
+            "x": 1880,
+            "z": 915,
+            "r": 60,
+            "s": 1,
+            "t": "a"
+          },
+          {
+            "x": 1880,
+            "z": 960,
+            "r": 60,
+            "s": -1,
+            "t": "a"
+          },
+          {
+            "x": 1880,
+            "z": 1005,
+            "r": 60,
+            "s": 1,
+            "t": "a"
+          },
+          {
+            "x": 1925,
+            "z": 915,
+            "r": 60,
+            "s": -1,
+            "t": "a"
+          },
+          {
+            "x": 1925,
+            "z": 960,
+            "r": 60,
+            "s": 1,
+            "t": "a"
+          },
+          {
+            "x": 1925,
+            "z": 1005,
+            "r": 60,
+            "s": -1,
+            "t": "a"
+          },
+          {
+            "x": 1970,
+            "z": 915,
+            "r": 60,
+            "s": 1,
+            "t": "a"
+          },
+          {
+            "x": 1970,
+            "z": 960,
+            "r": 60,
+            "s": -1,
+            "t": "a"
+          },
+          {
+            "x": 1970,
+            "z": 1005,
+            "r": 60,
+            "s": 1,
+            "t": "a"
+          }
+        ],
+        "landUse": "16 overrides"
+      }
+    },
+    "valid": true,
+    "signatures": {
+      "network": "35D48E1E",
+      "blocks": "E0B88C02",
+      "parcels": "9471CF14",
+      "buildings": "7B211C07"
+    },
+    "geometryHash": "127e02ee",
+    "regeneratedSame": true,
+    "landUse": {
+      "overrides": 16,
+      "byId": 16,
+      "byAnchor": [],
+      "conflicts": [],
+      "applied": 16,
+      "programs": {
+        "W": 8,
+        "M": 8
+      }
+    },
+    "metrics": {
+      "boundary": {
+        "study": "512 m research area",
+        "cell": "1024 m generated cell"
+      },
+      "waterAreaM2": {
+        "study": 37104
+      },
+      "landRoadM": {
+        "study": 4903,
+        "cell": 11140
+      },
+      "landComponents": {
+        "cell": 2,
+        "generator": 2
+      },
+      "bridges": {
+        "cell": 9,
+        "study": 5
+      },
+      "blocks": {
+        "cell": 53
+      },
+      "parcels": {
+        "study": 443,
+        "cell": 1409
+      },
+      "buildings": {
+        "study": 389,
+        "cell": 1207
+      },
+      "buildingsStudyByCentroid": 389,
+      "route": {
+        "networkM": 126.4,
+        "completeM": 148.3,
+        "straightM": 60,
+        "snappedStraightM": 46.2,
+        "detourRatio": 2.74,
+        "completeRatio": 2.47,
+        "bridgesUsed": [
+          "C2"
+        ]
+      },
+      "conflicts": {
+        "exact": {
+          "field": "phi_total (authoritative water incl. the designer canal), whole cell",
+          "roadSamplesInWater": 0,
+          "buildingsInWater": 0
+        },
+        "planningGrid": {
+          "roadSamplesInWater": 0,
+          "roadsCrossingCanals": 0,
+          "buildingsInWater": 0,
+          "buildingsTouchingBankCells": 1
+        }
+      }
+    },
+    "baselineMetrics": {
+      "boundary": {
+        "study": "512 m research area",
+        "cell": "1024 m generated cell"
+      },
+      "waterAreaM2": {
+        "study": 34480
+      },
+      "landRoadM": {
+        "study": 4291,
+        "cell": 10310
+      },
+      "landComponents": {
+        "cell": 2,
+        "generator": 2
+      },
+      "bridges": {
+        "cell": 8,
+        "study": 4
+      },
+      "blocks": {
+        "cell": 48
+      },
+      "parcels": {
+        "study": 449,
+        "cell": 1385
+      },
+      "buildings": {
+        "study": 399,
+        "cell": 1197
+      },
+      "buildingsStudyByCentroid": 399,
+      "route": {
+        "networkM": 395.1,
+        "completeM": 431.1,
+        "straightM": 60,
+        "snappedStraightM": 32,
+        "detourRatio": 12.35,
+        "completeRatio": 7.19,
+        "bridgesUsed": []
+      },
+      "conflicts": {
+        "exact": {
+          "field": "phi_total (authoritative water incl. the designer canal), whole cell",
+          "roadSamplesInWater": 0,
+          "buildingsInWater": 0
+        },
+        "planningGrid": {
+          "roadSamplesInWater": 0,
+          "roadsCrossingCanals": 0,
+          "buildingsInWater": 0,
+          "buildingsTouchingBankCells": 1
+        }
+      }
+    },
+    "programMetrics": {
+      "lots": 16,
+      "lotAreaM2": 2210,
+      "landAreaByProgramM2": {
+        "procedural": 0,
+        "R": 0,
+        "M": 1244,
+        "W": 966
+      },
+      "buildings": 8,
+      "builtLots": 8,
+      "footprintM2": 1165,
+      "siteCoverage": 0.527,
+      "unbuiltM2": 1045,
+      "floorAreaM2": 26157,
+      "far": 11.83,
+      "commons": {
+        "spaces": 8,
+        "areaM2": 966,
+        "waterEdgeM": 100.5,
+        "connected": 8,
+        "connectedAreaM2": 966
+      },
+      "mixedUse": {
+        "buildings": 8,
+        "activeFrontageM": 37.3,
+        "lotFrontageM": 75.7
+      }
+    },
+    "morphologyDnaArea": {
+      "parcels": 88,
+      "buildings": 83,
+      "builtLots": 83,
+      "siteCoverage": 0.706,
+      "footprintM2": 8431,
+      "meanFootprintM2": 102,
+      "floorAreaM2": 133142,
+      "far": 11.15,
+      "meanFloors": 15.1,
+      "maxFloors": 31,
+      "meanStoreyM": 3.46,
+      "aspect": {
+        "median": 1.78,
+        "mean": 1.85
+      },
+      "shortSideM": {
+        "median": 7.6
+      },
+      "longSideM": {
+        "median": 12.7
+      },
+      "orientation": {
+        "gridAxisDeg": 0,
+        "meanDeviationDeg": 3.2,
+        "within15": 76,
+        "from15to30": 7,
+        "from30to45": 0
+      },
+      "roadDistanceM": {
+        "median": 12.8,
+        "mean": 13.9
+      },
+      "waterDistanceM": null,
+      "lotWidthM": {
+        "median": 8.7,
+        "cv": 0.259
+      }
+    },
+    "vsBaseline": {
+      "totals": {
+        "direct": 3143,
+        "secondary": 2,
+        "unexpected": 0
+      },
+      "classes": {
+        "direct": {
+          "building added": 718,
+          "building removed": 708,
+          "building height": 49,
+          "lot added": 846,
+          "lot removed": 822
+        },
+        "secondary": {
+          "building added": 0,
+          "building removed": 0,
+          "building height": 2,
+          "lot added": 0,
+          "lot removed": 0
+        },
+        "unexpected": {
+          "building added": 0,
+          "building removed": 0,
+          "building height": 0,
+          "lot added": 0,
+          "lot removed": 0
+        }
+      },
+      "water": [
+        34480,
+        37104
+      ],
+      "bridges": {
+        "added": [
+          "C2"
+        ],
+        "removed": [],
+        "moved": []
+      },
+      "route": [
+        395.1,
+        126.4
+      ],
+      "coverage": {
+        "cell": [
+          0.616,
+          0.609
+        ],
+        "buildings": [
+          1197,
+          1207
+        ],
+        "floorAreaM2": [
+          1450535,
+          1510657
+        ]
+      },
+      "open": [
+        0,
+        966
+      ]
+    },
+    "exports": [
+      "experiments/hybrid-dual-mobility/evidence/hybrid-12/final-design.json",
+      "experiments/hybrid-dual-mobility/evidence/hybrid-12/baseline.json"
+    ]
+  },
+  "integrity": {
+    "boundaries": {
+      "study": "512 m research area (x 1792–2304, z 768–1280)",
+      "cell": "1024 m cell (2, 1)",
+      "route": "O (2030, 1184) → D (2030, 1244), snapped ≤ 40 m; networkM = road-graph distance between snapped points; completeM = + access offsets; deck span ≠ route"
+    },
+    "densityRealised": {
+      "program": 0,
+      "target": "density +0.3 at (1990, 1195) r 110 m",
+      "note": "Waterfront Commons forbid building: realised FAR 0 on those lots"
+    }
+  },
+  "protectedFiles": {
+    "n": 95,
+    "changed": []
+  },
+  "screenshots": {
+    "hybrid-12-infra-p1-vs-none-compare.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-12-infra-p1-vs-none-compare.png",
+      "caption": "HYBRID-12 · seed 6202 · cell (2, 1) · generator HYBRID-01.5 v1 (refine on by default; refine: false = HYBRID-01 v1) · Experiment A · scenario A-B (K1 + C1 + C2 at P1) against A-A (K1 + C1, no extra crossing): study area 512 m, land route O → D shown for both (grey dashed = reference); controlled: everything except C2"
+    },
+    "hybrid-12-infra-p2-vs-none-compare.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-12-infra-p2-vs-none-compare.png",
+      "caption": "HYBRID-12 · seed 6202 · cell (2, 1) · generator HYBRID-01.5 v1 (refine on by default; refine: false = HYBRID-01 v1) · Experiment A · scenario A-C (C2 at P2) against A-A, same camera, same access points O / D"
+    },
+    "hybrid-12-dna-a-3d-compare.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-12-dna-a-3d-compare.png",
+      "caption": "HYBRID-12 · seed 6202 · cell (2, 1) · generator HYBRID-01.5 v1 (refine on by default; refine: false = HYBRID-01 v1) · Experiment B · scenario B-A (Manhattan-dominant DNA) in 3D, identical camera for A / B / C, colour = DNA weight of each building's rule (blue Manhattan · orange Venice · in between = blended rule); region = 3 × 3 strokes around (1925, 960); controlled: roads, bridges, K1, density, no land use"
+    },
+    "hybrid-12-dna-b-3d-compare.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-12-dna-b-3d-compare.png",
+      "caption": "HYBRID-12 · seed 6202 · cell (2, 1) · generator HYBRID-01.5 v1 (refine on by default; refine: false = HYBRID-01 v1) · Experiment B · scenario B-B (Venice-dominant DNA) in 3D, identical camera for A / B / C, colour = DNA weight of each building's rule (blue Manhattan · orange Venice · in between = blended rule); region = 3 × 3 strokes around (1925, 960); controlled: roads, bridges, K1, density, no land use"
+    },
+    "hybrid-12-dna-c-3d-compare.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-12-dna-c-3d-compare.png",
+      "caption": "HYBRID-12 · seed 6202 · cell (2, 1) · generator HYBRID-01.5 v1 (refine on by default; refine: false = HYBRID-01 v1) · Experiment B · scenario B-C (mixed, alternating 45 m pattern DNA) in 3D, identical camera for A / B / C, colour = DNA weight of each building's rule (blue Manhattan · orange Venice · in between = blended rule); region = 3 × 3 strokes around (1925, 960); controlled: roads, bridges, K1, density, no land use"
+    },
+    "hybrid-12-final-baseline-3d-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-12-final-baseline-3d-after.png",
+      "caption": "HYBRID-12 · seed 6202 · cell (2, 1) · generator HYBRID-01.5 v1 (refine on by default; refine: false = HYBRID-01 v1) · Final design · scenario O (procedural baseline) in 3D, the camera used for the final design; colour = Manhattan / Venice zone"
+    },
+    "hybrid-12-final-baseline-2d-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-12-final-baseline-2d-after.png",
+      "caption": "HYBRID-12 · seed 6202 · cell (2, 1) · generator HYBRID-01.5 v1 (refine on by default; refine: false = HYBRID-01 v1) · Final design · scenario O (procedural baseline), 2D plan, 512 m study area"
+    },
+    "hybrid-12-final-design-2d-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-12-final-design-2d-after.png",
+      "caption": "HYBRID-12 · seed 6202 · cell (2, 1) · generator HYBRID-01.5 v1 (refine on by default; refine: false = HYBRID-01 v1) · Final design · scenario F: K1 + C2 (P1) + mixed DNA (3 × 3 alternating strokes) + density +0.3 along K1 + north-bank Waterfront Commons (8 lots) / south-bank Mixed Use (8 lots); 2D plan, same frame as O; consequences panel = measured changes against the previous applied city"
+    },
+    "hybrid-12-final-design-3d-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-12-final-design-3d-after.png",
+      "caption": "HYBRID-12 · seed 6202 · cell (2, 1) · generator HYBRID-01.5 v1 (refine on by default; refine: false = HYBRID-01 v1) · Final design · scenario F in 3D, identical camera to scenario O"
+    },
+    "hybrid-12-final-vs-baseline-3d-compare.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-12-final-vs-baseline-3d-compare.png",
+      "caption": "HYBRID-12 · seed 6202 · cell (2, 1) · generator HYBRID-01.5 v1 (refine on by default; refine: false = HYBRID-01 v1) · Final design · F against O in 3D Compare (green new, amber new height, grey unchanged, red ghosts removed), identical camera"
+    },
+    "hybrid-12-final-vs-baseline-2d-compare.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-12-final-vs-baseline-2d-compare.png",
+      "caption": "HYBRID-12 · seed 6202 · cell (2, 1) · generator HYBRID-01.5 v1 (refine on by default; refine: false = HYBRID-01 v1) · Final design · F against O in 2D Compare (difference overlay and the O → D land route of both)"
+    }
+  },
+  "ux": {
+    "infraPageEqualsNode": true,
+    "dnaPageEqualsNode": true,
+    "dnaCamera": {
+      "position": [
+        -491.688,
+        854.924,
+        375.385
+      ],
+      "target": [
+        -123,
+        35.772,
+        -64
+      ],
+      "zoom": 1.9,
+      "frustum": [
+        -317.44,
+        317.44,
+        317.44,
+        -317.44
+      ]
+    },
+    "initialLoadMs": 2752,
+    "finalPageEqualsNode": true,
+    "baselineNetwork": [
+      "48E935B5",
+      "83597867"
+    ],
+    "applyFinalMs": 3809,
+    "saveLoadReproduces": true,
+    "reloadMs": 4989,
+    "verify": {
+      "same": true,
+      "ms": 2626
+    }
+  }
+}

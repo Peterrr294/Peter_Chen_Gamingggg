@@ -1,0 +1,286 @@
+{
+  "task": "CITY-02A browser verification",
+  "testedAt": "2026-11-22T06:51:49.938Z",
+  "checks": [
+    {
+      "id": "ocean-start",
+      "text": "the world opens as calm ocean: no emergence event, no seed, no land-coloured pixel on the map",
+      "pass": true,
+      "detail": {
+        "t": {
+          "requestToMapMs": 180.40000000596046,
+          "workerMs": 61.900000005960464
+        },
+        "emergence": 0,
+        "seeds": 0,
+        "warmPixels": 0
+      }
+    },
+    {
+      "id": "rejected",
+      "text": "a Venice seed 2,048 m from Manhattan is rejected with its reason and nothing is planted",
+      "pass": true,
+      "detail": {
+        "msg": "Not planted: Too close to the Manhattan seed: 2,048 m, 4,096 m required.",
+        "n": 1
+      }
+    },
+    {
+      "id": "placed",
+      "text": "a valid Venice seed (4,198 m) is planted; both seeds sit on open ocean",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "emergence",
+      "text": "the emergence event commits real land (worker terrain), visible on the map",
+      "pass": true,
+      "detail": {
+        "c_-3_-1": [
+          0,
+          0
+        ],
+        "c_-3_0": [
+          0,
+          0.126
+        ],
+        "c_-3_1": [
+          0,
+          0
+        ],
+        "c_-2_-1": [
+          0,
+          0.125
+        ],
+        "c_-2_0": [
+          0,
+          0.998
+        ],
+        "c_-2_1": [
+          0,
+          0.141
+        ],
+        "c_-1_-1": [
+          0,
+          0
+        ],
+        "c_-1_0": [
+          0,
+          0.228
+        ],
+        "c_-1_1": [
+          0,
+          0.018
+        ]
+      }
+    },
+    {
+      "id": "found",
+      "text": "Manhattan is founded on the land with the shared pipeline and presented with its construction sequence",
+      "pass": true,
+      "detail": {
+        "city": "manhattanGrid",
+        "chunkId": "c_-2_0",
+        "streets": 158,
+        "canals": 0,
+        "blocks": 86,
+        "parcels": 1838,
+        "buildings": 1836,
+        "signatures": {
+          "height": "E3805A59",
+          "water": "81623B7F",
+          "network": "BC06C3EE",
+          "blocks": "609F5CAF",
+          "parcels": "CFF0A9BD",
+          "buildings": "7FFFE1EA"
+        }
+      }
+    },
+    {
+      "id": "same-as-node",
+      "text": "the browser world after the seven events equals the Node evidence world (identical hash)",
+      "pass": true,
+      "detail": {
+        "browser": "d584373f",
+        "node": "d584373f"
+      }
+    },
+    {
+      "id": "replay",
+      "text": "the browser history (including the player Touch) replays exactly in Node",
+      "pass": true,
+      "detail": {
+        "events": [
+          "plant",
+          "plant",
+          "emerge",
+          "found",
+          "emerge",
+          "found",
+          "expand",
+          "play"
+        ],
+        "hash": "68d329bd"
+      }
+    },
+    {
+      "id": "undo",
+      "text": "Undo removes the Touch and restores the exact previous world",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "no-errors",
+      "text": "no page errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "performance": {
+    "ocean": {
+      "requestToMapMs": 180.40000000596046,
+      "workerMs": 61.900000005960464
+    },
+    "firstLandVisibleMs": 1289,
+    "foundManhattanVisibleMs": 13676,
+    "founding": {
+      "frameMs": {
+        "n": 1802,
+        "p50": 7,
+        "p95": 7.4,
+        "max": 111.3
+      },
+      "longTasks": []
+    },
+    "nodeReplayMs": 15439,
+    "undoVisibleMs": 14088,
+    "timings": {
+      "actions": [
+        {
+          "kind": "plant",
+          "requestToVisibleMs": 0.5,
+          "workerMs": 0.19999998807907104,
+          "accepted": true
+        },
+        {
+          "kind": "plant",
+          "requestToVisibleMs": 0.29999999701976776,
+          "workerMs": 0,
+          "accepted": true
+        },
+        {
+          "kind": "plant",
+          "requestToVisibleMs": 0.29999999701976776,
+          "workerMs": 0.09999999403953552,
+          "accepted": true
+        },
+        {
+          "kind": "emerge",
+          "requestToVisibleMs": 83.09999999403954,
+          "workerMs": 82.6000000089407,
+          "accepted": true
+        },
+        {
+          "kind": "found",
+          "requestToVisibleMs": 8327,
+          "workerMs": 8279.699999988079,
+          "accepted": true
+        },
+        {
+          "kind": "emerge",
+          "requestToVisibleMs": 249.09999999403954,
+          "workerMs": 139,
+          "accepted": true
+        },
+        {
+          "kind": "found",
+          "requestToVisibleMs": 2057.5999999940395,
+          "workerMs": 1999.1000000089407,
+          "accepted": true
+        },
+        {
+          "kind": "expand",
+          "requestToVisibleMs": 4652.600000008941,
+          "workerMs": 4406.600000008941,
+          "accepted": true
+        }
+      ],
+      "ocean": {
+        "requestToMapMs": 180.40000000596046,
+        "workerMs": 61.900000005960464
+      },
+      "undo": {
+        "ms": 14058.40000000596,
+        "workerMs": 13938.699999988079
+      }
+    },
+    "heapMB": 30.2
+  },
+  "captures": [
+    {
+      "file": "city-02a-ocean-before.png",
+      "seed": 6202,
+      "state": "initial ocean: grid, compass, scale bar, coordinates; no terrain shown before planting"
+    },
+    {
+      "file": "city-02a-placement-debug.png",
+      "seed": 6202,
+      "state": "rejected Venice seed (2,048 m) with reason; Manhattan seed with its 4,096 m separation ring"
+    },
+    {
+      "file": "city-02a-seeds-after.png",
+      "seed": 6202,
+      "state": "two seeds planted on the ocean (no land yet)"
+    },
+    {
+      "file": "city-02a-emergence-before.png",
+      "seed": 6202,
+      "state": "Manhattan seed on open ocean, before its emergence event",
+      "view": {
+        "s": 0.42,
+        "ox": -3602.2857142857147,
+        "oz": -1150.4761904761906
+      }
+    },
+    {
+      "file": "city-02a-emergence-after.png",
+      "seed": 6202,
+      "state": "after emergence event 1 (real terrain change, Terrain Genesis v1)",
+      "view": {
+        "s": 0.42,
+        "ox": -3602.2857142857147,
+        "oz": -1150.4761904761906
+      },
+      "event": {
+        "version": "CITY-02A/terrain-genesis/v1",
+        "kind": "emerge",
+        "ordinal": 1,
+        "seedId": "seed-1",
+        "centre": {
+          "x": -2048,
+          "z": 0
+        },
+        "radiusM": 880,
+        "reason": "germination of the Manhattan seed",
+        "id": "aeeda753"
+      }
+    },
+    {
+      "file": "city-02a-founding-after.png",
+      "seed": 6202,
+      "state": "Manhattan founded on its emerged land: roads, blocks, parcels, buildings; 256 m Growth Tiles",
+      "view": {
+        "s": 0.42,
+        "ox": -3602.2857142857147,
+        "oz": -1150.4761904761906
+      }
+    },
+    {
+      "file": "city-02a-world-after.png",
+      "seed": 6202,
+      "state": "two independent cities on emerged land; Manhattan expanded one region; Growth Tiles",
+      "hash": "d584373f"
+    }
+  ],
+  "errors": []
+}

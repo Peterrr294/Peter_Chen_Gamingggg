@@ -1,0 +1,194 @@
+{
+  "active": "play01b-1-6202:manhattanGrid:true:true",
+  "worlds": [
+    {
+      "version": "PLAY-01A/v1",
+      "config": {
+        "worldSeed": 6202,
+        "originDNA": "manhattanGrid",
+        "discovery": true,
+        "sources": [
+          {
+            "dna": "manhattanGrid",
+            "prototype": "manhattan",
+            "x": -4011,
+            "z": -165,
+            "radiusM": 650
+          },
+          {
+            "dna": "veniceWaterNetwork",
+            "prototype": "venice",
+            "x": -3948,
+            "z": 963,
+            "radiusM": 650
+          }
+        ],
+        "policies": {
+          "interaction": "PLAY-01A/v1",
+          "network": "g01b",
+          "geometry": "g02b",
+          "buildingRules": "building-rules/v1",
+          "originSelection": "placement/v2",
+          "discovery": "PLAY-01B/v1",
+          "spatialDNA": "spatial-dna/v1",
+          "networkIdentity": "nodes-edges-points/v1",
+          "transition": "PLAY-01E/negotiation-v2"
+        },
+        "configId": "04887626",
+        "instanceId": "play01b-1-6202:manhattanGrid:true:true"
+      },
+      "initialHash": "aa1a5d19",
+      "events": [
+        {
+          "version": "PLAY-01A/v1",
+          "worldInstanceId": "play01b-1-6202:manhattanGrid:true:true",
+          "configId": "04887626",
+          "parentHash": "aa1a5d19",
+          "gestureId": "gesture-1",
+          "interaction": "touch",
+          "position": {
+            "x": -3072,
+            "z": -250
+          },
+          "direction": {
+            "x": 0,
+            "z": 0
+          },
+          "index": 1,
+          "policies": {
+            "interaction": "PLAY-01A/v1",
+            "network": "g01b",
+            "geometry": "g02b",
+            "buildingRules": "building-rules/v1",
+            "originSelection": "placement/v2",
+            "discovery": "PLAY-01B/v1",
+            "spatialDNA": "spatial-dna/v1",
+            "networkIdentity": "nodes-edges-points/v1",
+            "transition": "PLAY-01E/negotiation-v2"
+          },
+          "target": {
+            "kind": "region",
+            "chunkId": "c_-3_0",
+            "gx": -3,
+            "gy": 0,
+            "parentChunkId": "c_-4_0"
+          },
+          "variation": "world-owned terrain and recorded region seeds",
+          "id": "b1acb47e",
+          "resultHash": "fc2ad39d"
+        },
+        {
+          "version": "PLAY-01A/v1",
+          "worldInstanceId": "play01b-1-6202:manhattanGrid:true:true",
+          "configId": "04887626",
+          "parentHash": "fc2ad39d",
+          "gestureId": "gesture-2",
+          "interaction": "pull",
+          "position": {
+            "x": -3072,
+            "z": 380
+          },
+          "direction": {
+            "x": 0,
+            "z": 0
+          },
+          "index": 2,
+          "policies": {
+            "interaction": "PLAY-01A/v1",
+            "network": "g01b",
+            "geometry": "g02b",
+            "buildingRules": "building-rules/v1",
+            "originSelection": "placement/v2",
+            "discovery": "PLAY-01B/v1",
+            "spatialDNA": "spatial-dna/v1",
+            "networkIdentity": "nodes-edges-points/v1",
+            "transition": "PLAY-01E/negotiation-v2"
+          },
+          "target": {
+            "owner": "c_-3_0",
+            "parcelId": "B1ij2o080u7w2wd-P153dv4e0cerspb",
+            "blockId": "B1ij2o080u7w2wd"
+          },
+          "variation": "stable parcel RNG; add exactly one floor or enable occupancy",
+          "id": "7025270a",
+          "resultHash": "18ac58fa"
+        },
+        {
+          "version": "PLAY-01A/v1",
+          "worldInstanceId": "play01b-1-6202:manhattanGrid:true:true",
+          "configId": "04887626",
+          "parentHash": "18ac58fa",
+          "gestureId": "gesture-2",
+          "interaction": "pull",
+          "position": {
+            "x": -3072,
+            "z": 461.429
+          },
+          "direction": {
+            "x": 0,
+            "z": 1
+          },
+          "index": 3,
+          "policies": {
+            "interaction": "PLAY-01A/v1",
+            "network": "g01b",
+            "geometry": "g02b",
+            "buildingRules": "building-rules/v1",
+            "originSelection": "placement/v2",
+            "discovery": "PLAY-01B/v1",
+            "spatialDNA": "spatial-dna/v1",
+            "networkIdentity": "nodes-edges-points/v1",
+            "transition": "PLAY-01E/negotiation-v2"
+          },
+          "target": {
+            "owner": "c_-3_0",
+            "parcelId": "B03nxfub01rrl0e-P0vumcjg06smrip",
+            "blockId": "B03nxfub01rrl0e"
+          },
+          "variation": "stable parcel RNG; add exactly one floor or enable occupancy",
+          "id": "7891f278",
+          "resultHash": "d4303da9"
+        },
+        {
+          "version": "PLAY-01A/v1",
+          "worldInstanceId": "play01b-1-6202:manhattanGrid:true:true",
+          "configId": "04887626",
+          "parentHash": "d4303da9",
+          "gestureId": "gesture-2",
+          "interaction": "pull",
+          "position": {
+            "x": -3072,
+            "z": 760
+          },
+          "direction": {
+            "x": 0,
+            "z": 1
+          },
+          "index": 4,
+          "policies": {
+            "interaction": "PLAY-01A/v1",
+            "network": "g01b",
+            "geometry": "g02b",
+            "buildingRules": "building-rules/v1",
+            "originSelection": "placement/v2",
+            "discovery": "PLAY-01B/v1",
+            "spatialDNA": "spatial-dna/v1",
+            "networkIdentity": "nodes-edges-points/v1",
+            "transition": "PLAY-01E/negotiation-v2"
+          },
+          "target": {
+            "kind": "region",
+            "chunkId": "c_-3_1",
+            "gx": -3,
+            "gy": 1,
+            "parentChunkId": "c_-3_0"
+          },
+          "variation": "world-owned terrain and recorded region seeds",
+          "id": "7b4404a6",
+          "resultHash": "373164d5"
+        }
+      ],
+      "resultHash": "373164d5"
+    }
+  ]
+}

@@ -1,0 +1,1332 @@
+{
+  "task": "HYBRID-01 Dual Mobility City",
+  "testedAt": "2026-11-16T03:35:12.155Z",
+  "checks": [
+    {
+      "name": "1 · determinism: the same seed, control points and preset reproduce identical signatures and render geometry",
+      "pass": true,
+      "detail": "{\"network\":\"83597867\",\"blocks\":\"90379F81\",\"parcels\":\"EB8C0EF0\",\"buildings\":\"41F20900\"}"
+    },
+    {
+      "name": "2 · moving one main-road point regenerates dependent geometry (network, blocks, parcels, buildings all change)",
+      "pass": true,
+      "detail": "point 2 → {\"x\":1980,\"z\":960}; main road 0.73 → 0.89 km, grid 2.16 → 1.83 km; parcels M/V {\"manhattan\":[330,384],\"venice\":[119,68]}; buildings 399 → 397"
+    },
+    {
+      "name": "3 · an illegal edit (control point on water) is rejected with a reason and generates nothing",
+      "pass": true,
+      "detail": "target {\"x\":2076,\"z\":984}: leg 1 (point 1 → 2): control point on water | leg 2 (point 2 → 3): control point on water"
+    },
+    {
+      "name": "4 · separate networks: main road in one land component, zero land–water shared nodes, water network unchanged by road edits",
+      "pass": true,
+      "detail": "land components baseline 2 (largest 0.955), edited 1 (largest 1); water components 1 / 1"
+    },
+    {
+      "name": "5 · every bridge spans water and lands on dry ground at both ends; main-road bridges respect the span and grade limits",
+      "pass": true,
+      "detail": "bridges baseline {\"total\":8,\"overWater\":8,\"endsOnLand\":8} (main 1), edited {\"total\":8,\"overWater\":8,\"endsOnLand\":8}, terrain preset {\"total\":8,\"overWater\":8,\"endsOnLand\":8}; main spans [[{\"spanM\":72,\"grade\":0.002}],[{\"spanM\":80,\"grade\":0.0104}],[{\"spanM\":72,\"grade\":0.002}]]"
+    },
+    {
+      "name": "6 · no building stands in water, and no inserted road (main or grid) runs through a building",
+      "pass": true,
+      "detail": "road samples inside buildings [{},{},{}] (Venice samples are pre-existing generator behaviour, same count in pure Venice); bank-touching buildings [1,1,1]"
+    },
+    {
+      "name": "7 · no illegal crossing is built: land roads never cross a canal without a bridge, nothing joins on a bridge deck",
+      "pass": true,
+      "detail": "refused crossings [0,0,0]; junctions [17,19,17]"
+    },
+    {
+      "name": "8 · route preset changes the route (Terrain-Sensitive vs Grid-Oriented) with the same control points",
+      "pass": true,
+      "detail": "length 728 → 674 m; cost-weights {\"label\":\"Grid-Oriented\",\"slope\":0.5,\"align\":2.5,\"bridgeCostM\":60} → {\"label\":\"Terrain-Sensitive\",\"slope\":4,\"align\":0.5,\"bridgeCostM\":120}"
+    },
+    {
+      "name": "9 · the page opens and the first city equals the Node baseline (blocks, parcels, buildings, metrics; network signature excluded: known axisDeg rounding)",
+      "pass": true,
+      "detail": "first result after 3345 ms; network browser 48E935B5 / Node 83597867"
+    },
+    {
+      "name": "10 · dragging a control point moves it and updates the candidate route live, without regenerating the city",
+      "pass": true,
+      "detail": "point {\"x\":1990,\"z\":1110} → mid {\"x\":1985,\"z\":1035} → {\"x\":1980,\"z\":960}; route 728 → 895 m; drag frames 24, max 10 ms; max preview 13.2 ms"
+    },
+    {
+      "name": "11 · an invalid edit is shown (red point, reason) and Apply is disabled; the applied city is kept",
+      "pass": true,
+      "detail": "leg 1 (point 1 → 2): control point on water | leg 2 (point 2 → 3): control point on water; Apply enabled: false"
+    },
+    {
+      "name": "12 · Apply regenerates roads, bridges, blocks, parcels and buildings in the worker, equal to Node for the same points",
+      "pass": true,
+      "detail": "2420 ms click to result (worker {\"route\":23,\"grid\":114,\"network\":545,\"urban\":1510,\"buildings\":1217,\"total\":2214}); points [{\"x\":1830,\"z\":1180},{\"x\":1980,\"z\":960},{\"x\":2210,\"z\":1050},{\"x\":2240,\"z\":820}]; buildings 399 → 397"
+    },
+    {
+      "name": "13 · debug toggles (land network, water network, bridges, invalid, city) each change the drawing",
+      "pass": true,
+      "detail": "{\"lyLand\":true,\"lyWater\":true,\"lyBridges\":true,\"lyInvalid\":false,\"lyCity\":true} (invalid layer has nothing to draw in this state)"
+    },
+    {
+      "name": "14 · Undo restores the previous scenario; Reset restores the baseline points and reproduces the original city exactly",
+      "pass": true,
+      "detail": "undo {\"network\":\"48E935B5\",\"blocks\":\"90379F81\",\"parcels\":\"EB8C0EF0\",\"buildings\":\"41F20900\"}; redo = edited true; reset from the edited city {\"network\":\"48E935B5\",\"blocks\":\"90379F81\",\"parcels\":\"EB8C0EF0\",\"buildings\":\"41F20900\"}"
+    },
+    {
+      "name": "15 · no main-thread stall while editing: drag frames (route preview + redraw) stay short; generation runs in the worker",
+      "pass": true,
+      "detail": "drag frames 48, mean 8.3 ms, max 12.1 ms; max preview 13.2 ms; draw 1.6 ms; saved state keys experiment, version, worldSeed, cell, urbanSeed, controlPoints, preset, bridgeEdits, canal, density, crossing, refine, parameters, bridges, network, metrics, appliedAt"
+    },
+    {
+      "name": "16 · no browser errors",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "study": {
+    "worldSeed": 6202,
+    "cell": {
+      "gx": 2,
+      "gy": 1
+    },
+    "windowM": 512,
+    "window": {
+      "minX": 1792,
+      "maxX": 2304,
+      "minZ": 768,
+      "maxZ": 1280
+    },
+    "axisDeg": 0,
+    "version": "HYBRID-01.5 v1 (refine on by default; refine: false = HYBRID-01 v1) · Venice canalStreet 03.3 + Manhattan grid (anchor) + routePlanner v1 · Blocks 04.1b · Parcels 04.2 · Buildings 05.1 (ruleAt) · parcel identity: block anchors + frontage strokes + parcel anchors (HYBRID-05.1; parcelIdentity shape = HYBRID-05)",
+    "baseline": {
+      "controlPoints": [
+        {
+          "x": 1830,
+          "z": 1180
+        },
+        {
+          "x": 1990,
+          "z": 1110
+        },
+        {
+          "x": 2210,
+          "z": 1050
+        },
+        {
+          "x": 2240,
+          "z": 820
+        }
+      ],
+      "preset": "grid"
+    },
+    "edit": {
+      "index": 1,
+      "to": {
+        "x": 1980,
+        "z": 960
+      }
+    },
+    "invalidTarget": {
+      "x": 2076,
+      "z": 984
+    }
+  },
+  "node": {
+    "baseline": {
+      "input": {
+        "controlPoints": [
+          {
+            "x": 1830,
+            "z": 1180
+          },
+          {
+            "x": 1990,
+            "z": 1110
+          },
+          {
+            "x": 2210,
+            "z": 1050
+          },
+          {
+            "x": 2240,
+            "z": 820
+          }
+        ],
+        "preset": "grid"
+      },
+      "metrics": {
+        "landRoadKm": {
+          "main": 0.73,
+          "grid": 2.16,
+          "venice": 2.05,
+          "crossing": 0
+        },
+        "canalKm": 1.23,
+        "bridges": {
+          "main": 1,
+          "grid": 0,
+          "venice": 7,
+          "crossing": 0
+        },
+        "blocks": 48,
+        "parcels": 449,
+        "parcelsManhattan": 330,
+        "parcelsVenice": 119,
+        "waterfrontParcels": 119,
+        "zeroAreaParcels": 0,
+        "buildings": 399,
+        "buildingsManhattan": 299,
+        "buildingsVenice": 100,
+        "meanHeightM": {
+          "manhattan": 86.9,
+          "venice": 12.8
+        },
+        "buildableShare": 0.855
+      },
+      "validity": {
+        "geometry": {
+          "navigableCanalM": 587,
+          "waterAreaM2": 34480,
+          "roadCanalCrossings": 0,
+          "designerCanal": null,
+          "widthsFixed": 17,
+          "exactWater": {
+            "trimmedEnds": 3,
+            "removedStubs": 2,
+            "interiorWetEdges": 0,
+            "buildingsRemoved": 5
+          },
+          "sharpTurns": {
+            "canal": 0,
+            "venice": 0,
+            "main": 14,
+            "grid": 0
+          },
+          "buildingsCrossedByRoads": {},
+          "stairs": {
+            "canal": 0,
+            "venice": 0,
+            "main": 2,
+            "grid": 0
+          },
+          "roadSamplesOnWater": {},
+          "selfIntersectingParcels": 0,
+          "buildingVerticesOnWater": 0,
+          "refine": {
+            "edges": 73,
+            "refined": 73,
+            "skippedInvalidInput": 0,
+            "revertedForCrossing": 0,
+            "verticesBefore": 455,
+            "verticesAfter": 451,
+            "stairsBefore": 9,
+            "stairsAfter": 0
+          },
+          "blockIdentity": {
+            "scheme": "anchor-minhash",
+            "latticeM": 4,
+            "blocks": 48,
+            "anchored": 48,
+            "shapeIdFallback": 0,
+            "collisions": 0,
+            "adapterMs": 72.7,
+            "mode": "stable",
+            "strokes": {
+              "roadEdges": 130,
+              "strokes": 106,
+              "joinsMerged": 24,
+              "junctionVerticesDropped": 15,
+              "maxDegree": 3,
+              "ms": 0.9
+            },
+            "parcelKeys": {
+              "scheme": "parcel-anchor-minhash",
+              "latticeM": 1,
+              "parcels": 1385,
+              "shapeKeyFallback": 0,
+              "collisions": 0
+            }
+          },
+          "density": null
+        },
+        "landNetwork": {
+          "components": 2,
+          "largestShare": 0.955,
+          "mainRoadInOneComponent": true
+        },
+        "waterNetwork": {
+          "components": 1,
+          "largestShare": 1
+        },
+        "landWaterSharedNodes": 0,
+        "bridges": {
+          "total": 8,
+          "overWater": 8,
+          "endsOnLand": 8
+        },
+        "buildingsInWater": 0,
+        "buildingsTouchingBankWater": 1,
+        "roadSamplesInsideBuildings": {},
+        "invalidConnections": [],
+        "composition": {
+          "veniceLanesRemoved": 3,
+          "mainPieces": 7,
+          "gridPieces": 43,
+          "junctions": 17
+        }
+      },
+      "signatures": {
+        "network": "83597867",
+        "blocks": "90379F81",
+        "parcels": "EB8C0EF0",
+        "buildings": "41F20900"
+      },
+      "ms": {
+        "route": 14,
+        "grid": 130,
+        "network": 546,
+        "urban": 1497,
+        "buildings": 1232,
+        "total": 2216
+      },
+      "route": {
+        "lengthM": 728,
+        "bridges": [
+          {
+            "spanM": 72,
+            "grade": 0.002
+          }
+        ]
+      }
+    },
+    "edited": {
+      "input": {
+        "controlPoints": [
+          {
+            "x": 1830,
+            "z": 1180
+          },
+          {
+            "x": 1980,
+            "z": 960
+          },
+          {
+            "x": 2210,
+            "z": 1050
+          },
+          {
+            "x": 2240,
+            "z": 820
+          }
+        ],
+        "preset": "grid"
+      },
+      "metrics": {
+        "landRoadKm": {
+          "main": 0.89,
+          "grid": 1.83,
+          "venice": 2.05,
+          "crossing": 0
+        },
+        "canalKm": 1.23,
+        "bridges": {
+          "main": 1,
+          "grid": 0,
+          "venice": 7,
+          "crossing": 0
+        },
+        "blocks": 43,
+        "parcels": 452,
+        "parcelsManhattan": 384,
+        "parcelsVenice": 68,
+        "waterfrontParcels": 112,
+        "zeroAreaParcels": 0,
+        "buildings": 397,
+        "buildingsManhattan": 349,
+        "buildingsVenice": 48,
+        "meanHeightM": {
+          "manhattan": 85.8,
+          "venice": 11.8
+        },
+        "buildableShare": 0.855
+      },
+      "validity": {
+        "geometry": {
+          "navigableCanalM": 587,
+          "waterAreaM2": 34480,
+          "roadCanalCrossings": 0,
+          "designerCanal": null,
+          "widthsFixed": 17,
+          "exactWater": {
+            "trimmedEnds": 4,
+            "removedStubs": 2,
+            "interiorWetEdges": 0,
+            "buildingsRemoved": 7
+          },
+          "sharpTurns": {
+            "canal": 0,
+            "venice": 0,
+            "main": 20,
+            "grid": 0
+          },
+          "buildingsCrossedByRoads": {},
+          "stairs": {
+            "canal": 0,
+            "venice": 0,
+            "main": 10,
+            "grid": 0
+          },
+          "roadSamplesOnWater": {},
+          "selfIntersectingParcels": 0,
+          "buildingVerticesOnWater": 0,
+          "refine": {
+            "edges": 73,
+            "refined": 73,
+            "skippedInvalidInput": 0,
+            "revertedForCrossing": 0,
+            "verticesBefore": 455,
+            "verticesAfter": 451,
+            "stairsBefore": 9,
+            "stairsAfter": 0
+          },
+          "blockIdentity": {
+            "scheme": "anchor-minhash",
+            "latticeM": 4,
+            "blocks": 43,
+            "anchored": 43,
+            "shapeIdFallback": 0,
+            "collisions": 0,
+            "adapterMs": 68.1,
+            "mode": "stable",
+            "strokes": {
+              "roadEdges": 132,
+              "strokes": 108,
+              "joinsMerged": 24,
+              "junctionVerticesDropped": 15,
+              "maxDegree": 3,
+              "ms": 0.5
+            },
+            "parcelKeys": {
+              "scheme": "parcel-anchor-minhash",
+              "latticeM": 1,
+              "parcels": 1386,
+              "shapeKeyFallback": 0,
+              "collisions": 0
+            }
+          },
+          "density": null
+        },
+        "landNetwork": {
+          "components": 1,
+          "largestShare": 1,
+          "mainRoadInOneComponent": true
+        },
+        "waterNetwork": {
+          "components": 1,
+          "largestShare": 1
+        },
+        "landWaterSharedNodes": 0,
+        "bridges": {
+          "total": 8,
+          "overWater": 8,
+          "endsOnLand": 8
+        },
+        "buildingsInWater": 0,
+        "buildingsTouchingBankWater": 1,
+        "roadSamplesInsideBuildings": {},
+        "invalidConnections": [],
+        "composition": {
+          "veniceLanesRemoved": 3,
+          "mainPieces": 11,
+          "gridPieces": 40,
+          "junctions": 19
+        }
+      },
+      "signatures": {
+        "network": "CA0EEBB0",
+        "blocks": "1BD73010",
+        "parcels": "16EB0F7C",
+        "buildings": "62BE32C8"
+      },
+      "ms": {
+        "route": 13,
+        "grid": 125,
+        "network": 499,
+        "urban": 1525,
+        "buildings": 1278,
+        "total": 2196
+      },
+      "route": {
+        "lengthM": 895,
+        "bridges": [
+          {
+            "spanM": 80,
+            "grade": 0.0104
+          }
+        ]
+      }
+    },
+    "terrainPreset": {
+      "input": {
+        "controlPoints": [
+          {
+            "x": 1830,
+            "z": 1180
+          },
+          {
+            "x": 1990,
+            "z": 1110
+          },
+          {
+            "x": 2210,
+            "z": 1050
+          },
+          {
+            "x": 2240,
+            "z": 820
+          }
+        ],
+        "preset": "terrain"
+      },
+      "metrics": {
+        "landRoadKm": {
+          "main": 0.67,
+          "grid": 2.16,
+          "venice": 2.05,
+          "crossing": 0
+        },
+        "canalKm": 1.23,
+        "bridges": {
+          "main": 1,
+          "grid": 0,
+          "venice": 7,
+          "crossing": 0
+        },
+        "blocks": 48,
+        "parcels": 461,
+        "parcelsManhattan": 336,
+        "parcelsVenice": 125,
+        "waterfrontParcels": 119,
+        "zeroAreaParcels": 0,
+        "buildings": 406,
+        "buildingsManhattan": 300,
+        "buildingsVenice": 106,
+        "meanHeightM": {
+          "manhattan": 87.5,
+          "venice": 14.2
+        },
+        "buildableShare": 0.855
+      },
+      "validity": {
+        "geometry": {
+          "navigableCanalM": 587,
+          "waterAreaM2": 34480,
+          "roadCanalCrossings": 0,
+          "designerCanal": null,
+          "widthsFixed": 17,
+          "exactWater": {
+            "trimmedEnds": 3,
+            "removedStubs": 2,
+            "interiorWetEdges": 0,
+            "buildingsRemoved": 5
+          },
+          "sharpTurns": {
+            "canal": 0,
+            "venice": 0,
+            "main": 3,
+            "grid": 0
+          },
+          "buildingsCrossedByRoads": {},
+          "stairs": {
+            "canal": 0,
+            "venice": 0,
+            "main": 0,
+            "grid": 0
+          },
+          "roadSamplesOnWater": {},
+          "selfIntersectingParcels": 0,
+          "buildingVerticesOnWater": 0,
+          "refine": {
+            "edges": 73,
+            "refined": 73,
+            "skippedInvalidInput": 0,
+            "revertedForCrossing": 0,
+            "verticesBefore": 455,
+            "verticesAfter": 451,
+            "stairsBefore": 9,
+            "stairsAfter": 0
+          },
+          "blockIdentity": {
+            "scheme": "anchor-minhash",
+            "latticeM": 4,
+            "blocks": 48,
+            "anchored": 48,
+            "shapeIdFallback": 0,
+            "collisions": 0,
+            "adapterMs": 77.4,
+            "mode": "stable",
+            "strokes": {
+              "roadEdges": 130,
+              "strokes": 106,
+              "joinsMerged": 24,
+              "junctionVerticesDropped": 15,
+              "maxDegree": 3,
+              "ms": 0.4
+            },
+            "parcelKeys": {
+              "scheme": "parcel-anchor-minhash",
+              "latticeM": 1,
+              "parcels": 1397,
+              "shapeKeyFallback": 0,
+              "collisions": 0
+            }
+          },
+          "density": null
+        },
+        "landNetwork": {
+          "components": 2,
+          "largestShare": 0.955,
+          "mainRoadInOneComponent": true
+        },
+        "waterNetwork": {
+          "components": 1,
+          "largestShare": 1
+        },
+        "landWaterSharedNodes": 0,
+        "bridges": {
+          "total": 8,
+          "overWater": 8,
+          "endsOnLand": 8
+        },
+        "buildingsInWater": 0,
+        "buildingsTouchingBankWater": 1,
+        "roadSamplesInsideBuildings": {},
+        "invalidConnections": [],
+        "composition": {
+          "veniceLanesRemoved": 3,
+          "mainPieces": 7,
+          "gridPieces": 43,
+          "junctions": 17
+        }
+      },
+      "signatures": {
+        "network": "0E0D9D1D",
+        "blocks": "2A9834BA",
+        "parcels": "8C2EBC98",
+        "buildings": "CFCAC890"
+      },
+      "ms": {
+        "route": 14,
+        "grid": 127,
+        "network": 521,
+        "urban": 1568,
+        "buildings": 1292,
+        "total": 2260
+      },
+      "route": {
+        "lengthM": 674,
+        "bridges": [
+          {
+            "spanM": 72,
+            "grade": 0.002
+          }
+        ]
+      }
+    },
+    "invalid": {
+      "valid": false,
+      "reasons": [
+        "leg 1 (point 1 → 2): control point on water",
+        "leg 2 (point 2 → 3): control point on water"
+      ]
+    }
+  },
+  "screenshots": {
+    "hybrid-01-a-baseline-before.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-01-a-baseline-before.png",
+      "caption": "HYBRID-01, world seed 6202, cell (2, 1), 512 m study area, same camera; A · baseline: 4 main-road points [{\"x\":1830,\"z\":1180},{\"x\":1990,\"z\":1110},{\"x\":2210,\"z\":1050},{\"x\":2240,\"z\":820}], preset Grid-Oriented"
+    },
+    "hybrid-01-b-preview-debug.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-01-b-preview-debug.png",
+      "caption": "HYBRID-01, world seed 6202, cell (2, 1), 512 m study area, same camera; B · dragging point 2 to {\"x\":1980,\"z\":960}: dashed green candidate route, applied city unchanged"
+    },
+    "hybrid-01-c-invalid-debug.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-01-c-invalid-debug.png",
+      "caption": "HYBRID-01, world seed 6202, cell (2, 1), 512 m study area, same camera; C · point 2 dragged onto water {\"x\":2076,\"z\":984}: invalid, Apply disabled"
+    },
+    "hybrid-01-d-applied-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-01-d-applied-after.png",
+      "caption": "HYBRID-01, world seed 6202, cell (2, 1), 512 m study area, same camera; D · after Apply: point 2 at {\"x\":1980,\"z\":960}, city regenerated"
+    },
+    "hybrid-01-e-networks-debug.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-01-e-networks-debug.png",
+      "caption": "HYBRID-01, world seed 6202, cell (2, 1), 512 m study area, same camera; E · debug: parcels and buildings hidden; land road graph by origin (black main, blue grid, brown Venice), water network, bridges, invalid / disconnected in red"
+    },
+    "hybrid-01-f-reset-compare.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-01-f-reset-compare.png",
+      "caption": "HYBRID-01, world seed 6202, cell (2, 1), 512 m study area, same camera; F · after Reset: identical to A (compare with A)"
+    }
+  },
+  "firstResultMs": 3345,
+  "applyClickToResultMs": 2420,
+  "savedState": {
+    "experiment": "HYBRID-05",
+    "version": "HYBRID-01.5 v1 (refine on by default; refine: false = HYBRID-01 v1) · Venice canalStreet 03.3 + Manhattan grid (anchor) + routePlanner v1 · Blocks 04.1b · Parcels 04.2 · Buildings 05.1 (ruleAt) · parcel identity: block anchors + frontage strokes + parcel anchors (HYBRID-05.1; parcelIdentity shape = HYBRID-05)",
+    "worldSeed": 6202,
+    "cell": {
+      "gx": 2,
+      "gy": 1
+    },
+    "urbanSeed": 620221,
+    "controlPoints": [
+      {
+        "x": 1830,
+        "z": 1180
+      },
+      {
+        "x": 1990,
+        "z": 1110
+      },
+      {
+        "x": 2210,
+        "z": 1050
+      },
+      {
+        "x": 2240,
+        "z": 820
+      }
+    ],
+    "preset": "grid",
+    "bridgeEdits": {},
+    "canal": null,
+    "density": [],
+    "crossing": null,
+    "refine": true,
+    "parameters": {
+      "refineRules": {
+        "route": {
+          "tolM": 8,
+          "costTol": 0.1,
+          "maxCutM": 10
+        },
+        "venice": {
+          "canal": {
+            "tol": 6,
+            "maxCut": 8
+          },
+          "road": {
+            "tol": 4.5,
+            "maxCut": 6
+          },
+          "clearanceCapCells": 2,
+          "roadSlopeDeg": 15
+        }
+      },
+      "route": {
+        "label": "Grid-Oriented",
+        "slope": 0.5,
+        "align": 2.5,
+        "bridgeCostM": 60
+      },
+      "districtM": 160,
+      "mainWidthM": 20,
+      "quayKeepM": 20
+    },
+    "bridges": [
+      {
+        "id": "M1",
+        "source": "main",
+        "enabled": true,
+        "deck": {
+          "a": {
+            "x": 2104,
+            "z": 1052
+          },
+          "b": {
+            "x": 2176,
+            "z": 1052
+          }
+        },
+        "centre": {
+          "x": 2140,
+          "z": 1052
+        },
+        "angleDeg": 0,
+        "spanM": 72,
+        "landingNodes": [
+          {
+            "node": 79,
+            "x": 2104,
+            "z": 1052,
+            "degree": 2
+          },
+          {
+            "node": 80,
+            "x": 2176,
+            "z": 1052,
+            "degree": 2
+          }
+        ],
+        "approach": {
+          "edges": 0,
+          "lengthM": 0
+        },
+        "inStudyArea": true,
+        "defaultDeck": {
+          "a": {
+            "x": 2104,
+            "z": 1052
+          },
+          "b": {
+            "x": 2176,
+            "z": 1052
+          }
+        },
+        "override": null,
+        "validation": {
+          "valid": true,
+          "reasons": []
+        }
+      },
+      {
+        "id": "V1606_682",
+        "source": "venice",
+        "enabled": true,
+        "deck": {
+          "a": {
+            "x": 1596,
+            "z": 672
+          },
+          "b": {
+            "x": 1616,
+            "z": 692
+          }
+        },
+        "centre": {
+          "x": 1606,
+          "z": 682
+        },
+        "angleDeg": 45,
+        "spanM": 28.3,
+        "landingNodes": [
+          {
+            "node": 18,
+            "x": 1596,
+            "z": 672,
+            "degree": 3
+          },
+          {
+            "node": 20,
+            "x": 1616,
+            "z": 692,
+            "degree": 2
+          }
+        ],
+        "approach": {
+          "edges": 1,
+          "lengthM": 8
+        },
+        "inStudyArea": false,
+        "defaultDeck": {
+          "a": {
+            "x": 1596,
+            "z": 672
+          },
+          "b": {
+            "x": 1616,
+            "z": 692
+          }
+        },
+        "override": null,
+        "validation": {
+          "valid": true,
+          "reasons": []
+        }
+      },
+      {
+        "id": "V1624_962",
+        "source": "venice",
+        "enabled": true,
+        "deck": {
+          "a": {
+            "x": 1624,
+            "z": 992
+          },
+          "b": {
+            "x": 1624,
+            "z": 932
+          }
+        },
+        "centre": {
+          "x": 1624,
+          "z": 962
+        },
+        "angleDeg": 90,
+        "spanM": 60,
+        "landingNodes": [
+          {
+            "node": 48,
+            "x": 1624,
+            "z": 992,
+            "degree": 2
+          },
+          {
+            "node": 33,
+            "x": 1624,
+            "z": 932,
+            "degree": 2
+          }
+        ],
+        "approach": {
+          "edges": 2,
+          "lengthM": 68
+        },
+        "inStudyArea": false,
+        "defaultDeck": {
+          "a": {
+            "x": 1624,
+            "z": 992
+          },
+          "b": {
+            "x": 1624,
+            "z": 932
+          }
+        },
+        "override": null,
+        "validation": {
+          "valid": true,
+          "reasons": []
+        }
+      },
+      {
+        "id": "V1750_566",
+        "source": "venice",
+        "enabled": true,
+        "deck": {
+          "a": {
+            "x": 1744,
+            "z": 560
+          },
+          "b": {
+            "x": 1756,
+            "z": 572
+          }
+        },
+        "centre": {
+          "x": 1750,
+          "z": 566
+        },
+        "angleDeg": 45,
+        "spanM": 17,
+        "landingNodes": [
+          {
+            "node": 5,
+            "x": 1744,
+            "z": 560,
+            "degree": 3
+          },
+          {
+            "node": 13,
+            "x": 1756,
+            "z": 572,
+            "degree": 2
+          }
+        ],
+        "approach": {
+          "edges": 1,
+          "lengthM": 40
+        },
+        "inStudyArea": false,
+        "defaultDeck": {
+          "a": {
+            "x": 1744,
+            "z": 560
+          },
+          "b": {
+            "x": 1756,
+            "z": 572
+          }
+        },
+        "override": null,
+        "validation": {
+          "valid": true,
+          "reasons": []
+        }
+      },
+      {
+        "id": "V1848_924",
+        "source": "venice",
+        "enabled": true,
+        "deck": {
+          "a": {
+            "x": 1852,
+            "z": 944
+          },
+          "b": {
+            "x": 1844,
+            "z": 904
+          }
+        },
+        "centre": {
+          "x": 1848,
+          "z": 924
+        },
+        "angleDeg": 79,
+        "spanM": 40.8,
+        "landingNodes": [
+          {
+            "node": 42,
+            "x": 1852,
+            "z": 944,
+            "degree": 2
+          },
+          {
+            "node": 36,
+            "x": 1844,
+            "z": 904,
+            "degree": 2
+          }
+        ],
+        "approach": {
+          "edges": 2,
+          "lengthM": 25
+        },
+        "inStudyArea": true,
+        "defaultDeck": {
+          "a": {
+            "x": 1852,
+            "z": 944
+          },
+          "b": {
+            "x": 1844,
+            "z": 904
+          }
+        },
+        "override": null,
+        "validation": {
+          "valid": true,
+          "reasons": []
+        }
+      },
+      {
+        "id": "V2070_950",
+        "source": "venice",
+        "enabled": true,
+        "deck": {
+          "a": {
+            "x": 2052,
+            "z": 968
+          },
+          "b": {
+            "x": 2088,
+            "z": 932
+          }
+        },
+        "centre": {
+          "x": 2070,
+          "z": 950
+        },
+        "angleDeg": 135,
+        "spanM": 50.9,
+        "landingNodes": [
+          {
+            "node": 44,
+            "x": 2052,
+            "z": 968,
+            "degree": 2
+          },
+          {
+            "node": 38,
+            "x": 2088,
+            "z": 932,
+            "degree": 2
+          }
+        ],
+        "approach": {
+          "edges": 2,
+          "lengthM": 8
+        },
+        "inStudyArea": true,
+        "defaultDeck": {
+          "a": {
+            "x": 2052,
+            "z": 968
+          },
+          "b": {
+            "x": 2088,
+            "z": 932
+          }
+        },
+        "override": null,
+        "validation": {
+          "valid": true,
+          "reasons": []
+        }
+      },
+      {
+        "id": "V2114_1148",
+        "source": "venice",
+        "enabled": true,
+        "deck": {
+          "a": {
+            "x": 2080,
+            "z": 1148
+          },
+          "b": {
+            "x": 2148,
+            "z": 1148
+          }
+        },
+        "centre": {
+          "x": 2114,
+          "z": 1148
+        },
+        "angleDeg": 0,
+        "spanM": 68,
+        "landingNodes": [
+          {
+            "node": 50,
+            "x": 2080,
+            "z": 1148,
+            "degree": 2
+          },
+          {
+            "node": 51,
+            "x": 2148,
+            "z": 1148,
+            "degree": 2
+          }
+        ],
+        "approach": {
+          "edges": 3,
+          "lengthM": 8
+        },
+        "inStudyArea": true,
+        "defaultDeck": {
+          "a": {
+            "x": 2080,
+            "z": 1148
+          },
+          "b": {
+            "x": 2148,
+            "z": 1148
+          }
+        },
+        "override": null,
+        "validation": {
+          "valid": true,
+          "reasons": []
+        }
+      },
+      {
+        "id": "V2144_1380",
+        "source": "venice",
+        "enabled": true,
+        "deck": {
+          "a": {
+            "x": 2116,
+            "z": 1392
+          },
+          "b": {
+            "x": 2172,
+            "z": 1368
+          }
+        },
+        "centre": {
+          "x": 2144,
+          "z": 1380
+        },
+        "angleDeg": 157,
+        "spanM": 60.9,
+        "landingNodes": [
+          {
+            "node": 61,
+            "x": 2116,
+            "z": 1392,
+            "degree": 2
+          },
+          {
+            "node": 60,
+            "x": 2172,
+            "z": 1368,
+            "degree": 2
+          }
+        ],
+        "approach": {
+          "edges": 2,
+          "lengthM": 8
+        },
+        "inStudyArea": false,
+        "defaultDeck": {
+          "a": {
+            "x": 2116,
+            "z": 1392
+          },
+          "b": {
+            "x": 2172,
+            "z": 1368
+          }
+        },
+        "override": null,
+        "validation": {
+          "valid": true,
+          "reasons": []
+        }
+      }
+    ],
+    "network": {
+      "signatures": {
+        "network": "48E935B5",
+        "blocks": "90379F81",
+        "parcels": "EB8C0EF0",
+        "buildings": "41F20900"
+      },
+      "validity": {
+        "geometry": {
+          "navigableCanalM": 587,
+          "waterAreaM2": 34480,
+          "roadCanalCrossings": 0,
+          "designerCanal": null,
+          "widthsFixed": 17,
+          "exactWater": {
+            "trimmedEnds": 3,
+            "removedStubs": 2,
+            "interiorWetEdges": 0,
+            "buildingsRemoved": 5
+          },
+          "sharpTurns": {
+            "canal": 0,
+            "venice": 0,
+            "main": 14,
+            "grid": 0
+          },
+          "buildingsCrossedByRoads": {},
+          "stairs": {
+            "canal": 0,
+            "venice": 0,
+            "main": 2,
+            "grid": 0
+          },
+          "roadSamplesOnWater": {},
+          "selfIntersectingParcels": 0,
+          "buildingVerticesOnWater": 0,
+          "refine": {
+            "edges": 73,
+            "refined": 73,
+            "skippedInvalidInput": 0,
+            "revertedForCrossing": 0,
+            "verticesBefore": 455,
+            "verticesAfter": 451,
+            "stairsBefore": 9,
+            "stairsAfter": 0
+          },
+          "blockIdentity": {
+            "scheme": "anchor-minhash",
+            "latticeM": 4,
+            "blocks": 48,
+            "anchored": 48,
+            "shapeIdFallback": 0,
+            "collisions": 0,
+            "adapterMs": 51.9,
+            "mode": "stable",
+            "strokes": {
+              "roadEdges": 130,
+              "strokes": 106,
+              "joinsMerged": 24,
+              "junctionVerticesDropped": 15,
+              "maxDegree": 3,
+              "ms": 0.4
+            },
+            "parcelKeys": {
+              "scheme": "parcel-anchor-minhash",
+              "latticeM": 1,
+              "parcels": 1385,
+              "shapeKeyFallback": 0,
+              "collisions": 0
+            }
+          },
+          "density": null
+        },
+        "landNetwork": {
+          "components": 2,
+          "largestShare": 0.955,
+          "mainRoadInOneComponent": true
+        },
+        "waterNetwork": {
+          "components": 1,
+          "largestShare": 1
+        },
+        "landWaterSharedNodes": 0,
+        "bridges": {
+          "total": 8,
+          "overWater": 8,
+          "endsOnLand": 8
+        },
+        "buildingsInWater": 0,
+        "buildingsTouchingBankWater": 1,
+        "roadSamplesInsideBuildings": {},
+        "invalidConnections": [],
+        "composition": {
+          "veniceLanesRemoved": 3,
+          "mainPieces": 7,
+          "gridPieces": 43,
+          "junctions": 17
+        }
+      }
+    },
+    "metrics": {
+      "landRoadKm": {
+        "main": 0.73,
+        "grid": 2.16,
+        "venice": 2.05,
+        "crossing": 0
+      },
+      "canalKm": 1.23,
+      "bridges": {
+        "main": 1,
+        "grid": 0,
+        "venice": 7,
+        "crossing": 0
+      },
+      "blocks": 48,
+      "parcels": 449,
+      "parcelsManhattan": 330,
+      "parcelsVenice": 119,
+      "waterfrontParcels": 119,
+      "zeroAreaParcels": 0,
+      "buildings": 399,
+      "buildingsManhattan": 299,
+      "buildingsVenice": 100,
+      "meanHeightM": {
+        "manhattan": 86.9,
+        "venice": 12.8
+      },
+      "buildableShare": 0.855
+    },
+    "appliedAt": "2026-11-16T03:35:34.053Z"
+  },
+  "timing": {
+    "applies": [
+      {
+        "ms": 2029,
+        "workerMs": 2008
+      },
+      {
+        "ms": 2234,
+        "workerMs": 2214
+      },
+      {
+        "ms": 2149,
+        "workerMs": 2129
+      }
+    ],
+    "dragFrames": 48,
+    "maxDragFrameMs": 12.1,
+    "meanDragFrameMs": 8.3,
+    "maxPreviewMs": 13.2,
+    "lastDrawMs": 1.600000023841858,
+    "bridgePreview": [],
+    "mainPreview": [],
+    "selectMs": []
+  }
+}

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Which Trips Does the Bridge Serve?</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./lab.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="title">
+      <h1>Which trips does the bridge serve?</h1>
+      <p class="sub">Urban Futures Lab · LAB-01B research prototype · seed 6202 · cell (2, 1) · K1 canal · six recorded cities, nothing regenerated</p>
+    </div>
+    <ol class="steps" id="steps">
+      <li data-step="1">Choose destinations</li>
+      <li data-step="2">Compare bridges</li>
+      <li data-step="3">Inspect routes</li>
+      <li data-step="4">Change destinations</li>
+    </ol>
+  </header>
+
+  <main class="layout">
+    <aside class="panel left" aria-label="Controls">
+      <section>
+        <h2>1 · Destinations</h2>
+        <p class="hint">One point on each bank of K1. Points are fixed by a registered rule (centre of each third of K1, 30 m from the canal).</p>
+        <div class="bank"><span class="bank-label">North bank</span><div class="seg" id="northBtns"></div></div>
+        <div class="bank"><span class="bank-label">South bank</span><div class="seg" id="southBtns"></div></div>
+        <button class="ref" id="histBtn" type="button">Historical reference pair (2030, 1184) → (2030, 1244)</button>
+      </section>
+      <section>
+        <h2>2 · Added crossing over K1</h2>
+        <div class="seg seg3" id="crossBtns"></div>
+        <label class="check"><input type="checkbox" id="showAll" checked /> Show all three routes</label>
+        <label class="check"><input type="checkbox" id="showChanges" checked /> Show geometric changes</label>
+      </section>
+      <section>
+        <h2>South-bank program</h2>
+        <div class="seg seg2" id="progBtns"></div>
+        <p class="hint">Changes buildings on the 8 south-bank K1 lots only. North bank: Waterfront Commons in both.</p>
+      </section>
+      <section class="notmeasured" id="notMeasured">
+        <h2>Not measured</h2>
+        <ul>
+          <li>Real walking time (distances are along land roads)</li>
+          <li>Actual travel behaviour: who makes these trips</li>
+          <li>Equity of access</li>
+          <li>Construction cost</li>
+          <li>Boat clearance under the decks</li>
+          <li>Real-world waterfront activity</li>
+        </ul>
+      </section>
+    </aside>
+
+    <section class="mapwrap" aria-label="Map">
+      <canvas id="map"></canvas>
+      <div class="maptools">
+        <button type="button" id="fitCorridor">Fit corridor</button>
+        <button type="button" id="fitStudy">Fit study area</button>
+      </div>
+      <div class="prompt" id="prompt"></div>
+      <div class="legend" id="legend"></div>
+      <div class="loading" id="loading">Loading recorded city…</div>
+    </section>
+
+    <aside class="panel right" aria-label="Results">
+      <section>
+        <h2>All nine registered trips <span class="muted">P1 against P2</span></h2>
+        <div class="matrix" id="matrix"></div>
+        <p class="hint" id="matrixNote"></p>
+      </section>
+      <section id="tripSection">
+        <h2 id="tripTitle">Selected trip</h2>
+        <div id="trip"></div>
+      </section>
+      <section id="geomSection">
+        <h2>Geometric change <span class="muted">against no added crossing</span></h2>
+        <div id="geom"></div>
+      </section>
+      <details id="findings">
+        <summary>What the nine trips show (open after exploring)</summary>
+        <div id="findingsBody"></div>
+      </details>
+      <p class="datacheck" id="dataCheck">Data check: pending</p>
+    </aside>
+  </main>
+  <script type="module" src="./lab.js"></script>
+</body>
+</html>

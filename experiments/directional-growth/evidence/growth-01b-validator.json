@@ -1,0 +1,1787 @@
+{
+ "task": "GROWTH-01B validator-only",
+ "cases": {
+  "east": {
+   "legacy": {
+    "stateHash": "e6d2869a",
+    "attempts": [
+     [
+      -3,
+      0,
+      "grown",
+      null
+     ],
+     [
+      -2,
+      0,
+      "refused",
+      "network integrity: 3 orphan road component(s), 841 m, on passable land not reachable from the city root"
+     ]
+    ],
+    "validated": [
+     {
+      "candidate": "c_-3_0",
+      "legacy": {
+       "result": "connected",
+       "reason": null,
+       "classes": []
+      },
+      "g01b": {
+       "result": "connected",
+       "reason": null,
+       "classes": []
+      },
+      "withoutNeighbourTerrain": {
+       "result": "connected",
+       "reason": null,
+       "classes": []
+      },
+      "rootConnected": 1
+     },
+     {
+      "candidate": "c_-2_0",
+      "legacy": {
+       "result": "rejected",
+       "reason": "network integrity: 3 orphan road component(s), 841 m, on passable land not reachable from the city root",
+       "classes": [
+        [
+         "c_-2_0:n26",
+         "geographicWater",
+         758,
+         null
+        ],
+        [
+         "c_-2_0:n29",
+         "orphan",
+         489,
+         null
+        ],
+        [
+         "c_-2_0:n44",
+         "orphan",
+         188,
+         null
+        ],
+        [
+         "c_-2_0:n47",
+         "orphan",
+         164,
+         null
+        ]
+       ]
+      },
+      "g01b": {
+       "result": "rejected",
+       "reason": "network integrity: 3 orphan road component(s), 841 m, on passable land not reachable from the city root",
+       "classes": [
+        [
+         "c_-2_0:n26",
+         "geographicWater",
+         758,
+         {
+          "passable": {
+           "reached": false,
+           "at": null,
+           "regions": [
+            "c_-2_0"
+           ],
+           "nodesVisited": 4356
+          },
+          "land": {
+           "reached": false,
+           "at": null,
+           "regions": [
+            "c_-2_0"
+           ],
+           "nodesVisited": 4356
+          }
+         }
+        ],
+        [
+         "c_-2_0:n29",
+         "orphan",
+         489,
+         {
+          "passable": {
+           "reached": true,
+           "at": "c_-2_0",
+           "regions": [
+            "c_-2_0"
+           ],
+           "nodesVisited": 741
+          }
+         }
+        ],
+        [
+         "c_-2_0:n44",
+         "orphan",
+         188,
+         {
+          "passable": {
+           "reached": true,
+           "at": "c_-2_0",
+           "regions": [
+            "c_-2_0"
+           ],
+           "nodesVisited": 2463
+          }
+         }
+        ],
+        [
+         "c_-2_0:n47",
+         "orphan",
+         164,
+         {
+          "passable": {
+           "reached": true,
+           "at": "c_-2_0",
+           "regions": [
+            "c_-2_0"
+           ],
+           "nodesVisited": 1326
+          }
+         }
+        ]
+       ]
+      },
+      "withoutNeighbourTerrain": {
+       "result": "rejected",
+       "reason": "network integrity: 3 orphan road component(s), 841 m, on passable land not reachable from the city root",
+       "classes": [
+        [
+         "c_-2_0:n26",
+         "geographicWater",
+         758,
+         {
+          "passable": {
+           "reached": false,
+           "at": null,
+           "regions": [
+            "c_-2_0"
+           ],
+           "nodesVisited": 4356
+          },
+          "land": {
+           "reached": false,
+           "at": null,
+           "regions": [
+            "c_-2_0"
+           ],
+           "nodesVisited": 4356
+          }
+         }
+        ],
+        [
+         "c_-2_0:n29",
+         "orphan",
+         489,
+         {
+          "passable": {
+           "reached": true,
+           "at": "c_-2_0",
+           "regions": [
+            "c_-2_0"
+           ],
+           "nodesVisited": 741
+          }
+         }
+        ],
+        [
+         "c_-2_0:n44",
+         "orphan",
+         188,
+         {
+          "passable": {
+           "reached": true,
+           "at": "c_-2_0",
+           "regions": [
+            "c_-2_0"
+           ],
+           "nodesVisited": 2463
+          }
+         }
+        ],
+        [
+         "c_-2_0:n47",
+         "orphan",
+         164,
+         {
+          "passable": {
+           "reached": true,
+           "at": "c_-2_0",
+           "regions": [
+            "c_-2_0"
+           ],
+           "nodesVisited": 1326
+          }
+         }
+        ]
+       ]
+      },
+      "rootConnected": 1
+     }
+    ]
+   },
+   "g01bValidator": {
+    "stateHash": "e6d2869a",
+    "attempts": [
+     [
+      -3,
+      0,
+      "grown",
+      null
+     ],
+     [
+      -2,
+      0,
+      "refused",
+      "network integrity: 3 orphan road component(s), 841 m, on passable land not reachable from the city root"
+     ]
+    ],
+    "validated": [
+     {
+      "candidate": "c_-3_0",
+      "legacy": {
+       "result": "connected",
+       "reason": null,
+       "classes": []
+      },
+      "g01b": {
+       "result": "connected",
+       "reason": null,
+       "classes": []
+      },
+      "withoutNeighbourTerrain": {
+       "result": "connected",
+       "reason": null,
+       "classes": []
+      },
+      "rootConnected": 1
+     },
+     {
+      "candidate": "c_-2_0",
+      "legacy": {
+       "result": "rejected",
+       "reason": "network integrity: 3 orphan road component(s), 841 m, on passable land not reachable from the city root",
+       "classes": [
+        [
+         "c_-2_0:n26",
+         "geographicWater",
+         758,
+         {
+          "passable": {
+           "reached": false,
+           "at": null,
+           "regions": [
+            "c_-2_0"
+           ],
+           "nodesVisited": 4356
+          },
+          "land": {
+           "reached": false,
+           "at": null,
+           "regions": [
+            "c_-2_0"
+           ],
+           "nodesVisited": 4356
+          }
+         }
+        ],
+        [
+         "c_-2_0:n29",
+         "orphan",
+         489,
+         {
+          "passable": {
+           "reached": true,
+           "at": "c_-2_0",
+           "regions": [
+            "c_-2_0"
+           ],
+           "nodesVisited": 741
+          }
+         }
+        ],
+        [
+         "c_-2_0:n44",
+         "orphan",
+         188,
+         {
+          "passable": {
+           "reached": true,
+           "at": "c_-2_0",
+           "regions": [
+            "c_-2_0"
+           ],
+           "nodesVisited": 2463
+          }
+         }
+        ],
+        [
+         "c_-2_0:n47",
+         "orphan",
+         164,
+         {
+          "passable": {
+           "reached": true,
+           "at": "c_-2_0",
+           "regions": [
+            "c_-2_0"
+           ],
+           "nodesVisited": 1326
+          }
+         }
+        ]
+       ]
+      },
+      "g01b": {
+       "result": "rejected",
+       "reason": "network integrity: 3 orphan road component(s), 841 m, on passable land not reachable from the city root",
+       "classes": [
+        [
+         "c_-2_0:n26",
+         "geographicWater",
+         758,
+         {
+          "passable": {
+           "reached": false,
+           "at": null,
+           "regions": [
+            "c_-2_0"
+           ],
+           "nodesVisited": 4356
+          },
+          "land": {
+           "reached": false,
+           "at": null,
+           "regions": [
+            "c_-2_0"
+           ],
+           "nodesVisited": 4356
+          }
+         }
+        ],
+        [
+         "c_-2_0:n29",
+         "orphan",
+         489,
+         {
+          "passable": {
+           "reached": true,
+           "at": "c_-2_0",
+           "regions": [
+            "c_-2_0"
+           ],
+           "nodesVisited": 741
+          }
+         }
+        ],
+        [
+         "c_-2_0:n44",
+         "orphan",
+         188,
+         {
+          "passable": {
+           "reached": true,
+           "at": "c_-2_0",
+           "regions": [
+            "c_-2_0"
+           ],
+           "nodesVisited": 2463
+          }
+         }
+        ],
+        [
+         "c_-2_0:n47",
+         "orphan",
+         164,
+         {
+          "passable": {
+           "reached": true,
+           "at": "c_-2_0",
+           "regions": [
+            "c_-2_0"
+           ],
+           "nodesVisited": 1326
+          }
+         }
+        ]
+       ]
+      },
+      "withoutNeighbourTerrain": {
+       "result": "rejected",
+       "reason": "network integrity: 3 orphan road component(s), 841 m, on passable land not reachable from the city root",
+       "classes": [
+        [
+         "c_-2_0:n26",
+         "geographicWater",
+         758,
+         {
+          "passable": {
+           "reached": false,
+           "at": null,
+           "regions": [
+            "c_-2_0"
+           ],
+           "nodesVisited": 4356
+          },
+          "land": {
+           "reached": false,
+           "at": null,
+           "regions": [
+            "c_-2_0"
+           ],
+           "nodesVisited": 4356
+          }
+         }
+        ],
+        [
+         "c_-2_0:n29",
+         "orphan",
+         489,
+         {
+          "passable": {
+           "reached": true,
+           "at": "c_-2_0",
+           "regions": [
+            "c_-2_0"
+           ],
+           "nodesVisited": 741
+          }
+         }
+        ],
+        [
+         "c_-2_0:n44",
+         "orphan",
+         188,
+         {
+          "passable": {
+           "reached": true,
+           "at": "c_-2_0",
+           "regions": [
+            "c_-2_0"
+           ],
+           "nodesVisited": 2463
+          }
+         }
+        ],
+        [
+         "c_-2_0:n47",
+         "orphan",
+         164,
+         {
+          "passable": {
+           "reached": true,
+           "at": "c_-2_0",
+           "regions": [
+            "c_-2_0"
+           ],
+           "nodesVisited": 1326
+          }
+         }
+        ]
+       ]
+      },
+      "rootConnected": 1
+     }
+    ]
+   }
+  },
+  "north": {
+   "legacy": {
+    "stateHash": "71826a8f",
+    "attempts": [
+     [
+      -4,
+      -1,
+      "grown",
+      null
+     ],
+     [
+      -4,
+      -2,
+      "refused",
+      "network integrity: 1 orphan road component(s), 3692 m, on passable land not reachable from the city root"
+     ]
+    ],
+    "validated": [
+     {
+      "candidate": "c_-4_-1",
+      "legacy": {
+       "result": "acceptedWithGeographicIsolation",
+       "reason": null,
+       "classes": [
+        [
+         "c_-4_-1:n0",
+         "geographicWater",
+         567,
+         null
+        ]
+       ]
+      },
+      "g01b": {
+       "result": "acceptedWithGeographicIsolation",
+       "reason": null,
+       "classes": [
+        [
+         "c_-4_-1:n0",
+         "geographicWater",
+         567,
+         {
+          "passable": {
+           "reached": false,
+           "at": null,
+           "regions": [
+            "c_-4_-1"
+           ],
+           "nodesVisited": 3098
+          },
+          "land": {
+           "reached": false,
+           "at": null,
+           "regions": [
+            "c_-4_-1"
+           ],
+           "nodesVisited": 3102
+          }
+         }
+        ]
+       ]
+      },
+      "withoutNeighbourTerrain": {
+       "result": "acceptedWithGeographicIsolation",
+       "reason": null,
+       "classes": [
+        [
+         "c_-4_-1:n0",
+         "geographicWater",
+         567,
+         {
+          "passable": {
+           "reached": false,
+           "at": null,
+           "regions": [
+            "c_-4_-1"
+           ],
+           "nodesVisited": 3098
+          },
+          "land": {
+           "reached": false,
+           "at": null,
+           "regions": [
+            "c_-4_-1"
+           ],
+           "nodesVisited": 3102
+          }
+         }
+        ]
+       ]
+      },
+      "rootConnected": 1
+     },
+     {
+      "candidate": "c_-4_-2",
+      "legacy": {
+       "result": "rejected",
+       "reason": "network integrity: 1 orphan road component(s), 3692 m, on passable land not reachable from the city root",
+       "classes": [
+        [
+         "c_-4_-2:n2",
+         "orphan",
+         3692,
+         null
+        ]
+       ]
+      },
+      "g01b": {
+       "result": "acceptedWithGeographicIsolation",
+       "reason": null,
+       "classes": [
+        [
+         "c_-4_-2:n2",
+         "geographicWater",
+         3692,
+         {
+          "passable": {
+           "reached": false,
+           "at": null,
+           "regions": [
+            "c_-4_-1",
+            "c_-4_-2"
+           ],
+           "nodesVisited": 18605
+          },
+          "land": {
+           "reached": false,
+           "at": null,
+           "regions": [
+            "c_-4_-1",
+            "c_-4_-2"
+           ],
+           "nodesVisited": 21873
+          }
+         }
+        ]
+       ]
+      },
+      "withoutNeighbourTerrain": {
+       "result": "rejected",
+       "reason": "network integrity: 1 road component(s) could not be classified (its land continues into c_-4_-1, whose terrain was not supplied to the validator)",
+       "classes": [
+        [
+         "c_-4_-2:n2",
+         "unresolved",
+         3692,
+         {
+          "passable": {
+           "reached": false,
+           "at": null,
+           "regions": [
+            "c_-4_-2"
+           ],
+           "nodesVisited": 15507
+          },
+          "land": {
+           "reached": false,
+           "at": null,
+           "regions": [
+            "c_-4_-2"
+           ],
+           "nodesVisited": 18771
+          },
+          "unresolved": [
+           "c_-4_-1"
+          ]
+         }
+        ]
+       ]
+      },
+      "rootConnected": 1
+     }
+    ]
+   },
+   "g01bValidator": {
+    "stateHash": "5624c4c1",
+    "attempts": [
+     [
+      -4,
+      -1,
+      "grown",
+      null
+     ],
+     [
+      -4,
+      -2,
+      "grown",
+      null
+     ]
+    ],
+    "validated": [
+     {
+      "candidate": "c_-4_-1",
+      "legacy": {
+       "result": "acceptedWithGeographicIsolation",
+       "reason": null,
+       "classes": [
+        [
+         "c_-4_-1:n0",
+         "geographicWater",
+         567,
+         {
+          "passable": {
+           "reached": false,
+           "at": null,
+           "regions": [
+            "c_-4_-1"
+           ],
+           "nodesVisited": 3098
+          },
+          "land": {
+           "reached": false,
+           "at": null,
+           "regions": [
+            "c_-4_-1"
+           ],
+           "nodesVisited": 3102
+          }
+         }
+        ]
+       ]
+      },
+      "g01b": {
+       "result": "acceptedWithGeographicIsolation",
+       "reason": null,
+       "classes": [
+        [
+         "c_-4_-1:n0",
+         "geographicWater",
+         567,
+         {
+          "passable": {
+           "reached": false,
+           "at": null,
+           "regions": [
+            "c_-4_-1"
+           ],
+           "nodesVisited": 3098
+          },
+          "land": {
+           "reached": false,
+           "at": null,
+           "regions": [
+            "c_-4_-1"
+           ],
+           "nodesVisited": 3102
+          }
+         }
+        ]
+       ]
+      },
+      "withoutNeighbourTerrain": {
+       "result": "acceptedWithGeographicIsolation",
+       "reason": null,
+       "classes": [
+        [
+         "c_-4_-1:n0",
+         "geographicWater",
+         567,
+         {
+          "passable": {
+           "reached": false,
+           "at": null,
+           "regions": [
+            "c_-4_-1"
+           ],
+           "nodesVisited": 3098
+          },
+          "land": {
+           "reached": false,
+           "at": null,
+           "regions": [
+            "c_-4_-1"
+           ],
+           "nodesVisited": 3102
+          }
+         }
+        ]
+       ]
+      },
+      "rootConnected": 1
+     },
+     {
+      "candidate": "c_-4_-2",
+      "legacy": {
+       "result": "acceptedWithGeographicIsolation",
+       "reason": null,
+       "classes": [
+        [
+         "c_-4_-2:n2",
+         "geographicWater",
+         3692,
+         {
+          "passable": {
+           "reached": false,
+           "at": null,
+           "regions": [
+            "c_-4_-1",
+            "c_-4_-2"
+           ],
+           "nodesVisited": 18605
+          },
+          "land": {
+           "reached": false,
+           "at": null,
+           "regions": [
+            "c_-4_-1",
+            "c_-4_-2"
+           ],
+           "nodesVisited": 21873
+          }
+         }
+        ]
+       ]
+      },
+      "g01b": {
+       "result": "acceptedWithGeographicIsolation",
+       "reason": null,
+       "classes": [
+        [
+         "c_-4_-2:n2",
+         "geographicWater",
+         3692,
+         {
+          "passable": {
+           "reached": false,
+           "at": null,
+           "regions": [
+            "c_-4_-1",
+            "c_-4_-2"
+           ],
+           "nodesVisited": 18605
+          },
+          "land": {
+           "reached": false,
+           "at": null,
+           "regions": [
+            "c_-4_-1",
+            "c_-4_-2"
+           ],
+           "nodesVisited": 21873
+          }
+         }
+        ]
+       ]
+      },
+      "withoutNeighbourTerrain": {
+       "result": "rejected",
+       "reason": "network integrity: 1 road component(s) could not be classified (its land continues into c_-4_-1, whose terrain was not supplied to the validator)",
+       "classes": [
+        [
+         "c_-4_-2:n2",
+         "unresolved",
+         3692,
+         {
+          "passable": {
+           "reached": false,
+           "at": null,
+           "regions": [
+            "c_-4_-2"
+           ],
+           "nodesVisited": 15507
+          },
+          "land": {
+           "reached": false,
+           "at": null,
+           "regions": [
+            "c_-4_-2"
+           ],
+           "nodesVisited": 18771
+          },
+          "unresolved": [
+           "c_-4_-1"
+          ]
+         }
+        ]
+       ]
+      },
+      "rootConnected": 1
+     }
+    ]
+   }
+  },
+  "south": {
+   "legacy": {
+    "stateHash": "75dcceaa",
+    "attempts": [
+     [
+      -4,
+      1,
+      "grown",
+      null
+     ],
+     [
+      -4,
+      2,
+      "grown",
+      null
+     ]
+    ],
+    "validated": [
+     {
+      "candidate": "c_-4_1",
+      "legacy": {
+       "result": "connected",
+       "reason": null,
+       "classes": []
+      },
+      "g01b": {
+       "result": "connected",
+       "reason": null,
+       "classes": []
+      },
+      "withoutNeighbourTerrain": {
+       "result": "connected",
+       "reason": null,
+       "classes": []
+      },
+      "rootConnected": 1
+     },
+     {
+      "candidate": "c_-4_2",
+      "legacy": {
+       "result": "connected",
+       "reason": null,
+       "classes": []
+      },
+      "g01b": {
+       "result": "connected",
+       "reason": null,
+       "classes": []
+      },
+      "withoutNeighbourTerrain": {
+       "result": "connected",
+       "reason": null,
+       "classes": []
+      },
+      "rootConnected": 1
+     }
+    ]
+   },
+   "g01bValidator": {
+    "stateHash": "75dcceaa",
+    "attempts": [
+     [
+      -4,
+      1,
+      "grown",
+      null
+     ],
+     [
+      -4,
+      2,
+      "grown",
+      null
+     ]
+    ],
+    "validated": [
+     {
+      "candidate": "c_-4_1",
+      "legacy": {
+       "result": "connected",
+       "reason": null,
+       "classes": []
+      },
+      "g01b": {
+       "result": "connected",
+       "reason": null,
+       "classes": []
+      },
+      "withoutNeighbourTerrain": {
+       "result": "connected",
+       "reason": null,
+       "classes": []
+      },
+      "rootConnected": 1
+     },
+     {
+      "candidate": "c_-4_2",
+      "legacy": {
+       "result": "connected",
+       "reason": null,
+       "classes": []
+      },
+      "g01b": {
+       "result": "connected",
+       "reason": null,
+       "classes": []
+      },
+      "withoutNeighbourTerrain": {
+       "result": "connected",
+       "reason": null,
+       "classes": []
+      },
+      "rootConnected": 1
+     }
+    ]
+   }
+  },
+  "diagonal": {
+   "legacy": {
+    "stateHash": "280531d6",
+    "attempts": [
+     [
+      -4,
+      1,
+      "grown",
+      null
+     ],
+     [
+      -3,
+      0,
+      "grown",
+      null
+     ],
+     [
+      -3,
+      1,
+      "grown",
+      null
+     ]
+    ],
+    "validated": [
+     {
+      "candidate": "c_-4_1",
+      "legacy": {
+       "result": "connected",
+       "reason": null,
+       "classes": []
+      },
+      "g01b": {
+       "result": "connected",
+       "reason": null,
+       "classes": []
+      },
+      "withoutNeighbourTerrain": {
+       "result": "connected",
+       "reason": null,
+       "classes": []
+      },
+      "rootConnected": 1
+     },
+     {
+      "candidate": "c_-3_0",
+      "legacy": {
+       "result": "connected",
+       "reason": null,
+       "classes": []
+      },
+      "g01b": {
+       "result": "connected",
+       "reason": null,
+       "classes": []
+      },
+      "withoutNeighbourTerrain": {
+       "result": "connected",
+       "reason": null,
+       "classes": []
+      },
+      "rootConnected": 1
+     },
+     {
+      "candidate": "c_-3_1",
+      "legacy": {
+       "result": "connected",
+       "reason": null,
+       "classes": []
+      },
+      "g01b": {
+       "result": "connected",
+       "reason": null,
+       "classes": []
+      },
+      "withoutNeighbourTerrain": {
+       "result": "connected",
+       "reason": null,
+       "classes": []
+      },
+      "rootConnected": 2
+     }
+    ]
+   },
+   "g01bValidator": {
+    "stateHash": "280531d6",
+    "attempts": [
+     [
+      -4,
+      1,
+      "grown",
+      null
+     ],
+     [
+      -3,
+      0,
+      "grown",
+      null
+     ],
+     [
+      -3,
+      1,
+      "grown",
+      null
+     ]
+    ],
+    "validated": [
+     {
+      "candidate": "c_-4_1",
+      "legacy": {
+       "result": "connected",
+       "reason": null,
+       "classes": []
+      },
+      "g01b": {
+       "result": "connected",
+       "reason": null,
+       "classes": []
+      },
+      "withoutNeighbourTerrain": {
+       "result": "connected",
+       "reason": null,
+       "classes": []
+      },
+      "rootConnected": 1
+     },
+     {
+      "candidate": "c_-3_0",
+      "legacy": {
+       "result": "connected",
+       "reason": null,
+       "classes": []
+      },
+      "g01b": {
+       "result": "connected",
+       "reason": null,
+       "classes": []
+      },
+      "withoutNeighbourTerrain": {
+       "result": "connected",
+       "reason": null,
+       "classes": []
+      },
+      "rootConnected": 1
+     },
+     {
+      "candidate": "c_-3_1",
+      "legacy": {
+       "result": "connected",
+       "reason": null,
+       "classes": []
+      },
+      "g01b": {
+       "result": "connected",
+       "reason": null,
+       "classes": []
+      },
+      "withoutNeighbourTerrain": {
+       "result": "connected",
+       "reason": null,
+       "classes": []
+      },
+      "rootConnected": 2
+     }
+    ]
+   }
+  },
+  "west": {
+   "legacy": {
+    "stateHash": "53a1fe4b",
+    "attempts": [
+     [
+      -5,
+      0,
+      "refused",
+      "no parent road joined a child road (0 usable entries unmatched)"
+     ]
+    ],
+    "validated": [
+     {
+      "candidate": "c_-5_0",
+      "legacy": {
+       "result": "rejected",
+       "reason": "network integrity: no road of c_-5_0 reaches the city root (0 parent join(s), 0 on a root-reached road)",
+       "classes": [
+        [
+         "c_-5_0:n0",
+         null,
+         185,
+         null
+        ],
+        [
+         "c_-5_0:n3",
+         null,
+         173,
+         null
+        ],
+        [
+         "c_-5_0:n6",
+         null,
+         2383,
+         null
+        ],
+        [
+         "c_-5_0:n12",
+         null,
+         249,
+         null
+        ],
+        [
+         "c_-5_0:n14",
+         null,
+         6869,
+         null
+        ]
+       ]
+      },
+      "g01b": {
+       "result": "rejected",
+       "reason": "network integrity: no road of c_-5_0 reaches the city root (0 parent join(s), 0 on a root-reached road)",
+       "classes": [
+        [
+         "c_-5_0:n0",
+         null,
+         185,
+         null
+        ],
+        [
+         "c_-5_0:n3",
+         null,
+         173,
+         null
+        ],
+        [
+         "c_-5_0:n6",
+         null,
+         2383,
+         null
+        ],
+        [
+         "c_-5_0:n12",
+         null,
+         249,
+         null
+        ],
+        [
+         "c_-5_0:n14",
+         null,
+         6869,
+         null
+        ]
+       ]
+      },
+      "withoutNeighbourTerrain": {
+       "result": "rejected",
+       "reason": "network integrity: no road of c_-5_0 reaches the city root (0 parent join(s), 0 on a root-reached road)",
+       "classes": [
+        [
+         "c_-5_0:n0",
+         null,
+         185,
+         null
+        ],
+        [
+         "c_-5_0:n3",
+         null,
+         173,
+         null
+        ],
+        [
+         "c_-5_0:n6",
+         null,
+         2383,
+         null
+        ],
+        [
+         "c_-5_0:n12",
+         null,
+         249,
+         null
+        ],
+        [
+         "c_-5_0:n14",
+         null,
+         6869,
+         null
+        ]
+       ]
+      },
+      "rootConnected": 0
+     }
+    ]
+   },
+   "g01bValidator": {
+    "stateHash": "53a1fe4b",
+    "attempts": [
+     [
+      -5,
+      0,
+      "refused",
+      "no parent road joined a child road (0 usable entries unmatched)"
+     ]
+    ],
+    "validated": [
+     {
+      "candidate": "c_-5_0",
+      "legacy": {
+       "result": "rejected",
+       "reason": "network integrity: no road of c_-5_0 reaches the city root (0 parent join(s), 0 on a root-reached road)",
+       "classes": [
+        [
+         "c_-5_0:n0",
+         null,
+         185,
+         null
+        ],
+        [
+         "c_-5_0:n3",
+         null,
+         173,
+         null
+        ],
+        [
+         "c_-5_0:n6",
+         null,
+         2383,
+         null
+        ],
+        [
+         "c_-5_0:n12",
+         null,
+         249,
+         null
+        ],
+        [
+         "c_-5_0:n14",
+         null,
+         6869,
+         null
+        ]
+       ]
+      },
+      "g01b": {
+       "result": "rejected",
+       "reason": "network integrity: no road of c_-5_0 reaches the city root (0 parent join(s), 0 on a root-reached road)",
+       "classes": [
+        [
+         "c_-5_0:n0",
+         null,
+         185,
+         null
+        ],
+        [
+         "c_-5_0:n3",
+         null,
+         173,
+         null
+        ],
+        [
+         "c_-5_0:n6",
+         null,
+         2383,
+         null
+        ],
+        [
+         "c_-5_0:n12",
+         null,
+         249,
+         null
+        ],
+        [
+         "c_-5_0:n14",
+         null,
+         6869,
+         null
+        ]
+       ]
+      },
+      "withoutNeighbourTerrain": {
+       "result": "rejected",
+       "reason": "network integrity: no road of c_-5_0 reaches the city root (0 parent join(s), 0 on a root-reached road)",
+       "classes": [
+        [
+         "c_-5_0:n0",
+         null,
+         185,
+         null
+        ],
+        [
+         "c_-5_0:n3",
+         null,
+         173,
+         null
+        ],
+        [
+         "c_-5_0:n6",
+         null,
+         2383,
+         null
+        ],
+        [
+         "c_-5_0:n12",
+         null,
+         249,
+         null
+        ],
+        [
+         "c_-5_0:n14",
+         null,
+         6869,
+         null
+        ]
+       ]
+      },
+      "rootConnected": 0
+     }
+    ]
+   }
+  }
+ },
+ "checks": [
+  {
+   "id": "V1",
+   "what": "genuine root connections still recognised: every candidate accepted under G02c-R1 is accepted under G01B with the same root-connected count",
+   "pass": true,
+   "detail": [
+    [
+     "c_-3_0",
+     "connected",
+     "connected"
+    ],
+    [
+     "c_-2_0",
+     "rejected",
+     "rejected"
+    ],
+    [
+     "c_-4_-1",
+     "acceptedWithGeographicIsolation",
+     "acceptedWithGeographicIsolation"
+    ],
+    [
+     "c_-4_-2",
+     "rejected",
+     "acceptedWithGeographicIsolation"
+    ],
+    [
+     "c_-4_1",
+     "connected",
+     "connected"
+    ],
+    [
+     "c_-4_2",
+     "connected",
+     "connected"
+    ],
+    [
+     "c_-4_1",
+     "connected",
+     "connected"
+    ],
+    [
+     "c_-3_0",
+     "connected",
+     "connected"
+    ],
+    [
+     "c_-3_1",
+     "connected",
+     "connected"
+    ],
+    [
+     "c_-5_0",
+     "rejected",
+     "rejected"
+    ]
+   ]
+  },
+  {
+   "id": "V2",
+   "what": "east c_-2_0: the three orphans stay orphans (passable land reaches a root road inside the region); the water piece stays geographic; candidate still refused",
+   "pass": true,
+   "detail": {
+    "result": "rejected",
+    "reason": "network integrity: 3 orphan road component(s), 841 m, on passable land not reachable from the city root",
+    "classes": [
+     [
+      "c_-2_0:n26",
+      "geographicWater",
+      758,
+      {
+       "passable": {
+        "reached": false,
+        "at": null,
+        "regions": [
+         "c_-2_0"
+        ],
+        "nodesVisited": 4356
+       },
+       "land": {
+        "reached": false,
+        "at": null,
+        "regions": [
+         "c_-2_0"
+        ],
+        "nodesVisited": 4356
+       }
+      }
+     ],
+     [
+      "c_-2_0:n29",
+      "orphan",
+      489,
+      {
+       "passable": {
+        "reached": true,
+        "at": "c_-2_0",
+        "regions": [
+         "c_-2_0"
+        ],
+        "nodesVisited": 741
+       }
+      }
+     ],
+     [
+      "c_-2_0:n44",
+      "orphan",
+      188,
+      {
+       "passable": {
+        "reached": true,
+        "at": "c_-2_0",
+        "regions": [
+         "c_-2_0"
+        ],
+        "nodesVisited": 2463
+       }
+      }
+     ],
+     [
+      "c_-2_0:n47",
+      "orphan",
+      164,
+      {
+       "passable": {
+        "reached": true,
+        "at": "c_-2_0",
+        "regions": [
+         "c_-2_0"
+        ],
+        "nodesVisited": 1326
+       }
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "id": "V3",
+   "what": "north c_-4_-2: the 3,692 m piece is geographic water by traversal (its land, followed across the edge into c_-4_-1, meets no root road); candidate accepted with geographic isolation",
+   "pass": true,
+   "detail": {
+    "candidate": "c_-4_-2",
+    "legacy": {
+     "result": "rejected",
+     "reason": "network integrity: 1 orphan road component(s), 3692 m, on passable land not reachable from the city root",
+     "classes": [
+      [
+       "c_-4_-2:n2",
+       "orphan",
+       3692,
+       null
+      ]
+     ]
+    },
+    "g01b": {
+     "result": "acceptedWithGeographicIsolation",
+     "reason": null,
+     "classes": [
+      [
+       "c_-4_-2:n2",
+       "geographicWater",
+       3692,
+       {
+        "passable": {
+         "reached": false,
+         "at": null,
+         "regions": [
+          "c_-4_-1",
+          "c_-4_-2"
+         ],
+         "nodesVisited": 18605
+        },
+        "land": {
+         "reached": false,
+         "at": null,
+         "regions": [
+          "c_-4_-1",
+          "c_-4_-2"
+         ],
+         "nodesVisited": 21873
+        }
+       }
+      ]
+     ]
+    },
+    "withoutNeighbourTerrain": {
+     "result": "rejected",
+     "reason": "network integrity: 1 road component(s) could not be classified (its land continues into c_-4_-1, whose terrain was not supplied to the validator)",
+     "classes": [
+      [
+       "c_-4_-2:n2",
+       "unresolved",
+       3692,
+       {
+        "passable": {
+         "reached": false,
+         "at": null,
+         "regions": [
+          "c_-4_-2"
+         ],
+         "nodesVisited": 15507
+        },
+        "land": {
+         "reached": false,
+         "at": null,
+         "regions": [
+          "c_-4_-2"
+         ],
+         "nodesVisited": 18771
+        },
+        "unresolved": [
+         "c_-4_-1"
+        ]
+       }
+      ]
+     ]
+    },
+    "rootConnected": 1
+   }
+  },
+  {
+   "id": "V4",
+   "what": "unknown cases are not accepted: without neighbour terrain the north piece is \"unresolved\" and the candidate refused",
+   "pass": true,
+   "detail": {
+    "result": "rejected",
+    "reason": "network integrity: 1 road component(s) could not be classified (its land continues into c_-4_-1, whose terrain was not supplied to the validator)",
+    "classes": [
+     [
+      "c_-4_-2:n2",
+      "unresolved",
+      3692,
+      {
+       "passable": {
+        "reached": false,
+        "at": null,
+        "regions": [
+         "c_-4_-2"
+        ],
+        "nodesVisited": 15507
+       },
+       "land": {
+        "reached": false,
+        "at": null,
+        "regions": [
+         "c_-4_-2"
+        ],
+        "nodesVisited": 18771
+       },
+       "unresolved": [
+        "c_-4_-1"
+       ]
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "id": "V5",
+   "what": "no hard-coded case: the classification comes from the traversal evidence (regions followed, nodes visited)",
+   "pass": true,
+   "detail": [
+    {
+     "passable": {
+      "reached": false,
+      "at": null,
+      "regions": [
+       "c_-4_-1",
+       "c_-4_-2"
+      ],
+      "nodesVisited": 18605
+     },
+     "land": {
+      "reached": false,
+      "at": null,
+      "regions": [
+       "c_-4_-1",
+       "c_-4_-2"
+      ],
+      "nodesVisited": 21873
+     }
+    },
+    [
+     {
+      "passable": {
+       "reached": false,
+       "at": null,
+       "regions": [
+        "c_-2_0"
+       ],
+       "nodesVisited": 4356
+      },
+      "land": {
+       "reached": false,
+       "at": null,
+       "regions": [
+        "c_-2_0"
+       ],
+       "nodesVisited": 4356
+      }
+     },
+     {
+      "passable": {
+       "reached": true,
+       "at": "c_-2_0",
+       "regions": [
+        "c_-2_0"
+       ],
+       "nodesVisited": 741
+      }
+     },
+     {
+      "passable": {
+       "reached": true,
+       "at": "c_-2_0",
+       "regions": [
+        "c_-2_0"
+       ],
+       "nodesVisited": 2463
+      }
+     },
+     {
+      "passable": {
+       "reached": true,
+       "at": "c_-2_0",
+       "regions": [
+        "c_-2_0"
+       ],
+       "nodesVisited": 1326
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "V6",
+   "what": "legacy default unchanged: legacy sessions reproduce the GROWTH-01 hashes (east e6d2869a, diagonal 280531d6)",
+   "pass": true,
+   "detail": [
+    "e6d2869a",
+    "280531d6"
+   ]
+  },
+  {
+   "id": "V7",
+   "what": "g01b-validator outcome: north now grows c_-4_-2 with the generator unchanged; east still stops at c_-2_0",
+   "pass": true,
+   "detail": [
+    [
+     [
+      -4,
+      -1,
+      "grown",
+      null
+     ],
+     [
+      -4,
+      -2,
+      "grown",
+      null
+     ]
+    ],
+    [
+     [
+      -3,
+      0,
+      "grown",
+      null
+     ],
+     [
+      -2,
+      0,
+      "refused",
+      "network integrity: 3 orphan road component(s), 841 m, on passable land not reachable from the city root"
+     ]
+    ]
+   ]
+  }
+ ]
+}

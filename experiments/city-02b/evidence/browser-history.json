@@ -1,0 +1,573 @@
+{
+  "version": "CITY-02B/grid-world/v1",
+  "config": {
+    "version": "CITY-02B/grid-world/v1",
+    "worldSeed": 6202,
+    "terrain": "shared continuous terrain (hidden until generated)",
+    "grid": {
+      "version": "CITY-02B/canonical-grid/v1",
+      "dna": "manhattanGrid",
+      "axisDeg": 0
+    },
+    "spacing": {
+      "differentDNAM": 4096,
+      "sameDNAM": 3072
+    },
+    "extent": {
+      "gx0": -10,
+      "gx1": 6,
+      "gy0": -8,
+      "gy1": 6
+    },
+    "policies": {
+      "network": "g01b",
+      "geometry": "g02b",
+      "transition": "off (CITY-02B: no cross-DNA negotiation)"
+    },
+    "configId": "cc2f7d6c"
+  },
+  "history": [
+    {
+      "index": 1,
+      "kind": "plant",
+      "dna": "manhattanGrid",
+      "x": -2048,
+      "z": 0,
+      "parentHash": "25d2cb4f",
+      "resultHash": "27f1bf89",
+      "id": "f9254122"
+    },
+    {
+      "index": 2,
+      "kind": "plant",
+      "dna": "veniceWaterNetwork",
+      "x": 2150,
+      "z": 0,
+      "parentHash": "27f1bf89",
+      "resultHash": "d8657082",
+      "id": "f86ba57f"
+    },
+    {
+      "index": 3,
+      "kind": "found",
+      "originId": "origin-1",
+      "parentHash": "d8657082",
+      "resultHash": "8af51478",
+      "id": "23cdefa1"
+    },
+    {
+      "index": 4,
+      "kind": "found",
+      "originId": "origin-2",
+      "parentHash": "8af51478",
+      "resultHash": "487eea23",
+      "id": "0c1f67f2"
+    },
+    {
+      "index": 5,
+      "kind": "grow",
+      "city": "manhattanGrid",
+      "gx": -1,
+      "gy": 0,
+      "parentHash": "487eea23",
+      "resultHash": "221daee0",
+      "id": "e3e86990"
+    },
+    {
+      "index": 6,
+      "kind": "play",
+      "intent": {
+        "gestureId": "gesture-1",
+        "interaction": "touch",
+        "position": {
+          "x": -1998.6312857142857,
+          "z": 246.56071428571428
+        },
+        "direction": {
+          "x": 0,
+          "z": 0
+        }
+      },
+      "parentHash": "221daee0",
+      "resultHash": "889803c3",
+      "id": "f1f43782"
+    },
+    {
+      "index": 7,
+      "kind": "play",
+      "intent": {
+        "gestureId": "gesture-2",
+        "interaction": "pull",
+        "position": {
+          "x": -2016.5886370049705,
+          "z": 247.68304874138207
+        },
+        "direction": {
+          "x": 2.244668911335566,
+          "z": 0.5611672278338915
+        }
+      },
+      "parentHash": "889803c3",
+      "resultHash": "c26582f3",
+      "id": "29ea2abb"
+    },
+    {
+      "index": 8,
+      "kind": "play",
+      "intent": {
+        "gestureId": "gesture-2",
+        "interaction": "pull",
+        "position": {
+          "x": -2012.0992991822993,
+          "z": 248.80538319704985
+        },
+        "direction": {
+          "x": 2.244668911335566,
+          "z": 0.5611672278338915
+        }
+      },
+      "parentHash": "c26582f3",
+      "resultHash": "3549cc01",
+      "id": "3e524088"
+    },
+    {
+      "index": 9,
+      "kind": "play",
+      "intent": {
+        "gestureId": "gesture-2",
+        "interaction": "pull",
+        "position": {
+          "x": -2009.8546302709638,
+          "z": 249.36655042488374
+        },
+        "direction": {
+          "x": 2.244668911335566,
+          "z": 0.5611672278338915
+        }
+      },
+      "parentHash": "3549cc01",
+      "resultHash": "803bb8b2",
+      "id": "17ee52da"
+    },
+    {
+      "index": 10,
+      "kind": "play",
+      "intent": {
+        "gestureId": "gesture-2",
+        "interaction": "pull",
+        "position": {
+          "x": -2005.3652924482926,
+          "z": 250.48888488055155
+        },
+        "direction": {
+          "x": 2.244668911335566,
+          "z": 0.5611672278339199
+        }
+      },
+      "parentHash": "803bb8b2",
+      "resultHash": "e56b8d22",
+      "id": "0ceeaa72"
+    },
+    {
+      "index": 11,
+      "kind": "play",
+      "intent": {
+        "gestureId": "gesture-2",
+        "interaction": "pull",
+        "position": {
+          "x": -2000.8759546256215,
+          "z": 251.61121933621934
+        },
+        "direction": {
+          "x": 2.244668911335566,
+          "z": 0.5611672278338915
+        }
+      },
+      "parentHash": "e56b8d22",
+      "resultHash": "1899aa52",
+      "id": "994bef4e"
+    },
+    {
+      "index": 12,
+      "kind": "play",
+      "intent": {
+        "gestureId": "gesture-2",
+        "interaction": "pull",
+        "position": {
+          "x": -1996.3866168029504,
+          "z": 252.73355379188715
+        },
+        "direction": {
+          "x": 2.2446689113353386,
+          "z": 0.5611672278339199
+        }
+      },
+      "parentHash": "1899aa52",
+      "resultHash": "f9fc889e",
+      "id": "15fe41c1"
+    },
+    {
+      "index": 13,
+      "kind": "play",
+      "intent": {
+        "gestureId": "gesture-2",
+        "interaction": "pull",
+        "position": {
+          "x": -1991.8972789802792,
+          "z": 253.85588824755493
+        },
+        "direction": {
+          "x": 2.2446689113353386,
+          "z": 0.5611672278338915
+        }
+      },
+      "parentHash": "f9fc889e",
+      "resultHash": "5a7dcfed",
+      "id": "7fdb7125"
+    },
+    {
+      "index": 14,
+      "kind": "play",
+      "intent": {
+        "gestureId": "gesture-2",
+        "interaction": "pull",
+        "position": {
+          "x": -1987.4079411576079,
+          "z": 254.9782227032227
+        },
+        "direction": {
+          "x": 2.244668911335566,
+          "z": 0.5611672278338915
+        }
+      },
+      "parentHash": "5a7dcfed",
+      "resultHash": "372a6ea3",
+      "id": "9b27e395"
+    },
+    {
+      "index": 15,
+      "kind": "play",
+      "intent": {
+        "gestureId": "gesture-2",
+        "interaction": "pull",
+        "position": {
+          "x": -1985.1632722462723,
+          "z": 255.5393899310566
+        },
+        "direction": {
+          "x": 2.244668911335566,
+          "z": 0.5611672278338915
+        }
+      },
+      "parentHash": "372a6ea3",
+      "resultHash": "ac59ba3d",
+      "id": "6b91ddc3"
+    },
+    {
+      "index": 16,
+      "kind": "play",
+      "intent": {
+        "gestureId": "gesture-2",
+        "interaction": "pull",
+        "position": {
+          "x": -1980.6739344236012,
+          "z": 256.66172438672436
+        },
+        "direction": {
+          "x": 2.244668911335566,
+          "z": 0.5611672278338347
+        }
+      },
+      "parentHash": "ac59ba3d",
+      "resultHash": "fc724071",
+      "id": "5a130a06"
+    },
+    {
+      "index": 17,
+      "kind": "play",
+      "intent": {
+        "gestureId": "gesture-2",
+        "interaction": "pull",
+        "position": {
+          "x": -1978.4292655122656,
+          "z": 257.2228916145583
+        },
+        "direction": {
+          "x": 2.244668911335566,
+          "z": 0.5611672278339483
+        }
+      },
+      "parentHash": "fc724071",
+      "resultHash": "cb3d32b3",
+      "id": "b85639d7"
+    },
+    {
+      "index": 18,
+      "kind": "play",
+      "intent": {
+        "gestureId": "gesture-2",
+        "interaction": "pull",
+        "position": {
+          "x": -1973.9399276895945,
+          "z": 258.3452260702261
+        },
+        "direction": {
+          "x": 2.244668911335566,
+          "z": 0.5611672278339483
+        }
+      },
+      "parentHash": "cb3d32b3",
+      "resultHash": "97328857",
+      "id": "1acf95f1"
+    },
+    {
+      "index": 19,
+      "kind": "play",
+      "intent": {
+        "gestureId": "gesture-2",
+        "interaction": "pull",
+        "position": {
+          "x": -1969.4505898669233,
+          "z": 259.4675605258939
+        },
+        "direction": {
+          "x": 2.244668911335566,
+          "z": 0.5611672278339483
+        }
+      },
+      "parentHash": "97328857",
+      "resultHash": "2f092641",
+      "id": "b2dc0b1e"
+    },
+    {
+      "index": 20,
+      "kind": "play",
+      "intent": {
+        "gestureId": "gesture-2",
+        "interaction": "pull",
+        "position": {
+          "x": -1964.9612520442522,
+          "z": 260.58989498156166
+        },
+        "direction": {
+          "x": 2.244668911335566,
+          "z": 0.5611672278339483
+        }
+      },
+      "parentHash": "2f092641",
+      "resultHash": "1cbd1741",
+      "id": "7ec0c9d7"
+    },
+    {
+      "index": 21,
+      "kind": "play",
+      "intent": {
+        "gestureId": "gesture-2",
+        "interaction": "pull",
+        "position": {
+          "x": -1960.471914221581,
+          "z": 261.71222943722944
+        },
+        "direction": {
+          "x": 2.244668911335566,
+          "z": 0.5611672278339483
+        }
+      },
+      "parentHash": "1cbd1741",
+      "resultHash": "9fe39ea3",
+      "id": "c8b6d0b0"
+    },
+    {
+      "index": 22,
+      "kind": "play",
+      "intent": {
+        "gestureId": "gesture-2",
+        "interaction": "pull",
+        "position": {
+          "x": -1955.9825763989097,
+          "z": 262.8345638928972
+        },
+        "direction": {
+          "x": 2.2446689113357934,
+          "z": 0.5611672278339483
+        }
+      },
+      "parentHash": "9fe39ea3",
+      "resultHash": "6e0ab578",
+      "id": "7a8915fe"
+    },
+    {
+      "index": 23,
+      "kind": "play",
+      "intent": {
+        "gestureId": "gesture-2",
+        "interaction": "pull",
+        "position": {
+          "x": -1955.9825763989097,
+          "z": 262.8345638928972
+        },
+        "direction": {
+          "x": 2.2446689113357934,
+          "z": 0.5611672278339483
+        }
+      },
+      "parentHash": "6e0ab578",
+      "resultHash": "41d0bc02",
+      "id": "7ec44e58"
+    },
+    {
+      "index": 24,
+      "kind": "play",
+      "intent": {
+        "gestureId": "gesture-2",
+        "interaction": "pull",
+        "position": {
+          "x": -1955.9825763989097,
+          "z": 262.8345638928972
+        },
+        "direction": {
+          "x": 2.2446689113357934,
+          "z": 0.5611672278339483
+        }
+      },
+      "parentHash": "41d0bc02",
+      "resultHash": "99d50f80",
+      "id": "07b15e4a"
+    },
+    {
+      "index": 25,
+      "kind": "play",
+      "intent": {
+        "gestureId": "gesture-2",
+        "interaction": "pull",
+        "position": {
+          "x": -1955.9825763989097,
+          "z": 262.8345638928972
+        },
+        "direction": {
+          "x": 2.2446689113357934,
+          "z": 0.5611672278339483
+        }
+      },
+      "parentHash": "99d50f80",
+      "resultHash": "c32228b3",
+      "id": "615ee9c2"
+    },
+    {
+      "index": 26,
+      "kind": "play",
+      "intent": {
+        "gestureId": "gesture-2",
+        "interaction": "pull",
+        "position": {
+          "x": -1955.9825763989097,
+          "z": 262.8345638928972
+        },
+        "direction": {
+          "x": 2.2446689113357934,
+          "z": 0.5611672278339483
+        }
+      },
+      "parentHash": "c32228b3",
+      "resultHash": "a57933c8",
+      "id": "e602a687"
+    },
+    {
+      "index": 27,
+      "kind": "play",
+      "intent": {
+        "gestureId": "gesture-2",
+        "interaction": "pull",
+        "position": {
+          "x": -1955.9825763989097,
+          "z": 262.8345638928972
+        },
+        "direction": {
+          "x": 2.2446689113357934,
+          "z": 0.5611672278339483
+        }
+      },
+      "parentHash": "a57933c8",
+      "resultHash": "22da86cb",
+      "id": "4710ea3f"
+    },
+    {
+      "index": 28,
+      "kind": "play",
+      "intent": {
+        "gestureId": "gesture-2",
+        "interaction": "pull",
+        "position": {
+          "x": -1955.9825763989097,
+          "z": 262.8345638928972
+        },
+        "direction": {
+          "x": 2.2446689113357934,
+          "z": 0.5611672278339483
+        }
+      },
+      "parentHash": "22da86cb",
+      "resultHash": "0b0bef13",
+      "id": "5a8775d8"
+    },
+    {
+      "index": 29,
+      "kind": "play",
+      "intent": {
+        "gestureId": "gesture-2",
+        "interaction": "pull",
+        "position": {
+          "x": -1955.9825763989097,
+          "z": 262.8345638928972
+        },
+        "direction": {
+          "x": 2.2446689113357934,
+          "z": 0.5611672278339483
+        }
+      },
+      "parentHash": "0b0bef13",
+      "resultHash": "e4d6e969",
+      "id": "3c759af1"
+    },
+    {
+      "index": 30,
+      "kind": "play",
+      "intent": {
+        "gestureId": "gesture-2",
+        "interaction": "pull",
+        "position": {
+          "x": -1955.9825763989097,
+          "z": 262.8345638928972
+        },
+        "direction": {
+          "x": 2.2446689113357934,
+          "z": 0.5611672278339483
+        }
+      },
+      "parentHash": "e4d6e969",
+      "resultHash": "807ff739",
+      "id": "9ba04688"
+    },
+    {
+      "index": 31,
+      "kind": "grow",
+      "city": "veniceWaterNetwork",
+      "gx": 3,
+      "gy": 0,
+      "parentHash": "807ff739",
+      "resultHash": "341e34f4",
+      "id": "74e4bb70"
+    },
+    {
+      "index": 32,
+      "kind": "grow",
+      "city": "manhattanGrid",
+      "gx": -3,
+      "gy": 0,
+      "parentHash": "341e34f4",
+      "resultHash": "87021741",
+      "id": "5362ca95"
+    }
+  ],
+  "resultHash": "87021741"
+}

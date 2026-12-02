@@ -1,0 +1,344 @@
+{
+  "task": "P02-02b Lite environmental DNA",
+  "testedAt": "2026-11-08T03:56:59.451Z",
+  "node": "v24.20.0",
+  "lisbon": {
+    "id": "lisbon",
+    "label": "Lisbon (exploratory)",
+    "status": "Hypothesis",
+    "network": {
+      "directionalPersistence": 0.5,
+      "branchingTendency": 0.4,
+      "segmentLengthM": 90,
+      "terrainSensitivity": 1
+    },
+    "parcel": {
+      "preferredFrontageM": 15,
+      "preferredDepthM": 30,
+      "irregularity": 0.2
+    },
+    "building": null,
+    "feedback": null,
+    "evidence": {
+      "terrainSensitivity": "Hypothesis: maximum weight of the terrain cost (mean grade relative to the limit, elevation change) in the candidate score",
+      "directionalPersistence": "Hypothesis: moderately lower than the default 0.7",
+      "segmentLengthM": "Hypothesis: shorter steps than the default 120 m",
+      "branchingTendency": "engine default (no Lisbon hypothesis)",
+      "parcel": "generator defaults (no Lisbon parcel hypothesis in this task)",
+      "unsupported": "roads following contours, curved roads, stairs and ramps: not expressible with the existing parameters; not added"
+    }
+  },
+  "checks": [
+    {
+      "name": "three profiles use one generator: no city name in any generator, growCity never branches on the profile, same DNA fields, no seed-specific value, legacy code unchanged",
+      "pass": true,
+      "detail": "profiles chicago, fez, lisbon; city names in generators 0; seed keys in profiles no; legacy diff empty"
+    },
+    {
+      "name": "6201: same terrain, origin, root node, random stream, max grade, junction mode and budget for all three profiles",
+      "pass": true,
+      "detail": "origin (-5000, -4000); 40 decisions each"
+    },
+    {
+      "name": "6201 chicago: roots reachable, max grade ≤ 8 % (dense check), no crossing without a junction, valid blocks and parcels, no overlap, deterministic",
+      "pass": true,
+      "detail": "6.77 km, tip 4°, max grade 0.079, grade refusals 564, junctions 17, rank 12, 12 blocks, 300 parcels"
+    },
+    {
+      "name": "6201 fez: roots reachable, max grade ≤ 8 % (dense check), no crossing without a junction, valid blocks and parcels, no overlap, deterministic",
+      "pass": true,
+      "detail": "2.774 km, tip 25.9°, max grade 0.076, grade refusals 309, junctions 14, rank 10, 10 blocks, 179 parcels"
+    },
+    {
+      "name": "6201 lisbon: roots reachable, max grade ≤ 8 % (dense check), no crossing without a junction, valid blocks and parcels, no overlap, deterministic",
+      "pass": true,
+      "detail": "3.681 km, tip 22.2°, max grade 0.07, grade refusals 445, junctions 10, rank 5, 5 blocks, 130 parcels"
+    },
+    {
+      "name": "6202: same terrain, origin, root node, random stream, max grade, junction mode and budget for all three profiles",
+      "pass": true,
+      "detail": "origin (4000, -6000); 40 decisions each"
+    },
+    {
+      "name": "6202 chicago: roots reachable, max grade ≤ 8 % (dense check), no crossing without a junction, valid blocks and parcels, no overlap, deterministic",
+      "pass": true,
+      "detail": "6.583 km, tip 9°, max grade 0.077, grade refusals 1316, junctions 12, rank 9, 9 blocks, 180 parcels"
+    },
+    {
+      "name": "6202 fez: roots reachable, max grade ≤ 8 % (dense check), no crossing without a junction, valid blocks and parcels, no overlap, deterministic",
+      "pass": true,
+      "detail": "2.971 km, tip 22.4°, max grade 0.079, grade refusals 303, junctions 13, rank 10, 10 blocks, 187 parcels"
+    },
+    {
+      "name": "6202 lisbon: roots reachable, max grade ≤ 8 % (dense check), no crossing without a junction, valid blocks and parcels, no overlap, deterministic",
+      "pass": true,
+      "detail": "3.66 km, tip 16.9°, max grade 0.08, grade refusals 878, junctions 8, rank 3, 3 blocks, 58 parcels"
+    },
+    {
+      "name": "6203: same terrain, origin, root node, random stream, max grade, junction mode and budget for all three profiles",
+      "pass": true,
+      "detail": "origin (3500, -2500); 40 decisions each"
+    },
+    {
+      "name": "6203 chicago: roots reachable, max grade ≤ 8 % (dense check), no crossing without a junction, valid blocks and parcels, no overlap, deterministic",
+      "pass": true,
+      "detail": "6.735 km, tip 10°, max grade 0.077, grade refusals 1057, junctions 17, rank 8, 8 blocks, 210 parcels"
+    },
+    {
+      "name": "6203 fez: roots reachable, max grade ≤ 8 % (dense check), no crossing without a junction, valid blocks and parcels, no overlap, deterministic",
+      "pass": true,
+      "detail": "2.852 km, tip 17.5°, max grade 0.079, grade refusals 98, junctions 14, rank 9, 9 blocks, 165 parcels"
+    },
+    {
+      "name": "6203 lisbon: roots reachable, max grade ≤ 8 % (dense check), no crossing without a junction, valid blocks and parcels, no overlap, deterministic",
+      "pass": true,
+      "detail": "3.748 km, tip 23.5°, max grade 0.076, grade refusals 696, junctions 14, rank 8, 8 blocks, 102 parcels"
+    },
+    {
+      "name": "no regression: the Chicago and Fez runs reproduce every P02-02a metric (evidence city-dna.json)",
+      "pass": true,
+      "detail": "6 rows compared"
+    },
+    {
+      "name": "terrain sensitivity alone changes real decisions: at the first step where T = 0 and T = 1 choose differently, both runs see the same candidates with the same terrain cost, and the T = 1 choice has the lower terrain cost",
+      "pass": true,
+      "detail": "step 1: T 0 picks cand:1:front:0:tip:0 (terrain cost 0.39, score 1.137 → 0.747 at T 1); T 1 picks cand:1:front:1:tip:0 (cost 0.325, score 1.127 at T 0 → 0.802); committed terrain cost T 0 / 0.5 / 1 = 0.72 / 0.354 / 0.288; tip turn 12.5 / 15.7 / 16.9°"
+    },
+    {
+      "name": "Chrome grows the same nine cities as Node",
+      "pass": true,
+      "detail": "9 of 9 identical"
+    },
+    {
+      "name": "real clicks on the layer buttons redraw the 3 × 3 board (roads, terrain, parcels, buildings; buildings show \"Pending\")",
+      "pass": true,
+      "detail": "roads → terrain → parcels → buildings; 9 panels"
+    },
+    {
+      "name": "no browser errors",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "results": [
+    {
+      "seed": 6201,
+      "city": "chicago",
+      "lengthKm": 6.77,
+      "tipTurnDeg": 4,
+      "straightNodeTurnDeg": 81.1,
+      "maxSampledGrade": 0.079,
+      "gradeRefusals": 564,
+      "waterRefusals": 216,
+      "committedTerrainCost": 0.382,
+      "junctions": 17,
+      "cycleRank": 12,
+      "blocks": 12,
+      "parcels": 300,
+      "buildings": "Pending (P02-01a)",
+      "rootReach": 1
+    },
+    {
+      "seed": 6201,
+      "city": "fez",
+      "lengthKm": 2.774,
+      "tipTurnDeg": 25.9,
+      "straightNodeTurnDeg": 57.7,
+      "maxSampledGrade": 0.076,
+      "gradeRefusals": 309,
+      "waterRefusals": 0,
+      "committedTerrainCost": 0.395,
+      "junctions": 14,
+      "cycleRank": 10,
+      "blocks": 10,
+      "parcels": 179,
+      "buildings": "Pending (P02-01a)",
+      "rootReach": 1
+    },
+    {
+      "seed": 6201,
+      "city": "lisbon",
+      "lengthKm": 3.681,
+      "tipTurnDeg": 22.2,
+      "straightNodeTurnDeg": 32.1,
+      "maxSampledGrade": 0.07,
+      "gradeRefusals": 445,
+      "waterRefusals": 44,
+      "committedTerrainCost": 0.279,
+      "junctions": 10,
+      "cycleRank": 5,
+      "blocks": 5,
+      "parcels": 130,
+      "buildings": "Pending (P02-01a)",
+      "rootReach": 1
+    },
+    {
+      "seed": 6202,
+      "city": "chicago",
+      "lengthKm": 6.583,
+      "tipTurnDeg": 9,
+      "straightNodeTurnDeg": 49.9,
+      "maxSampledGrade": 0.077,
+      "gradeRefusals": 1316,
+      "waterRefusals": 15,
+      "committedTerrainCost": 0.401,
+      "junctions": 12,
+      "cycleRank": 9,
+      "blocks": 9,
+      "parcels": 180,
+      "buildings": "Pending (P02-01a)",
+      "rootReach": 1
+    },
+    {
+      "seed": 6202,
+      "city": "fez",
+      "lengthKm": 2.971,
+      "tipTurnDeg": 22.4,
+      "straightNodeTurnDeg": 71.2,
+      "maxSampledGrade": 0.079,
+      "gradeRefusals": 303,
+      "waterRefusals": 0,
+      "committedTerrainCost": 0.454,
+      "junctions": 13,
+      "cycleRank": 10,
+      "blocks": 10,
+      "parcels": 187,
+      "buildings": "Pending (P02-01a)",
+      "rootReach": 1
+    },
+    {
+      "seed": 6202,
+      "city": "lisbon",
+      "lengthKm": 3.66,
+      "tipTurnDeg": 16.9,
+      "straightNodeTurnDeg": 19.7,
+      "maxSampledGrade": 0.08,
+      "gradeRefusals": 878,
+      "waterRefusals": 0,
+      "committedTerrainCost": 0.288,
+      "junctions": 8,
+      "cycleRank": 3,
+      "blocks": 3,
+      "parcels": 58,
+      "buildings": "Pending (P02-01a)",
+      "rootReach": 1
+    },
+    {
+      "seed": 6203,
+      "city": "chicago",
+      "lengthKm": 6.735,
+      "tipTurnDeg": 10,
+      "straightNodeTurnDeg": 62.9,
+      "maxSampledGrade": 0.077,
+      "gradeRefusals": 1057,
+      "waterRefusals": 125,
+      "committedTerrainCost": 0.379,
+      "junctions": 17,
+      "cycleRank": 8,
+      "blocks": 8,
+      "parcels": 210,
+      "buildings": "Pending (P02-01a)",
+      "rootReach": 1
+    },
+    {
+      "seed": 6203,
+      "city": "fez",
+      "lengthKm": 2.852,
+      "tipTurnDeg": 17.5,
+      "straightNodeTurnDeg": 62.4,
+      "maxSampledGrade": 0.079,
+      "gradeRefusals": 98,
+      "waterRefusals": 0,
+      "committedTerrainCost": 0.315,
+      "junctions": 14,
+      "cycleRank": 9,
+      "blocks": 9,
+      "parcels": 165,
+      "buildings": "Pending (P02-01a)",
+      "rootReach": 1
+    },
+    {
+      "seed": 6203,
+      "city": "lisbon",
+      "lengthKm": 3.748,
+      "tipTurnDeg": 23.5,
+      "straightNodeTurnDeg": 35.4,
+      "maxSampledGrade": 0.076,
+      "gradeRefusals": 696,
+      "waterRefusals": 0,
+      "committedTerrainCost": 0.324,
+      "junctions": 14,
+      "cycleRank": 8,
+      "blocks": 8,
+      "parcels": 102,
+      "buildings": "Pending (P02-01a)",
+      "rootReach": 1
+    }
+  ],
+  "hypotheses": [
+    {
+      "name": "Lisbon commits the lowest mean terrain cost of the three profiles",
+      "seedsHolding": 2,
+      "of": 3,
+      "outcome": "not supported",
+      "detail": "6201: C 0.382 / F 0.395 / L 0.279; 6202: C 0.401 / F 0.454 / L 0.288; 6203: C 0.379 / F 0.315 / L 0.324"
+    },
+    {
+      "name": "Lisbon meets fewer grade refusals than Chicago",
+      "seedsHolding": 3,
+      "of": 3,
+      "outcome": "supported",
+      "detail": "6201: C 564 / F 309 / L 445; 6202: C 1316 / F 303 / L 878; 6203: C 1057 / F 98 / L 696"
+    }
+  ],
+  "terrainSensitivity": {
+    "seed": 6202,
+    "values": [
+      0,
+      0.5,
+      1
+    ],
+    "firstDifferentStep": 1,
+    "selectedAtT0": {
+      "id": "cand:1:front:0:tip:0",
+      "terrainCost": 0.39,
+      "score": 1.137,
+      "scoreAtT1": 0.747
+    },
+    "selectedAtT1": {
+      "id": "cand:1:front:1:tip:0",
+      "terrainCost": 0.325,
+      "score": 0.802,
+      "scoreAtT0": 1.127
+    },
+    "committedTerrainCost": [
+      0.72,
+      0.354,
+      0.288
+    ],
+    "tipTurnDeg": [
+      12.5,
+      15.7,
+      16.9
+    ],
+    "lengthKm": [
+      3.69,
+      3.691,
+      3.66
+    ]
+  },
+  "screenshots": {
+    "p02-02b-cities-roads.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/p02-02b-cities-roads.png",
+      "caption": "3 profiles × 3 seeds, 40 decisions, same origin per seed; each seed row shares one frame and scale; layer: roads; buildings Pending (P02-01a)"
+    },
+    "p02-02b-cities-terrain.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/p02-02b-cities-terrain.png",
+      "caption": "3 profiles × 3 seeds, 40 decisions, same origin per seed; each seed row shares one frame and scale; layer: terrain (elevation shading) and roads; buildings Pending (P02-01a)"
+    },
+    "p02-02b-cities-parcels.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/p02-02b-cities-parcels.png",
+      "caption": "3 profiles × 3 seeds, 40 decisions, same origin per seed; each seed row shares one frame and scale; layer: blocks and parcels; buildings Pending (P02-01a)"
+    }
+  }
+}

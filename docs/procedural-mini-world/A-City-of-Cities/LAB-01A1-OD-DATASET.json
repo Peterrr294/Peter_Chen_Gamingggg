@@ -1,0 +1,5431 @@
+{
+  "task": "LAB-01A.1 O/D Measurement Protocol",
+  "testedAt": "2026-11-17T02:59:47.011Z",
+  "runner": "scripts/run-lab-01a1-od.mjs",
+  "node": "v24.20.0",
+  "protocol": "docs/procedural-mini-world/A-City-of-Cities/LAB-01A1-OD-PROTOCOL.md (sections 1-5 registered before this run)",
+  "question": "Who is the bridge for? How does the location of origin and destination affect the accessibility consequences of different bridge placements?",
+  "shared": {
+    "seed": 6202,
+    "urbanSeed": 620221,
+    "cell": {
+      "gx": 2,
+      "gy": 1
+    },
+    "generator": "HYBRID-01.5 v1 (refine on by default; refine: false = HYBRID-01 v1)",
+    "scenarios": "the six LAB-01A states (X0 / P1 / P2 x S0 / S1)",
+    "routeAlgorithm": "scenario.js landRoute (snap <= 40 m, Dijkstra on the generated RoadGraph)",
+    "snapMaxM": 40,
+    "geometryTolerances": {
+      "identicalM": 0.05,
+      "negligibleM": 0.25,
+      "areaM2": 1,
+      "heightM": 0.1,
+      "counterpartM": 2
+    },
+    "advantageConvention": "|P1 - P2| >= 10 m and >= 10 % of the shorter route; otherwise no meaningful difference; no ranking"
+  },
+  "anchors": {
+    "N-E": {
+      "x": 2051.6,
+      "z": 1183.2,
+      "bank": "north",
+      "third": "east (mouth)",
+      "valid": true,
+      "snapStable": true,
+      "snapSpreadM": 0,
+      "perScenario": {
+        "X0-S0": {
+          "point": {
+            "x": 2051.6,
+            "z": 1180
+          },
+          "offsetM": 3.2,
+          "roadClass": "primary"
+        },
+        "X0-S1": {
+          "point": {
+            "x": 2051.6,
+            "z": 1180
+          },
+          "offsetM": 3.2,
+          "roadClass": "primary"
+        },
+        "P1-S0": {
+          "point": {
+            "x": 2051.6,
+            "z": 1180
+          },
+          "offsetM": 3.2,
+          "roadClass": "primary"
+        },
+        "P1-S1": {
+          "point": {
+            "x": 2051.6,
+            "z": 1180
+          },
+          "offsetM": 3.2,
+          "roadClass": "primary"
+        },
+        "P2-S0": {
+          "point": {
+            "x": 2051.6,
+            "z": 1180
+          },
+          "offsetM": 3.2,
+          "roadClass": "primary"
+        },
+        "P2-S1": {
+          "point": {
+            "x": 2051.6,
+            "z": 1180
+          },
+          "offsetM": 3.2,
+          "roadClass": "primary"
+        }
+      }
+    },
+    "N-C": {
+      "x": 1974.9,
+      "z": 1186.2,
+      "bank": "north",
+      "third": "centre",
+      "valid": true,
+      "snapStable": true,
+      "snapSpreadM": 0,
+      "perScenario": {
+        "X0-S0": {
+          "point": {
+            "x": 1990,
+            "z": 1186.2
+          },
+          "offsetM": 15.1,
+          "roadClass": "secondary"
+        },
+        "X0-S1": {
+          "point": {
+            "x": 1990,
+            "z": 1186.2
+          },
+          "offsetM": 15.1,
+          "roadClass": "secondary"
+        },
+        "P1-S0": {
+          "point": {
+            "x": 1990,
+            "z": 1186.2
+          },
+          "offsetM": 15.1,
+          "roadClass": "secondary"
+        },
+        "P1-S1": {
+          "point": {
+            "x": 1990,
+            "z": 1186.2
+          },
+          "offsetM": 15.1,
+          "roadClass": "secondary"
+        },
+        "P2-S0": {
+          "point": {
+            "x": 1990,
+            "z": 1186.2
+          },
+          "offsetM": 15.1,
+          "roadClass": "secondary"
+        },
+        "P2-S1": {
+          "point": {
+            "x": 1990,
+            "z": 1186.2
+          },
+          "offsetM": 15.1,
+          "roadClass": "secondary"
+        }
+      }
+    },
+    "N-W": {
+      "x": 1898.3,
+      "z": 1192.1,
+      "bank": "north",
+      "third": "west (inland)",
+      "valid": true,
+      "snapStable": true,
+      "snapSpreadM": 0,
+      "perScenario": {
+        "X0-S0": {
+          "point": {
+            "x": 1896,
+            "z": 1180
+          },
+          "offsetM": 12.3,
+          "roadClass": "primary"
+        },
+        "X0-S1": {
+          "point": {
+            "x": 1896,
+            "z": 1180
+          },
+          "offsetM": 12.3,
+          "roadClass": "primary"
+        },
+        "P1-S0": {
+          "point": {
+            "x": 1896,
+            "z": 1180
+          },
+          "offsetM": 12.3,
+          "roadClass": "primary"
+        },
+        "P1-S1": {
+          "point": {
+            "x": 1896,
+            "z": 1180
+          },
+          "offsetM": 12.3,
+          "roadClass": "primary"
+        },
+        "P2-S0": {
+          "point": {
+            "x": 1896,
+            "z": 1180
+          },
+          "offsetM": 12.3,
+          "roadClass": "primary"
+        },
+        "P2-S1": {
+          "point": {
+            "x": 1896,
+            "z": 1180
+          },
+          "offsetM": 12.3,
+          "roadClass": "primary"
+        }
+      }
+    },
+    "S-E": {
+      "x": 2051.6,
+      "z": 1243.2,
+      "bank": "south",
+      "third": "east (mouth)",
+      "valid": true,
+      "snapStable": true,
+      "snapSpreadM": 0,
+      "perScenario": {
+        "X0-S0": {
+          "point": {
+            "x": 2050.6,
+            "z": 1225
+          },
+          "offsetM": 18.3,
+          "roadClass": "primary"
+        },
+        "X0-S1": {
+          "point": {
+            "x": 2050.6,
+            "z": 1225
+          },
+          "offsetM": 18.3,
+          "roadClass": "primary"
+        },
+        "P1-S0": {
+          "point": {
+            "x": 2050.6,
+            "z": 1225
+          },
+          "offsetM": 18.3,
+          "roadClass": "primary"
+        },
+        "P1-S1": {
+          "point": {
+            "x": 2050.6,
+            "z": 1225
+          },
+          "offsetM": 18.3,
+          "roadClass": "primary"
+        },
+        "P2-S0": {
+          "point": {
+            "x": 2050.6,
+            "z": 1225
+          },
+          "offsetM": 18.3,
+          "roadClass": "primary"
+        },
+        "P2-S1": {
+          "point": {
+            "x": 2050.6,
+            "z": 1225
+          },
+          "offsetM": 18.3,
+          "roadClass": "primary"
+        }
+      }
+    },
+    "S-C": {
+      "x": 1974.9,
+      "z": 1246.2,
+      "bank": "south",
+      "third": "centre",
+      "valid": true,
+      "snapStable": true,
+      "snapSpreadM": 0,
+      "perScenario": {
+        "X0-S0": {
+          "point": {
+            "x": 1974,
+            "z": 1229.2
+          },
+          "offsetM": 17,
+          "roadClass": "primary"
+        },
+        "X0-S1": {
+          "point": {
+            "x": 1974,
+            "z": 1229.2
+          },
+          "offsetM": 17,
+          "roadClass": "primary"
+        },
+        "P1-S0": {
+          "point": {
+            "x": 1974,
+            "z": 1229.2
+          },
+          "offsetM": 17,
+          "roadClass": "primary"
+        },
+        "P1-S1": {
+          "point": {
+            "x": 1974,
+            "z": 1229.2
+          },
+          "offsetM": 17,
+          "roadClass": "primary"
+        },
+        "P2-S0": {
+          "point": {
+            "x": 1974,
+            "z": 1229.2
+          },
+          "offsetM": 17,
+          "roadClass": "primary"
+        },
+        "P2-S1": {
+          "point": {
+            "x": 1974,
+            "z": 1229.2
+          },
+          "offsetM": 17,
+          "roadClass": "primary"
+        }
+      }
+    },
+    "S-W": {
+      "x": 1898.3,
+      "z": 1252.1,
+      "bank": "south",
+      "third": "west (inland)",
+      "valid": true,
+      "snapStable": true,
+      "snapSpreadM": 0,
+      "perScenario": {
+        "X0-S0": {
+          "point": {
+            "x": 1897.3,
+            "z": 1233.5
+          },
+          "offsetM": 18.6,
+          "roadClass": "primary"
+        },
+        "X0-S1": {
+          "point": {
+            "x": 1897.3,
+            "z": 1233.5
+          },
+          "offsetM": 18.6,
+          "roadClass": "primary"
+        },
+        "P1-S0": {
+          "point": {
+            "x": 1897.3,
+            "z": 1233.5
+          },
+          "offsetM": 18.6,
+          "roadClass": "primary"
+        },
+        "P1-S1": {
+          "point": {
+            "x": 1897.3,
+            "z": 1233.5
+          },
+          "offsetM": 18.6,
+          "roadClass": "primary"
+        },
+        "P2-S0": {
+          "point": {
+            "x": 1897.3,
+            "z": 1233.5
+          },
+          "offsetM": 18.6,
+          "roadClass": "primary"
+        },
+        "P2-S1": {
+          "point": {
+            "x": 1897.3,
+            "z": 1233.5
+          },
+          "offsetM": 18.6,
+          "roadClass": "primary"
+        }
+      }
+    },
+    "H-O": {
+      "x": 2030,
+      "z": 1184,
+      "bank": "north",
+      "third": "historical",
+      "valid": true,
+      "snapStable": true,
+      "snapSpreadM": 0,
+      "perScenario": {
+        "X0-S0": {
+          "point": {
+            "x": 2030,
+            "z": 1180
+          },
+          "offsetM": 4,
+          "roadClass": "primary"
+        },
+        "X0-S1": {
+          "point": {
+            "x": 2030,
+            "z": 1180
+          },
+          "offsetM": 4,
+          "roadClass": "primary"
+        },
+        "P1-S0": {
+          "point": {
+            "x": 2030,
+            "z": 1180
+          },
+          "offsetM": 4,
+          "roadClass": "primary"
+        },
+        "P1-S1": {
+          "point": {
+            "x": 2030,
+            "z": 1180
+          },
+          "offsetM": 4,
+          "roadClass": "primary"
+        },
+        "P2-S0": {
+          "point": {
+            "x": 2030,
+            "z": 1180
+          },
+          "offsetM": 4,
+          "roadClass": "primary"
+        },
+        "P2-S1": {
+          "point": {
+            "x": 2030,
+            "z": 1180
+          },
+          "offsetM": 4,
+          "roadClass": "primary"
+        }
+      }
+    },
+    "H-D": {
+      "x": 2030,
+      "z": 1244,
+      "bank": "south",
+      "third": "historical",
+      "valid": true,
+      "snapStable": true,
+      "snapSpreadM": 0,
+      "perScenario": {
+        "X0-S0": {
+          "point": {
+            "x": 2029,
+            "z": 1226.2
+          },
+          "offsetM": 17.9,
+          "roadClass": "primary"
+        },
+        "X0-S1": {
+          "point": {
+            "x": 2029,
+            "z": 1226.2
+          },
+          "offsetM": 17.9,
+          "roadClass": "primary"
+        },
+        "P1-S0": {
+          "point": {
+            "x": 2029,
+            "z": 1226.2
+          },
+          "offsetM": 17.9,
+          "roadClass": "primary"
+        },
+        "P1-S1": {
+          "point": {
+            "x": 2029,
+            "z": 1226.2
+          },
+          "offsetM": 17.9,
+          "roadClass": "primary"
+        },
+        "P2-S0": {
+          "point": {
+            "x": 2029,
+            "z": 1226.2
+          },
+          "offsetM": 17.9,
+          "roadClass": "primary"
+        },
+        "P2-S1": {
+          "point": {
+            "x": 2029,
+            "z": 1226.2
+          },
+          "offsetM": 17.9,
+          "roadClass": "primary"
+        }
+      }
+    }
+  },
+  "states": {
+    "X0-S0": {
+      "geometryHash": "2d76ebda",
+      "signatures": {
+        "network": "98294835",
+        "blocks": "608D5028",
+        "parcels": "2E82CE91",
+        "buildings": "DD6EBDE6"
+      },
+      "matchesLab01A": true,
+      "regeneratedSame": true
+    },
+    "X0-S1": {
+      "geometryHash": "ec4113ac",
+      "signatures": {
+        "network": "98294835",
+        "blocks": "608D5028",
+        "parcels": "2E82CE91",
+        "buildings": "3702CA22"
+      },
+      "matchesLab01A": true,
+      "regeneratedSame": true
+    },
+    "P1-S0": {
+      "geometryHash": "a95b385e",
+      "signatures": {
+        "network": "35D48E1E",
+        "blocks": "E0B88C02",
+        "parcels": "9471CF14",
+        "buildings": "6BACD285"
+      },
+      "matchesLab01A": true,
+      "regeneratedSame": true
+    },
+    "P1-S1": {
+      "geometryHash": "127e02ee",
+      "signatures": {
+        "network": "35D48E1E",
+        "blocks": "E0B88C02",
+        "parcels": "9471CF14",
+        "buildings": "7B211C07"
+      },
+      "matchesLab01A": true,
+      "regeneratedSame": true
+    },
+    "P2-S0": {
+      "geometryHash": "e9c7ac54",
+      "signatures": {
+        "network": "4FD6DD85",
+        "blocks": "2FEAF802",
+        "parcels": "69183F67",
+        "buildings": "BC4546C3"
+      },
+      "matchesLab01A": true,
+      "regeneratedSame": true
+    },
+    "P2-S1": {
+      "geometryHash": "547d71f0",
+      "signatures": {
+        "network": "4FD6DD85",
+        "blocks": "2FEAF802",
+        "parcels": "69183F67",
+        "buildings": "2AFFF938"
+      },
+      "matchesLab01A": true,
+      "regeneratedSame": true
+    }
+  },
+  "routesReproduced": {
+    "X0-S0": true,
+    "X0-S1": true,
+    "P1-S0": true,
+    "P1-S1": true,
+    "P2-S0": true,
+    "P2-S1": true
+  },
+  "programInvariant": {
+    "X0": true,
+    "P1": true,
+    "P2": true
+  },
+  "pairs": [
+    {
+      "id": "N-E>S-E",
+      "origin": "N-E",
+      "destination": "S-E",
+      "historical": false,
+      "straightM": 60,
+      "networkM": {
+        "X0": 441.9,
+        "P1": 83.2,
+        "P2": 167.6
+      },
+      "effectVsX0M": {
+        "P1": -358.7,
+        "P2": -274.3
+      },
+      "bridgesUsed": {
+        "X0": [],
+        "P1": [
+          "C2"
+        ],
+        "P2": [
+          "C2"
+        ]
+      },
+      "p1MinusP2M": -84.4,
+      "convention": "P1 shorter",
+      "usesC2": {
+        "P1": true,
+        "P2": true
+      },
+      "sameUnderS1": true,
+      "accessStable": true
+    },
+    {
+      "id": "N-E>S-C",
+      "origin": "N-E",
+      "destination": "S-C",
+      "historical": false,
+      "straightM": 99.3,
+      "networkM": {
+        "X0": 365.1,
+        "P1": 159.9,
+        "P2": 154.6
+      },
+      "effectVsX0M": {
+        "P1": -205.2,
+        "P2": -210.5
+      },
+      "bridgesUsed": {
+        "X0": [],
+        "P1": [
+          "C2"
+        ],
+        "P2": [
+          "C2"
+        ]
+      },
+      "p1MinusP2M": 5.3,
+      "convention": "no meaningful difference",
+      "usesC2": {
+        "P1": true,
+        "P2": true
+      },
+      "sameUnderS1": true,
+      "accessStable": true
+    },
+    {
+      "id": "N-E>S-W",
+      "origin": "N-E",
+      "destination": "S-W",
+      "historical": false,
+      "straightM": 168.1,
+      "networkM": {
+        "X0": 288.3,
+        "P1": 236.7,
+        "P2": 231.4
+      },
+      "effectVsX0M": {
+        "P1": -51.6,
+        "P2": -56.9
+      },
+      "bridgesUsed": {
+        "X0": [],
+        "P1": [
+          "C2"
+        ],
+        "P2": [
+          "C2"
+        ]
+      },
+      "p1MinusP2M": 5.3,
+      "convention": "no meaningful difference",
+      "usesC2": {
+        "P1": true,
+        "P2": true
+      },
+      "sameUnderS1": true,
+      "accessStable": true
+    },
+    {
+      "id": "N-C>S-E",
+      "origin": "N-C",
+      "destination": "S-E",
+      "historical": false,
+      "straightM": 95.6,
+      "networkM": {
+        "X0": 374.1,
+        "P1": 121.8,
+        "P2": 99.8
+      },
+      "effectVsX0M": {
+        "P1": -252.3,
+        "P2": -274.3
+      },
+      "bridgesUsed": {
+        "X0": [],
+        "P1": [
+          "C2"
+        ],
+        "P2": [
+          "C2"
+        ]
+      },
+      "p1MinusP2M": 22,
+      "convention": "P2 shorter",
+      "usesC2": {
+        "P1": true,
+        "P2": true
+      },
+      "sameUnderS1": true,
+      "accessStable": true
+    },
+    {
+      "id": "N-C>S-C",
+      "origin": "N-C",
+      "destination": "S-C",
+      "historical": false,
+      "straightM": 60,
+      "networkM": {
+        "X0": 297.3,
+        "P1": 198.5,
+        "P2": 86.8
+      },
+      "effectVsX0M": {
+        "P1": -98.8,
+        "P2": -210.5
+      },
+      "bridgesUsed": {
+        "X0": [],
+        "P1": [
+          "C2"
+        ],
+        "P2": [
+          "C2"
+        ]
+      },
+      "p1MinusP2M": 111.7,
+      "convention": "P2 shorter",
+      "usesC2": {
+        "P1": true,
+        "P2": true
+      },
+      "sameUnderS1": true,
+      "accessStable": true
+    },
+    {
+      "id": "N-C>S-W",
+      "origin": "N-C",
+      "destination": "S-W",
+      "historical": false,
+      "straightM": 101,
+      "networkM": {
+        "X0": 220.5,
+        "P1": 220.5,
+        "P2": 163.6
+      },
+      "effectVsX0M": {
+        "P1": 0,
+        "P2": -56.9
+      },
+      "bridgesUsed": {
+        "X0": [],
+        "P1": [],
+        "P2": [
+          "C2"
+        ]
+      },
+      "p1MinusP2M": 56.9,
+      "convention": "P2 shorter",
+      "usesC2": {
+        "P1": false,
+        "P2": true
+      },
+      "sameUnderS1": true,
+      "accessStable": true
+    },
+    {
+      "id": "N-W>S-E",
+      "origin": "N-W",
+      "destination": "S-E",
+      "historical": false,
+      "straightM": 161.6,
+      "networkM": {
+        "X0": 293.6,
+        "P1": 293.6,
+        "P2": 279.7
+      },
+      "effectVsX0M": {
+        "P1": 0,
+        "P2": -13.9
+      },
+      "bridgesUsed": {
+        "X0": [],
+        "P1": [],
+        "P2": [
+          "C2"
+        ]
+      },
+      "p1MinusP2M": 13.9,
+      "convention": "no meaningful difference",
+      "usesC2": {
+        "P1": false,
+        "P2": true
+      },
+      "sameUnderS1": true,
+      "accessStable": true
+    },
+    {
+      "id": "N-W>S-C",
+      "origin": "N-W",
+      "destination": "S-C",
+      "historical": false,
+      "straightM": 93.8,
+      "networkM": {
+        "X0": 216.8,
+        "P1": 216.8,
+        "P2": 216.8
+      },
+      "effectVsX0M": {
+        "P1": 0,
+        "P2": 0
+      },
+      "bridgesUsed": {
+        "X0": [],
+        "P1": [],
+        "P2": []
+      },
+      "p1MinusP2M": 0,
+      "convention": "no meaningful difference",
+      "usesC2": {
+        "P1": false,
+        "P2": false
+      },
+      "sameUnderS1": true,
+      "accessStable": true
+    },
+    {
+      "id": "N-W>S-W",
+      "origin": "N-W",
+      "destination": "S-W",
+      "historical": false,
+      "straightM": 60,
+      "networkM": {
+        "X0": 140,
+        "P1": 140,
+        "P2": 140
+      },
+      "effectVsX0M": {
+        "P1": 0,
+        "P2": 0
+      },
+      "bridgesUsed": {
+        "X0": [],
+        "P1": [],
+        "P2": []
+      },
+      "p1MinusP2M": 0,
+      "convention": "no meaningful difference",
+      "usesC2": {
+        "P1": false,
+        "P2": false
+      },
+      "sameUnderS1": true,
+      "accessStable": true
+    },
+    {
+      "id": "H",
+      "origin": "H-O",
+      "destination": "H-D",
+      "historical": true,
+      "straightM": 60,
+      "networkM": {
+        "X0": 398.7,
+        "P1": 126.4,
+        "P2": 124.4
+      },
+      "effectVsX0M": {
+        "P1": -272.3,
+        "P2": -274.3
+      },
+      "bridgesUsed": {
+        "X0": [],
+        "P1": [
+          "C2"
+        ],
+        "P2": [
+          "C2"
+        ]
+      },
+      "p1MinusP2M": 2,
+      "convention": "no meaningful difference",
+      "usesC2": {
+        "P1": true,
+        "P2": true
+      },
+      "sameUnderS1": true,
+      "accessStable": true
+    }
+  ],
+  "geometry": {
+    "P1vsX0-S0": {
+      "reference": "X0-S0",
+      "lots": {
+        "identical": 1408,
+        "idOnly": 18,
+        "negligible": 0,
+        "meaningful": [
+          {
+            "centroid": {
+              "x": 2042.4,
+              "z": 1238.8
+            },
+            "areaM2": 119,
+            "maxVertexShiftM": null,
+            "vertexCount": [
+              8,
+              9
+            ],
+            "areaChangeM2": 0.75
+          }
+        ],
+        "removed": [],
+        "added": [],
+        "meaningfulCount": 1
+      },
+      "buildings": {
+        "identical": 1203,
+        "idOnly": 0,
+        "negligible": 0,
+        "meaningful": [
+          {
+            "centroid": {
+              "x": 2042.2,
+              "z": 1239
+            },
+            "areaM2": 99,
+            "maxVertexShiftM": null,
+            "vertexCount": [
+              10,
+              9
+            ],
+            "areaChangeM2": 0.55,
+            "heightM": [
+              97.2,
+              97.2
+            ]
+          },
+          {
+            "centroid": {
+              "x": 2049.2,
+              "z": 1237
+            },
+            "areaM2": 98,
+            "maxVertexShiftM": 1,
+            "vertexCount": [
+              10,
+              10
+            ],
+            "areaChangeM2": 0.08,
+            "heightM": [
+              93.60000000000001,
+              93.60000000000001
+            ]
+          }
+        ],
+        "removed": [],
+        "added": [],
+        "meaningfulCount": 2
+      },
+      "infrastructure": {
+        "bridges": {
+          "added": [
+            "C2"
+          ],
+          "removed": [],
+          "moved": []
+        },
+        "roadM": {
+          "added": {
+            "study": 8,
+            "cell": 8
+          },
+          "removed": {
+            "study": 0,
+            "cell": 0
+          }
+        },
+        "bridgeDeckM": {
+          "added": {
+            "study": 15,
+            "cell": 15
+          },
+          "removed": {
+            "study": 0,
+            "cell": 0
+          }
+        },
+        "blocks": {
+          "added": 4,
+          "removed": 3
+        }
+      },
+      "programLotOverlapM2": 0
+    },
+    "P2vsX0-S0": {
+      "reference": "X0-S0",
+      "lots": {
+        "identical": 1409,
+        "idOnly": 17,
+        "negligible": 0,
+        "meaningful": [],
+        "removed": [],
+        "added": [],
+        "meaningfulCount": 0
+      },
+      "buildings": {
+        "identical": 1205,
+        "idOnly": 0,
+        "negligible": 0,
+        "meaningful": [],
+        "removed": [],
+        "added": [],
+        "meaningfulCount": 0
+      },
+      "infrastructure": {
+        "bridges": {
+          "added": [
+            "C2"
+          ],
+          "removed": [],
+          "moved": []
+        },
+        "roadM": {
+          "added": {
+            "study": 9,
+            "cell": 9
+          },
+          "removed": {
+            "study": 0,
+            "cell": 0
+          }
+        },
+        "bridgeDeckM": {
+          "added": {
+            "study": 15,
+            "cell": 15
+          },
+          "removed": {
+            "study": 0,
+            "cell": 0
+          }
+        },
+        "blocks": {
+          "added": 4,
+          "removed": 3
+        }
+      },
+      "programLotOverlapM2": 0
+    },
+    "P1vsX0-S1": {
+      "reference": "X0-S1",
+      "lots": {
+        "identical": 1408,
+        "idOnly": 18,
+        "negligible": 0,
+        "meaningful": [
+          {
+            "centroid": {
+              "x": 2042.4,
+              "z": 1238.8
+            },
+            "areaM2": 119,
+            "maxVertexShiftM": null,
+            "vertexCount": [
+              8,
+              9
+            ],
+            "areaChangeM2": 0.75
+          }
+        ],
+        "removed": [],
+        "added": [],
+        "meaningfulCount": 1
+      },
+      "buildings": {
+        "identical": 1205,
+        "idOnly": 0,
+        "negligible": 0,
+        "meaningful": [
+          {
+            "centroid": {
+              "x": 2042.2,
+              "z": 1239
+            },
+            "areaM2": 99,
+            "maxVertexShiftM": null,
+            "vertexCount": [
+              10,
+              9
+            ],
+            "areaChangeM2": 0.55,
+            "heightM": [
+              97.2,
+              97.2
+            ]
+          },
+          {
+            "centroid": {
+              "x": 2049.2,
+              "z": 1237
+            },
+            "areaM2": 98,
+            "maxVertexShiftM": 1,
+            "vertexCount": [
+              10,
+              10
+            ],
+            "areaChangeM2": 0.08,
+            "heightM": [
+              93.60000000000001,
+              93.60000000000001
+            ]
+          }
+        ],
+        "removed": [],
+        "added": [],
+        "meaningfulCount": 2
+      },
+      "infrastructure": {
+        "bridges": {
+          "added": [
+            "C2"
+          ],
+          "removed": [],
+          "moved": []
+        },
+        "roadM": {
+          "added": {
+            "study": 8,
+            "cell": 8
+          },
+          "removed": {
+            "study": 0,
+            "cell": 0
+          }
+        },
+        "bridgeDeckM": {
+          "added": {
+            "study": 15,
+            "cell": 15
+          },
+          "removed": {
+            "study": 0,
+            "cell": 0
+          }
+        },
+        "blocks": {
+          "added": 4,
+          "removed": 3
+        }
+      },
+      "programLotOverlapM2": 0
+    },
+    "P2vsX0-S1": {
+      "reference": "X0-S1",
+      "lots": {
+        "identical": 1409,
+        "idOnly": 17,
+        "negligible": 0,
+        "meaningful": [],
+        "removed": [],
+        "added": [],
+        "meaningfulCount": 0
+      },
+      "buildings": {
+        "identical": 1207,
+        "idOnly": 0,
+        "negligible": 0,
+        "meaningful": [],
+        "removed": [],
+        "added": [],
+        "meaningfulCount": 0
+      },
+      "infrastructure": {
+        "bridges": {
+          "added": [
+            "C2"
+          ],
+          "removed": [],
+          "moved": []
+        },
+        "roadM": {
+          "added": {
+            "study": 9,
+            "cell": 9
+          },
+          "removed": {
+            "study": 0,
+            "cell": 0
+          }
+        },
+        "bridgeDeckM": {
+          "added": {
+            "study": 15,
+            "cell": 15
+          },
+          "removed": {
+            "study": 0,
+            "cell": 0
+          }
+        },
+        "blocks": {
+          "added": 4,
+          "removed": 3
+        }
+      },
+      "programLotOverlapM2": 0
+    }
+  },
+  "geometrySameAcrossPrograms": {
+    "P1": true,
+    "P2": true
+  },
+  "routes": {
+    "X0-S0": {
+      "N-E>S-E": {
+        "reachable": true,
+        "networkM": 441.9,
+        "completeM": 463.4,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 2051.6,
+              "z": 1180
+            },
+            "offsetM": 3.2,
+            "roadClass": "primary",
+            "origin": "grid"
+          },
+          "destination": {
+            "point": {
+              "x": 2050.6,
+              "z": 1225
+            },
+            "offsetM": 18.3,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 3.2,
+          "destination": 18.3
+        },
+        "bridgesUsed": [],
+        "bridgeDeckM": 0,
+        "polylineM": 441.9,
+        "points": [
+          {
+            "x": 2051.6,
+            "z": 1180
+          },
+          {
+            "x": 1990,
+            "z": 1180
+          },
+          {
+            "x": 1990,
+            "z": 1204.5
+          },
+          {
+            "x": 1860,
+            "z": 1212
+          },
+          {
+            "x": 1855.5,
+            "z": 1216.5
+          },
+          {
+            "x": 1853.5,
+            "z": 1219.5
+          },
+          {
+            "x": 1852.5,
+            "z": 1222.5
+          },
+          {
+            "x": 1852,
+            "z": 1227
+          },
+          {
+            "x": 1852,
+            "z": 1236
+          },
+          {
+            "x": 2050.59,
+            "z": 1224.97
+          }
+        ]
+      },
+      "N-E>S-C": {
+        "reachable": true,
+        "networkM": 365.1,
+        "completeM": 385.3,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 2051.6,
+              "z": 1180
+            },
+            "offsetM": 3.2,
+            "roadClass": "primary",
+            "origin": "grid"
+          },
+          "destination": {
+            "point": {
+              "x": 1974,
+              "z": 1229.2
+            },
+            "offsetM": 17,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 3.2,
+          "destination": 17
+        },
+        "bridgesUsed": [],
+        "bridgeDeckM": 0,
+        "polylineM": 365.1,
+        "points": [
+          {
+            "x": 2051.6,
+            "z": 1180
+          },
+          {
+            "x": 1990,
+            "z": 1180
+          },
+          {
+            "x": 1990,
+            "z": 1204.5
+          },
+          {
+            "x": 1860,
+            "z": 1212
+          },
+          {
+            "x": 1855.5,
+            "z": 1216.5
+          },
+          {
+            "x": 1853.5,
+            "z": 1219.5
+          },
+          {
+            "x": 1852.5,
+            "z": 1222.5
+          },
+          {
+            "x": 1852,
+            "z": 1227
+          },
+          {
+            "x": 1852,
+            "z": 1236
+          },
+          {
+            "x": 1973.96,
+            "z": 1229.22
+          }
+        ]
+      },
+      "N-E>S-W": {
+        "reachable": true,
+        "networkM": 288.3,
+        "completeM": 310.1,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 2051.6,
+              "z": 1180
+            },
+            "offsetM": 3.2,
+            "roadClass": "primary",
+            "origin": "grid"
+          },
+          "destination": {
+            "point": {
+              "x": 1897.3,
+              "z": 1233.5
+            },
+            "offsetM": 18.6,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 3.2,
+          "destination": 18.6
+        },
+        "bridgesUsed": [],
+        "bridgeDeckM": 0,
+        "polylineM": 288.3,
+        "points": [
+          {
+            "x": 2051.6,
+            "z": 1180
+          },
+          {
+            "x": 1990,
+            "z": 1180
+          },
+          {
+            "x": 1990,
+            "z": 1204.5
+          },
+          {
+            "x": 1860,
+            "z": 1212
+          },
+          {
+            "x": 1855.5,
+            "z": 1216.5
+          },
+          {
+            "x": 1853.5,
+            "z": 1219.5
+          },
+          {
+            "x": 1852.5,
+            "z": 1222.5
+          },
+          {
+            "x": 1852,
+            "z": 1227
+          },
+          {
+            "x": 1852,
+            "z": 1236
+          },
+          {
+            "x": 1897.27,
+            "z": 1233.49
+          }
+        ]
+      },
+      "N-C>S-E": {
+        "reachable": true,
+        "networkM": 374.1,
+        "completeM": 407.5,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 1990,
+              "z": 1186.2
+            },
+            "offsetM": 15.1,
+            "roadClass": "secondary",
+            "origin": "grid"
+          },
+          "destination": {
+            "point": {
+              "x": 2050.6,
+              "z": 1225
+            },
+            "offsetM": 18.3,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 15.1,
+          "destination": 18.3
+        },
+        "bridgesUsed": [],
+        "bridgeDeckM": 0,
+        "polylineM": 374.1,
+        "points": [
+          {
+            "x": 1990,
+            "z": 1186.2
+          },
+          {
+            "x": 1990,
+            "z": 1204.5
+          },
+          {
+            "x": 1860,
+            "z": 1212
+          },
+          {
+            "x": 1855.5,
+            "z": 1216.5
+          },
+          {
+            "x": 1853.5,
+            "z": 1219.5
+          },
+          {
+            "x": 1852.5,
+            "z": 1222.5
+          },
+          {
+            "x": 1852,
+            "z": 1227
+          },
+          {
+            "x": 1852,
+            "z": 1236
+          },
+          {
+            "x": 2050.59,
+            "z": 1224.97
+          }
+        ]
+      },
+      "N-C>S-C": {
+        "reachable": true,
+        "networkM": 297.3,
+        "completeM": 329.4,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 1990,
+              "z": 1186.2
+            },
+            "offsetM": 15.1,
+            "roadClass": "secondary",
+            "origin": "grid"
+          },
+          "destination": {
+            "point": {
+              "x": 1974,
+              "z": 1229.2
+            },
+            "offsetM": 17,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 15.1,
+          "destination": 17
+        },
+        "bridgesUsed": [],
+        "bridgeDeckM": 0,
+        "polylineM": 297.3,
+        "points": [
+          {
+            "x": 1990,
+            "z": 1186.2
+          },
+          {
+            "x": 1990,
+            "z": 1204.5
+          },
+          {
+            "x": 1860,
+            "z": 1212
+          },
+          {
+            "x": 1855.5,
+            "z": 1216.5
+          },
+          {
+            "x": 1853.5,
+            "z": 1219.5
+          },
+          {
+            "x": 1852.5,
+            "z": 1222.5
+          },
+          {
+            "x": 1852,
+            "z": 1227
+          },
+          {
+            "x": 1852,
+            "z": 1236
+          },
+          {
+            "x": 1973.96,
+            "z": 1229.22
+          }
+        ]
+      },
+      "N-C>S-W": {
+        "reachable": true,
+        "networkM": 220.5,
+        "completeM": 254.2,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 1990,
+              "z": 1186.2
+            },
+            "offsetM": 15.1,
+            "roadClass": "secondary",
+            "origin": "grid"
+          },
+          "destination": {
+            "point": {
+              "x": 1897.3,
+              "z": 1233.5
+            },
+            "offsetM": 18.6,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 15.1,
+          "destination": 18.6
+        },
+        "bridgesUsed": [],
+        "bridgeDeckM": 0,
+        "polylineM": 220.5,
+        "points": [
+          {
+            "x": 1990,
+            "z": 1186.2
+          },
+          {
+            "x": 1990,
+            "z": 1204.5
+          },
+          {
+            "x": 1860,
+            "z": 1212
+          },
+          {
+            "x": 1855.5,
+            "z": 1216.5
+          },
+          {
+            "x": 1853.5,
+            "z": 1219.5
+          },
+          {
+            "x": 1852.5,
+            "z": 1222.5
+          },
+          {
+            "x": 1852,
+            "z": 1227
+          },
+          {
+            "x": 1852,
+            "z": 1236
+          },
+          {
+            "x": 1897.27,
+            "z": 1233.49
+          }
+        ]
+      },
+      "N-W>S-E": {
+        "reachable": true,
+        "networkM": 293.6,
+        "completeM": 324.2,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 1896,
+              "z": 1180
+            },
+            "offsetM": 12.3,
+            "roadClass": "primary",
+            "origin": "main"
+          },
+          "destination": {
+            "point": {
+              "x": 2050.6,
+              "z": 1225
+            },
+            "offsetM": 18.3,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 12.3,
+          "destination": 18.3
+        },
+        "bridgesUsed": [],
+        "bridgeDeckM": 0,
+        "polylineM": 293.6,
+        "points": [
+          {
+            "x": 1896,
+            "z": 1180
+          },
+          {
+            "x": 1860,
+            "z": 1180
+          },
+          {
+            "x": 1860,
+            "z": 1212
+          },
+          {
+            "x": 1855.5,
+            "z": 1216.5
+          },
+          {
+            "x": 1853.5,
+            "z": 1219.5
+          },
+          {
+            "x": 1852.5,
+            "z": 1222.5
+          },
+          {
+            "x": 1852,
+            "z": 1227
+          },
+          {
+            "x": 1852,
+            "z": 1236
+          },
+          {
+            "x": 2050.59,
+            "z": 1224.97
+          }
+        ]
+      },
+      "N-W>S-C": {
+        "reachable": true,
+        "networkM": 216.8,
+        "completeM": 246.1,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 1896,
+              "z": 1180
+            },
+            "offsetM": 12.3,
+            "roadClass": "primary",
+            "origin": "main"
+          },
+          "destination": {
+            "point": {
+              "x": 1974,
+              "z": 1229.2
+            },
+            "offsetM": 17,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 12.3,
+          "destination": 17
+        },
+        "bridgesUsed": [],
+        "bridgeDeckM": 0,
+        "polylineM": 216.8,
+        "points": [
+          {
+            "x": 1896,
+            "z": 1180
+          },
+          {
+            "x": 1860,
+            "z": 1180
+          },
+          {
+            "x": 1860,
+            "z": 1212
+          },
+          {
+            "x": 1855.5,
+            "z": 1216.5
+          },
+          {
+            "x": 1853.5,
+            "z": 1219.5
+          },
+          {
+            "x": 1852.5,
+            "z": 1222.5
+          },
+          {
+            "x": 1852,
+            "z": 1227
+          },
+          {
+            "x": 1852,
+            "z": 1236
+          },
+          {
+            "x": 1973.96,
+            "z": 1229.22
+          }
+        ]
+      },
+      "N-W>S-W": {
+        "reachable": true,
+        "networkM": 140,
+        "completeM": 170.9,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 1896,
+              "z": 1180
+            },
+            "offsetM": 12.3,
+            "roadClass": "primary",
+            "origin": "main"
+          },
+          "destination": {
+            "point": {
+              "x": 1897.3,
+              "z": 1233.5
+            },
+            "offsetM": 18.6,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 12.3,
+          "destination": 18.6
+        },
+        "bridgesUsed": [],
+        "bridgeDeckM": 0,
+        "polylineM": 140,
+        "points": [
+          {
+            "x": 1896,
+            "z": 1180
+          },
+          {
+            "x": 1860,
+            "z": 1180
+          },
+          {
+            "x": 1860,
+            "z": 1212
+          },
+          {
+            "x": 1855.5,
+            "z": 1216.5
+          },
+          {
+            "x": 1853.5,
+            "z": 1219.5
+          },
+          {
+            "x": 1852.5,
+            "z": 1222.5
+          },
+          {
+            "x": 1852,
+            "z": 1227
+          },
+          {
+            "x": 1852,
+            "z": 1236
+          },
+          {
+            "x": 1897.27,
+            "z": 1233.49
+          }
+        ]
+      },
+      "H": {
+        "reachable": true,
+        "networkM": 398.7,
+        "completeM": 420.6,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 2030,
+              "z": 1180
+            },
+            "offsetM": 4,
+            "roadClass": "primary",
+            "origin": "grid"
+          },
+          "destination": {
+            "point": {
+              "x": 2029,
+              "z": 1226.2
+            },
+            "offsetM": 17.9,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 4,
+          "destination": 17.9
+        },
+        "bridgesUsed": [],
+        "bridgeDeckM": 0,
+        "polylineM": 398.7,
+        "points": [
+          {
+            "x": 2030,
+            "z": 1180
+          },
+          {
+            "x": 1990,
+            "z": 1180
+          },
+          {
+            "x": 1990,
+            "z": 1204.5
+          },
+          {
+            "x": 1860,
+            "z": 1212
+          },
+          {
+            "x": 1855.5,
+            "z": 1216.5
+          },
+          {
+            "x": 1853.5,
+            "z": 1219.5
+          },
+          {
+            "x": 1852.5,
+            "z": 1222.5
+          },
+          {
+            "x": 1852,
+            "z": 1227
+          },
+          {
+            "x": 1852,
+            "z": 1236
+          },
+          {
+            "x": 2029.01,
+            "z": 1226.17
+          }
+        ]
+      }
+    },
+    "X0-S1": {
+      "N-E>S-E": {
+        "reachable": true,
+        "networkM": 441.9,
+        "completeM": 463.4,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 2051.6,
+              "z": 1180
+            },
+            "offsetM": 3.2,
+            "roadClass": "primary",
+            "origin": "grid"
+          },
+          "destination": {
+            "point": {
+              "x": 2050.6,
+              "z": 1225
+            },
+            "offsetM": 18.3,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 3.2,
+          "destination": 18.3
+        },
+        "bridgesUsed": [],
+        "bridgeDeckM": 0,
+        "polylineM": 441.9,
+        "points": [
+          {
+            "x": 2051.6,
+            "z": 1180
+          },
+          {
+            "x": 1990,
+            "z": 1180
+          },
+          {
+            "x": 1990,
+            "z": 1204.5
+          },
+          {
+            "x": 1860,
+            "z": 1212
+          },
+          {
+            "x": 1855.5,
+            "z": 1216.5
+          },
+          {
+            "x": 1853.5,
+            "z": 1219.5
+          },
+          {
+            "x": 1852.5,
+            "z": 1222.5
+          },
+          {
+            "x": 1852,
+            "z": 1227
+          },
+          {
+            "x": 1852,
+            "z": 1236
+          },
+          {
+            "x": 2050.59,
+            "z": 1224.97
+          }
+        ]
+      },
+      "N-E>S-C": {
+        "reachable": true,
+        "networkM": 365.1,
+        "completeM": 385.3,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 2051.6,
+              "z": 1180
+            },
+            "offsetM": 3.2,
+            "roadClass": "primary",
+            "origin": "grid"
+          },
+          "destination": {
+            "point": {
+              "x": 1974,
+              "z": 1229.2
+            },
+            "offsetM": 17,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 3.2,
+          "destination": 17
+        },
+        "bridgesUsed": [],
+        "bridgeDeckM": 0,
+        "polylineM": 365.1,
+        "points": [
+          {
+            "x": 2051.6,
+            "z": 1180
+          },
+          {
+            "x": 1990,
+            "z": 1180
+          },
+          {
+            "x": 1990,
+            "z": 1204.5
+          },
+          {
+            "x": 1860,
+            "z": 1212
+          },
+          {
+            "x": 1855.5,
+            "z": 1216.5
+          },
+          {
+            "x": 1853.5,
+            "z": 1219.5
+          },
+          {
+            "x": 1852.5,
+            "z": 1222.5
+          },
+          {
+            "x": 1852,
+            "z": 1227
+          },
+          {
+            "x": 1852,
+            "z": 1236
+          },
+          {
+            "x": 1973.96,
+            "z": 1229.22
+          }
+        ]
+      },
+      "N-E>S-W": {
+        "reachable": true,
+        "networkM": 288.3,
+        "completeM": 310.1,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 2051.6,
+              "z": 1180
+            },
+            "offsetM": 3.2,
+            "roadClass": "primary",
+            "origin": "grid"
+          },
+          "destination": {
+            "point": {
+              "x": 1897.3,
+              "z": 1233.5
+            },
+            "offsetM": 18.6,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 3.2,
+          "destination": 18.6
+        },
+        "bridgesUsed": [],
+        "bridgeDeckM": 0,
+        "polylineM": 288.3,
+        "points": [
+          {
+            "x": 2051.6,
+            "z": 1180
+          },
+          {
+            "x": 1990,
+            "z": 1180
+          },
+          {
+            "x": 1990,
+            "z": 1204.5
+          },
+          {
+            "x": 1860,
+            "z": 1212
+          },
+          {
+            "x": 1855.5,
+            "z": 1216.5
+          },
+          {
+            "x": 1853.5,
+            "z": 1219.5
+          },
+          {
+            "x": 1852.5,
+            "z": 1222.5
+          },
+          {
+            "x": 1852,
+            "z": 1227
+          },
+          {
+            "x": 1852,
+            "z": 1236
+          },
+          {
+            "x": 1897.27,
+            "z": 1233.49
+          }
+        ]
+      },
+      "N-C>S-E": {
+        "reachable": true,
+        "networkM": 374.1,
+        "completeM": 407.5,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 1990,
+              "z": 1186.2
+            },
+            "offsetM": 15.1,
+            "roadClass": "secondary",
+            "origin": "grid"
+          },
+          "destination": {
+            "point": {
+              "x": 2050.6,
+              "z": 1225
+            },
+            "offsetM": 18.3,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 15.1,
+          "destination": 18.3
+        },
+        "bridgesUsed": [],
+        "bridgeDeckM": 0,
+        "polylineM": 374.1,
+        "points": [
+          {
+            "x": 1990,
+            "z": 1186.2
+          },
+          {
+            "x": 1990,
+            "z": 1204.5
+          },
+          {
+            "x": 1860,
+            "z": 1212
+          },
+          {
+            "x": 1855.5,
+            "z": 1216.5
+          },
+          {
+            "x": 1853.5,
+            "z": 1219.5
+          },
+          {
+            "x": 1852.5,
+            "z": 1222.5
+          },
+          {
+            "x": 1852,
+            "z": 1227
+          },
+          {
+            "x": 1852,
+            "z": 1236
+          },
+          {
+            "x": 2050.59,
+            "z": 1224.97
+          }
+        ]
+      },
+      "N-C>S-C": {
+        "reachable": true,
+        "networkM": 297.3,
+        "completeM": 329.4,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 1990,
+              "z": 1186.2
+            },
+            "offsetM": 15.1,
+            "roadClass": "secondary",
+            "origin": "grid"
+          },
+          "destination": {
+            "point": {
+              "x": 1974,
+              "z": 1229.2
+            },
+            "offsetM": 17,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 15.1,
+          "destination": 17
+        },
+        "bridgesUsed": [],
+        "bridgeDeckM": 0,
+        "polylineM": 297.3,
+        "points": [
+          {
+            "x": 1990,
+            "z": 1186.2
+          },
+          {
+            "x": 1990,
+            "z": 1204.5
+          },
+          {
+            "x": 1860,
+            "z": 1212
+          },
+          {
+            "x": 1855.5,
+            "z": 1216.5
+          },
+          {
+            "x": 1853.5,
+            "z": 1219.5
+          },
+          {
+            "x": 1852.5,
+            "z": 1222.5
+          },
+          {
+            "x": 1852,
+            "z": 1227
+          },
+          {
+            "x": 1852,
+            "z": 1236
+          },
+          {
+            "x": 1973.96,
+            "z": 1229.22
+          }
+        ]
+      },
+      "N-C>S-W": {
+        "reachable": true,
+        "networkM": 220.5,
+        "completeM": 254.2,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 1990,
+              "z": 1186.2
+            },
+            "offsetM": 15.1,
+            "roadClass": "secondary",
+            "origin": "grid"
+          },
+          "destination": {
+            "point": {
+              "x": 1897.3,
+              "z": 1233.5
+            },
+            "offsetM": 18.6,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 15.1,
+          "destination": 18.6
+        },
+        "bridgesUsed": [],
+        "bridgeDeckM": 0,
+        "polylineM": 220.5,
+        "points": [
+          {
+            "x": 1990,
+            "z": 1186.2
+          },
+          {
+            "x": 1990,
+            "z": 1204.5
+          },
+          {
+            "x": 1860,
+            "z": 1212
+          },
+          {
+            "x": 1855.5,
+            "z": 1216.5
+          },
+          {
+            "x": 1853.5,
+            "z": 1219.5
+          },
+          {
+            "x": 1852.5,
+            "z": 1222.5
+          },
+          {
+            "x": 1852,
+            "z": 1227
+          },
+          {
+            "x": 1852,
+            "z": 1236
+          },
+          {
+            "x": 1897.27,
+            "z": 1233.49
+          }
+        ]
+      },
+      "N-W>S-E": {
+        "reachable": true,
+        "networkM": 293.6,
+        "completeM": 324.2,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 1896,
+              "z": 1180
+            },
+            "offsetM": 12.3,
+            "roadClass": "primary",
+            "origin": "main"
+          },
+          "destination": {
+            "point": {
+              "x": 2050.6,
+              "z": 1225
+            },
+            "offsetM": 18.3,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 12.3,
+          "destination": 18.3
+        },
+        "bridgesUsed": [],
+        "bridgeDeckM": 0,
+        "polylineM": 293.6,
+        "points": [
+          {
+            "x": 1896,
+            "z": 1180
+          },
+          {
+            "x": 1860,
+            "z": 1180
+          },
+          {
+            "x": 1860,
+            "z": 1212
+          },
+          {
+            "x": 1855.5,
+            "z": 1216.5
+          },
+          {
+            "x": 1853.5,
+            "z": 1219.5
+          },
+          {
+            "x": 1852.5,
+            "z": 1222.5
+          },
+          {
+            "x": 1852,
+            "z": 1227
+          },
+          {
+            "x": 1852,
+            "z": 1236
+          },
+          {
+            "x": 2050.59,
+            "z": 1224.97
+          }
+        ]
+      },
+      "N-W>S-C": {
+        "reachable": true,
+        "networkM": 216.8,
+        "completeM": 246.1,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 1896,
+              "z": 1180
+            },
+            "offsetM": 12.3,
+            "roadClass": "primary",
+            "origin": "main"
+          },
+          "destination": {
+            "point": {
+              "x": 1974,
+              "z": 1229.2
+            },
+            "offsetM": 17,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 12.3,
+          "destination": 17
+        },
+        "bridgesUsed": [],
+        "bridgeDeckM": 0,
+        "polylineM": 216.8,
+        "points": [
+          {
+            "x": 1896,
+            "z": 1180
+          },
+          {
+            "x": 1860,
+            "z": 1180
+          },
+          {
+            "x": 1860,
+            "z": 1212
+          },
+          {
+            "x": 1855.5,
+            "z": 1216.5
+          },
+          {
+            "x": 1853.5,
+            "z": 1219.5
+          },
+          {
+            "x": 1852.5,
+            "z": 1222.5
+          },
+          {
+            "x": 1852,
+            "z": 1227
+          },
+          {
+            "x": 1852,
+            "z": 1236
+          },
+          {
+            "x": 1973.96,
+            "z": 1229.22
+          }
+        ]
+      },
+      "N-W>S-W": {
+        "reachable": true,
+        "networkM": 140,
+        "completeM": 170.9,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 1896,
+              "z": 1180
+            },
+            "offsetM": 12.3,
+            "roadClass": "primary",
+            "origin": "main"
+          },
+          "destination": {
+            "point": {
+              "x": 1897.3,
+              "z": 1233.5
+            },
+            "offsetM": 18.6,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 12.3,
+          "destination": 18.6
+        },
+        "bridgesUsed": [],
+        "bridgeDeckM": 0,
+        "polylineM": 140,
+        "points": [
+          {
+            "x": 1896,
+            "z": 1180
+          },
+          {
+            "x": 1860,
+            "z": 1180
+          },
+          {
+            "x": 1860,
+            "z": 1212
+          },
+          {
+            "x": 1855.5,
+            "z": 1216.5
+          },
+          {
+            "x": 1853.5,
+            "z": 1219.5
+          },
+          {
+            "x": 1852.5,
+            "z": 1222.5
+          },
+          {
+            "x": 1852,
+            "z": 1227
+          },
+          {
+            "x": 1852,
+            "z": 1236
+          },
+          {
+            "x": 1897.27,
+            "z": 1233.49
+          }
+        ]
+      },
+      "H": {
+        "reachable": true,
+        "networkM": 398.7,
+        "completeM": 420.6,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 2030,
+              "z": 1180
+            },
+            "offsetM": 4,
+            "roadClass": "primary",
+            "origin": "grid"
+          },
+          "destination": {
+            "point": {
+              "x": 2029,
+              "z": 1226.2
+            },
+            "offsetM": 17.9,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 4,
+          "destination": 17.9
+        },
+        "bridgesUsed": [],
+        "bridgeDeckM": 0,
+        "polylineM": 398.7,
+        "points": [
+          {
+            "x": 2030,
+            "z": 1180
+          },
+          {
+            "x": 1990,
+            "z": 1180
+          },
+          {
+            "x": 1990,
+            "z": 1204.5
+          },
+          {
+            "x": 1860,
+            "z": 1212
+          },
+          {
+            "x": 1855.5,
+            "z": 1216.5
+          },
+          {
+            "x": 1853.5,
+            "z": 1219.5
+          },
+          {
+            "x": 1852.5,
+            "z": 1222.5
+          },
+          {
+            "x": 1852,
+            "z": 1227
+          },
+          {
+            "x": 1852,
+            "z": 1236
+          },
+          {
+            "x": 2029.01,
+            "z": 1226.17
+          }
+        ]
+      }
+    },
+    "P1-S0": {
+      "N-E>S-E": {
+        "reachable": true,
+        "networkM": 83.2,
+        "completeM": 104.7,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 2051.6,
+              "z": 1180
+            },
+            "offsetM": 3.2,
+            "roadClass": "primary",
+            "origin": "grid"
+          },
+          "destination": {
+            "point": {
+              "x": 2050.6,
+              "z": 1225
+            },
+            "offsetM": 18.3,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 3.2,
+          "destination": 18.3
+        },
+        "bridgesUsed": [
+          "C2"
+        ],
+        "bridgeDeckM": 14.5,
+        "polylineM": 83.2,
+        "points": [
+          {
+            "x": 2051.6,
+            "z": 1180
+          },
+          {
+            "x": 2070,
+            "z": 1180
+          },
+          {
+            "x": 2070,
+            "z": 1190.67
+          },
+          {
+            "x": 2068,
+            "z": 1200
+          },
+          {
+            "x": 2058.41,
+            "z": 1200.55
+          },
+          {
+            "x": 2058.7,
+            "z": 1205.61
+          },
+          {
+            "x": 2061.22,
+            "z": 1219.89
+          },
+          {
+            "x": 2061.47,
+            "z": 1224.36
+          },
+          {
+            "x": 2050.59,
+            "z": 1224.96
+          }
+        ]
+      },
+      "N-E>S-C": {
+        "reachable": true,
+        "networkM": 159.9,
+        "completeM": 180.1,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 2051.6,
+              "z": 1180
+            },
+            "offsetM": 3.2,
+            "roadClass": "primary",
+            "origin": "grid"
+          },
+          "destination": {
+            "point": {
+              "x": 1974,
+              "z": 1229.2
+            },
+            "offsetM": 17,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 3.2,
+          "destination": 17
+        },
+        "bridgesUsed": [
+          "C2"
+        ],
+        "bridgeDeckM": 14.5,
+        "polylineM": 159.9,
+        "points": [
+          {
+            "x": 2051.6,
+            "z": 1180
+          },
+          {
+            "x": 2070,
+            "z": 1180
+          },
+          {
+            "x": 2070,
+            "z": 1190.67
+          },
+          {
+            "x": 2068,
+            "z": 1200
+          },
+          {
+            "x": 2058.41,
+            "z": 1200.55
+          },
+          {
+            "x": 2058.7,
+            "z": 1205.61
+          },
+          {
+            "x": 2061.22,
+            "z": 1219.89
+          },
+          {
+            "x": 2061.47,
+            "z": 1224.36
+          },
+          {
+            "x": 1973.96,
+            "z": 1229.22
+          }
+        ]
+      },
+      "N-E>S-W": {
+        "reachable": true,
+        "networkM": 236.7,
+        "completeM": 258.5,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 2051.6,
+              "z": 1180
+            },
+            "offsetM": 3.2,
+            "roadClass": "primary",
+            "origin": "grid"
+          },
+          "destination": {
+            "point": {
+              "x": 1897.3,
+              "z": 1233.5
+            },
+            "offsetM": 18.6,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 3.2,
+          "destination": 18.6
+        },
+        "bridgesUsed": [
+          "C2"
+        ],
+        "bridgeDeckM": 14.5,
+        "polylineM": 236.7,
+        "points": [
+          {
+            "x": 2051.6,
+            "z": 1180
+          },
+          {
+            "x": 2070,
+            "z": 1180
+          },
+          {
+            "x": 2070,
+            "z": 1190.67
+          },
+          {
+            "x": 2068,
+            "z": 1200
+          },
+          {
+            "x": 2058.41,
+            "z": 1200.55
+          },
+          {
+            "x": 2058.7,
+            "z": 1205.61
+          },
+          {
+            "x": 2061.22,
+            "z": 1219.89
+          },
+          {
+            "x": 2061.47,
+            "z": 1224.36
+          },
+          {
+            "x": 1897.27,
+            "z": 1233.48
+          }
+        ]
+      },
+      "N-C>S-E": {
+        "reachable": true,
+        "networkM": 121.8,
+        "completeM": 155.2,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 1990,
+              "z": 1186.2
+            },
+            "offsetM": 15.1,
+            "roadClass": "secondary",
+            "origin": "grid"
+          },
+          "destination": {
+            "point": {
+              "x": 2050.6,
+              "z": 1225
+            },
+            "offsetM": 18.3,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 15.1,
+          "destination": 18.3
+        },
+        "bridgesUsed": [
+          "C2"
+        ],
+        "bridgeDeckM": 14.5,
+        "polylineM": 121.8,
+        "points": [
+          {
+            "x": 1990,
+            "z": 1186.2
+          },
+          {
+            "x": 1990,
+            "z": 1204.5
+          },
+          {
+            "x": 2058.41,
+            "z": 1200.55
+          },
+          {
+            "x": 2058.7,
+            "z": 1205.61
+          },
+          {
+            "x": 2061.22,
+            "z": 1219.89
+          },
+          {
+            "x": 2061.47,
+            "z": 1224.36
+          },
+          {
+            "x": 2050.59,
+            "z": 1224.96
+          }
+        ]
+      },
+      "N-C>S-C": {
+        "reachable": true,
+        "networkM": 198.5,
+        "completeM": 230.6,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 1990,
+              "z": 1186.2
+            },
+            "offsetM": 15.1,
+            "roadClass": "secondary",
+            "origin": "grid"
+          },
+          "destination": {
+            "point": {
+              "x": 1974,
+              "z": 1229.2
+            },
+            "offsetM": 17,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 15.1,
+          "destination": 17
+        },
+        "bridgesUsed": [
+          "C2"
+        ],
+        "bridgeDeckM": 14.5,
+        "polylineM": 198.5,
+        "points": [
+          {
+            "x": 1990,
+            "z": 1186.2
+          },
+          {
+            "x": 1990,
+            "z": 1204.5
+          },
+          {
+            "x": 2058.41,
+            "z": 1200.55
+          },
+          {
+            "x": 2058.7,
+            "z": 1205.61
+          },
+          {
+            "x": 2061.22,
+            "z": 1219.89
+          },
+          {
+            "x": 2061.47,
+            "z": 1224.36
+          },
+          {
+            "x": 1973.96,
+            "z": 1229.22
+          }
+        ]
+      },
+      "N-C>S-W": {
+        "reachable": true,
+        "networkM": 220.5,
+        "completeM": 254.2,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 1990,
+              "z": 1186.2
+            },
+            "offsetM": 15.1,
+            "roadClass": "secondary",
+            "origin": "grid"
+          },
+          "destination": {
+            "point": {
+              "x": 1897.3,
+              "z": 1233.5
+            },
+            "offsetM": 18.6,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 15.1,
+          "destination": 18.6
+        },
+        "bridgesUsed": [],
+        "bridgeDeckM": 0,
+        "polylineM": 220.5,
+        "points": [
+          {
+            "x": 1990,
+            "z": 1186.2
+          },
+          {
+            "x": 1990,
+            "z": 1204.5
+          },
+          {
+            "x": 1860,
+            "z": 1212
+          },
+          {
+            "x": 1855.5,
+            "z": 1216.5
+          },
+          {
+            "x": 1853.5,
+            "z": 1219.5
+          },
+          {
+            "x": 1852.5,
+            "z": 1222.5
+          },
+          {
+            "x": 1852,
+            "z": 1227
+          },
+          {
+            "x": 1852,
+            "z": 1236
+          },
+          {
+            "x": 1897.27,
+            "z": 1233.48
+          }
+        ]
+      },
+      "N-W>S-E": {
+        "reachable": true,
+        "networkM": 293.6,
+        "completeM": 324.2,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 1896,
+              "z": 1180
+            },
+            "offsetM": 12.3,
+            "roadClass": "primary",
+            "origin": "main"
+          },
+          "destination": {
+            "point": {
+              "x": 2050.6,
+              "z": 1225
+            },
+            "offsetM": 18.3,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 12.3,
+          "destination": 18.3
+        },
+        "bridgesUsed": [],
+        "bridgeDeckM": 0,
+        "polylineM": 293.6,
+        "points": [
+          {
+            "x": 1896,
+            "z": 1180
+          },
+          {
+            "x": 1860,
+            "z": 1180
+          },
+          {
+            "x": 1860,
+            "z": 1212
+          },
+          {
+            "x": 1855.5,
+            "z": 1216.5
+          },
+          {
+            "x": 1853.5,
+            "z": 1219.5
+          },
+          {
+            "x": 1852.5,
+            "z": 1222.5
+          },
+          {
+            "x": 1852,
+            "z": 1227
+          },
+          {
+            "x": 1852,
+            "z": 1236
+          },
+          {
+            "x": 2050.59,
+            "z": 1224.96
+          }
+        ]
+      },
+      "N-W>S-C": {
+        "reachable": true,
+        "networkM": 216.8,
+        "completeM": 246.1,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 1896,
+              "z": 1180
+            },
+            "offsetM": 12.3,
+            "roadClass": "primary",
+            "origin": "main"
+          },
+          "destination": {
+            "point": {
+              "x": 1974,
+              "z": 1229.2
+            },
+            "offsetM": 17,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 12.3,
+          "destination": 17
+        },
+        "bridgesUsed": [],
+        "bridgeDeckM": 0,
+        "polylineM": 216.8,
+        "points": [
+          {
+            "x": 1896,
+            "z": 1180
+          },
+          {
+            "x": 1860,
+            "z": 1180
+          },
+          {
+            "x": 1860,
+            "z": 1212
+          },
+          {
+            "x": 1855.5,
+            "z": 1216.5
+          },
+          {
+            "x": 1853.5,
+            "z": 1219.5
+          },
+          {
+            "x": 1852.5,
+            "z": 1222.5
+          },
+          {
+            "x": 1852,
+            "z": 1227
+          },
+          {
+            "x": 1852,
+            "z": 1236
+          },
+          {
+            "x": 1973.96,
+            "z": 1229.22
+          }
+        ]
+      },
+      "N-W>S-W": {
+        "reachable": true,
+        "networkM": 140,
+        "completeM": 170.9,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 1896,
+              "z": 1180
+            },
+            "offsetM": 12.3,
+            "roadClass": "primary",
+            "origin": "main"
+          },
+          "destination": {
+            "point": {
+              "x": 1897.3,
+              "z": 1233.5
+            },
+            "offsetM": 18.6,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 12.3,
+          "destination": 18.6
+        },
+        "bridgesUsed": [],
+        "bridgeDeckM": 0,
+        "polylineM": 140,
+        "points": [
+          {
+            "x": 1896,
+            "z": 1180
+          },
+          {
+            "x": 1860,
+            "z": 1180
+          },
+          {
+            "x": 1860,
+            "z": 1212
+          },
+          {
+            "x": 1855.5,
+            "z": 1216.5
+          },
+          {
+            "x": 1853.5,
+            "z": 1219.5
+          },
+          {
+            "x": 1852.5,
+            "z": 1222.5
+          },
+          {
+            "x": 1852,
+            "z": 1227
+          },
+          {
+            "x": 1852,
+            "z": 1236
+          },
+          {
+            "x": 1897.27,
+            "z": 1233.48
+          }
+        ]
+      },
+      "H": {
+        "reachable": true,
+        "networkM": 126.4,
+        "completeM": 148.3,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 2030,
+              "z": 1180
+            },
+            "offsetM": 4,
+            "roadClass": "primary",
+            "origin": "grid"
+          },
+          "destination": {
+            "point": {
+              "x": 2029,
+              "z": 1226.2
+            },
+            "offsetM": 17.9,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 4,
+          "destination": 17.9
+        },
+        "bridgesUsed": [
+          "C2"
+        ],
+        "bridgeDeckM": 14.5,
+        "polylineM": 126.4,
+        "points": [
+          {
+            "x": 2030,
+            "z": 1180
+          },
+          {
+            "x": 2070,
+            "z": 1180
+          },
+          {
+            "x": 2070,
+            "z": 1190.67
+          },
+          {
+            "x": 2068,
+            "z": 1200
+          },
+          {
+            "x": 2058.41,
+            "z": 1200.55
+          },
+          {
+            "x": 2058.7,
+            "z": 1205.61
+          },
+          {
+            "x": 2061.22,
+            "z": 1219.89
+          },
+          {
+            "x": 2061.47,
+            "z": 1224.36
+          },
+          {
+            "x": 2029.01,
+            "z": 1226.16
+          }
+        ]
+      }
+    },
+    "P1-S1": {
+      "N-E>S-E": {
+        "reachable": true,
+        "networkM": 83.2,
+        "completeM": 104.7,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 2051.6,
+              "z": 1180
+            },
+            "offsetM": 3.2,
+            "roadClass": "primary",
+            "origin": "grid"
+          },
+          "destination": {
+            "point": {
+              "x": 2050.6,
+              "z": 1225
+            },
+            "offsetM": 18.3,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 3.2,
+          "destination": 18.3
+        },
+        "bridgesUsed": [
+          "C2"
+        ],
+        "bridgeDeckM": 14.5,
+        "polylineM": 83.2,
+        "points": [
+          {
+            "x": 2051.6,
+            "z": 1180
+          },
+          {
+            "x": 2070,
+            "z": 1180
+          },
+          {
+            "x": 2070,
+            "z": 1190.67
+          },
+          {
+            "x": 2068,
+            "z": 1200
+          },
+          {
+            "x": 2058.41,
+            "z": 1200.55
+          },
+          {
+            "x": 2058.7,
+            "z": 1205.61
+          },
+          {
+            "x": 2061.22,
+            "z": 1219.89
+          },
+          {
+            "x": 2061.47,
+            "z": 1224.36
+          },
+          {
+            "x": 2050.59,
+            "z": 1224.96
+          }
+        ]
+      },
+      "N-E>S-C": {
+        "reachable": true,
+        "networkM": 159.9,
+        "completeM": 180.1,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 2051.6,
+              "z": 1180
+            },
+            "offsetM": 3.2,
+            "roadClass": "primary",
+            "origin": "grid"
+          },
+          "destination": {
+            "point": {
+              "x": 1974,
+              "z": 1229.2
+            },
+            "offsetM": 17,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 3.2,
+          "destination": 17
+        },
+        "bridgesUsed": [
+          "C2"
+        ],
+        "bridgeDeckM": 14.5,
+        "polylineM": 159.9,
+        "points": [
+          {
+            "x": 2051.6,
+            "z": 1180
+          },
+          {
+            "x": 2070,
+            "z": 1180
+          },
+          {
+            "x": 2070,
+            "z": 1190.67
+          },
+          {
+            "x": 2068,
+            "z": 1200
+          },
+          {
+            "x": 2058.41,
+            "z": 1200.55
+          },
+          {
+            "x": 2058.7,
+            "z": 1205.61
+          },
+          {
+            "x": 2061.22,
+            "z": 1219.89
+          },
+          {
+            "x": 2061.47,
+            "z": 1224.36
+          },
+          {
+            "x": 1973.96,
+            "z": 1229.22
+          }
+        ]
+      },
+      "N-E>S-W": {
+        "reachable": true,
+        "networkM": 236.7,
+        "completeM": 258.5,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 2051.6,
+              "z": 1180
+            },
+            "offsetM": 3.2,
+            "roadClass": "primary",
+            "origin": "grid"
+          },
+          "destination": {
+            "point": {
+              "x": 1897.3,
+              "z": 1233.5
+            },
+            "offsetM": 18.6,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 3.2,
+          "destination": 18.6
+        },
+        "bridgesUsed": [
+          "C2"
+        ],
+        "bridgeDeckM": 14.5,
+        "polylineM": 236.7,
+        "points": [
+          {
+            "x": 2051.6,
+            "z": 1180
+          },
+          {
+            "x": 2070,
+            "z": 1180
+          },
+          {
+            "x": 2070,
+            "z": 1190.67
+          },
+          {
+            "x": 2068,
+            "z": 1200
+          },
+          {
+            "x": 2058.41,
+            "z": 1200.55
+          },
+          {
+            "x": 2058.7,
+            "z": 1205.61
+          },
+          {
+            "x": 2061.22,
+            "z": 1219.89
+          },
+          {
+            "x": 2061.47,
+            "z": 1224.36
+          },
+          {
+            "x": 1897.27,
+            "z": 1233.48
+          }
+        ]
+      },
+      "N-C>S-E": {
+        "reachable": true,
+        "networkM": 121.8,
+        "completeM": 155.2,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 1990,
+              "z": 1186.2
+            },
+            "offsetM": 15.1,
+            "roadClass": "secondary",
+            "origin": "grid"
+          },
+          "destination": {
+            "point": {
+              "x": 2050.6,
+              "z": 1225
+            },
+            "offsetM": 18.3,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 15.1,
+          "destination": 18.3
+        },
+        "bridgesUsed": [
+          "C2"
+        ],
+        "bridgeDeckM": 14.5,
+        "polylineM": 121.8,
+        "points": [
+          {
+            "x": 1990,
+            "z": 1186.2
+          },
+          {
+            "x": 1990,
+            "z": 1204.5
+          },
+          {
+            "x": 2058.41,
+            "z": 1200.55
+          },
+          {
+            "x": 2058.7,
+            "z": 1205.61
+          },
+          {
+            "x": 2061.22,
+            "z": 1219.89
+          },
+          {
+            "x": 2061.47,
+            "z": 1224.36
+          },
+          {
+            "x": 2050.59,
+            "z": 1224.96
+          }
+        ]
+      },
+      "N-C>S-C": {
+        "reachable": true,
+        "networkM": 198.5,
+        "completeM": 230.6,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 1990,
+              "z": 1186.2
+            },
+            "offsetM": 15.1,
+            "roadClass": "secondary",
+            "origin": "grid"
+          },
+          "destination": {
+            "point": {
+              "x": 1974,
+              "z": 1229.2
+            },
+            "offsetM": 17,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 15.1,
+          "destination": 17
+        },
+        "bridgesUsed": [
+          "C2"
+        ],
+        "bridgeDeckM": 14.5,
+        "polylineM": 198.5,
+        "points": [
+          {
+            "x": 1990,
+            "z": 1186.2
+          },
+          {
+            "x": 1990,
+            "z": 1204.5
+          },
+          {
+            "x": 2058.41,
+            "z": 1200.55
+          },
+          {
+            "x": 2058.7,
+            "z": 1205.61
+          },
+          {
+            "x": 2061.22,
+            "z": 1219.89
+          },
+          {
+            "x": 2061.47,
+            "z": 1224.36
+          },
+          {
+            "x": 1973.96,
+            "z": 1229.22
+          }
+        ]
+      },
+      "N-C>S-W": {
+        "reachable": true,
+        "networkM": 220.5,
+        "completeM": 254.2,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 1990,
+              "z": 1186.2
+            },
+            "offsetM": 15.1,
+            "roadClass": "secondary",
+            "origin": "grid"
+          },
+          "destination": {
+            "point": {
+              "x": 1897.3,
+              "z": 1233.5
+            },
+            "offsetM": 18.6,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 15.1,
+          "destination": 18.6
+        },
+        "bridgesUsed": [],
+        "bridgeDeckM": 0,
+        "polylineM": 220.5,
+        "points": [
+          {
+            "x": 1990,
+            "z": 1186.2
+          },
+          {
+            "x": 1990,
+            "z": 1204.5
+          },
+          {
+            "x": 1860,
+            "z": 1212
+          },
+          {
+            "x": 1855.5,
+            "z": 1216.5
+          },
+          {
+            "x": 1853.5,
+            "z": 1219.5
+          },
+          {
+            "x": 1852.5,
+            "z": 1222.5
+          },
+          {
+            "x": 1852,
+            "z": 1227
+          },
+          {
+            "x": 1852,
+            "z": 1236
+          },
+          {
+            "x": 1897.27,
+            "z": 1233.48
+          }
+        ]
+      },
+      "N-W>S-E": {
+        "reachable": true,
+        "networkM": 293.6,
+        "completeM": 324.2,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 1896,
+              "z": 1180
+            },
+            "offsetM": 12.3,
+            "roadClass": "primary",
+            "origin": "main"
+          },
+          "destination": {
+            "point": {
+              "x": 2050.6,
+              "z": 1225
+            },
+            "offsetM": 18.3,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 12.3,
+          "destination": 18.3
+        },
+        "bridgesUsed": [],
+        "bridgeDeckM": 0,
+        "polylineM": 293.6,
+        "points": [
+          {
+            "x": 1896,
+            "z": 1180
+          },
+          {
+            "x": 1860,
+            "z": 1180
+          },
+          {
+            "x": 1860,
+            "z": 1212
+          },
+          {
+            "x": 1855.5,
+            "z": 1216.5
+          },
+          {
+            "x": 1853.5,
+            "z": 1219.5
+          },
+          {
+            "x": 1852.5,
+            "z": 1222.5
+          },
+          {
+            "x": 1852,
+            "z": 1227
+          },
+          {
+            "x": 1852,
+            "z": 1236
+          },
+          {
+            "x": 2050.59,
+            "z": 1224.96
+          }
+        ]
+      },
+      "N-W>S-C": {
+        "reachable": true,
+        "networkM": 216.8,
+        "completeM": 246.1,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 1896,
+              "z": 1180
+            },
+            "offsetM": 12.3,
+            "roadClass": "primary",
+            "origin": "main"
+          },
+          "destination": {
+            "point": {
+              "x": 1974,
+              "z": 1229.2
+            },
+            "offsetM": 17,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 12.3,
+          "destination": 17
+        },
+        "bridgesUsed": [],
+        "bridgeDeckM": 0,
+        "polylineM": 216.8,
+        "points": [
+          {
+            "x": 1896,
+            "z": 1180
+          },
+          {
+            "x": 1860,
+            "z": 1180
+          },
+          {
+            "x": 1860,
+            "z": 1212
+          },
+          {
+            "x": 1855.5,
+            "z": 1216.5
+          },
+          {
+            "x": 1853.5,
+            "z": 1219.5
+          },
+          {
+            "x": 1852.5,
+            "z": 1222.5
+          },
+          {
+            "x": 1852,
+            "z": 1227
+          },
+          {
+            "x": 1852,
+            "z": 1236
+          },
+          {
+            "x": 1973.96,
+            "z": 1229.22
+          }
+        ]
+      },
+      "N-W>S-W": {
+        "reachable": true,
+        "networkM": 140,
+        "completeM": 170.9,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 1896,
+              "z": 1180
+            },
+            "offsetM": 12.3,
+            "roadClass": "primary",
+            "origin": "main"
+          },
+          "destination": {
+            "point": {
+              "x": 1897.3,
+              "z": 1233.5
+            },
+            "offsetM": 18.6,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 12.3,
+          "destination": 18.6
+        },
+        "bridgesUsed": [],
+        "bridgeDeckM": 0,
+        "polylineM": 140,
+        "points": [
+          {
+            "x": 1896,
+            "z": 1180
+          },
+          {
+            "x": 1860,
+            "z": 1180
+          },
+          {
+            "x": 1860,
+            "z": 1212
+          },
+          {
+            "x": 1855.5,
+            "z": 1216.5
+          },
+          {
+            "x": 1853.5,
+            "z": 1219.5
+          },
+          {
+            "x": 1852.5,
+            "z": 1222.5
+          },
+          {
+            "x": 1852,
+            "z": 1227
+          },
+          {
+            "x": 1852,
+            "z": 1236
+          },
+          {
+            "x": 1897.27,
+            "z": 1233.48
+          }
+        ]
+      },
+      "H": {
+        "reachable": true,
+        "networkM": 126.4,
+        "completeM": 148.3,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 2030,
+              "z": 1180
+            },
+            "offsetM": 4,
+            "roadClass": "primary",
+            "origin": "grid"
+          },
+          "destination": {
+            "point": {
+              "x": 2029,
+              "z": 1226.2
+            },
+            "offsetM": 17.9,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 4,
+          "destination": 17.9
+        },
+        "bridgesUsed": [
+          "C2"
+        ],
+        "bridgeDeckM": 14.5,
+        "polylineM": 126.4,
+        "points": [
+          {
+            "x": 2030,
+            "z": 1180
+          },
+          {
+            "x": 2070,
+            "z": 1180
+          },
+          {
+            "x": 2070,
+            "z": 1190.67
+          },
+          {
+            "x": 2068,
+            "z": 1200
+          },
+          {
+            "x": 2058.41,
+            "z": 1200.55
+          },
+          {
+            "x": 2058.7,
+            "z": 1205.61
+          },
+          {
+            "x": 2061.22,
+            "z": 1219.89
+          },
+          {
+            "x": 2061.47,
+            "z": 1224.36
+          },
+          {
+            "x": 2029.01,
+            "z": 1226.16
+          }
+        ]
+      }
+    },
+    "P2-S0": {
+      "N-E>S-E": {
+        "reachable": true,
+        "networkM": 167.6,
+        "completeM": 189.1,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 2051.6,
+              "z": 1180
+            },
+            "offsetM": 3.2,
+            "roadClass": "primary",
+            "origin": "grid"
+          },
+          "destination": {
+            "point": {
+              "x": 2050.6,
+              "z": 1225
+            },
+            "offsetM": 18.3,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 3.2,
+          "destination": 18.3
+        },
+        "bridgesUsed": [
+          "C2"
+        ],
+        "bridgeDeckM": 15,
+        "polylineM": 167.6,
+        "points": [
+          {
+            "x": 2051.6,
+            "z": 1180
+          },
+          {
+            "x": 1990,
+            "z": 1180
+          },
+          {
+            "x": 1990,
+            "z": 1204.5
+          },
+          {
+            "x": 2002.65,
+            "z": 1203.77
+          },
+          {
+            "x": 2002.87,
+            "z": 1207.6
+          },
+          {
+            "x": 2005.48,
+            "z": 1222.37
+          },
+          {
+            "x": 2005.76,
+            "z": 1227.46
+          },
+          {
+            "x": 2050.59,
+            "z": 1224.97
+          }
+        ]
+      },
+      "N-E>S-C": {
+        "reachable": true,
+        "networkM": 154.6,
+        "completeM": 174.8,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 2051.6,
+              "z": 1180
+            },
+            "offsetM": 3.2,
+            "roadClass": "primary",
+            "origin": "grid"
+          },
+          "destination": {
+            "point": {
+              "x": 1974,
+              "z": 1229.2
+            },
+            "offsetM": 17,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 3.2,
+          "destination": 17
+        },
+        "bridgesUsed": [
+          "C2"
+        ],
+        "bridgeDeckM": 15,
+        "polylineM": 154.6,
+        "points": [
+          {
+            "x": 2051.6,
+            "z": 1180
+          },
+          {
+            "x": 1990,
+            "z": 1180
+          },
+          {
+            "x": 1990,
+            "z": 1204.5
+          },
+          {
+            "x": 2002.65,
+            "z": 1203.77
+          },
+          {
+            "x": 2002.87,
+            "z": 1207.6
+          },
+          {
+            "x": 2005.48,
+            "z": 1222.37
+          },
+          {
+            "x": 2005.76,
+            "z": 1227.46
+          },
+          {
+            "x": 1973.96,
+            "z": 1229.23
+          }
+        ]
+      },
+      "N-E>S-W": {
+        "reachable": true,
+        "networkM": 231.4,
+        "completeM": 253.2,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 2051.6,
+              "z": 1180
+            },
+            "offsetM": 3.2,
+            "roadClass": "primary",
+            "origin": "grid"
+          },
+          "destination": {
+            "point": {
+              "x": 1897.3,
+              "z": 1233.5
+            },
+            "offsetM": 18.6,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 3.2,
+          "destination": 18.6
+        },
+        "bridgesUsed": [
+          "C2"
+        ],
+        "bridgeDeckM": 15,
+        "polylineM": 231.4,
+        "points": [
+          {
+            "x": 2051.6,
+            "z": 1180
+          },
+          {
+            "x": 1990,
+            "z": 1180
+          },
+          {
+            "x": 1990,
+            "z": 1204.5
+          },
+          {
+            "x": 2002.65,
+            "z": 1203.77
+          },
+          {
+            "x": 2002.87,
+            "z": 1207.6
+          },
+          {
+            "x": 2005.48,
+            "z": 1222.37
+          },
+          {
+            "x": 2005.76,
+            "z": 1227.46
+          },
+          {
+            "x": 1897.27,
+            "z": 1233.49
+          }
+        ]
+      },
+      "N-C>S-E": {
+        "reachable": true,
+        "networkM": 99.8,
+        "completeM": 133.2,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 1990,
+              "z": 1186.2
+            },
+            "offsetM": 15.1,
+            "roadClass": "secondary",
+            "origin": "grid"
+          },
+          "destination": {
+            "point": {
+              "x": 2050.6,
+              "z": 1225
+            },
+            "offsetM": 18.3,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 15.1,
+          "destination": 18.3
+        },
+        "bridgesUsed": [
+          "C2"
+        ],
+        "bridgeDeckM": 15,
+        "polylineM": 99.8,
+        "points": [
+          {
+            "x": 1990,
+            "z": 1186.2
+          },
+          {
+            "x": 1990,
+            "z": 1204.5
+          },
+          {
+            "x": 2002.65,
+            "z": 1203.77
+          },
+          {
+            "x": 2002.87,
+            "z": 1207.6
+          },
+          {
+            "x": 2005.48,
+            "z": 1222.37
+          },
+          {
+            "x": 2005.76,
+            "z": 1227.46
+          },
+          {
+            "x": 2050.59,
+            "z": 1224.97
+          }
+        ]
+      },
+      "N-C>S-C": {
+        "reachable": true,
+        "networkM": 86.8,
+        "completeM": 118.9,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 1990,
+              "z": 1186.2
+            },
+            "offsetM": 15.1,
+            "roadClass": "secondary",
+            "origin": "grid"
+          },
+          "destination": {
+            "point": {
+              "x": 1974,
+              "z": 1229.2
+            },
+            "offsetM": 17,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 15.1,
+          "destination": 17
+        },
+        "bridgesUsed": [
+          "C2"
+        ],
+        "bridgeDeckM": 15,
+        "polylineM": 86.8,
+        "points": [
+          {
+            "x": 1990,
+            "z": 1186.2
+          },
+          {
+            "x": 1990,
+            "z": 1204.5
+          },
+          {
+            "x": 2002.65,
+            "z": 1203.77
+          },
+          {
+            "x": 2002.87,
+            "z": 1207.6
+          },
+          {
+            "x": 2005.48,
+            "z": 1222.37
+          },
+          {
+            "x": 2005.76,
+            "z": 1227.46
+          },
+          {
+            "x": 1973.96,
+            "z": 1229.23
+          }
+        ]
+      },
+      "N-C>S-W": {
+        "reachable": true,
+        "networkM": 163.6,
+        "completeM": 197.3,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 1990,
+              "z": 1186.2
+            },
+            "offsetM": 15.1,
+            "roadClass": "secondary",
+            "origin": "grid"
+          },
+          "destination": {
+            "point": {
+              "x": 1897.3,
+              "z": 1233.5
+            },
+            "offsetM": 18.6,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 15.1,
+          "destination": 18.6
+        },
+        "bridgesUsed": [
+          "C2"
+        ],
+        "bridgeDeckM": 15,
+        "polylineM": 163.6,
+        "points": [
+          {
+            "x": 1990,
+            "z": 1186.2
+          },
+          {
+            "x": 1990,
+            "z": 1204.5
+          },
+          {
+            "x": 2002.65,
+            "z": 1203.77
+          },
+          {
+            "x": 2002.87,
+            "z": 1207.6
+          },
+          {
+            "x": 2005.48,
+            "z": 1222.37
+          },
+          {
+            "x": 2005.76,
+            "z": 1227.46
+          },
+          {
+            "x": 1897.27,
+            "z": 1233.49
+          }
+        ]
+      },
+      "N-W>S-E": {
+        "reachable": true,
+        "networkM": 279.7,
+        "completeM": 310.3,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 1896,
+              "z": 1180
+            },
+            "offsetM": 12.3,
+            "roadClass": "primary",
+            "origin": "main"
+          },
+          "destination": {
+            "point": {
+              "x": 2050.6,
+              "z": 1225
+            },
+            "offsetM": 18.3,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 12.3,
+          "destination": 18.3
+        },
+        "bridgesUsed": [
+          "C2"
+        ],
+        "bridgeDeckM": 15,
+        "polylineM": 279.7,
+        "points": [
+          {
+            "x": 1896,
+            "z": 1180
+          },
+          {
+            "x": 1860,
+            "z": 1180
+          },
+          {
+            "x": 1860,
+            "z": 1212
+          },
+          {
+            "x": 1990,
+            "z": 1204.5
+          },
+          {
+            "x": 2002.65,
+            "z": 1203.77
+          },
+          {
+            "x": 2002.87,
+            "z": 1207.6
+          },
+          {
+            "x": 2005.48,
+            "z": 1222.37
+          },
+          {
+            "x": 2005.76,
+            "z": 1227.46
+          },
+          {
+            "x": 2050.59,
+            "z": 1224.97
+          }
+        ]
+      },
+      "N-W>S-C": {
+        "reachable": true,
+        "networkM": 216.8,
+        "completeM": 246.1,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 1896,
+              "z": 1180
+            },
+            "offsetM": 12.3,
+            "roadClass": "primary",
+            "origin": "main"
+          },
+          "destination": {
+            "point": {
+              "x": 1974,
+              "z": 1229.2
+            },
+            "offsetM": 17,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 12.3,
+          "destination": 17
+        },
+        "bridgesUsed": [],
+        "bridgeDeckM": 0,
+        "polylineM": 216.8,
+        "points": [
+          {
+            "x": 1896,
+            "z": 1180
+          },
+          {
+            "x": 1860,
+            "z": 1180
+          },
+          {
+            "x": 1860,
+            "z": 1212
+          },
+          {
+            "x": 1855.5,
+            "z": 1216.5
+          },
+          {
+            "x": 1853.5,
+            "z": 1219.5
+          },
+          {
+            "x": 1852.5,
+            "z": 1222.5
+          },
+          {
+            "x": 1852,
+            "z": 1227
+          },
+          {
+            "x": 1852,
+            "z": 1236
+          },
+          {
+            "x": 1973.96,
+            "z": 1229.23
+          }
+        ]
+      },
+      "N-W>S-W": {
+        "reachable": true,
+        "networkM": 140,
+        "completeM": 170.9,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 1896,
+              "z": 1180
+            },
+            "offsetM": 12.3,
+            "roadClass": "primary",
+            "origin": "main"
+          },
+          "destination": {
+            "point": {
+              "x": 1897.3,
+              "z": 1233.5
+            },
+            "offsetM": 18.6,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 12.3,
+          "destination": 18.6
+        },
+        "bridgesUsed": [],
+        "bridgeDeckM": 0,
+        "polylineM": 140,
+        "points": [
+          {
+            "x": 1896,
+            "z": 1180
+          },
+          {
+            "x": 1860,
+            "z": 1180
+          },
+          {
+            "x": 1860,
+            "z": 1212
+          },
+          {
+            "x": 1855.5,
+            "z": 1216.5
+          },
+          {
+            "x": 1853.5,
+            "z": 1219.5
+          },
+          {
+            "x": 1852.5,
+            "z": 1222.5
+          },
+          {
+            "x": 1852,
+            "z": 1227
+          },
+          {
+            "x": 1852,
+            "z": 1236
+          },
+          {
+            "x": 1897.27,
+            "z": 1233.49
+          }
+        ]
+      },
+      "H": {
+        "reachable": true,
+        "networkM": 124.4,
+        "completeM": 146.3,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 2030,
+              "z": 1180
+            },
+            "offsetM": 4,
+            "roadClass": "primary",
+            "origin": "grid"
+          },
+          "destination": {
+            "point": {
+              "x": 2029,
+              "z": 1226.2
+            },
+            "offsetM": 17.9,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 4,
+          "destination": 17.9
+        },
+        "bridgesUsed": [
+          "C2"
+        ],
+        "bridgeDeckM": 15,
+        "polylineM": 124.4,
+        "points": [
+          {
+            "x": 2030,
+            "z": 1180
+          },
+          {
+            "x": 1990,
+            "z": 1180
+          },
+          {
+            "x": 1990,
+            "z": 1204.5
+          },
+          {
+            "x": 2002.65,
+            "z": 1203.77
+          },
+          {
+            "x": 2002.87,
+            "z": 1207.6
+          },
+          {
+            "x": 2005.48,
+            "z": 1222.37
+          },
+          {
+            "x": 2005.76,
+            "z": 1227.46
+          },
+          {
+            "x": 2029.01,
+            "z": 1226.17
+          }
+        ]
+      }
+    },
+    "P2-S1": {
+      "N-E>S-E": {
+        "reachable": true,
+        "networkM": 167.6,
+        "completeM": 189.1,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 2051.6,
+              "z": 1180
+            },
+            "offsetM": 3.2,
+            "roadClass": "primary",
+            "origin": "grid"
+          },
+          "destination": {
+            "point": {
+              "x": 2050.6,
+              "z": 1225
+            },
+            "offsetM": 18.3,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 3.2,
+          "destination": 18.3
+        },
+        "bridgesUsed": [
+          "C2"
+        ],
+        "bridgeDeckM": 15,
+        "polylineM": 167.6,
+        "points": [
+          {
+            "x": 2051.6,
+            "z": 1180
+          },
+          {
+            "x": 1990,
+            "z": 1180
+          },
+          {
+            "x": 1990,
+            "z": 1204.5
+          },
+          {
+            "x": 2002.65,
+            "z": 1203.77
+          },
+          {
+            "x": 2002.87,
+            "z": 1207.6
+          },
+          {
+            "x": 2005.48,
+            "z": 1222.37
+          },
+          {
+            "x": 2005.76,
+            "z": 1227.46
+          },
+          {
+            "x": 2050.59,
+            "z": 1224.97
+          }
+        ]
+      },
+      "N-E>S-C": {
+        "reachable": true,
+        "networkM": 154.6,
+        "completeM": 174.8,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 2051.6,
+              "z": 1180
+            },
+            "offsetM": 3.2,
+            "roadClass": "primary",
+            "origin": "grid"
+          },
+          "destination": {
+            "point": {
+              "x": 1974,
+              "z": 1229.2
+            },
+            "offsetM": 17,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 3.2,
+          "destination": 17
+        },
+        "bridgesUsed": [
+          "C2"
+        ],
+        "bridgeDeckM": 15,
+        "polylineM": 154.6,
+        "points": [
+          {
+            "x": 2051.6,
+            "z": 1180
+          },
+          {
+            "x": 1990,
+            "z": 1180
+          },
+          {
+            "x": 1990,
+            "z": 1204.5
+          },
+          {
+            "x": 2002.65,
+            "z": 1203.77
+          },
+          {
+            "x": 2002.87,
+            "z": 1207.6
+          },
+          {
+            "x": 2005.48,
+            "z": 1222.37
+          },
+          {
+            "x": 2005.76,
+            "z": 1227.46
+          },
+          {
+            "x": 1973.96,
+            "z": 1229.23
+          }
+        ]
+      },
+      "N-E>S-W": {
+        "reachable": true,
+        "networkM": 231.4,
+        "completeM": 253.2,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 2051.6,
+              "z": 1180
+            },
+            "offsetM": 3.2,
+            "roadClass": "primary",
+            "origin": "grid"
+          },
+          "destination": {
+            "point": {
+              "x": 1897.3,
+              "z": 1233.5
+            },
+            "offsetM": 18.6,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 3.2,
+          "destination": 18.6
+        },
+        "bridgesUsed": [
+          "C2"
+        ],
+        "bridgeDeckM": 15,
+        "polylineM": 231.4,
+        "points": [
+          {
+            "x": 2051.6,
+            "z": 1180
+          },
+          {
+            "x": 1990,
+            "z": 1180
+          },
+          {
+            "x": 1990,
+            "z": 1204.5
+          },
+          {
+            "x": 2002.65,
+            "z": 1203.77
+          },
+          {
+            "x": 2002.87,
+            "z": 1207.6
+          },
+          {
+            "x": 2005.48,
+            "z": 1222.37
+          },
+          {
+            "x": 2005.76,
+            "z": 1227.46
+          },
+          {
+            "x": 1897.27,
+            "z": 1233.49
+          }
+        ]
+      },
+      "N-C>S-E": {
+        "reachable": true,
+        "networkM": 99.8,
+        "completeM": 133.2,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 1990,
+              "z": 1186.2
+            },
+            "offsetM": 15.1,
+            "roadClass": "secondary",
+            "origin": "grid"
+          },
+          "destination": {
+            "point": {
+              "x": 2050.6,
+              "z": 1225
+            },
+            "offsetM": 18.3,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 15.1,
+          "destination": 18.3
+        },
+        "bridgesUsed": [
+          "C2"
+        ],
+        "bridgeDeckM": 15,
+        "polylineM": 99.8,
+        "points": [
+          {
+            "x": 1990,
+            "z": 1186.2
+          },
+          {
+            "x": 1990,
+            "z": 1204.5
+          },
+          {
+            "x": 2002.65,
+            "z": 1203.77
+          },
+          {
+            "x": 2002.87,
+            "z": 1207.6
+          },
+          {
+            "x": 2005.48,
+            "z": 1222.37
+          },
+          {
+            "x": 2005.76,
+            "z": 1227.46
+          },
+          {
+            "x": 2050.59,
+            "z": 1224.97
+          }
+        ]
+      },
+      "N-C>S-C": {
+        "reachable": true,
+        "networkM": 86.8,
+        "completeM": 118.9,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 1990,
+              "z": 1186.2
+            },
+            "offsetM": 15.1,
+            "roadClass": "secondary",
+            "origin": "grid"
+          },
+          "destination": {
+            "point": {
+              "x": 1974,
+              "z": 1229.2
+            },
+            "offsetM": 17,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 15.1,
+          "destination": 17
+        },
+        "bridgesUsed": [
+          "C2"
+        ],
+        "bridgeDeckM": 15,
+        "polylineM": 86.8,
+        "points": [
+          {
+            "x": 1990,
+            "z": 1186.2
+          },
+          {
+            "x": 1990,
+            "z": 1204.5
+          },
+          {
+            "x": 2002.65,
+            "z": 1203.77
+          },
+          {
+            "x": 2002.87,
+            "z": 1207.6
+          },
+          {
+            "x": 2005.48,
+            "z": 1222.37
+          },
+          {
+            "x": 2005.76,
+            "z": 1227.46
+          },
+          {
+            "x": 1973.96,
+            "z": 1229.23
+          }
+        ]
+      },
+      "N-C>S-W": {
+        "reachable": true,
+        "networkM": 163.6,
+        "completeM": 197.3,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 1990,
+              "z": 1186.2
+            },
+            "offsetM": 15.1,
+            "roadClass": "secondary",
+            "origin": "grid"
+          },
+          "destination": {
+            "point": {
+              "x": 1897.3,
+              "z": 1233.5
+            },
+            "offsetM": 18.6,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 15.1,
+          "destination": 18.6
+        },
+        "bridgesUsed": [
+          "C2"
+        ],
+        "bridgeDeckM": 15,
+        "polylineM": 163.6,
+        "points": [
+          {
+            "x": 1990,
+            "z": 1186.2
+          },
+          {
+            "x": 1990,
+            "z": 1204.5
+          },
+          {
+            "x": 2002.65,
+            "z": 1203.77
+          },
+          {
+            "x": 2002.87,
+            "z": 1207.6
+          },
+          {
+            "x": 2005.48,
+            "z": 1222.37
+          },
+          {
+            "x": 2005.76,
+            "z": 1227.46
+          },
+          {
+            "x": 1897.27,
+            "z": 1233.49
+          }
+        ]
+      },
+      "N-W>S-E": {
+        "reachable": true,
+        "networkM": 279.7,
+        "completeM": 310.3,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 1896,
+              "z": 1180
+            },
+            "offsetM": 12.3,
+            "roadClass": "primary",
+            "origin": "main"
+          },
+          "destination": {
+            "point": {
+              "x": 2050.6,
+              "z": 1225
+            },
+            "offsetM": 18.3,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 12.3,
+          "destination": 18.3
+        },
+        "bridgesUsed": [
+          "C2"
+        ],
+        "bridgeDeckM": 15,
+        "polylineM": 279.7,
+        "points": [
+          {
+            "x": 1896,
+            "z": 1180
+          },
+          {
+            "x": 1860,
+            "z": 1180
+          },
+          {
+            "x": 1860,
+            "z": 1212
+          },
+          {
+            "x": 1990,
+            "z": 1204.5
+          },
+          {
+            "x": 2002.65,
+            "z": 1203.77
+          },
+          {
+            "x": 2002.87,
+            "z": 1207.6
+          },
+          {
+            "x": 2005.48,
+            "z": 1222.37
+          },
+          {
+            "x": 2005.76,
+            "z": 1227.46
+          },
+          {
+            "x": 2050.59,
+            "z": 1224.97
+          }
+        ]
+      },
+      "N-W>S-C": {
+        "reachable": true,
+        "networkM": 216.8,
+        "completeM": 246.1,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 1896,
+              "z": 1180
+            },
+            "offsetM": 12.3,
+            "roadClass": "primary",
+            "origin": "main"
+          },
+          "destination": {
+            "point": {
+              "x": 1974,
+              "z": 1229.2
+            },
+            "offsetM": 17,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 12.3,
+          "destination": 17
+        },
+        "bridgesUsed": [],
+        "bridgeDeckM": 0,
+        "polylineM": 216.8,
+        "points": [
+          {
+            "x": 1896,
+            "z": 1180
+          },
+          {
+            "x": 1860,
+            "z": 1180
+          },
+          {
+            "x": 1860,
+            "z": 1212
+          },
+          {
+            "x": 1855.5,
+            "z": 1216.5
+          },
+          {
+            "x": 1853.5,
+            "z": 1219.5
+          },
+          {
+            "x": 1852.5,
+            "z": 1222.5
+          },
+          {
+            "x": 1852,
+            "z": 1227
+          },
+          {
+            "x": 1852,
+            "z": 1236
+          },
+          {
+            "x": 1973.96,
+            "z": 1229.23
+          }
+        ]
+      },
+      "N-W>S-W": {
+        "reachable": true,
+        "networkM": 140,
+        "completeM": 170.9,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 1896,
+              "z": 1180
+            },
+            "offsetM": 12.3,
+            "roadClass": "primary",
+            "origin": "main"
+          },
+          "destination": {
+            "point": {
+              "x": 1897.3,
+              "z": 1233.5
+            },
+            "offsetM": 18.6,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 12.3,
+          "destination": 18.6
+        },
+        "bridgesUsed": [],
+        "bridgeDeckM": 0,
+        "polylineM": 140,
+        "points": [
+          {
+            "x": 1896,
+            "z": 1180
+          },
+          {
+            "x": 1860,
+            "z": 1180
+          },
+          {
+            "x": 1860,
+            "z": 1212
+          },
+          {
+            "x": 1855.5,
+            "z": 1216.5
+          },
+          {
+            "x": 1853.5,
+            "z": 1219.5
+          },
+          {
+            "x": 1852.5,
+            "z": 1222.5
+          },
+          {
+            "x": 1852,
+            "z": 1227
+          },
+          {
+            "x": 1852,
+            "z": 1236
+          },
+          {
+            "x": 1897.27,
+            "z": 1233.49
+          }
+        ]
+      },
+      "H": {
+        "reachable": true,
+        "networkM": 124.4,
+        "completeM": 146.3,
+        "snapped": {
+          "origin": {
+            "point": {
+              "x": 2030,
+              "z": 1180
+            },
+            "offsetM": 4,
+            "roadClass": "primary",
+            "origin": "grid"
+          },
+          "destination": {
+            "point": {
+              "x": 2029,
+              "z": 1226.2
+            },
+            "offsetM": 17.9,
+            "roadClass": "primary",
+            "origin": "venice"
+          }
+        },
+        "accessOffsetM": {
+          "origin": 4,
+          "destination": 17.9
+        },
+        "bridgesUsed": [
+          "C2"
+        ],
+        "bridgeDeckM": 15,
+        "polylineM": 124.4,
+        "points": [
+          {
+            "x": 2030,
+            "z": 1180
+          },
+          {
+            "x": 1990,
+            "z": 1180
+          },
+          {
+            "x": 1990,
+            "z": 1204.5
+          },
+          {
+            "x": 2002.65,
+            "z": 1203.77
+          },
+          {
+            "x": 2002.87,
+            "z": 1207.6
+          },
+          {
+            "x": 2005.48,
+            "z": 1222.37
+          },
+          {
+            "x": 2005.76,
+            "z": 1227.46
+          },
+          {
+            "x": 2029.01,
+            "z": 1226.17
+          }
+        ]
+      }
+    }
+  },
+  "notMeasured": [
+    "walking time, comfort or pedestrian network (routes are on land roads)",
+    "who lives or works at the anchors (no population or use)",
+    "actual use of either bridge",
+    "effects of a bridge landing on the waterfront",
+    "boat clearance",
+    "cost",
+    "other anchor rules, seeds or cells"
+  ],
+  "protectedFiles": {
+    "snapshot": "Gameeeeeeee-2026-11-16-pre-FINAL-02",
+    "n": 95,
+    "changed": []
+  }
+}

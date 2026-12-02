@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A City of Cities — Exhibition</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../typography.css" />
+    <link rel="stylesheet" href="./exhibition.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="../index.html">A City of Cities</a>
+      <nav aria-label="Exhibition">
+        <a href="#explore">01 Explore the Research</a>
+        <a href="#design">02 Design Your City</a>
+        <a href="#compare">03 Compare the Outcomes</a>
+        <a href="#limits">Limits</a>
+      </nav>
+      <a class="cta small" id="topStart" href="../experiments/hybrid-dual-mobility/index.html?from=exhibition">Start designing</a>
+    </header>
+
+    <main>
+      <section class="hero" id="top">
+        <p class="eyebrow">Manhattan × Venice · a procedural hybrid city · seed 6202</p>
+        <h1>What does human control of two procedural cities teach us about urban form?</h1>
+        <p class="lede">Two inherited urban rule systems, a Manhattan-type grid and a Venice-type canal city, generate one site together. A designer reshapes infrastructure, urban character and program; the generator rebuilds the city each time. This exhibition shows what changed in space, measured on the generated geometry, and what did not.</p>
+        <figure class="hero-figure"><img data-fig="baseline3d" alt="" /><figcaption data-cap="baseline3d"></figcaption></figure>
+      </section>
+
+      <!-- 01 ============================================================= -->
+      <section class="chapter" id="explore">
+        <p class="chapter-no">01</p>
+        <h2>Explore the Research</h2>
+        <div class="two">
+          <div>
+            <h3>Hypothesis</h3>
+            <blockquote>“Human-controlled interventions allow Manhattan and Venice procedural rule systems to generate distinct but spatially integrated urban morphologies within the same site.”</blockquote>
+            <p>Tested, not assumed. The evidence is kept on three levels: two systems that merely <em>coexist</em>, systems that <em>interact</em> spatially, and forms that are <em>locally hybridized</em> — produced by neither system alone.</p>
+          </div>
+          <div>
+            <h3>Method</h3>
+            <ul class="plain">
+              <li>One site (cell (2, 1), 512 m study area of a 1024 m cell) and one seed (6202).</li>
+              <li>Controlled experiments: every input fixed except one.</li>
+              <li>Only committed, generated cities are measured; every result regenerates identically from its saved inputs.</li>
+              <li>Each change is classified <strong>direct</strong> (where the input changed), <strong>secondary</strong> (elsewhere in an affected block) or <strong>unexpected</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>The two inherited systems</h3>
+        <p class="note">Values from the generator's rule files (<code>buildingRules.js</code>, <code>parcelRules.js</code>): prototype assumptions, not empirically calibrated measurements.</p>
+        <table class="rules">
+          <thead><tr><th></th><th>Manhattan</th><th>Venice</th></tr></thead>
+          <tbody>
+            <tr><th>Network</th><td>grid aligned to the designer main road, in a 160 m district</td><td>canal streets: canals on the water, quays, lanes, bridges</td></tr>
+            <tr><th>Lots</th><td>15 m frontage, regular, 32 m deep, ≥ 90 m²</td><td>9 m frontage, irregular (jitter 0.25), 20 m deep, ≥ 50 m²</td></tr>
+            <tr><th>Buildings</th><td>occupancy 0.92, 26 m deep, 3–32 floors × 3.6 m</td><td>occupancy 0.85, 14 m deep, 2–6 floors × 3.3 m</td></tr>
+            <tr><th>Not modelled</th><td colspan="2">courtyards, canal-specific setbacks, interiors and uses, materials; footprint orientation follows the roads</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Human control</h3>
+        <ol class="controls">
+          <li><strong>Shape the city</strong> — main road, bridges and their approaches, a designer canal (K1) with solver-proposed crossings.</li>
+          <li><strong>Define urban character</strong> — a density field (how much) and an Urban DNA field (how: Manhattan ↔ Venice rules blended per lot and building).</li>
+          <li><strong>Program the space</strong> — parcel programs (Residential, Mixed Use, Waterfront Commons).</li>
+          <li><strong>Evaluate</strong> — saved scenarios compared on the same camera, in 2D plan and 3D massing.</li>
+        </ol>
+
+        <h3>Findings</h3>
+        <div class="findings">
+          <article><p class="level">Coexistence</p><p class="big" data-v="coexist"></p><p>Manhattan- and Venice-dominant DNA, same site, same streets: two measurably different cities.</p></article>
+          <article><p class="level">Spatial interaction</p><p class="big" data-v="interact"></p><p>One designer-chosen crossing over the Venice-type canal changes distances in the Manhattan-type grid between two places 60 m apart.</p></article>
+          <article><p class="level">Local hybridization</p><p class="big" data-v="hybrid"></p><p>In the mixed DNA area, buildings that exist in neither pure city — mainly at the transitions between the two rule fields.</p></article>
+        </div>
+
+        <h3>Is the mixed city more than a patchwork?</h3>
+        <div class="two wide-left">
+          <div>
+            <div class="stack" id="stack83" role="img" aria-label="83 buildings of the mixed DNA area classified against the two pure cities"></div>
+            <ul class="legend" id="legend83"></ul>
+            <p class="note" id="note83"></p>
+          </div>
+          <div>
+            <p>Every building of the mixed area (Experiment B, scenario B-C) was compared with the same place in the Manhattan-dominant (B-A) and the Venice-dominant (B-B) city, by footprint (0.1 m) and height.</p>
+            <p><strong>What this shows:</strong> about six in ten buildings are not copies of either city. Two rule systems combine in the same blocks — through blended parameters (depth, floors, storey height, lot grain) and through neighbours re-cutting lots and rescaling heights.</p>
+            <p><strong>What it does not show:</strong> a new urban typology. Street orientation, block structure and the waterfront are inherited from the fixed network and water; the mixed area's averages lie between the two cities. Hybridization here is <em>local and parametric</em>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 ============================================================= -->
+      <section class="chapter" id="design">
+        <p class="chapter-no">02</p>
+        <h2>Design Your City</h2>
+        <div class="two wide-right">
+          <div>
+            <p>The research instrument is a working design sandbox. It runs the same generator as every figure in this exhibition. Nothing is prerecorded.</p>
+            <ol class="steps">
+              <li>Look at the procedural city (badge: <em>Generated city</em>).</li>
+              <li>Pick a tool in <em>1 Shape · 2 Character · 3 Program</em> and edit on the map — the map shows a <em>draft preview</em>.</li>
+              <li>Press <em>Apply</em>: the city is generated again; the panel lists the measured consequences.</li>
+              <li>Switch <em>2D Plan / 3D Massing</em>.</li>
+              <li><em>Save scenario</em>, then <em>Compare</em> two cities on the same camera.</li>
+              <li><em>Save state</em> to keep your design; <em>Exhibition</em> brings you back here.</li>
+            </ol>
+            <div class="ctas">
+              <a class="cta" href="../experiments/hybrid-dual-mobility/index.html?from=exhibition">Start designing</a>
+              <a class="cta ghost" href="../experiments/hybrid-dual-mobility/index.html?from=exhibition&amp;load=final">Open the final design F</a>
+              <a class="cta ghost" href="../experiments/hybrid-dual-mobility/index.html?from=exhibition&amp;present=1">Walk through the design story</a>
+            </div>
+            <p class="note">Desktop browser recommended (1440 × 900 or larger). The first city takes about 3 s to generate.</p>
+          </div>
+          <figure><img data-fig="workspace" alt="" /><figcaption data-cap="workspace"></figcaption></figure>
+        </div>
+      </section>
+
+      <!-- 03 ============================================================= -->
+      <section class="chapter" id="compare">
+        <p class="chapter-no">03</p>
+        <h2>Compare the Outcomes</h2>
+        <p class="lede small">Validated controlled experiments. Every image is an actual application screenshot of a generated city; within one experiment all images share the camera and the world coordinates. Numbers come from the verified evidence file (<code>evidence/hybrid-12.json</code>).</p>
+        <div id="experiments"></div>
+      </section>
+
+      <section class="chapter limits" id="limits">
+        <h2>Limits of this research</h2>
+        <ul class="plain">
+          <li>One principal site and one seed (6202); one brush pattern per experiment. Generality is not shown.</li>
+          <li>The mixed morphology operates mainly through parcel and building rules.</li>
+          <li>Street and water network rules are not themselves hybridized: the networks interact, but each network keeps its own rule.</li>
+          <li>Mixed-use frontage is a geometric potential (footprint edge on the street line), not verified commerce.</li>
+          <li>The Waterfront Commons consist of two disconnected spatial groups (north and south of K1).</li>
+          <li>Programmed open-space adjacency to a road is not a pedestrian accessibility simulation.</li>
+          <li>Generator parameters are prototype assumptions, not empirically calibrated urban measurements.</li>
+          <li>Changes are classified by location (direct / same-block secondary); co-location is not proof of causation.</li>
+          <li id="sigNote"></li>
+        </ul>
+      </section>
+    </main>
+    <footer class="foot"><a href="../index.html">A City of Cities</a> · procedural Manhattan × Venice hybrid · desktop exhibition · all figures generated by the application</footer>
+    <script type="module" src="./exhibition.js"></script>
+  </body>
+</html>

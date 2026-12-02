@@ -1,0 +1,71 @@
+@import '../play-01e/play.css';
+main { background: var(--fog, #d0d4d8); }
+/* CITY-02B: grid-world origin panel over the map. */
+#composer { position: absolute; left: 14px; top: 14px; width: 300px; max-height: calc(100% - 120px); overflow: auto; background: #fbfaf7f2; border: 1px solid var(--line); border-radius: 8px; padding: 14px; display: grid; gap: 10px; box-shadow: 0 8px 28px #22252b1c; z-index: 1; }
+#composer section { display: grid; gap: 10px; }
+#composer h2 { margin: 0; font-size: 16px; }
+#composer p { margin: 0; font-size: 12px; line-height: 1.5; }
+#composer fieldset { border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px 8px; display: flex; gap: 16px; }
+#composer legend { font-size: 12px; font-weight: 600; padding: 0 4px; }
+#composer fieldset label { display: flex; align-items: center; gap: 6px; font-size: 13px; min-height: 36px; }
+#composer fieldset input { width: auto; min-height: 0; }
+#composer .seed-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+#composer .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+#originList, #growthLog { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+#originList li { display: grid; grid-template-columns: 12px 1fr auto; gap: 8px; align-items: center; font-size: 12px; }
+#originList small { color: #5e6268; }
+#originList button { min-height: 32px; padding: 4px 8px; font-size: 12px; }
+.dot { width: 12px; height: 12px; border-radius: 50%; }
+#placementMsg.bad { color: #9a403f; }
+#generate { background: #22252b; color: #fff; border-color: #22252b; }
+#growthLog li { font-size: 12px; line-height: 1.45; border-left: 3px solid #999; padding-left: 8px; }
+#composer .row { display: flex; gap: 8px; }
+#hint { left: 328px; }
+@media (max-width: 760px) {
+  #composer { left: 8px; right: 8px; top: auto; bottom: 8px; width: auto; max-height: 46%; }
+  #hint { left: 14px; }
+  #commitCount { display: none; }
+}
+#composer h3 { margin: 4px 0 0; font-size: 13px; }
+#composer .row button[aria-pressed="true"] { background: #22252b; color: #fff; border-color: #22252b; }
+#composer .row button { flex: 1; }
+
+/* CITY-02E studio: city cards, minimap, debug */
+#composer { width: 316px; }
+#composer h2 { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #5e6268; margin-top: 4px; }
+.card-library { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.city-card { display: grid; gap: 6px; padding: 8px; text-align: left; min-height: 0; touch-action: none; cursor: grab; }
+.city-card canvas { width: 100%; aspect-ratio: 1; border-radius: 4px; display: block; }
+.city-card[aria-pressed="true"] { border-color: #22252b; box-shadow: 0 0 0 2px #22252b inset; background: #fbfaf7; color: inherit; }
+.card-meta { display: grid; gap: 1px; font-size: 11px; line-height: 1.3; }
+.card-meta b { font-size: 12px; letter-spacing: .06em; } .card-meta code { font-size: 10px; color: #5e6268; } .card-meta em { font-size: 10px; color: #1c6b3f; font-style: normal; }
+#minimapBox { position: absolute; right: 14px; top: 14px; width: 196px; background: #fbfaf7ee; border: 1px solid var(--line); border-radius: 6px; padding: 2px; z-index: 1; }
+#minimap { display: block; width: 192px; height: 192px; cursor: pointer; touch-action: none; }
+#miniStats { display: block; font-size: 10px; line-height: 1.35; padding: 3px 4px; color: #3a3f46; }
+#diagnostics { font-size: 10px; max-height: 220px; overflow: auto; white-space: pre-wrap; background: #f1efe9; padding: 6px; }
+@media (max-width: 760px) { #minimapBox { width: 132px; } #minimap { width: 128px; height: 128px; } }
+/* The PLAY-01A sheet (imported via PLAY-01E) styles every <form> as its header settings dropdown (absolute, fixed on narrow
+   screens). The seed form lives inside the sidebar here, so it is returned to normal flow. */
+#composer form.seed-row { position: static; inset: auto; width: auto; max-height: none; overflow: visible; padding: 0; background: none; border: 0; box-shadow: none; border-radius: 0; }
+
+/* CITY-02F: camera modes and the 3D layer */
+#view3d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline: none; touch-action: none; cursor: grab; }
+#view3d:active { cursor: grabbing; }
+#viewModes { display: inline-flex; gap: 0; margin-right: 10px; }
+#viewModes button { border-radius: 0; margin: 0; }
+#viewModes button:first-child { border-radius: 6px 0 0 6px; } #viewModes button:last-child { border-radius: 0 6px 6px 0; }
+#viewModes button[aria-pressed="true"] { background: #22252b; color: #fbfaf7; border-color: #22252b; }
+#compass3d { position: absolute; right: 220px; top: 14px; width: 64px; height: 64px; z-index: 1; pointer-events: none; }
+#exploreHelp { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); background: #22252bdd; color: #fbfaf7; padding: 7px 12px; border-radius: 5px; font-size: 12px; z-index: 1; pointer-events: none; }
+#world.in3d #hint, #world.in3d #commitCount { display: none; }
+.phase-tag { font-size: 11px; color: #744220; max-width: 110px; text-align: right; }
+@media (max-width: 760px) { #compass3d { right: 150px; } #viewModes { margin-right: 4px; } }
+
+/* CITY-03A: used DNA cards (derived from the world's DNA slots) */
+.city-card { position: relative; }
+.city-card.used { cursor: not-allowed; border-color: #c9c5bb; background: #f1efe9; }
+.city-card.used canvas { filter: grayscale(1) contrast(.85); opacity: .55; }
+.city-card.used .card-meta { opacity: .6; }
+.used-tag { position: absolute; top: 12px; left: 12px; background: #22252bdd; color: #fbfaf7; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; padding: 2px 6px; border-radius: 3px; }
+.debug-toggle { display: flex; gap: 6px; align-items: center; font-size: 12px; margin: 6px 0; }
+.debug-toggle input { width: auto; height: auto; min-height: 0; margin: 0; padding: 0; flex: none; }

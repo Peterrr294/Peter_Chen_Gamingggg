@@ -141,6 +141,7 @@ export class TerritoryModel {
     const relationships = [];
     for (let i = 0; i < CITY_IDS.length; i += 1) for (let j = i + 1; j < CITY_IDS.length; j += 1) {
       const A = CITY_IDS[i]; const B = CITY_IDS[j];
+      if (!this.territories.has(A) || !this.territories.has(B)) continue; // WORLD-01: a world may hold fewer than six cities
       const ca = this.territories.get(A).occupiedChunkIds.map(id => w.chunks.get(id)); const cb = this.territories.get(B).occupiedChunkIds.map(id => w.chunks.get(id));
       const shared = [...adjacencies.values()].filter(r => (r.cityA === A && r.cityB === B) || (r.cityA === B && r.cityB === A));
       let best = null;

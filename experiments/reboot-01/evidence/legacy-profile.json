@@ -1,0 +1,156 @@
+{
+ "task": "REBOOT-01 before measurement: legacy FUSION-01 growth path",
+ "measuredAt": "2026-11-24",
+ "method": "node --cpu-prof; FusionWorld (CITY-03B nine-event world, seed 6202) replayed, then one grow of (-3, 1); bundled Node 24.19.0",
+ "events": [
+  {
+   "kind": "plant",
+   "gx": -5,
+   "gy": 2,
+   "ms": 1
+  },
+  {
+   "kind": "plant",
+   "gx": -1,
+   "gy": 0,
+   "ms": 0
+  },
+  {
+   "kind": "found",
+   "gx": null,
+   "gy": null,
+   "ms": 6592
+  },
+  {
+   "kind": "found",
+   "gx": null,
+   "gy": null,
+   "ms": 2639
+  },
+  {
+   "kind": "grow",
+   "gx": -4,
+   "gy": 2,
+   "ms": 17319
+  },
+  {
+   "kind": "grow",
+   "gx": -2,
+   "gy": 0,
+   "ms": 12332
+  },
+  {
+   "kind": "grow",
+   "gx": -3,
+   "gy": 2,
+   "ms": 15696
+  },
+  {
+   "kind": "grow",
+   "gx": -2,
+   "gy": 1,
+   "ms": 13476
+  },
+  {
+   "kind": "grow",
+   "gx": -2,
+   "gy": 2,
+   "ms": 18166
+  }
+ ],
+ "replayMs": 86223,
+ "oneGrowMs": 16324,
+ "profiledSeconds": 102.7,
+ "topSelfTime": [
+  {
+   "fn": "lotNearest seed-terrain/ParcelGenerator.js:185",
+   "s": 18.15
+  },
+  {
+   "fn": "footprintAt seed-terrain/BuildingGenerator.js:24",
+   "s": 9.44
+  },
+  {
+   "fn": "segmentDistance seed-terrain/BuildingGenerator.js:13",
+   "s": 9.23
+  },
+  {
+   "fn": "generateParcels seed-terrain/ParcelGenerator.js:54",
+   "s": 8.17
+  },
+  {
+   "fn": "noise math/SimplexNoise.js:69",
+   "s": 7.89
+  },
+  {
+   "fn": "lotsNear seed-terrain/ParcelGenerator.js:217",
+   "s": 6.35
+  },
+  {
+   "fn": "(garbage collector) :-1",
+   "s": 3.25
+  },
+  {
+   "fn": "contours seed-terrain/BlockGenerator.js:116",
+   "s": 3.05
+  },
+  {
+   "fn": "cellValue seed-terrain/ParcelGenerator.js:224",
+   "s": 2.62
+  },
+  {
+   "fn": "core p00b-road-front/environment.js:44",
+   "s": 1.62
+  },
+  {
+   "fn": "label seed-terrain/BlockGenerator.js:83",
+   "s": 1.6
+  },
+  {
+   "fn": "searchPath seed-terrain/NetworkGenerator.js:81",
+   "s": 1.52
+  }
+ ],
+ "byFile": [
+  {
+   "file": "seed-terrain/ParcelGenerator.js",
+   "s": 37.46,
+   "share": 0.365
+  },
+  {
+   "file": "seed-terrain/BuildingGenerator.js",
+   "s": 21.28,
+   "share": 0.207
+  },
+  {
+   "file": "math/SimplexNoise.js",
+   "s": 7.89,
+   "share": 0.077
+  },
+  {
+   "file": "seed-terrain/BlockGenerator.js",
+   "s": 7.82,
+   "share": 0.076
+  },
+  {
+   "file": "seed-terrain/NetworkGenerator.js",
+   "s": 7.75,
+   "share": 0.075
+  },
+  {
+   "file": "seed-terrain/BlockRefinement.js",
+   "s": 3.84,
+   "share": 0.037
+  },
+  {
+   "file": "collector)",
+   "s": 3.25,
+   "share": 0.032
+  },
+  {
+   "file": "seed-terrain/TerrainAnalysis.js",
+   "s": 2.84,
+   "share": 0.028
+  }
+ ]
+}

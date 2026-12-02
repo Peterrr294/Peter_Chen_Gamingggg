@@ -1,0 +1,1260 @@
+{
+  "task": "GROWTH-01D verification",
+  "testedAt": "2026-11-18T13:46:48.252Z",
+  "node": "v24.20.0",
+  "checks": [
+    {
+      "id": "T1",
+      "what": "identification: the shared edge c_-3_0 | c_-2_0 holds genuine cross-region blocks — each made of one fragment per region whose areas add up to the block rebuilt from both regions' geometry (≤ 3 %, measured ≤ 0.25 %)",
+      "pass": true,
+      "detail": [
+        {
+          "blockId": "B0xbwxol0dj2yry",
+          "areaM2": 12222.4,
+          "fragments": {
+            "c_-3_0": [
+              "B0c0vf15028j1mw"
+            ],
+            "c_-2_0": [
+              "B18suk6m1r5cv9j"
+            ]
+          },
+          "fragmentAreaM2": 12222.7,
+          "areaDiffPct": 0
+        },
+        {
+          "blockId": "B1lrckzr01knydo",
+          "areaM2": 12229.5,
+          "fragments": {
+            "c_-3_0": [
+              "B0uid1cn1jjofzg"
+            ],
+            "c_-2_0": [
+              "B19ndy0j0ip4e7q"
+            ]
+          },
+          "fragmentAreaM2": 12230.5,
+          "areaDiffPct": 0.01
+        },
+        {
+          "blockId": "B1r22eal1m8vzgm",
+          "areaM2": 12196.3,
+          "fragments": {
+            "c_-3_0": [
+              "B0afd70k0gpb8xl"
+            ],
+            "c_-2_0": [
+              "B1bzm8sc05smdep"
+            ]
+          },
+          "fragmentAreaM2": 12216.6,
+          "areaDiffPct": 0.17
+        },
+        {
+          "blockId": "B0pve5uv0fje84u",
+          "areaM2": 12227.1,
+          "fragments": {
+            "c_-3_0": [
+              "B0ab8fpe0mauj9f"
+            ],
+            "c_-2_0": [
+              "B0eiec3k0irlnwx"
+            ]
+          },
+          "fragmentAreaM2": 12227.4,
+          "areaDiffPct": 0
+        },
+        {
+          "blockId": "B0rq06pd09jeayw",
+          "areaM2": 12233.3,
+          "fragments": {
+            "c_-3_0": [
+              "B0yvlgqr1je2dw6"
+            ],
+            "c_-2_0": [
+              "B04vowmg1dd1y0d"
+            ]
+          },
+          "fragmentAreaM2": 12235.1,
+          "areaDiffPct": 0.01
+        },
+        {
+          "blockId": "B1s0t7q21hyq4dr",
+          "areaM2": 12207.7,
+          "fragments": {
+            "c_-3_0": [
+              "B0x0drv51iur06c"
+            ],
+            "c_-2_0": [
+              "B0zkmf8l07macq0"
+            ]
+          },
+          "fragmentAreaM2": 12217.6,
+          "areaDiffPct": 0.08
+        },
+        {
+          "blockId": "B0ay4mpr0bir97i",
+          "areaM2": 12202.6,
+          "fragments": {
+            "c_-3_0": [
+              "B147ydpg0qewnpp"
+            ],
+            "c_-2_0": [
+              "B0xy5x6t15hmdos"
+            ]
+          },
+          "fragmentAreaM2": 12232.8,
+          "areaDiffPct": 0.25
+        },
+        {
+          "blockId": "B1bypbok1xgt1eb",
+          "areaM2": 12236,
+          "fragments": {
+            "c_-3_0": [
+              "B1ejg7q11iqtl7g"
+            ],
+            "c_-2_0": [
+              "B102spbo0babawj"
+            ]
+          },
+          "fragmentAreaM2": 12238.4,
+          "areaDiffPct": 0.02
+        },
+        {
+          "blockId": "B13wnm760bf2w6j",
+          "areaM2": 12222.2,
+          "fragments": {
+            "c_-3_0": [
+              "B0ntij0i1a6goln"
+            ],
+            "c_-2_0": [
+              "B0k465gb16zs1s2"
+            ]
+          },
+          "fragmentAreaM2": 12226.2,
+          "areaDiffPct": 0.03
+        },
+        {
+          "blockId": "B0miktfh09f9rcc",
+          "areaM2": 12189.7,
+          "fragments": {
+            "c_-3_0": [
+              "B1tk3qww1tytir5"
+            ],
+            "c_-2_0": [
+              "B0nqvkkp1l1mln8"
+            ]
+          },
+          "fragmentAreaM2": 12218.3,
+          "areaDiffPct": 0.23
+        },
+        {
+          "blockId": "B0mt289f0fu4z2i",
+          "areaM2": 12231.9,
+          "fragments": {
+            "c_-3_0": [
+              "B15jw5z41lc4zjx"
+            ],
+            "c_-2_0": [
+              "B0o2dj5y088ivlr"
+            ]
+          },
+          "fragmentAreaM2": 12235.1,
+          "areaDiffPct": 0.03
+        },
+        {
+          "blockId": "B0vzpqbb0zdb3am",
+          "areaM2": 12226.3,
+          "fragments": {
+            "c_-3_0": [
+              "B1siqmy30p8d7zq"
+            ],
+            "c_-2_0": [
+              "B0ue5ws40kjycr9"
+            ]
+          },
+          "fragmentAreaM2": 12226.5,
+          "areaDiffPct": 0
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "what": "invalid merging rejected: blocks that also reach another region edge (corner blocks) are refused; fragments whose window block stays on one side (road, water or unbuildable land on the edge) are kept as they are; the reasons are recorded",
+      "pass": true,
+      "detail": {
+        "refusedHere": 4,
+        "boundaryFragmentsHere": 8,
+        "reasonsAllSeeds": [
+          "the block also reaches another region edge (corner block): it cannot be completed from these two regions",
+          "corner block (another region edge)",
+          "no window block at the fragment (water or unbuildable land in the window)",
+          "no fragment on c_-4_1 inside the window block",
+          "the window block stays on one side: a road corridor, water or unbuildable land lies on the shared edge",
+          "refused (see blocks)",
+          "no fragment on c_-3_1 inside the window block",
+          "no fragment on c_2_0 inside the window block",
+          "fragments (21411.2 m²) do not make up the window block (22674.6 m², 5.6 % apart)",
+          "no fragment on c_-5_2 inside the window block"
+        ]
+      }
+    },
+    {
+      "id": "T3",
+      "what": "roads and waterways: no road centreline point lies inside a completed block; no new parcel on water; no new building below the shoreline",
+      "pass": true,
+      "detail": [
+        {
+          "seamId": "seam:c_-3_0|c_-2_0",
+          "parcels": 317,
+          "buildings": 288,
+          "parcelsOutsideApproved": 0,
+          "buildingsOutsideApproved": 0,
+          "buildingsOutsideParcel": 0,
+          "buildingsBelowShoreline": 0,
+          "parcelsOnWater": 0,
+          "parcelsWithoutFrontage": 0,
+          "frontageRefsMissing": 0,
+          "frontageAxisVsRoadMaxDeg": 0,
+          "roadPointsInsideCompletedBlocks": 0,
+          "buildingOverlaps": 0,
+          "removedOutsideFragments": 0,
+          "ok": true
+        },
+        {
+          "seamId": "seam:c_-4_0|c_-3_0",
+          "parcels": 281,
+          "buildings": 258,
+          "parcelsOutsideApproved": 0,
+          "buildingsOutsideApproved": 0,
+          "buildingsOutsideParcel": 0,
+          "buildingsBelowShoreline": 0,
+          "parcelsOnWater": 0,
+          "parcelsWithoutFrontage": 0,
+          "frontageRefsMissing": 0,
+          "frontageAxisVsRoadMaxDeg": 0,
+          "roadPointsInsideCompletedBlocks": 0,
+          "buildingOverlaps": 0,
+          "removedOutsideFragments": 0,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "T4",
+      "what": "valid parcel geometry: every new parcel lies inside its completed block, has a valid polygon (generator + validation) and none is invalid",
+      "pass": true,
+      "detail": [
+        {
+          "seamId": "seam:c_-3_0|c_-2_0",
+          "parcels": 317,
+          "buildings": 288,
+          "parcelsOutsideApproved": 0,
+          "buildingsOutsideApproved": 0,
+          "buildingsOutsideParcel": 0,
+          "buildingsBelowShoreline": 0,
+          "parcelsOnWater": 0,
+          "parcelsWithoutFrontage": 0,
+          "frontageRefsMissing": 0,
+          "frontageAxisVsRoadMaxDeg": 0,
+          "roadPointsInsideCompletedBlocks": 0,
+          "buildingOverlaps": 0,
+          "removedOutsideFragments": 0,
+          "ok": true
+        },
+        {
+          "seamId": "seam:c_-4_0|c_-3_0",
+          "parcels": 281,
+          "buildings": 258,
+          "parcelsOutsideApproved": 0,
+          "buildingsOutsideApproved": 0,
+          "buildingsOutsideParcel": 0,
+          "buildingsBelowShoreline": 0,
+          "parcelsOnWater": 0,
+          "parcelsWithoutFrontage": 0,
+          "frontageRefsMissing": 0,
+          "frontageAxisVsRoadMaxDeg": 0,
+          "roadPointsInsideCompletedBlocks": 0,
+          "buildingOverlaps": 0,
+          "removedOutsideFragments": 0,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "T5",
+      "what": "valid street frontage: every new parcel has a frontage line on a committed road of one of the two regions, and its frontage axis follows that road (≤ 1°)",
+      "pass": true,
+      "detail": [
+        [
+          "seam:c_-3_0|c_-2_0",
+          0,
+          0,
+          0
+        ],
+        [
+          "seam:c_-4_0|c_-3_0",
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "T6",
+      "what": "no building overlap: new buildings overlap neither each other nor any kept building of the two regions",
+      "pass": true,
+      "detail": [
+        [
+          "seam:c_-3_0|c_-2_0",
+          0
+        ],
+        [
+          "seam:c_-4_0|c_-3_0",
+          0
+        ]
+      ]
+    },
+    {
+      "id": "T7",
+      "what": "no building on water or illegal ground: every new building inside its parcel and above the shoreline (plinth and slope are the building generator's own checks)",
+      "pass": true,
+      "detail": [
+        {
+          "seamId": "seam:c_-3_0|c_-2_0",
+          "parcels": 317,
+          "buildings": 288,
+          "parcelsOutsideApproved": 0,
+          "buildingsOutsideApproved": 0,
+          "buildingsOutsideParcel": 0,
+          "buildingsBelowShoreline": 0,
+          "parcelsOnWater": 0,
+          "parcelsWithoutFrontage": 0,
+          "frontageRefsMissing": 0,
+          "frontageAxisVsRoadMaxDeg": 0,
+          "roadPointsInsideCompletedBlocks": 0,
+          "buildingOverlaps": 0,
+          "removedOutsideFragments": 0,
+          "ok": true
+        },
+        {
+          "seamId": "seam:c_-4_0|c_-3_0",
+          "parcels": 281,
+          "buildings": 258,
+          "parcelsOutsideApproved": 0,
+          "buildingsOutsideApproved": 0,
+          "buildingsOutsideParcel": 0,
+          "buildingsBelowShoreline": 0,
+          "parcelsOnWater": 0,
+          "parcelsWithoutFrontage": 0,
+          "frontageRefsMissing": 0,
+          "frontageAxisVsRoadMaxDeg": 0,
+          "roadPointsInsideCompletedBlocks": 0,
+          "buildingOverlaps": 0,
+          "removedOutsideFragments": 0,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "T8",
+      "what": "authoritative road centrelines unchanged: every region's network signature and every centreline point equal G01C",
+      "pass": true,
+      "detail": [
+        [
+          "c_-2_0",
+          true,
+          true
+        ],
+        [
+          "c_-3_0",
+          true,
+          true
+        ],
+        [
+          "c_-4_0",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "id": "T9",
+      "what": "no change outside the approved area: new parcels and buildings lie inside the completed blocks; every removed object belongs to a replaced fragment; every other parcel and building of the region is identical (geometry and height)",
+      "pass": true,
+      "detail": {
+        "rows": [
+          {
+            "id": "c_-2_0",
+            "removedParcels": 12,
+            "removedBuildings": 12,
+            "keptParcelsIdentical": true,
+            "keptBuildingsIdentical": true
+          },
+          {
+            "id": "c_-3_0",
+            "removedParcels": 366,
+            "removedBuildings": 328,
+            "keptParcelsIdentical": true,
+            "keptBuildingsIdentical": true
+          },
+          {
+            "id": "c_-4_0",
+            "removedParcels": 230,
+            "removedBuildings": 207,
+            "keptParcelsIdentical": true,
+            "keptBuildingsIdentical": true
+          }
+        ],
+        "checks": [
+          [
+            "seam:c_-3_0|c_-2_0",
+            0,
+            0,
+            0
+          ],
+          [
+            "seam:c_-4_0|c_-3_0",
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "T10",
+      "what": "stable identities: unaffected parcels and buildings keep their ids (T9); every replaced parcel has an explicit old → new mapping by geometry (region/parcel id → new ids), never by array order",
+      "pass": true,
+      "detail": {
+        "removed": 608,
+        "mapped": 608,
+        "sample": [
+          {
+            "from": "c_-3_0/B0ab8fpe0mauj9f-P14zu57516u229y",
+            "to": [
+              "B0pve5uv0fje84u-P09ev1270b7gvmw",
+              "B0pve5uv0fje84u-P1nifzba1yf1bwd"
+            ]
+          },
+          {
+            "from": "c_-3_0/B0ab8fpe0mauj9f-P191yu8c1ulhipv",
+            "to": [
+              "B0pve5uv0fje84u-P1nifzba1yf1bwd",
+              "B0pve5uv0fje84u-P1prfavj12w3qu8"
+            ]
+          },
+          {
+            "from": "c_-3_0/B0ab8fpe0mauj9f-P16wdlj11aqy83y",
+            "to": [
+              "B0pve5uv0fje84u-P16wdlj11aqy83y"
+            ]
+          },
+          {
+            "from": "c_-3_0/B0ab8fpe0mauj9f-P1pr35e91t6g0ya",
+            "to": [
+              "B0pve5uv0fje84u-P1pr35e91t6g0ya"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "T11",
+      "what": "deterministic seam completion: a second fresh session gives the same world hash and the same seam signatures",
+      "pass": true,
+      "detail": {
+        "a": "69da108c",
+        "b": "69da108c",
+        "seams": [
+          [
+            "seam:c_-3_0|c_-2_0",
+            "58168d2b"
+          ],
+          [
+            "seam:c_-4_0|c_-3_0",
+            "ef88616c"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "T12",
+      "what": "undo and replay: undoing a growth event restores the previous snapshot exactly, including the seam corrections made to neighbours (south then undo → east state; east undo → initial with no seam); replay gives the same hash",
+      "pass": true,
+      "detail": {
+        "east": "69da108c",
+        "afterSouth": "900d60cf",
+        "southSeams": [
+          [
+            "c_-4_0|c_-4_1",
+            "healed"
+          ],
+          [
+            "c_-4_1|c_-4_2",
+            "healed"
+          ]
+        ],
+        "undo": "69da108c",
+        "undoAll": "53a1fe4b"
+      }
+    },
+    {
+      "id": "T17",
+      "what": "save and reload: the session saved as seed + policies + events (JSON) and reloaded by replay gives the same world hash and seam signatures",
+      "pass": true,
+      "detail": {
+        "saved": 126,
+        "hash": "69da108c"
+      }
+    },
+    {
+      "id": "T13",
+      "what": "transactional: a seam whose validation fails (or throws) is refused as a whole — no seam stored, world hash and region views unchanged; the same seams then heal normally to the G01D state",
+      "pass": true,
+      "detail": {
+        "c13": {
+          "allFailedRefused": true,
+          "allThrownRefused": true,
+          "hashUnchanged": true,
+          "viewsUnchanged": true,
+          "healsLater": true,
+          "sameAsG01D": true
+        },
+        "failed": [
+          [
+            "c_-3_0|c_-2_0",
+            "refused",
+            "validation: forced failure (test)"
+          ],
+          [
+            "c_-4_0|c_-3_0",
+            "refused",
+            "validation: forced failure (test)"
+          ]
+        ],
+        "thrown": [
+          [
+            "c_-3_0|c_-2_0",
+            "error: forced exception (test)"
+          ]
+        ],
+        "healedLater": "69da108c",
+        "g01d": "69da108c"
+      }
+    },
+    {
+      "id": "T14",
+      "what": "G01B network integrity: the same regions grow with the same integrity results as G01C (c_-3_0 connected, c_-2_0 accepted with geographic isolation)",
+      "pass": true,
+      "detail": {
+        "g01d": [
+          [
+            "c_-3_0",
+            "connected"
+          ],
+          [
+            "c_-2_0",
+            "acceptedWithGeographicIsolation"
+          ]
+        ],
+        "g01c": [
+          [
+            "c_-3_0",
+            "connected"
+          ],
+          [
+            "c_-2_0",
+            "acceptedWithGeographicIsolation"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "T15",
+      "what": "legacy behaviour when G01D is disabled: G01C gives its GROWTH-01C hash (east c004efb3) with no seam; the default-policy battery (G01 worlds, HYBRID study network, five GROWTH-01 drags) is identical to the pre-GROWTH-01B baseline",
+      "pass": true,
+      "detail": {
+        "g01c": "c004efb3"
+      }
+    },
+    {
+      "id": "T16",
+      "what": "only one region: with no neighbour nothing is healed (initial and refused-west worlds have no seam); frontier strips of c_-2_0 toward empty cells stay reserve (G01C) after its seam with c_-3_0 healed",
+      "pass": true,
+      "detail": {
+        "seams": 0,
+        "frontierStripsKept": 4,
+        "stripsHealedAtSeam": 23
+      }
+    },
+    {
+      "id": "T11b",
+      "what": "additional seeds 1009 and 4242 (and both seed-6202 runs): every committed seam passes all geometric checks (approved area, frontage, overlaps, shoreline, roads, fragments)",
+      "pass": true,
+      "detail": [
+        {
+          "seed": 6202,
+          "drags": [
+            "east",
+            "south",
+            "north"
+          ],
+          "hash": "7d60df5b",
+          "healed": 6,
+          "refused": [],
+          "checksOk": true,
+          "dna": [
+            "manhattanGrid"
+          ]
+        },
+        {
+          "seed": 6202,
+          "drags": [
+            "diagonal"
+          ],
+          "hash": "d0bbc2e6",
+          "healed": 4,
+          "refused": [],
+          "checksOk": true,
+          "dna": [
+            "manhattanGrid"
+          ]
+        },
+        {
+          "seed": 1009,
+          "drags": [
+            "east",
+            "south",
+            "diagonal"
+          ],
+          "hash": "43c5a52b",
+          "healed": 7,
+          "refused": [
+            [
+              "c_1_0|c_1_1",
+              "none",
+              "no cross-region block passed the checks"
+            ]
+          ],
+          "checksOk": true,
+          "dna": [
+            "manhattanGrid"
+          ]
+        },
+        {
+          "seed": 4242,
+          "drags": [
+            "east",
+            "south",
+            "diagonal"
+          ],
+          "hash": "f89582b2",
+          "healed": 2,
+          "refused": [
+            [
+              "c_-5_2|c_-5_3",
+              "none",
+              "no cross-region block passed the checks"
+            ],
+            [
+              "c_-3_2|c_-3_3",
+              "refused",
+              "reproduction gate: parcels of c_-3_3 need a rule that is not public (Local DNA {\"manhattan\":0.8672,\"venice\":0.1328})"
+            ]
+          ],
+          "checksOk": true,
+          "dna": [
+            "manhattanGrid"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B1",
+      "what": "page = Node: the G01D page reaches the Node world hash and every region shows the same parcels and buildings (own + seam objects); ?geometry=g01c reaches the G01C hash; after undo the page hash is the initial state",
+      "pass": true,
+      "detail": {
+        "pages": {
+          "before": "c004efb3",
+          "after": "69da108c",
+          "plain": "69da108c",
+          "undone": "53a1fe4b"
+        },
+        "node": {
+          "g01d": "69da108c",
+          "g01c": "c004efb3"
+        },
+        "regions": [
+          {
+            "c_-4_0": {
+              "n": 1496,
+              "b": 1369
+            },
+            "c_-3_0": {
+              "n": 2027,
+              "b": 1856
+            },
+            "c_-2_0": {
+              "n": 1617,
+              "b": 1469
+            }
+          },
+          {
+            "c_-4_0": {
+              "n": 1496,
+              "b": 1369
+            },
+            "c_-3_0": {
+              "n": 2027,
+              "b": 1856
+            },
+            "c_-2_0": {
+              "n": 1617,
+              "b": 1469
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "T18",
+      "what": "production build: the built page uses G01D and reaches the Node world hash",
+      "pass": true,
+      "detail": {
+        "hash": "69da108c"
+      }
+    },
+    {
+      "id": "B2",
+      "what": "no page errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "screenshots": {
+    "growth-01d-a-strip-before.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-01d-a-strip-before.png",
+      "caption": "GROWTH-01D · before · seed 6202 · G01B · east drag · outline view at the shared edge c_-3_0 | c_-2_0 (x = -2560): G01C reserve strip of c_-2_0 (no lots) beside the c_-3_0 fragment"
+    },
+    "growth-01d-b-block-before.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-01d-b-block-before.png",
+      "caption": "GROWTH-01D · before · completed cross-region blocks with their parcels and buildings"
+    },
+    "growth-01d-d-boundary-before.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-01d-d-boundary-before.png",
+      "caption": "GROWTH-01D · before · a block that the rule must not stitch (corner block reaching another region edge, at -2661.8, -503.9): unchanged"
+    },
+    "growth-01d-a-strip-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-01d-a-strip-after.png",
+      "caption": "GROWTH-01D · after · seed 6202 · G01B · east drag · outline view at the shared edge c_-3_0 | c_-2_0 (x = -2560): completed seam blocks (green): one block across the edge, subdivided once"
+    },
+    "growth-01d-b-block-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-01d-b-block-after.png",
+      "caption": "GROWTH-01D · after · completed cross-region blocks with their parcels and buildings"
+    },
+    "growth-01d-d-boundary-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-01d-d-boundary-after.png",
+      "caption": "GROWTH-01D · after · a block that the rule must not stitch (corner block reaching another region edge, at -2661.8, -503.9): unchanged"
+    },
+    "growth-01d-c-frontage-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-01d-c-frontage-after.png",
+      "caption": "GROWTH-01D · after · no overlay: lots of a completed block front the street on both sides of the former edge; buildings follow the frontage"
+    },
+    "growth-01d-e-undo-before.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-01d-e-undo-before.png",
+      "caption": "GROWTH-01D · before undo · seams healed after the east drag"
+    },
+    "growth-01d-e-undo-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-01d-e-undo-after.png",
+      "caption": "GROWTH-01D · after undo · c_-3_0 and c_-2_0 removed and the seam correction of c_-4_0 reverted: world hash equals the initial state"
+    }
+  },
+  "east": {
+    "g01cHash": "c004efb3",
+    "g01dHash": "69da108c",
+    "eventMs": {
+      "g01d": 25396,
+      "g01c": 11149
+    },
+    "seams": [
+      {
+        "edge": "c_-3_0|c_-2_0",
+        "status": "healed",
+        "ms": 9155,
+        "metrics": {
+          "blocks": [
+            [
+              "B0xbwxol0dj2yry",
+              12222.4,
+              12222.7,
+              0
+            ],
+            [
+              "B1lrckzr01knydo",
+              12229.5,
+              12230.5,
+              0.01
+            ],
+            [
+              "B1r22eal1m8vzgm",
+              12196.3,
+              12216.6,
+              0.17
+            ],
+            [
+              "B0pve5uv0fje84u",
+              12227.1,
+              12227.4,
+              0
+            ],
+            [
+              "B0rq06pd09jeayw",
+              12233.3,
+              12235.1,
+              0.01
+            ],
+            [
+              "B1s0t7q21hyq4dr",
+              12207.7,
+              12217.6,
+              0.08
+            ],
+            [
+              "B0ay4mpr0bir97i",
+              12202.6,
+              12232.8,
+              0.25
+            ],
+            [
+              "B1bypbok1xgt1eb",
+              12236,
+              12238.4,
+              0.02
+            ],
+            [
+              "B13wnm760bf2w6j",
+              12222.2,
+              12226.2,
+              0.03
+            ],
+            [
+              "B0miktfh09f9rcc",
+              12189.7,
+              12218.3,
+              0.23
+            ],
+            [
+              "B0mt289f0fu4z2i",
+              12231.9,
+              12235.1,
+              0.03
+            ],
+            [
+              "B0vzpqbb0zdb3am",
+              12226.3,
+              12226.5,
+              0
+            ]
+          ],
+          "reserveStripsBefore": 23,
+          "reserveAreaBeforeM2": 3830,
+          "parcelsBefore": 305,
+          "shallowSeamParcelsBefore": 0,
+          "parcelsAfter": 317,
+          "buildableAreaBeforeM2": 119378.3,
+          "buildableAreaAfterM2": 124109.1,
+          "buildingsBefore": 274,
+          "buildingsAfter": 288,
+          "floorAreaBeforeM2": 873396,
+          "floorAreaAfterM2": 954839,
+          "reserveAfter": [],
+          "invalidParcels": 0,
+          "parcelsWithoutStreetAccess": 0
+        },
+        "refused": [
+          {
+            "blockId": "B12drqfm10i49dl",
+            "status": "refused",
+            "reason": "the block also reaches another region edge (corner block): it cannot be completed from these two regions",
+            "area": 2025.5,
+            "at": {
+              "x": -2661.8,
+              "z": -503.9
+            }
+          },
+          {
+            "blockId": "B1d562dn09snsbe",
+            "status": "refused",
+            "reason": "the block also reaches another region edge (corner block): it cannot be completed from these two regions",
+            "area": 7372.2,
+            "at": {
+              "x": -2620.8,
+              "z": 482.9
+            }
+          }
+        ],
+        "boundaries": [
+          {
+            "region": "c_-3_0",
+            "blockId": "B0e51l0y1fli35b",
+            "area": 2016.6,
+            "reason": "corner block (another region edge)",
+            "at": {
+              "x": -2679.1,
+              "z": -504.1
+            }
+          },
+          {
+            "region": "c_-3_0",
+            "blockId": "B1qoqndt06vfkkc",
+            "area": 6441.3,
+            "reason": "corner block (another region edge)",
+            "at": {
+              "x": -2641.7,
+              "z": 485.1
+            }
+          },
+          {
+            "region": "c_-2_0",
+            "blockId": "B1uccsko04h9prt",
+            "area": 932.7,
+            "reason": "corner block (another region edge)",
+            "at": {
+              "x": -2545.9,
+              "z": 483.7
+            }
+          }
+        ]
+      },
+      {
+        "edge": "c_-4_0|c_-3_0",
+        "status": "healed",
+        "ms": 5782,
+        "metrics": {
+          "blocks": [
+            [
+              "B1qbd5481s82xf7",
+              12234.2,
+              12234.9,
+              0.01
+            ],
+            [
+              "B1e0tp8d037cv58",
+              12238.1,
+              12238.3,
+              0
+            ],
+            [
+              "B1e0tn4010hz0ij",
+              12215.4,
+              12233.2,
+              0.15
+            ],
+            [
+              "B0zmbbqh1vjc1gg",
+              12214,
+              12227,
+              0.11
+            ],
+            [
+              "B0y0gwa41x6d8hl",
+              12237.7,
+              12237.8,
+              0
+            ],
+            [
+              "B0pzmc920pvp1jp",
+              12224.1,
+              12235.4,
+              0.09
+            ],
+            [
+              "B15gyhzw0852qjx",
+              12186.3,
+              12201.4,
+              0.12
+            ],
+            [
+              "B1r6i6ot0mqs4g4",
+              12234.6,
+              12234.7,
+              0
+            ],
+            [
+              "B19hrn5k00recnt",
+              12230.2,
+              12235.7,
+              0.04
+            ],
+            [
+              "B04snm2h151b48g",
+              12191.3,
+              12206.7,
+              0.13
+            ],
+            [
+              "B0kw2b9i13kiryr",
+              12226.5,
+              12225.7,
+              0.01
+            ]
+          ],
+          "reserveStripsBefore": 0,
+          "reserveAreaBeforeM2": 0,
+          "parcelsBefore": 303,
+          "shallowSeamParcelsBefore": 0,
+          "parcelsAfter": 281,
+          "buildableAreaBeforeM2": 113804.9,
+          "buildableAreaAfterM2": 113716.3,
+          "buildingsBefore": 273,
+          "buildingsAfter": 258,
+          "floorAreaBeforeM2": 1135043,
+          "floorAreaAfterM2": 1058257,
+          "reserveAfter": [
+            {
+              "area": 0,
+              "reason": "disconnected part of a lot (separated by unbuildable land)"
+            },
+            {
+              "area": 0,
+              "reason": "disconnected part of a lot (separated by unbuildable land)"
+            },
+            {
+              "area": 106,
+              "reason": "disconnected part of a lot (separated by unbuildable land)"
+            }
+          ],
+          "invalidParcels": 0,
+          "parcelsWithoutStreetAccess": 0
+        },
+        "refused": [
+          {
+            "blockId": "B15zsx6q160qv1j",
+            "status": "refused",
+            "reason": "the block also reaches another region edge (corner block): it cannot be completed from these two regions",
+            "area": 18592.9,
+            "at": {
+              "x": -3627.7,
+              "z": -471.4
+            }
+          },
+          {
+            "blockId": "B0re5e2w1iv09ll",
+            "status": "refused",
+            "reason": "the block also reaches another region edge (corner block): it cannot be completed from these two regions",
+            "area": 3600.4,
+            "at": {
+              "x": -3605.2,
+              "z": 498.3
+            }
+          }
+        ],
+        "boundaries": [
+          {
+            "region": "c_-4_0",
+            "blockId": "B1v43reo1i2ouk7",
+            "area": 16129.3,
+            "reason": "no window block at the fragment (water or unbuildable land in the window)",
+            "at": {
+              "x": -3668,
+              "z": -469.2
+            }
+          },
+          {
+            "region": "c_-4_0",
+            "blockId": "B1ujhes01dsd5vx",
+            "area": 2618.1,
+            "reason": "corner block (another region edge)",
+            "at": {
+              "x": -3646.4,
+              "z": 500.2
+            }
+          },
+          {
+            "region": "c_-3_0",
+            "blockId": "B1hgjlp20jmrtmv",
+            "area": 759.3,
+            "reason": "corner block (another region edge)",
+            "at": {
+              "x": -3571.6,
+              "z": -496.7
+            }
+          },
+          {
+            "region": "c_-3_0",
+            "blockId": "B0n3ap0r0mnz082",
+            "area": 1780.3,
+            "reason": "corner block (another region edge)",
+            "at": {
+              "x": -3567.1,
+              "z": -446.8
+            }
+          },
+          {
+            "region": "c_-3_0",
+            "blockId": "B1lqze1j0wof3sy",
+            "area": 982.3,
+            "reason": "corner block (another region edge)",
+            "at": {
+              "x": -3560.5,
+              "z": 497.9
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "seamChecks": [
+    {
+      "seamId": "seam:c_-3_0|c_-2_0",
+      "parcels": 317,
+      "buildings": 288,
+      "parcelsOutsideApproved": 0,
+      "buildingsOutsideApproved": 0,
+      "buildingsOutsideParcel": 0,
+      "buildingsBelowShoreline": 0,
+      "parcelsOnWater": 0,
+      "parcelsWithoutFrontage": 0,
+      "frontageRefsMissing": 0,
+      "frontageAxisVsRoadMaxDeg": 0,
+      "roadPointsInsideCompletedBlocks": 0,
+      "buildingOverlaps": 0,
+      "removedOutsideFragments": 0,
+      "ok": true
+    },
+    {
+      "seamId": "seam:c_-4_0|c_-3_0",
+      "parcels": 281,
+      "buildings": 258,
+      "parcelsOutsideApproved": 0,
+      "buildingsOutsideApproved": 0,
+      "buildingsOutsideParcel": 0,
+      "buildingsBelowShoreline": 0,
+      "parcelsOnWater": 0,
+      "parcelsWithoutFrontage": 0,
+      "frontageRefsMissing": 0,
+      "frontageAxisVsRoadMaxDeg": 0,
+      "roadPointsInsideCompletedBlocks": 0,
+      "buildingOverlaps": 0,
+      "removedOutsideFragments": 0,
+      "ok": true
+    }
+  ],
+  "regions": [
+    {
+      "id": "c_-2_0",
+      "removedParcels": 12,
+      "removedBuildings": 12,
+      "keptParcelsIdentical": true,
+      "keptBuildingsIdentical": true
+    },
+    {
+      "id": "c_-3_0",
+      "removedParcels": 366,
+      "removedBuildings": 328,
+      "keptParcelsIdentical": true,
+      "keptBuildingsIdentical": true
+    },
+    {
+      "id": "c_-4_0",
+      "removedParcels": 230,
+      "removedBuildings": 207,
+      "keptParcelsIdentical": true,
+      "keptBuildingsIdentical": true
+    }
+  ],
+  "seeds": [
+    {
+      "seed": 6202,
+      "drags": [
+        "east",
+        "south",
+        "north"
+      ],
+      "hash": "7d60df5b",
+      "healed": 6,
+      "refused": [],
+      "checksOk": true,
+      "dna": [
+        "manhattanGrid"
+      ]
+    },
+    {
+      "seed": 6202,
+      "drags": [
+        "diagonal"
+      ],
+      "hash": "d0bbc2e6",
+      "healed": 4,
+      "refused": [],
+      "checksOk": true,
+      "dna": [
+        "manhattanGrid"
+      ]
+    },
+    {
+      "seed": 1009,
+      "drags": [
+        "east",
+        "south",
+        "diagonal"
+      ],
+      "hash": "43c5a52b",
+      "healed": 7,
+      "refused": [
+        [
+          "c_1_0|c_1_1",
+          "none",
+          "no cross-region block passed the checks"
+        ]
+      ],
+      "checksOk": true,
+      "dna": [
+        "manhattanGrid"
+      ]
+    },
+    {
+      "seed": 4242,
+      "drags": [
+        "east",
+        "south",
+        "diagonal"
+      ],
+      "hash": "f89582b2",
+      "healed": 2,
+      "refused": [
+        [
+          "c_-5_2|c_-5_3",
+          "none",
+          "no cross-region block passed the checks"
+        ],
+        [
+          "c_-3_2|c_-3_3",
+          "refused",
+          "reproduction gate: parcels of c_-3_3 need a rule that is not public (Local DNA {\"manhattan\":0.8672,\"venice\":0.1328})"
+        ]
+      ],
+      "checksOk": true,
+      "dna": [
+        "manhattanGrid"
+      ]
+    }
+  ],
+  "performance": {
+    "eastEventMs": {
+      "g01c": 11149,
+      "g01d": 25396
+    },
+    "seamMs": [
+      [
+        "c_-3_0|c_-2_0",
+        9155
+      ],
+      [
+        "c_-4_0|c_-3_0",
+        5782
+      ]
+    ]
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "task": "ORIGIN-04 performance pass",
+  "testedAt": "2026-11-10T06:24:00.368Z",
+  "node": {
+    "initMs": 4331,
+    "steps": [
+      {
+        "step": 1,
+        "chunkId": "c_-4_1",
+        "stepMs": 2846,
+        "evaluateMs": 1,
+        "generateMs": 2845,
+        "refreshMs": 794,
+        "urbanMs": 2725,
+        "terrainMs": 102
+      },
+      {
+        "step": 2,
+        "chunkId": "c_-3_0",
+        "stepMs": 3105,
+        "evaluateMs": 1,
+        "generateMs": 3105,
+        "refreshMs": 702,
+        "urbanMs": 2982,
+        "terrainMs": 104
+      },
+      {
+        "step": 3,
+        "chunkId": "c_-4_2",
+        "stepMs": 5989,
+        "evaluateMs": 3099,
+        "generateMs": 2890,
+        "refreshMs": 658,
+        "urbanMs": 2770,
+        "terrainMs": 109
+      },
+      {
+        "step": 4,
+        "chunkId": "c_-3_1",
+        "stepMs": 2840,
+        "evaluateMs": 1,
+        "generateMs": 2839,
+        "refreshMs": 423,
+        "urbanMs": 2718,
+        "terrainMs": 104
+      },
+      {
+        "step": 5,
+        "chunkId": "c_-4_-1",
+        "stepMs": 2763,
+        "evaluateMs": 1,
+        "generateMs": 2762,
+        "refreshMs": 563,
+        "urbanMs": 2347,
+        "terrainMs": 144
+      }
+    ],
+    "medians": {
+      "stepMs": 2846,
+      "evaluateMs": 1,
+      "generateMs": 2845,
+      "refreshMs": 658,
+      "stepPlusRefreshMs": 3640,
+      "urbanMs": 2725
+    },
+    "before": {
+      "initMs": 3965,
+      "stepMs": 3724,
+      "stepPlusRefreshMs": 4528,
+      "sum": 22518
+    }
+  },
+  "checks": [
+    {
+      "name": "same world as before the parcel optimisation (seed 6202, initial region + 5 steps): growth order, Local DNA, failed attempts, terrain / road / block / parcel / building / ramp signatures",
+      "pass": true,
+      "detail": "history c_-4_1 c_-3_0 c_-4_2 c_-3_1 c_-4_-1; failed attempts 1 (before 1)"
+    },
+    {
+      "name": "timing recorded per part (Node): candidate evaluation, region generation, region refresh (territory), step total",
+      "pass": true,
+      "detail": "medians: step 2846 ms (before 3724), +refresh 3640 ms (before 4528), generate 2845, of which urban layer 2725, evaluate 1, refresh 658; initial region 4331 ms (before 3965)"
+    },
+    {
+      "name": "building playback starts at the parent road entries (first fifth nearer than the last fifth; same buildings, order only)",
+      "pass": true,
+      "detail": "c_-4_1: 4 entries, 1534 buildings, mean distance first fifth 159 m, last fifth 920 m"
+    },
+    {
+      "name": "A. one real Grow shows the new region in five stages: terrain & water -> roads -> blocks -> parcels -> buildings; the parent city stays visible during playback",
+      "pass": true,
+      "detail": "TERRAIN & WATER > ROAD EXTENSION > BLOCKS > PARCELS > BUILDINGS; terrain stage roads false, buildings false; road stage buildings false; parent visible throughout true; end 178284 of 178284 building vertices drawn"
+    },
+    {
+      "name": "B. continuous Grow, then Pause during a building batch: growth stops after the current step and every region is fully shown (no half-revealed region left)",
+      "pass": true,
+      "detail": "pause click after step 2; stopped at step 2"
+    },
+    {
+      "name": "B. Animate growth stages switched off (real click): no stage playback; the new region is fully shown as soon as it is generated",
+      "pass": true,
+      "detail": "c_-4_2: stage null, buildings visible true; status texts 3"
+    },
+    {
+      "name": "B. the browser regions (with and without animation) equal Node (terrain, blocks, parcels, buildings, ramps; network signature: known axisDeg rounding)",
+      "pass": true,
+      "detail": "4 regions compared"
+    },
+    {
+      "name": "B. Reset returns to the origin region",
+      "pass": true,
+      "detail": "1 region(s)"
+    },
+    {
+      "name": "no browser errors",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "screenshots": {
+    "origin-04-perf-stage-roads.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/origin-04-perf-stage-roads.png",
+      "caption": "Seed 6202, Manhattan origin, collection Manhattan + Fez, growth step 1 (c_-4_1 from c_-4_0), ROAD EXTENSION stage: new roads on the new terrain, no new buildings yet; parent city fully visible (real click, playback x6)"
+    },
+    "origin-04-perf-stage-buildings.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/origin-04-perf-stage-buildings.png",
+      "caption": "Same step, BUILDINGS stage part-way: buildings appear in batches from the parent road entries"
+    }
+  },
+  "trace": {
+    "labels": [
+      "TERRAIN & WATER",
+      "ROAD EXTENSION",
+      "BLOCKS",
+      "PARCELS",
+      "BUILDINGS"
+    ],
+    "terrain": {
+      "stage": "terrain",
+      "roads": false,
+      "buildings": false,
+      "drawn": 0,
+      "total": 178284
+    },
+    "roads": {
+      "stage": "roads",
+      "roads": true,
+      "buildings": false,
+      "drawn": 0,
+      "total": 178284
+    },
+    "end": {
+      "stage": null,
+      "roads": true,
+      "buildings": true,
+      "drawn": 178284,
+      "total": 178284
+    }
+  },
+  "browserTimingStep1": {
+    "step": 1,
+    "chunkId": "c_-4_1",
+    "cityId": "manhattanGrid",
+    "evaluateMs": 1,
+    "generateMs": 2634,
+    "refreshMs": 682,
+    "renderMs": 176,
+    "animationMs": 7027,
+    "totalMs": 3492,
+    "heapMB": 148
+  },
+  "browserTiming": [
+    {
+      "step": 1,
+      "chunkId": "c_-4_1",
+      "cityId": "manhattanGrid",
+      "evaluateMs": 1,
+      "generateMs": 2442,
+      "refreshMs": 644,
+      "renderMs": 170,
+      "animationMs": 1280,
+      "totalMs": 3257,
+      "heapMB": 134
+    },
+    {
+      "step": 2,
+      "chunkId": "c_-3_0",
+      "cityId": "manhattanGrid",
+      "evaluateMs": 1,
+      "generateMs": 2549,
+      "refreshMs": 614,
+      "renderMs": 176,
+      "animationMs": 899,
+      "totalMs": 3339,
+      "heapMB": 236
+    }
+  ],
+  "browserTimingNoAnimation": {
+    "step": 3,
+    "chunkId": "c_-4_2",
+    "cityId": "manhattanGrid",
+    "evaluateMs": 2536,
+    "generateMs": 2625,
+    "refreshMs": 611,
+    "renderMs": 166,
+    "animationMs": null,
+    "totalMs": 5938,
+    "heapMB": 145
+  }
+}

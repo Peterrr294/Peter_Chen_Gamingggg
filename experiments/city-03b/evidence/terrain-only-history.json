@@ -1,0 +1,286 @@
+{
+  "version": "CITY-03B/frontier-world/v1",
+  "config": {
+    "version": "CITY-03B/frontier-world/v1",
+    "base": "CITY-02C/origin-world/v1",
+    "worldSeed": 6202,
+    "grid": {
+      "version": "CITY-02B/canonical-grid/v1",
+      "dna": "manhattanGrid",
+      "axisDeg": 0
+    },
+    "placement": {
+      "version": "CITY-02C/chunk-placement/v1",
+      "chunkM": 1024,
+      "anchor": "chunk centre",
+      "exclusionChebyshev": 2,
+      "differentDNASpacingM": 4096,
+      "sameDNASpacingM": 3072,
+      "maxOrigins": 4
+    },
+    "extent": {
+      "gx0": -11,
+      "gx1": 6,
+      "gy0": -9,
+      "gy1": 8
+    },
+    "ranking": "CITY-02C/convergent-ranking/v1",
+    "policies": {
+      "network": "g01b",
+      "geometry": "g02b",
+      "transition": "off (CITY-02B: no cross-DNA negotiation)"
+    },
+    "spacing": {
+      "differentDNAM": 4096,
+      "sameDNAM": 3072
+    },
+    "terrain": "CITY-02D/origin-terrain/v1",
+    "influence": {
+      "version": "CITY-03A/dna-influence/v1",
+      "coreM": 1024,
+      "outerM": 4096,
+      "minStrength": 0.05,
+      "baseline": "no significant influence: the growing city keeps its own DNA (growth provenance), no other DNA is assumed"
+    },
+    "placementTerrainRules": "none (latent terrain never blocks an origin)",
+    "studyWorld": {
+      "version": "CITY-02E/study-world/v1",
+      "gx0": -10,
+      "gx1": 5,
+      "gy0": -8,
+      "gy1": 7,
+      "chunkM": 1024
+    },
+    "capacity": {
+      "maxOrigins": 2,
+      "supportedDNA": 2,
+      "designCapacityOrigins": 8,
+      "designCapacityNote": "eight origins is a design investigation only; at most one founded city per DNA is supported"
+    },
+    "originPolicy": {
+      "version": "CITY-03A/unique-dna/v1",
+      "oneOriginPerDNA": true,
+      "capacity": "one origin per supported DNA",
+      "supportedDNA": [
+        "manhattanGrid",
+        "veniceWaterNetwork"
+      ]
+    },
+    "growthPolicy": {
+      "version": "CITY-03A/co-growth/v1",
+      "crossInfluence": "evaluate and negotiate (no chunk-centre DNA refusal)",
+      "mixedTrigger": "both DNAs reach 0.05 absolute somewhere in the region (CITY-02D policyFor)"
+    },
+    "frontier": {
+      "states": [
+        "UNKNOWN",
+        "TERRAIN_GENESIS_ELIGIBLE",
+        "TERRAIN_GENERATING",
+        "TERRAIN_COMMITTED",
+        "URBAN_GROWTH_ELIGIBLE",
+        "URBANIZING",
+        "URBANIZED",
+        "BLOCKED_WITH_REASON"
+      ],
+      "genesis": {
+        "version": "CITY-03B/growth-genesis/v1",
+        "event": "CITY-02D origin-first terrain event (square mask, flatten, adaptive dry lift, Venice canals, taper around committed chunks)",
+        "dna": "the growing city (growth provenance)",
+        "when": "a frontier chunk refused before generation by its latent terrain"
+      },
+      "corridor": {
+        "version": "CITY-03B/encounter-corridor/v1",
+        "marginChunks": 2,
+        "maxNodes": 1024,
+        "cost": {
+          "urban": 1,
+          "terrainCommitted": 1.5,
+          "genesis": 2,
+          "unknown": 3,
+          "refusedBefore": 6
+        }
+      }
+    },
+    "configId": "f53f9eb6"
+  },
+  "history": [
+    {
+      "index": 1,
+      "kind": "plant",
+      "dna": "manhattanGrid",
+      "gx": -5,
+      "gy": 2,
+      "parentHash": "13e679f7",
+      "resultHash": "333cbc33",
+      "id": "7684ec90"
+    },
+    {
+      "index": 2,
+      "kind": "plant",
+      "dna": "veniceWaterNetwork",
+      "gx": -1,
+      "gy": 0,
+      "parentHash": "333cbc33",
+      "resultHash": "b7ec904e",
+      "id": "ef2b0363"
+    },
+    {
+      "index": 3,
+      "kind": "found",
+      "originId": "origin-1",
+      "parentHash": "b7ec904e",
+      "resultHash": "a119ee73",
+      "id": "963b75d2"
+    },
+    {
+      "index": 4,
+      "kind": "found",
+      "originId": "origin-2",
+      "parentHash": "a119ee73",
+      "resultHash": "624eb3f6",
+      "id": "e08d88db"
+    },
+    {
+      "index": 5,
+      "kind": "grow",
+      "city": "veniceWaterNetwork",
+      "gx": -1,
+      "gy": 1,
+      "parentHash": "624eb3f6",
+      "resultHash": "c5690302",
+      "id": "13889ad3"
+    },
+    {
+      "index": 6,
+      "kind": "grow",
+      "city": "veniceWaterNetwork",
+      "gx": -2,
+      "gy": 1,
+      "parentHash": "c5690302",
+      "resultHash": "495480ae",
+      "id": "cc3c8259"
+    },
+    {
+      "index": 7,
+      "kind": "grow",
+      "city": "veniceWaterNetwork",
+      "gx": -3,
+      "gy": 1,
+      "parentHash": "495480ae",
+      "resultHash": "f990c534",
+      "id": "71099dd6"
+    },
+    {
+      "index": 8,
+      "kind": "grow",
+      "city": "veniceWaterNetwork",
+      "gx": -4,
+      "gy": 1,
+      "parentHash": "f990c534",
+      "resultHash": "d0f409fb",
+      "id": "81978ec3"
+    },
+    {
+      "index": 9,
+      "kind": "grow",
+      "city": "veniceWaterNetwork",
+      "gx": -5,
+      "gy": 1,
+      "parentHash": "d0f409fb",
+      "resultHash": "6a1dcb34",
+      "id": "23291b44"
+    },
+    {
+      "index": 10,
+      "kind": "grow",
+      "city": "veniceWaterNetwork",
+      "gx": -2,
+      "gy": 2,
+      "parentHash": "6a1dcb34",
+      "resultHash": "bc95dae5",
+      "id": "314d5213"
+    }
+  ],
+  "resultHash": "bc95dae5",
+  "terrainEvents": [
+    {
+      "version": "CITY-02D/origin-terrain/v1",
+      "kind": "genesis",
+      "ordinal": 1,
+      "originId": "origin-1",
+      "dna": "manhattanGrid",
+      "chunk": {
+        "gx": -5,
+        "gy": 2
+      },
+      "dryM": 4,
+      "canalWidth": null,
+      "committed": [],
+      "id": "d13c00c3"
+    },
+    {
+      "version": "CITY-02D/origin-terrain/v1",
+      "kind": "genesis",
+      "ordinal": 2,
+      "originId": "origin-2",
+      "dna": "veniceWaterNetwork",
+      "chunk": {
+        "gx": -1,
+        "gy": 0
+      },
+      "dryM": 3,
+      "canalWidth": 0.102,
+      "committed": [
+        [
+          -5,
+          2
+        ]
+      ],
+      "id": "eb35bb3f"
+    },
+    {
+      "version": "CITY-02D/origin-terrain/v1",
+      "kind": "genesis",
+      "ordinal": 3,
+      "originId": "growth:veniceWaterNetwork",
+      "dna": "veniceWaterNetwork",
+      "chunk": {
+        "gx": -2,
+        "gy": 2
+      },
+      "dryM": 3,
+      "canalWidth": 0.0863,
+      "committed": [
+        [
+          -5,
+          1
+        ],
+        [
+          -5,
+          2
+        ],
+        [
+          -4,
+          1
+        ],
+        [
+          -3,
+          1
+        ],
+        [
+          -2,
+          1
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          -1,
+          1
+        ]
+      ],
+      "id": "bba61f83"
+    }
+  ]
+}

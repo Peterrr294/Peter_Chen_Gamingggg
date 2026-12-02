@@ -1,0 +1,45 @@
+{
+  "task": "CITY-02F production verification",
+  "testedAt": "2026-11-23T04:22:46.833Z",
+  "checks": [
+    {
+      "id": "built-page",
+      "text": "the built page loads the card registry, the minimap and the camera-mode control (City and Explore disabled before any city exists)",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "built-founding-city-view",
+      "text": "confirming the ghost founds the city and opens City View with the committed chunk rendered in WebGL",
+      "pass": true,
+      "detail": {
+        "rendered": 35,
+        "chunks": 1,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "phase": "ESTABLISHED"
+      }
+    },
+    {
+      "id": "built-world",
+      "text": "the built page recorded exactly plant + found, and camera modes added nothing",
+      "pass": true,
+      "detail": [
+        "plant",
+        "found"
+      ]
+    },
+    {
+      "id": "built-errors",
+      "text": "no page errors in the built page",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "built-replay",
+      "text": "the built page history replays exactly in Node",
+      "pass": true,
+      "detail": "877c4180"
+    }
+  ],
+  "errors": []
+}

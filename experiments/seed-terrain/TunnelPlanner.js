@@ -1,4 +1,4 @@
-import { CONNECTIVITY } from './networkStrategies.js';
+import { CONNECTIVITY, CONNECTIVITY_G01B, NETWORK_COMMON } from './networkStrategies.js';
 import { MinHeap, findCrossings } from './NetworkGenerator.js';
 
 // 03.2 connectivity planner: links road components and missing edge ports that
@@ -17,8 +17,16 @@ const between = (dr, dc) => {
 };
 const SURFACE_KINDS = new Set(['road', 'bridgeCandidate']);
 
-function rasterize(builder, sampler) {
+// GROWTH-01B: versioned connectivity policy (opt-in, scoped to one synchronous call; '03.2' legacy is the default).
+let activePolicy = null;
+export function withConnectivityPolicy(policy, fn) { const before = activePolicy; activePolicy = policy; try { return fn(); } finally { activePolicy = before; } }
+export const connectivityPolicy = () => activePolicy;
+
+function rasterize(builder, sampler, prefer = null) {
   const components = builder.components(kind => kind !== 'canal').sort((a, b) => b.length - a.length || a.nodes[0].localeCompare(b.nodes[0]));
+  // ORIGIN-01 (optional): the component that holds an inherited road end (prefer: [{ x, z }]) is the main network, so
+  // other pieces are linked to the roads that continue the existing world, not to the longest local piece.
+  if (prefer?.length) { const i = components.findIndex(c => c.nodes.some(id => { const n = builder.nodes.get(id); return n && prefer.some(p => Math.hypot(p.x - n.x, p.z - n.z) < 2); })); if (i > 0) components.unshift(...components.splice(i, 1)); }
   const componentOf = new Map();
   components.forEach((component, index) => component.edges.forEach(edgeId => componentOf.set(edgeId, index)));
   const cells = new Map();
@@ -41,7 +49,7 @@ function rasterize(builder, sampler) {
       }
     }
   }
-  return { components, cells, blocked };
+  return { components, cells, blocked, componentOf };
 }
 
 // Grade-limited 16-direction Dijkstra. Returns { path, cost } to the first goal, or
@@ -114,6 +122,68 @@ function crossesNetwork(builder, points, ignoreKinds = new Set(['canal', 'tunnel
     }
   }
   return false;
+}
+
+// GROWTH-01B diagnostic: the first reason crossesNetwork() would give, with the owner of the edge or node involved
+// (the piece being linked, the main network, or another piece). Pure; recorded in G01B decisions only.
+function crossingDetail(builder, points, componentOfEdge, sourceIndex, mainIndex) {
+  const owner = idx => (idx === sourceIndex ? 'source piece' : idx === mainIndex ? 'main network' : 'other piece');
+  const candidate = { id: '__candidate', kind: 'road', points };
+  const edges = [candidate, ...[...builder.edges.values()].filter(edge => edge.kind !== 'canal' && edge.kind !== 'tunnel')];
+  const pair = findCrossings(edges).find(x => x.includes('__candidate'));
+  if (pair) { const other = pair.find(id => id !== '__candidate'); return { kind: 'crossing', owner: owner(componentOfEdge.get(other)) }; }
+  const ends = [points[0], points.at(-1)];
+  for (const node of builder.nodes.values()) {
+    if (ends.some(end => Math.hypot(end.x - node.x, end.z - node.z) < 1e-6)) continue;
+    for (let i = 1; i < points.length; i += 1) {
+      const a = points[i - 1]; const b = points[i]; const length2 = (b.x - a.x) ** 2 + (b.z - a.z) ** 2 || 1;
+      const t = Math.max(0, Math.min(1, ((node.x - a.x) * (b.x - a.x) + (node.z - a.z) * (b.z - a.z)) / length2));
+      if (Math.hypot(node.x - (a.x + (b.x - a.x) * t), node.z - (a.z + (b.z - a.z) * t)) < 0.5) { const e = [...node.edges][0]; return { kind: 'nearTouch', owner: owner(componentOfEdge.get(e)), segment: i, of: points.length - 1 }; }
+    }
+  }
+  return null;
+}
+
+// GROWTH-01B: anchor a link at its real contacts. The grid path of a link starts in a cell of the piece and ends in a cell
+// of the main network, so it can pass over the piece's own end node or edge, or meet a main road before its goal cell;
+// 03.2 then rejects the link as "crossing the network" although the road it touches is the one it is meant to join.
+// The link is cut to the part between its LAST contact (< 0.5 m) with the source piece and its FIRST contact with the main
+// network after that, and attached there (a T-junction on the real road). The kept part is a sub-path of the same
+// grade-limited route; a crossing of any third road still rejects the link (checked again afterwards).
+function contactsOf(builder, componentOf, index) { const out = []; for (const e of builder.edges.values()) if (componentOf.get(e.id) === index && SURFACE_KINDS.has(e.kind) && e.kind === 'road') out.push(e); return out; }
+function nearestOn(edges, p) {
+  let best = null;
+  for (const e of edges) for (let i = 0; i < e.points.length - 1; i += 1) {
+    const a = e.points[i]; const b = e.points[i + 1]; const l2 = (b.x - a.x) ** 2 + (b.z - a.z) ** 2 || 1e-12;
+    const t = Math.max(0, Math.min(1, ((p.x - a.x) * (b.x - a.x) + (p.z - a.z) * (b.z - a.z)) / l2));
+    const q = { x: a.x + (b.x - a.x) * t, z: a.z + (b.z - a.z) * t }; const d = Math.hypot(q.x - p.x, q.z - p.z);
+    if (!best || d < best.d - 1e-9) best = { d, edgeId: e.id, segIndex: i, point: q };
+  }
+  return best;
+}
+function anchorToContacts(builder, points, componentOf, sourceIndex, mainIndex, sampler = null) {
+  const source = contactsOf(builder, componentOf, sourceIndex); const main = contactsOf(builder, componentOf, mainIndex);
+  if (!source.length || !main.length) return null;
+  const samples = []; // densified polyline: { p, vertex index before it }
+  for (let i = 1; i < points.length; i += 1) { const a = points[i - 1]; const b = points[i]; const n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / 0.25)); for (let k = i === 1 ? 0 : 1; k <= n; k += 1) samples.push({ p: { x: a.x + (b.x - a.x) * k / n, z: a.z + (b.z - a.z) * k / n }, seg: i }); }
+  let last = -1; for (let k = 0; k < samples.length; k += 1) if (nearestOn(source, samples[k].p).d < 0.5) last = k;
+  if (last < 0) return null;
+  let first = -1; for (let k = last; k < samples.length; k += 1) if (nearestOn(main, samples[k].p).d < 0.5) { first = k; break; }
+  if (first < 0) return null;
+  // A contact closer than 0.75 m to a node of that road attaches AT the node (no sliver segment beside a junction).
+  const snap = (edges, at) => {
+    for (const e of edges) for (const [nodeId, segIndex, point] of [[e.from, 0, e.points[0]], [e.to, e.points.length - 2, e.points.at(-1)]]) {
+      if (Math.hypot(point.x - at.point.x, point.z - at.point.z) < 0.75) return { d: at.d, edgeId: e.id, segIndex, point: { x: point.x, z: point.z }, node: nodeId };
+    }
+    return at;
+  };
+  const startAttach = snap(source, nearestOn(source, samples[last].p)); const endAttach = snap(main, nearestOn(main, samples[first].p));
+  const inner = points.slice(samples[last].seg, samples[first].seg).filter(q => Math.hypot(q.x - startAttach.point.x, q.z - startAttach.point.z) > 0.5 && Math.hypot(q.x - endAttach.point.x, q.z - endAttach.point.z) > 0.5);
+  const out = dedupe([startAttach.point, ...inner, endAttach.point]);
+  if (out.length < 2) return null;
+  // The new end pieces are re-checked against water (the rest is a sub-path of the searched route).
+  if (sampler) for (let i = 1; i < out.length; i += 1) { const a = out[i - 1]; const b = out[i]; const n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / 1)); for (let k = 0; k <= n; k += 1) if (sampler.fields.waterMask[sampler.indexAt(a.x + (b.x - a.x) * k / n, a.z + (b.z - a.z) * k / n)]) return null; }
+  return { points: out, startAttach, endAttach };
 }
 
 // Engineering check of one straight tunnel P → Q. Returns metrics or a rejection reason.
@@ -201,32 +271,72 @@ function missingPortDemands(builder, sampler) {
   return demands;
 }
 
-export function planConnectivity(builder, sampler, transitionWidth) {
+export function planConnectivity(builder, sampler, transitionWidth, prefer = null) {
   const decisions = [];
   const tunnels = [];
   let connectors = 0;
   const attempted = new Set();
+  // GROWTH-01B (policy 'G01B' only): one consistent length rule. Every component that survives the cleanup
+  // (pruneShortComponents at NETWORK_COMMON.minComponentLength) is a link demand; under 03.2 pieces of 150-200 m were kept
+  // but never linked. Pieces whose straight line to the main network crosses water get a bounded land route (below).
+  const g01b = activePolicy === 'G01B';
+  const minLink = g01b ? NETWORK_COMMON.minComponentLength : CONNECTIVITY.minLinkComponentLength;
+  let pass = 1;
   const nextDemand = () => {
-    const { components } = rasterize(builder, sampler);
+    const { components } = rasterize(builder, sampler, prefer);
     if (!components.length) return null;
-    const target = components.slice(1).find(component => component.length >= CONNECTIVITY.minLinkComponentLength && !attempted.has(component.nodes.slice().sort()[0]));
+    const target = components.slice(1).find(component => component.length >= minLink && !attempted.has(component.nodes.slice().sort()[0]));
     if (target) { attempted.add(target.nodes.slice().sort()[0]); return { type: 'component', length: target.length, key: target.nodes.slice().sort()[0] }; }
     return null;
   };
 
+  // GROWTH-01B: water between the piece and the main network. The straight line is not a route: search a land route with
+  // the existing grade-limited surface search (water, slopes above the mountain-road limit, the chunk edge and existing
+  // roads are impassable; no corner cutting). Built only if it is feasible (no crossing, grade ok) and within the bounded
+  // length; otherwise the piece is kept and recorded exactly as under 03.2 (no bridge, no virtual link, no pruning).
+  const landRouteAroundWater = (builder, sampler, raster, sourceCells, goalSet, demand, record) => {
+    const W = CONNECTIVITY_G01B.landRouteAroundWater;
+    const search = mountainSearch(sampler, { sources: sourceCells, goal: cell => goalSet.has(cell), blocked: raster.blocked, maxCost: W.maxSearchCost });
+    let surface = null;
+    if (search) {
+      const startAttach = raster.cells.get(search.path[0]); const endAttach = raster.cells.get(search.path.at(-1));
+      const points = dedupe([...(startAttach ? [startAttach.point] : []), ...search.path.map(cell => sampler.toWorld(cell)), endAttach.point]);
+      surface = { points, length: pathLength(points), cost: search.cost, startAttach, endAttach };
+      if (crossesNetwork(builder, points)) {
+        const cross = crossingDetail(builder, points, raster.componentOf, raster.components.findIndex(c => c.nodes.slice().sort()[0] === demand.key), 0);
+        const anchored = cross && cross.owner !== 'other piece' ? anchorToContacts(builder, points, raster.componentOf, raster.components.findIndex(c => c.nodes.slice().sort()[0] === demand.key), 0, sampler) : null;
+        if (anchored && !crossesNetwork(builder, anchored.points)) surface = { ...surface, ...anchored, length: pathLength(anchored.points), anchoredAtContact: { was: cross } }; else surface.cross = cross;
+      }
+      surface.reason = crossesNetwork(builder, surface.points) ? 'crosses existing network' : !gradeOk(sampler, surface.points) ? 'attach segment exceeds grade' : surface.length > W.maxLengthM ? `route ${surface.length.toFixed(0)} m > ${W.maxLengthM} m` : connectors >= CONNECTIVITY.maxSurfaceConnectors ? 'surface connector limit reached' : null;
+    }
+    record.surface = surface ? { feasible: !surface.reason, length: surface.length, cost: surface.cost, reason: surface.reason, ...(surface.cross ? { cross: surface.cross } : {}), ...(surface.anchoredAtContact ? { anchoredAtContact: surface.anchoredAtContact } : {}) } : { feasible: false, reason: `no grade-limited land route within search cost ${W.maxSearchCost}` };
+    if (!surface || surface.reason) { record.decision = 'skipped'; record.reason = `water between; no bounded land route (${record.surface.reason}); piece kept as under 03.2`; return record; }
+    if (surface.startAttach) builder.splitEdgeAt(surface.startAttach.edgeId, surface.startAttach.segIndex, surface.startAttach.point);
+    builder.splitEdgeAt(surface.endAttach.edgeId, surface.endAttach.segIndex, surface.endAttach.point);
+    builder.edge(surface.points, { kind: 'road', roadClass: CONNECTIVITY.mountainRoad.roadClass, width: CONNECTIVITY.mountainRoad.width, source: surface.anchoredAtContact ? 'land connector around water, anchored at contact (G01B)' : 'land connector around water (G01B)', rule: 'mountain' });
+    connectors += 1;
+    record.decision = 'surface'; record.reason = `land route around water: ${surface.length.toFixed(0)} m (straight gap ${record.straightDistance.toFixed(0)} m)`;
+    return record;
+  };
+
   const process = demand => {
-    const raster = rasterize(builder, sampler);
+    const raster = rasterize(builder, sampler, prefer);
     const main = raster.components[0];
     const mainIndex = 0;
-    const record = { demand: { type: demand.type, side: demand.side, length: demand.length, runLength: demand.runLength } };
-    if (!main || main.length < CONNECTIVITY.minLinkComponentLength) { record.decision = 'skipped'; record.reason = 'no main network'; return record; }
+    const record = { demand: { type: demand.type, side: demand.side, length: demand.length, runLength: demand.runLength }, ...(g01b ? { policy: 'G01B', pass } : {}) };
+    if (!main || main.length < minLink) { record.decision = 'skipped'; record.reason = 'no main network'; return record; }
     const targetIndex = demand.type === 'component' ? raster.components.findIndex(component => component.nodes.slice().sort()[0] === demand.key) : -1;
     const mainCells = [...raster.cells].filter(([, entry]) => entry.component === mainIndex);
     const sourceCells = demand.type === 'component' ? [...raster.cells].filter(([, entry]) => entry.component === targetIndex).map(([cell]) => cell) : [demand.cell];
     const goalSet = new Set(mainCells.map(([cell]) => cell));
     const closest = closestDistance(sourceCells.map(cell => sampler.toWorld(cell)), mainCells.map(([cell]) => sampler.toWorld(cell)));
     record.straightDistance = closest.distance;
-    if (closest.pair && waterBetween(sampler, closest.pair[0], closest.pair[1])) { record.decision = 'skipped'; record.reason = 'water between (bridge policy, not tunnel)'; return record; }
+    const wet = Boolean(closest.pair && waterBetween(sampler, closest.pair[0], closest.pair[1]));
+    if (wet && (!g01b || demand.type !== 'component')) { record.decision = 'skipped'; record.reason = 'water between (bridge policy, not tunnel)'; return record; } // G01B routes around water only to join pieces, never to open a new edge port
+    // Pass 1 keeps the 03.2 decision (all ordinary links first); pass 2 is the fallback that routes around water, so a new
+    // detour can never take the corridor of a link 03.2 would have built.
+    if (wet && pass === 1) { record.decision = 'skipped'; record.reason = 'water between (bridge policy, not tunnel); land route deferred to pass 2'; return record; }
+    if (wet) return landRouteAroundWater(builder, sampler, raster, sourceCells, goalSet, demand, record);
 
     // Surface route.
     const blocked = raster.blocked;
@@ -239,11 +349,19 @@ export function planConnectivity(builder, sampler, transitionWidth) {
       const length = pathLength(points);
       const direct = Math.hypot(points.at(-1).x - points[0].x, points.at(-1).z - points[0].z) || 1;
       surface = { points, cost: search.cost, length, detourRatio: length / direct, crosses: crossesNetwork(builder, points), startAttach, endAttach: raster.cells.get(end) };
+      if (surface.crosses && g01b && demand.type === 'component') {
+        const cross = crossingDetail(builder, surface.points, raster.componentOf, targetIndex, mainIndex);
+        const anchored = cross && cross.owner !== 'other piece' ? anchorToContacts(builder, surface.points, raster.componentOf, targetIndex, mainIndex, sampler) : null;
+        if (anchored && !crossesNetwork(builder, anchored.points)) {
+          const length = pathLength(anchored.points); const direct = Math.hypot(anchored.points.at(-1).x - anchored.points[0].x, anchored.points.at(-1).z - anchored.points[0].z) || 1;
+          surface = { ...surface, ...anchored, length, detourRatio: length / direct, crosses: false, anchoredAtContact: { was: cross } };
+        } else surface = { ...surface, cross: { ...cross, anchoring: !cross ? null : cross.owner === 'other piece' ? 'not tried (third road)' : !anchored ? 'no contact pair on the path' : 'anchored link still crosses a road', after: anchored ? crossingDetail(builder, anchored.points, raster.componentOf, targetIndex, mainIndex) : null, anchoredLengthM: anchored ? Math.round(pathLength(anchored.points)) : null } };
+      }
       if (surface.crosses) surface = { ...surface, feasible: false, reason: 'crosses existing network' };
-      else if (!gradeOk(sampler, points)) surface = { ...surface, feasible: false, reason: 'attach segment exceeds grade' };
+      else if (!gradeOk(sampler, surface.points)) surface = { ...surface, feasible: false, reason: 'attach segment exceeds grade' };
       else surface.feasible = true;
     }
-    record.surface = surface ? { feasible: surface.feasible, length: surface.length, cost: surface.cost, detourRatio: surface.detourRatio, reason: surface.reason } : { feasible: false, reason: 'no grade-limited path' };
+    record.surface = surface ? { feasible: surface.feasible, length: surface.length, cost: surface.cost, detourRatio: surface.detourRatio, reason: surface.reason, ...(surface.cross ? { cross: surface.cross } : {}), ...(surface.anchoredAtContact ? { anchoredAtContact: surface.anchoredAtContact } : {}) } : { feasible: false, reason: 'no grade-limited path' };
     const surfaceOk = surface?.feasible;
 
     // Tunnel candidates (only when the surface route is missing or a long detour).
@@ -335,7 +453,7 @@ export function planConnectivity(builder, sampler, transitionWidth) {
     if (surfaceOk && connectors < CONNECTIVITY.maxSurfaceConnectors) {
       if (demand.type === 'component' && surface.startAttach) builder.splitEdgeAt(surface.startAttach.edgeId, surface.startAttach.segIndex, surface.startAttach.point);
       builder.splitEdgeAt(surface.endAttach.edgeId, surface.endAttach.segIndex, surface.endAttach.point);
-      builder.edge(surface.points, { kind: 'road', roadClass: CONNECTIVITY.mountainRoad.roadClass, width: CONNECTIVITY.mountainRoad.width, source: 'mountain connector', rule: 'mountain' });
+      builder.edge(surface.points, { kind: 'road', roadClass: CONNECTIVITY.mountainRoad.roadClass, width: CONNECTIVITY.mountainRoad.width, source: surface.anchoredAtContact ? 'mountain connector, anchored at contact (G01B)' : 'mountain connector', rule: 'mountain' });
       connectors += 1;
       record.decision = 'surface';
       record.reason = consider ? (best ? 'tunnel not cheaper enough' : 'no tunnel candidate passed the checks') : `detour ${surface.detourRatio.toFixed(2)} ≤ ${rules.maxDetourRatio} or no tunnel eligible`;
@@ -343,10 +461,17 @@ export function planConnectivity(builder, sampler, transitionWidth) {
     }
     record.decision = 'unresolved';
     record.reason = surfaceOk ? 'surface connector limit reached' : 'no surface route and no valid tunnel';
+    // ORIGIN-01 (prefer given, growth from inherited roads only): a piece that cannot legally join the roads that continue
+    // the world is not built; its land stays open. Water-separated pieces are skipped above and kept.
+    if (g01b && pass === 2) { record.reason += '; pass 2 (G01B): kept, a retry never removes a piece'; return record; }
+    if (prefer?.length && demand.type === 'component' && targetIndex > 0) { raster.components[targetIndex].edges.forEach(id => builder.removeEdge(id)); for (const id of raster.components[targetIndex].nodes) if (!builder.nodes.get(id)?.edges.size) builder.nodes.delete(id); record.pruned = true; record.reason += '; not built (no legal link to the inherited roads)'; }
     return record;
   };
 
   for (let demand = nextDemand(); demand; demand = nextDemand()) decisions.push(process(demand));
+  // GROWTH-01B: one bounded second pass over the pieces still separate: tested against the main network as it now stands
+  // (later links may have brought it closer), with the land route around water enabled. No piece is tested more than twice.
+  if (g01b) { pass = 2; attempted.clear(); for (let demand = nextDemand(); demand; demand = nextDemand()) decisions.push(process(demand)); }
   for (const demand of missingPortDemands(builder, sampler)) decisions.push(process(demand));
   return { decisions, tunnels: tunnels.length, connectors };
 }

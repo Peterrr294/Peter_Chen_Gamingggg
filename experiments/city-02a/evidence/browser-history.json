@@ -1,0 +1,146 @@
+{
+  "version": "CITY-02A/ocean-world/v1",
+  "config": {
+    "version": "CITY-02A/ocean-world/v1",
+    "genesis": "CITY-02A/terrain-genesis/v1",
+    "worldSeed": 6202,
+    "minSeparationM": 4096,
+    "extent": {
+      "gx0": -6,
+      "gx1": 6,
+      "gy0": -6,
+      "gy1": 6
+    },
+    "tileM": 256,
+    "policies": {
+      "network": "g01b",
+      "geometry": "g02b",
+      "transition": "PLAY-01E/negotiation-v2",
+      "terrain": "ocean + emergence events"
+    },
+    "configId": "9ee94a29"
+  },
+  "history": [
+    {
+      "index": 1,
+      "kind": "plant",
+      "dna": "manhattanGrid",
+      "x": -2048,
+      "z": 0,
+      "parentHash": "35d9a123",
+      "resultHash": "58398f8b",
+      "id": "edc39a4c"
+    },
+    {
+      "index": 2,
+      "kind": "plant",
+      "dna": "veniceWaterNetwork",
+      "x": 2150,
+      "z": 0,
+      "parentHash": "58398f8b",
+      "resultHash": "580f52ba",
+      "id": "34cefb2e"
+    },
+    {
+      "index": 3,
+      "kind": "emerge",
+      "seedId": "seed-1",
+      "parentHash": "580f52ba",
+      "resultHash": "f6d83826",
+      "id": "1a9d935c"
+    },
+    {
+      "index": 4,
+      "kind": "found",
+      "seedId": "seed-1",
+      "parentHash": "f6d83826",
+      "resultHash": "1769e024",
+      "id": "75f40661"
+    },
+    {
+      "index": 5,
+      "kind": "emerge",
+      "seedId": "seed-2",
+      "parentHash": "1769e024",
+      "resultHash": "a60b6de6",
+      "id": "6cd0b0f3"
+    },
+    {
+      "index": 6,
+      "kind": "found",
+      "seedId": "seed-2",
+      "parentHash": "a60b6de6",
+      "resultHash": "c88a4022",
+      "id": "8fa397bb"
+    },
+    {
+      "index": 7,
+      "kind": "expand",
+      "city": "manhattanGrid",
+      "parentHash": "c88a4022",
+      "resultHash": "d584373f",
+      "id": "92d691c7"
+    },
+    {
+      "index": 8,
+      "kind": "play",
+      "intent": {
+        "gestureId": "gesture-1",
+        "interaction": "touch",
+        "position": {
+          "x": -2154.7035483870964,
+          "z": -298.14870967741945
+        },
+        "direction": {
+          "x": 0,
+          "z": 0
+        }
+      },
+      "parentHash": "d584373f",
+      "resultHash": "68d329bd",
+      "id": "26072818"
+    }
+  ],
+  "resultHash": "68d329bd",
+  "emergence": [
+    {
+      "version": "CITY-02A/terrain-genesis/v1",
+      "kind": "emerge",
+      "ordinal": 1,
+      "seedId": "seed-1",
+      "centre": {
+        "x": -2048,
+        "z": 0
+      },
+      "radiusM": 880,
+      "reason": "germination of the Manhattan seed",
+      "id": "aeeda753"
+    },
+    {
+      "version": "CITY-02A/terrain-genesis/v1",
+      "kind": "emerge",
+      "ordinal": 2,
+      "seedId": "seed-2",
+      "centre": {
+        "x": 2150,
+        "z": 0
+      },
+      "radiusM": 880,
+      "reason": "germination of the Venice seed",
+      "id": "988a2e94"
+    },
+    {
+      "version": "CITY-02A/terrain-genesis/v1",
+      "kind": "emerge",
+      "ordinal": 3,
+      "seedId": null,
+      "centre": {
+        "x": -512,
+        "z": 0
+      },
+      "radiusM": 880,
+      "reason": "Manhattan frontier land beyond c_-2_0",
+      "id": "37c3cb7a"
+    }
+  ]
+}

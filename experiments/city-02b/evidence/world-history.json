@@ -1,0 +1,108 @@
+{
+  "version": "CITY-02B/grid-world/v1",
+  "config": {
+    "version": "CITY-02B/grid-world/v1",
+    "worldSeed": 6202,
+    "terrain": "shared continuous terrain (hidden until generated)",
+    "grid": {
+      "version": "CITY-02B/canonical-grid/v1",
+      "dna": "manhattanGrid",
+      "axisDeg": 0
+    },
+    "spacing": {
+      "differentDNAM": 4096,
+      "sameDNAM": 3072
+    },
+    "extent": {
+      "gx0": -10,
+      "gx1": 6,
+      "gy0": -8,
+      "gy1": 6
+    },
+    "policies": {
+      "network": "g01b",
+      "geometry": "g02b",
+      "transition": "off (CITY-02B: no cross-DNA negotiation)"
+    },
+    "configId": "cc2f7d6c"
+  },
+  "history": [
+    {
+      "index": 1,
+      "kind": "plant",
+      "dna": "manhattanGrid",
+      "x": -4056,
+      "z": 30,
+      "parentHash": "25d2cb4f",
+      "resultHash": "972554f7",
+      "id": "156ef43a"
+    },
+    {
+      "index": 2,
+      "kind": "plant",
+      "dna": "veniceWaterNetwork",
+      "x": -4100,
+      "z": -4150,
+      "parentHash": "972554f7",
+      "resultHash": "d064be67",
+      "id": "de31feb8"
+    },
+    {
+      "index": 3,
+      "kind": "found",
+      "originId": "origin-1",
+      "parentHash": "d064be67",
+      "resultHash": "45b2917b",
+      "id": "1f282141"
+    },
+    {
+      "index": 4,
+      "kind": "found",
+      "originId": "origin-2",
+      "parentHash": "45b2917b",
+      "resultHash": "dbedcd5a",
+      "id": "a56ecd31"
+    },
+    {
+      "index": 5,
+      "kind": "grow",
+      "city": "manhattanGrid",
+      "gx": -3,
+      "gy": 0,
+      "parentHash": "dbedcd5a",
+      "resultHash": "c6c4ea2a",
+      "id": "902d55c0"
+    },
+    {
+      "index": 6,
+      "kind": "grow",
+      "city": "veniceWaterNetwork",
+      "gx": -5,
+      "gy": -4,
+      "parentHash": "c6c4ea2a",
+      "resultHash": "306de0d2",
+      "id": "fb61d2b5"
+    },
+    {
+      "index": 7,
+      "kind": "grow",
+      "city": "manhattanGrid",
+      "gx": -4,
+      "gy": -1,
+      "parentHash": "306de0d2",
+      "resultHash": "5b65e81f",
+      "id": "a4f6df22"
+    },
+    {
+      "index": 8,
+      "kind": "grow",
+      "city": "veniceWaterNetwork",
+      "gx": -4,
+      "gy": -3,
+      "parentHash": "5b65e81f",
+      "resultHash": "5cba09d4",
+      "id": "0d8702b2"
+    }
+  ],
+  "resultHash": "5cba09d4"
+}

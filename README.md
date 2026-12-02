@@ -1,19 +1,40 @@
 # Procedural Mini World — A City of Cities
 
-A controllable procedural world driven by real urban spatial relations. Terrain is generated city-neutral first; a **City DNA** (Venice, Manhattan, Fez, Amsterdam, Lisbon, Chicago) is matched to it and drives roads, blocks, parcels, and grey-box buildings. Since 2026-10-28 the six cities start from their own core chunks and **grow** into a shared world. It is a research prototype, not a game and not a visual copy of any city.
+**REBOOT-01** is the active capstone for Cornell DESIGN 6197/4197, Procedural World Building. Found cities on a seeded island and grow them into a shared street and canal network. Local City DNA shapes the resulting neighbourhoods, from the first roads through to parcels, buildings and flora.
+
+[Capstone source](./experiments/reboot-01/) · [Run locally](#run-locally) · [Technical architecture](./docs/procedural-mini-world/REBOOT-01-TECHNICAL-ARCHITECTURE.md) · **[External assets and attributions](./ATTRIBUTIONS.md)** · [Historical exercises](#exercises)
+
+![Seed 6202 showing Manhattan and Chicago growing alongside the central mountain massif, with the Lab bar visible](./docs/assets/screenshots/procedural-mini-world/reboot-01-slope-gate-fix-after.png)
+
+## Algorithms Used
+
+- **Terrain and water.** A polar signed-distance-like field with six seeded harmonics shapes the island and sheltered harbours. Ridged FBM forms mountain spurs on bowed massifs, and a sine-plus-FBM river cuts across the island. A 6 m raster supplies height, river wetness and slope to the generators.
+- **Network, parcels and buildings.** A shared 40 m seeded lattice warps by local DNA influence and classifies edges as roads, canals, alleys and crossings. Network edges enclose blocks. Lattice-aligned oriented bounds and a sub-grid support frontage-based parcel subdivision, with court and setback masks traced into extruded buildings.
+- **Slope, flora and scatter.** Founding and development screen both average and peak slope. The Class 06 maximum is 33° and urban blocks enter the cliff reserve above 28° mean. Grid- and canal-dominant blocks use 26° peak and 18° mean limits. The flora generator builds nine botanical silhouettes. Rural scatter uses a separate ≤33° slope gate, water and noise fields, and urban clearances.
+- **Agent behaviour.** Four FSM states govern commuting, plaza gathering, wandering and canal cruising. A mode-filtered network supplies routes, and look-ahead perception triggers yielding at leaders, junctions and narrow bridges.
+- **Atmosphere and audio.** A 3D wind vector field drives mist and particles. Seeded cumulus clouds cast shader-projected shadows, and Rain Squall adds slanted rain and storm haze. Web Audio oscillators synthesize feedback for card, founding, development and inspection actions.
+
+## What Drives the Simulation
+
+The **World Seed** sets reproducible terrain and spatial noise. A five-stage City DNA pipeline runs **placement → network → zoning → morphology → flora and narrative**. The authoritative world saves an event log of **Found** and **Develop** actions. Replaying the same log with the same generator and DNA specs rebuilds the world. **Pause**, **Step** (1/60 s), **0.25×**, **1×** and **4×** control the simulation clock for agents, water, weather and the timing of Auto-Grow.
+
+## Multiple Output Variants
+
+- **12 built-in City DNAs** include Manhattan, Chicago, Venice, Amsterdam, Paris, Barcelona, Lisbon, Santorini, Tokyo, Kyoto, Fez and Singapore. Place two origins to see their rules blend where influence overlaps. **+ Custom City** accepts form fields and JSON, and the browser API registers custom DNA in the same pipeline.
+- **World Seed** varies island coastline, mountains, river, harbours, network noise and scatter. Holding the seed fixed isolates the effect of changing origin positions, DNA, directives or Skyline Density.
+- **Four weather modes** (Clear, Breeze, Coastal Fog, Rain Squall) and **six shader views** (Painterly, Slope & Cliffs, Hypsometric, Normals, Wireframe, DNA Blend) show alternative presentations of the generated world. **Archipelago** archives multiple island seeds and action histories for replay.
 
 > **Research question:** How can distinct urban identities emerge, expand, and collectively form a world through procedural growth?
 > *(Original question, 2026-10-17: how can city characteristics be encoded as controllable rules, and how is identity kept, weakened, or re-formed when rules change, mix, or are stitched together?)*
 
-## Current Work
+## Historical Research Checkpoint
 
 | | |
 | --- | --- |
-| **Stage** | Website WEB-01 released and frozen. Research returns to growth: road-first growth and encounters in the multi-city scheduler (proposed G02c, G03c). No task is accepted yet. Status authority: [compass §1 and §5](./docs/procedural-mini-world/FINAL-EXPERIMENT-LOG.md) |
-| **Question now** | Can grown chunks continue their city's streets, and can cities meet by growth rather than by hand? |
-| **Site** | <https://gameeeee-zc626.web.app> · `main` at `ad6acd6`, tag `release/city-of-cities-web-v1`. Work continues on `experiment/procedural-growing-world`. |
-| **Code** | [experiments/city-of-cities/](./experiments/city-of-cities/) · verifiers in [scripts/](./scripts/) (`verify-city-of-cities`, `verify-city-growth`, `verify-city-territory`) |
-| **Waiting for review** | G03b, G02b, G03a, G02 (+ G01-FIX), G01-MO, the Research Compass. **No task has been accepted yet**; passing verifiers check data, not spatial quality. |
+| **Stage** | WEB-01 exhibition release and six-city chunk-growth research. The [compass §1 and §5](./docs/procedural-mini-world/FINAL-EXPERIMENT-LOG.md) records later milestones. |
+| **Research question** | Can grown chunks continue their city's streets, and can cities meet through growth? |
+| **Site** | <https://gameeeee-zc626.web.app> · WEB-01 checkpoint at `ad6acd6`, tag `release/city-of-cities-web-v1`. |
+| **Code** | [experiments/city-of-cities/](./experiments/city-of-cities/) · historical verifiers in [scripts/](./scripts/). |
 
 ![Seed 6201 after 30 growth steps: six coloured city territories, 36 chunks, arrows showing which chunk each one grew from](./docs/assets/screenshots/procedural-mini-world/g02-growth-step30-after.png)
 
@@ -46,7 +67,7 @@ Local only = not deployed. Start with `npm install` then `npm run dev` and open 
 1. [Knowledge base home](./docs/procedural-mini-world/README.md): question, status words, and the research path diagrams that explain why each exercise led to the next.
 2. [System Architecture](./docs/procedural-mini-world/03-generative-system/system-architecture.md): the single-chunk chain everything else reuses.
 3. [World Grid & Seam](./docs/procedural-mini-world/03-generative-system/world-grid-and-seam.md): the static world and why its preset layout became a limit.
-4. [A City of Cities — Research Compass](./docs/procedural-mini-world/A-City-of-Cities-Research-Compass.md): the current framing, hypotheses H1–H3, and the G00–G05 roadmap.
+4. [A City of Cities — Research Compass](./docs/procedural-mini-world/A-City-of-Cities-Research-Compass.md): the research framing, hypotheses H1–H3, and the G00–G05 roadmap.
 5. [G01](./docs/procedural-mini-world/A-City-of-Cities/G01-Multi-Origin-Initialization.md) → [G02](./docs/procedural-mini-world/A-City-of-Cities/G02-Procedural-Urban-Growth.md) → [G03a](./docs/procedural-mini-world/A-City-of-Cities/G03a-Urban-Territory.md): origins, growth, territory.
 6. [Project Feedback](./docs/procedural-mini-world/PROJECT-FEEDBACK.md): AI review of every part, with the smallest next check for each.
 
@@ -67,13 +88,15 @@ The repository root is also an Obsidian vault (`.obsidian/`). All links are rela
 
 ## Run Locally
 
-Node.js 20+ (or the portable copy that `dev.cmd` / `build.cmd` expect in `.tools/`). Verifiers drive an installed Google Chrome through `playwright-core`.
+Use Node.js 20.19 or later in the 20.x series, or Node.js 22.12 or later. Start Vite and open the REBOOT-01 route below. Drag a city card onto the map, double-click its preview to found it, then select frontier blocks or **Grow Wave** to develop.
 
 ```powershell
 npm install
-npm run dev                              # http://localhost:5173/
-node scripts/verify-city-territory.mjs   # each task has scripts/verify-<name>.mjs
-node scripts/verify-markdown-links.mjs   # documentation link check
+npm run dev                              # http://localhost:5173/experiments/reboot-01/?seed=6202
+node scripts/verify-reboot-01.mjs
+node scripts/verify-reboot-01-g2.mjs
+node scripts/verify-reboot-01-m1.mjs
+node scripts/verify-markdown-links.mjs
 ```
 
-Stack: JavaScript (ES modules), Three.js 0.180, Vite 7, lil-gui, Firebase Hosting; no game engine. Public site: <https://gameeeee-zc626.web.app/#miniWorld> (deployed from `main` by `.github/workflows/firebase-hosting-merge.yml`). The archived Terrain Seam page needs git-ignored local models; see [Local model files](./docs/projects/flavor-clash/terrain-seam-building-scatter.md).
+REBOOT-01 uses JavaScript ES modules, Three.js 0.180 and Vite 7. The archived Terrain Seam page needs git-ignored local models. [Local model files](./docs/projects/flavor-clash/terrain-seam-building-scatter.md)

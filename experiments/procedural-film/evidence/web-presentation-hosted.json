@@ -1,0 +1,102 @@
+{
+  "task": "WEB-PRESENTATION",
+  "label": "hosted",
+  "base": "https://gameeeee-zc626--pwb-presentation-20261111-55rowtv7.web.app/",
+  "testedAt": "2026-11-11T15:41:17.113Z",
+  "checks": [
+    {
+      "name": "root homepage loads and links to the presentation",
+      "pass": true,
+      "detail": "./experiments/procedural-film/index.html?presentation=1"
+    },
+    {
+      "name": "presentation page loads with real live generation (chapter 01, WebGL, Manhattan region generated)",
+      "pass": true,
+      "detail": "{\"chapter\":1,\"webgl\":true,\"title\":\"A City of Cities\",\"card\":\"From Terrain to City\"}; ready in 4231 ms"
+    },
+    {
+      "name": "Play / Pause toggles the film timeline",
+      "pass": true,
+      "detail": "true → false → true"
+    },
+    {
+      "name": "existing speed control works inside the presentation bar",
+      "pass": true,
+      "detail": "rate 2"
+    },
+    {
+      "name": "chapter 02 switches the live generation to Fez rules and shows the real meeting-edge capture",
+      "pass": true,
+      "detail": "{\"chapter\":2,\"inset\":2176}"
+    },
+    {
+      "name": "chapter 03 shows the real TWIN-04 captures, advances on the keyboard and links the stable world",
+      "pass": true,
+      "detail": "slide 0 → 1; links ../city-of-cities/index.html?world=twin"
+    },
+    {
+      "name": "chapter 04 is labelled experimental, shows the land-use legend and links zoning, frontier and combined modes",
+      "pass": true,
+      "detail": "Chapter 04 · experimental; ../city-of-cities/index.html?world=twin&zoning=1, ../city-of-cities/index.html?world=twin&frontierGrowth=1, ../city-of-cities/index.html?world=twin&frontierGrowth=1&zoning=1"
+    },
+    {
+      "name": "Inspect Algorithm opens the existing Algorithm Inspector (returns to the live chapter)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Explore 3D World switches the film to its free orbit view",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Fullscreen button enters fullscreen without an error",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "stable Twin World loads from the production build (TWIN-04 snapshot, 36 regions, RoadGraph path 6,495 m) and the camera orbits and zooms",
+      "pass": true,
+      "detail": "ready in 47048 ms; https://gameeeee-zc626--pwb-presentation-20261111-55rowtv7.web.app/assets/twin-04-manhattan-fez-6202-BIbcBFbI.json"
+    },
+    {
+      "name": "zoning experiment loads (land use on)",
+      "pass": true,
+      "detail": "ready in 48271 ms"
+    },
+    {
+      "name": "frontier growth experiment opens the TWIN-07 run with its query intact (not the old frontier overlay flag)",
+      "pass": true,
+      "detail": "ready in 47964 ms; https://gameeeee-zc626--pwb-presentation-20261111-55rowtv7.web.app/assets/twin-07-manhattan-fez-6202-DZY7DDDO.json"
+    },
+    {
+      "name": "combined experiment loads (frontier growth and zoning)",
+      "pass": true,
+      "detail": "ready in 50337 ms"
+    },
+    {
+      "name": "no failed requests (no missing static assets)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no console or page errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "the served film page references the same hashed bundles as the local production build",
+      "pass": true,
+      "detail": "assets/BufferGeometryUtils-CO7UTU0T.js,assets/CityInfluence-DZ5hU7v8.js,assets/OrbitControls-zA-nn0y7.js,assets/RoadMeshBuilder-B0yrNvs3.js,assets/SeededRandom-SYVqDXa3.js,assets/SurfaceQuery-ouds8XP8.js,assets/buildingRules-DoRqP40f.js,assets/growthConfig-Cp8hZ7nt.js,assets/modulepreload-polyfill-B5Qt9EMX.js,assets/noise-wf7YrVny.js,assets/originConfig-CZ7yoPaW.js,assets/preload-helper-BXl3LOEh.js,assets/proceduralFilm-A63cB-3B.js,assets/proceduralFilm-DgjZToBg.css,assets/three.module-fdEaodnU.js,assets/typography-CUsySfTM.css,assets/web01-research-mobile-after-CKXnrLWe.js"
+    }
+  ],
+  "failedRequests": [],
+  "consoleErrors": [],
+  "screens": [
+    "web-presentation-hosted-ch1.png",
+    "web-presentation-hosted-ch2.png",
+    "web-presentation-hosted-ch3.png",
+    "web-presentation-hosted-ch4.png",
+    "web-presentation-hosted-twin.png"
+  ]
+}

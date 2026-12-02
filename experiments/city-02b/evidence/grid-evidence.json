@@ -1,0 +1,1644 @@
+{
+  "task": "CITY-02B orthogonal seed world (Node evidence)",
+  "node": "v24.19.0",
+  "checks": [
+    {
+      "id": "north-aligned",
+      "text": "on three seeds every canonical Manhattan grid segment (primary and secondary, founding and grown regions) deviates 0 deg from world north/east (exact, < 1e-9 deg), and every grid junction is exactly orthogonal",
+      "pass": true,
+      "detail": [
+        {
+          "seed": 6202,
+          "byClass": {
+            "canonical primary": {
+              "edges": 205,
+              "lengthM": 14588,
+              "maxDeviationDeg": 0,
+              "exactEdges": 205
+            },
+            "canonical secondary": {
+              "edges": 241,
+              "lengthM": 36393,
+              "maxDeviationDeg": 0,
+              "exactEdges": 241
+            }
+          },
+          "junction": 0
+        },
+        {
+          "seed": 1009,
+          "byClass": {
+            "canonical primary": {
+              "edges": 210,
+              "lengthM": 15126,
+              "maxDeviationDeg": 0,
+              "exactEdges": 210
+            },
+            "canonical secondary": {
+              "edges": 240,
+              "lengthM": 39063,
+              "maxDeviationDeg": 0,
+              "exactEdges": 240
+            }
+          },
+          "junction": 0
+        },
+        {
+          "seed": 4242,
+          "byClass": {
+            "canonical primary": {
+              "edges": 205,
+              "lengthM": 14224,
+              "maxDeviationDeg": 0,
+              "exactEdges": 205
+            },
+            "canonical secondary": {
+              "edges": 243,
+              "lengthM": 35734,
+              "maxDeviationDeg": 0,
+              "exactEdges": 243
+            }
+          },
+          "junction": 0
+        }
+      ]
+    },
+    {
+      "id": "legacy-differs",
+      "text": "the same sites under the legacy policy take their axis from terrain evidence (at least one seed is visibly rotated), so the change is the explicit DNA policy, not a coincidence",
+      "pass": true,
+      "detail": [
+        {
+          "seed": 6202,
+          "legacy": 89.98
+        },
+        {
+          "seed": 1009,
+          "legacy": 0
+        },
+        {
+          "seed": 4242,
+          "legacy": 69.89
+        }
+      ]
+    },
+    {
+      "id": "grid-valid",
+      "text": "canonical regions are valid: 0 unresolved crossings, every building valid, grown regions continue the parent streets across shared edges, no road sample in water on the authoritative 4 m raster; a refused candidate is withdrawn for that state",
+      "pass": true,
+      "detail": [
+        {
+          "seed": 6202,
+          "crossings": 0,
+          "invalid": 0,
+          "ports": [
+            18,
+            18
+          ],
+          "water": 0,
+          "continuousWater": 8,
+          "grows": [
+            {
+              "cell": [
+                -3,
+                0
+              ],
+              "accepted": true,
+              "reason": null,
+              "ms": 7200
+            },
+            {
+              "cell": [
+                -3,
+                1
+              ],
+              "accepted": true,
+              "reason": null,
+              "ms": 8644
+            }
+          ]
+        },
+        {
+          "seed": 1009,
+          "crossings": 0,
+          "invalid": 0,
+          "ports": [
+            10,
+            10
+          ],
+          "water": 0,
+          "continuousWater": 9,
+          "grows": [
+            {
+              "cell": [
+                1,
+                -1
+              ],
+              "accepted": true,
+              "reason": null,
+              "ms": 7414
+            },
+            {
+              "cell": [
+                2,
+                -1
+              ],
+              "accepted": true,
+              "reason": null,
+              "ms": 8125
+            }
+          ]
+        },
+        {
+          "seed": 4242,
+          "crossings": 0,
+          "invalid": 0,
+          "ports": [
+            17,
+            17
+          ],
+          "water": 0,
+          "continuousWater": 9,
+          "grows": [
+            {
+              "cell": [
+                0,
+                -1
+              ],
+              "accepted": false,
+              "reason": "Candidate refused by the growth validator: The 6 street(s) that lead here belong to land your city cannot reach: water already separates them from your city in c_0_0."
+            },
+            {
+              "cell": [
+                1,
+                0
+              ],
+              "accepted": true,
+              "reason": null,
+              "ms": 6331
+            },
+            {
+              "cell": [
+                1,
+                1
+              ],
+              "accepted": true,
+              "reason": null,
+              "ms": 8365
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "refused-site",
+      "text": "where water separates the streets, each candidate refused by the growth validator is withdrawn for that state and no geometry is created",
+      "pass": true,
+      "detail": [
+        {
+          "cell": [
+            0,
+            -1
+          ],
+          "accepted": false,
+          "reason": "Candidate refused by the growth validator: The 13 street(s) that lead here belong to land your city cannot reach: water already separates them from your city in c_0_0."
+        },
+        {
+          "cell": [
+            1,
+            0
+          ],
+          "accepted": false,
+          "reason": "Candidate refused by the growth validator: The 4 street(s) that lead here belong to land your city cannot reach: water already separates them from your city in c_0_0."
+        },
+        {
+          "cell": [
+            -1,
+            0
+          ],
+          "accepted": false,
+          "reason": "Candidate refused by the growth validator: network integrity: 1 orphan road component(s), 1644 m, on passable land not reachable from the city root"
+        }
+      ]
+    },
+    {
+      "id": "venice-unchanged",
+      "text": "a Venice city generated under the canonical policy is identical to the legacy one (network, blocks, parcels, buildings): the rule binds Manhattan only",
+      "pass": true,
+      "detail": {
+        "canonical": {
+          "height": "66761C4C",
+          "water": "69372035",
+          "network": "62E15FEB",
+          "blocks": "C90CCD07",
+          "parcels": "3FE04075",
+          "buildings": "C29439EF"
+        },
+        "legacy": {
+          "height": "66761C4C",
+          "water": "69372035",
+          "network": "62E15FEB",
+          "blocks": "C90CCD07",
+          "parcels": "3FE04075",
+          "buildings": "C29439EF"
+        },
+        "concentration": 0.688
+      }
+    },
+    {
+      "id": "spacing",
+      "text": "different-DNA origins need 4,096 m and same-DNA 3,072 m (Euclidean, diagonal included); a same-DNA origin that satisfies its spacing is still refused truthfully (engine keys cities by DNA); origins in water or of an unavailable DNA are refused; invalid origins never commit",
+      "pass": true,
+      "detail": {
+        "differentNear": {
+          "ok": false,
+          "reasons": [
+            "Too close to Manhattan (origin-1): 2,078 m, 4,096 m required for a different DNA."
+          ],
+          "spacing": [
+            {
+              "to": "origin-1",
+              "dna": "manhattanGrid",
+              "distanceM": 2078,
+              "requiredM": 4096
+            }
+          ]
+        },
+        "differentDiagonal": {
+          "ok": false,
+          "reasons": [
+            "Too close to Manhattan (origin-1): 3,960 m, 4,096 m required for a different DNA."
+          ],
+          "spacing": [
+            {
+              "to": "origin-1",
+              "dna": "manhattanGrid",
+              "distanceM": 3960,
+              "requiredM": 4096
+            }
+          ]
+        },
+        "sameTooClose": {
+          "ok": false,
+          "reasons": [
+            "Too close to Manhattan (origin-1): 2,600 m, 3,072 m required for the same DNA."
+          ],
+          "spacing": [
+            {
+              "to": "origin-1",
+              "dna": "manhattanGrid",
+              "distanceM": 2600,
+              "requiredM": 3072
+            }
+          ]
+        },
+        "sameSpacingOk": {
+          "ok": false,
+          "reasons": [
+            "Same-DNA spacing is satisfied (3,300 m >= 3,072 m), but a second Manhattan city cannot be committed: the engine keys a city by its DNA id."
+          ],
+          "spacing": [
+            {
+              "to": "origin-1",
+              "dna": "manhattanGrid",
+              "distanceM": 3300,
+              "requiredM": 3072
+            }
+          ]
+        },
+        "venice": {
+          "ok": true,
+          "reasons": [],
+          "spacing": [
+            {
+              "to": "origin-1",
+              "dna": "manhattanGrid",
+              "distanceM": 4180,
+              "requiredM": 4096
+            }
+          ]
+        },
+        "unsupported": {
+          "ok": false,
+          "reasons": [
+            "fezOrganicCore is not an available Urban DNA (available: Manhattan, Venice)."
+          ]
+        },
+        "water": {
+          "ok": false,
+          "reasons": [
+            "The origin point is in water: choose dry land."
+          ],
+          "spacing": [
+            {
+              "to": "origin-1",
+              "dna": "manhattanGrid",
+              "distanceM": 4130,
+              "requiredM": 4096
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "candidates-real",
+      "text": "growth candidates are exactly eligible frontier regions of the real evaluator (road fronts, terrain rules), at most four, each with labels backed by measured values",
+      "pass": true,
+      "detail": {
+        "list": [
+          [
+            -3,
+            0,
+            [
+              "Road network can continue",
+              "Available buildable terrain (99 %)"
+            ]
+          ],
+          [
+            -4,
+            1,
+            [
+              "Road network can continue",
+              "Available buildable terrain (97 %)"
+            ]
+          ],
+          [
+            -4,
+            -1,
+            [
+              "Road network can continue",
+              "Available buildable terrain (88 %)"
+            ]
+          ],
+          [
+            -5,
+            0,
+            [
+              "Road network can continue",
+              "Available buildable terrain (63 %)",
+              "Limited by terrain (water 19 %, mean slope 6.6 deg)"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "invalid-direction",
+      "text": "a growth request that is not an evaluated candidate is refused explicitly and generates nothing (hash unchanged)",
+      "pass": true,
+      "detail": "(-4, -3) is not an eligible growth candidate of Manhattan: nothing is generated."
+    },
+    {
+      "id": "states",
+      "text": "origin states come from committed geometry: PLANTED before founding, ESTABLISHING after the founding region, ESTABLISHED after measured criteria, APPROACHING_ENCOUNTER when territories are one free cell apart",
+      "pass": true,
+      "detail": [
+        [
+          "two plants",
+          [
+            "PLANTED",
+            "PLANTED"
+          ]
+        ],
+        [
+          "found Manhattan",
+          [
+            "ESTABLISHING",
+            "PLANTED"
+          ]
+        ],
+        [
+          "found Venice",
+          [
+            "ESTABLISHING",
+            "ESTABLISHING"
+          ]
+        ],
+        [
+          "Manhattan grows east (candidate)",
+          [
+            "ESTABLISHED",
+            "ESTABLISHING"
+          ]
+        ],
+        [
+          "Venice grows (candidate)",
+          [
+            "ESTABLISHED",
+            "ESTABLISHED"
+          ]
+        ],
+        [
+          "Manhattan grows north",
+          [
+            "ESTABLISHED",
+            "ESTABLISHED"
+          ]
+        ],
+        [
+          "Venice grows south",
+          [
+            "APPROACHING_ENCOUNTER",
+            "APPROACHING_ENCOUNTER"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "roles",
+      "text": "region roles are metadata only: CORE where the other DNA has no influence, ADAPTATION where its influence reaches 0.2; no region is reclassified as a mixed city type",
+      "pass": true,
+      "detail": [
+        {
+          "chunkId": "c_-4_0",
+          "cityId": "manhattanGrid",
+          "role": "CORE",
+          "otherInfluence": 0.008
+        },
+        {
+          "chunkId": "c_-4_-4",
+          "cityId": "veniceWaterNetwork",
+          "role": "CORE",
+          "otherInfluence": 0.009
+        },
+        {
+          "chunkId": "c_-3_0",
+          "cityId": "manhattanGrid",
+          "role": "CORE",
+          "otherInfluence": 0.008
+        },
+        {
+          "chunkId": "c_-5_-4",
+          "cityId": "veniceWaterNetwork",
+          "role": "CORE",
+          "otherInfluence": 0.009
+        },
+        {
+          "chunkId": "c_-4_-1",
+          "cityId": "manhattanGrid",
+          "role": "CORE",
+          "otherInfluence": 0.141
+        },
+        {
+          "chunkId": "c_-4_-3",
+          "cityId": "veniceWaterNetwork",
+          "role": "CORE",
+          "otherInfluence": 0.15
+        }
+      ]
+    },
+    {
+      "id": "independent",
+      "text": "the two cities stay independent: no recorded join between them, no negotiated region, each region generated with its own DNA",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "replay",
+      "text": "the exported configuration and events replay to the identical world",
+      "pass": true,
+      "detail": {
+        "hash": "5cba09d4",
+        "events": 8
+      }
+    },
+    {
+      "id": "undo",
+      "text": "Undo restores the exact previous world",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "regression",
+      "text": "without a canonical scope nothing changes: PLAY-01E initial aa1a5d19, CITY-01 world A 6b657cc9 and CITY-02A d584373f replay exactly",
+      "pass": true,
+      "detail": {
+        "playE": {
+          "initialHash": "aa1a5d19",
+          "ms": 10263
+        },
+        "city01": "6b657cc9",
+        "city02a": "d584373f"
+      }
+    }
+  ],
+  "orientation": [
+    {
+      "seed": 6202,
+      "site": {
+        "x": -4056,
+        "z": 30
+      },
+      "cells": [
+        "c_-4_0",
+        "c_-3_0",
+        "c_-3_1"
+      ],
+      "grows": [
+        {
+          "cell": [
+            -3,
+            0
+          ],
+          "accepted": true,
+          "reason": null,
+          "ms": 7200
+        },
+        {
+          "cell": [
+            -3,
+            1
+          ],
+          "accepted": true,
+          "reason": null,
+          "ms": 8644
+        }
+      ],
+      "foundMs": 6230,
+      "canonical": {
+        "byClass": {
+          "canonical primary": {
+            "edges": 205,
+            "lengthM": 14588,
+            "maxDeviationDeg": 0,
+            "exactEdges": 205
+          },
+          "canonical secondary": {
+            "edges": 241,
+            "lengthM": 36393,
+            "maxDeviationDeg": 0,
+            "exactEdges": 241
+          }
+        },
+        "streetSpacingNS": {
+          "80": 25
+        },
+        "streetSpacingEW": {
+          "200": 9
+        },
+        "gridJunctions": 184,
+        "worstJunctionDeviationDeg": 0,
+        "sharedEdgePorts": 18,
+        "continuedPorts": 18,
+        "roadSamples": 892,
+        "roadSamplesInWater": 0,
+        "roadSamplesInContinuousWater": 8,
+        "crossings": 0,
+        "buildings": 4454,
+        "invalidBuildings": 0,
+        "morph": [
+          {
+            "id": "c_-4_0",
+            "dominantDeg": 0,
+            "concentration": 1
+          },
+          {
+            "id": "c_-3_0",
+            "dominantDeg": 0,
+            "concentration": 1
+          },
+          {
+            "id": "c_-3_1",
+            "dominantDeg": 0,
+            "concentration": 1
+          }
+        ]
+      },
+      "legacyAtSameSite": {
+        "dominantDeg": 89.98,
+        "concentration": 0.994,
+        "axisSource": "terrain direction evidence + G02A 3-degree snap"
+      }
+    },
+    {
+      "seed": 1009,
+      "site": {
+        "x": 37,
+        "z": -1047
+      },
+      "cells": [
+        "c_0_-1",
+        "c_1_-1",
+        "c_2_-1"
+      ],
+      "grows": [
+        {
+          "cell": [
+            1,
+            -1
+          ],
+          "accepted": true,
+          "reason": null,
+          "ms": 7414
+        },
+        {
+          "cell": [
+            2,
+            -1
+          ],
+          "accepted": true,
+          "reason": null,
+          "ms": 8125
+        }
+      ],
+      "foundMs": 7341,
+      "canonical": {
+        "byClass": {
+          "canonical primary": {
+            "edges": 210,
+            "lengthM": 15126,
+            "maxDeviationDeg": 0,
+            "exactEdges": 210
+          },
+          "canonical secondary": {
+            "edges": 240,
+            "lengthM": 39063,
+            "maxDeviationDeg": 0,
+            "exactEdges": 240
+          }
+        },
+        "streetSpacingNS": {
+          "80": 38
+        },
+        "streetSpacingEW": {
+          "200": 4
+        },
+        "gridJunctions": 190,
+        "worstJunctionDeviationDeg": 0,
+        "sharedEdgePorts": 10,
+        "continuedPorts": 10,
+        "roadSamples": 900,
+        "roadSamplesInWater": 0,
+        "roadSamplesInContinuousWater": 9,
+        "crossings": 0,
+        "buildings": 5097,
+        "invalidBuildings": 0,
+        "morph": [
+          {
+            "id": "c_0_-1",
+            "dominantDeg": 0,
+            "concentration": 1
+          },
+          {
+            "id": "c_1_-1",
+            "dominantDeg": 0,
+            "concentration": 1
+          },
+          {
+            "id": "c_2_-1",
+            "dominantDeg": 0,
+            "concentration": 1
+          }
+        ]
+      },
+      "legacyAtSameSite": {
+        "dominantDeg": 0,
+        "concentration": 1,
+        "axisSource": "terrain direction evidence + G02A 3-degree snap"
+      }
+    },
+    {
+      "seed": 4242,
+      "site": {
+        "x": 37,
+        "z": -23
+      },
+      "cells": [
+        "c_0_0",
+        "c_1_0",
+        "c_1_1"
+      ],
+      "grows": [
+        {
+          "cell": [
+            0,
+            -1
+          ],
+          "accepted": false,
+          "reason": "Candidate refused by the growth validator: The 6 street(s) that lead here belong to land your city cannot reach: water already separates them from your city in c_0_0."
+        },
+        {
+          "cell": [
+            1,
+            0
+          ],
+          "accepted": true,
+          "reason": null,
+          "ms": 6331
+        },
+        {
+          "cell": [
+            1,
+            1
+          ],
+          "accepted": true,
+          "reason": null,
+          "ms": 8365
+        }
+      ],
+      "foundMs": 5665,
+      "canonical": {
+        "byClass": {
+          "canonical primary": {
+            "edges": 205,
+            "lengthM": 14224,
+            "maxDeviationDeg": 0,
+            "exactEdges": 205
+          },
+          "canonical secondary": {
+            "edges": 243,
+            "lengthM": 35734,
+            "maxDeviationDeg": 0,
+            "exactEdges": 243
+          }
+        },
+        "streetSpacingNS": {
+          "80": 25
+        },
+        "streetSpacingEW": {
+          "200": 9
+        },
+        "gridJunctions": 181,
+        "worstJunctionDeviationDeg": 0,
+        "sharedEdgePorts": 17,
+        "continuedPorts": 17,
+        "roadSamples": 896,
+        "roadSamplesInWater": 0,
+        "roadSamplesInContinuousWater": 9,
+        "crossings": 0,
+        "buildings": 4325,
+        "invalidBuildings": 0,
+        "morph": [
+          {
+            "id": "c_0_0",
+            "dominantDeg": 0,
+            "concentration": 1
+          },
+          {
+            "id": "c_1_0",
+            "dominantDeg": 0,
+            "concentration": 1
+          },
+          {
+            "id": "c_1_1",
+            "dominantDeg": 0,
+            "concentration": 1
+          }
+        ]
+      },
+      "legacyAtSameSite": {
+        "dominantDeg": 69.89,
+        "concentration": 1,
+        "axisSource": "terrain direction evidence + G02A 3-degree snap"
+      }
+    }
+  ],
+  "spacing": {
+    "differentNear": {
+      "ok": false,
+      "reasons": [
+        "Too close to Manhattan (origin-1): 2,078 m, 4,096 m required for a different DNA."
+      ],
+      "spacing": [
+        {
+          "to": "origin-1",
+          "dna": "manhattanGrid",
+          "distanceM": 2078,
+          "requiredM": 4096
+        }
+      ]
+    },
+    "differentDiagonal": {
+      "ok": false,
+      "reasons": [
+        "Too close to Manhattan (origin-1): 3,960 m, 4,096 m required for a different DNA."
+      ],
+      "spacing": [
+        {
+          "to": "origin-1",
+          "dna": "manhattanGrid",
+          "distanceM": 3960,
+          "requiredM": 4096
+        }
+      ]
+    },
+    "sameTooClose": {
+      "ok": false,
+      "reasons": [
+        "Too close to Manhattan (origin-1): 2,600 m, 3,072 m required for the same DNA."
+      ],
+      "spacing": [
+        {
+          "to": "origin-1",
+          "dna": "manhattanGrid",
+          "distanceM": 2600,
+          "requiredM": 3072
+        }
+      ]
+    },
+    "sameSpacingOk": {
+      "ok": false,
+      "reasons": [
+        "Same-DNA spacing is satisfied (3,300 m >= 3,072 m), but a second Manhattan city cannot be committed: the engine keys a city by its DNA id."
+      ],
+      "spacing": [
+        {
+          "to": "origin-1",
+          "dna": "manhattanGrid",
+          "distanceM": 3300,
+          "requiredM": 3072
+        }
+      ]
+    },
+    "venice": {
+      "ok": true,
+      "reasons": [],
+      "spacing": [
+        {
+          "to": "origin-1",
+          "dna": "manhattanGrid",
+          "distanceM": 4180,
+          "requiredM": 4096
+        }
+      ]
+    },
+    "unsupported": {
+      "ok": false,
+      "reasons": [
+        "fezOrganicCore is not an available Urban DNA (available: Manhattan, Venice)."
+      ]
+    },
+    "water": {
+      "ok": false,
+      "reasons": [
+        "The origin point is in water: choose dry land."
+      ],
+      "spacing": [
+        {
+          "to": "origin-1",
+          "dna": "manhattanGrid",
+          "distanceM": 4130,
+          "requiredM": 4096
+        }
+      ]
+    }
+  },
+  "states": [
+    {
+      "after": "two plants",
+      "hash": "d064be67",
+      "status": [
+        {
+          "id": "origin-1",
+          "state": "PLANTED",
+          "measure": null,
+          "nearestOtherRegionM": null
+        },
+        {
+          "id": "origin-2",
+          "state": "PLANTED",
+          "measure": null,
+          "nearestOtherRegionM": null
+        }
+      ],
+      "roles": []
+    },
+    {
+      "after": "found Manhattan",
+      "hash": "45b2917b",
+      "status": [
+        {
+          "id": "origin-1",
+          "state": "ESTABLISHING",
+          "measure": {
+            "regions": 1,
+            "regionsReached": 1,
+            "blocks": 58,
+            "buildings": 1407,
+            "rootLengthShare": 0.945
+          },
+          "nearestOtherRegionM": null
+        },
+        {
+          "id": "origin-2",
+          "state": "PLANTED",
+          "measure": null,
+          "nearestOtherRegionM": null
+        }
+      ],
+      "roles": [
+        {
+          "chunkId": "c_-4_0",
+          "cityId": "manhattanGrid",
+          "role": "CORE",
+          "otherInfluence": 0
+        }
+      ]
+    },
+    {
+      "after": "found Venice",
+      "hash": "dbedcd5a",
+      "status": [
+        {
+          "id": "origin-1",
+          "state": "ESTABLISHING",
+          "measure": {
+            "regions": 1,
+            "regionsReached": 1,
+            "blocks": 58,
+            "buildings": 1407,
+            "rootLengthShare": 0.945
+          },
+          "nearestOtherRegionM": null
+        },
+        {
+          "id": "origin-2",
+          "state": "ESTABLISHING",
+          "measure": {
+            "regions": 1,
+            "regionsReached": 1,
+            "blocks": 28,
+            "buildings": 707,
+            "rootLengthShare": 1
+          },
+          "nearestOtherRegionM": null
+        }
+      ],
+      "roles": [
+        {
+          "chunkId": "c_-4_0",
+          "cityId": "manhattanGrid",
+          "role": "CORE",
+          "otherInfluence": 0.008
+        },
+        {
+          "chunkId": "c_-4_-4",
+          "cityId": "veniceWaterNetwork",
+          "role": "CORE",
+          "otherInfluence": 0.009
+        }
+      ]
+    },
+    {
+      "after": "Manhattan grows east (candidate)",
+      "hash": "c6c4ea2a",
+      "status": [
+        {
+          "id": "origin-1",
+          "state": "ESTABLISHED",
+          "measure": {
+            "regions": 2,
+            "regionsReached": 2,
+            "blocks": 136,
+            "buildings": 3142,
+            "rootLengthShare": 0.975
+          },
+          "nearestOtherRegionM": 4096
+        },
+        {
+          "id": "origin-2",
+          "state": "ESTABLISHING",
+          "measure": {
+            "regions": 1,
+            "regionsReached": 1,
+            "blocks": 28,
+            "buildings": 707,
+            "rootLengthShare": 1
+          },
+          "nearestOtherRegionM": null
+        }
+      ],
+      "roles": [
+        {
+          "chunkId": "c_-4_0",
+          "cityId": "manhattanGrid",
+          "role": "CORE",
+          "otherInfluence": 0.008
+        },
+        {
+          "chunkId": "c_-4_-4",
+          "cityId": "veniceWaterNetwork",
+          "role": "CORE",
+          "otherInfluence": 0.009
+        },
+        {
+          "chunkId": "c_-3_0",
+          "cityId": "manhattanGrid",
+          "role": "CORE",
+          "otherInfluence": 0.008
+        }
+      ]
+    },
+    {
+      "after": "Venice grows (candidate)",
+      "hash": "306de0d2",
+      "status": [
+        {
+          "id": "origin-1",
+          "state": "ESTABLISHED",
+          "measure": {
+            "regions": 2,
+            "regionsReached": 2,
+            "blocks": 136,
+            "buildings": 3142,
+            "rootLengthShare": 0.975
+          },
+          "nearestOtherRegionM": 4096
+        },
+        {
+          "id": "origin-2",
+          "state": "ESTABLISHED",
+          "measure": {
+            "regions": 2,
+            "regionsReached": 2,
+            "blocks": 46,
+            "buildings": 1301,
+            "rootLengthShare": 1
+          },
+          "nearestOtherRegionM": 4096
+        }
+      ],
+      "roles": [
+        {
+          "chunkId": "c_-4_0",
+          "cityId": "manhattanGrid",
+          "role": "CORE",
+          "otherInfluence": 0.008
+        },
+        {
+          "chunkId": "c_-4_-4",
+          "cityId": "veniceWaterNetwork",
+          "role": "CORE",
+          "otherInfluence": 0.009
+        },
+        {
+          "chunkId": "c_-3_0",
+          "cityId": "manhattanGrid",
+          "role": "CORE",
+          "otherInfluence": 0.008
+        },
+        {
+          "chunkId": "c_-5_-4",
+          "cityId": "veniceWaterNetwork",
+          "role": "CORE",
+          "otherInfluence": 0.009
+        }
+      ]
+    },
+    {
+      "after": "Manhattan grows north",
+      "hash": "5b65e81f",
+      "status": [
+        {
+          "id": "origin-1",
+          "state": "ESTABLISHED",
+          "measure": {
+            "regions": 3,
+            "regionsReached": 3,
+            "blocks": 199,
+            "buildings": 4573,
+            "rootLengthShare": 0.969
+          },
+          "nearestOtherRegionM": 3072
+        },
+        {
+          "id": "origin-2",
+          "state": "ESTABLISHED",
+          "measure": {
+            "regions": 2,
+            "regionsReached": 2,
+            "blocks": 46,
+            "buildings": 1301,
+            "rootLengthShare": 1
+          },
+          "nearestOtherRegionM": 3072
+        }
+      ],
+      "roles": [
+        {
+          "chunkId": "c_-4_0",
+          "cityId": "manhattanGrid",
+          "role": "CORE",
+          "otherInfluence": 0.008
+        },
+        {
+          "chunkId": "c_-4_-4",
+          "cityId": "veniceWaterNetwork",
+          "role": "CORE",
+          "otherInfluence": 0.009
+        },
+        {
+          "chunkId": "c_-3_0",
+          "cityId": "manhattanGrid",
+          "role": "CORE",
+          "otherInfluence": 0.008
+        },
+        {
+          "chunkId": "c_-5_-4",
+          "cityId": "veniceWaterNetwork",
+          "role": "CORE",
+          "otherInfluence": 0.009
+        },
+        {
+          "chunkId": "c_-4_-1",
+          "cityId": "manhattanGrid",
+          "role": "CORE",
+          "otherInfluence": 0.141
+        }
+      ]
+    },
+    {
+      "after": "Venice grows south",
+      "hash": "5cba09d4",
+      "status": [
+        {
+          "id": "origin-1",
+          "state": "APPROACHING_ENCOUNTER",
+          "measure": {
+            "regions": 3,
+            "regionsReached": 3,
+            "blocks": 199,
+            "buildings": 4573,
+            "rootLengthShare": 0.969
+          },
+          "nearestOtherRegionM": 2048
+        },
+        {
+          "id": "origin-2",
+          "state": "APPROACHING_ENCOUNTER",
+          "measure": {
+            "regions": 3,
+            "regionsReached": 3,
+            "blocks": 93,
+            "buildings": 1965,
+            "rootLengthShare": 1
+          },
+          "nearestOtherRegionM": 2048
+        }
+      ],
+      "roles": [
+        {
+          "chunkId": "c_-4_0",
+          "cityId": "manhattanGrid",
+          "role": "CORE",
+          "otherInfluence": 0.008
+        },
+        {
+          "chunkId": "c_-4_-4",
+          "cityId": "veniceWaterNetwork",
+          "role": "CORE",
+          "otherInfluence": 0.009
+        },
+        {
+          "chunkId": "c_-3_0",
+          "cityId": "manhattanGrid",
+          "role": "CORE",
+          "otherInfluence": 0.008
+        },
+        {
+          "chunkId": "c_-5_-4",
+          "cityId": "veniceWaterNetwork",
+          "role": "CORE",
+          "otherInfluence": 0.009
+        },
+        {
+          "chunkId": "c_-4_-1",
+          "cityId": "manhattanGrid",
+          "role": "CORE",
+          "otherInfluence": 0.141
+        },
+        {
+          "chunkId": "c_-4_-3",
+          "cityId": "veniceWaterNetwork",
+          "role": "CORE",
+          "otherInfluence": 0.15
+        }
+      ]
+    }
+  ],
+  "candidates": {
+    "manhattan": [
+      {
+        "gx": -3,
+        "gy": 0,
+        "parentChunkId": "c_-4_0",
+        "direction": "east",
+        "status": "eligible",
+        "reason": null,
+        "buildable": 0.991,
+        "water": 0.008,
+        "labels": [
+          "Road network can continue",
+          "Available buildable terrain (99 %)"
+        ],
+        "anchor": {
+          "x": -3524,
+          "z": 0
+        },
+        "heading": {
+          "x": 1,
+          "z": 0
+        }
+      },
+      {
+        "gx": -4,
+        "gy": 1,
+        "parentChunkId": "c_-4_0",
+        "direction": "south",
+        "status": "eligible",
+        "reason": null,
+        "buildable": 0.969,
+        "water": 0.031,
+        "labels": [
+          "Road network can continue",
+          "Available buildable terrain (97 %)"
+        ],
+        "anchor": {
+          "x": -4096,
+          "z": 572
+        },
+        "heading": {
+          "x": 0,
+          "z": 1
+        }
+      },
+      {
+        "gx": -4,
+        "gy": -1,
+        "parentChunkId": "c_-4_0",
+        "direction": "north",
+        "status": "eligible",
+        "reason": null,
+        "buildable": 0.875,
+        "water": 0.031,
+        "labels": [
+          "Road network can continue",
+          "Available buildable terrain (88 %)"
+        ],
+        "anchor": {
+          "x": -4096,
+          "z": -572
+        },
+        "heading": {
+          "x": 0,
+          "z": -1
+        }
+      },
+      {
+        "gx": -5,
+        "gy": 0,
+        "parentChunkId": "c_-4_0",
+        "direction": "west",
+        "status": "eligible",
+        "reason": null,
+        "buildable": 0.63,
+        "water": 0.193,
+        "labels": [
+          "Road network can continue",
+          "Available buildable terrain (63 %)",
+          "Limited by terrain (water 19 %, mean slope 6.6 deg)"
+        ],
+        "anchor": {
+          "x": -4668,
+          "z": 0
+        },
+        "heading": {
+          "x": -1,
+          "z": 0
+        }
+      }
+    ],
+    "veniceList": [
+      {
+        "gx": -5,
+        "gy": -4,
+        "parentChunkId": "c_-4_-4",
+        "direction": "west",
+        "status": "eligible",
+        "reason": null,
+        "buildable": 0.878,
+        "water": 0.122,
+        "labels": [
+          "Road network can continue",
+          "Available buildable terrain (88 %)",
+          "Waterfront expansion"
+        ],
+        "anchor": {
+          "x": -4668,
+          "z": -4096
+        },
+        "heading": {
+          "x": -1,
+          "z": 0
+        }
+      },
+      {
+        "gx": -4,
+        "gy": -3,
+        "parentChunkId": "c_-4_-4",
+        "direction": "south",
+        "status": "eligible",
+        "reason": null,
+        "buildable": 0.733,
+        "water": 0.243,
+        "labels": [
+          "Road network can continue",
+          "Available buildable terrain (73 %)",
+          "Waterfront expansion",
+          "Potential encounter direction (toward Manhattan)"
+        ],
+        "anchor": {
+          "x": -4096,
+          "z": -3524
+        },
+        "heading": {
+          "x": 0,
+          "z": 1
+        }
+      }
+    ],
+    "veniceRejected": [
+      {
+        "gx": -4,
+        "gy": -5,
+        "status": "rejected",
+        "reason": "terrain: 02.6 DNA conflict: noWater"
+      },
+      {
+        "gx": -3,
+        "gy": -4,
+        "status": "rejected",
+        "reason": "terrain: water required, water share 0.014"
+      }
+    ]
+  },
+  "performance": {
+    "firstCityMs": 5546,
+    "secondCityMs": 1633,
+    "candidateFirstMs": 1120,
+    "candidateCachedMs": 0.01,
+    "firstGrowMs": 3759,
+    "replayMs": 23656,
+    "undoMs": 21680,
+    "heapMB": 343
+  },
+  "regression": {
+    "playE": {
+      "initialHash": "aa1a5d19",
+      "ms": 10263
+    },
+    "city01": "6b657cc9",
+    "city02a": "d584373f"
+  },
+  "adaptive": [
+    {
+      "seed": 6202,
+      "adaptive": {}
+    },
+    {
+      "seed": 1009,
+      "adaptive": {}
+    },
+    {
+      "seed": 4242,
+      "adaptive": {}
+    }
+  ],
+  "refusedSite": {
+    "seed": 1009,
+    "site": {
+      "x": 37,
+      "z": -23
+    },
+    "grows": [
+      {
+        "cell": [
+          0,
+          -1
+        ],
+        "accepted": false,
+        "reason": "Candidate refused by the growth validator: The 13 street(s) that lead here belong to land your city cannot reach: water already separates them from your city in c_0_0."
+      },
+      {
+        "cell": [
+          1,
+          0
+        ],
+        "accepted": false,
+        "reason": "Candidate refused by the growth validator: The 4 street(s) that lead here belong to land your city cannot reach: water already separates them from your city in c_0_0."
+      },
+      {
+        "cell": [
+          -1,
+          0
+        ],
+        "accepted": false,
+        "reason": "Candidate refused by the growth validator: network integrity: 1 orphan road component(s), 1644 m, on passable land not reachable from the city root"
+      }
+    ],
+    "regions": [
+      "c_0_0"
+    ],
+    "candidatesAfter": {
+      "city": "manhattanGrid",
+      "list": [],
+      "rejected": [
+        {
+          "gx": 0,
+          "gy": -1,
+          "parentChunkId": "c_0_0",
+          "direction": "north",
+          "status": "refused",
+          "reason": "The 13 street(s) that lead here belong to land your city cannot reach: water already separates them from your city in c_0_0.",
+          "buildable": 0.987,
+          "water": 0.013,
+          "labels": [
+            "Refused by the growth validator: The 13 street(s) that lead here belong to land your city cannot reach: water already separates them from your city in c_0_0."
+          ],
+          "anchor": {
+            "x": 0,
+            "z": -572
+          },
+          "heading": {
+            "x": 0,
+            "z": -1
+          }
+        },
+        {
+          "gx": -1,
+          "gy": 0,
+          "parentChunkId": "c_0_0",
+          "direction": "west",
+          "status": "refused",
+          "reason": "network integrity: 1 orphan road component(s), 1644 m, on passable land not reachable from the city root",
+          "buildable": 0.592,
+          "water": 0.087,
+          "labels": [
+            "Refused by the growth validator: network integrity: 1 orphan road component(s), 1644 m, on passable land not reachable from the city root"
+          ],
+          "anchor": {
+            "x": -572,
+            "z": 0
+          },
+          "heading": {
+            "x": -1,
+            "z": 0
+          }
+        },
+        {
+          "gx": 1,
+          "gy": 0,
+          "parentChunkId": "c_0_0",
+          "direction": "east",
+          "status": "refused",
+          "reason": "The 4 street(s) that lead here belong to land your city cannot reach: water already separates them from your city in c_0_0.",
+          "buildable": 0.835,
+          "water": 0.066,
+          "labels": [
+            "Refused by the growth validator: The 4 street(s) that lead here belong to land your city cannot reach: water already separates them from your city in c_0_0."
+          ],
+          "anchor": {
+            "x": 572,
+            "z": 0
+          },
+          "heading": {
+            "x": 1,
+            "z": 0
+          }
+        },
+        {
+          "gx": 0,
+          "gy": 1,
+          "parentChunkId": "c_0_0",
+          "direction": "south",
+          "status": "rejected",
+          "reason": "terrain: slope barrier: mean land slope 12.55° > 12°",
+          "buildable": 0.398,
+          "water": 0.01,
+          "labels": [
+            "Available buildable terrain (40 %)"
+          ],
+          "anchor": {
+            "x": 0,
+            "z": 572
+          },
+          "heading": {
+            "x": 0,
+            "z": 1
+          }
+        }
+      ],
+      "ms": 1,
+      "stateHash": "9face05b",
+      "cached": true
+    }
+  },
+  "history": {
+    "version": "CITY-02B/grid-world/v1",
+    "config": {
+      "version": "CITY-02B/grid-world/v1",
+      "worldSeed": 6202,
+      "terrain": "shared continuous terrain (hidden until generated)",
+      "grid": {
+        "version": "CITY-02B/canonical-grid/v1",
+        "dna": "manhattanGrid",
+        "axisDeg": 0
+      },
+      "spacing": {
+        "differentDNAM": 4096,
+        "sameDNAM": 3072
+      },
+      "extent": {
+        "gx0": -10,
+        "gx1": 6,
+        "gy0": -8,
+        "gy1": 6
+      },
+      "policies": {
+        "network": "g01b",
+        "geometry": "g02b",
+        "transition": "off (CITY-02B: no cross-DNA negotiation)"
+      },
+      "configId": "cc2f7d6c"
+    },
+    "history": [
+      {
+        "index": 1,
+        "kind": "plant",
+        "dna": "manhattanGrid",
+        "x": -4056,
+        "z": 30,
+        "parentHash": "25d2cb4f",
+        "resultHash": "972554f7",
+        "id": "156ef43a"
+      },
+      {
+        "index": 2,
+        "kind": "plant",
+        "dna": "veniceWaterNetwork",
+        "x": -4100,
+        "z": -4150,
+        "parentHash": "972554f7",
+        "resultHash": "d064be67",
+        "id": "de31feb8"
+      },
+      {
+        "index": 3,
+        "kind": "found",
+        "originId": "origin-1",
+        "parentHash": "d064be67",
+        "resultHash": "45b2917b",
+        "id": "1f282141"
+      },
+      {
+        "index": 4,
+        "kind": "found",
+        "originId": "origin-2",
+        "parentHash": "45b2917b",
+        "resultHash": "dbedcd5a",
+        "id": "a56ecd31"
+      },
+      {
+        "index": 5,
+        "kind": "grow",
+        "city": "manhattanGrid",
+        "gx": -3,
+        "gy": 0,
+        "parentHash": "dbedcd5a",
+        "resultHash": "c6c4ea2a",
+        "id": "902d55c0"
+      },
+      {
+        "index": 6,
+        "kind": "grow",
+        "city": "veniceWaterNetwork",
+        "gx": -5,
+        "gy": -4,
+        "parentHash": "c6c4ea2a",
+        "resultHash": "306de0d2",
+        "id": "fb61d2b5"
+      },
+      {
+        "index": 7,
+        "kind": "grow",
+        "city": "manhattanGrid",
+        "gx": -4,
+        "gy": -1,
+        "parentHash": "306de0d2",
+        "resultHash": "5b65e81f",
+        "id": "a4f6df22"
+      },
+      {
+        "index": 8,
+        "kind": "grow",
+        "city": "veniceWaterNetwork",
+        "gx": -4,
+        "gy": -3,
+        "parentHash": "5b65e81f",
+        "resultHash": "5cba09d4",
+        "id": "0d8702b2"
+      }
+    ],
+    "resultHash": "5cba09d4"
+  }
+}

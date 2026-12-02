@@ -1,0 +1,5191 @@
+{
+  "task": "GROWTH-02B verification",
+  "testedAt": "2026-11-19T01:16:05.545Z",
+  "node": "v24.20.0",
+  "checks": [
+    {
+      "id": "V1",
+      "what": "authoritative inputs only: under G02B every region network, parcel set and committed building set, and every seam, has the same signature as under G02A (roads, blocks and lots are never changed by morphology), seeds 6202 (east, south, north) / 1009 / 4242 / 777",
+      "pass": true,
+      "detail": [
+        [
+          6202,
+          true
+        ],
+        [
+          1009,
+          true
+        ],
+        [
+          4242,
+          true
+        ],
+        [
+          777,
+          true
+        ]
+      ]
+    },
+    {
+      "id": "V2",
+      "what": "street walls are coherent: median frontage coverage of street-wall runs (share of the street front, 2.5 m inside the lot, covered by the run's buildings) is ≥ 0.95 and above the DNA base rule on the same lots; every run keeps its cornice within 1 floor (corners excluded)",
+      "pass": true,
+      "detail": {
+        "blocks": 609,
+        "frontageAfter": 0.96,
+        "frontageBefore": 0.94,
+        "runFloorSpreadMax": 1
+      }
+    },
+    {
+      "id": "V3",
+      "what": "courtyards are real voids: every perimeter block has an enclosed unbuilt component (openings ≤ 5 m, 0.5 m raster) whose clear width is at least the 14 m minimum",
+      "pass": true,
+      "detail": {
+        "blocks": 317,
+        "without": [],
+        "clearWidthMin": 40,
+        "areaMedian": 6062
+      }
+    },
+    {
+      "id": "V4",
+      "what": "footprints inside their buildable lots: no footprint vertex outside its lot, no self-intersecting footprint, no building on a lot its owner does not hold; every vertex ≥ 0.05 m inside the lot boundary",
+      "pass": true,
+      "detail": [
+        [
+          6202,
+          "c_-2_0",
+          {
+            "notInParcel": 0,
+            "outsideParcel": 0,
+            "selfIntersect": 0,
+            "water": [],
+            "minEdgeDistM": 0.15,
+            "waterBefore": 0,
+            "waterVertices": 0
+          }
+        ],
+        [
+          6202,
+          "c_-3_0",
+          {
+            "notInParcel": 0,
+            "outsideParcel": 0,
+            "selfIntersect": 0,
+            "water": [],
+            "minEdgeDistM": 0.15,
+            "waterBefore": 0,
+            "waterVertices": 0
+          }
+        ],
+        [
+          6202,
+          "c_-4_-1",
+          {
+            "notInParcel": 0,
+            "outsideParcel": 0,
+            "selfIntersect": 0,
+            "water": [],
+            "minEdgeDistM": 0.15,
+            "waterBefore": 0,
+            "waterVertices": 0
+          }
+        ],
+        [
+          6202,
+          "c_-4_-2",
+          {
+            "notInParcel": 0,
+            "outsideParcel": 0,
+            "selfIntersect": 0,
+            "water": [],
+            "minEdgeDistM": 0.15,
+            "waterBefore": 0,
+            "waterVertices": 0
+          }
+        ],
+        [
+          6202,
+          "c_-4_0",
+          {
+            "notInParcel": 0,
+            "outsideParcel": 0,
+            "selfIntersect": 0,
+            "water": [],
+            "minEdgeDistM": 0.15,
+            "waterBefore": 0,
+            "waterVertices": 0
+          }
+        ],
+        [
+          6202,
+          "c_-4_1",
+          {
+            "notInParcel": 0,
+            "outsideParcel": 0,
+            "selfIntersect": 0,
+            "water": [],
+            "minEdgeDistM": 0.15,
+            "waterBefore": 0,
+            "waterVertices": 0
+          }
+        ],
+        [
+          6202,
+          "c_-4_2",
+          {
+            "notInParcel": 0,
+            "outsideParcel": 0,
+            "selfIntersect": 0,
+            "water": [],
+            "minEdgeDistM": 0.15,
+            "waterBefore": 0,
+            "waterVertices": 0
+          }
+        ],
+        [
+          6202,
+          "seam:c_-3_0|c_-2_0",
+          {
+            "notInParcel": 0,
+            "outsideParcel": 0,
+            "selfIntersect": 0,
+            "water": [],
+            "minEdgeDistM": 0.25,
+            "waterBefore": 0,
+            "waterVertices": 0
+          }
+        ],
+        [
+          6202,
+          "seam:c_-4_-1|c_-4_0",
+          {
+            "notInParcel": 0,
+            "outsideParcel": 0,
+            "selfIntersect": 0,
+            "water": [],
+            "minEdgeDistM": 0.17,
+            "waterBefore": 0,
+            "waterVertices": 0
+          }
+        ],
+        [
+          6202,
+          "seam:c_-4_-2|c_-4_-1",
+          {
+            "notInParcel": 0,
+            "outsideParcel": 0,
+            "selfIntersect": 0,
+            "water": [],
+            "minEdgeDistM": 0.21,
+            "waterBefore": 0,
+            "waterVertices": 0
+          }
+        ],
+        [
+          6202,
+          "seam:c_-4_0|c_-3_0",
+          {
+            "notInParcel": 0,
+            "outsideParcel": 0,
+            "selfIntersect": 0,
+            "water": [],
+            "minEdgeDistM": 0.17,
+            "waterBefore": 0,
+            "waterVertices": 0
+          }
+        ],
+        [
+          6202,
+          "seam:c_-4_0|c_-4_1",
+          {
+            "notInParcel": 0,
+            "outsideParcel": 0,
+            "selfIntersect": 0,
+            "water": [],
+            "minEdgeDistM": 0.16,
+            "waterBefore": 0,
+            "waterVertices": 0
+          }
+        ],
+        [
+          1009,
+          "c_0_-1",
+          {
+            "notInParcel": 0,
+            "outsideParcel": 0,
+            "selfIntersect": 0,
+            "water": [],
+            "minEdgeDistM": 0.16,
+            "waterBefore": 0,
+            "waterVertices": 0
+          }
+        ],
+        [
+          1009,
+          "c_1_-1",
+          {
+            "notInParcel": 0,
+            "outsideParcel": 0,
+            "selfIntersect": 0,
+            "water": [],
+            "minEdgeDistM": 0.19,
+            "waterBefore": 0,
+            "waterVertices": 0
+          }
+        ],
+        [
+          1009,
+          "c_2_-1",
+          {
+            "notInParcel": 0,
+            "outsideParcel": 0,
+            "selfIntersect": 0,
+            "water": [],
+            "minEdgeDistM": 0.18,
+            "waterBefore": 0,
+            "waterVertices": 0
+          }
+        ],
+        [
+          1009,
+          "seam:c_0_-1|c_1_-1",
+          {
+            "notInParcel": 0,
+            "outsideParcel": 0,
+            "selfIntersect": 0,
+            "water": [],
+            "minEdgeDistM": 0.16,
+            "waterBefore": 0,
+            "waterVertices": 0
+          }
+        ],
+        [
+          1009,
+          "seam:c_1_-1|c_2_-1",
+          {
+            "notInParcel": 0,
+            "outsideParcel": 0,
+            "selfIntersect": 0,
+            "water": [],
+            "minEdgeDistM": 0.24,
+            "waterBefore": 0,
+            "waterVertices": 0
+          }
+        ],
+        [
+          4242,
+          "c_-3_2",
+          {
+            "notInParcel": 0,
+            "outsideParcel": 0,
+            "selfIntersect": 0,
+            "water": [],
+            "minEdgeDistM": 0.18,
+            "waterBefore": 0,
+            "waterVertices": 0
+          }
+        ],
+        [
+          4242,
+          "c_-4_2",
+          {
+            "notInParcel": 0,
+            "outsideParcel": 0,
+            "selfIntersect": 0,
+            "water": [],
+            "minEdgeDistM": 0.19,
+            "waterBefore": 0,
+            "waterVertices": 0
+          }
+        ],
+        [
+          4242,
+          "c_-5_2",
+          {
+            "notInParcel": 0,
+            "outsideParcel": 0,
+            "selfIntersect": 0,
+            "water": [],
+            "minEdgeDistM": 0.18,
+            "waterBefore": 0,
+            "waterVertices": 0
+          }
+        ],
+        [
+          4242,
+          "seam:c_-4_2|c_-3_2",
+          {
+            "notInParcel": 0,
+            "outsideParcel": 0,
+            "selfIntersect": 0,
+            "water": [],
+            "minEdgeDistM": 0.23,
+            "waterBefore": 0,
+            "waterVertices": 0
+          }
+        ],
+        [
+          4242,
+          "seam:c_-5_2|c_-4_2",
+          {
+            "notInParcel": 0,
+            "outsideParcel": 0,
+            "selfIntersect": 0,
+            "water": [],
+            "minEdgeDistM": 0.2,
+            "waterBefore": 0,
+            "waterVertices": 0
+          }
+        ],
+        [
+          777,
+          "c_-1_0",
+          {
+            "notInParcel": 0,
+            "outsideParcel": 0,
+            "selfIntersect": 0,
+            "water": [],
+            "minEdgeDistM": 0.15,
+            "waterBefore": 0,
+            "waterVertices": 0
+          }
+        ],
+        [
+          777,
+          "c_0_0",
+          {
+            "notInParcel": 0,
+            "outsideParcel": 0,
+            "selfIntersect": 0,
+            "water": [],
+            "minEdgeDistM": 0.15,
+            "waterBefore": 0,
+            "waterVertices": 0
+          }
+        ],
+        [
+          777,
+          "seam:c_-1_0|c_0_0",
+          {
+            "notInParcel": 0,
+            "outsideParcel": 0,
+            "selfIntersect": 0,
+            "water": [],
+            "minEdgeDistM": 0.18,
+            "waterBefore": 0,
+            "waterVertices": 0
+          }
+        ]
+      ]
+    },
+    {
+      "id": "V5",
+      "what": "waterfront restrictions respected: no footprint vertex on a water node, and no block with a water edge takes the perimeter rule (its ring cannot close along the water); waterfront adaptation (D) is not implemented",
+      "pass": true,
+      "detail": {
+        "waterEdgeBlocks": 170,
+        "chosen": {
+          "streetWall": 158,
+          "base": 12
+        }
+      }
+    },
+    {
+      "id": "V6",
+      "what": "different eligible contexts give different spatial organisations (not only counts or colours): in every world with both rules, perimeter blocks have lower coverage, a wider courtyard, a lower cornice and a lower height-to-court-width ratio than street-wall blocks",
+      "pass": true,
+      "detail": [
+        {
+          "seed": 6202,
+          "p": {
+            "coverage": 0.4,
+            "floorsMedian": 6,
+            "frontageCoverage": 0.97,
+            "courtyardShare": 1,
+            "courtClearWidthM": 40,
+            "courtAreaM2": 6062,
+            "heightToWidth": 0.54,
+            "floorAreaM2": 5949831,
+            "footprintAreaM2": 894823,
+            "buildings": 5100
+          },
+          "s": {
+            "coverage": 0.64,
+            "floorsMedian": 15,
+            "frontageCoverage": 0.97,
+            "courtyardShare": 0.35,
+            "courtClearWidthM": 22,
+            "courtAreaM2": 2540,
+            "heightToWidth": 3.31,
+            "floorAreaM2": 27617631,
+            "footprintAreaM2": 1645089,
+            "buildings": 5827
+          },
+          "n": [
+            183,
+            254
+          ]
+        },
+        {
+          "seed": 1009,
+          "p": {
+            "coverage": 0.4,
+            "floorsMedian": 6,
+            "frontageCoverage": 0.96,
+            "courtyardShare": 1,
+            "courtClearWidthM": 40,
+            "courtAreaM2": 6062,
+            "heightToWidth": 0.54,
+            "floorAreaM2": 2400661,
+            "footprintAreaM2": 369187,
+            "buildings": 2092
+          },
+          "s": {
+            "coverage": 0.66,
+            "floorsMedian": 21,
+            "frontageCoverage": 0.96,
+            "courtyardShare": 0.38,
+            "courtClearWidthM": 22,
+            "courtAreaM2": 2466,
+            "heightToWidth": 3.93,
+            "floorAreaM2": 19508458,
+            "footprintAreaM2": 943780,
+            "buildings": 3204
+          },
+          "n": [
+            75,
+            169
+          ]
+        },
+        {
+          "seed": 4242,
+          "p": {
+            "coverage": 0.4,
+            "floorsMedian": 6,
+            "frontageCoverage": 0.98,
+            "courtyardShare": 1,
+            "courtClearWidthM": 40,
+            "courtAreaM2": 6065,
+            "heightToWidth": 0.54,
+            "floorAreaM2": 1803424,
+            "footprintAreaM2": 282262,
+            "buildings": 1624
+          },
+          "s": {
+            "coverage": 0.63,
+            "floorsMedian": 21,
+            "frontageCoverage": 0.98,
+            "courtyardShare": 0.49,
+            "courtClearWidthM": 22,
+            "courtAreaM2": 2521,
+            "heightToWidth": 3.93,
+            "floorAreaM2": 15571188,
+            "footprintAreaM2": 746622,
+            "buildings": 2631
+          },
+          "n": [
+            58,
+            102
+          ]
+        },
+        {
+          "seed": 777,
+          "p": {
+            "coverage": 0.4,
+            "floorsMedian": 7,
+            "frontageCoverage": 0.96,
+            "courtyardShare": 1,
+            "courtClearWidthM": 42,
+            "courtAreaM2": 5791,
+            "heightToWidth": 0.6,
+            "floorAreaM2": 34647,
+            "footprintAreaM2": 4860,
+            "buildings": 30
+          },
+          "s": {
+            "coverage": 0.64,
+            "floorsMedian": 22,
+            "frontageCoverage": 0.97,
+            "courtyardShare": 0.44,
+            "courtClearWidthM": 22,
+            "courtAreaM2": 2271,
+            "heightToWidth": 3.6,
+            "floorAreaM2": 12657239,
+            "footprintAreaM2": 581411,
+            "buildings": 2052
+          },
+          "n": [
+            1,
+            84
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V7",
+      "what": "no region-boundary discontinuity in rule selection: every perimeter-eligible block (regions and seams alike) takes the perimeter rule exactly when the city-centre intensity is below the threshold; the rule never depends on which region or seam owns the block",
+      "pass": true,
+      "detail": [
+        [
+          6202,
+          {
+            "perimeterEligible": 261,
+            "inconsistent": [],
+            "byOwnerKind": [
+              {
+                "kind": "region",
+                "blocks": 412,
+                "chosen": {
+                  "streetWall": 236,
+                  "perimeter": 168,
+                  "base": 8
+                }
+              },
+              {
+                "kind": "seam",
+                "blocks": 33,
+                "chosen": {
+                  "perimeter": 15,
+                  "streetWall": 18
+                }
+              }
+            ]
+          }
+        ],
+        [
+          1009,
+          {
+            "perimeterEligible": 135,
+            "inconsistent": [],
+            "byOwnerKind": [
+              {
+                "kind": "region",
+                "blocks": 238,
+                "chosen": {
+                  "streetWall": 164,
+                  "base": 3,
+                  "perimeter": 71
+                }
+              },
+              {
+                "kind": "seam",
+                "blocks": 9,
+                "chosen": {
+                  "streetWall": 5,
+                  "perimeter": 4
+                }
+              }
+            ]
+          }
+        ],
+        [
+          4242,
+          {
+            "perimeterEligible": 110,
+            "inconsistent": [],
+            "byOwnerKind": [
+              {
+                "kind": "region",
+                "blocks": 159,
+                "chosen": {
+                  "streetWall": 97,
+                  "perimeter": 58,
+                  "base": 4
+                }
+              },
+              {
+                "kind": "seam",
+                "blocks": 5,
+                "chosen": {
+                  "streetWall": 5
+                }
+              }
+            ]
+          }
+        ],
+        [
+          777,
+          {
+            "perimeterEligible": 14,
+            "inconsistent": [],
+            "byOwnerKind": [
+              {
+                "kind": "region",
+                "blocks": 82,
+                "chosen": {
+                  "streetWall": 81,
+                  "perimeter": 1
+                }
+              },
+              {
+                "kind": "seam",
+                "blocks": 3,
+                "chosen": {
+                  "streetWall": 3
+                }
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "id": "V10",
+      "what": "no duplicate building ownership: every visible building's lot belongs to exactly one owner (region or seam)",
+      "pass": true,
+      "detail": [
+        [
+          6202,
+          0
+        ],
+        [
+          1009,
+          0
+        ],
+        [
+          4242,
+          0
+        ],
+        [
+          777,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "V9",
+      "what": "ordinary-region regeneration is supported where it can be proven: every owner either regenerated after its public building chain reproduced its committed buildings exactly, or reports why not (DNA without a morphology policy, mixed Local DNA, not reproduced)",
+      "pass": true,
+      "detail": [
+        [
+          6202,
+          "c_-4_0",
+          "regenerated",
+          null
+        ],
+        [
+          6202,
+          "c_-3_0",
+          "regenerated",
+          null
+        ],
+        [
+          6202,
+          "c_-2_0",
+          "regenerated",
+          null
+        ],
+        [
+          6202,
+          "seam:c_-3_0|c_-2_0",
+          "regenerated",
+          null
+        ],
+        [
+          6202,
+          "seam:c_-4_0|c_-3_0",
+          "regenerated",
+          null
+        ],
+        [
+          6202,
+          "c_-4_1",
+          "regenerated",
+          null
+        ],
+        [
+          6202,
+          "c_-4_2",
+          "regenerated",
+          null
+        ],
+        [
+          6202,
+          "seam:c_-4_0|c_-4_1",
+          "regenerated",
+          null
+        ],
+        [
+          6202,
+          "c_-4_-1",
+          "regenerated",
+          null
+        ],
+        [
+          6202,
+          "c_-4_-2",
+          "regenerated",
+          null
+        ],
+        [
+          6202,
+          "seam:c_-4_-1|c_-4_0",
+          "regenerated",
+          null
+        ],
+        [
+          6202,
+          "seam:c_-4_-2|c_-4_-1",
+          "regenerated",
+          null
+        ],
+        [
+          1009,
+          "c_0_-1",
+          "regenerated",
+          null
+        ],
+        [
+          1009,
+          "c_1_-1",
+          "regenerated",
+          null
+        ],
+        [
+          1009,
+          "c_2_-1",
+          "regenerated",
+          null
+        ],
+        [
+          1009,
+          "seam:c_0_-1|c_1_-1",
+          "regenerated",
+          null
+        ],
+        [
+          1009,
+          "seam:c_1_-1|c_2_-1",
+          "regenerated",
+          null
+        ],
+        [
+          4242,
+          "c_-5_2",
+          "regenerated",
+          null
+        ],
+        [
+          4242,
+          "c_-4_2",
+          "regenerated",
+          null
+        ],
+        [
+          4242,
+          "c_-3_2",
+          "regenerated",
+          null
+        ],
+        [
+          4242,
+          "seam:c_-4_2|c_-3_2",
+          "regenerated",
+          null
+        ],
+        [
+          4242,
+          "seam:c_-5_2|c_-4_2",
+          "regenerated",
+          null
+        ],
+        [
+          777,
+          "c_-1_0",
+          "regenerated",
+          null
+        ],
+        [
+          777,
+          "c_0_0",
+          "regenerated",
+          null
+        ],
+        [
+          777,
+          "seam:c_-1_0|c_0_0",
+          "regenerated",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "V11",
+      "what": "intensify composes with morphology and undo restores the exact world: an intensify drag in the origin regenerates on top of its morphology rules; undo returns to the prior hash",
+      "pass": true,
+      "detail": {
+        "regenerated": [
+          {
+            "owner": "c_-4_0",
+            "rule": "HYBRID-06 modulateRule(GROWTH-02B morphology rule, density level)",
+            "changed": 625,
+            "floorAreaM2": {
+              "before": 8064772,
+              "after": 9073786
+            }
+          },
+          {
+            "owner": "seam:c_-4_0|c_-3_0",
+            "rule": "HYBRID-06 modulateRule(GROWTH-02B morphology rule, density level)",
+            "changed": 120,
+            "floorAreaM2": {
+              "before": 1883299,
+              "after": 1939914
+            }
+          }
+        ],
+        "notSupported": [
+          [
+            "c_-3_0",
+            "not supported",
+            "growth region: building rule comes from the Local DNA trait field inside WorldContext (not exported)"
+          ]
+        ],
+        "undoRestores": true
+      }
+    },
+    {
+      "id": "V19",
+      "what": "courtyard candidates with invalid realised enclosure explicitly fall back to street walls",
+      "pass": true,
+      "detail": [
+        [
+          "c_-2_0",
+          "B0mf0hpy11wo2u7",
+          "streetWall"
+        ],
+        [
+          "c_-2_0",
+          "B18oe06m0rkpahj",
+          "streetWall"
+        ],
+        [
+          "c_-3_0",
+          "B04rf7lc0bajmol",
+          "streetWall"
+        ],
+        [
+          "c_-3_0",
+          "B0u4qha10qmb74c",
+          "streetWall"
+        ],
+        [
+          "c_-4_-1",
+          "B000gn0y083c1rf",
+          "streetWall"
+        ],
+        [
+          "c_-4_2",
+          "B1nk8tpm1su50rv",
+          "streetWall"
+        ],
+        [
+          "c_-4_2",
+          "B0tdbopg1ajatif",
+          "streetWall"
+        ],
+        [
+          "c_-4_2",
+          "B19m5h5317mf1pu",
+          "streetWall"
+        ],
+        [
+          "c_-4_2",
+          "B1hfaauu0mhhj07",
+          "streetWall"
+        ],
+        [
+          "c_-4_2",
+          "B0b0krk30o7ty92",
+          "streetWall"
+        ],
+        [
+          "c_-4_2",
+          "B06t5o2218qqm0t",
+          "streetWall"
+        ]
+      ]
+    },
+    {
+      "id": "V20",
+      "what": "controlled corner case uses actual avenue/street fronts and rises above its measured neighbours",
+      "pass": true,
+      "detail": [
+        {
+          "parcelId": "B1ywumd91621qgo-P03knm661fuz0z3",
+          "classes": "primary+secondary",
+          "floorsBefore": 10,
+          "floorsAfter": 23,
+          "neighbourFloorsAfter": [
+            19,
+            22
+          ],
+          "footprintBefore": 202,
+          "footprintAfter": 211,
+          "depthToFrontsM": null
+        },
+        {
+          "parcelId": "B1ywumd91621qgo-P0dfse9n0pclnfi",
+          "classes": "primary+secondary",
+          "floorsBefore": 13,
+          "floorsAfter": 24,
+          "neighbourFloorsAfter": [
+            22,
+            19
+          ],
+          "footprintBefore": 233,
+          "footprintAfter": 243,
+          "depthToFrontsM": null
+        },
+        {
+          "parcelId": "B1ywumd91621qgo-P1ole0sh1cvwoyo",
+          "classes": "primary+secondary",
+          "floorsBefore": 10,
+          "floorsAfter": 23,
+          "neighbourFloorsAfter": [
+            21,
+            22
+          ],
+          "footprintBefore": 166,
+          "footprintAfter": 175,
+          "depthToFrontsM": null
+        },
+        {
+          "parcelId": "B1ywumd91621qgo-P12m0dyb0rqgroy",
+          "classes": "primary+secondary",
+          "floorsBefore": 11,
+          "floorsAfter": 24,
+          "neighbourFloorsAfter": [
+            21,
+            22
+          ],
+          "footprintBefore": 190,
+          "footprintAfter": 197,
+          "depthToFrontsM": null
+        }
+      ]
+    },
+    {
+      "id": "V12",
+      "what": "undo and replay reproduce exact geometry: replay of the east drag gives the same world hash and the same building signature for every owner; undo gives the initial hash; re-applying gives the same hash again",
+      "pass": true,
+      "detail": {
+        "live": "460bc90f",
+        "replay": "460bc90f",
+        "undo": "2ba64c3f",
+        "initial": "2ba64c3f"
+      }
+    },
+    {
+      "id": "V8",
+      "what": "seam healing remains valid under G02B: every seam passes the GROWTH-01D geometric checks and its morphology was applied by the seam's own building chain",
+      "pass": true,
+      "detail": {
+        "seams": [
+          {
+            "seamId": "seam:c_-3_0|c_-2_0",
+            "parcels": 312,
+            "buildings": 312,
+            "parcelsOutsideApproved": 0,
+            "buildingsOutsideApproved": 0,
+            "buildingsOutsideParcel": 0,
+            "buildingsBelowShoreline": 0,
+            "parcelsOnWater": 0,
+            "parcelsWithoutFrontage": 0,
+            "frontageRefsMissing": 0,
+            "frontageAxisVsRoadMaxDeg": 0,
+            "roadPointsInsideCompletedBlocks": 0,
+            "buildingOverlaps": 0,
+            "removedOutsideFragments": 0,
+            "ok": true
+          },
+          {
+            "seamId": "seam:c_-4_0|c_-3_0",
+            "parcels": 286,
+            "buildings": 282,
+            "parcelsOutsideApproved": 0,
+            "buildingsOutsideApproved": 0,
+            "buildingsOutsideParcel": 0,
+            "buildingsBelowShoreline": 0,
+            "parcelsOnWater": 0,
+            "parcelsWithoutFrontage": 0,
+            "frontageRefsMissing": 0,
+            "frontageAxisVsRoadMaxDeg": 0,
+            "roadPointsInsideCompletedBlocks": 0,
+            "buildingOverlaps": 0,
+            "removedOutsideFragments": 0,
+            "ok": true
+          }
+        ],
+        "morphology": [
+          [
+            "seam:c_-3_0|c_-2_0",
+            "healed",
+            "regenerated"
+          ],
+          [
+            "seam:c_-4_0|c_-3_0",
+            "healed",
+            "regenerated"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "V13",
+      "what": "new behaviour is opt-in: G02A still gives its GROWTH-02A hash (43385d8b) and the shared modules that GROWTH-02B reads (building generator and rules, parcel and network generators, WorldContext, seam healing) are byte-identical to the task baseline",
+      "pass": true,
+      "detail": {
+        "g02a": "43385d8b",
+        "files": [
+          [
+            "experiments/seed-terrain/BuildingGenerator.js",
+            "unchanged"
+          ],
+          [
+            "experiments/seed-terrain/buildingRules.js",
+            "unchanged"
+          ],
+          [
+            "experiments/seed-terrain/ParcelGenerator.js",
+            "unchanged"
+          ],
+          [
+            "experiments/seed-terrain/NetworkGenerator.js",
+            "unchanged"
+          ],
+          [
+            "experiments/city-of-cities/WorldContext.js",
+            "unchanged"
+          ],
+          [
+            "experiments/directional-growth/seamHealing.js",
+            "unchanged"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "V14",
+      "what": "construction sequence reveals the generated morphology: the footprint and extrusion stages of c_-3_0 were captured from the page",
+      "pass": true,
+      "detail": [
+        "building footprints",
+        "3D extrusion"
+      ]
+    },
+    {
+      "id": "V15",
+      "what": "animation on / off gives identical world state: page hash with the sequence on = off = Node (G02B east), and the settled pictures are pixel-identical",
+      "pass": true,
+      "detail": {
+        "animated": "460bc90f",
+        "instant": "460bc90f",
+        "node": "460bc90f",
+        "pixels": [
+          "89dc52e677462528",
+          "89dc52e677462528"
+        ]
+      }
+    },
+    {
+      "id": "V16",
+      "what": "browser stays responsive and the morphology overhead is measured: no long JS task on the main thread while the worker generates (G02B and G02A, clean runs); worker and release-to-settle times reported for both",
+      "pass": true,
+      "detail": {
+        "runs": [
+          {
+            "policy": "g02b",
+            "workerMs": 15659,
+            "settledMs": 15865,
+            "firstRegionMs": 5974,
+            "maxGap": 49,
+            "p95": 7,
+            "longTasks": 0
+          },
+          {
+            "policy": "g02a",
+            "workerMs": 9862,
+            "settledMs": 10076,
+            "firstRegionMs": 2998,
+            "maxGap": 56,
+            "p95": 8,
+            "longTasks": 0
+          },
+          {
+            "policy": "g02a",
+            "workerMs": 11086,
+            "settledMs": 11342,
+            "firstRegionMs": 3087,
+            "maxGap": 56,
+            "p95": 9,
+            "longTasks": 0
+          },
+          {
+            "policy": "g02b",
+            "workerMs": 16614,
+            "settledMs": 16864,
+            "firstRegionMs": 5983,
+            "maxGap": 69,
+            "p95": 8,
+            "longTasks": 0
+          }
+        ],
+        "meanWorkerMs": {
+          "g02b": 16137,
+          "g02a": 10474
+        },
+        "meanSettledMs": {
+          "g02b": 16365,
+          "g02a": 10709
+        }
+      }
+    },
+    {
+      "id": "V17",
+      "what": "production build: the built page uses G02B and reaches the Node hash",
+      "pass": true,
+      "detail": {
+        "hash": "460bc90f"
+      }
+    },
+    {
+      "id": "B1",
+      "what": "no page errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "V18",
+      "what": "legacy scenes keep their default behaviour: the default-policy battery (G01 worlds for seeds 6202 and 1009, HYBRID study network, five GROWTH-01 drags) is identical to the pre-GROWTH-01B baseline",
+      "pass": true,
+      "detail": {}
+    }
+  ],
+  "screenshots": {
+    "growth-02b-a-area-before.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-02b-a-area-before.png",
+      "caption": "GROWTH-02B · before · seed 6202 · east drag · origin street walls (left), seam x = -3072, c_-3_0 (right) (G02A: DNA base rule on every lot)"
+    },
+    "growth-02b-b-courtyard-before.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-02b-b-courtyard-before.png",
+      "caption": "GROWTH-02B · before · c_-3_0 block B1vntynx09biisg"
+    },
+    "growth-02b-c-streetwall-before.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-02b-c-streetwall-before.png",
+      "caption": "GROWTH-02B · before · c_-3_0 block B1ywumd91621qgo"
+    },
+    "growth-02b-a-area-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-02b-a-area-after.png",
+      "caption": "GROWTH-02B · after · seed 6202 · east drag · origin street walls (left), seam x = -3072, c_-3_0 (right) (G02B: contextual morphology)"
+    },
+    "growth-02b-b-courtyard-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-02b-b-courtyard-after.png",
+      "caption": "GROWTH-02B · after · c_-3_0 block B1vntynx09biisg"
+    },
+    "growth-02b-c-streetwall-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-02b-c-streetwall-after.png",
+      "caption": "GROWTH-02B · after · c_-3_0 block B1ywumd91621qgo"
+    },
+    "growth-02b-d-ineligible-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-02b-d-ineligible-after.png",
+      "caption": "GROWTH-02B · after · c_-2_0 block B00qaqqx1kji5kg: water edge, perimeter ineligible → street wall"
+    },
+    "growth-02b-e-seam-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-02b-e-seam-after.png",
+      "caption": "GROWTH-02B · after · seam:c_-3_0|c_-2_0 block B1afk3ac004bk85 beside c_-3_0 block B0f4mg700w9w3e5"
+    },
+    "growth-02b-f-rules-debug.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-02b-f-rules-debug.png",
+      "caption": "GROWTH-02B · ?debug=morphology · roof tint by rule: street wall (terracotta), street-wall corner (dark red), perimeter (blue), perimeter corner (dark blue), DNA base (grey)"
+    },
+    "growth-02b-g-construct-footprints.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-02b-g-construct-footprints.png",
+      "caption": "GROWTH-02B · c_-3_0 · footprint stage: perimeter rings and street-wall fronts on their lots before extrusion"
+    },
+    "growth-02b-h-construct-extrusion.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-02b-h-construct-extrusion.png",
+      "caption": "GROWTH-02B · c_-3_0 · extrusion stage: courtyard voids and corner accents rising to their generated heights"
+    },
+    "growth-02b-i-settled.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-02b-i-settled.png",
+      "caption": "GROWTH-02B · settled after the construction sequence"
+    },
+    "growth-02b-j-settled-instant.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/growth-02b-j-settled-instant.png",
+      "caption": "GROWTH-02B · the same view, construction sequence off"
+    }
+  },
+  "cases": {
+    "world": "seed 6202, Manhattan DNA, G01B + G02B, east drag (-4096, 0) → (-2048, 0)",
+    "streetWall": {
+      "owner": "c_-3_0",
+      "kind": "region",
+      "blockId": "B1ywumd91621qgo",
+      "centroid": {
+        "x": -3438.8,
+        "z": -264.3
+      },
+      "polygon": [
+        [
+          -3528.5,
+          -298
+        ],
+        [
+          -3528,
+          -298.3
+        ],
+        [
+          -3349,
+          -298.3
+        ],
+        [
+          -3348.7,
+          -231
+        ],
+        [
+          -3350,
+          -230.3
+        ],
+        [
+          -3528,
+          -230.3
+        ],
+        [
+          -3528.7,
+          -231
+        ],
+        [
+          -3528.7,
+          -232
+        ]
+      ],
+      "chosen": "streetWall",
+      "why": "intensity 0.67 ≥ 0.5: dense street wall preferred",
+      "variation": {
+        "run:91": {
+          "cornice": 19,
+          "pattern": "flat",
+          "depthPattern": "alternateRecess",
+          "roadClass": "secondary"
+        },
+        "run:44": {
+          "cornice": 21,
+          "pattern": "riseToCorners",
+          "depthPattern": "alternateRecess",
+          "roadClass": "primary"
+        },
+        "run:85": {
+          "cornice": 21,
+          "pattern": "flat",
+          "depthPattern": "alternateRecess",
+          "roadClass": "secondary"
+        },
+        "run:58": {
+          "cornice": 22,
+          "pattern": "flat",
+          "depthPattern": "uniform",
+          "roadClass": "primary"
+        }
+      },
+      "intensity": 0.67,
+      "eligibility": {
+        "perimeter": true,
+        "streetWall": true,
+        "corners": 4
+      },
+      "context": {
+        "longM": 180,
+        "shortM": 68.3,
+        "rectangularity": 0.99,
+        "roadClasses": [
+          "primary",
+          "secondary"
+        ],
+        "waterEdgeM": 0,
+        "regionEdgeM": 0,
+        "parcels": 28
+      },
+      "before": {
+        "buildings": 27,
+        "footprintAreaM2": 7877,
+        "floorAreaM2": 89824,
+        "coverage": 0.64,
+        "floorsMedian": 11,
+        "floorsMax": 14,
+        "medianHeightM": 39.6,
+        "runs": [
+          {
+            "roadClass": "secondary",
+            "lots": 10,
+            "frontageCoverage": 0.8405797101449275,
+            "floorsMin": 10,
+            "floorsMax": 12
+          },
+          {
+            "roadClass": "primary",
+            "lots": 2,
+            "frontageCoverage": 0.9354838709677419,
+            "floorsMin": 13,
+            "floorsMax": 13
+          },
+          {
+            "roadClass": "secondary",
+            "lots": 10,
+            "frontageCoverage": 0.9492753623188406,
+            "floorsMin": 10,
+            "floorsMax": 12
+          },
+          {
+            "roadClass": "primary",
+            "lots": 2,
+            "frontageCoverage": 0.9354838709677419,
+            "floorsMin": 14,
+            "floorsMax": 14
+          }
+        ],
+        "frontageCoverageMedian": 0.94,
+        "courtyard": null,
+        "courtyards": 0
+      },
+      "after": {
+        "buildings": 28,
+        "footprintAreaM2": 7610,
+        "floorAreaM2": 157600,
+        "coverage": 0.62,
+        "floorsMedian": 21,
+        "floorsMax": 24,
+        "medianHeightM": 75.60000000000001,
+        "runs": [
+          {
+            "roadClass": "secondary",
+            "lots": 10,
+            "frontageCoverage": 0.9528985507246377,
+            "floorsMin": 19,
+            "floorsMax": 19
+          },
+          {
+            "roadClass": "primary",
+            "lots": 2,
+            "frontageCoverage": 0.9838709677419355,
+            "floorsMin": 22,
+            "floorsMax": 22
+          },
+          {
+            "roadClass": "secondary",
+            "lots": 10,
+            "frontageCoverage": 0.9855072463768116,
+            "floorsMin": 21,
+            "floorsMax": 21
+          },
+          {
+            "roadClass": "primary",
+            "lots": 2,
+            "frontageCoverage": 0.9516129032258065,
+            "floorsMin": 22,
+            "floorsMax": 22
+          }
+        ],
+        "frontageCoverageMedian": 0.98,
+        "courtyard": {
+          "areaM2": 2918,
+          "xM": 134,
+          "zM": 31.5,
+          "clearWidthM": 28,
+          "box": [
+            -3502.7,
+            -278.3,
+            -3368.7,
+            -246.8
+          ],
+          "heightToWidth": 2.7
+        },
+        "courtyards": 1
+      },
+      "corners": [
+        {
+          "parcelId": "B1ywumd91621qgo-P03knm661fuz0z3",
+          "classes": "primary+secondary",
+          "floorsBefore": 10,
+          "floorsAfter": 23,
+          "neighbourFloorsAfter": [
+            19,
+            22
+          ],
+          "footprintBefore": 202,
+          "footprintAfter": 211,
+          "depthToFrontsM": null
+        },
+        {
+          "parcelId": "B1ywumd91621qgo-P0dfse9n0pclnfi",
+          "classes": "primary+secondary",
+          "floorsBefore": 13,
+          "floorsAfter": 24,
+          "neighbourFloorsAfter": [
+            22,
+            19
+          ],
+          "footprintBefore": 233,
+          "footprintAfter": 243,
+          "depthToFrontsM": null
+        },
+        {
+          "parcelId": "B1ywumd91621qgo-P1ole0sh1cvwoyo",
+          "classes": "primary+secondary",
+          "floorsBefore": 10,
+          "floorsAfter": 23,
+          "neighbourFloorsAfter": [
+            21,
+            22
+          ],
+          "footprintBefore": 166,
+          "footprintAfter": 175,
+          "depthToFrontsM": null
+        },
+        {
+          "parcelId": "B1ywumd91621qgo-P12m0dyb0rqgroy",
+          "classes": "primary+secondary",
+          "floorsBefore": 11,
+          "floorsAfter": 24,
+          "neighbourFloorsAfter": [
+            21,
+            22
+          ],
+          "footprintBefore": 190,
+          "footprintAfter": 197,
+          "depthToFrontsM": null
+        }
+      ]
+    },
+    "courtyard": {
+      "owner": "c_-3_0",
+      "kind": "region",
+      "blockId": "B1vntynx09biisg",
+      "centroid": {
+        "x": -2838.8,
+        "z": -264.3
+      },
+      "polygon": [
+        [
+          -2928.5,
+          -298
+        ],
+        [
+          -2928,
+          -298.3
+        ],
+        [
+          -2749,
+          -298.3
+        ],
+        [
+          -2748.7,
+          -231
+        ],
+        [
+          -2750,
+          -230.3
+        ],
+        [
+          -2928,
+          -230.3
+        ],
+        [
+          -2928.7,
+          -231
+        ],
+        [
+          -2928.7,
+          -232
+        ]
+      ],
+      "chosen": "perimeter",
+      "why": "perimeter eligible and intensity 0.27 < 0.5",
+      "variation": {
+        "cornice": 7
+      },
+      "intensity": 0.27,
+      "eligibility": {
+        "perimeter": true,
+        "streetWall": true,
+        "corners": 4
+      },
+      "context": {
+        "longM": 180,
+        "shortM": 68.3,
+        "rectangularity": 0.99,
+        "roadClasses": [
+          "primary",
+          "secondary"
+        ],
+        "waterEdgeM": 0,
+        "regionEdgeM": 0,
+        "parcels": 28
+      },
+      "before": {
+        "buildings": 26,
+        "footprintAreaM2": 7560,
+        "floorAreaM2": 80590,
+        "coverage": 0.62,
+        "floorsMedian": 11,
+        "floorsMax": 13,
+        "medianHeightM": 39.6,
+        "runs": [
+          {
+            "roadClass": "secondary",
+            "lots": 10,
+            "frontageCoverage": 0.7463768115942029,
+            "floorsMin": 8,
+            "floorsMax": 11
+          },
+          {
+            "roadClass": "primary",
+            "lots": 2,
+            "frontageCoverage": 0.9354838709677419,
+            "floorsMin": 12,
+            "floorsMax": 13
+          },
+          {
+            "roadClass": "secondary",
+            "lots": 10,
+            "frontageCoverage": 0.9492753623188406,
+            "floorsMin": 9,
+            "floorsMax": 11
+          },
+          {
+            "roadClass": "primary",
+            "lots": 2,
+            "frontageCoverage": 0.9354838709677419,
+            "floorsMin": 12,
+            "floorsMax": 12
+          }
+        ],
+        "frontageCoverageMedian": 0.94,
+        "courtyard": null,
+        "courtyards": 0
+      },
+      "after": {
+        "buildings": 28,
+        "footprintAreaM2": 4892,
+        "floorAreaM2": 35056,
+        "coverage": 0.4,
+        "floorsMedian": 7,
+        "floorsMax": 8,
+        "medianHeightM": 25.2,
+        "runs": [
+          {
+            "roadClass": "secondary",
+            "lots": 10,
+            "frontageCoverage": 0.9528985507246377,
+            "floorsMin": 7,
+            "floorsMax": 7
+          },
+          {
+            "roadClass": "primary",
+            "lots": 2,
+            "frontageCoverage": 0.967741935483871,
+            "floorsMin": 7,
+            "floorsMax": 7
+          },
+          {
+            "roadClass": "secondary",
+            "lots": 10,
+            "frontageCoverage": 0.9855072463768116,
+            "floorsMin": 7,
+            "floorsMax": 7
+          },
+          {
+            "roadClass": "primary",
+            "lots": 2,
+            "frontageCoverage": 0.9516129032258065,
+            "floorsMin": 7,
+            "floorsMax": 7
+          }
+        ],
+        "frontageCoverageMedian": 0.97,
+        "courtyard": {
+          "areaM2": 6062,
+          "xM": 152,
+          "zM": 40,
+          "clearWidthM": 40,
+          "box": [
+            -2914.7,
+            -284.3,
+            -2762.7,
+            -244.3
+          ],
+          "heightToWidth": 0.63
+        },
+        "courtyards": 1
+      },
+      "corners": [
+        {
+          "parcelId": "B1vntynx09biisg-P0xxlnui0ry9kn7",
+          "classes": "primary+secondary",
+          "floorsBefore": 10,
+          "floorsAfter": 8,
+          "neighbourFloorsAfter": [
+            7,
+            7
+          ],
+          "footprintBefore": 202,
+          "footprintAfter": 206,
+          "depthToFrontsM": null
+        },
+        {
+          "parcelId": "B1vntynx09biisg-P0m3lq4i1b721dx",
+          "classes": "primary+secondary",
+          "floorsBefore": 12,
+          "floorsAfter": 8,
+          "neighbourFloorsAfter": [
+            7,
+            7
+          ],
+          "footprintBefore": 235,
+          "footprintAfter": 238,
+          "depthToFrontsM": null
+        },
+        {
+          "parcelId": "B1vntynx09biisg-P0592kex049mtv4",
+          "classes": "primary+secondary",
+          "floorsBefore": 11,
+          "floorsAfter": 8,
+          "neighbourFloorsAfter": [
+            7,
+            7
+          ],
+          "footprintBefore": 166,
+          "footprintAfter": 174,
+          "depthToFrontsM": null
+        },
+        {
+          "parcelId": "B1vntynx09biisg-P0uoyci91odujik",
+          "classes": "primary+secondary",
+          "floorsBefore": 12,
+          "floorsAfter": 8,
+          "neighbourFloorsAfter": [
+            7,
+            7
+          ],
+          "footprintBefore": 190,
+          "footprintAfter": 194,
+          "depthToFrontsM": null
+        }
+      ]
+    },
+    "corner": {
+      "block": "B1ywumd91621qgo",
+      "corners": [
+        {
+          "parcelId": "B1ywumd91621qgo-P03knm661fuz0z3",
+          "classes": "primary+secondary",
+          "floorsBefore": 10,
+          "floorsAfter": 23,
+          "neighbourFloorsAfter": [
+            19,
+            22
+          ],
+          "footprintBefore": 202,
+          "footprintAfter": 211,
+          "depthToFrontsM": null
+        },
+        {
+          "parcelId": "B1ywumd91621qgo-P0dfse9n0pclnfi",
+          "classes": "primary+secondary",
+          "floorsBefore": 13,
+          "floorsAfter": 24,
+          "neighbourFloorsAfter": [
+            22,
+            19
+          ],
+          "footprintBefore": 233,
+          "footprintAfter": 243,
+          "depthToFrontsM": null
+        },
+        {
+          "parcelId": "B1ywumd91621qgo-P1ole0sh1cvwoyo",
+          "classes": "primary+secondary",
+          "floorsBefore": 10,
+          "floorsAfter": 23,
+          "neighbourFloorsAfter": [
+            21,
+            22
+          ],
+          "footprintBefore": 166,
+          "footprintAfter": 175,
+          "depthToFrontsM": null
+        },
+        {
+          "parcelId": "B1ywumd91621qgo-P12m0dyb0rqgroy",
+          "classes": "primary+secondary",
+          "floorsBefore": 11,
+          "floorsAfter": 24,
+          "neighbourFloorsAfter": [
+            21,
+            22
+          ],
+          "footprintBefore": 190,
+          "footprintAfter": 197,
+          "depthToFrontsM": null
+        }
+      ]
+    },
+    "ineligible": {
+      "owner": "c_-2_0",
+      "kind": "region",
+      "blockId": "B00qaqqx1kji5kg",
+      "centroid": {
+        "x": -1927,
+        "z": -161.1
+      },
+      "polygon": [
+        [
+          -2128.7,
+          -512
+        ],
+        [
+          -1937,
+          -512
+        ],
+        [
+          -1934,
+          -510
+        ],
+        [
+          -1933,
+          -508
+        ],
+        [
+          -1930,
+          -506
+        ],
+        [
+          -1929.3,
+          -505
+        ],
+        [
+          -1929,
+          -500
+        ],
+        [
+          -1926,
+          -498
+        ],
+        [
+          -1925,
+          -496
+        ],
+        [
+          -1922,
+          -494
+        ],
+        [
+          -1921.3,
+          -493
+        ],
+        [
+          -1921,
+          -488
+        ],
+        [
+          -1918,
+          -486
+        ],
+        [
+          -1917,
+          -484
+        ],
+        [
+          -1914,
+          -482
+        ],
+        [
+          -1913.3,
+          -481
+        ],
+        [
+          -1913,
+          -476
+        ],
+        [
+          -1910,
+          -474
+        ],
+        [
+          -1909,
+          -472
+        ],
+        [
+          -1906,
+          -470
+        ],
+        [
+          -1905.3,
+          -469
+        ],
+        [
+          -1905,
+          -464
+        ],
+        [
+          -1902,
+          -462
+        ],
+        [
+          -1901,
+          -460
+        ],
+        [
+          -1898,
+          -458
+        ],
+        [
+          -1897.3,
+          -457
+        ],
+        [
+          -1897,
+          -452
+        ],
+        [
+          -1894,
+          -450
+        ],
+        [
+          -1893,
+          -448
+        ],
+        [
+          -1890,
+          -446
+        ],
+        [
+          -1889.3,
+          -445
+        ],
+        [
+          -1889,
+          -440
+        ],
+        [
+          -1886,
+          -438
+        ],
+        [
+          -1885,
+          -436
+        ],
+        [
+          -1882,
+          -434
+        ],
+        [
+          -1881.3,
+          -433
+        ],
+        [
+          -1881,
+          -428
+        ],
+        [
+          -1878,
+          -426
+        ],
+        [
+          -1877,
+          -424
+        ],
+        [
+          -1874,
+          -422
+        ],
+        [
+          -1872,
+          -419
+        ],
+        [
+          -1870,
+          -418
+        ],
+        [
+          -1869,
+          -416
+        ],
+        [
+          -1869,
+          -412
+        ],
+        [
+          -1866,
+          -410
+        ],
+        [
+          -1865,
+          -408
+        ],
+        [
+          -1862,
+          -406
+        ],
+        [
+          -1861.3,
+          -405
+        ],
+        [
+          -1861,
+          -400
+        ],
+        [
+          -1858,
+          -398
+        ],
+        [
+          -1857,
+          -396
+        ],
+        [
+          -1854,
+          -394
+        ],
+        [
+          -1852,
+          -391
+        ],
+        [
+          -1850,
+          -390
+        ],
+        [
+          -1849,
+          -388
+        ],
+        [
+          -1849,
+          -384
+        ],
+        [
+          -1846,
+          -382
+        ],
+        [
+          -1845,
+          -380
+        ],
+        [
+          -1842,
+          -378
+        ],
+        [
+          -1841,
+          -376
+        ],
+        [
+          -1838,
+          -374
+        ],
+        [
+          -1836,
+          -371
+        ],
+        [
+          -1834,
+          -370
+        ],
+        [
+          -1833,
+          -368
+        ],
+        [
+          -1833,
+          -364
+        ],
+        [
+          -1830,
+          -362
+        ],
+        [
+          -1829,
+          -360
+        ],
+        [
+          -1826,
+          -358
+        ],
+        [
+          -1825,
+          -356
+        ],
+        [
+          -1822,
+          -354
+        ],
+        [
+          -1821,
+          -352
+        ],
+        [
+          -1818,
+          -350
+        ],
+        [
+          -1817,
+          -348
+        ],
+        [
+          -1814,
+          -346
+        ],
+        [
+          -1813,
+          -344
+        ],
+        [
+          -1810,
+          -342
+        ],
+        [
+          -1809,
+          -340
+        ],
+        [
+          -1806,
+          -338
+        ],
+        [
+          -1805,
+          -336
+        ],
+        [
+          -1802,
+          -334
+        ],
+        [
+          -1801,
+          -332
+        ],
+        [
+          -1798,
+          -330
+        ],
+        [
+          -1796,
+          -327
+        ],
+        [
+          -1794,
+          -326
+        ],
+        [
+          -1793,
+          -324
+        ],
+        [
+          -1790,
+          -322
+        ],
+        [
+          -1789,
+          -320
+        ],
+        [
+          -1786,
+          -318
+        ],
+        [
+          -1785,
+          -316
+        ],
+        [
+          -1782,
+          -314
+        ],
+        [
+          -1780,
+          -311
+        ],
+        [
+          -1778,
+          -310
+        ],
+        [
+          -1777,
+          -308
+        ],
+        [
+          -1774,
+          -306
+        ],
+        [
+          -1772,
+          -303
+        ],
+        [
+          -1770,
+          -302
+        ],
+        [
+          -1769,
+          -300
+        ],
+        [
+          -1766,
+          -298
+        ],
+        [
+          -1765,
+          -296
+        ],
+        [
+          -1762,
+          -294
+        ],
+        [
+          -1761,
+          -292
+        ],
+        [
+          -1758,
+          -290
+        ],
+        [
+          -1756,
+          -287
+        ],
+        [
+          -1752,
+          -287
+        ],
+        [
+          -1750,
+          -286
+        ],
+        [
+          -1749,
+          -284
+        ],
+        [
+          -1746,
+          -282
+        ],
+        [
+          -1745,
+          -280
+        ],
+        [
+          -1742,
+          -278
+        ],
+        [
+          -1741,
+          -276
+        ],
+        [
+          -1738,
+          -274
+        ],
+        [
+          -1736,
+          -271
+        ],
+        [
+          -1732,
+          -271
+        ],
+        [
+          -1730,
+          -270
+        ],
+        [
+          -1729,
+          -268
+        ],
+        [
+          -1726,
+          -266
+        ],
+        [
+          -1725,
+          -264
+        ],
+        [
+          -1722,
+          -262
+        ],
+        [
+          -1720,
+          -259
+        ],
+        [
+          -1715,
+          -258.7
+        ],
+        [
+          -1714,
+          -258
+        ],
+        [
+          -1712,
+          -255
+        ],
+        [
+          -1710,
+          -254
+        ],
+        [
+          -1708,
+          -251
+        ],
+        [
+          -1704,
+          -251
+        ],
+        [
+          -1702,
+          -250
+        ],
+        [
+          -1701,
+          -248
+        ],
+        [
+          -1698,
+          -246
+        ],
+        [
+          -1696,
+          -243
+        ],
+        [
+          -1691,
+          -242.7
+        ],
+        [
+          -1690,
+          -242
+        ],
+        [
+          -1688,
+          -239
+        ],
+        [
+          -1683,
+          -238.7
+        ],
+        [
+          -1682,
+          -238
+        ],
+        [
+          -1680,
+          -235
+        ],
+        [
+          -1675,
+          -234.7
+        ],
+        [
+          -1674,
+          -234
+        ],
+        [
+          -1672,
+          -231
+        ],
+        [
+          -1667,
+          -230.7
+        ],
+        [
+          -1666,
+          -230
+        ],
+        [
+          -1664,
+          -227
+        ],
+        [
+          -1660,
+          -227
+        ],
+        [
+          -1658,
+          -226
+        ],
+        [
+          -1656,
+          -223
+        ],
+        [
+          -1647,
+          -222.7
+        ],
+        [
+          -1646,
+          -222
+        ],
+        [
+          -1644,
+          -219
+        ],
+        [
+          -1632,
+          -219
+        ],
+        [
+          -1630,
+          -218
+        ],
+        [
+          -1628,
+          -215
+        ],
+        [
+          -1560,
+          -215
+        ],
+        [
+          -1558,
+          -218
+        ],
+        [
+          -1557,
+          -218.7
+        ],
+        [
+          -1549,
+          -219
+        ],
+        [
+          -1549,
+          -150.5
+        ],
+        [
+          -1689,
+          -150.3
+        ],
+        [
+          -1691,
+          -149.9
+        ],
+        [
+          -1693,
+          -148.5
+        ],
+        [
+          -1694.5,
+          -146
+        ],
+        [
+          -1694.7,
+          -144
+        ],
+        [
+          -1694.3,
+          -142
+        ],
+        [
+          -1693,
+          -140.1
+        ],
+        [
+          -1691,
+          -138.8
+        ],
+        [
+          -1689,
+          -138.3
+        ],
+        [
+          -1549,
+          -138.3
+        ],
+        [
+          -1549,
+          -70.5
+        ],
+        [
+          -1728,
+          -70.3
+        ],
+        [
+          -1728.7,
+          -71
+        ],
+        [
+          -1728.7,
+          -72
+        ],
+        [
+          -1728.5,
+          -138
+        ],
+        [
+          -1728,
+          -138.3
+        ],
+        [
+          -1701,
+          -138.6
+        ],
+        [
+          -1699,
+          -139.6
+        ],
+        [
+          -1697.7,
+          -141
+        ],
+        [
+          -1696.9,
+          -143
+        ],
+        [
+          -1696.8,
+          -145
+        ],
+        [
+          -1698,
+          -148
+        ],
+        [
+          -1701,
+          -150.1
+        ],
+        [
+          -1730,
+          -150.3
+        ],
+        [
+          -1735,
+          -153.6
+        ],
+        [
+          -1737,
+          -154.2
+        ],
+        [
+          -1740,
+          -154.2
+        ],
+        [
+          -1743,
+          -153.4
+        ],
+        [
+          -1746,
+          -151.2
+        ],
+        [
+          -1748,
+          -148
+        ],
+        [
+          -1748.7,
+          -145
+        ],
+        [
+          -1749,
+          -70.5
+        ],
+        [
+          -1813,
+          -70.3
+        ],
+        [
+          -1815,
+          -69.9
+        ],
+        [
+          -1817,
+          -68.5
+        ],
+        [
+          -1818.1,
+          -67
+        ],
+        [
+          -1818.7,
+          -65
+        ],
+        [
+          -1818.3,
+          -62
+        ],
+        [
+          -1817,
+          -60.1
+        ],
+        [
+          -1815,
+          -58.8
+        ],
+        [
+          -1813,
+          -58.3
+        ],
+        [
+          -1750,
+          -58.3
+        ],
+        [
+          -1748.7,
+          -58
+        ],
+        [
+          -1749,
+          9.5
+        ],
+        [
+          -1928,
+          9.7
+        ],
+        [
+          -1928.7,
+          9
+        ],
+        [
+          -1928.8,
+          -13
+        ],
+        [
+          -1929.4,
+          -16
+        ],
+        [
+          -1931,
+          -18.7
+        ],
+        [
+          -1933,
+          -20.5
+        ],
+        [
+          -1936,
+          -22
+        ],
+        [
+          -1939,
+          -22.3
+        ],
+        [
+          -1942,
+          -21.8
+        ],
+        [
+          -1944,
+          -20.8
+        ],
+        [
+          -1946.2,
+          -19
+        ],
+        [
+          -1948,
+          -16
+        ],
+        [
+          -1948.7,
+          -13
+        ],
+        [
+          -1948.7,
+          9
+        ],
+        [
+          -1950,
+          9.7
+        ],
+        [
+          -2130,
+          9.7
+        ],
+        [
+          -2135,
+          6.4
+        ],
+        [
+          -2139,
+          5.7
+        ],
+        [
+          -2143,
+          6.6
+        ],
+        [
+          -2147,
+          9.7
+        ],
+        [
+          -2328,
+          9.7
+        ],
+        [
+          -2328.7,
+          9
+        ],
+        [
+          -2328.7,
+          8
+        ],
+        [
+          -2328.7,
+          -57
+        ],
+        [
+          -2328.5,
+          -58
+        ],
+        [
+          -2328,
+          -58.3
+        ],
+        [
+          -2139,
+          -58.3
+        ],
+        [
+          -2137,
+          -58.6
+        ],
+        [
+          -2134.6,
+          -60
+        ],
+        [
+          -2133.2,
+          -62
+        ],
+        [
+          -2132.7,
+          -64
+        ],
+        [
+          -2133.4,
+          -67
+        ],
+        [
+          -2135,
+          -69
+        ],
+        [
+          -2137,
+          -70.1
+        ],
+        [
+          -2139,
+          -70.3
+        ],
+        [
+          -2328,
+          -70.3
+        ],
+        [
+          -2328.7,
+          -71
+        ],
+        [
+          -2328.7,
+          -72
+        ],
+        [
+          -2328.5,
+          -138
+        ],
+        [
+          -2328,
+          -138.3
+        ],
+        [
+          -2149,
+          -138.3
+        ],
+        [
+          -2148.7,
+          -114
+        ],
+        [
+          -2147.7,
+          -110
+        ],
+        [
+          -2145.5,
+          -107
+        ],
+        [
+          -2142,
+          -104.9
+        ],
+        [
+          -2138,
+          -104.4
+        ],
+        [
+          -2134,
+          -105.5
+        ],
+        [
+          -2131.9,
+          -107
+        ],
+        [
+          -2130.3,
+          -109
+        ],
+        [
+          -2128.8,
+          -113
+        ],
+        [
+          -2128.5,
+          -138
+        ],
+        [
+          -2122,
+          -138.4
+        ],
+        [
+          -2120,
+          -139
+        ],
+        [
+          -2117.7,
+          -141
+        ],
+        [
+          -2116.7,
+          -144
+        ],
+        [
+          -2116,
+          -144.6
+        ],
+        [
+          -2106,
+          -149.8
+        ],
+        [
+          -2070,
+          -185.6
+        ],
+        [
+          -2062,
+          -189.8
+        ],
+        [
+          -2058,
+          -193.6
+        ],
+        [
+          -2050,
+          -197.8
+        ],
+        [
+          -2045.3,
+          -202
+        ],
+        [
+          -2032,
+          -208.6
+        ],
+        [
+          -2023,
+          -209.2
+        ],
+        [
+          -2021.2,
+          -211
+        ],
+        [
+          -2021.2,
+          -213
+        ],
+        [
+          -2023.6,
+          -218
+        ],
+        [
+          -2023.3,
+          -219
+        ],
+        [
+          -2018,
+          -221.8
+        ],
+        [
+          -2017,
+          -224
+        ],
+        [
+          -2021,
+          -233
+        ],
+        [
+          -2021,
+          -239
+        ],
+        [
+          -2018,
+          -245.3
+        ],
+        [
+          -2010,
+          -249.8
+        ],
+        [
+          -2009,
+          -252
+        ],
+        [
+          -2021,
+          -277
+        ],
+        [
+          -2021,
+          -298
+        ],
+        [
+          -2020,
+          -298.3
+        ],
+        [
+          -1950,
+          -298.3
+        ],
+        [
+          -1948.7,
+          -298
+        ],
+        [
+          -1948.7,
+          -278
+        ],
+        [
+          -1947.9,
+          -275
+        ],
+        [
+          -1946.2,
+          -272
+        ],
+        [
+          -1948,
+          -269
+        ],
+        [
+          -1948.7,
+          -266
+        ],
+        [
+          -1948.7,
+          -231
+        ],
+        [
+          -1950,
+          -230.3
+        ],
+        [
+          -1970,
+          -230.2
+        ],
+        [
+          -1972,
+          -229.4
+        ],
+        [
+          -1973.5,
+          -228
+        ],
+        [
+          -1974.5,
+          -226
+        ],
+        [
+          -1974.7,
+          -224
+        ],
+        [
+          -1974.3,
+          -222
+        ],
+        [
+          -1973,
+          -220.1
+        ],
+        [
+          -1970,
+          -218.5
+        ],
+        [
+          -1950,
+          -218.3
+        ],
+        [
+          -1948.7,
+          -218
+        ],
+        [
+          -1948.6,
+          -153
+        ],
+        [
+          -1947.7,
+          -150
+        ],
+        [
+          -1946,
+          -147.5
+        ],
+        [
+          -1944,
+          -145.8
+        ],
+        [
+          -1941,
+          -144.6
+        ],
+        [
+          -1937,
+          -144.5
+        ],
+        [
+          -1933,
+          -146.1
+        ],
+        [
+          -1930.3,
+          -149
+        ],
+        [
+          -1928.8,
+          -153
+        ],
+        [
+          -1928.7,
+          -217
+        ],
+        [
+          -1928.5,
+          -218
+        ],
+        [
+          -1928,
+          -218.3
+        ],
+        [
+          -1755,
+          -218.3
+        ],
+        [
+          -1752,
+          -219
+        ],
+        [
+          -1750.6,
+          -220
+        ],
+        [
+          -1749.2,
+          -222
+        ],
+        [
+          -1748.8,
+          -225
+        ],
+        [
+          -1749.4,
+          -227
+        ],
+        [
+          -1751,
+          -229
+        ],
+        [
+          -1754,
+          -230.3
+        ],
+        [
+          -1928,
+          -230.3
+        ],
+        [
+          -1928.7,
+          -231
+        ],
+        [
+          -1928.8,
+          -266
+        ],
+        [
+          -1930.6,
+          -272
+        ],
+        [
+          -1929.2,
+          -275
+        ],
+        [
+          -1928.8,
+          -278
+        ],
+        [
+          -1928.5,
+          -298
+        ],
+        [
+          -1928,
+          -298.3
+        ],
+        [
+          -1846,
+          -298.4
+        ],
+        [
+          -1843,
+          -299.6
+        ],
+        [
+          -1841.2,
+          -302
+        ],
+        [
+          -1840.8,
+          -305
+        ],
+        [
+          -1842,
+          -308
+        ],
+        [
+          -1844,
+          -309.7
+        ],
+        [
+          -1847,
+          -310.3
+        ],
+        [
+          -1928,
+          -310.3
+        ],
+        [
+          -1928.7,
+          -311
+        ],
+        [
+          -1928.5,
+          -378
+        ],
+        [
+          -1928,
+          -378.3
+        ],
+        [
+          -1905,
+          -378.6
+        ],
+        [
+          -1903,
+          -379.6
+        ],
+        [
+          -1901.7,
+          -381
+        ],
+        [
+          -1900.9,
+          -383
+        ],
+        [
+          -1901,
+          -386
+        ],
+        [
+          -1903,
+          -389
+        ],
+        [
+          -1906,
+          -390.3
+        ],
+        [
+          -1928,
+          -390.3
+        ],
+        [
+          -1928.7,
+          -391
+        ],
+        [
+          -1928.7,
+          -420
+        ],
+        [
+          -1929.4,
+          -424
+        ],
+        [
+          -1931.3,
+          -427
+        ],
+        [
+          -1934,
+          -429.1
+        ],
+        [
+          -1936,
+          -430
+        ],
+        [
+          -1939,
+          -430.3
+        ],
+        [
+          -1942,
+          -429.8
+        ],
+        [
+          -1944,
+          -428.8
+        ],
+        [
+          -1945,
+          -429.2
+        ],
+        [
+          -1949.6,
+          -434
+        ],
+        [
+          -1962.6,
+          -460
+        ],
+        [
+          -1961.2,
+          -462
+        ],
+        [
+          -1960.8,
+          -465
+        ],
+        [
+          -1961.4,
+          -467
+        ],
+        [
+          -1963,
+          -469
+        ],
+        [
+          -1965,
+          -470.1
+        ],
+        [
+          -1967,
+          -470.3
+        ],
+        [
+          -2128,
+          -470.3
+        ],
+        [
+          -2128.7,
+          -471
+        ]
+      ],
+      "chosen": "streetWall",
+      "why": "perimeter ineligible (block partial; cut by a region edge (191 m); water edge (557 m): no street front to close the ring; rectangularity 0.35 < 0.85; street frontage 85 % of the perimeter): street wall",
+      "variation": {
+        "run:4": {
+          "cornice": 10,
+          "pattern": "riseToCorners",
+          "depthPattern": "alternateRecess",
+          "roadClass": "primary"
+        },
+        "run:106": {
+          "cornice": 8,
+          "pattern": "flat",
+          "depthPattern": "uniform",
+          "roadClass": "secondary"
+        },
+        "run:3": {
+          "cornice": 9,
+          "pattern": "alternate",
+          "depthPattern": "uniform",
+          "roadClass": "primary"
+        },
+        "run:113": {
+          "cornice": 9,
+          "pattern": "alternate",
+          "depthPattern": "uniform",
+          "roadClass": "secondary"
+        },
+        "run:16": {
+          "cornice": 11,
+          "pattern": "riseToCorners",
+          "depthPattern": "uniform",
+          "roadClass": "primary"
+        },
+        "run:107": {
+          "cornice": 9,
+          "pattern": "flat",
+          "depthPattern": "uniform",
+          "roadClass": "secondary"
+        },
+        "run:17": {
+          "cornice": 9,
+          "pattern": "flat",
+          "depthPattern": "alternateRecess",
+          "roadClass": "primary"
+        },
+        "run:114": {
+          "cornice": 7,
+          "pattern": "alternate",
+          "depthPattern": "alternateRecess",
+          "roadClass": "secondary"
+        },
+        "run:120": {
+          "cornice": 8,
+          "pattern": "flat",
+          "depthPattern": "uniform",
+          "roadClass": "secondary"
+        },
+        "run:99": {
+          "cornice": 8,
+          "pattern": "alternate",
+          "depthPattern": "alternateRecess",
+          "roadClass": "secondary"
+        },
+        "run:94": {
+          "cornice": 9,
+          "pattern": "alternate",
+          "depthPattern": "uniform",
+          "roadClass": "secondary"
+        },
+        "run:31": {
+          "cornice": 10,
+          "pattern": "riseToCorners",
+          "depthPattern": "alternateRecess",
+          "roadClass": "primary"
+        },
+        "run:30": {
+          "cornice": 11,
+          "pattern": "alternate",
+          "depthPattern": "alternateRecess",
+          "roadClass": "primary"
+        },
+        "run:28": {
+          "cornice": 10,
+          "pattern": "riseToCorners",
+          "depthPattern": "alternateRecess",
+          "roadClass": "primary"
+        },
+        "run:121": {
+          "cornice": 7,
+          "pattern": "flat",
+          "depthPattern": "uniform",
+          "roadClass": "secondary"
+        },
+        "run:175": {
+          "cornice": 7,
+          "pattern": "alternate",
+          "depthPattern": "uniform",
+          "roadClass": "secondary"
+        },
+        "run:172": {
+          "cornice": 8,
+          "pattern": "alternate",
+          "depthPattern": "uniform",
+          "roadClass": "secondary"
+        },
+        "run:42": {
+          "cornice": 10,
+          "pattern": "flat",
+          "depthPattern": "uniform",
+          "roadClass": "primary"
+        },
+        "run:115": {
+          "cornice": 9,
+          "pattern": "flat",
+          "depthPattern": "alternateRecess",
+          "roadClass": "secondary"
+        },
+        "run:122": {
+          "cornice": 7,
+          "pattern": "riseToCorners",
+          "depthPattern": "uniform",
+          "roadClass": "secondary"
+        },
+        "run:109": {
+          "cornice": 8,
+          "pattern": "alternate",
+          "depthPattern": "alternateRecess",
+          "roadClass": "secondary"
+        },
+        "run:57": {
+          "cornice": 10,
+          "pattern": "alternate",
+          "depthPattern": "alternateRecess",
+          "roadClass": "primary"
+        },
+        "run:58": {
+          "cornice": 11,
+          "pattern": "alternate",
+          "depthPattern": "uniform",
+          "roadClass": "primary"
+        }
+      },
+      "intensity": 0.02,
+      "eligibility": {
+        "perimeter": [
+          "block partial",
+          "cut by a region edge (191 m)",
+          "water edge (557 m): no street front to close the ring",
+          "rectangularity 0.35 < 0.85",
+          "street frontage 85 % of the perimeter"
+        ],
+        "streetWall": true,
+        "corners": 21
+      },
+      "context": {
+        "longM": 725.5,
+        "shortM": 696,
+        "rectangularity": 0.35,
+        "roadClasses": [
+          "primary",
+          "secondary"
+        ],
+        "waterEdgeM": 556.7,
+        "regionEdgeM": 191,
+        "parcels": 171
+      },
+      "before": {
+        "buildings": 159,
+        "footprintAreaM2": 44385,
+        "floorAreaM2": 389606,
+        "coverage": 0.25,
+        "floorsMedian": 8,
+        "floorsMax": 12,
+        "medianHeightM": 28.8,
+        "runs": [
+          {
+            "roadClass": "primary",
+            "lots": 2,
+            "frontageCoverage": 0.46774193548387094,
+            "floorsMin": 11,
+            "floorsMax": 11
+          },
+          {
+            "roadClass": "secondary",
+            "lots": 15,
+            "frontageCoverage": 0.8744075829383886,
+            "floorsMin": 8,
+            "floorsMax": 10
+          },
+          {
+            "roadClass": "primary",
+            "lots": 4,
+            "frontageCoverage": 0.9349593495934959,
+            "floorsMin": 10,
+            "floorsMax": 11
+          },
+          {
+            "roadClass": "secondary",
+            "lots": 10,
+            "frontageCoverage": 0.7408759124087592,
+            "floorsMin": 8,
+            "floorsMax": 9
+          },
+          {
+            "roadClass": "primary",
+            "lots": 4,
+            "frontageCoverage": 0.9056603773584906,
+            "floorsMin": 10,
+            "floorsMax": 11
+          },
+          {
+            "roadClass": "secondary",
+            "lots": 2,
+            "frontageCoverage": 0.9629629629629629,
+            "floorsMin": 7,
+            "floorsMax": 8
+          },
+          {
+            "roadClass": "primary",
+            "lots": 2,
+            "frontageCoverage": 0.9354838709677419,
+            "floorsMin": 11,
+            "floorsMax": 11
+          },
+          {
+            "roadClass": "secondary",
+            "lots": 4,
+            "frontageCoverage": 0.9495798319327731,
+            "floorsMin": 7,
+            "floorsMax": 10
+          },
+          {
+            "roadClass": "secondary",
+            "lots": 10,
+            "frontageCoverage": 0.7391304347826086,
+            "floorsMin": 7,
+            "floorsMax": 9
+          },
+          {
+            "roadClass": "secondary",
+            "lots": 18,
+            "frontageCoverage": 0.8897338403041825,
+            "floorsMin": 7,
+            "floorsMax": 9
+          },
+          {
+            "roadClass": "secondary",
+            "lots": 7,
+            "frontageCoverage": 0.9428571428571428,
+            "floorsMin": 8,
+            "floorsMax": 11
+          },
+          {
+            "roadClass": "primary",
+            "lots": 6,
+            "frontageCoverage": 0.9408284023668639,
+            "floorsMin": 10,
+            "floorsMax": 12
+          },
+          {
+            "roadClass": "primary",
+            "lots": 3,
+            "frontageCoverage": 0.9550561797752809,
+            "floorsMin": 9,
+            "floorsMax": 12
+          },
+          {
+            "roadClass": "primary",
+            "lots": 2,
+            "frontageCoverage": 0.46774193548387094,
+            "floorsMin": 10,
+            "floorsMax": 10
+          },
+          {
+            "roadClass": "secondary",
+            "lots": 8,
+            "frontageCoverage": 0.9248826291079812,
+            "floorsMin": 7,
+            "floorsMax": 8
+          },
+          {
+            "roadClass": "secondary",
+            "lots": 9,
+            "frontageCoverage": 0.9375,
+            "floorsMin": 8,
+            "floorsMax": 9
+          },
+          {
+            "roadClass": "secondary",
+            "lots": 2,
+            "frontageCoverage": 0.9183673469387755,
+            "floorsMin": 7,
+            "floorsMax": 9
+          },
+          {
+            "roadClass": "primary",
+            "lots": 2,
+            "frontageCoverage": 0.92,
+            "floorsMin": 9,
+            "floorsMax": 11
+          },
+          {
+            "roadClass": "secondary",
+            "lots": 19,
+            "frontageCoverage": 0.8336594911937377,
+            "floorsMin": 7,
+            "floorsMax": 9
+          },
+          {
+            "roadClass": "secondary",
+            "lots": 11,
+            "frontageCoverage": 0.7457044673539519,
+            "floorsMin": 8,
+            "floorsMax": 8
+          },
+          {
+            "roadClass": "secondary",
+            "lots": 4,
+            "frontageCoverage": 0.9454545454545454,
+            "floorsMin": 8,
+            "floorsMax": 8
+          },
+          {
+            "roadClass": "primary",
+            "lots": 2,
+            "frontageCoverage": 0.9354838709677419,
+            "floorsMin": 10,
+            "floorsMax": 10
+          },
+          {
+            "roadClass": "primary",
+            "lots": 2,
+            "frontageCoverage": 0.9354838709677419,
+            "floorsMin": 11,
+            "floorsMax": 11
+          }
+        ],
+        "frontageCoverageMedian": 0.92,
+        "courtyard": null,
+        "courtyards": 0
+      },
+      "after": {
+        "buildings": 169,
+        "footprintAreaM2": 46176,
+        "floorAreaM2": 415533,
+        "coverage": 0.26,
+        "floorsMedian": 9,
+        "floorsMax": 13,
+        "medianHeightM": 32.4,
+        "runs": [
+          {
+            "roadClass": "primary",
+            "lots": 2,
+            "frontageCoverage": 0.9516129032258065,
+            "floorsMin": 11,
+            "floorsMax": 11
+          },
+          {
+            "roadClass": "secondary",
+            "lots": 15,
+            "frontageCoverage": 0.9597156398104265,
+            "floorsMin": 8,
+            "floorsMax": 8
+          },
+          {
+            "roadClass": "primary",
+            "lots": 4,
+            "frontageCoverage": 0.9512195121951219,
+            "floorsMin": 9,
+            "floorsMax": 10
+          },
+          {
+            "roadClass": "secondary",
+            "lots": 10,
+            "frontageCoverage": 0.948905109489051,
+            "floorsMin": 9,
+            "floorsMax": 10
+          },
+          {
+            "roadClass": "primary",
+            "lots": 4,
+            "frontageCoverage": 0.9245283018867925,
+            "floorsMin": 11,
+            "floorsMax": 12
+          },
+          {
+            "roadClass": "secondary",
+            "lots": 2,
+            "frontageCoverage": 0.9814814814814815,
+            "floorsMin": 9,
+            "floorsMax": 9
+          },
+          {
+            "roadClass": "primary",
+            "lots": 2,
+            "frontageCoverage": 0.967741935483871,
+            "floorsMin": 9,
+            "floorsMax": 9
+          },
+          {
+            "roadClass": "secondary",
+            "lots": 4,
+            "frontageCoverage": 0.7563025210084033,
+            "floorsMin": 7,
+            "floorsMax": 8
+          },
+          {
+            "roadClass": "secondary",
+            "lots": 10,
+            "frontageCoverage": 0.9420289855072463,
+            "floorsMin": 8,
+            "floorsMax": 8
+          },
+          {
+            "roadClass": "secondary",
+            "lots": 18,
+            "frontageCoverage": 0.9695817490494296,
+            "floorsMin": 8,
+            "floorsMax": 9
+          },
+          {
+            "roadClass": "secondary",
+            "lots": 7,
+            "frontageCoverage": 0.9809523809523809,
+            "floorsMin": 9,
+            "floorsMax": 10
+          },
+          {
+            "roadClass": "primary",
+            "lots": 6,
+            "frontageCoverage": 0.7810650887573964,
+            "floorsMin": 10,
+            "floorsMax": 11
+          },
+          {
+            "roadClass": "primary",
+            "lots": 3,
+            "frontageCoverage": 0.9775280898876404,
+            "floorsMin": 11,
+            "floorsMax": 12
+          },
+          {
+            "roadClass": "primary",
+            "lots": 2,
+            "frontageCoverage": 0.9516129032258065,
+            "floorsMin": 11,
+            "floorsMax": 11
+          },
+          {
+            "roadClass": "secondary",
+            "lots": 8,
+            "frontageCoverage": 0.9389671361502347,
+            "floorsMin": 7,
+            "floorsMax": 7
+          },
+          {
+            "roadClass": "secondary",
+            "lots": 9,
+            "frontageCoverage": 0.9458333333333333,
+            "floorsMin": 7,
+            "floorsMax": 8
+          },
+          {
+            "roadClass": "secondary",
+            "lots": 2,
+            "frontageCoverage": 0.9387755102040817,
+            "floorsMin": 8,
+            "floorsMax": 9
+          },
+          {
+            "roadClass": "primary",
+            "lots": 2,
+            "frontageCoverage": 0.92,
+            "floorsMin": 10,
+            "floorsMax": 10
+          },
+          {
+            "roadClass": "secondary",
+            "lots": 19,
+            "frontageCoverage": 0.9608610567514677,
+            "floorsMin": 9,
+            "floorsMax": 9
+          },
+          {
+            "roadClass": "secondary",
+            "lots": 11,
+            "frontageCoverage": 0.9312714776632303,
+            "floorsMin": 7,
+            "floorsMax": 8
+          },
+          {
+            "roadClass": "secondary",
+            "lots": 4,
+            "frontageCoverage": 0.9818181818181818,
+            "floorsMin": 8,
+            "floorsMax": 9
+          },
+          {
+            "roadClass": "primary",
+            "lots": 2,
+            "frontageCoverage": 0.9354838709677419,
+            "floorsMin": 10,
+            "floorsMax": 11
+          },
+          {
+            "roadClass": "primary",
+            "lots": 2,
+            "frontageCoverage": 0.9354838709677419,
+            "floorsMin": 11,
+            "floorsMax": 12
+          }
+        ],
+        "frontageCoverageMedian": 0.95,
+        "courtyard": null,
+        "courtyards": 0
+      },
+      "corners": [
+        {
+          "parcelId": "B00qaqqx1kji5kg-P1rr2odv138x040",
+          "classes": "primary+secondary",
+          "floorsBefore": 10,
+          "floorsAfter": 12,
+          "neighbourFloorsAfter": [
+            8,
+            11
+          ],
+          "footprintBefore": 174,
+          "footprintAfter": 181,
+          "depthToFrontsM": null
+        },
+        {
+          "parcelId": "B00qaqqx1kji5kg-P16wsd7t1crucbs",
+          "classes": "primary+secondary",
+          "floorsBefore": 9,
+          "floorsAfter": 12,
+          "neighbourFloorsAfter": [
+            9,
+            11
+          ],
+          "footprintBefore": 193,
+          "footprintAfter": 201,
+          "depthToFrontsM": null
+        },
+        {
+          "parcelId": "B00qaqqx1kji5kg-P1up56cq0gz7973",
+          "classes": "primary+secondary",
+          "floorsBefore": 10,
+          "floorsAfter": 13,
+          "neighbourFloorsAfter": [
+            11,
+            10
+          ],
+          "footprintBefore": 221,
+          "footprintAfter": 230,
+          "depthToFrontsM": null
+        },
+        {
+          "parcelId": "B00qaqqx1kji5kg-P0efhg440e2tayl",
+          "classes": "primary+secondary",
+          "floorsBefore": 9,
+          "floorsAfter": 13,
+          "neighbourFloorsAfter": [
+            12,
+            8
+          ],
+          "footprintBefore": 174,
+          "footprintAfter": 182,
+          "depthToFrontsM": null
+        },
+        {
+          "parcelId": "B00qaqqx1kji5kg-P0313d7w0osaxp9",
+          "classes": "primary+secondary",
+          "floorsBefore": 9,
+          "floorsAfter": 11,
+          "neighbourFloorsAfter": [
+            8,
+            9
+          ],
+          "footprintBefore": 136,
+          "footprintAfter": 145,
+          "depthToFrontsM": null
+        },
+        {
+          "parcelId": "B00qaqqx1kji5kg-P0wmecxw0lpfhxd",
+          "classes": "primary+secondary",
+          "floorsBefore": 9,
+          "floorsAfter": 11,
+          "neighbourFloorsAfter": [
+            8,
+            9
+          ],
+          "footprintBefore": 193,
+          "footprintAfter": 201,
+          "depthToFrontsM": null
+        },
+        {
+          "parcelId": "B00qaqqx1kji5kg-P0lj7k511amsn1q",
+          "classes": "primary+secondary",
+          "floorsBefore": 9,
+          "floorsAfter": 10,
+          "neighbourFloorsAfter": [
+            8,
+            8
+          ],
+          "footprintBefore": 274,
+          "footprintAfter": 283,
+          "depthToFrontsM": null
+        },
+        {
+          "parcelId": "B00qaqqx1kji5kg-P17cw7q01u8jsbd",
+          "classes": "primary+secondary",
+          "floorsBefore": 9,
+          "floorsAfter": 12,
+          "neighbourFloorsAfter": [
+            8,
+            11
+          ],
+          "footprintBefore": 197,
+          "footprintAfter": 204,
+          "depthToFrontsM": null
+        },
+        {
+          "parcelId": "B00qaqqx1kji5kg-P0t6qox71nh1igw",
+          "classes": "primary+secondary",
+          "floorsBefore": 11,
+          "floorsAfter": 13,
+          "neighbourFloorsAfter": [
+            9,
+            11
+          ],
+          "footprintBefore": 240,
+          "footprintAfter": 251,
+          "depthToFrontsM": null
+        },
+        {
+          "parcelId": "B00qaqqx1kji5kg-P1a3r9wl0robbh6",
+          "classes": "primary+secondary",
+          "floorsBefore": 11,
+          "floorsAfter": 11,
+          "neighbourFloorsAfter": [
+            10,
+            11
+          ],
+          "footprintBefore": 369,
+          "footprintAfter": 382,
+          "depthToFrontsM": null
+        },
+        {
+          "parcelId": "B00qaqqx1kji5kg-P0n5auw415damdr",
+          "classes": "primary+secondary",
+          "floorsBefore": 10,
+          "floorsAfter": 12,
+          "neighbourFloorsAfter": [
+            11,
+            9
+          ],
+          "footprintBefore": 250,
+          "footprintAfter": 263,
+          "depthToFrontsM": null
+        },
+        {
+          "parcelId": "B00qaqqx1kji5kg-P0u8olc70ca1ma0",
+          "classes": "primary+secondary",
+          "floorsBefore": 10,
+          "floorsAfter": 12,
+          "neighbourFloorsAfter": [
+            11,
+            11
+          ],
+          "footprintBefore": 338,
+          "footprintAfter": 382,
+          "depthToFrontsM": null
+        },
+        {
+          "parcelId": "B00qaqqx1kji5kg-P11x5sk61fqk9jf",
+          "classes": "primary+secondary",
+          "floorsBefore": 11,
+          "floorsAfter": 9,
+          "neighbourFloorsAfter": [
+            7,
+            7
+          ],
+          "footprintBefore": 295,
+          "footprintAfter": 305,
+          "depthToFrontsM": null
+        },
+        {
+          "parcelId": "B00qaqqx1kji5kg-P18faclr144y7f0",
+          "classes": "primary+secondary",
+          "floorsBefore": 9,
+          "floorsAfter": 10,
+          "neighbourFloorsAfter": [
+            12,
+            11
+          ],
+          "footprintBefore": 110,
+          "footprintAfter": 116,
+          "depthToFrontsM": null
+        },
+        {
+          "parcelId": "B00qaqqx1kji5kg-P0psxjzm01lmwqv",
+          "classes": "secondary+secondary",
+          "floorsBefore": 7,
+          "floorsAfter": 9,
+          "neighbourFloorsAfter": [
+            8,
+            8
+          ],
+          "footprintBefore": 179,
+          "footprintAfter": 187,
+          "depthToFrontsM": null
+        },
+        {
+          "parcelId": "B00qaqqx1kji5kg-P02kacwo0jco59j",
+          "classes": "primary+secondary",
+          "floorsBefore": 10,
+          "floorsAfter": 12,
+          "neighbourFloorsAfter": [
+            10,
+            7
+          ],
+          "footprintBefore": 174,
+          "footprintAfter": 181,
+          "depthToFrontsM": null
+        },
+        {
+          "parcelId": "B00qaqqx1kji5kg-P17dlksy1vm7x4j",
+          "classes": "primary+secondary",
+          "floorsBefore": 11,
+          "floorsAfter": 13,
+          "neighbourFloorsAfter": [
+            11,
+            9
+          ],
+          "footprintBefore": 196,
+          "footprintAfter": 203,
+          "depthToFrontsM": null
+        },
+        {
+          "parcelId": "B00qaqqx1kji5kg-P0ykf8ar1wa8nuq",
+          "classes": "primary+secondary",
+          "floorsBefore": 10,
+          "floorsAfter": 12,
+          "neighbourFloorsAfter": [
+            11,
+            9
+          ],
+          "footprintBefore": 230,
+          "footprintAfter": 239,
+          "depthToFrontsM": null
+        },
+        {
+          "parcelId": "B00qaqqx1kji5kg-P0afpk531ychgay",
+          "classes": "primary+secondary",
+          "floorsBefore": 10,
+          "floorsAfter": 13,
+          "neighbourFloorsAfter": [
+            12,
+            8
+          ],
+          "footprintBefore": 235,
+          "footprintAfter": 246,
+          "depthToFrontsM": null
+        },
+        {
+          "parcelId": "B00qaqqx1kji5kg-P16exr710yirwei",
+          "classes": "primary+secondary",
+          "floorsBefore": 10,
+          "floorsAfter": 10,
+          "neighbourFloorsAfter": [
+            9,
+            9
+          ],
+          "footprintBefore": 107,
+          "footprintAfter": 113,
+          "depthToFrontsM": null
+        },
+        {
+          "parcelId": "B00qaqqx1kji5kg-P1dz7nkf0p42zc2",
+          "classes": "primary+secondary",
+          "floorsBefore": 10,
+          "floorsAfter": 12,
+          "neighbourFloorsAfter": [
+            8,
+            10
+          ],
+          "footprintBefore": 190,
+          "footprintAfter": 197,
+          "depthToFrontsM": null
+        }
+      ]
+    },
+    "seamCourtyard": {
+      "owner": "seam:c_-3_0|c_-2_0",
+      "kind": "seam",
+      "blockId": "B1afk3ac004bk85",
+      "centroid": {
+        "x": -2638.8,
+        "z": -424.3
+      },
+      "polygon": [
+        [
+          -2728.5,
+          -458
+        ],
+        [
+          -2728,
+          -458.3
+        ],
+        [
+          -2549,
+          -458.3
+        ],
+        [
+          -2548.7,
+          -391
+        ],
+        [
+          -2550,
+          -390.3
+        ],
+        [
+          -2728,
+          -390.3
+        ],
+        [
+          -2728.7,
+          -391
+        ],
+        [
+          -2728.7,
+          -392
+        ]
+      ],
+      "chosen": "perimeter",
+      "why": "perimeter eligible and intensity 0.16 < 0.5",
+      "variation": {
+        "cornice": 7
+      },
+      "intensity": 0.16,
+      "eligibility": {
+        "perimeter": true,
+        "streetWall": true,
+        "corners": 4
+      },
+      "context": {
+        "longM": 180,
+        "shortM": 68.3,
+        "rectangularity": 0.99,
+        "roadClasses": [
+          "primary",
+          "secondary"
+        ],
+        "waterEdgeM": 0,
+        "regionEdgeM": 0,
+        "parcels": 26
+      },
+      "before": {
+        "buildings": 24,
+        "footprintAreaM2": 7613,
+        "floorAreaM2": 84657,
+        "coverage": 0.62,
+        "floorsMedian": 11,
+        "floorsMax": 13,
+        "medianHeightM": 39.6,
+        "runs": [
+          {
+            "roadClass": "primary",
+            "lots": 2,
+            "frontageCoverage": 0.46774193548387094,
+            "floorsMin": 13,
+            "floorsMax": 13
+          },
+          {
+            "roadClass": "secondary",
+            "lots": 9,
+            "frontageCoverage": 0.94140625,
+            "floorsMin": 10,
+            "floorsMax": 11
+          },
+          {
+            "roadClass": "secondary",
+            "lots": 9,
+            "frontageCoverage": 0.83984375,
+            "floorsMin": 10,
+            "floorsMax": 11
+          },
+          {
+            "roadClass": "primary",
+            "lots": 2,
+            "frontageCoverage": 0.9354838709677419,
+            "floorsMin": 12,
+            "floorsMax": 13
+          }
+        ],
+        "frontageCoverageMedian": 0.94,
+        "courtyard": null,
+        "courtyards": 0
+      },
+      "after": {
+        "buildings": 26,
+        "footprintAreaM2": 4933,
+        "floorAreaM2": 35618,
+        "coverage": 0.4,
+        "floorsMedian": 7,
+        "floorsMax": 8,
+        "medianHeightM": 25.2,
+        "runs": [
+          {
+            "roadClass": "primary",
+            "lots": 2,
+            "frontageCoverage": 0.967741935483871,
+            "floorsMin": 7,
+            "floorsMax": 7
+          },
+          {
+            "roadClass": "secondary",
+            "lots": 9,
+            "frontageCoverage": 0.953125,
+            "floorsMin": 7,
+            "floorsMax": 7
+          },
+          {
+            "roadClass": "secondary",
+            "lots": 9,
+            "frontageCoverage": 0.9609375,
+            "floorsMin": 7,
+            "floorsMax": 7
+          },
+          {
+            "roadClass": "primary",
+            "lots": 2,
+            "frontageCoverage": 0.9516129032258065,
+            "floorsMin": 7,
+            "floorsMax": 7
+          }
+        ],
+        "frontageCoverageMedian": 0.96,
+        "courtyard": {
+          "areaM2": 6061,
+          "xM": 152,
+          "zM": 40,
+          "clearWidthM": 40,
+          "box": [
+            -2714.7,
+            -444.3,
+            -2562.7,
+            -404.3
+          ],
+          "heightToWidth": 0.63
+        },
+        "courtyards": 1
+      },
+      "corners": [
+        {
+          "parcelId": "B1afk3ac004bk85-P1qp3iyb1uc6nn8",
+          "classes": "primary+secondary+secondary",
+          "floorsBefore": 13,
+          "floorsAfter": 8,
+          "neighbourFloorsAfter": [
+            7,
+            7
+          ],
+          "footprintBefore": 413,
+          "footprintAfter": 357,
+          "depthToFrontsM": null
+        },
+        {
+          "parcelId": "B1afk3ac004bk85-P0hruop70q1ma3g",
+          "classes": "primary+secondary+secondary",
+          "floorsBefore": 13,
+          "floorsAfter": 8,
+          "neighbourFloorsAfter": [
+            7,
+            7
+          ],
+          "footprintBefore": 371,
+          "footprintAfter": 320,
+          "depthToFrontsM": null
+        },
+        {
+          "parcelId": "B1afk3ac004bk85-P06crmtq1dz7pqj",
+          "classes": "primary+secondary",
+          "floorsBefore": 12,
+          "floorsAfter": 8,
+          "neighbourFloorsAfter": [
+            7,
+            7
+          ],
+          "footprintBefore": 224,
+          "footprintAfter": 227,
+          "depthToFrontsM": null
+        },
+        {
+          "parcelId": "B1afk3ac004bk85-P0o5sd3a08bdgjv",
+          "classes": "primary+secondary",
+          "floorsBefore": 11,
+          "floorsAfter": 8,
+          "neighbourFloorsAfter": [
+            7,
+            7
+          ],
+          "footprintBefore": 178,
+          "footprintAfter": 183,
+          "depthToFrontsM": null
+        }
+      ]
+    },
+    "seamTwinRegionBlock": {
+      "owner": "c_-3_0",
+      "kind": "region",
+      "blockId": "B0f4mg700w9w3e5",
+      "centroid": {
+        "x": -2838.8,
+        "z": -424.3
+      },
+      "polygon": [
+        [
+          -2928.5,
+          -458
+        ],
+        [
+          -2928,
+          -458.3
+        ],
+        [
+          -2749,
+          -458.3
+        ],
+        [
+          -2748.7,
+          -391
+        ],
+        [
+          -2750,
+          -390.3
+        ],
+        [
+          -2928,
+          -390.3
+        ],
+        [
+          -2928.7,
+          -391
+        ],
+        [
+          -2928.7,
+          -392
+        ]
+      ],
+      "chosen": "perimeter",
+      "why": "perimeter eligible and intensity 0.24 < 0.5",
+      "variation": {
+        "cornice": 6
+      },
+      "intensity": 0.24,
+      "eligibility": {
+        "perimeter": true,
+        "streetWall": true,
+        "corners": 4
+      },
+      "context": {
+        "longM": 180,
+        "shortM": 68.3,
+        "rectangularity": 0.99,
+        "roadClasses": [
+          "primary",
+          "secondary"
+        ],
+        "waterEdgeM": 0,
+        "regionEdgeM": 0,
+        "parcels": 28
+      },
+      "before": {
+        "buildings": 27,
+        "footprintAreaM2": 7946,
+        "floorAreaM2": 85977,
+        "coverage": 0.65,
+        "floorsMedian": 11,
+        "floorsMax": 13,
+        "medianHeightM": 39.6,
+        "runs": [
+          {
+            "roadClass": "secondary",
+            "lots": 10,
+            "frontageCoverage": 0.9347826086956522,
+            "floorsMin": 9,
+            "floorsMax": 11
+          },
+          {
+            "roadClass": "primary",
+            "lots": 2,
+            "frontageCoverage": 0.9354838709677419,
+            "floorsMin": 11,
+            "floorsMax": 12
+          },
+          {
+            "roadClass": "secondary",
+            "lots": 10,
+            "frontageCoverage": 0.855072463768116,
+            "floorsMin": 9,
+            "floorsMax": 11
+          },
+          {
+            "roadClass": "primary",
+            "lots": 2,
+            "frontageCoverage": 0.9354838709677419,
+            "floorsMin": 13,
+            "floorsMax": 13
+          }
+        ],
+        "frontageCoverageMedian": 0.94,
+        "courtyard": {
+          "areaM2": 2033,
+          "xM": 128,
+          "zM": 16,
+          "clearWidthM": 16,
+          "box": [
+            -2902.7,
+            -432.3,
+            -2774.7,
+            -416.3
+          ],
+          "heightToWidth": 2.48
+        },
+        "courtyards": 1
+      },
+      "after": {
+        "buildings": 28,
+        "footprintAreaM2": 4892,
+        "floorAreaM2": 30164,
+        "coverage": 0.4,
+        "floorsMedian": 6,
+        "floorsMax": 7,
+        "medianHeightM": 21.6,
+        "runs": [
+          {
+            "roadClass": "secondary",
+            "lots": 10,
+            "frontageCoverage": 0.9528985507246377,
+            "floorsMin": 6,
+            "floorsMax": 6
+          },
+          {
+            "roadClass": "primary",
+            "lots": 2,
+            "frontageCoverage": 0.967741935483871,
+            "floorsMin": 6,
+            "floorsMax": 6
+          },
+          {
+            "roadClass": "secondary",
+            "lots": 10,
+            "frontageCoverage": 0.9855072463768116,
+            "floorsMin": 6,
+            "floorsMax": 6
+          },
+          {
+            "roadClass": "primary",
+            "lots": 2,
+            "frontageCoverage": 0.9516129032258065,
+            "floorsMin": 6,
+            "floorsMax": 6
+          }
+        ],
+        "frontageCoverageMedian": 0.97,
+        "courtyard": {
+          "areaM2": 6062,
+          "xM": 152,
+          "zM": 40,
+          "clearWidthM": 40,
+          "box": [
+            -2914.7,
+            -444.3,
+            -2762.7,
+            -404.3
+          ],
+          "heightToWidth": 0.54
+        },
+        "courtyards": 1
+      },
+      "corners": [
+        {
+          "parcelId": "B0f4mg700w9w3e5-P0lbzaha1r32hxz",
+          "classes": "primary+secondary",
+          "floorsBefore": 12,
+          "floorsAfter": 7,
+          "neighbourFloorsAfter": [
+            6,
+            6
+          ],
+          "footprintBefore": 202,
+          "footprintAfter": 206,
+          "depthToFrontsM": null
+        },
+        {
+          "parcelId": "B0f4mg700w9w3e5-P0wevli60rh12dt",
+          "classes": "primary+secondary",
+          "floorsBefore": 11,
+          "floorsAfter": 7,
+          "neighbourFloorsAfter": [
+            6,
+            6
+          ],
+          "footprintBefore": 235,
+          "footprintAfter": 238,
+          "depthToFrontsM": null
+        },
+        {
+          "parcelId": "B0f4mg700w9w3e5-P1at6dvh1u0iejo",
+          "classes": "primary+secondary",
+          "floorsBefore": 11,
+          "floorsAfter": 7,
+          "neighbourFloorsAfter": [
+            6,
+            6
+          ],
+          "footprintBefore": 166,
+          "footprintAfter": 174,
+          "depthToFrontsM": null
+        },
+        {
+          "parcelId": "B0f4mg700w9w3e5-P0nielrt1rs5cmo",
+          "classes": "primary+secondary",
+          "floorsBefore": 11,
+          "floorsAfter": 7,
+          "neighbourFloorsAfter": [
+            6,
+            6
+          ],
+          "footprintBefore": 190,
+          "footprintAfter": 194,
+          "depthToFrontsM": null
+        }
+      ]
+    },
+    "seamStreetWall": {
+      "owner": "seam:c_-4_0|c_-3_0",
+      "kind": "seam",
+      "blockId": "B08454hl1yedrlg",
+      "centroid": {
+        "x": -3638.8,
+        "z": -344.3
+      },
+      "polygon": [
+        [
+          -3728.5,
+          -378
+        ],
+        [
+          -3728,
+          -378.3
+        ],
+        [
+          -3549,
+          -378.3
+        ],
+        [
+          -3548.7,
+          -311
+        ],
+        [
+          -3550,
+          -310.3
+        ],
+        [
+          -3728,
+          -310.3
+        ],
+        [
+          -3728.7,
+          -311
+        ],
+        [
+          -3728.7,
+          -312
+        ]
+      ],
+      "chosen": "streetWall",
+      "why": "intensity 0.77 ≥ 0.5: dense street wall preferred",
+      "variation": {
+        "run:124": {
+          "cornice": 24,
+          "pattern": "flat",
+          "depthPattern": "uniform",
+          "roadClass": "primary"
+        },
+        "run:52": {
+          "cornice": 22,
+          "pattern": "flat",
+          "depthPattern": "uniform",
+          "roadClass": "secondary"
+        },
+        "run:47": {
+          "cornice": 21,
+          "pattern": "flat",
+          "depthPattern": "alternateRecess",
+          "roadClass": "secondary"
+        },
+        "run:2": {
+          "cornice": 23,
+          "pattern": "alternate",
+          "depthPattern": "alternateRecess",
+          "roadClass": "primary"
+        }
+      },
+      "intensity": 0.77,
+      "eligibility": {
+        "perimeter": true,
+        "streetWall": true,
+        "corners": 4
+      },
+      "context": {
+        "longM": 180,
+        "shortM": 68.3,
+        "rectangularity": 0.99,
+        "roadClasses": [
+          "primary",
+          "secondary"
+        ],
+        "waterEdgeM": 0,
+        "regionEdgeM": 0,
+        "parcels": 26
+      },
+      "before": {
+        "buildings": 25,
+        "footprintAreaM2": 7562,
+        "floorAreaM2": 85247,
+        "coverage": 0.62,
+        "floorsMedian": 11,
+        "floorsMax": 14,
+        "medianHeightM": 39.6,
+        "runs": [
+          {
+            "roadClass": "primary",
+            "lots": 2,
+            "frontageCoverage": 0.9354838709677419,
+            "floorsMin": 12,
+            "floorsMax": 12
+          },
+          {
+            "roadClass": "secondary",
+            "lots": 8,
+            "frontageCoverage": 0.9299065420560748,
+            "floorsMin": 10,
+            "floorsMax": 12
+          },
+          {
+            "roadClass": "secondary",
+            "lots": 8,
+            "frontageCoverage": 0.9345794392523364,
+            "floorsMin": 9,
+            "floorsMax": 11
+          },
+          {
+            "roadClass": "primary",
+            "lots": 2,
+            "frontageCoverage": 0.9193548387096774,
+            "floorsMin": 13,
+            "floorsMax": 14
+          }
+        ],
+        "frontageCoverageMedian": 0.93,
+        "courtyard": null,
+        "courtyards": 0
+      },
+      "after": {
+        "buildings": 25,
+        "footprintAreaM2": 7401,
+        "floorAreaM2": 159387,
+        "coverage": 0.61,
+        "floorsMedian": 22,
+        "floorsMax": 26,
+        "medianHeightM": 79.2,
+        "runs": [
+          {
+            "roadClass": "primary",
+            "lots": 2,
+            "frontageCoverage": 0.967741935483871,
+            "floorsMin": 24,
+            "floorsMax": 24
+          },
+          {
+            "roadClass": "secondary",
+            "lots": 8,
+            "frontageCoverage": 0.9485981308411215,
+            "floorsMin": 22,
+            "floorsMax": 22
+          },
+          {
+            "roadClass": "secondary",
+            "lots": 8,
+            "frontageCoverage": 0.9766355140186916,
+            "floorsMin": 21,
+            "floorsMax": 21
+          },
+          {
+            "roadClass": "primary",
+            "lots": 2,
+            "frontageCoverage": 0.967741935483871,
+            "floorsMin": 23,
+            "floorsMax": 24
+          }
+        ],
+        "frontageCoverageMedian": 0.97,
+        "courtyard": null,
+        "courtyards": 0
+      },
+      "corners": [
+        {
+          "parcelId": "B08454hl1yedrlg-P00uqzhp0q4mekm",
+          "classes": "primary+secondary",
+          "floorsBefore": 12,
+          "floorsAfter": 26,
+          "neighbourFloorsAfter": [
+            24,
+            24
+          ],
+          "footprintBefore": 233,
+          "footprintAfter": 242,
+          "depthToFrontsM": null
+        },
+        {
+          "parcelId": "B08454hl1yedrlg-P0969irp0evuzlo",
+          "classes": "primary+secondary",
+          "floorsBefore": 11,
+          "floorsAfter": 26,
+          "neighbourFloorsAfter": [
+            24,
+            24
+          ],
+          "footprintBefore": 193,
+          "footprintAfter": 205,
+          "depthToFrontsM": null
+        },
+        {
+          "parcelId": "B08454hl1yedrlg-P1ikf7h81qh22wb",
+          "classes": "primary+secondary",
+          "floorsBefore": 13,
+          "floorsAfter": 25,
+          "neighbourFloorsAfter": [
+            24,
+            22
+          ],
+          "footprintBefore": 210,
+          "footprintAfter": 219,
+          "depthToFrontsM": null
+        },
+        {
+          "parcelId": "B08454hl1yedrlg-P10b93ks0h92mv5",
+          "classes": "primary+secondary",
+          "floorsBefore": 14,
+          "floorsAfter": 25,
+          "neighbourFloorsAfter": [
+            21,
+            23
+          ],
+          "footprintBefore": 165,
+          "footprintAfter": 173,
+          "depthToFrontsM": null
+        }
+      ]
+    }
+  },
+  "intensify": {
+    "regenerated": [
+      {
+        "owner": "c_-4_0",
+        "rule": "HYBRID-06 modulateRule(GROWTH-02B morphology rule, density level)",
+        "changed": 625,
+        "floorAreaM2": {
+          "before": 8064772,
+          "after": 9073786
+        }
+      },
+      {
+        "owner": "seam:c_-4_0|c_-3_0",
+        "rule": "HYBRID-06 modulateRule(GROWTH-02B morphology rule, density level)",
+        "changed": 120,
+        "floorAreaM2": {
+          "before": 1883299,
+          "after": 1939914
+        }
+      }
+    ],
+    "notSupported": [
+      [
+        "c_-3_0",
+        "not supported",
+        "growth region: building rule comes from the Local DNA trait field inside WorldContext (not exported)"
+      ]
+    ],
+    "undoRestores": true
+  },
+  "perf": {
+    "node": [
+      {
+        "seed": 6202,
+        "initMs": {
+          "g02a": 4440,
+          "g02b": 7100
+        },
+        "events": [
+          {
+            "drag": "east",
+            "g02a": 13338,
+            "g02b": 21770,
+            "morphology": [
+              [
+                "c_-3_0",
+                1265,
+                4585
+              ],
+              [
+                "c_-2_0",
+                901,
+                3387
+              ],
+              [
+                "seam:c_-3_0|c_-2_0",
+                273,
+                768
+              ],
+              [
+                "seam:c_-4_0|c_-3_0",
+                288,
+                609
+              ]
+            ]
+          },
+          {
+            "drag": "south",
+            "g02a": 9868,
+            "g02b": 19139,
+            "morphology": [
+              [
+                "c_-4_1",
+                1191,
+                3108
+              ],
+              [
+                "c_-4_2",
+                1182,
+                4724
+              ],
+              [
+                "seam:c_-4_0|c_-4_1",
+                85,
+                158
+              ]
+            ]
+          },
+          {
+            "drag": "north",
+            "g02a": 9792,
+            "g02b": 16315,
+            "morphology": [
+              [
+                "c_-4_-1",
+                1153,
+                4181
+              ],
+              [
+                "c_-4_-2",
+                1086,
+                2690
+              ],
+              [
+                "seam:c_-4_-1|c_-4_0",
+                77,
+                161
+              ],
+              [
+                "seam:c_-4_-2|c_-4_-1",
+                101,
+                258
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "seed": 1009,
+        "initMs": {
+          "g02a": 4876,
+          "g02b": 8252
+        },
+        "events": [
+          {
+            "drag": "east",
+            "g02a": 11436,
+            "g02b": 19601,
+            "morphology": [
+              [
+                "c_1_-1",
+                1257,
+                3210
+              ],
+              [
+                "c_2_-1",
+                1284,
+                3532
+              ],
+              [
+                "seam:c_0_-1|c_1_-1",
+                74,
+                204
+              ],
+              [
+                "seam:c_1_-1|c_2_-1",
+                85,
+                247
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "seed": 4242,
+        "initMs": {
+          "g02a": 5099,
+          "g02b": 7364
+        },
+        "events": [
+          {
+            "drag": "east",
+            "g02a": 9686,
+            "g02b": 15071,
+            "morphology": [
+              [
+                "c_-4_2",
+                866,
+                3080
+              ],
+              [
+                "c_-3_2",
+                978,
+                2412
+              ],
+              [
+                "seam:c_-4_2|c_-3_2",
+                21,
+                47
+              ],
+              [
+                "seam:c_-5_2|c_-4_2",
+                114,
+                210
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "seed": 777,
+        "initMs": {
+          "g02a": 4820,
+          "g02b": 8598
+        },
+        "events": [
+          {
+            "drag": "east",
+            "g02a": 7350,
+            "g02b": 9677,
+            "morphology": [
+              [
+                "c_0_0",
+                932,
+                2344
+              ],
+              [
+                "seam:c_-1_0|c_0_0",
+                93,
+                199
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "layout": [
+    {
+      "width": 1440,
+      "overflow": false,
+      "introToolsOverlap": false,
+      "buttons": [
+        {
+          "name": "Undo",
+          "x": 1087.5625,
+          "y": 12,
+          "width": 60.296875,
+          "height": 30,
+          "right": 1147.859375,
+          "bottom": 42
+        },
+        {
+          "name": "Last event",
+          "x": 1153.859375,
+          "y": 12,
+          "width": 88.921875,
+          "height": 30,
+          "right": 1242.78125,
+          "bottom": 42
+        },
+        {
+          "name": "Construction",
+          "x": 1248.78125,
+          "y": 12,
+          "width": 105.90625,
+          "height": 30,
+          "right": 1354.6875,
+          "bottom": 42
+        },
+        {
+          "name": "Replay",
+          "x": 1360.6875,
+          "y": 12,
+          "width": 67.3125,
+          "height": 30,
+          "right": 1428,
+          "bottom": 42
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "overflow": false,
+      "introToolsOverlap": false,
+      "buttons": [
+        {
+          "name": "Undo",
+          "x": 671.5625,
+          "y": 12,
+          "width": 60.296875,
+          "height": 30,
+          "right": 731.859375,
+          "bottom": 42
+        },
+        {
+          "name": "Last event",
+          "x": 737.859375,
+          "y": 12,
+          "width": 88.921875,
+          "height": 30,
+          "right": 826.78125,
+          "bottom": 42
+        },
+        {
+          "name": "Construction",
+          "x": 832.78125,
+          "y": 12,
+          "width": 105.90625,
+          "height": 30,
+          "right": 938.6875,
+          "bottom": 42
+        },
+        {
+          "name": "Replay",
+          "x": 944.6875,
+          "y": 12,
+          "width": 67.3125,
+          "height": 30,
+          "right": 1012,
+          "bottom": 42
+        }
+      ]
+    },
+    {
+      "width": 820,
+      "overflow": false,
+      "introToolsOverlap": false,
+      "buttons": [
+        {
+          "name": "Undo",
+          "x": 467.5625,
+          "y": 12,
+          "width": 60.296875,
+          "height": 30,
+          "right": 527.859375,
+          "bottom": 42
+        },
+        {
+          "name": "Last event",
+          "x": 533.859375,
+          "y": 12,
+          "width": 88.921875,
+          "height": 30,
+          "right": 622.78125,
+          "bottom": 42
+        },
+        {
+          "name": "Construction",
+          "x": 628.78125,
+          "y": 12,
+          "width": 105.90625,
+          "height": 30,
+          "right": 734.6875,
+          "bottom": 42
+        },
+        {
+          "name": "Replay",
+          "x": 740.6875,
+          "y": 12,
+          "width": 67.3125,
+          "height": 30,
+          "right": 808,
+          "bottom": 42
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "overflow": false,
+      "introToolsOverlap": false,
+      "buttons": [
+        {
+          "name": "Undo",
+          "x": 415.5625,
+          "y": 12,
+          "width": 60.296875,
+          "height": 30,
+          "right": 475.859375,
+          "bottom": 42
+        },
+        {
+          "name": "Last event",
+          "x": 481.859375,
+          "y": 12,
+          "width": 88.921875,
+          "height": 30,
+          "right": 570.78125,
+          "bottom": 42
+        },
+        {
+          "name": "Construction",
+          "x": 576.78125,
+          "y": 12,
+          "width": 105.90625,
+          "height": 30,
+          "right": 682.6875,
+          "bottom": 42
+        },
+        {
+          "name": "Replay",
+          "x": 688.6875,
+          "y": 12,
+          "width": 67.3125,
+          "height": 30,
+          "right": 756,
+          "bottom": 42
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "overflow": false,
+      "introToolsOverlap": true,
+      "buttons": [
+        {
+          "name": "Undo",
+          "x": 37.5625,
+          "y": 12,
+          "width": 60.296875,
+          "height": 30,
+          "right": 97.859375,
+          "bottom": 42
+        },
+        {
+          "name": "Last event",
+          "x": 103.859375,
+          "y": 12,
+          "width": 88.921875,
+          "height": 30,
+          "right": 192.78125,
+          "bottom": 42
+        },
+        {
+          "name": "Construction",
+          "x": 198.78125,
+          "y": 12,
+          "width": 105.90625,
+          "height": 30,
+          "right": 304.6875,
+          "bottom": 42
+        },
+        {
+          "name": "Replay",
+          "x": 310.6875,
+          "y": 12,
+          "width": 67.3125,
+          "height": 30,
+          "right": 378,
+          "bottom": 42
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "overflow": false,
+      "introToolsOverlap": true,
+      "buttons": [
+        {
+          "name": "Undo",
+          "x": -3.859375,
+          "y": 12,
+          "width": 60.296875,
+          "height": 46,
+          "right": 56.4375,
+          "bottom": 58
+        },
+        {
+          "name": "Last event",
+          "x": 62.4375,
+          "y": 12,
+          "width": 60.34375,
+          "height": 46,
+          "right": 122.78125,
+          "bottom": 58
+        },
+        {
+          "name": "Construction",
+          "x": 128.78125,
+          "y": 12,
+          "width": 105.90625,
+          "height": 46,
+          "right": 234.6875,
+          "bottom": 58
+        },
+        {
+          "name": "Replay",
+          "x": 240.6875,
+          "y": 12,
+          "width": 67.3125,
+          "height": 46,
+          "right": 308,
+          "bottom": 58
+        }
+      ]
+    }
+  ],
+  "reducedMotion": {
+    "requested": true,
+    "constructionEnabled": true,
+    "automaticPreferenceHandling": false
+  },
+  "responsiveness": {
+    "runs": [
+      {
+        "policy": "g02b",
+        "workerMs": 15659,
+        "settledMs": 15865,
+        "firstRegionMs": 5974,
+        "maxGap": 49,
+        "p95": 7,
+        "longTasks": 0
+      },
+      {
+        "policy": "g02a",
+        "workerMs": 9862,
+        "settledMs": 10076,
+        "firstRegionMs": 2998,
+        "maxGap": 56,
+        "p95": 8,
+        "longTasks": 0
+      },
+      {
+        "policy": "g02a",
+        "workerMs": 11086,
+        "settledMs": 11342,
+        "firstRegionMs": 3087,
+        "maxGap": 56,
+        "p95": 9,
+        "longTasks": 0
+      },
+      {
+        "policy": "g02b",
+        "workerMs": 16614,
+        "settledMs": 16864,
+        "firstRegionMs": 5983,
+        "maxGap": 69,
+        "p95": 8,
+        "longTasks": 0
+      }
+    ],
+    "meanWorkerMs": {
+      "g02b": 16137,
+      "g02a": 10474
+    },
+    "meanSettledMs": {
+      "g02b": 16365,
+      "g02a": 10709
+    }
+  }
+}

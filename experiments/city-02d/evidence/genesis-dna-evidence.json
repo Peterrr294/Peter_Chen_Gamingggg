@@ -1,0 +1,2014 @@
+{
+  "task": "CITY-02D origin-first terrain and continuous DNA influence (Node evidence)",
+  "node": "v24.19.0",
+  "checks": [
+    {
+      "id": "placement-latent-free",
+      "text": "origins on latent low land, deep water (68 % water, anchor at -7.8 m) and steep terrain (12.6 deg, anchor in a river) are planted for both DNAs: placement never reads latent terrain",
+      "pass": true,
+      "detail": [
+        [
+          "low",
+          "manhattanGrid",
+          {
+            "anchorWater": false,
+            "anchorElevation": 4.8,
+            "water": 0,
+            "buildable": 1,
+            "meanSlopeDeg": 2.76
+          },
+          true
+        ],
+        [
+          "low",
+          "veniceWaterNetwork",
+          {
+            "anchorWater": false,
+            "anchorElevation": 4.8,
+            "water": 0,
+            "buildable": 1,
+            "meanSlopeDeg": 2.76
+          },
+          true
+        ],
+        [
+          "deep water",
+          "manhattanGrid",
+          {
+            "anchorWater": true,
+            "anchorElevation": -7.8,
+            "water": 0.682,
+            "buildable": 0.317,
+            "meanSlopeDeg": 2.9
+          },
+          true
+        ],
+        [
+          "deep water",
+          "veniceWaterNetwork",
+          {
+            "anchorWater": true,
+            "anchorElevation": -7.8,
+            "water": 0.682,
+            "buildable": 0.317,
+            "meanSlopeDeg": 2.9
+          },
+          true
+        ],
+        [
+          "steep",
+          "manhattanGrid",
+          {
+            "anchorWater": true,
+            "anchorElevation": 75.8,
+            "water": 0.062,
+            "buildable": 0.427,
+            "meanSlopeDeg": 12.61
+          },
+          true
+        ],
+        [
+          "steep",
+          "veniceWaterNetwork",
+          {
+            "anchorWater": true,
+            "anchorElevation": 75.8,
+            "water": 0.062,
+            "buildable": 0.427,
+            "meanSlopeDeg": 12.61
+          },
+          true
+        ]
+      ]
+    },
+    {
+      "id": "genesis-valid-land",
+      "text": "founding each of them commits a terrain event that creates valid urban land, then a valid city: anchor dry, >= 70 % land, 0 crossings, every building valid (incl. shoreline), every parcel fronts a street",
+      "pass": true,
+      "detail": [
+        [
+          "low",
+          "manhattanGrid",
+          true,
+          null,
+          1,
+          {
+            "streets": 148,
+            "buildings": 1815,
+            "invalid": 0,
+            "crossings": 0,
+            "noFrontage": 0
+          }
+        ],
+        [
+          "low",
+          "veniceWaterNetwork",
+          true,
+          null,
+          0.86,
+          {
+            "streets": 90,
+            "buildings": 704,
+            "invalid": 0,
+            "crossings": 0,
+            "noFrontage": 0
+          }
+        ],
+        [
+          "deep water",
+          "manhattanGrid",
+          true,
+          null,
+          0.839,
+          {
+            "streets": 149,
+            "buildings": 1467,
+            "invalid": 0,
+            "crossings": 0,
+            "noFrontage": 0
+          }
+        ],
+        [
+          "deep water",
+          "veniceWaterNetwork",
+          true,
+          null,
+          0.713,
+          {
+            "streets": 110,
+            "buildings": 832,
+            "invalid": 0,
+            "crossings": 0,
+            "noFrontage": 0
+          }
+        ],
+        [
+          "steep",
+          "manhattanGrid",
+          true,
+          null,
+          0.988,
+          {
+            "streets": 194,
+            "buildings": 1618,
+            "invalid": 0,
+            "crossings": 0,
+            "noFrontage": 0
+          }
+        ],
+        [
+          "steep",
+          "veniceWaterNetwork",
+          true,
+          null,
+          0.851,
+          {
+            "streets": 137,
+            "buildings": 819,
+            "invalid": 0,
+            "crossings": 0,
+            "noFrontage": 0
+          }
+        ]
+      ]
+    },
+    {
+      "id": "not-solid",
+      "text": "terrain genesis is not a solid fill: deep water keeps lakes; every Venice core gets canals and at least 12 % water with waterfront; dry latent land stays dry (nothing invented)",
+      "pass": true,
+      "detail": [
+        [
+          "low",
+          "manhattanGrid",
+          0,
+          0
+        ],
+        [
+          "low",
+          "veniceWaterNetwork",
+          0.124,
+          6
+        ],
+        [
+          "deep water",
+          "manhattanGrid",
+          0.159,
+          0
+        ],
+        [
+          "deep water",
+          "veniceWaterNetwork",
+          0.289,
+          11
+        ],
+        [
+          "steep",
+          "manhattanGrid",
+          0.012,
+          0
+        ],
+        [
+          "steep",
+          "veniceWaterNetwork",
+          0.145,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "placement-rules",
+      "text": "only grid rules decide placement: 5 x 5 and 4,096 m spacing refused, a valid cell (latent water anchor) accepted, an unfounded origin relocated, a third origin planted",
+      "pass": true,
+      "detail": {
+        "invalid": [
+          "Inside the 5 x 5 exclusion of origin-1 (+0, -2 cells)."
+        ],
+        "invalidRing": [
+          "3,072 m from origin-1: 4,096 m required for a different DNA."
+        ],
+        "valid": true,
+        "terrainChecked": false,
+        "move": true,
+        "third": true
+      }
+    },
+    {
+      "id": "taper",
+      "text": "a terrain event whose footprint contains a committed chunk changes 0 of its 16,641 samples (8 m), while it does change its own origin chunk",
+      "pass": true,
+      "detail": {
+        "committedSamples": 16641,
+        "changed": 0,
+        "changedInsideOrigin": 4096
+      }
+    },
+    {
+      "id": "protect-committed",
+      "text": "founding Venice beside a grown Manhattan (4 committed chunks) changes no committed terrain sample and no committed geometry",
+      "pass": true,
+      "detail": {
+        "venice": [
+          {
+            "chunkId": "c_-3_-1",
+            "before": "40ae5a37",
+            "after": "40ae5a37"
+          }
+        ],
+        "manhattan": [
+          {
+            "id": "c_-4_0",
+            "terrainSame": true,
+            "geometrySame": true
+          },
+          {
+            "id": "c_-3_0",
+            "terrainSame": true,
+            "geometrySame": true
+          },
+          {
+            "id": "c_-3_-1",
+            "terrainSame": true,
+            "geometrySame": true
+          },
+          {
+            "id": "c_-2_0",
+            "terrainSame": true,
+            "geometrySame": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "terrain-continuity",
+      "text": "generated terrain is continuous: identical shared-edge samples on every edge of the founded chunks, no water mismatch, and no artificial step (steepest 4 m gradient not above the latent terrain's)",
+      "pass": true,
+      "detail": {
+        "edges": [
+          {
+            "edge": "c_-4_-4|c_-3_-4",
+            "worst": 0,
+            "waterMismatch": 0
+          },
+          {
+            "edge": "c_-4_-4|c_-4_-3",
+            "worst": 0,
+            "waterMismatch": 0
+          },
+          {
+            "edge": "c_-5_-4|c_-4_-4",
+            "worst": 0,
+            "waterMismatch": 0
+          },
+          {
+            "edge": "c_-4_-5|c_-4_-4",
+            "worst": 0,
+            "waterMismatch": 0
+          },
+          {
+            "edge": "c_-4_0|c_-3_0",
+            "worst": 0,
+            "waterMismatch": 0
+          },
+          {
+            "edge": "c_-4_-1|c_-4_0",
+            "worst": 0,
+            "waterMismatch": 0
+          }
+        ],
+        "maxGradientLatent": 0.801,
+        "maxGradientGenerated": 0.787
+      }
+    },
+    {
+      "id": "influence-continuous",
+      "text": "influence is a continuous world-space function: no jump across chunk boundaries (< 1e-4 over 0.02 m), absolute strength stored separately from composition, and no false hybrid far from every city",
+      "pass": true,
+      "detail": {
+        "jumps": [
+          0,
+          0.000010840856029981083,
+          0.000011075963682882772,
+          0
+        ],
+        "far": {
+          "absolute": {},
+          "strength": 0,
+          "relative": null,
+          "dominant": null,
+          "significant": false
+        },
+        "mid": {
+          "absolute": {
+            "manhattanGrid": 0.5,
+            "veniceWaterNetwork": 0.5
+          },
+          "strength": 1,
+          "relative": {
+            "manhattanGrid": 0.5,
+            "veniceWaterNetwork": 0.5
+          }
+        }
+      }
+    },
+    {
+      "id": "generator-reads-field",
+      "text": "the negotiation records in the hybrid region carry exactly the continuous field value at their positions (recomputed independently), and that value is the relative composition of the absolute influences",
+      "pass": true,
+      "detail": {
+        "region": "c_-4_-2",
+        "records": 248,
+        "byRule": [
+          [
+            "keep-base",
+            168
+          ],
+          [
+            "refuse-inland-venice-street",
+            13
+          ],
+          [
+            "refuse-duplicate",
+            0
+          ],
+          [
+            "adopt-street",
+            32
+          ],
+          [
+            "adopt-canal",
+            1
+          ],
+          [
+            "negotiated-junction",
+            18
+          ],
+          [
+            "stitch-connector",
+            16
+          ]
+        ],
+        "laneRecords": 29,
+        "laneW": [
+          0.478,
+          0.902
+        ],
+        "maxRecordDifference": 0.0004971990035387286,
+        "maxCompositionDifference": 0,
+        "policy": {
+          "primary": "manhattanGrid",
+          "secondary": "veniceWaterNetwork",
+          "version": "PLAY-01E/negotiation-v2 + CITY-02D/dna-influence/v1",
+          "influence": {
+            "primaryMax": 0.811,
+            "secondaryMax": 0.811
+          }
+        }
+      }
+    },
+    {
+      "id": "abc-differ",
+      "text": "on the same chunk and terrain conditions, the two-origin region differs materially from both pure developments (topology provenance and grain), so DNA influence changes real geometry",
+      "pass": true,
+      "detail": {
+        "A": {
+          "streets": 168,
+          "streetKm": 17.3,
+          "canals": 0,
+          "orientation": 0.998,
+          "junctions": 68,
+          "deadEnds": 55,
+          "blocks": 82,
+          "blockP50": 12197.1,
+          "parcels": 1820,
+          "parcelP50": 413.1,
+          "frontageP50": 14,
+          "buildings": 1816,
+          "heightP50": 36,
+          "coverage": 0.774,
+          "provenance": {
+            "kept": 168
+          },
+          "hybrid": null
+        },
+        "B": {
+          "streets": 65,
+          "streetKm": 6.49,
+          "canals": 1,
+          "orientation": 0.282,
+          "junctions": 31,
+          "deadEnds": 21,
+          "blocks": 33,
+          "blockP50": 164.2,
+          "parcels": 919,
+          "parcelP50": 148.7,
+          "frontageP50": 8,
+          "buildings": 766,
+          "heightP50": 9.9,
+          "coverage": 0.524,
+          "provenance": {
+            "kept": 65
+          },
+          "hybrid": null
+        },
+        "C": {
+          "streets": 353,
+          "streetKm": 22.29,
+          "canals": 1,
+          "orientation": 0.877,
+          "junctions": 167,
+          "deadEnds": 50,
+          "blocks": 131,
+          "blockP50": 5949.8,
+          "parcels": 2259,
+          "parcelP50": 211.3,
+          "frontageP50": 11,
+          "buildings": 1993,
+          "heightP50": 20.6,
+          "coverage": 0.657,
+          "provenance": {
+            "kept": 247,
+            "adopted": 61,
+            "stitch": 16,
+            "lane": 29
+          },
+          "hybrid": {
+            "primary": "manhattanGrid",
+            "rules": {
+              "keep-base": 168,
+              "adopt-canal": 1,
+              "refuse-inland-venice-street": 13,
+              "adopt-street": 32,
+              "negotiated-junction": 18,
+              "refuse-shallow-crossing": 1,
+              "stitch-connector": 16,
+              "refuse-stitch": 5,
+              "refuse-lane": 4,
+              "lane-subdivision": 29,
+              "no-lane-block-short": 8
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hybrid-block",
+      "text": "at least one verified hybrid block: bounded by kept Manhattan grid streets and Venice-adopted streets or lanes, with parcels and buildings generated under the blended per-position rules, all valid",
+      "pass": true,
+      "detail": {
+        "count": 81,
+        "ex": {
+          "id": "B14q7tze09uq9jv",
+          "centre": {
+            "x": -3741,
+            "z": -2337.4
+          },
+          "boundedBy": [
+            "adopted",
+            "kept",
+            "stitch"
+          ],
+          "area": 84973,
+          "influence": {
+            "manhattan": 0.276,
+            "venice": 0.682,
+            "w": 0.712
+          },
+          "parcels": 82,
+          "parcelP50": 197.6,
+          "buildings": 76,
+          "heightP50": 17
+        },
+        "validity": {
+          "streets": 353,
+          "buildings": 1993,
+          "invalid": 0,
+          "crossings": 0,
+          "noFrontage": 0
+        }
+      }
+    },
+    {
+      "id": "transect",
+      "text": "five analytical windows from the Manhattan core to the Venice core: influence shifts continuously and the measured grain (parcel size, height) moves between the two cores",
+      "pass": true,
+      "detail": [
+        [
+          "Manhattan core",
+          {
+            "manhattan": 1,
+            "venice": 0
+          },
+          413.1,
+          97.2,
+          {
+            "kept": 19
+          }
+        ],
+        [
+          "Manhattan-dominant transition",
+          {
+            "manhattan": 0.989,
+            "venice": 0.011
+          },
+          404,
+          36,
+          {
+            "kept": 19
+          }
+        ],
+        [
+          "mixed encounter",
+          {
+            "manhattan": 0.5,
+            "venice": 0.5
+          },
+          210.7,
+          20.7,
+          {
+            "kept": 43,
+            "adopted": 12,
+            "lane": 6
+          }
+        ],
+        [
+          "Venice-dominant transition",
+          {
+            "manhattan": 0.01,
+            "venice": 0.99
+          },
+          138.1,
+          9.9,
+          {
+            "kept": 27
+          }
+        ],
+        [
+          "Venice core",
+          {
+            "manhattan": 0,
+            "venice": 1
+          },
+          143.4,
+          13.2,
+          {
+            "kept": 4
+          }
+        ]
+      ]
+    },
+    {
+      "id": "replay",
+      "text": "configuration + events (plants, terrain-genesis founds, grows) replay to the identical world and terrain",
+      "pass": true,
+      "detail": {
+        "hash": "2978ecb4",
+        "terrainKey": "fbe6ddff"
+      }
+    },
+    {
+      "id": "undo",
+      "text": "Undo restores the exact previous world, terrain included",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "undo-genesis",
+      "text": "undoing a founding removes its terrain event: the terrain key returns to its previous value exactly",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "regression",
+      "text": "protected and previous worlds are unchanged: PLAY-01E aa1a5d19, CITY-01 6b657cc9, CITY-02A d584373f, CITY-02B 5cba09d4, CITY-02C ebeab1d2",
+      "pass": true,
+      "detail": {
+        "playE": "aa1a5d19",
+        "city01": "6b657cc9",
+        "city02a": "d584373f",
+        "city02b": "5cba09d4",
+        "city02c": "ebeab1d2"
+      }
+    }
+  ],
+  "placement": {
+    "cases": [
+      {
+        "label": "low",
+        "dna": "manhattanGrid",
+        "chunk": {
+          "gx": 0,
+          "gy": 1
+        },
+        "latent": {
+          "anchorWater": false,
+          "anchorElevation": 4.8,
+          "water": 0,
+          "buildable": 1,
+          "meanSlopeDeg": 2.76
+        },
+        "planted": true,
+        "plantMs": 0.42,
+        "founded": true,
+        "reason": null,
+        "foundMs": 6061,
+        "generated": {
+          "land": 1,
+          "buildable": 1,
+          "water": 0,
+          "waterfront": 0,
+          "meanSlopeDeg": 0.68
+        },
+        "dryM": 4,
+        "streets": 148,
+        "canals": 0,
+        "buildings": 1815,
+        "validity": {
+          "streets": 148,
+          "buildings": 1815,
+          "invalid": 0,
+          "crossings": 0,
+          "noFrontage": 0
+        }
+      },
+      {
+        "label": "low",
+        "dna": "veniceWaterNetwork",
+        "chunk": {
+          "gx": 0,
+          "gy": 1
+        },
+        "latent": {
+          "anchorWater": false,
+          "anchorElevation": 4.8,
+          "water": 0,
+          "buildable": 1,
+          "meanSlopeDeg": 2.76
+        },
+        "planted": true,
+        "plantMs": 0.15,
+        "founded": true,
+        "reason": null,
+        "foundMs": 3033,
+        "generated": {
+          "land": 0.86,
+          "buildable": 0.876,
+          "water": 0.124,
+          "waterfront": 0.1673,
+          "meanSlopeDeg": 0.68
+        },
+        "dryM": 3,
+        "streets": 90,
+        "canals": 6,
+        "buildings": 704,
+        "validity": {
+          "streets": 90,
+          "buildings": 704,
+          "invalid": 0,
+          "crossings": 0,
+          "noFrontage": 0
+        }
+      },
+      {
+        "label": "deep water",
+        "dna": "manhattanGrid",
+        "chunk": {
+          "gx": -8,
+          "gy": -4
+        },
+        "latent": {
+          "anchorWater": true,
+          "anchorElevation": -7.8,
+          "water": 0.682,
+          "buildable": 0.317,
+          "meanSlopeDeg": 2.9
+        },
+        "planted": true,
+        "plantMs": 0.11,
+        "founded": true,
+        "reason": null,
+        "foundMs": 5680,
+        "generated": {
+          "land": 0.839,
+          "buildable": 0.841,
+          "water": 0.159,
+          "waterfront": 0.1644,
+          "meanSlopeDeg": 0.26
+        },
+        "dryM": 8.04,
+        "streets": 149,
+        "canals": 0,
+        "buildings": 1467,
+        "validity": {
+          "streets": 149,
+          "buildings": 1467,
+          "invalid": 0,
+          "crossings": 0,
+          "noFrontage": 0
+        }
+      },
+      {
+        "label": "deep water",
+        "dna": "veniceWaterNetwork",
+        "chunk": {
+          "gx": -8,
+          "gy": -4
+        },
+        "latent": {
+          "anchorWater": true,
+          "anchorElevation": -7.8,
+          "water": 0.682,
+          "buildable": 0.317,
+          "meanSlopeDeg": 2.9
+        },
+        "planted": true,
+        "plantMs": 0.07,
+        "founded": true,
+        "reason": null,
+        "foundMs": 2320,
+        "generated": {
+          "land": 0.713,
+          "buildable": 0.711,
+          "water": 0.289,
+          "waterfront": 0.3092,
+          "meanSlopeDeg": 0.29
+        },
+        "dryM": 8.04,
+        "streets": 110,
+        "canals": 11,
+        "buildings": 832,
+        "validity": {
+          "streets": 110,
+          "buildings": 832,
+          "invalid": 0,
+          "crossings": 0,
+          "noFrontage": 0
+        }
+      },
+      {
+        "label": "steep",
+        "dna": "manhattanGrid",
+        "chunk": {
+          "gx": -1,
+          "gy": -1
+        },
+        "latent": {
+          "anchorWater": true,
+          "anchorElevation": 75.8,
+          "water": 0.062,
+          "buildable": 0.427,
+          "meanSlopeDeg": 12.61
+        },
+        "planted": true,
+        "plantMs": 0.05,
+        "founded": true,
+        "reason": null,
+        "foundMs": 6610,
+        "generated": {
+          "land": 0.988,
+          "buildable": 0.96,
+          "water": 0.012,
+          "waterfront": 0.083,
+          "meanSlopeDeg": 3.26
+        },
+        "dryM": 26.95,
+        "streets": 194,
+        "canals": 0,
+        "buildings": 1618,
+        "validity": {
+          "streets": 194,
+          "buildings": 1618,
+          "invalid": 0,
+          "crossings": 0,
+          "noFrontage": 0
+        }
+      },
+      {
+        "label": "steep",
+        "dna": "veniceWaterNetwork",
+        "chunk": {
+          "gx": -1,
+          "gy": -1
+        },
+        "latent": {
+          "anchorWater": true,
+          "anchorElevation": 75.8,
+          "water": 0.062,
+          "buildable": 0.427,
+          "meanSlopeDeg": 12.61
+        },
+        "planted": true,
+        "plantMs": 0.05,
+        "founded": true,
+        "reason": null,
+        "foundMs": 2711,
+        "generated": {
+          "land": 0.851,
+          "buildable": 0.83,
+          "water": 0.145,
+          "waterfront": 0.2766,
+          "meanSlopeDeg": 3.34
+        },
+        "dryM": 26.95,
+        "streets": 137,
+        "canals": 13,
+        "buildings": 819,
+        "validity": {
+          "streets": 137,
+          "buildings": 819,
+          "invalid": 0,
+          "crossings": 0,
+          "noFrontage": 0
+        }
+      }
+    ],
+    "spacing": {
+      "invalid": [
+        "Inside the 5 x 5 exclusion of origin-1 (+0, -2 cells)."
+      ],
+      "invalidRing": [
+        "3,072 m from origin-1: 4,096 m required for a different DNA."
+      ],
+      "valid": true,
+      "terrainChecked": false,
+      "move": true,
+      "third": true
+    }
+  },
+  "terrain": {
+    "taper": {
+      "committedSamples": 16641,
+      "changed": 0,
+      "changedInsideOrigin": 4096
+    },
+    "protection": {
+      "venice": [
+        {
+          "chunkId": "c_-3_-1",
+          "before": "40ae5a37",
+          "after": "40ae5a37"
+        }
+      ],
+      "manhattan": [
+        {
+          "id": "c_-4_0",
+          "terrainSame": true,
+          "geometrySame": true
+        },
+        {
+          "id": "c_-3_0",
+          "terrainSame": true,
+          "geometrySame": true
+        },
+        {
+          "id": "c_-3_-1",
+          "terrainSame": true,
+          "geometrySame": true
+        },
+        {
+          "id": "c_-2_0",
+          "terrainSame": true,
+          "geometrySame": true
+        }
+      ]
+    },
+    "continuity": {
+      "edges": [
+        {
+          "edge": "c_-4_-4|c_-3_-4",
+          "worst": 0,
+          "waterMismatch": 0
+        },
+        {
+          "edge": "c_-4_-4|c_-4_-3",
+          "worst": 0,
+          "waterMismatch": 0
+        },
+        {
+          "edge": "c_-5_-4|c_-4_-4",
+          "worst": 0,
+          "waterMismatch": 0
+        },
+        {
+          "edge": "c_-4_-5|c_-4_-4",
+          "worst": 0,
+          "waterMismatch": 0
+        },
+        {
+          "edge": "c_-4_0|c_-3_0",
+          "worst": 0,
+          "waterMismatch": 0
+        },
+        {
+          "edge": "c_-4_-1|c_-4_0",
+          "worst": 0,
+          "waterMismatch": 0
+        }
+      ],
+      "maxGradientLatent": 0.801,
+      "maxGradientGenerated": 0.787
+    }
+  },
+  "influence": {
+    "transect": [
+      {
+        "z": 0,
+        "manhattan": 1,
+        "venice": 0,
+        "strength": 1,
+        "relativeVenice": 0
+      },
+      {
+        "z": -511.99,
+        "manhattan": 1,
+        "venice": 0,
+        "strength": 1,
+        "relativeVenice": 0
+      },
+      {
+        "z": -512.01,
+        "manhattan": 1,
+        "venice": 0,
+        "strength": 1,
+        "relativeVenice": 0
+      },
+      {
+        "z": -1024,
+        "manhattan": 0.9997,
+        "venice": 0,
+        "strength": 0.999734,
+        "relativeVenice": 0
+      },
+      {
+        "z": -1535.99,
+        "manhattan": 0.8366,
+        "venice": 0.152,
+        "strength": 0.988555,
+        "relativeVenice": 0.1537
+      },
+      {
+        "z": -1536.01,
+        "manhattan": 0.8366,
+        "venice": 0.152,
+        "strength": 0.988555,
+        "relativeVenice": 0.1538
+      },
+      {
+        "z": -2048,
+        "manhattan": 0.4929,
+        "venice": 0.4929,
+        "strength": 0.985729,
+        "relativeVenice": 0.5
+      },
+      {
+        "z": -2559.99,
+        "manhattan": 0.152,
+        "venice": 0.8366,
+        "strength": 0.988555,
+        "relativeVenice": 0.8462
+      },
+      {
+        "z": -2560.01,
+        "manhattan": 0.152,
+        "venice": 0.8366,
+        "strength": 0.988555,
+        "relativeVenice": 0.8463
+      },
+      {
+        "z": -3072,
+        "manhattan": 0,
+        "venice": 0.9997,
+        "strength": 0.999734,
+        "relativeVenice": 1
+      },
+      {
+        "z": -3583.99,
+        "manhattan": 0,
+        "venice": 1,
+        "strength": 1,
+        "relativeVenice": 1
+      },
+      {
+        "z": -3584.01,
+        "manhattan": 0,
+        "venice": 1,
+        "strength": 1,
+        "relativeVenice": 1
+      },
+      {
+        "z": -4096,
+        "manhattan": 0,
+        "venice": 1,
+        "strength": 1,
+        "relativeVenice": 1
+      }
+    ],
+    "cases": {
+      "farFromEverything": {
+        "absolute": {},
+        "strength": 0,
+        "relative": null,
+        "dominant": null,
+        "significant": false
+      },
+      "midpoint": {
+        "absolute": {
+          "manhattanGrid": 0.5,
+          "veniceWaterNetwork": 0.5
+        },
+        "strength": 1,
+        "relative": {
+          "manhattanGrid": 0.5,
+          "veniceWaterNetwork": 0.5
+        }
+      }
+    },
+    "generatorReads": {
+      "region": "c_-4_-2",
+      "records": 248,
+      "byRule": [
+        [
+          "keep-base",
+          168
+        ],
+        [
+          "refuse-inland-venice-street",
+          13
+        ],
+        [
+          "refuse-duplicate",
+          0
+        ],
+        [
+          "adopt-street",
+          32
+        ],
+        [
+          "adopt-canal",
+          1
+        ],
+        [
+          "negotiated-junction",
+          18
+        ],
+        [
+          "stitch-connector",
+          16
+        ]
+      ],
+      "laneRecords": 29,
+      "laneW": [
+        0.478,
+        0.902
+      ],
+      "maxRecordDifference": 0.0004971990035387286,
+      "maxCompositionDifference": 0,
+      "policy": {
+        "primary": "manhattanGrid",
+        "secondary": "veniceWaterNetwork",
+        "version": "PLAY-01E/negotiation-v2 + CITY-02D/dna-influence/v1",
+        "influence": {
+          "primaryMax": 0.811,
+          "secondaryMax": 0.811
+        }
+      }
+    }
+  },
+  "comparison": {
+    "paths": {
+      "A": [
+        [
+          -4,
+          -1,
+          true,
+          null
+        ],
+        [
+          -4,
+          -2,
+          true,
+          null
+        ],
+        [
+          -4,
+          -3,
+          false,
+          "(-4, -3) is not an eligible growth candidate of Manhattan: nothing is generated."
+        ]
+      ],
+      "B": [
+        [
+          -4,
+          -3,
+          true,
+          null
+        ],
+        [
+          -4,
+          -2,
+          true,
+          null
+        ],
+        [
+          -4,
+          -1,
+          false,
+          "(-4, -1) is not an eligible growth candidate of Venice: nothing is generated."
+        ]
+      ]
+    },
+    "chunks": {
+      "c_-4_-1": {
+        "A": {
+          "streets": 146,
+          "streetKm": 17.46,
+          "canals": 0,
+          "orientation": 1,
+          "junctions": 62,
+          "deadEnds": 45,
+          "blocks": 84,
+          "blockP50": 12197.1,
+          "parcels": 1953,
+          "parcelP50": 407.7,
+          "frontageP50": 14,
+          "buildings": 1945,
+          "heightP50": 61.2,
+          "coverage": 0.773,
+          "provenance": {
+            "kept": 146
+          },
+          "hybrid": null
+        },
+        "B": null,
+        "C": {
+          "streets": 146,
+          "streetKm": 17.46,
+          "canals": 0,
+          "orientation": 1,
+          "junctions": 62,
+          "deadEnds": 45,
+          "blocks": 84,
+          "blockP50": 12197.1,
+          "parcels": 1723,
+          "parcelP50": 389.6,
+          "frontageP50": 14,
+          "buildings": 1592,
+          "heightP50": 36,
+          "coverage": 0.729,
+          "provenance": {
+            "kept": 146
+          },
+          "hybrid": {
+            "primary": "manhattanGrid",
+            "rules": {
+              "keep-base": 146
+            }
+          }
+        }
+      },
+      "c_-4_-2": {
+        "A": {
+          "streets": 168,
+          "streetKm": 17.3,
+          "canals": 0,
+          "orientation": 0.998,
+          "junctions": 68,
+          "deadEnds": 55,
+          "blocks": 82,
+          "blockP50": 12197.1,
+          "parcels": 1820,
+          "parcelP50": 413.1,
+          "frontageP50": 14,
+          "buildings": 1816,
+          "heightP50": 36,
+          "coverage": 0.774,
+          "provenance": {
+            "kept": 168
+          },
+          "hybrid": null
+        },
+        "B": {
+          "streets": 65,
+          "streetKm": 6.49,
+          "canals": 1,
+          "orientation": 0.282,
+          "junctions": 31,
+          "deadEnds": 21,
+          "blocks": 33,
+          "blockP50": 164.2,
+          "parcels": 919,
+          "parcelP50": 148.7,
+          "frontageP50": 8,
+          "buildings": 766,
+          "heightP50": 9.9,
+          "coverage": 0.524,
+          "provenance": {
+            "kept": 65
+          },
+          "hybrid": null
+        },
+        "C": {
+          "streets": 353,
+          "streetKm": 22.29,
+          "canals": 1,
+          "orientation": 0.877,
+          "junctions": 167,
+          "deadEnds": 50,
+          "blocks": 131,
+          "blockP50": 5949.8,
+          "parcels": 2259,
+          "parcelP50": 211.3,
+          "frontageP50": 11,
+          "buildings": 1993,
+          "heightP50": 20.6,
+          "coverage": 0.657,
+          "provenance": {
+            "kept": 247,
+            "adopted": 61,
+            "stitch": 16,
+            "lane": 29
+          },
+          "hybrid": {
+            "primary": "manhattanGrid",
+            "rules": {
+              "keep-base": 168,
+              "adopt-canal": 1,
+              "refuse-inland-venice-street": 13,
+              "adopt-street": 32,
+              "negotiated-junction": 18,
+              "refuse-shallow-crossing": 1,
+              "stitch-connector": 16,
+              "refuse-stitch": 5,
+              "refuse-lane": 4,
+              "lane-subdivision": 29,
+              "no-lane-block-short": 8
+            }
+          }
+        }
+      },
+      "c_-4_-3": {
+        "A": null,
+        "B": {
+          "streets": 96,
+          "streetKm": 8.41,
+          "canals": 7,
+          "orientation": 0.393,
+          "junctions": 47,
+          "deadEnds": 29,
+          "blocks": 57,
+          "blockP50": 210.9,
+          "parcels": 1030,
+          "parcelP50": 143.3,
+          "frontageP50": 8,
+          "buildings": 854,
+          "heightP50": 9.9,
+          "coverage": 0.52,
+          "provenance": {
+            "kept": 96
+          },
+          "hybrid": null
+        },
+        "C": {
+          "streets": 96,
+          "streetKm": 8.41,
+          "canals": 7,
+          "orientation": 0.393,
+          "junctions": 47,
+          "deadEnds": 29,
+          "blocks": 57,
+          "blockP50": 210.9,
+          "parcels": 892,
+          "parcelP50": 145,
+          "frontageP50": 8,
+          "buildings": 746,
+          "heightP50": 9.9,
+          "coverage": 0.536,
+          "provenance": {
+            "kept": 96
+          },
+          "hybrid": {
+            "primary": "veniceWaterNetwork",
+            "rules": {
+              "keep-base": 103
+            }
+          }
+        }
+      }
+    }
+  },
+  "transect": [
+    {
+      "label": "Manhattan core",
+      "z": 0,
+      "northing": 0,
+      "regions": [
+        "c_-4_0"
+      ],
+      "influence": {
+        "manhattan": 1,
+        "venice": 0
+      },
+      "roads": {
+        "edges": 19,
+        "kmPerKm2": 19.7,
+        "orientation": 1,
+        "provenance": {
+          "kept": 19
+        }
+      },
+      "junctionsPerKm2": 40,
+      "blockP50": 12197.1,
+      "parcelP50": 413.1,
+      "buildings": 283,
+      "heightP50": 97.2,
+      "coverage": 0.811
+    },
+    {
+      "label": "Manhattan-dominant transition",
+      "z": -1150,
+      "northing": 1150,
+      "regions": [
+        "c_-4_-1"
+      ],
+      "influence": {
+        "manhattan": 0.989,
+        "venice": 0.011
+      },
+      "roads": {
+        "edges": 19,
+        "kmPerKm2": 19.7,
+        "orientation": 1,
+        "provenance": {
+          "kept": 19
+        }
+      },
+      "junctionsPerKm2": 40,
+      "blockP50": 12197.1,
+      "parcelP50": 404,
+      "buildings": 257,
+      "heightP50": 36,
+      "coverage": 0.772
+    },
+    {
+      "label": "mixed encounter",
+      "z": -2048,
+      "northing": 2048,
+      "regions": [
+        "c_-4_-2"
+      ],
+      "influence": {
+        "manhattan": 0.5,
+        "venice": 0.5
+      },
+      "roads": {
+        "edges": 61,
+        "kmPerKm2": 32.9,
+        "orientation": 0.824,
+        "provenance": {
+          "kept": 43,
+          "adopted": 12,
+          "lane": 6
+        }
+      },
+      "junctionsPerKm2": 180,
+      "blockP50": 5949.8,
+      "parcelP50": 210.7,
+      "buildings": 329,
+      "heightP50": 20.7,
+      "coverage": 0.654
+    },
+    {
+      "label": "Venice-dominant transition",
+      "z": -2950,
+      "northing": 2950,
+      "regions": [
+        "c_-4_-3"
+      ],
+      "influence": {
+        "manhattan": 0.01,
+        "venice": 0.99
+      },
+      "roads": {
+        "edges": 27,
+        "kmPerKm2": 14.1,
+        "orientation": 0.553,
+        "provenance": {
+          "kept": 27
+        }
+      },
+      "junctionsPerKm2": 86.7,
+      "blockP50": 162.8,
+      "parcelP50": 138.1,
+      "buildings": 145,
+      "heightP50": 9.9,
+      "coverage": 0.565
+    },
+    {
+      "label": "Venice core",
+      "z": -4096,
+      "northing": 4096,
+      "regions": [
+        "c_-4_-4"
+      ],
+      "influence": {
+        "manhattan": 0,
+        "venice": 1
+      },
+      "roads": {
+        "edges": 4,
+        "kmPerKm2": 4.6,
+        "orientation": 0.908,
+        "provenance": {
+          "kept": 4
+        }
+      },
+      "junctionsPerKm2": 6.7,
+      "blockP50": 5884.1,
+      "parcelP50": 143.4,
+      "buildings": 60,
+      "heightP50": 13.2,
+      "coverage": 0.505
+    }
+  ],
+  "performance": {
+    "firstCityMs": 5064,
+    "firstTerrainMs": 172,
+    "secondCityMs": 2423,
+    "firstGrowMs": 8844,
+    "influenceSampleUs": 0.733,
+    "pureWorldsMs": 39292,
+    "replayMs": 36302,
+    "undoMs": 35171,
+    "heapMB": 307
+  },
+  "regression": {
+    "playE": "aa1a5d19",
+    "city01": "6b657cc9",
+    "city02a": "d584373f",
+    "city02b": "5cba09d4",
+    "city02c": "ebeab1d2"
+  },
+  "world": {
+    "steps": [
+      {
+        "kind": "plant",
+        "a": {
+          "kind": "plant",
+          "dna": "manhattanGrid",
+          "gx": -4,
+          "gy": 0
+        },
+        "accepted": true,
+        "reason": null,
+        "hash": "51111b44",
+        "ms": 0
+      },
+      {
+        "kind": "plant",
+        "a": {
+          "kind": "plant",
+          "dna": "veniceWaterNetwork",
+          "gx": -4,
+          "gy": -4
+        },
+        "accepted": true,
+        "reason": null,
+        "hash": "9a515052",
+        "ms": 0
+      },
+      {
+        "kind": "found",
+        "a": {
+          "kind": "found",
+          "originId": "origin-1"
+        },
+        "accepted": true,
+        "reason": null,
+        "hash": "7ce5105c",
+        "ms": 5064
+      },
+      {
+        "kind": "found",
+        "a": {
+          "kind": "found",
+          "originId": "origin-2"
+        },
+        "accepted": true,
+        "reason": null,
+        "hash": "e8a05a79",
+        "ms": 2423
+      },
+      {
+        "kind": "grow",
+        "a": {
+          "kind": "grow",
+          "city": "manhattanGrid",
+          "gx": -4,
+          "gy": -1
+        },
+        "accepted": true,
+        "reason": null,
+        "hash": "fca6f3c2",
+        "ms": 8844
+      },
+      {
+        "kind": "grow",
+        "a": {
+          "kind": "grow",
+          "city": "veniceWaterNetwork",
+          "gx": -4,
+          "gy": -3
+        },
+        "accepted": true,
+        "reason": null,
+        "hash": "664e284f",
+        "ms": 3889
+      },
+      {
+        "kind": "grow",
+        "a": {
+          "kind": "grow",
+          "city": "manhattanGrid",
+          "gx": -4,
+          "gy": -2
+        },
+        "accepted": true,
+        "reason": null,
+        "hash": "fcb3c18f",
+        "ms": 7304
+      },
+      {
+        "kind": "grow",
+        "a": {
+          "kind": "grow",
+          "city": "veniceWaterNetwork",
+          "gx": -5,
+          "gy": -4
+        },
+        "accepted": true,
+        "reason": null,
+        "hash": "2978ecb4",
+        "ms": 2630
+      }
+    ],
+    "regions": [
+      {
+        "gx": -4,
+        "gy": 0,
+        "chunkId": "c_-4_0",
+        "cityId": "manhattanGrid",
+        "role": "core"
+      },
+      {
+        "gx": -4,
+        "gy": -4,
+        "chunkId": "c_-4_-4",
+        "cityId": "veniceWaterNetwork",
+        "role": "core"
+      },
+      {
+        "gx": -4,
+        "gy": -1,
+        "chunkId": "c_-4_-1",
+        "cityId": "manhattanGrid",
+        "role": "growth"
+      },
+      {
+        "gx": -4,
+        "gy": -3,
+        "chunkId": "c_-4_-3",
+        "cityId": "veniceWaterNetwork",
+        "role": "growth"
+      },
+      {
+        "gx": -4,
+        "gy": -2,
+        "chunkId": "c_-4_-2",
+        "cityId": "manhattanGrid",
+        "role": "growth"
+      },
+      {
+        "gx": -5,
+        "gy": -4,
+        "chunkId": "c_-5_-4",
+        "cityId": "veniceWaterNetwork",
+        "role": "growth"
+      }
+    ],
+    "hybrids": [
+      {
+        "id": "c_-4_-1",
+        "primary": "manhattanGrid",
+        "rules": {
+          "keep-base": 146
+        },
+        "ms": 4770
+      },
+      {
+        "id": "c_-4_-3",
+        "primary": "veniceWaterNetwork",
+        "rules": {
+          "keep-base": 103
+        },
+        "ms": 1372
+      },
+      {
+        "id": "c_-4_-2",
+        "primary": "manhattanGrid",
+        "rules": {
+          "keep-base": 168,
+          "adopt-canal": 1,
+          "refuse-inland-venice-street": 13,
+          "adopt-street": 32,
+          "negotiated-junction": 18,
+          "refuse-shallow-crossing": 1,
+          "stitch-connector": 16,
+          "refuse-stitch": 5,
+          "refuse-lane": 4,
+          "lane-subdivision": 29,
+          "no-lane-block-short": 8
+        },
+        "ms": 4177
+      }
+    ],
+    "states": [
+      [
+        "origin-1",
+        "ENCOUNTER_ELIGIBLE"
+      ],
+      [
+        "origin-2",
+        "ENCOUNTER_ELIGIBLE"
+      ]
+    ],
+    "terrainStates": [
+      {
+        "id": "c_-4_0",
+        "state": "GENERATED",
+        "provenance": [
+          "genesis:366340cc"
+        ]
+      },
+      {
+        "id": "c_-4_-4",
+        "state": "GENERATED",
+        "provenance": [
+          "genesis:8f70ecce"
+        ]
+      },
+      {
+        "id": "c_-4_-1",
+        "state": "GENERATED",
+        "provenance": [
+          "genesis:366340cc"
+        ]
+      },
+      {
+        "id": "c_-4_-3",
+        "state": "GENERATED",
+        "provenance": [
+          "genesis:8f70ecce"
+        ]
+      },
+      {
+        "id": "c_-4_-2",
+        "state": "GENERATED",
+        "provenance": [
+          "latent"
+        ]
+      },
+      {
+        "id": "c_-5_-4",
+        "state": "GENERATED",
+        "provenance": [
+          "genesis:8f70ecce"
+        ]
+      }
+    ]
+  },
+  "hybridBlocks": {
+    "region": "c_-4_-2",
+    "count": 81,
+    "examples": [
+      {
+        "id": "B14q7tze09uq9jv",
+        "centre": {
+          "x": -3741,
+          "z": -2337.4
+        },
+        "boundedBy": [
+          "adopted",
+          "kept",
+          "stitch"
+        ],
+        "area": 84973,
+        "influence": {
+          "manhattan": 0.276,
+          "venice": 0.682,
+          "w": 0.712
+        },
+        "parcels": 82,
+        "parcelP50": 197.6,
+        "buildings": 76,
+        "heightP50": 17
+      },
+      {
+        "id": "B0zg5tjp0vs71as",
+        "centre": {
+          "x": -3879.6,
+          "z": -2213.5
+        },
+        "boundedBy": [
+          "adopted",
+          "kept",
+          "stitch"
+        ],
+        "area": 9964,
+        "influence": {
+          "manhattan": 0.372,
+          "venice": 0.611,
+          "w": 0.836
+        },
+        "parcels": 35,
+        "parcelP50": 177.3,
+        "buildings": 32,
+        "heightP50": 13.4
+      },
+      {
+        "id": "B10awavi0zpa69n",
+        "centre": {
+          "x": -3739.3,
+          "z": -1883.2
+        },
+        "boundedBy": [
+          "adopted",
+          "kept",
+          "stitch"
+        ],
+        "area": 12173,
+        "influence": {
+          "manhattan": 0.596,
+          "venice": 0.36,
+          "w": 0.377
+        },
+        "parcels": 34,
+        "parcelP50": 277.7,
+        "buildings": 29,
+        "heightP50": 24.4
+      },
+      {
+        "id": "B0gue2hh0p0tkog",
+        "centre": {
+          "x": -3796,
+          "z": -2044.9
+        },
+        "boundedBy": [
+          "adopted",
+          "kept",
+          "stitch"
+        ],
+        "area": 5287,
+        "influence": {
+          "manhattan": 0.486,
+          "venice": 0.482,
+          "w": 0.831
+        },
+        "parcels": 33,
+        "parcelP50": 109.4,
+        "buildings": 28,
+        "heightP50": 16.8
+      },
+      {
+        "id": "B18ah0a301kuobq",
+        "centre": {
+          "x": -3962.2,
+          "z": -1823.8
+        },
+        "boundedBy": [
+          "adopted",
+          "kept",
+          "stitch"
+        ],
+        "area": 9436,
+        "influence": {
+          "manhattan": 0.658,
+          "venice": 0.336,
+          "w": 0.641
+        },
+        "parcels": 32,
+        "parcelP50": 246.5,
+        "buildings": 28,
+        "heightP50": 20.8
+      }
+    ],
+    "validity": {
+      "streets": 353,
+      "buildings": 1993,
+      "invalid": 0,
+      "crossings": 0,
+      "noFrontage": 0
+    }
+  },
+  "history": {
+    "version": "CITY-02D/genesis-origin-world/v1",
+    "config": {
+      "version": "CITY-02D/genesis-origin-world/v1",
+      "base": "CITY-02C/origin-world/v1",
+      "worldSeed": 6202,
+      "grid": {
+        "version": "CITY-02B/canonical-grid/v1",
+        "dna": "manhattanGrid",
+        "axisDeg": 0
+      },
+      "placement": {
+        "version": "CITY-02C/chunk-placement/v1",
+        "chunkM": 1024,
+        "anchor": "chunk centre",
+        "exclusionChebyshev": 2,
+        "differentDNASpacingM": 4096,
+        "sameDNASpacingM": 3072,
+        "maxOrigins": 4
+      },
+      "extent": {
+        "gx0": -10,
+        "gx1": 6,
+        "gy0": -8,
+        "gy1": 6
+      },
+      "ranking": "CITY-02C/convergent-ranking/v1",
+      "policies": {
+        "network": "g01b",
+        "geometry": "g02b",
+        "transition": "off (CITY-02B: no cross-DNA negotiation)"
+      },
+      "spacing": {
+        "differentDNAM": 4096,
+        "sameDNAM": 3072
+      },
+      "terrain": "CITY-02D/origin-terrain/v1",
+      "influence": {
+        "version": "CITY-02D/dna-influence/v1",
+        "coreM": 1024,
+        "outerM": 3072,
+        "minStrength": 0.05
+      },
+      "placementTerrainRules": "none (latent terrain never blocks an origin)",
+      "configId": "69868e25"
+    },
+    "history": [
+      {
+        "index": 1,
+        "kind": "plant",
+        "dna": "manhattanGrid",
+        "gx": -4,
+        "gy": 0,
+        "parentHash": "ccc23083",
+        "resultHash": "51111b44",
+        "id": "d97373ae"
+      },
+      {
+        "index": 2,
+        "kind": "plant",
+        "dna": "veniceWaterNetwork",
+        "gx": -4,
+        "gy": -4,
+        "parentHash": "51111b44",
+        "resultHash": "9a515052",
+        "id": "4c4df826"
+      },
+      {
+        "index": 3,
+        "kind": "found",
+        "originId": "origin-1",
+        "parentHash": "9a515052",
+        "resultHash": "7ce5105c",
+        "id": "feb8b62e"
+      },
+      {
+        "index": 4,
+        "kind": "found",
+        "originId": "origin-2",
+        "parentHash": "7ce5105c",
+        "resultHash": "e8a05a79",
+        "id": "bbaae906"
+      },
+      {
+        "index": 5,
+        "kind": "grow",
+        "city": "manhattanGrid",
+        "gx": -4,
+        "gy": -1,
+        "parentHash": "e8a05a79",
+        "resultHash": "fca6f3c2",
+        "id": "f99b469e"
+      },
+      {
+        "index": 6,
+        "kind": "grow",
+        "city": "veniceWaterNetwork",
+        "gx": -4,
+        "gy": -3,
+        "parentHash": "fca6f3c2",
+        "resultHash": "664e284f",
+        "id": "026b102b"
+      },
+      {
+        "index": 7,
+        "kind": "grow",
+        "city": "manhattanGrid",
+        "gx": -4,
+        "gy": -2,
+        "parentHash": "664e284f",
+        "resultHash": "fcb3c18f",
+        "id": "0c786806"
+      },
+      {
+        "index": 8,
+        "kind": "grow",
+        "city": "veniceWaterNetwork",
+        "gx": -5,
+        "gy": -4,
+        "parentHash": "fcb3c18f",
+        "resultHash": "2978ecb4",
+        "id": "1c629c7c"
+      }
+    ],
+    "resultHash": "2978ecb4",
+    "terrainEvents": [
+      {
+        "version": "CITY-02D/origin-terrain/v1",
+        "kind": "genesis",
+        "ordinal": 1,
+        "originId": "origin-1",
+        "dna": "manhattanGrid",
+        "chunk": {
+          "gx": -4,
+          "gy": 0
+        },
+        "dryM": 4,
+        "canalWidth": null,
+        "committed": [],
+        "id": "366340cc"
+      },
+      {
+        "version": "CITY-02D/origin-terrain/v1",
+        "kind": "genesis",
+        "ordinal": 2,
+        "originId": "origin-2",
+        "dna": "veniceWaterNetwork",
+        "chunk": {
+          "gx": -4,
+          "gy": -4
+        },
+        "dryM": 3,
+        "canalWidth": 0.0694,
+        "committed": [
+          [
+            -4,
+            0
+          ]
+        ],
+        "id": "8f70ecce"
+      }
+    ]
+  }
+}

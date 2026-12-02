@@ -1,0 +1,205 @@
+{
+  "task": "LAB-01B verification",
+  "testedAt": "2026-11-17T03:12:54.029Z",
+  "checks": [
+    {
+      "id": "V1",
+      "name": "data provenance: the six exported cities have the LAB-01A geometry hashes and signatures; routes, pairs and anchors equal the LAB-01A.1 dataset; source files unchanged since export; water = HYBRID worker regions (regionsWith on phi_total)",
+      "pass": true,
+      "detail": "{\"scen\":{\"X0-S0\":true,\"X0-S1\":true,\"P1-S0\":true,\"P1-S1\":true,\"P2-S0\":true,\"P2-S1\":true},\"srcOk\":true,\"same\":true,\"waterSame\":true}"
+    },
+    {
+      "id": "V2",
+      "name": "displayed numbers = recorded data: 10 pairs × 3 crossings × 2 programs = 60 states set by real clicks; every network distance, change against no crossing, C2 use and connectivity in the table equals the LAB-01A.1 dataset",
+      "pass": true,
+      "detail": "{\"states\":60,\"mismatches\":[]}"
+    },
+    {
+      "id": "V3",
+      "name": "every drawn route polyline equals the recorded path geometry, and the selected route recomputed in the browser with HYBRID landRoute on the loaded city equals the recorded route (60 / 60)",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "id": "V4",
+      "name": "O/D coordinates and snapping: fixed coordinates, snapped road points and access offsets shown and drawn equal the dataset in every state; snapped points identical in all six cities (8 / 8 anchors)",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "id": "V5",
+      "name": "all nine formal north-to-south combinations are in the matrix exactly once and each cell click selects its pair and updates the map",
+      "pass": true,
+      "detail": "{\"cells\":9,\"clicked\":9}"
+    },
+    {
+      "id": "V6",
+      "name": "the historical O/D pair is separate: not a matrix cell, selected only by its own button (or its map points), titled as \"not one of the nine\", no bank or matrix selection while shown",
+      "pass": true,
+      "detail": "{\"title\":\"Historical reference pair (not one of the nine)\",\"pressedMatrix\":0,\"pressedBank\":0,\"hist\":\"true\"}"
+    },
+    {
+      "id": "V7",
+      "name": "crossing selection does not regenerate the city: no generator, worker or seed-terrain module is requested (only HYBRID scenario.js, for checks); switching reads recorded cities (≤ 50 ms each after prefetch)",
+      "pass": true,
+      "detail": "{\"forbidden\":[],\"hybridLoaded\":[\"scenario.js\"],\"switchMs\":[3.7,2.6,2.7,2.8,2.7,2.6]}"
+    },
+    {
+      "id": "V8",
+      "name": "difference matrix: value = P1 − P2 network metres (sign checked), category by the registered tolerance (≥ 10 m and ≥ 10 % of the shorter route) recomputed independently, \"neither added crossing used\" exactly where both routes avoid C2; the dataset convention agrees",
+      "pass": true,
+      "detail": "[\"N-W>S-W:unused:0\",\"N-W>S-C:unused:0\",\"N-W>S-E:same:13.9\",\"N-C>S-W:p2:56.9\",\"N-C>S-C:p2:111.7\",\"N-C>S-E:p2:22\",\"N-E>S-W:same:5.3\",\"N-E>S-C:same:5.3\",\"N-E>S-E:p1:-84.4\"]"
+    },
+    {
+      "id": "V9",
+      "name": "geometric change is measured against the matching no-crossing city (same program), never P1 against P2; shown values = dataset: P1 1 lot (non-programmed) + 2 buildings, P2 0 / 0; programmed land affected 0 m²; exported polygons exist in the X0 and crossing cities",
+      "pass": true,
+      "detail": "{\"gBad\":[],\"keysOk\":true}"
+    },
+    {
+      "id": "V10",
+      "name": "read-only rendering uses HYBRID world coordinates: every drawn route vertex lies on a road or bridge edge of the loaded generated city (≤ 0.05 m); screen ↔ world round trip exact; the selected anchor and the P1 deck are drawn at their world positions (pixel colour); loaded geometry hash = LAB-01A",
+      "pass": true,
+      "detail": "{\"routeVertices\":27,\"worstOffNetworkM\":0.004581655542517536,\"roundTripM\":0,\"anchorPixel\":[34,37,43,255],\"deckPixel\":[196,80,26,255],\"hash\":{\"scenario\":\"P1-S1\",\"ok\":true}}"
+    },
+    {
+      "id": "V11",
+      "name": "exploration: a P1-shorter trip, a P2-shorter trip and a trip with neither added crossing used are reachable; the reading for the last one states that neither crossing is on the shortest route and that all three distances are equal",
+      "pass": true,
+      "detail": "[\"N-E>S-E/P1\",\"N-C>S-C/P2\",\"N-W>S-C/P2\"]"
+    },
+    {
+      "id": "V12",
+      "name": "desktop layouts 1920 × 1080 and 1440 × 900: no horizontal overflow, the map is the main element (≥ 40 % of the width, ≥ 80 % of the height), the matrix and the \"Not measured\" list are visible without scrolling",
+      "pass": true,
+      "detail": "{\"l1920\":{\"overflowX\":false,\"mapW\":0.6510416666666666,\"mapH\":0.9416666666666667,\"notMeasuredVisible\":true,\"matrixVisible\":true},\"l1440\":{\"overflowX\":false,\"mapW\":0.5347222222222222,\"mapH\":0.93,\"notMeasuredVisible\":true,\"matrixVisible\":true}}"
+    },
+    {
+      "id": "V13",
+      "name": "production build (vite preview of dist/): the page loads, and 12 states show the recorded numbers and routes with the in-page hash and landRoute checks passing",
+      "pass": true,
+      "detail": "{\"readyMs\":98,\"mismatches\":[]}"
+    },
+    {
+      "id": "V14",
+      "name": "no browser errors on any page",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "id": "V15",
+      "name": "no protected file or generator modified: 95 protected files (snapshot) and all HYBRID, hybrid-core, exhibition and LAB-01A / A.1 data files equal their pre-LAB-01B hashes; the only expected change is one build input in vite.config.js",
+      "pass": true,
+      "detail": "{\"protected\":95,\"protectedChanged\":[],\"baseline\":204,\"changed\":[\"vite.config.js\"]}"
+    }
+  ],
+  "performance": {
+    "dev": {
+      "readyMs": 650,
+      "prefetchMs": 769
+    },
+    "selectionMs": {
+      "median": 92,
+      "max": 109,
+      "note": "three real clicks per state (pair, crossing, program), wall clock incl. Playwright"
+    },
+    "crossingSwitchMs": [
+      3.7,
+      2.6,
+      2.7,
+      2.8,
+      2.7,
+      2.6
+    ],
+    "drawMs": [
+      1.4,
+      1.3,
+      1.7,
+      1.3,
+      1.4,
+      1.5,
+      1.4,
+      1.5,
+      1.6,
+      1.7,
+      1.5,
+      1.5,
+      1.4,
+      1.6,
+      2.4,
+      1.4,
+      1.5,
+      1.5,
+      1.7,
+      1.4
+    ],
+    "scenarioLoadMs": {
+      "X0-S1": 55,
+      "X0-S0": 27,
+      "P1-S0": 28,
+      "P1-S1": 25,
+      "P2-S0": 24,
+      "P2-S1": 27
+    },
+    "prod": {
+      "readyMs": 98
+    }
+  },
+  "exploration": [
+    {
+      "step": "1 · a trip where P1 is shorter",
+      "pair": "N-E>S-E",
+      "crossing": "P1",
+      "reading": "Without an added crossing the trip is 441.9 m (around K1 without any bridge). P1 shortens it to 83.2 m; with P2 it is 167.6 m. P1's deck lies 8.4 m from the straight line between the two points, P2's 47.4 m: on the map, compare where each route has to travel along the quay to reach its crossing.",
+      "routes": {
+        "X0": "441.9",
+        "P1": "83.2",
+        "P2": "167.6"
+      }
+    },
+    {
+      "step": "2 · change destinations: a trip where P2 is shorter",
+      "pair": "N-C>S-C",
+      "crossing": "P2",
+      "reading": "Without an added crossing the trip is 297.3 m (around K1 without any bridge). P2 shortens it to 86.8 m; with P1 it is 198.5 m. P2's deck lies 29.3 m from the straight line between the two points, P1's 85.1 m: on the map, compare where each route has to travel along the quay to reach its crossing.",
+      "routes": {
+        "X0": "297.3",
+        "P1": "198.5",
+        "P2": "86.8"
+      }
+    },
+    {
+      "step": "3 · a trip where neither added crossing is used",
+      "pair": "N-W>S-C",
+      "crossing": "P2",
+      "reading": "Neither added crossing is on the shortest route for this trip. All three routes are 216.8 m and go around K1 without any bridge. Building P1 or P2 changes nothing for this trip in this model.",
+      "routes": {
+        "X0": "216.8",
+        "P1": "216.8",
+        "P2": "216.8"
+      }
+    }
+  ],
+  "screenshots": {
+    "lab-01b-p1-shorter-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/lab-01b-p1-shorter-after.png",
+      "caption": "LAB-01B · seed 6202 · N-E>S-E · P1 · south bank Mixed Use (as F) · 1 · a trip where P1 is shorter"
+    },
+    "lab-01b-p2-shorter-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/lab-01b-p2-shorter-after.png",
+      "caption": "LAB-01B · seed 6202 · N-C>S-C · P2 · south bank Mixed Use (as F) · 2 · change destinations: a trip where P2 is shorter"
+    },
+    "lab-01b-neither-used-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/lab-01b-neither-used-after.png",
+      "caption": "LAB-01B · seed 6202 · N-W>S-C · P2 · south bank Mixed Use (as F) · 3 · a trip where neither added crossing is used"
+    },
+    "lab-01b-p1-geometry-debug.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/lab-01b-p1-geometry-debug.png",
+      "caption": "LAB-01B · seed 6202 · P1 against no crossing (S1): the one re-cut lot and two shifted buildings (magenta dashed = before, solid = after), outside the programmed lots"
+    },
+    "lab-01b-1440-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/lab-01b-1440-after.png",
+      "caption": "LAB-01B · seed 6202 · N-C>S-C · P2 · 1440 × 900 layout"
+    }
+  }
+}

@@ -1,0 +1,282 @@
+{
+  "segment": "SEG01-GENESIS",
+  "film": "A City of Cities - Final Review",
+  "output": "docs/assets/videos/seg01-genesis-preview.mp4",
+  "duration": 30,
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "bpm": 132,
+  "beatSec": 0.454545,
+  "barSec": 1.818182,
+  "totalBeats": 66,
+  "palette": {
+    "paper": "#f6f4ee",
+    "ink": "#1a1d1f",
+    "pine": "#41583c"
+  },
+  "source": {
+    "url": "http://127.0.0.1:4480/experiments/reboot-01/index.html",
+    "seed": 6202,
+    "note": "Live captures of the running dev server via the window.__reboot debug API and the app UI (Painterly + Atmosphere on); the only experiment edit is the one-line Venice card fix in planCartography.js."
+  },
+  "shots": [
+    {
+      "id": "s01-coords",
+      "beat": 0,
+      "beats": 8,
+      "start": 0,
+      "dur": 3.636364,
+      "kind": "live",
+      "label": "The quiet unknown world - fresh seed 6202 island, Painterly + Atmosphere, oblique descent toward the grid",
+      "clip": "opening"
+    },
+    {
+      "id": "s02-grid",
+      "beat": 8,
+      "beats": 8,
+      "start": 3.636364,
+      "dur": 3.636364,
+      "kind": "live",
+      "clip": "grid",
+      "label": "Unknown world - 18 x 18 grid, seed 6202"
+    },
+    {
+      "id": "s03a-man-card",
+      "beat": 16,
+      "beats": 2,
+      "start": 7.272727,
+      "dur": 0.909091,
+      "kind": "live",
+      "clip": "man-card",
+      "label": "Manhattan - city card 2D plan to 3D chunk",
+      "dna": "manhattan"
+    },
+    {
+      "id": "s03b-man-grow",
+      "beat": 18,
+      "beats": 2,
+      "start": 8.181818,
+      "dur": 0.909091,
+      "kind": "live",
+      "clip": "man-grow",
+      "label": "Manhattan - founded, growth waves",
+      "dna": "manhattan"
+    },
+    {
+      "id": "s04-venice",
+      "beat": 20,
+      "beats": 3,
+      "start": 9.090909,
+      "dur": 1.363636,
+      "kind": "live",
+      "clip": "ven-card",
+      "label": "Venice - city card (fixed) 2D plan to 3D canal chunk",
+      "dna": "venice"
+    },
+    {
+      "id": "s05-kyoto",
+      "beat": 23,
+      "beats": 3,
+      "start": 10.454545,
+      "dur": 1.363636,
+      "kind": "live",
+      "clip": "kyoto-card",
+      "label": "Kyoto - machiya grid, courtyard gardens",
+      "dna": "kyoto"
+    },
+    {
+      "id": "s06-paris",
+      "beat": 26,
+      "beats": 3,
+      "start": 11.818182,
+      "dur": 1.363636,
+      "kind": "live",
+      "clip": "paris-card",
+      "label": "Paris - boulevards and courts",
+      "dna": "paris"
+    },
+    {
+      "id": "s07-santorini",
+      "beat": 29,
+      "beats": 3,
+      "start": 13.181818,
+      "dur": 1.363636,
+      "kind": "live",
+      "clip": "santorini-card",
+      "label": "Santorini - cliff terraces",
+      "dna": "santorini"
+    },
+    {
+      "id": "s08-island",
+      "beat": 32,
+      "beats": 16,
+      "start": 14.545455,
+      "dur": 7.272727,
+      "kind": "live",
+      "clip": "island",
+      "label": "Full island - Convert All to City (DNA), five DNAs, Painterly + Atmosphere"
+    },
+    {
+      "id": "s09-godseye",
+      "beat": 48,
+      "beats": 12,
+      "start": 21.818182,
+      "dur": 5.454545,
+      "kind": "generated",
+      "label": "God's-eye top-down over the ocean grid: six real REBOOT-01 islands, each grown by a different city style (real top-down renders, arranged)",
+      "conceptual": true,
+      "bg": "#5c8ca2"
+    },
+    {
+      "id": "s10-title",
+      "beat": 60,
+      "beats": 6,
+      "start": 27.272727,
+      "dur": 2.727273,
+      "kind": "generated",
+      "label": "A CITY OF CITIES - pure black-and-white title card (#0a0b0c / #ffffff)",
+      "bg": "#0a0b0c"
+    }
+  ],
+  "dna": {
+    "manhattan": {
+      "name": "Manhattan",
+      "category": "GRID",
+      "color": "#2b2b2b",
+      "traits": [
+        "Avenues every 240 m, streets every 80 m",
+        "Warp 0 m · lots 9.5 × 21 m"
+      ]
+    },
+    "venice": {
+      "name": "Venice",
+      "category": "CANAL",
+      "color": "#1f6f8b",
+      "traits": [
+        "Canal prob. 0.16 · calli 0.62",
+        "Warp 34 m · water within 340 m"
+      ]
+    },
+    "kyoto": {
+      "name": "Kyoto",
+      "category": "GRID",
+      "color": "#785743",
+      "traits": [
+        "Machiya plots 5 m front × 24 m deep",
+        "Courtyard gardens · eaved roofs"
+      ]
+    },
+    "paris": {
+      "name": "Paris",
+      "category": "RADIAL",
+      "color": "#806448",
+      "traits": [
+        "Boulevards · warp 22 m · courts 0.7",
+        "Limestone walls · mansard roofs"
+      ]
+    },
+    "santorini": {
+      "name": "Santorini",
+      "category": "HILLSIDE",
+      "color": "#507996",
+      "traits": [
+        "Stepped lanes 0.8 · lots 6 × 9 m",
+        "Stone terraces · water within 300 m"
+      ]
+    }
+  },
+  "vo": [],
+  "voNote": "Narration removed per review feedback (synthetic VO disliked); music + custom SFX only.",
+  "sfx": [
+    {
+      "type": "tick",
+      "times": [
+        0,
+        0.454545,
+        0.909091,
+        1.363636,
+        1.818182,
+        2.272727,
+        2.727273,
+        2.954545,
+        3.181818,
+        3.409091
+      ]
+    },
+    {
+      "type": "ping",
+      "times": [
+        3.636364
+      ]
+    },
+    {
+      "type": "chime",
+      "note": "one per DNA cut, rising",
+      "times": [
+        7.272727,
+        9.090909,
+        10.454545,
+        11.818182,
+        13.181818
+      ]
+    },
+    {
+      "type": "whoosh",
+      "times": [
+        14.545455,
+        21.818182
+      ]
+    },
+    {
+      "type": "riser",
+      "start": 18.181818,
+      "end": 21.818182
+    },
+    {
+      "type": "riser2",
+      "start": 25.454545,
+      "end": 27.272727
+    },
+    {
+      "type": "impact",
+      "times": [
+        27.272727
+      ]
+    }
+  ],
+  "mix": {
+    "musicDb": -14,
+    "sfxDb": -4.5,
+    "note": "Music bed sits ~9 dB under the earlier cut as a quiet underscore; SFX unchanged."
+  },
+  "archipelago": {
+    "note": "Island centres in metres (archipelago space, main island at 0,0). Ids match <WORK>/islands/<id>.png from capture-islands.mjs.",
+    "at": {
+      "main": [
+        0,
+        -3700
+      ],
+      "grid": [
+        -7200,
+        -3700
+      ],
+      "canal": [
+        7200,
+        -3700
+      ],
+      "courtyard": [
+        -7200,
+        3700
+      ],
+      "hillside": [
+        0,
+        3700
+      ],
+      "radial": [
+        7200,
+        3700
+      ]
+    }
+  }
+}

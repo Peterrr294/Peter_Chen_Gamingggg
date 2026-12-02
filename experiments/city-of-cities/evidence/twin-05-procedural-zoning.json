@@ -1,0 +1,285 @@
+{
+  "task": "TWIN-05 procedural zoning",
+  "testedAt": "2026-11-11T08:57:47.348Z",
+  "node": "v24.20.0",
+  "checks": [
+    {
+      "name": "default build unchanged: with zoning off all 36 regions reproduce the saved TWIN-04 signatures",
+      "pass": true,
+      "detail": "36 regions"
+    },
+    {
+      "name": "zoning changes building outcomes only: terrain, water, network, blocks, parcels and ramps signatures equal TWIN-04 in all 36 regions",
+      "pass": true,
+      "detail": "36 regions with changed buildings"
+    },
+    {
+      "name": "zoning is deterministic: same decisions and building signatures in growth order and reverse order",
+      "pass": true,
+      "detail": "43866 parcel decisions"
+    },
+    {
+      "name": "RoadGraph connection kept: the Manhattan–Fez path is the same with zoning on",
+      "pass": true,
+      "detail": "6495 m, 1 cross-city join(s)"
+    },
+    {
+      "name": "natural and productive parcels stay undeveloped; no building footprint on water",
+      "pass": true,
+      "detail": "buildings 39589 → 30557 (urban 25482, low 5075); on productive/natural 0; footprint vertices on water 0"
+    },
+    {
+      "name": "several land-use categories appear in both cities (each city: at least three categories above 1 % of its parcels)",
+      "pass": true,
+      "detail": "Manhattan {\"urban\":60.3,\"low\":28.6,\"productive\":6.1,\"natural\":5}; Fez {\"urban\":83.8,\"low\":10.7,\"productive\":2.3,\"natural\":3.1}"
+    },
+    {
+      "name": "land use does not switch at chunk edges: across a shared edge, nearby parcels disagree about as often as nearby parcels inside one region",
+      "pass": true,
+      "detail": "across edges: 11981 pairs, mismatch 0.161, mean suitability step 0.046; inside regions: 97910 pairs, mismatch 0.141, step 0.034"
+    },
+    {
+      "name": "city-to-nature boundary measured (outer territory edges): urban share by distance band is recorded, with the cause of any remaining cutoff",
+      "pass": true,
+      "detail": "0-100 m from an outer territory edge: 4422 parcels, urban 0.556; 100-250 m from an outer territory edge: 7520 parcels, urban 0.548; 250-500 m from an outer territory edge: 13443 parcels, urban 0.605 → no fall of the urban share toward the outer territory edge: the outer cutoff is the territory limit itself (cells not grown carry no data, and the land-use inputs do not read unoccupied neighbours, which would make results depend on growth order)"
+    },
+    {
+      "name": "Grow continues with zoning on (Node): step 35 adds the TWIN-04 reference region; only its buildings differ",
+      "pass": true,
+      "detail": "c_-4_5 land use {\"urban\":521,\"low\":1071,\"productive\":132,\"natural\":3}"
+    },
+    {
+      "name": "browser: the default view is the unchanged TWIN-04 presentation build (zoning off, all saved signatures; network excluded: known axisDeg rounding)",
+      "pass": true,
+      "detail": "36 regions; ready 25560 ms"
+    },
+    {
+      "name": "browser: zoning mode loads with the worker loader; only building signatures differ; land-use counts equal Node; RoadGraph path intact",
+      "pass": true,
+      "detail": "counts {\"fezOrganicCore\":{\"urban\":6748,\"low\":863,\"productive\":187,\"natural\":251},\"manhattanGrid\":{\"urban\":21600,\"low\":10234,\"productive\":2196,\"natural\":1787}}; path 6495 m; ready 25494 ms"
+    },
+    {
+      "name": "browser: Grow works with zoning: step 35 adds the Node region with the same land use (network excluded: known axisDeg rounding)",
+      "pass": true,
+      "detail": "c_-4_5 {\"urban\":521,\"low\":1071,\"productive\":132,\"natural\":3}"
+    },
+    {
+      "name": "browser: Pause (real mouse click during Auto grow) stops growth within one further step; Reset reloads the saved stage with the same zoning",
+      "pass": true,
+      "detail": "click dispatched in 4698 ms at step 37; after Pause: READY · 2 CITIES · 39 CHUNKS · GROWTH STEP 37; after Reset: 36 regions, identical signatures and land use"
+    },
+    {
+      "name": "no browser errors",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "nodeEvidenceReusedFrom": "2026-11-11T07:33:13.898Z",
+  "rules": {
+    "riparianM": 30,
+    "floodplain": {
+      "distanceM": 160,
+      "riseM": 4
+    },
+    "accessM": 260,
+    "intensityRadiusM": 200,
+    "fullShare": {
+      "grid": 0.36,
+      "organic": 0.15
+    },
+    "pressureHalfM": 2400,
+    "noise": {
+      "scaleM": 420,
+      "amplitude": 0.12
+    },
+    "weights": {
+      "terrain": 0.2,
+      "access": 0.15,
+      "intensity": 0.15,
+      "pressure": 0.5,
+      "flood": 0.35
+    },
+    "thresholds": {
+      "natural": 0.3,
+      "productive": 0.42,
+      "low": 0.55
+    },
+    "low": {
+      "occupancy": 0.5,
+      "depth": 0.6,
+      "floors": 0.25
+    }
+  },
+  "performance": {
+    "generateAllOffMs": 111009,
+    "generateAllZoningMs": 108188,
+    "addedPct": -2.5
+  },
+  "roadGraph": {
+    "off": {
+      "reachable": true,
+      "crossings": 1,
+      "lengthM": 6495,
+      "from": "c_-4_0:109",
+      "to": "c_-1_-3:47",
+      "nodes": 80,
+      "chunks": [
+        "c_-4_0",
+        "c_-3_0",
+        "c_-3_1",
+        "c_-2_1",
+        "c_-2_0",
+        "c_-2_-1",
+        "c_-2_-2",
+        "c_-2_-3",
+        "c_-1_-3"
+      ],
+      "invalidJoins": [],
+      "joinsUsed": 237
+    },
+    "on": {
+      "reachable": true,
+      "crossings": 1,
+      "lengthM": 6495,
+      "from": "c_-4_0:109",
+      "to": "c_-1_-3:47",
+      "nodes": 80,
+      "chunks": [
+        "c_-4_0",
+        "c_-3_0",
+        "c_-3_1",
+        "c_-2_1",
+        "c_-2_0",
+        "c_-2_-1",
+        "c_-2_-2",
+        "c_-2_-3",
+        "c_-1_-3"
+      ],
+      "invalidJoins": [],
+      "joinsUsed": 237
+    }
+  },
+  "counts": {
+    "manhattanGrid": {
+      "urban": 21600,
+      "low": 10234,
+      "productive": 2196,
+      "natural": 1787
+    },
+    "fezOrganicCore": {
+      "urban": 6748,
+      "low": 863,
+      "productive": 187,
+      "natural": 251
+    }
+  },
+  "buildings": {
+    "off": 39589,
+    "on": 30557,
+    "byCategory": {
+      "urban": 25482,
+      "low": 5075,
+      "productive": 0,
+      "natural": 0
+    },
+    "onProductiveOrNatural": 0,
+    "footprintVertexOnWater": 0
+  },
+  "edgeSwitching": {
+    "crossEdge": {
+      "pairs": 11981,
+      "categoryMismatch": 0.161,
+      "meanSuitabilityStep": 0.046
+    },
+    "insideRegion": {
+      "pairs": 97910,
+      "categoryMismatch": 0.141,
+      "meanSuitabilityStep": 0.034
+    }
+  },
+  "outerEdgeProfile": [
+    {
+      "band": "0-100 m from an outer territory edge",
+      "parcels": 4422,
+      "urbanShare": 0.556
+    },
+    {
+      "band": "100-250 m from an outer territory edge",
+      "parcels": 7520,
+      "urbanShare": 0.548
+    },
+    {
+      "band": "250-500 m from an outer territory edge",
+      "parcels": 13443,
+      "urbanShare": 0.605
+    }
+  ],
+  "outerEdgeFinding": "no fall of the urban share toward the outer territory edge: the outer cutoff is the territory limit itself (cells not grown carry no data, and the land-use inputs do not read unoccupied neighbours, which would make results depend on growth order)",
+  "showcaseRegion": {
+    "chunkId": "c_2_-1",
+    "gx": 2,
+    "gy": -1,
+    "nonUrbanShare": 0.986
+  },
+  "nodeStep35": {
+    "chunkId": "c_-4_5",
+    "signatures": {
+      "height": "82D202B1",
+      "water": "AB379C49",
+      "network": "0A11C89C",
+      "blocks": "73690D16",
+      "parcels": "7FD601DA",
+      "buildings": "CEC97190",
+      "ramps": "1680B4EA"
+    },
+    "landUse": {
+      "urban": 521,
+      "low": 1071,
+      "productive": 132,
+      "natural": 3
+    }
+  },
+  "screenshots": {
+    "twin-05-zoning-before.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/twin-05-zoning-before.png",
+      "caption": "Seed 6202, Manhattan x Fez, TWIN-04 snapshot, step 34; BEFORE (default, no zoning): Manhattan c_2_-1 and its neighbours"
+    },
+    "twin-05-edge-closeup-before.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/twin-05-edge-closeup-before.png",
+      "caption": "Seed 6202, Manhattan x Fez, TWIN-04 snapshot, step 34; BEFORE: close-up of c_2_-1"
+    },
+    "twin-05-zoning-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/twin-05-zoning-after.png",
+      "caption": "Seed 6202, Manhattan x Fez, TWIN-04 snapshot, step 34; AFTER (&zoning=1): the same camera; low-density, productive and natural parcels"
+    },
+    "twin-05-edge-closeup-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/twin-05-edge-closeup-after.png",
+      "caption": "Seed 6202, Manhattan x Fez, TWIN-04 snapshot, step 34; AFTER: city-to-nature close-up of c_2_-1"
+    },
+    "twin-05-zoning-debug.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/twin-05-zoning-debug.png",
+      "caption": "Seed 6202, Manhattan x Fez, TWIN-04 snapshot, step 34; Zoning debug (land use): urban red, low amber, productive light green, natural dark green; c_2_-1"
+    },
+    "twin-05-zoning-debug-overview.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/twin-05-zoning-debug-overview.png",
+      "caption": "Seed 6202, Manhattan x Fez, TWIN-04 snapshot, step 34; Zoning debug (land use), whole twin world, top view"
+    }
+  },
+  "browser": {
+    "defaultLoad": {
+      "firstRegionMs": 2061,
+      "observationMs": 4558,
+      "worldReadyMs": 25560,
+      "longestFrameGapMs": 309
+    },
+    "zoningLoad": {
+      "firstRegionMs": 2043,
+      "observationMs": 4569,
+      "worldReadyMs": 25494,
+      "longestFrameGapMs": 222
+    },
+    "pauseClickMs": 4698,
+    "pauseStepAtClick": 37,
+    "pauseFinalStep": 37
+  }
+}

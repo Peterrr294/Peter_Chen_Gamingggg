@@ -1,0 +1,27 @@
+{
+  "testedAt": "2026-11-20T04:52:59.122Z",
+  "errors": [],
+  "checks": [
+    {
+      "name": "built worker and two-city world initialize",
+      "pass": true,
+      "detail": {
+        "hash": "b443edf9",
+        "regions": 2,
+        "canals": 3
+      }
+    },
+    {
+      "name": "production Touch commits actual geometry",
+      "pass": true
+    },
+    {
+      "name": "production Undo restores exact state",
+      "pass": true
+    },
+    {
+      "name": "no production runtime errors",
+      "pass": true
+    }
+  ]
+}

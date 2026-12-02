@@ -1,0 +1,55 @@
+{
+  "task": "CITY-03B production verification",
+  "testedAt": "2026-11-23T06:53:06.552Z",
+  "checks": [
+    {
+      "id": "built-frontier",
+      "text": "the built page lists the Venice frontier with world states, including a TERRAIN_GENESIS_ELIGIBLE chunk",
+      "pass": true,
+      "detail": [
+        [
+          -1,
+          1,
+          "URBAN_GROWTH_ELIGIBLE"
+        ],
+        [
+          0,
+          0,
+          "URBAN_GROWTH_ELIGIBLE"
+        ],
+        [
+          -2,
+          0,
+          "URBAN_GROWTH_ELIGIBLE"
+        ],
+        [
+          -1,
+          -1,
+          "TERRAIN_GENESIS_ELIGIBLE"
+        ]
+      ]
+    },
+    {
+      "id": "built-genesis",
+      "text": "the built worker grows the genesis-eligible chunk through terrain genesis (one event)",
+      "pass": true,
+      "detail": {
+        "accepted": true,
+        "outcome": "terrain genesis + urban growth"
+      }
+    },
+    {
+      "id": "built-errors",
+      "text": "no page errors in the built page",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "built-replay",
+      "text": "the built page history replays exactly in Node",
+      "pass": true,
+      "detail": "19382693"
+    }
+  ],
+  "errors": []
+}

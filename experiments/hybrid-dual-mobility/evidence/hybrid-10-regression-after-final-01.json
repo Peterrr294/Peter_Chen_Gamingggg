@@ -1,0 +1,159 @@
+{
+  "task": "HYBRID-10 Desktop Spatial Visualization",
+  "testedAt": "2026-11-16T05:31:29.786Z",
+  "checks": [
+    {
+      "name": "N1 · every render building now carries the generator's real ground-floor level (`base` = BuildingGenerator baseElevation, finite for all) and its real height; signatures and the scenario geometry hash are unchanged by it (HYBRID-05.1 scenario A)",
+      "pass": true,
+      "detail": "{\"signatures\":{\"network\":\"F3FF553F\",\"blocks\":\"94D36D77\",\"parcels\":\"1A5A6F4D\",\"buildings\":\"77825712\"},\"buildings\":1213,\"baseRange\":[19.66,59.46]}"
+    },
+    {
+      "name": "P1 · shared generators, rule files, Twin World, Procedural Film, environment.js and hybrid-core unchanged (sha256 vs the snapshot before HYBRID-10)",
+      "pass": true,
+      "detail": "95 files; changed []"
+    },
+    {
+      "name": "B1 · 3D Massing shows the SAME committed city: every building is a real generated footprint with its real ground level and height, roads / bridge decks = the render edges, the water triangulation covers exactly the 2D water polygons; switching to 3D changes no signature and no draft",
+      "pass": true,
+      "detail": "{\"ok\":true,\"buildings\":[1197,1197],\"roads\":[130,130],\"bridges\":[8,8],\"water\":{\"polygons\":1362,\"areaM2\":74002,\"triangles\":2726,\"notExcavatedVertices\":0,\"triAreaM2\":74002},\"open\":[0,0],\"switchMs\":537,\"initMs\":26,\"prepMs\":[33]}"
+    },
+    {
+      "name": "B2 · a 2D draft (DNA stroke) survives 2D → 3D → 2D: same mode, same draft key, still a draft, nothing applied; editing stays in 2D",
+      "pass": true,
+      "detail": "{\"mode\":\"dna\",\"state\":\"draft\"}"
+    },
+    {
+      "name": "B3 · after an Apply in 2D the 3D view follows the new committed city (= Node): K1 water appears as designer-canal water on unexcavated terrain (counted, drawn at ground level), bridge decks at the real positions of C1 / C2",
+      "pass": true,
+      "detail": "{\"ok\":true,\"buildings\":[1213,1213],\"roads\":[145,145],\"bridges\":10,\"water\":{\"polygons\":1481,\"areaM2\":76636,\"triangles\":2964,\"notExcavatedVertices\":474,\"triAreaM2\":76636,\"notExcavatedPolygons\":121},\"open\":[0,0],\"notExcavated\":{\"vertices\":474,\"polygons\":121,\"original\":0},\"applyMs\":3933}"
+    },
+    {
+      "name": "B4 · Manhattan- vs Venice-dominant DNA: both 3D cities = their generated cities; the camera is restored exactly; the massing differs as generated (mean building height of the cell lower under Venice DNA)",
+      "pass": true,
+      "detail": "{\"meanHeightM\":[37.03,34.83],\"buildings\":[1186,1211]}"
+    },
+    {
+      "name": "B5 · Waterfront Commons in 3D: the commons are open-space plates (no buildings on those lots), and against the developed waterfront the removed buildings show as red ghosts; = the generated city",
+      "pass": true,
+      "detail": "{\"open\":16,\"ghosts\":28,\"label\":\"scenario D vs B\"}"
+    },
+    {
+      "name": "B6 · scenario comparison in 3D: identical camera position, orientation, zoom and world coordinates for every scenario; switching scenarios uses cached meshes (no mesh rebuild on returning to C, no city regeneration, worker idle)",
+      "pass": true,
+      "detail": "{\"camera\":{\"position\":[-312.96,883.82,514.924],\"target\":[-48,35.772,56],\"zoom\":1.35,\"frustum\":[-317.44,317.44,317.44,-317.44]},\"builds\":[9,10,10],\"cacheHits\":9,\"firstVisitMs\":470.4,\"cachedSwitchMs\":[6,6.6],\"labels\":[\"scenario B vs A\",\"scenario C vs A\"]}"
+    },
+    {
+      "name": "B7 · performance: 3D preparation ≤ 300 ms per city (cached afterwards), 2D → 3D switch ≤ 1 s, orbit ≥ 8 fps even in software WebGL (headless, no GPU), cached 3D scenario switch < 100 ms, GPU memory bounded by the 6-city mesh cache, 2D editing-mode switching (after using 3D) still < 100 ms, no browser errors",
+      "pass": true,
+      "detail": "{\"prep\":[33,32,35,34,30,43,46,29,41,36],\"switch\":[104.7,12,8.9,11.6,43.8,13.8,48.8,14.2,39.1,11.6,73.4,19.3],\"fps\":12.1,\"scenarioSwitch3d\":{\"firstVisitOfAPair\":470.4,\"cached\":[6,6.6]},\"modeSwitch2d\":[15.5,39.4,16.8,13.8,15.1,15.8,17],\"memory\":{\"geometries\":34,\"textures\":0},\"cached\":6,\"errors\":[]}"
+    },
+    {
+      "name": "B8 · HYBRID-09 consequence analysis measured: computation time per Apply and the main-thread long tasks are recorded (investigation, see report)",
+      "pass": true,
+      "detail": "{\"conseqMs\":[289,39,35,26],\"longestTaskMs\":790,\"tasksOver200\":2,\"tasks\":4}"
+    }
+  ],
+  "session": [],
+  "screenshots": {
+    "hybrid-10-a-original-2d-plan-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-10-a-original-2d-plan-after.png",
+      "caption": "HYBRID-10, world seed 6202, cell (2, 1), desktop 1500 × 960; A · original procedural city, 2D Plan (the editor)"
+    },
+    "hybrid-10-b-original-3d-massing-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-10-b-original-3d-massing-after.png",
+      "caption": "HYBRID-10, world seed 6202, cell (2, 1), desktop 1500 × 960; B · the same city as 3D Massing, whole 1024 m cell (study frame dark, cell frame grey), colour by Manhattan / Venice zone"
+    },
+    "hybrid-10-e-k1-waterfront-bridges-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-10-e-k1-waterfront-bridges-after.png",
+      "caption": "HYBRID-10, world seed 6202, cell (2, 1), desktop 1500 × 960; E · K1 waterfront with the crossings C1 / C2 (orange decks, drawn 1.5 m above their landings: deck heights are not modelled); K1 water at ground level (canal bed not excavated)"
+    },
+    "hybrid-10-c-manhattan-dominant-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-10-c-manhattan-dominant-after.png",
+      "caption": "HYBRID-10, world seed 6202, cell (2, 1), desktop 1500 × 960; C · Manhattan-dominant DNA area (3 × 3 strokes toward Manhattan around (1925, 960)), colour = DNA weight (blue Manhattan … orange Venice)"
+    },
+    "hybrid-10-d-venice-dominant-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-10-d-venice-dominant-after.png",
+      "caption": "HYBRID-10, world seed 6202, cell (2, 1), desktop 1500 × 960; D · Venice-dominant DNA in the same area, same camera as C, colour = DNA weight"
+    },
+    "hybrid-10-f-commons-vs-developed-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-10-f-commons-vs-developed-after.png",
+      "caption": "HYBRID-10, world seed 6202, cell (2, 1), desktop 1500 × 960; F · Compare in 3D: scenario D (K1 lots as Waterfront Commons, green open space) against B (developed K1 waterfront): red ghosts = buildings that exist only in B, green = new / changed lots; same camera"
+    },
+    "hybrid-10-g-scenario-compare-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-10-g-scenario-compare-after.png",
+      "caption": "HYBRID-10, world seed 6202, cell (2, 1), desktop 1500 × 960; G · same-camera 3D comparison: scenario B (K1 + crossings, procedural DNA) against A (original); green new, amber new height, grey unchanged, red ghosts removed"
+    }
+  },
+  "performance": {
+    "scenarioSwitch3dMs": {
+      "firstVisitOfAPair": 470.4,
+      "cached": [
+        6,
+        6.6
+      ]
+    },
+    "init3dMs": 26,
+    "prep3dMs": [
+      33,
+      32,
+      35,
+      34,
+      30,
+      43,
+      46,
+      29,
+      41,
+      36
+    ],
+    "switch2dTo3dMs": [
+      104.7,
+      12,
+      8.9,
+      11.6,
+      43.8,
+      13.8,
+      48.8,
+      14.2,
+      39.1,
+      11.6,
+      73.4,
+      19.3
+    ],
+    "fpsOrbitSoftwareGL": 12.1,
+    "memory": {
+      "geometries": 34,
+      "textures": 0
+    },
+    "cacheSize": 6,
+    "modeSwitch2dMaxMs": 39.4,
+    "longTasks": [
+      {
+        "start": 3487,
+        "ms": 105
+      },
+      {
+        "start": 24025,
+        "ms": 790
+      },
+      {
+        "start": 42137,
+        "ms": 488
+      },
+      {
+        "start": 43118,
+        "ms": 74
+      }
+    ]
+  },
+  "consequenceStall": {
+    "conseqMs": [
+      289,
+      39,
+      35,
+      26
+    ],
+    "longestTaskMs": 790,
+    "tasksOver200": 2,
+    "tasks": 4
+  }
+}

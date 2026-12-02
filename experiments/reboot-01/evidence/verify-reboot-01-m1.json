@@ -1,0 +1,912 @@
+{
+ "task": "REBOOT-01-M1 Node verification",
+ "testedAt": "2026-12-01T21:54:52.691Z",
+ "node": "v24.20.0",
+ "checks": [
+  {
+   "id": "m1-scale",
+   "text": "world is 4608 m with an 18 x 18 founding grid, a 6 m terrain raster (769 x 769 samples) and 768 m DNA spacing",
+   "pass": true,
+   "detail": {
+    "WORLD": 4608,
+    "GRID_N": 18,
+    "RASTER": 6,
+    "samples": "769 x 769",
+    "initMs": 284.4,
+    "planBlocks": 0
+   }
+  },
+  {
+   "id": "m1-flora-species",
+   "text": "each city DNA maps to its botanical species; the 9 silhouettes differ by >= 0.1 r in some height band; every vertex stays inside the canopy radius; vertex counts match treeVertexCount",
+   "pass": true,
+   "detail": {
+    "species": {
+     "oak": {
+      "bands": [
+       0.14,
+       0.34,
+       0.8,
+       0.86,
+       0.6
+      ],
+      "top": 1,
+      "verts": 528
+     },
+     "plane": {
+      "bands": [
+       0.5,
+       0,
+       0.72,
+       0.88,
+       0.66
+      ],
+      "top": 0.96,
+      "verts": 570
+     },
+     "cypress": {
+      "bands": [
+       0.34,
+       0.42,
+       0,
+       0.36,
+       0.18
+      ],
+      "top": 1.2,
+      "verts": 180
+     },
+     "palm": {
+      "bands": [
+       0.54,
+       0.1,
+       0.16,
+       0.98,
+       0.61
+      ],
+      "top": 0.97,
+      "verts": 492
+     },
+     "willow": {
+      "bands": [
+       0.96,
+       0.98,
+       0.9,
+       0.86,
+       0.84
+      ],
+      "top": 1,
+      "verts": 402
+     },
+     "umbrella": {
+      "bands": [
+       0.86,
+       0,
+       0.79,
+       0.85,
+       0
+      ],
+      "top": 0.8,
+      "verts": 750
+     },
+     "maple": {
+      "bands": [
+       0.12,
+       0,
+       0.72,
+       0.82,
+       0.62
+      ],
+      "top": 0.96,
+      "verts": 360
+     },
+     "pine": {
+      "bands": [
+       0.12,
+       0.96,
+       0.78,
+       0.58,
+       0.36
+      ],
+      "top": 1,
+      "verts": 204
+     },
+     "bamboo": {
+      "bands": [
+       0.43,
+       0,
+       0.26,
+       0.52,
+       0.66
+      ],
+      "top": 1.16,
+      "verts": 210
+     }
+    },
+    "closestPair": [
+     "oak",
+     "maple"
+    ],
+    "minGap": 0.34,
+    "inside": true,
+    "counts": true
+   }
+  },
+  {
+   "id": "m1-6202-twelve-cities",
+   "text": "seed 6202: all 12 DNAs are founded on the same 4608 m map, every pair of origins >= 768 m apart",
+   "pass": true,
+   "detail": {
+    "founded": [
+     "venice@1,6:66",
+     "santorini@4,7:88",
+     "amsterdam@7,8:62",
+     "lisbon@10,9:42",
+     "manhattan@5,4:47",
+     "chicago@6,1:29",
+     "paris@9,2:17",
+     "barcelona@13,8:42",
+     "tokyo@14,5:51",
+     "kyoto@13,2:43",
+     "fez@6,11:82",
+     "singapore@14,11:38"
+    ],
+    "minSep": 810
+   }
+  },
+  {
+   "id": "m1-6202-zero-clipping",
+   "text": "seed 6202, 12-city world: no tree canopy, civic piece or lamppost / bollard overlaps a footprint, carriageway or each other; every visible rural scatter mesh stays >= 1 m from plates, footprints and ribbons; block mesh p50 < 2 ms",
+   "pass": true,
+   "detail": {
+    "trees": 5485,
+    "treeHits": 0,
+    "treeRoad": 0,
+    "civics": 96,
+    "civicHidden": 6,
+    "civicHits": 0,
+    "civicTree": 0,
+    "civicRoad": 0,
+    "furniture": 1100,
+    "furnHits": 0,
+    "furnTree": 0,
+    "furnCivic": 0,
+    "furnRoad": 0,
+    "scatter": {
+     "visible": 80700,
+     "hidden": 21968,
+     "hits": 0,
+     "closestGapM": 9.46
+    },
+    "offenders": [],
+    "mesh": {
+     "n": 823,
+     "p50": 0.26,
+     "p95": 2.01,
+     "max": 11.41
+    },
+    "counts": {
+     "planned": 4557,
+     "cached": 254,
+     "committed": 823,
+     "frontier": 336,
+     "roads": 3350,
+     "parts": 11077,
+     "lots": 14513,
+     "canalsPlanned": 10,
+     "mountain": {
+      "massifs": 2,
+      "peakM": 223.2,
+      "cliffHa": 104.9,
+      "terraceHa": 79.8,
+      "cliffBlocks": 579,
+      "terraceBlocksPlanned": 83,
+      "terracedCommitted": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "m1-6203-twelve-cities",
+   "text": "seed 6203: all 12 DNAs are founded on the same 4608 m map, every pair of origins >= 768 m apart",
+   "pass": true,
+   "detail": {
+    "founded": [
+     "venice@9,1:59",
+     "santorini@12,2:94",
+     "amsterdam@13,5:73",
+     "lisbon@12,8:50",
+     "manhattan@16,4:37",
+     "chicago@9,7:35",
+     "paris@6,6:17",
+     "barcelona@3,7:21",
+     "tokyo@2,10:46",
+     "kyoto@3,13:38",
+     "fez@6,12:64",
+     "singapore@7,15:48"
+    ],
+    "minSep": 810
+   }
+  },
+  {
+   "id": "m1-6203-zero-clipping",
+   "text": "seed 6203, 12-city world: no tree canopy, civic piece or lamppost / bollard overlaps a footprint, carriageway or each other; every visible rural scatter mesh stays >= 1 m from plates, footprints and ribbons; block mesh p50 < 2 ms",
+   "pass": true,
+   "detail": {
+    "trees": 5571,
+    "treeHits": 0,
+    "treeRoad": 0,
+    "civics": 87,
+    "civicHidden": 4,
+    "civicHits": 0,
+    "civicTree": 0,
+    "civicRoad": 0,
+    "furniture": 1011,
+    "furnHits": 0,
+    "furnTree": 0,
+    "furnCivic": 0,
+    "furnRoad": 0,
+    "scatter": {
+     "visible": 75877,
+     "hidden": 25979,
+     "hits": 0,
+     "closestGapM": 8.66
+    },
+    "offenders": [],
+    "mesh": {
+     "n": 798,
+     "p50": 0.29,
+     "p95": 2.99,
+     "max": 11.88
+    },
+    "counts": {
+     "planned": 3630,
+     "cached": 264,
+     "committed": 798,
+     "frontier": 304,
+     "roads": 3417,
+     "parts": 12045,
+     "lots": 15577,
+     "canalsPlanned": 5,
+     "mountain": {
+      "massifs": 3,
+      "peakM": 227.4,
+      "cliffHa": 158.9,
+      "terraceHa": 115.5,
+      "cliffBlocks": 551,
+      "terraceBlocksPlanned": 44,
+      "terracedCommitted": 11
+     }
+    }
+   }
+  },
+  {
+   "id": "m1-6204-twelve-cities",
+   "text": "seed 6204: all 12 DNAs are founded on the same 4608 m map, every pair of origins >= 768 m apart",
+   "pass": true,
+   "detail": {
+    "founded": [
+     "venice@8,1:70",
+     "santorini@11,2:105",
+     "amsterdam@7,4:67",
+     "lisbon@10,5:72",
+     "manhattan@4,3:25",
+     "chicago@14,3:60",
+     "paris@3,6:39",
+     "barcelona@15,6:24",
+     "tokyo@6,7:57",
+     "kyoto@7,10:44",
+     "fez@6,13:79",
+     "singapore@3,14:39"
+    ],
+    "minSep": 810
+   }
+  },
+  {
+   "id": "m1-6204-zero-clipping",
+   "text": "seed 6204, 12-city world: no tree canopy, civic piece or lamppost / bollard overlaps a footprint, carriageway or each other; every visible rural scatter mesh stays >= 1 m from plates, footprints and ribbons; block mesh p50 < 2 ms",
+   "pass": true,
+   "detail": {
+    "trees": 5385,
+    "treeHits": 0,
+    "treeRoad": 0,
+    "civics": 95,
+    "civicHidden": 5,
+    "civicHits": 0,
+    "civicTree": 0,
+    "civicRoad": 0,
+    "furniture": 1148,
+    "furnHits": 0,
+    "furnTree": 0,
+    "furnCivic": 0,
+    "furnRoad": 0,
+    "scatter": {
+     "visible": 84567,
+     "hidden": 29823,
+     "hits": 0,
+     "closestGapM": 9.07
+    },
+    "offenders": [],
+    "mesh": {
+     "n": 897,
+     "p50": 0.21,
+     "p95": 1.58,
+     "max": 9.79
+    },
+    "counts": {
+     "planned": 3512,
+     "cached": 255,
+     "committed": 897,
+     "frontier": 369,
+     "roads": 3560,
+     "parts": 11953,
+     "lots": 15861,
+     "canalsPlanned": 0,
+     "mountain": {
+      "massifs": 2,
+      "peakM": 219,
+      "cliffHa": 100.1,
+      "terraceHa": 110.7,
+      "cliffBlocks": 325,
+      "terraceBlocksPlanned": 42,
+      "terracedCommitted": 0
+     }
+    }
+   }
+  }
+ ],
+ "seeds": {
+  "6202": {
+   "founded": [
+    {
+     "dna": "venice",
+     "cell": [
+      1,
+      6
+     ],
+     "accepted": true,
+     "blocks": 66,
+     "ms": 155.3,
+     "reason": null
+    },
+    {
+     "dna": "santorini",
+     "cell": [
+      4,
+      7
+     ],
+     "accepted": true,
+     "blocks": 88,
+     "ms": 194.2,
+     "reason": null
+    },
+    {
+     "dna": "amsterdam",
+     "cell": [
+      7,
+      8
+     ],
+     "accepted": true,
+     "blocks": 62,
+     "ms": 170.3,
+     "reason": null
+    },
+    {
+     "dna": "lisbon",
+     "cell": [
+      10,
+      9
+     ],
+     "accepted": true,
+     "blocks": 42,
+     "ms": 195.2,
+     "reason": null
+    },
+    {
+     "dna": "manhattan",
+     "cell": [
+      5,
+      4
+     ],
+     "accepted": true,
+     "blocks": 47,
+     "ms": 193.7,
+     "reason": null
+    },
+    {
+     "dna": "chicago",
+     "cell": [
+      6,
+      1
+     ],
+     "accepted": true,
+     "blocks": 29,
+     "ms": 180.7,
+     "reason": null
+    },
+    {
+     "dna": "paris",
+     "cell": [
+      9,
+      2
+     ],
+     "accepted": true,
+     "blocks": 17,
+     "ms": 155.1,
+     "reason": null
+    },
+    {
+     "dna": "barcelona",
+     "cell": [
+      13,
+      8
+     ],
+     "accepted": true,
+     "blocks": 42,
+     "ms": 187.1,
+     "reason": null
+    },
+    {
+     "dna": "tokyo",
+     "cell": [
+      14,
+      5
+     ],
+     "accepted": true,
+     "blocks": 51,
+     "ms": 176.4,
+     "reason": null
+    },
+    {
+     "dna": "kyoto",
+     "cell": [
+      13,
+      2
+     ],
+     "accepted": true,
+     "blocks": 43,
+     "ms": 188.1,
+     "reason": null
+    },
+    {
+     "dna": "fez",
+     "cell": [
+      6,
+      11
+     ],
+     "accepted": true,
+     "blocks": 82,
+     "ms": 271.3,
+     "reason": null
+    },
+    {
+     "dna": "singapore",
+     "cell": [
+      14,
+      11
+     ],
+     "accepted": true,
+     "blocks": 38,
+     "ms": 234.4,
+     "reason": null
+    }
+   ],
+   "minOriginSeparationM": 810,
+   "counts": {
+    "planned": 4557,
+    "cached": 254,
+    "committed": 823,
+    "frontier": 336,
+    "roads": 3350,
+    "parts": 11077,
+    "lots": 14513,
+    "canalsPlanned": 10,
+    "mountain": {
+     "massifs": 2,
+     "peakM": 223.2,
+     "cliffHa": 104.9,
+     "terraceHa": 79.8,
+     "cliffBlocks": 579,
+     "terraceBlocksPlanned": 83,
+     "terracedCommitted": 0
+    }
+   },
+   "clip": {
+    "trees": 5485,
+    "treeHits": 0,
+    "treeRoad": 0,
+    "civics": 96,
+    "civicHidden": 6,
+    "civicHits": 0,
+    "civicTree": 0,
+    "civicRoad": 0,
+    "furniture": 1100,
+    "furnHits": 0,
+    "furnTree": 0,
+    "furnCivic": 0,
+    "furnRoad": 0,
+    "scatter": {
+     "visible": 80700,
+     "hidden": 21968,
+     "hits": 0,
+     "closestGapM": 9.46
+    },
+    "offenders": []
+   },
+   "meshMsPerBlock": {
+    "n": 823,
+    "p50": 0.26,
+    "p95": 2.01,
+    "max": 11.41
+   }
+  },
+  "6203": {
+   "founded": [
+    {
+     "dna": "venice",
+     "cell": [
+      9,
+      1
+     ],
+     "accepted": true,
+     "blocks": 59,
+     "ms": 88.2,
+     "reason": null
+    },
+    {
+     "dna": "santorini",
+     "cell": [
+      12,
+      2
+     ],
+     "accepted": true,
+     "blocks": 94,
+     "ms": 90.8,
+     "reason": null
+    },
+    {
+     "dna": "amsterdam",
+     "cell": [
+      13,
+      5
+     ],
+     "accepted": true,
+     "blocks": 73,
+     "ms": 95.7,
+     "reason": null
+    },
+    {
+     "dna": "lisbon",
+     "cell": [
+      12,
+      8
+     ],
+     "accepted": true,
+     "blocks": 50,
+     "ms": 108,
+     "reason": null
+    },
+    {
+     "dna": "manhattan",
+     "cell": [
+      16,
+      4
+     ],
+     "accepted": true,
+     "blocks": 37,
+     "ms": 103.8,
+     "reason": null
+    },
+    {
+     "dna": "chicago",
+     "cell": [
+      9,
+      7
+     ],
+     "accepted": true,
+     "blocks": 35,
+     "ms": 128.4,
+     "reason": null
+    },
+    {
+     "dna": "paris",
+     "cell": [
+      6,
+      6
+     ],
+     "accepted": true,
+     "blocks": 17,
+     "ms": 145.8,
+     "reason": null
+    },
+    {
+     "dna": "barcelona",
+     "cell": [
+      3,
+      7
+     ],
+     "accepted": true,
+     "blocks": 21,
+     "ms": 158,
+     "reason": null
+    },
+    {
+     "dna": "tokyo",
+     "cell": [
+      2,
+      10
+     ],
+     "accepted": true,
+     "blocks": 46,
+     "ms": 192.3,
+     "reason": null
+    },
+    {
+     "dna": "kyoto",
+     "cell": [
+      3,
+      13
+     ],
+     "accepted": true,
+     "blocks": 38,
+     "ms": 189.3,
+     "reason": null
+    },
+    {
+     "dna": "fez",
+     "cell": [
+      6,
+      12
+     ],
+     "accepted": true,
+     "blocks": 64,
+     "ms": 215,
+     "reason": null
+    },
+    {
+     "dna": "singapore",
+     "cell": [
+      7,
+      15
+     ],
+     "accepted": true,
+     "blocks": 48,
+     "ms": 213.2,
+     "reason": null
+    }
+   ],
+   "minOriginSeparationM": 810,
+   "counts": {
+    "planned": 3630,
+    "cached": 264,
+    "committed": 798,
+    "frontier": 304,
+    "roads": 3417,
+    "parts": 12045,
+    "lots": 15577,
+    "canalsPlanned": 5,
+    "mountain": {
+     "massifs": 3,
+     "peakM": 227.4,
+     "cliffHa": 158.9,
+     "terraceHa": 115.5,
+     "cliffBlocks": 551,
+     "terraceBlocksPlanned": 44,
+     "terracedCommitted": 11
+    }
+   },
+   "clip": {
+    "trees": 5571,
+    "treeHits": 0,
+    "treeRoad": 0,
+    "civics": 87,
+    "civicHidden": 4,
+    "civicHits": 0,
+    "civicTree": 0,
+    "civicRoad": 0,
+    "furniture": 1011,
+    "furnHits": 0,
+    "furnTree": 0,
+    "furnCivic": 0,
+    "furnRoad": 0,
+    "scatter": {
+     "visible": 75877,
+     "hidden": 25979,
+     "hits": 0,
+     "closestGapM": 8.66
+    },
+    "offenders": []
+   },
+   "meshMsPerBlock": {
+    "n": 798,
+    "p50": 0.29,
+    "p95": 2.99,
+    "max": 11.88
+   }
+  },
+  "6204": {
+   "founded": [
+    {
+     "dna": "venice",
+     "cell": [
+      8,
+      1
+     ],
+     "accepted": true,
+     "blocks": 70,
+     "ms": 70.4,
+     "reason": null
+    },
+    {
+     "dna": "santorini",
+     "cell": [
+      11,
+      2
+     ],
+     "accepted": true,
+     "blocks": 105,
+     "ms": 103.1,
+     "reason": null
+    },
+    {
+     "dna": "amsterdam",
+     "cell": [
+      7,
+      4
+     ],
+     "accepted": true,
+     "blocks": 67,
+     "ms": 97.8,
+     "reason": null
+    },
+    {
+     "dna": "lisbon",
+     "cell": [
+      10,
+      5
+     ],
+     "accepted": true,
+     "blocks": 72,
+     "ms": 115,
+     "reason": null
+    },
+    {
+     "dna": "manhattan",
+     "cell": [
+      4,
+      3
+     ],
+     "accepted": true,
+     "blocks": 25,
+     "ms": 113.2,
+     "reason": null
+    },
+    {
+     "dna": "chicago",
+     "cell": [
+      14,
+      3
+     ],
+     "accepted": true,
+     "blocks": 60,
+     "ms": 115.6,
+     "reason": null
+    },
+    {
+     "dna": "paris",
+     "cell": [
+      3,
+      6
+     ],
+     "accepted": true,
+     "blocks": 39,
+     "ms": 135.7,
+     "reason": null
+    },
+    {
+     "dna": "barcelona",
+     "cell": [
+      15,
+      6
+     ],
+     "accepted": true,
+     "blocks": 24,
+     "ms": 147,
+     "reason": null
+    },
+    {
+     "dna": "tokyo",
+     "cell": [
+      6,
+      7
+     ],
+     "accepted": true,
+     "blocks": 57,
+     "ms": 159.1,
+     "reason": null
+    },
+    {
+     "dna": "kyoto",
+     "cell": [
+      7,
+      10
+     ],
+     "accepted": true,
+     "blocks": 44,
+     "ms": 172,
+     "reason": null
+    },
+    {
+     "dna": "fez",
+     "cell": [
+      6,
+      13
+     ],
+     "accepted": true,
+     "blocks": 79,
+     "ms": 199.2,
+     "reason": null
+    },
+    {
+     "dna": "singapore",
+     "cell": [
+      3,
+      14
+     ],
+     "accepted": true,
+     "blocks": 39,
+     "ms": 191.7,
+     "reason": null
+    }
+   ],
+   "minOriginSeparationM": 810,
+   "counts": {
+    "planned": 3512,
+    "cached": 255,
+    "committed": 897,
+    "frontier": 369,
+    "roads": 3560,
+    "parts": 11953,
+    "lots": 15861,
+    "canalsPlanned": 0,
+    "mountain": {
+     "massifs": 2,
+     "peakM": 219,
+     "cliffHa": 100.1,
+     "terraceHa": 110.7,
+     "cliffBlocks": 325,
+     "terraceBlocksPlanned": 42,
+     "terracedCommitted": 0
+    }
+   },
+   "clip": {
+    "trees": 5385,
+    "treeHits": 0,
+    "treeRoad": 0,
+    "civics": 95,
+    "civicHidden": 5,
+    "civicHits": 0,
+    "civicTree": 0,
+    "civicRoad": 0,
+    "furniture": 1148,
+    "furnHits": 0,
+    "furnTree": 0,
+    "furnCivic": 0,
+    "furnRoad": 0,
+    "scatter": {
+     "visible": 84567,
+     "hidden": 29823,
+     "hits": 0,
+     "closestGapM": 9.07
+    },
+    "offenders": []
+   },
+   "meshMsPerBlock": {
+    "n": 897,
+    "p50": 0.21,
+    "p95": 1.58,
+    "max": 9.79
+   }
+  }
+ },
+ "summary": "8/8"
+}

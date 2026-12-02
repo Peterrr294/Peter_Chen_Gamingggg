@@ -1,0 +1,427 @@
+{
+  "task": "CITY-02D browser verification",
+  "testedAt": "2026-11-22T23:35:08.853Z",
+  "checks": [
+    {
+      "id": "spacing-refused",
+      "text": "a Venice origin inside Manhattan's 5 x 5 exclusion is refused with the grid reason",
+      "pass": true,
+      "detail": [
+        "Inside the 5 x 5 exclusion of origin-1 (+0, -2 cells)."
+      ]
+    },
+    {
+      "id": "latent-water-valid",
+      "text": "the destination chunk (-4, -4), whose latent anchor is water, previews as valid: no terrain reason exists in placement",
+      "pass": true,
+      "detail": {
+        "anchorLatentWater": true,
+        "preview": {
+          "ok": true,
+          "reasons": [],
+          "cell": {
+            "gx": -4,
+            "gy": -4
+          },
+          "anchor": {
+            "x": -4096,
+            "z": -4096
+          },
+          "spacing": {
+            "ok": true,
+            "reasons": [],
+            "blockedBy": []
+          },
+          "terrainChecked": false
+        }
+      }
+    },
+    {
+      "id": "moved",
+      "text": "the unfounded Venice origin moved to (-4, -4) with the same id",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "genesis",
+      "text": "founding Venice on latent water commits a terrain event that makes its anchor dry land with canals and waterfront, then a city",
+      "pass": true,
+      "detail": {
+        "chunk": "c_-4_-4",
+        "latent": {
+          "land": 0.726,
+          "anchorWater": true,
+          "buildable": 0.717,
+          "water": 0.282,
+          "meanSlopeDeg": 3.2
+        },
+        "generated": {
+          "land": 0.736,
+          "buildable": 0.733,
+          "water": 0.267,
+          "waterfront": 0.2571,
+          "meanSlopeDeg": 0.79
+        },
+        "dryM": 3,
+        "canalWidth": 0.0694,
+        "streets": 81,
+        "canals": 16,
+        "buildings": 765
+      }
+    },
+    {
+      "id": "hybrid-growth",
+      "text": "growing toward each other produces negotiated regions where Venice streets or lanes enter the Manhattan grid (real topology, not colour)",
+      "pass": true,
+      "detail": [
+        {
+          "chunkId": "c_-4_-1",
+          "primary": "manhattanGrid",
+          "secondary": "veniceWaterNetwork",
+          "rules": {
+            "keep-base": 146
+          }
+        },
+        {
+          "chunkId": "c_-4_-3",
+          "primary": "veniceWaterNetwork",
+          "secondary": "manhattanGrid",
+          "rules": {
+            "keep-base": 103
+          }
+        },
+        {
+          "chunkId": "c_-4_-2",
+          "primary": "manhattanGrid",
+          "secondary": "veniceWaterNetwork",
+          "rules": {
+            "keep-base": 168,
+            "adopt-canal": 1,
+            "refuse-inland-venice-street": 13,
+            "adopt-street": 32,
+            "negotiated-junction": 18,
+            "refuse-shallow-crossing": 1,
+            "stitch-connector": 16,
+            "refuse-stitch": 5,
+            "refuse-lane": 4,
+            "lane-subdivision": 29,
+            "no-lane-block-short": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "undo",
+      "text": "Undo restores the exact previous world",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "no-errors",
+      "text": "no page errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "replay",
+      "text": "the browser history (plants, move, terrain-genesis founds, grows) replays exactly in Node",
+      "pass": true,
+      "detail": {
+        "events": [
+          "plant",
+          "plant",
+          "move",
+          "found",
+          "found",
+          "grow",
+          "grow",
+          "grow"
+        ],
+        "hash": "fcb3c18f"
+      }
+    }
+  ],
+  "performance": {
+    "plantMs": 17,
+    "found-origin-1": 12941,
+    "found-origin-2": 8780,
+    "growth": {
+      "frameMs": {
+        "n": 4000,
+        "p50": 7,
+        "p95": 13.8,
+        "max": 83.4
+      },
+      "longTasks": []
+    },
+    "undoMs": 24717,
+    "validationMs": {
+      "n": 7,
+      "p50": 3.3,
+      "p95": 6.3,
+      "max": 6.3
+    },
+    "heapMB": 37.5,
+    "nodeReplayMs": 34687
+  },
+  "captures": [
+    {
+      "file": "city-02d-placement-latent-water.png",
+      "seed": 6202,
+      "state": "moving the Venice origin to chunk (-4, -4): latent anchor is water, placement valid (terrain not shown, not checked)"
+    },
+    {
+      "file": "city-02d-origins-planted.png",
+      "seed": 6202,
+      "state": "two planted origins on the unknown grid world"
+    },
+    {
+      "file": "city-02d-venice-genesis-after.png",
+      "seed": 6202,
+      "state": "Venice founded on a chunk whose latent anchor was water: generated terrain (land and canals), streets, parcels, buildings",
+      "record": {
+        "chunk": "c_-4_-4",
+        "latent": {
+          "land": 0.726,
+          "anchorWater": true,
+          "buildable": 0.717,
+          "water": 0.282,
+          "meanSlopeDeg": 3.2
+        },
+        "generated": {
+          "land": 0.736,
+          "buildable": 0.733,
+          "water": 0.267,
+          "waterfront": 0.2571,
+          "meanSlopeDeg": 0.79
+        },
+        "dryM": 3,
+        "canalWidth": 0.0694,
+        "streets": 81,
+        "canals": 16,
+        "buildings": 765
+      }
+    },
+    {
+      "file": "city-02d-manhattan-genesis-after.png",
+      "seed": 6202,
+      "state": "Manhattan founded: generated terrain (flattened core), canonical grid",
+      "record": {
+        "chunk": "c_-4_0",
+        "latent": {
+          "land": 0.979,
+          "anchorWater": false,
+          "buildable": 0.869,
+          "water": 0.02,
+          "meanSlopeDeg": 5.32
+        },
+        "generated": {
+          "land": 0.981,
+          "buildable": 0.981,
+          "water": 0.019,
+          "waterfront": 0.0139,
+          "meanSlopeDeg": 1.15
+        },
+        "dryM": 4,
+        "canalWidth": null,
+        "streets": 144,
+        "canals": 0,
+        "buildings": 1806
+      }
+    },
+    {
+      "file": "city-02d-two-cities-after.png",
+      "seed": 6202,
+      "state": "both cities after growing toward each other (no DNA colours)",
+      "growth": [
+        {
+          "city": "manhattanGrid",
+          "chunk": [
+            -4,
+            -1
+          ],
+          "committed": true,
+          "ms": 13729
+        },
+        {
+          "city": "veniceWaterNetwork",
+          "chunk": [
+            -4,
+            -3
+          ],
+          "committed": true,
+          "ms": 9504
+        },
+        {
+          "city": "manhattanGrid",
+          "chunk": [
+            -4,
+            -2
+          ],
+          "committed": true,
+          "ms": 12919
+        },
+        {
+          "city": "veniceWaterNetwork",
+          "chunk": [
+            -5,
+            -4
+          ],
+          "committed": false,
+          "ms": 10
+        }
+      ]
+    },
+    {
+      "file": "city-02d-view-1-manhattan-core.png",
+      "seed": 6202,
+      "state": "analytical view: Manhattan core (E -4,096 / N 0, 1.2 px/m)"
+    },
+    {
+      "file": "city-02d-view-2-manhattan-transition.png",
+      "seed": 6202,
+      "state": "analytical view: Manhattan-dominant transition (E -4,096 / N 1150, 1.2 px/m)"
+    },
+    {
+      "file": "city-02d-view-3-mixed.png",
+      "seed": 6202,
+      "state": "analytical view: mixed encounter region (E -4,096 / N 2048, 1.2 px/m)"
+    },
+    {
+      "file": "city-02d-view-4-venice-transition.png",
+      "seed": 6202,
+      "state": "analytical view: Venice-dominant transition (E -4,096 / N 2950, 1.2 px/m)"
+    },
+    {
+      "file": "city-02d-view-5-venice-core.png",
+      "seed": 6202,
+      "state": "analytical view: Venice core (E -4,096 / N 4096, 1.2 px/m)"
+    },
+    {
+      "file": "city-02d-influence-debug.png",
+      "seed": 6202,
+      "state": "?debug=dna: absolute Manhattan (blue) and Venice (green) influence, 1 - smoothstep(1,024 m, 3,072 m); not shown in normal play"
+    }
+  ],
+  "errors": [],
+  "coordinates": {
+    "origin-1": {
+      "chunk": "c_-4_0",
+      "latent": {
+        "land": 0.979,
+        "anchorWater": false,
+        "buildable": 0.869,
+        "water": 0.02,
+        "meanSlopeDeg": 5.32
+      },
+      "generated": {
+        "land": 0.981,
+        "buildable": 0.981,
+        "water": 0.019,
+        "waterfront": 0.0139,
+        "meanSlopeDeg": 1.15
+      },
+      "dryM": 4,
+      "canalWidth": null,
+      "streets": 144,
+      "canals": 0,
+      "buildings": 1806
+    },
+    "origin-2": {
+      "chunk": "c_-4_-4",
+      "latent": {
+        "land": 0.726,
+        "anchorWater": true,
+        "buildable": 0.717,
+        "water": 0.282,
+        "meanSlopeDeg": 3.2
+      },
+      "generated": {
+        "land": 0.736,
+        "buildable": 0.733,
+        "water": 0.267,
+        "waterfront": 0.2571,
+        "meanSlopeDeg": 0.79
+      },
+      "dryM": 3,
+      "canalWidth": 0.0694,
+      "streets": 81,
+      "canals": 16,
+      "buildings": 765
+    }
+  },
+  "growth": [
+    {
+      "city": "manhattanGrid",
+      "chunk": [
+        -4,
+        -1
+      ],
+      "committed": true,
+      "ms": 13729
+    },
+    {
+      "city": "veniceWaterNetwork",
+      "chunk": [
+        -4,
+        -3
+      ],
+      "committed": true,
+      "ms": 9504
+    },
+    {
+      "city": "manhattanGrid",
+      "chunk": [
+        -4,
+        -2
+      ],
+      "committed": true,
+      "ms": 12919
+    },
+    {
+      "city": "veniceWaterNetwork",
+      "chunk": [
+        -5,
+        -4
+      ],
+      "committed": false,
+      "ms": 10
+    }
+  ],
+  "hybridRegions": [
+    {
+      "chunkId": "c_-4_-1",
+      "primary": "manhattanGrid",
+      "secondary": "veniceWaterNetwork",
+      "rules": {
+        "keep-base": 146
+      }
+    },
+    {
+      "chunkId": "c_-4_-3",
+      "primary": "veniceWaterNetwork",
+      "secondary": "manhattanGrid",
+      "rules": {
+        "keep-base": 103
+      }
+    },
+    {
+      "chunkId": "c_-4_-2",
+      "primary": "manhattanGrid",
+      "secondary": "veniceWaterNetwork",
+      "rules": {
+        "keep-base": 168,
+        "adopt-canal": 1,
+        "refuse-inland-venice-street": 13,
+        "adopt-street": 32,
+        "negotiated-junction": 18,
+        "refuse-shallow-crossing": 1,
+        "stitch-connector": 16,
+        "refuse-stitch": 5,
+        "refuse-lane": 4,
+        "lane-subdivision": 29,
+        "no-lane-block-short": 8
+      }
+    }
+  ]
+}

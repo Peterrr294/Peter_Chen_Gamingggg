@@ -1,0 +1,231 @@
+{
+  "task": "HYBRID-01.5b Filled Region Boundary Refinement",
+  "testedAt": "2026-11-16T03:36:20.638Z",
+  "checks": [
+    {
+      "name": "1 · the continuous water field reproduces the generator rule: same wet/dry class and the same height at every 4 m sample of the cell",
+      "pass": true,
+      "detail": "66049 samples; class mismatches 0, height mismatches 0; water sources {\"river\":4669}"
+    },
+    {
+      "name": "2 · filled water matches the water constraint: every wet 4 m sample is inside or on the filled polygons, no dry sample is (point-in-polygon on the union)",
+      "pass": true,
+      "detail": "wet samples 2333; missing 0; dry included 0"
+    },
+    {
+      "name": "3 · every water boundary vertex lies on the continuous boundary (bisection on the field)",
+      "pass": true,
+      "detail": "1724 vertex uses; max |phi| 6.95e-6 m-equivalent (bisection interval 7.6e-6 m)"
+    },
+    {
+      "name": "4 · shoreline stroke aligns with the filled polygons: every boundary segment is an edge of a fill polygon",
+      "pass": true,
+      "detail": "862 boundary segments, 0 not on a fill edge"
+    },
+    {
+      "name": "5 · water boundary topology: continuous lines (ending only at the computed extent) or closed rings, no branch, no self-crossing, same number of pieces as before",
+      "pass": true,
+      "detail": "after {\"lines\":2,\"closed\":0,\"branch\":0,\"crossings\":0}; before (HYBRID-01.5) {\"lines\":2,\"closed\":0}"
+    },
+    {
+      "name": "6 · steep-ground patches (slope > 10°, the main-road limit) match the slope samples and have valid boundaries",
+      "pass": true,
+      "detail": "steep samples 327, mismatches 0; 14 boundary pieces (11 closed rings)"
+    },
+    {
+      "name": "7 · measured artifacts drop: water boundary deviation from the true boundary and sharp turns, steep-patch sharp turns and axis-aligned stairs",
+      "pass": true,
+      "detail": "{\"water\":{\"raster_HYBRID01\":{\"lengthM\":1560,\"sharpTurnsPer100m\":10.45,\"axisAlignedShare\":1,\"meanDeviationM\":0.93,\"p95DeviationM\":1.88,\"maxDeviationM\":2.2},\"maskContour_HYBRID015\":{\"lengthM\":1458,\"sharpTurnsPer100m\":8.16,\"axisAlignedShare\":0.612,\"meanDeviationM\":1.43,\"p95DeviationM\":3.18,\"maxDeviationM\":3.8},\"fieldContour_HYBRID015b\":{\"lengthM\":1304,\"sharpTurnsPer100m\":0,\"axisAlignedShare\":0.066,\"meanDeviationM\":0,\"p95DeviationM\":0,\"maxDeviationM\":0.01}},\"steep\":{\"raster_HYBRID015\":{\"lengthM\":792,\"sharpTurnsPer100m\":12.12,\"axisAlignedShare\":1},\"slopeContour_HYBRID015b\":{\"lengthM\":613,\"sharpTurnsPer100m\":1.8,\"axisAlignedShare\":0.089}}}"
+    },
+    {
+      "name": "8 · water exclusion uses the same boundary as the fill: with the exact-water exclusion no land road (1 m samples) and no building footprint touches the true water; bridges still end on land over water (the HYBRID-01.5 signature pin was removed in HYBRID-CORE-01, whose corner rules intentionally change the refined geometry)",
+      "pass": true,
+      "detail": "without exclusion {\"baseline\":{\"roadSamples\":10998,\"roadSamplesInWater\":13,\"buildingsTouchingWater\":5,\"bridgeEndsInWater\":0,\"bridgeMidpointsOnLand\":0},\"edited\":{\"roadSamples\":10916,\"roadSamplesInWater\":13,\"buildingsTouchingWater\":7,\"bridgeEndsInWater\":0,\"bridgeMidpointsOnLand\":0}}; with {\"baseline\":{\"roadSamples\":10974,\"roadSamplesInWater\":0,\"buildingsTouchingWater\":0,\"bridgeEndsInWater\":0,\"bridgeMidpointsOnLand\":0},\"edited\":{\"roadSamples\":10891,\"roadSamplesInWater\":0,\"buildingsTouchingWater\":0,\"bridgeEndsInWater\":0,\"bridgeMidpointsOnLand\":0}}; {\"baseline\":{\"trimmedEnds\":3,\"removedStubs\":2,\"interiorWetEdges\":0,\"buildingsRemoved\":5},\"edited\":{\"trimmedEnds\":4,\"removedStubs\":2,\"interiorWetEdges\":0,\"buildingsRemoved\":7}}"
+    },
+    {
+      "name": "12 · topology and validity with the exclusion: land components not increased, main road connected, water network, bridges and parcels valid; deterministic",
+      "pass": true,
+      "detail": "land components 2 → 2, 1 → 1; bridges {\"total\":8,\"overWater\":8,\"endsOnLand\":8}; buildings 402 → 399; parcels 449 → 449; signatures {\"network\":\"83597867\",\"blocks\":\"90379F81\",\"parcels\":\"EB8C0EF0\",\"buildings\":\"41F20900\"}"
+    },
+    {
+      "name": "9 · interaction preserved: drag + Apply (equal to Node), Undo, Reset (exact), Save state; same seed and controls give the same output",
+      "pass": true,
+      "detail": "Apply 2233 ms; reset {\"network\":\"48E935B5\",\"blocks\":\"90379F81\",\"parcels\":\"EB8C0EF0\",\"buildings\":\"41F20900\"}"
+    },
+    {
+      "name": "10 · performance preserved: first result and drag frames as before; region geometry built once in the worker",
+      "pass": true,
+      "detail": "first 2676 → 2716 ms; regions 67 ms in the worker at init; water layer draw 46 → 4 ms (once per resize); Apply 2233 ms; drag frames max 8.9 ms"
+    },
+    {
+      "name": "11 · no browser errors",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "regionsMs": 81,
+  "artifacts": {
+    "water": {
+      "raster_HYBRID01": {
+        "lengthM": 1560,
+        "sharpTurnsPer100m": 10.45,
+        "axisAlignedShare": 1,
+        "meanDeviationM": 0.93,
+        "p95DeviationM": 1.88,
+        "maxDeviationM": 2.2
+      },
+      "maskContour_HYBRID015": {
+        "lengthM": 1458,
+        "sharpTurnsPer100m": 8.16,
+        "axisAlignedShare": 0.612,
+        "meanDeviationM": 1.43,
+        "p95DeviationM": 3.18,
+        "maxDeviationM": 3.8
+      },
+      "fieldContour_HYBRID015b": {
+        "lengthM": 1304,
+        "sharpTurnsPer100m": 0,
+        "axisAlignedShare": 0.066,
+        "meanDeviationM": 0,
+        "p95DeviationM": 0,
+        "maxDeviationM": 0.01
+      }
+    },
+    "steep": {
+      "raster_HYBRID015": {
+        "lengthM": 792,
+        "sharpTurnsPer100m": 12.12,
+        "axisAlignedShare": 1
+      },
+      "slopeContour_HYBRID015b": {
+        "lengthM": 613,
+        "sharpTurnsPer100m": 1.8,
+        "axisAlignedShare": 0.089
+      }
+    }
+  },
+  "exact": {
+    "withoutExclusion_HYBRID015": {
+      "baseline": {
+        "roadSamples": 10998,
+        "roadSamplesInWater": 13,
+        "buildingsTouchingWater": 5,
+        "bridgeEndsInWater": 0,
+        "bridgeMidpointsOnLand": 0
+      },
+      "edited": {
+        "roadSamples": 10916,
+        "roadSamplesInWater": 13,
+        "buildingsTouchingWater": 7,
+        "bridgeEndsInWater": 0,
+        "bridgeMidpointsOnLand": 0
+      }
+    },
+    "withExclusion": {
+      "baseline": {
+        "roadSamples": 10974,
+        "roadSamplesInWater": 0,
+        "buildingsTouchingWater": 0,
+        "bridgeEndsInWater": 0,
+        "bridgeMidpointsOnLand": 0
+      },
+      "edited": {
+        "roadSamples": 10891,
+        "roadSamplesInWater": 0,
+        "buildingsTouchingWater": 0,
+        "bridgeEndsInWater": 0,
+        "bridgeMidpointsOnLand": 0
+      }
+    },
+    "exclusionLog": {
+      "baseline": {
+        "trimmedEnds": 3,
+        "removedStubs": 2,
+        "interiorWetEdges": 0,
+        "buildingsRemoved": 5
+      },
+      "edited": {
+        "trimmedEnds": 4,
+        "removedStubs": 2,
+        "interiorWetEdges": 0,
+        "buildingsRemoved": 7
+      }
+    }
+  },
+  "screenshots": {
+    "hybrid-01-5b-full-before.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-01-5b-full-before.png",
+      "caption": "HYBRID-01.5b, world seed 6202, cell (2, 1), baseline points, Grid-Oriented, same camera and zoom; full 512 m city, HYBRID-01.5 fill (?fill=cell)"
+    },
+    "hybrid-01-5b-bank-before.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-01-5b-bank-before.png",
+      "caption": "HYBRID-01.5b, world seed 6202, cell (2, 1), baseline points, Grid-Oriented, same camera and zoom; close-up (crop of the same camera): north riverbank, x 1792–1972, z 880–1000"
+    },
+    "hybrid-01-5b-bend-before.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-01-5b-bend-before.png",
+      "caption": "HYBRID-01.5b, world seed 6202, cell (2, 1), baseline points, Grid-Oriented, same camera and zoom; close-up (crop of the same camera): river bend at the main-road bridge (the only junction-like place: the window holds one river, no branch), x 1990–2170, z 940–1060"
+    },
+    "hybrid-01-5b-steep-before.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-01-5b-steep-before.png",
+      "caption": "HYBRID-01.5b, world seed 6202, cell (2, 1), baseline points, Grid-Oriented, same camera and zoom; close-up (crop of the same camera): southeast steep-ground patches, x 2140–2288, z 1080–1264"
+    },
+    "hybrid-01-5b-full-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-01-5b-full-after.png",
+      "caption": "HYBRID-01.5b, world seed 6202, cell (2, 1), baseline points, Grid-Oriented, same camera and zoom; full 512 m city, continuous-field fill"
+    },
+    "hybrid-01-5b-bank-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-01-5b-bank-after.png",
+      "caption": "HYBRID-01.5b, world seed 6202, cell (2, 1), baseline points, Grid-Oriented, same camera and zoom; close-up (crop of the same camera): north riverbank, x 1792–1972, z 880–1000"
+    },
+    "hybrid-01-5b-bend-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-01-5b-bend-after.png",
+      "caption": "HYBRID-01.5b, world seed 6202, cell (2, 1), baseline points, Grid-Oriented, same camera and zoom; close-up (crop of the same camera): river bend at the main-road bridge (the only junction-like place: the window holds one river, no branch), x 1990–2170, z 940–1060"
+    },
+    "hybrid-01-5b-steep-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-01-5b-steep-after.png",
+      "caption": "HYBRID-01.5b, world seed 6202, cell (2, 1), baseline points, Grid-Oriented, same camera and zoom; close-up (crop of the same camera): southeast steep-ground patches, x 2140–2288, z 1080–1264"
+    },
+    "hybrid-01-5b-fill-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-01-5b-fill-after.png",
+      "caption": "HYBRID-01.5b, seed 6202, cell (2, 1), same camera; filled regions only (all network and city layers hidden): water and steep ground"
+    }
+  },
+  "browser": {
+    "before": {
+      "firstResultMs": 2676,
+      "fill": "cell",
+      "waterLayerMs": 46
+    },
+    "after": {
+      "firstResultMs": 2716,
+      "fill": "field",
+      "regionsMsInWorker": 67,
+      "waterLayerMs": 4,
+      "applyMs": 2233,
+      "timing": {
+        "applies": [
+          {
+            "ms": 1973,
+            "workerMs": 1952
+          },
+          {
+            "ms": 2086,
+            "workerMs": 2066
+          },
+          {
+            "ms": 2146,
+            "workerMs": 2125
+          }
+        ],
+        "dragFrames": 24,
+        "maxDragFrameMs": 8.9,
+        "meanDragFrameMs": 7.4,
+        "maxPreviewMs": 13.8,
+        "lastDrawMs": 1.300000011920929,
+        "bridgePreview": [],
+        "mainPreview": [],
+        "selectMs": []
+      }
+    }
+  }
+}

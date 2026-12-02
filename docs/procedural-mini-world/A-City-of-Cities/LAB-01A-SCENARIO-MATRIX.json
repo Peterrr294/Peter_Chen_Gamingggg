@@ -1,0 +1,6686 @@
+{
+  "task": "LAB-01A Controlled Urban Trade-off Experiment",
+  "testedAt": "2026-11-17T02:59:03.772Z",
+  "runner": "scripts/run-lab-01a.mjs",
+  "node": "v24.20.0",
+  "design": {
+    "variables": {
+      "A_crossing": {
+        "X0": "no additional crossing",
+        "P1": "C2 at P1 anchor (2060, 1213)",
+        "P2": "C2 at P2 anchor (2020, 1214)"
+      },
+      "B_southProgram": {
+        "S0": "south bank procedural (north bank Waterfront Commons)",
+        "S1": "south bank Mixed Use as in F (north bank Waterfront Commons)"
+      }
+    },
+    "shared": {
+      "seed": 6202,
+      "urbanSeed": 620221,
+      "cell": {
+        "gx": 2,
+        "gy": 1
+      },
+      "generator": "HYBRID-01.5 v1 (refine on by default; refine: false = HYBRID-01 v1)",
+      "mainRoad": "BASELINE.controlPoints, preset grid",
+      "canalK1": {
+        "points": [
+          {
+            "x": 2090,
+            "z": 1212
+          },
+          {
+            "x": 1990,
+            "z": 1215
+          },
+          {
+            "x": 1860,
+            "z": 1225
+          }
+        ]
+      },
+      "existingCrossings": "C1 absent (as in F); M1 and Venice bridges are generated",
+      "dna": "HYBRID-07 inputs.dna.C (3 x 3 alternating strokes at (1925, 960), r 60 m)",
+      "density": [
+        {
+          "x": 1990,
+          "z": 1195,
+          "r": 110,
+          "s": 0.3
+        }
+      ],
+      "northBank": "8 lots Waterfront Commons (F override list)",
+      "access": [
+        {
+          "id": "O",
+          "label": "Origin (north of K1)",
+          "x": 2030,
+          "z": 1184
+        },
+        {
+          "id": "D",
+          "label": "Destination (south of K1)",
+          "x": 2030,
+          "z": 1244
+        }
+      ],
+      "boundaries": {
+        "metrics": "512 m study area (x 1792-2304, z 768-1280)",
+        "changes": "1024 m cell (2, 1)",
+        "route": "road-graph distance between O and D snapped <= 40 m; completeM adds access offsets",
+        "quay": "raster 0.25 m over the reference K1 lot polygons (selected on the P1 city without program, as F)"
+      }
+    },
+    "programAssignment": {
+      "method": "as verify-hybrid-12.mjs: lots of the P1 city with centroid < 32 m from K1 and 1915 < x < 1990; z < 1215 north -> W, else south -> M; overrides carry id + centroid anchor + area (lineage)",
+      "north": [
+        {
+          "id": "BA466_301-P1ecroeh17o6m1o",
+          "areaM2": 83
+        },
+        {
+          "id": "BA466_301-P17xgmrn1c2muhu",
+          "areaM2": 123
+        },
+        {
+          "id": "BA466_301-P1ajam4b15xz4zi",
+          "areaM2": 118
+        },
+        {
+          "id": "BA466_301-P1mkwiv00iz9nj1",
+          "areaM2": 84
+        },
+        {
+          "id": "BA466_301-P1pbfw1i0iie723",
+          "areaM2": 91
+        },
+        {
+          "id": "BA466_301-P17c19d61rv4lo7",
+          "areaM2": 170
+        },
+        {
+          "id": "BA466_301-P1n3cacv1qrhvo6",
+          "areaM2": 83
+        },
+        {
+          "id": "BA466_301-P1kqsszh1dpb6rc",
+          "areaM2": 214
+        }
+      ],
+      "south": [
+        {
+          "id": "BA483_378-P0yomrke140eotj",
+          "areaM2": 154
+        },
+        {
+          "id": "BA483_378-P03aa9py0vmhcvz",
+          "areaM2": 145
+        },
+        {
+          "id": "BA483_378-P0qfnaae0e7w4xr",
+          "areaM2": 148
+        },
+        {
+          "id": "BA483_378-P1ei1r6801knp3x",
+          "areaM2": 185
+        },
+        {
+          "id": "BA483_378-P02vykr608ybfon",
+          "areaM2": 139
+        },
+        {
+          "id": "BA483_378-P0bbutf80ucx8xd",
+          "areaM2": 156
+        },
+        {
+          "id": "BA483_378-P1igmquz0cb8oui",
+          "areaM2": 142
+        },
+        {
+          "id": "BA483_378-P0h3c8qy0oawwwz",
+          "areaM2": 175
+        }
+      ],
+      "northAreaM2": 967,
+      "southAreaM2": 1244,
+      "S1EqualsFOverrideList": true
+    }
+  },
+  "runs": {
+    "X0-S0": {
+      "id": "X0-S0",
+      "crossing": "X0",
+      "crossingLabel": "no additional crossing",
+      "southProgram": "S0",
+      "southProgramLabel": "south bank procedural (north bank Waterfront Commons)",
+      "input": {
+        "seed": 6202,
+        "urbanSeed": 620221,
+        "cell": {
+          "gx": 2,
+          "gy": 1
+        },
+        "generator": "HYBRID-01.5 v1 (refine on by default; refine: false = HYBRID-01 v1)",
+        "controlPoints": [
+          {
+            "x": 1830,
+            "z": 1180
+          },
+          {
+            "x": 1990,
+            "z": 1110
+          },
+          {
+            "x": 2210,
+            "z": 1050
+          },
+          {
+            "x": 2240,
+            "z": 820
+          }
+        ],
+        "preset": "grid",
+        "canal": {
+          "points": [
+            {
+              "x": 2090,
+              "z": 1212
+            },
+            {
+              "x": 1990,
+              "z": 1215
+            },
+            {
+              "x": 1860,
+              "z": 1225
+            }
+          ]
+        },
+        "bridgeEdits": null,
+        "dna": [
+          {
+            "x": 1880,
+            "z": 915,
+            "r": 60,
+            "s": 1,
+            "t": "a"
+          },
+          {
+            "x": 1880,
+            "z": 960,
+            "r": 60,
+            "s": -1,
+            "t": "a"
+          },
+          {
+            "x": 1880,
+            "z": 1005,
+            "r": 60,
+            "s": 1,
+            "t": "a"
+          },
+          {
+            "x": 1925,
+            "z": 915,
+            "r": 60,
+            "s": -1,
+            "t": "a"
+          },
+          {
+            "x": 1925,
+            "z": 960,
+            "r": 60,
+            "s": 1,
+            "t": "a"
+          },
+          {
+            "x": 1925,
+            "z": 1005,
+            "r": 60,
+            "s": -1,
+            "t": "a"
+          },
+          {
+            "x": 1970,
+            "z": 915,
+            "r": 60,
+            "s": 1,
+            "t": "a"
+          },
+          {
+            "x": 1970,
+            "z": 960,
+            "r": 60,
+            "s": -1,
+            "t": "a"
+          },
+          {
+            "x": 1970,
+            "z": 1005,
+            "r": 60,
+            "s": 1,
+            "t": "a"
+          }
+        ],
+        "density": [
+          {
+            "x": 1990,
+            "z": 1195,
+            "r": 110,
+            "s": 0.3
+          }
+        ],
+        "landUse": [
+          {
+            "id": "BA466_301-P17c19d61rv4lo7",
+            "p": "W",
+            "ax": 1962.9,
+            "az": 1190.1,
+            "a": 170
+          },
+          {
+            "id": "BA466_301-P17xgmrn1c2muhu",
+            "p": "W",
+            "ax": 1925.8,
+            "az": 1197.1,
+            "a": 123
+          },
+          {
+            "id": "BA466_301-P1ajam4b15xz4zi",
+            "p": "W",
+            "ax": 1935.9,
+            "az": 1197.3,
+            "a": 118
+          },
+          {
+            "id": "BA466_301-P1ecroeh17o6m1o",
+            "p": "W",
+            "ax": 1916.1,
+            "az": 1197.7,
+            "a": 83
+          },
+          {
+            "id": "BA466_301-P1kqsszh1dpb6rc",
+            "p": "W",
+            "ax": 1975.1,
+            "az": 1188.1,
+            "a": 214
+          },
+          {
+            "id": "BA466_301-P1mkwiv00iz9nj1",
+            "p": "W",
+            "ax": 1945.7,
+            "az": 1195.5,
+            "a": 84
+          },
+          {
+            "id": "BA466_301-P1n3cacv1qrhvo6",
+            "p": "W",
+            "ax": 1971.1,
+            "az": 1194.8,
+            "a": 83
+          },
+          {
+            "id": "BA466_301-P1pbfw1i0iie723",
+            "p": "W",
+            "ax": 1952.7,
+            "az": 1196,
+            "a": 91
+          }
+        ]
+      },
+      "valid": true,
+      "integrity": {
+        "valid": true,
+        "exactRoadSamplesInWater": 0,
+        "exactBuildingsInWater": 0,
+        "roadSamplesInsideBuildings": 0,
+        "roadCanalCrossings": 0,
+        "selfIntersectingParcels": 0
+      },
+      "signatures": {
+        "network": "98294835",
+        "blocks": "608D5028",
+        "parcels": "2E82CE91",
+        "buildings": "DD6EBDE6"
+      },
+      "geometryHash": "2d76ebda",
+      "reproduced": {
+        "signaturesEqual": true,
+        "geometryHashEqual": true
+      },
+      "timingMs": {
+        "first": 3295,
+        "second": 3321
+      },
+      "bridgeC2": null,
+      "bridgesCell": [
+        "M1",
+        "V1606_682",
+        "V1624_962",
+        "V1750_566",
+        "V1848_924",
+        "V2070_950",
+        "V2114_1148",
+        "V2144_1380"
+      ],
+      "route": {
+        "networkM": 398.7,
+        "completeM": 420.6,
+        "straightM": 60,
+        "snappedStraightM": 46.2,
+        "accessOffsetM": {
+          "origin": 4,
+          "destination": 17.9
+        },
+        "detourRatio": 8.63,
+        "bridgesUsed": []
+      },
+      "metrics": {
+        "landComponents": {
+          "cell": 2,
+          "generator": 2
+        },
+        "blocks": {
+          "cell": 52
+        },
+        "parcels": {
+          "study": 443,
+          "cell": 1409
+        },
+        "buildings": {
+          "study": 387,
+          "cell": 1205
+        },
+        "landRoadM": {
+          "study": 4894,
+          "cell": 11131
+        },
+        "waterAreaM2": {
+          "study": 37104
+        },
+        "bridges": {
+          "cell": 8,
+          "study": 4
+        },
+        "conflicts": {
+          "exact": {
+            "field": "phi_total (authoritative water incl. the designer canal), whole cell",
+            "roadSamplesInWater": 0,
+            "buildingsInWater": 0
+          },
+          "planningGrid": {
+            "roadSamplesInWater": 0,
+            "roadsCrossingCanals": 0,
+            "buildingsInWater": 0,
+            "buildingsTouchingBankCells": 1
+          }
+        }
+      },
+      "landUseReport": {
+        "overrides": 8,
+        "byId": 8,
+        "byAnchor": [],
+        "conflicts": [],
+        "applied": 8,
+        "programs": {
+          "W": 8
+        }
+      },
+      "program": {
+        "M": {
+          "lots": 0,
+          "metrics": null
+        },
+        "W": {
+          "lots": 8,
+          "metrics": {
+            "lots": 8,
+            "lotAreaM2": 967,
+            "landAreaByProgramM2": {
+              "procedural": 0,
+              "R": 0,
+              "M": 0,
+              "W": 966
+            },
+            "buildings": 0,
+            "builtLots": 0,
+            "footprintM2": 0,
+            "siteCoverage": 0,
+            "unbuiltM2": 967,
+            "floorAreaM2": 0,
+            "far": 0,
+            "commons": {
+              "spaces": 8,
+              "areaM2": 966,
+              "waterEdgeM": 100.5,
+              "connected": 8,
+              "connectedAreaM2": 966
+            },
+            "mixedUse": {
+              "buildings": 0,
+              "activeFrontageM": 0,
+              "lotFrontageM": 0
+            }
+          }
+        },
+        "R": {
+          "lots": 0,
+          "metrics": null
+        }
+      },
+      "quay": {
+        "north": {
+          "referenceLots": 8,
+          "referenceAreaM2": 966,
+          "lotsUnchanged": 8,
+          "areaM2": {
+            "unchangedLot": 966,
+            "recutLot": 0,
+            "notInAnyLot": 0
+          },
+          "recutAreaByProgramM2": {
+            "procedural": 0,
+            "M": 0,
+            "W": 0,
+            "R": 0
+          },
+          "unchangedAreaByProgramM2": {
+            "procedural": 0,
+            "M": 0,
+            "W": 966,
+            "R": 0
+          },
+          "changedReferenceLots": []
+        },
+        "south": {
+          "referenceLots": 8,
+          "referenceAreaM2": 1245,
+          "lotsUnchanged": 8,
+          "areaM2": {
+            "unchangedLot": 1245,
+            "recutLot": 0,
+            "notInAnyLot": 0
+          },
+          "recutAreaByProgramM2": {
+            "procedural": 0,
+            "M": 0,
+            "W": 0,
+            "R": 0
+          },
+          "unchangedAreaByProgramM2": {
+            "procedural": 1245,
+            "M": 0,
+            "W": 0,
+            "R": 0
+          },
+          "changedReferenceLots": []
+        }
+      },
+      "referenceLotIdentity": {
+        "north": [
+          {
+            "referenceId": "BA466_301-P1ecroeh17o6m1o",
+            "currentId": "BA466_301-P1ecroeh17o6m1o",
+            "sameId": true,
+            "blockId": "BA466_301"
+          },
+          {
+            "referenceId": "BA466_301-P17xgmrn1c2muhu",
+            "currentId": "BA466_301-P17xgmrn1c2muhu",
+            "sameId": true,
+            "blockId": "BA466_301"
+          },
+          {
+            "referenceId": "BA466_301-P1ajam4b15xz4zi",
+            "currentId": "BA466_301-P1ajam4b15xz4zi",
+            "sameId": true,
+            "blockId": "BA466_301"
+          },
+          {
+            "referenceId": "BA466_301-P1mkwiv00iz9nj1",
+            "currentId": "BA466_301-P1mkwiv00iz9nj1",
+            "sameId": true,
+            "blockId": "BA466_301"
+          },
+          {
+            "referenceId": "BA466_301-P1pbfw1i0iie723",
+            "currentId": "BA466_301-P1pbfw1i0iie723",
+            "sameId": true,
+            "blockId": "BA466_301"
+          },
+          {
+            "referenceId": "BA466_301-P17c19d61rv4lo7",
+            "currentId": "BA466_301-P17c19d61rv4lo7",
+            "sameId": true,
+            "blockId": "BA466_301"
+          },
+          {
+            "referenceId": "BA466_301-P1n3cacv1qrhvo6",
+            "currentId": "BA466_301-P1n3cacv1qrhvo6",
+            "sameId": true,
+            "blockId": "BA466_301"
+          },
+          {
+            "referenceId": "BA466_301-P1kqsszh1dpb6rc",
+            "currentId": "BA466_301-P1kqsszh1dpb6rc",
+            "sameId": true,
+            "blockId": "BA466_301"
+          }
+        ],
+        "south": [
+          {
+            "referenceId": "BA483_378-P0yomrke140eotj",
+            "currentId": "BA483_378-P1kvy8cr1i8ame2",
+            "sameId": false,
+            "blockId": "BA483_378"
+          },
+          {
+            "referenceId": "BA483_378-P03aa9py0vmhcvz",
+            "currentId": "BA483_378-P089zegw1p1k4sh",
+            "sameId": false,
+            "blockId": "BA483_378"
+          },
+          {
+            "referenceId": "BA483_378-P0qfnaae0e7w4xr",
+            "currentId": "BA483_378-P1ierds30in0v0a",
+            "sameId": false,
+            "blockId": "BA483_378"
+          },
+          {
+            "referenceId": "BA483_378-P1ei1r6801knp3x",
+            "currentId": "BA483_378-P1vqezpt0lp2v3s",
+            "sameId": false,
+            "blockId": "BA483_378"
+          },
+          {
+            "referenceId": "BA483_378-P02vykr608ybfon",
+            "currentId": "BA483_378-P1o2xgv413s8jyt",
+            "sameId": false,
+            "blockId": "BA483_378"
+          },
+          {
+            "referenceId": "BA483_378-P0bbutf80ucx8xd",
+            "currentId": "BA483_378-P0f7r0tz1r06swi",
+            "sameId": false,
+            "blockId": "BA483_378"
+          },
+          {
+            "referenceId": "BA483_378-P1igmquz0cb8oui",
+            "currentId": "BA483_378-P1tzowb30agwopm",
+            "sameId": false,
+            "blockId": "BA483_378"
+          },
+          {
+            "referenceId": "BA483_378-P0h3c8qy0oawwwz",
+            "currentId": "BA483_378-P1clggj502rf2ww",
+            "sameId": false,
+            "blockId": "BA483_378"
+          }
+        ]
+      },
+      "quayLotMetrics": {
+        "north": {
+          "lots": 8,
+          "lotAreaM2": 967,
+          "landAreaByProgramM2": {
+            "procedural": 0,
+            "R": 0,
+            "M": 0,
+            "W": 966
+          },
+          "buildings": 0,
+          "footprintM2": 0,
+          "siteCoverage": 0,
+          "floorAreaM2": 0,
+          "far": 0,
+          "commons": {
+            "spaces": 8,
+            "areaM2": 966,
+            "waterEdgeM": 100.5,
+            "connected": 8,
+            "connectedAreaM2": 966
+          },
+          "mixedUse": {
+            "buildings": 0,
+            "activeFrontageM": 0,
+            "lotFrontageM": 0
+          }
+        },
+        "south": {
+          "lots": 8,
+          "lotAreaM2": 1244,
+          "landAreaByProgramM2": {
+            "procedural": 1244,
+            "R": 0,
+            "M": 0,
+            "W": 0
+          },
+          "buildings": 6,
+          "footprintM2": 811,
+          "siteCoverage": 0.652,
+          "floorAreaM2": 18447,
+          "far": 14.83,
+          "commons": {
+            "spaces": 0,
+            "areaM2": 0,
+            "waterEdgeM": 0,
+            "connected": 0,
+            "connectedAreaM2": 0
+          },
+          "mixedUse": {
+            "buildings": 0,
+            "activeFrontageM": 0,
+            "lotFrontageM": 0
+          }
+        }
+      },
+      "c2LandingToQuayM": null
+    },
+    "X0-S1": {
+      "id": "X0-S1",
+      "crossing": "X0",
+      "crossingLabel": "no additional crossing",
+      "southProgram": "S1",
+      "southProgramLabel": "south bank Mixed Use as in F (north bank Waterfront Commons)",
+      "input": {
+        "seed": 6202,
+        "urbanSeed": 620221,
+        "cell": {
+          "gx": 2,
+          "gy": 1
+        },
+        "generator": "HYBRID-01.5 v1 (refine on by default; refine: false = HYBRID-01 v1)",
+        "controlPoints": [
+          {
+            "x": 1830,
+            "z": 1180
+          },
+          {
+            "x": 1990,
+            "z": 1110
+          },
+          {
+            "x": 2210,
+            "z": 1050
+          },
+          {
+            "x": 2240,
+            "z": 820
+          }
+        ],
+        "preset": "grid",
+        "canal": {
+          "points": [
+            {
+              "x": 2090,
+              "z": 1212
+            },
+            {
+              "x": 1990,
+              "z": 1215
+            },
+            {
+              "x": 1860,
+              "z": 1225
+            }
+          ]
+        },
+        "bridgeEdits": null,
+        "dna": [
+          {
+            "x": 1880,
+            "z": 915,
+            "r": 60,
+            "s": 1,
+            "t": "a"
+          },
+          {
+            "x": 1880,
+            "z": 960,
+            "r": 60,
+            "s": -1,
+            "t": "a"
+          },
+          {
+            "x": 1880,
+            "z": 1005,
+            "r": 60,
+            "s": 1,
+            "t": "a"
+          },
+          {
+            "x": 1925,
+            "z": 915,
+            "r": 60,
+            "s": -1,
+            "t": "a"
+          },
+          {
+            "x": 1925,
+            "z": 960,
+            "r": 60,
+            "s": 1,
+            "t": "a"
+          },
+          {
+            "x": 1925,
+            "z": 1005,
+            "r": 60,
+            "s": -1,
+            "t": "a"
+          },
+          {
+            "x": 1970,
+            "z": 915,
+            "r": 60,
+            "s": 1,
+            "t": "a"
+          },
+          {
+            "x": 1970,
+            "z": 960,
+            "r": 60,
+            "s": -1,
+            "t": "a"
+          },
+          {
+            "x": 1970,
+            "z": 1005,
+            "r": 60,
+            "s": 1,
+            "t": "a"
+          }
+        ],
+        "density": [
+          {
+            "x": 1990,
+            "z": 1195,
+            "r": 110,
+            "s": 0.3
+          }
+        ],
+        "landUse": [
+          {
+            "id": "BA466_301-P17c19d61rv4lo7",
+            "p": "W",
+            "ax": 1962.9,
+            "az": 1190.1,
+            "a": 170
+          },
+          {
+            "id": "BA466_301-P17xgmrn1c2muhu",
+            "p": "W",
+            "ax": 1925.8,
+            "az": 1197.1,
+            "a": 123
+          },
+          {
+            "id": "BA466_301-P1ajam4b15xz4zi",
+            "p": "W",
+            "ax": 1935.9,
+            "az": 1197.3,
+            "a": 118
+          },
+          {
+            "id": "BA466_301-P1ecroeh17o6m1o",
+            "p": "W",
+            "ax": 1916.1,
+            "az": 1197.7,
+            "a": 83
+          },
+          {
+            "id": "BA466_301-P1kqsszh1dpb6rc",
+            "p": "W",
+            "ax": 1975.1,
+            "az": 1188.1,
+            "a": 214
+          },
+          {
+            "id": "BA466_301-P1mkwiv00iz9nj1",
+            "p": "W",
+            "ax": 1945.7,
+            "az": 1195.5,
+            "a": 84
+          },
+          {
+            "id": "BA466_301-P1n3cacv1qrhvo6",
+            "p": "W",
+            "ax": 1971.1,
+            "az": 1194.8,
+            "a": 83
+          },
+          {
+            "id": "BA466_301-P1pbfw1i0iie723",
+            "p": "W",
+            "ax": 1952.7,
+            "az": 1196,
+            "a": 91
+          },
+          {
+            "id": "BA483_378-P02vykr608ybfon",
+            "p": "M",
+            "ax": 1957,
+            "az": 1241.8,
+            "a": 139
+          },
+          {
+            "id": "BA483_378-P03aa9py0vmhcvz",
+            "p": "M",
+            "ax": 1926.9,
+            "az": 1246.6,
+            "a": 145
+          },
+          {
+            "id": "BA483_378-P0bbutf80ucx8xd",
+            "p": "M",
+            "ax": 1964.4,
+            "az": 1245.6,
+            "a": 156
+          },
+          {
+            "id": "BA483_378-P0h3c8qy0oawwwz",
+            "p": "M",
+            "ax": 1982.7,
+            "az": 1245.2,
+            "a": 175
+          },
+          {
+            "id": "BA483_378-P0qfnaae0e7w4xr",
+            "p": "M",
+            "ax": 1936.9,
+            "az": 1242.9,
+            "a": 148
+          },
+          {
+            "id": "BA483_378-P0yomrke140eotj",
+            "p": "M",
+            "ax": 1918.8,
+            "az": 1243.9,
+            "a": 154
+          },
+          {
+            "id": "BA483_378-P1ei1r6801knp3x",
+            "p": "M",
+            "ax": 1945.7,
+            "az": 1245.6,
+            "a": 185
+          },
+          {
+            "id": "BA483_378-P1igmquz0cb8oui",
+            "p": "M",
+            "ax": 1975.1,
+            "az": 1240.8,
+            "a": 142
+          }
+        ]
+      },
+      "valid": true,
+      "integrity": {
+        "valid": true,
+        "exactRoadSamplesInWater": 0,
+        "exactBuildingsInWater": 0,
+        "roadSamplesInsideBuildings": 0,
+        "roadCanalCrossings": 0,
+        "selfIntersectingParcels": 0
+      },
+      "signatures": {
+        "network": "98294835",
+        "blocks": "608D5028",
+        "parcels": "2E82CE91",
+        "buildings": "3702CA22"
+      },
+      "geometryHash": "ec4113ac",
+      "reproduced": {
+        "signaturesEqual": true,
+        "geometryHashEqual": true
+      },
+      "timingMs": {
+        "first": 3148,
+        "second": 3245
+      },
+      "bridgeC2": null,
+      "bridgesCell": [
+        "M1",
+        "V1606_682",
+        "V1624_962",
+        "V1750_566",
+        "V1848_924",
+        "V2070_950",
+        "V2114_1148",
+        "V2144_1380"
+      ],
+      "route": {
+        "networkM": 398.7,
+        "completeM": 420.6,
+        "straightM": 60,
+        "snappedStraightM": 46.2,
+        "accessOffsetM": {
+          "origin": 4,
+          "destination": 17.9
+        },
+        "detourRatio": 8.63,
+        "bridgesUsed": []
+      },
+      "metrics": {
+        "landComponents": {
+          "cell": 2,
+          "generator": 2
+        },
+        "blocks": {
+          "cell": 52
+        },
+        "parcels": {
+          "study": 443,
+          "cell": 1409
+        },
+        "buildings": {
+          "study": 389,
+          "cell": 1207
+        },
+        "landRoadM": {
+          "study": 4894,
+          "cell": 11131
+        },
+        "waterAreaM2": {
+          "study": 37104
+        },
+        "bridges": {
+          "cell": 8,
+          "study": 4
+        },
+        "conflicts": {
+          "exact": {
+            "field": "phi_total (authoritative water incl. the designer canal), whole cell",
+            "roadSamplesInWater": 0,
+            "buildingsInWater": 0
+          },
+          "planningGrid": {
+            "roadSamplesInWater": 0,
+            "roadsCrossingCanals": 0,
+            "buildingsInWater": 0,
+            "buildingsTouchingBankCells": 1
+          }
+        }
+      },
+      "landUseReport": {
+        "overrides": 16,
+        "byId": 8,
+        "byAnchor": [
+          {
+            "from": "BA483_378-P02vykr608ybfon",
+            "to": "BA483_378-P1o2xgv413s8jyt",
+            "program": "M"
+          },
+          {
+            "from": "BA483_378-P03aa9py0vmhcvz",
+            "to": "BA483_378-P089zegw1p1k4sh",
+            "program": "M"
+          },
+          {
+            "from": "BA483_378-P0bbutf80ucx8xd",
+            "to": "BA483_378-P0f7r0tz1r06swi",
+            "program": "M"
+          },
+          {
+            "from": "BA483_378-P0h3c8qy0oawwwz",
+            "to": "BA483_378-P1clggj502rf2ww",
+            "program": "M"
+          },
+          {
+            "from": "BA483_378-P0qfnaae0e7w4xr",
+            "to": "BA483_378-P1ierds30in0v0a",
+            "program": "M"
+          },
+          {
+            "from": "BA483_378-P0yomrke140eotj",
+            "to": "BA483_378-P1kvy8cr1i8ame2",
+            "program": "M"
+          },
+          {
+            "from": "BA483_378-P1ei1r6801knp3x",
+            "to": "BA483_378-P1vqezpt0lp2v3s",
+            "program": "M"
+          },
+          {
+            "from": "BA483_378-P1igmquz0cb8oui",
+            "to": "BA483_378-P1tzowb30agwopm",
+            "program": "M"
+          }
+        ],
+        "conflicts": [],
+        "applied": 16,
+        "programs": {
+          "W": 8,
+          "M": 8
+        }
+      },
+      "program": {
+        "M": {
+          "lots": 8,
+          "metrics": {
+            "lots": 8,
+            "lotAreaM2": 1244,
+            "landAreaByProgramM2": {
+              "procedural": 0,
+              "R": 0,
+              "M": 1244,
+              "W": 0
+            },
+            "buildings": 8,
+            "builtLots": 8,
+            "footprintM2": 1165,
+            "siteCoverage": 0.937,
+            "unbuiltM2": 78,
+            "floorAreaM2": 26152,
+            "far": 21.03,
+            "commons": {
+              "spaces": 0,
+              "areaM2": 0,
+              "waterEdgeM": 0,
+              "connected": 0,
+              "connectedAreaM2": 0
+            },
+            "mixedUse": {
+              "buildings": 8,
+              "activeFrontageM": 37.2,
+              "lotFrontageM": 75.7
+            }
+          }
+        },
+        "W": {
+          "lots": 8,
+          "metrics": {
+            "lots": 8,
+            "lotAreaM2": 967,
+            "landAreaByProgramM2": {
+              "procedural": 0,
+              "R": 0,
+              "M": 0,
+              "W": 966
+            },
+            "buildings": 0,
+            "builtLots": 0,
+            "footprintM2": 0,
+            "siteCoverage": 0,
+            "unbuiltM2": 967,
+            "floorAreaM2": 0,
+            "far": 0,
+            "commons": {
+              "spaces": 8,
+              "areaM2": 966,
+              "waterEdgeM": 100.5,
+              "connected": 8,
+              "connectedAreaM2": 966
+            },
+            "mixedUse": {
+              "buildings": 0,
+              "activeFrontageM": 0,
+              "lotFrontageM": 0
+            }
+          }
+        },
+        "R": {
+          "lots": 0,
+          "metrics": null
+        }
+      },
+      "quay": {
+        "north": {
+          "referenceLots": 8,
+          "referenceAreaM2": 966,
+          "lotsUnchanged": 8,
+          "areaM2": {
+            "unchangedLot": 966,
+            "recutLot": 0,
+            "notInAnyLot": 0
+          },
+          "recutAreaByProgramM2": {
+            "procedural": 0,
+            "M": 0,
+            "W": 0,
+            "R": 0
+          },
+          "unchangedAreaByProgramM2": {
+            "procedural": 0,
+            "M": 0,
+            "W": 966,
+            "R": 0
+          },
+          "changedReferenceLots": []
+        },
+        "south": {
+          "referenceLots": 8,
+          "referenceAreaM2": 1245,
+          "lotsUnchanged": 8,
+          "areaM2": {
+            "unchangedLot": 1245,
+            "recutLot": 0,
+            "notInAnyLot": 0
+          },
+          "recutAreaByProgramM2": {
+            "procedural": 0,
+            "M": 0,
+            "W": 0,
+            "R": 0
+          },
+          "unchangedAreaByProgramM2": {
+            "procedural": 0,
+            "M": 1245,
+            "W": 0,
+            "R": 0
+          },
+          "changedReferenceLots": []
+        }
+      },
+      "referenceLotIdentity": {
+        "north": [
+          {
+            "referenceId": "BA466_301-P1ecroeh17o6m1o",
+            "currentId": "BA466_301-P1ecroeh17o6m1o",
+            "sameId": true,
+            "blockId": "BA466_301"
+          },
+          {
+            "referenceId": "BA466_301-P17xgmrn1c2muhu",
+            "currentId": "BA466_301-P17xgmrn1c2muhu",
+            "sameId": true,
+            "blockId": "BA466_301"
+          },
+          {
+            "referenceId": "BA466_301-P1ajam4b15xz4zi",
+            "currentId": "BA466_301-P1ajam4b15xz4zi",
+            "sameId": true,
+            "blockId": "BA466_301"
+          },
+          {
+            "referenceId": "BA466_301-P1mkwiv00iz9nj1",
+            "currentId": "BA466_301-P1mkwiv00iz9nj1",
+            "sameId": true,
+            "blockId": "BA466_301"
+          },
+          {
+            "referenceId": "BA466_301-P1pbfw1i0iie723",
+            "currentId": "BA466_301-P1pbfw1i0iie723",
+            "sameId": true,
+            "blockId": "BA466_301"
+          },
+          {
+            "referenceId": "BA466_301-P17c19d61rv4lo7",
+            "currentId": "BA466_301-P17c19d61rv4lo7",
+            "sameId": true,
+            "blockId": "BA466_301"
+          },
+          {
+            "referenceId": "BA466_301-P1n3cacv1qrhvo6",
+            "currentId": "BA466_301-P1n3cacv1qrhvo6",
+            "sameId": true,
+            "blockId": "BA466_301"
+          },
+          {
+            "referenceId": "BA466_301-P1kqsszh1dpb6rc",
+            "currentId": "BA466_301-P1kqsszh1dpb6rc",
+            "sameId": true,
+            "blockId": "BA466_301"
+          }
+        ],
+        "south": [
+          {
+            "referenceId": "BA483_378-P0yomrke140eotj",
+            "currentId": "BA483_378-P1kvy8cr1i8ame2",
+            "sameId": false,
+            "blockId": "BA483_378"
+          },
+          {
+            "referenceId": "BA483_378-P03aa9py0vmhcvz",
+            "currentId": "BA483_378-P089zegw1p1k4sh",
+            "sameId": false,
+            "blockId": "BA483_378"
+          },
+          {
+            "referenceId": "BA483_378-P0qfnaae0e7w4xr",
+            "currentId": "BA483_378-P1ierds30in0v0a",
+            "sameId": false,
+            "blockId": "BA483_378"
+          },
+          {
+            "referenceId": "BA483_378-P1ei1r6801knp3x",
+            "currentId": "BA483_378-P1vqezpt0lp2v3s",
+            "sameId": false,
+            "blockId": "BA483_378"
+          },
+          {
+            "referenceId": "BA483_378-P02vykr608ybfon",
+            "currentId": "BA483_378-P1o2xgv413s8jyt",
+            "sameId": false,
+            "blockId": "BA483_378"
+          },
+          {
+            "referenceId": "BA483_378-P0bbutf80ucx8xd",
+            "currentId": "BA483_378-P0f7r0tz1r06swi",
+            "sameId": false,
+            "blockId": "BA483_378"
+          },
+          {
+            "referenceId": "BA483_378-P1igmquz0cb8oui",
+            "currentId": "BA483_378-P1tzowb30agwopm",
+            "sameId": false,
+            "blockId": "BA483_378"
+          },
+          {
+            "referenceId": "BA483_378-P0h3c8qy0oawwwz",
+            "currentId": "BA483_378-P1clggj502rf2ww",
+            "sameId": false,
+            "blockId": "BA483_378"
+          }
+        ]
+      },
+      "quayLotMetrics": {
+        "north": {
+          "lots": 8,
+          "lotAreaM2": 967,
+          "landAreaByProgramM2": {
+            "procedural": 0,
+            "R": 0,
+            "M": 0,
+            "W": 966
+          },
+          "buildings": 0,
+          "footprintM2": 0,
+          "siteCoverage": 0,
+          "floorAreaM2": 0,
+          "far": 0,
+          "commons": {
+            "spaces": 8,
+            "areaM2": 966,
+            "waterEdgeM": 100.5,
+            "connected": 8,
+            "connectedAreaM2": 966
+          },
+          "mixedUse": {
+            "buildings": 0,
+            "activeFrontageM": 0,
+            "lotFrontageM": 0
+          }
+        },
+        "south": {
+          "lots": 8,
+          "lotAreaM2": 1244,
+          "landAreaByProgramM2": {
+            "procedural": 0,
+            "R": 0,
+            "M": 1244,
+            "W": 0
+          },
+          "buildings": 8,
+          "footprintM2": 1165,
+          "siteCoverage": 0.937,
+          "floorAreaM2": 26152,
+          "far": 21.03,
+          "commons": {
+            "spaces": 0,
+            "areaM2": 0,
+            "waterEdgeM": 0,
+            "connected": 0,
+            "connectedAreaM2": 0
+          },
+          "mixedUse": {
+            "buildings": 8,
+            "activeFrontageM": 37.2,
+            "lotFrontageM": 75.7
+          }
+        }
+      },
+      "c2LandingToQuayM": null
+    },
+    "P1-S0": {
+      "id": "P1-S0",
+      "crossing": "P1",
+      "crossingLabel": "C2 at P1 anchor (2060, 1213)",
+      "southProgram": "S0",
+      "southProgramLabel": "south bank procedural (north bank Waterfront Commons)",
+      "input": {
+        "seed": 6202,
+        "urbanSeed": 620221,
+        "cell": {
+          "gx": 2,
+          "gy": 1
+        },
+        "generator": "HYBRID-01.5 v1 (refine on by default; refine: false = HYBRID-01 v1)",
+        "controlPoints": [
+          {
+            "x": 1830,
+            "z": 1180
+          },
+          {
+            "x": 1990,
+            "z": 1110
+          },
+          {
+            "x": 2210,
+            "z": 1050
+          },
+          {
+            "x": 2240,
+            "z": 820
+          }
+        ],
+        "preset": "grid",
+        "canal": {
+          "points": [
+            {
+              "x": 2090,
+              "z": 1212
+            },
+            {
+              "x": 1990,
+              "z": 1215
+            },
+            {
+              "x": 1860,
+              "z": 1225
+            }
+          ]
+        },
+        "bridgeEdits": {
+          "C2": {
+            "anchor": {
+              "x": 2060,
+              "z": 1213
+            },
+            "target": "K1"
+          }
+        },
+        "dna": [
+          {
+            "x": 1880,
+            "z": 915,
+            "r": 60,
+            "s": 1,
+            "t": "a"
+          },
+          {
+            "x": 1880,
+            "z": 960,
+            "r": 60,
+            "s": -1,
+            "t": "a"
+          },
+          {
+            "x": 1880,
+            "z": 1005,
+            "r": 60,
+            "s": 1,
+            "t": "a"
+          },
+          {
+            "x": 1925,
+            "z": 915,
+            "r": 60,
+            "s": -1,
+            "t": "a"
+          },
+          {
+            "x": 1925,
+            "z": 960,
+            "r": 60,
+            "s": 1,
+            "t": "a"
+          },
+          {
+            "x": 1925,
+            "z": 1005,
+            "r": 60,
+            "s": -1,
+            "t": "a"
+          },
+          {
+            "x": 1970,
+            "z": 915,
+            "r": 60,
+            "s": 1,
+            "t": "a"
+          },
+          {
+            "x": 1970,
+            "z": 960,
+            "r": 60,
+            "s": -1,
+            "t": "a"
+          },
+          {
+            "x": 1970,
+            "z": 1005,
+            "r": 60,
+            "s": 1,
+            "t": "a"
+          }
+        ],
+        "density": [
+          {
+            "x": 1990,
+            "z": 1195,
+            "r": 110,
+            "s": 0.3
+          }
+        ],
+        "landUse": [
+          {
+            "id": "BA466_301-P17c19d61rv4lo7",
+            "p": "W",
+            "ax": 1962.9,
+            "az": 1190.1,
+            "a": 170
+          },
+          {
+            "id": "BA466_301-P17xgmrn1c2muhu",
+            "p": "W",
+            "ax": 1925.8,
+            "az": 1197.1,
+            "a": 123
+          },
+          {
+            "id": "BA466_301-P1ajam4b15xz4zi",
+            "p": "W",
+            "ax": 1935.9,
+            "az": 1197.3,
+            "a": 118
+          },
+          {
+            "id": "BA466_301-P1ecroeh17o6m1o",
+            "p": "W",
+            "ax": 1916.1,
+            "az": 1197.7,
+            "a": 83
+          },
+          {
+            "id": "BA466_301-P1kqsszh1dpb6rc",
+            "p": "W",
+            "ax": 1975.1,
+            "az": 1188.1,
+            "a": 214
+          },
+          {
+            "id": "BA466_301-P1mkwiv00iz9nj1",
+            "p": "W",
+            "ax": 1945.7,
+            "az": 1195.5,
+            "a": 84
+          },
+          {
+            "id": "BA466_301-P1n3cacv1qrhvo6",
+            "p": "W",
+            "ax": 1971.1,
+            "az": 1194.8,
+            "a": 83
+          },
+          {
+            "id": "BA466_301-P1pbfw1i0iie723",
+            "p": "W",
+            "ax": 1952.7,
+            "az": 1196,
+            "a": 91
+          }
+        ]
+      },
+      "valid": true,
+      "integrity": {
+        "valid": true,
+        "exactRoadSamplesInWater": 0,
+        "exactBuildingsInWater": 0,
+        "roadSamplesInsideBuildings": 0,
+        "roadCanalCrossings": 0,
+        "selfIntersectingParcels": 0
+      },
+      "signatures": {
+        "network": "35D48E1E",
+        "blocks": "E0B88C02",
+        "parcels": "9471CF14",
+        "buildings": "6BACD285"
+      },
+      "geometryHash": "a95b385e",
+      "reproduced": {
+        "signaturesEqual": true,
+        "geometryHashEqual": true
+      },
+      "timingMs": {
+        "first": 3231,
+        "second": 3280
+      },
+      "bridgeC2": {
+        "source": "crossing",
+        "spanM": 14.5,
+        "deck": {
+          "a": {
+            "x": 2058.7,
+            "z": 1205.61
+          },
+          "b": {
+            "x": 2061.22,
+            "z": 1219.89
+          }
+        }
+      },
+      "bridgesCell": [
+        "C2",
+        "M1",
+        "V1606_682",
+        "V1624_962",
+        "V1750_566",
+        "V1848_924",
+        "V2070_950",
+        "V2114_1148",
+        "V2144_1380"
+      ],
+      "route": {
+        "networkM": 126.4,
+        "completeM": 148.3,
+        "straightM": 60,
+        "snappedStraightM": 46.2,
+        "accessOffsetM": {
+          "origin": 4,
+          "destination": 17.9
+        },
+        "detourRatio": 2.74,
+        "bridgesUsed": [
+          "C2"
+        ]
+      },
+      "metrics": {
+        "landComponents": {
+          "cell": 2,
+          "generator": 2
+        },
+        "blocks": {
+          "cell": 53
+        },
+        "parcels": {
+          "study": 443,
+          "cell": 1409
+        },
+        "buildings": {
+          "study": 387,
+          "cell": 1205
+        },
+        "landRoadM": {
+          "study": 4903,
+          "cell": 11140
+        },
+        "waterAreaM2": {
+          "study": 37104
+        },
+        "bridges": {
+          "cell": 9,
+          "study": 5
+        },
+        "conflicts": {
+          "exact": {
+            "field": "phi_total (authoritative water incl. the designer canal), whole cell",
+            "roadSamplesInWater": 0,
+            "buildingsInWater": 0
+          },
+          "planningGrid": {
+            "roadSamplesInWater": 0,
+            "roadsCrossingCanals": 0,
+            "buildingsInWater": 0,
+            "buildingsTouchingBankCells": 1
+          }
+        }
+      },
+      "landUseReport": {
+        "overrides": 8,
+        "byId": 8,
+        "byAnchor": [],
+        "conflicts": [],
+        "applied": 8,
+        "programs": {
+          "W": 8
+        }
+      },
+      "program": {
+        "M": {
+          "lots": 0,
+          "metrics": null
+        },
+        "W": {
+          "lots": 8,
+          "metrics": {
+            "lots": 8,
+            "lotAreaM2": 967,
+            "landAreaByProgramM2": {
+              "procedural": 0,
+              "R": 0,
+              "M": 0,
+              "W": 966
+            },
+            "buildings": 0,
+            "builtLots": 0,
+            "footprintM2": 0,
+            "siteCoverage": 0,
+            "unbuiltM2": 967,
+            "floorAreaM2": 0,
+            "far": 0,
+            "commons": {
+              "spaces": 8,
+              "areaM2": 966,
+              "waterEdgeM": 100.5,
+              "connected": 8,
+              "connectedAreaM2": 966
+            },
+            "mixedUse": {
+              "buildings": 0,
+              "activeFrontageM": 0,
+              "lotFrontageM": 0
+            }
+          }
+        },
+        "R": {
+          "lots": 0,
+          "metrics": null
+        }
+      },
+      "quay": {
+        "north": {
+          "referenceLots": 8,
+          "referenceAreaM2": 966,
+          "lotsUnchanged": 8,
+          "areaM2": {
+            "unchangedLot": 966,
+            "recutLot": 0,
+            "notInAnyLot": 0
+          },
+          "recutAreaByProgramM2": {
+            "procedural": 0,
+            "M": 0,
+            "W": 0,
+            "R": 0
+          },
+          "unchangedAreaByProgramM2": {
+            "procedural": 0,
+            "M": 0,
+            "W": 966,
+            "R": 0
+          },
+          "changedReferenceLots": []
+        },
+        "south": {
+          "referenceLots": 8,
+          "referenceAreaM2": 1245,
+          "lotsUnchanged": 8,
+          "areaM2": {
+            "unchangedLot": 1245,
+            "recutLot": 0,
+            "notInAnyLot": 0
+          },
+          "recutAreaByProgramM2": {
+            "procedural": 0,
+            "M": 0,
+            "W": 0,
+            "R": 0
+          },
+          "unchangedAreaByProgramM2": {
+            "procedural": 1245,
+            "M": 0,
+            "W": 0,
+            "R": 0
+          },
+          "changedReferenceLots": []
+        }
+      },
+      "referenceLotIdentity": {
+        "north": [
+          {
+            "referenceId": "BA466_301-P1ecroeh17o6m1o",
+            "currentId": "BA466_301-P1ecroeh17o6m1o",
+            "sameId": true,
+            "blockId": "BA466_301"
+          },
+          {
+            "referenceId": "BA466_301-P17xgmrn1c2muhu",
+            "currentId": "BA466_301-P17xgmrn1c2muhu",
+            "sameId": true,
+            "blockId": "BA466_301"
+          },
+          {
+            "referenceId": "BA466_301-P1ajam4b15xz4zi",
+            "currentId": "BA466_301-P1ajam4b15xz4zi",
+            "sameId": true,
+            "blockId": "BA466_301"
+          },
+          {
+            "referenceId": "BA466_301-P1mkwiv00iz9nj1",
+            "currentId": "BA466_301-P1mkwiv00iz9nj1",
+            "sameId": true,
+            "blockId": "BA466_301"
+          },
+          {
+            "referenceId": "BA466_301-P1pbfw1i0iie723",
+            "currentId": "BA466_301-P1pbfw1i0iie723",
+            "sameId": true,
+            "blockId": "BA466_301"
+          },
+          {
+            "referenceId": "BA466_301-P17c19d61rv4lo7",
+            "currentId": "BA466_301-P17c19d61rv4lo7",
+            "sameId": true,
+            "blockId": "BA466_301"
+          },
+          {
+            "referenceId": "BA466_301-P1n3cacv1qrhvo6",
+            "currentId": "BA466_301-P1n3cacv1qrhvo6",
+            "sameId": true,
+            "blockId": "BA466_301"
+          },
+          {
+            "referenceId": "BA466_301-P1kqsszh1dpb6rc",
+            "currentId": "BA466_301-P1kqsszh1dpb6rc",
+            "sameId": true,
+            "blockId": "BA466_301"
+          }
+        ],
+        "south": [
+          {
+            "referenceId": "BA483_378-P0yomrke140eotj",
+            "currentId": "BA483_378-P0yomrke140eotj",
+            "sameId": true,
+            "blockId": "BA483_378"
+          },
+          {
+            "referenceId": "BA483_378-P03aa9py0vmhcvz",
+            "currentId": "BA483_378-P03aa9py0vmhcvz",
+            "sameId": true,
+            "blockId": "BA483_378"
+          },
+          {
+            "referenceId": "BA483_378-P0qfnaae0e7w4xr",
+            "currentId": "BA483_378-P0qfnaae0e7w4xr",
+            "sameId": true,
+            "blockId": "BA483_378"
+          },
+          {
+            "referenceId": "BA483_378-P1ei1r6801knp3x",
+            "currentId": "BA483_378-P1ei1r6801knp3x",
+            "sameId": true,
+            "blockId": "BA483_378"
+          },
+          {
+            "referenceId": "BA483_378-P02vykr608ybfon",
+            "currentId": "BA483_378-P02vykr608ybfon",
+            "sameId": true,
+            "blockId": "BA483_378"
+          },
+          {
+            "referenceId": "BA483_378-P0bbutf80ucx8xd",
+            "currentId": "BA483_378-P0bbutf80ucx8xd",
+            "sameId": true,
+            "blockId": "BA483_378"
+          },
+          {
+            "referenceId": "BA483_378-P1igmquz0cb8oui",
+            "currentId": "BA483_378-P1igmquz0cb8oui",
+            "sameId": true,
+            "blockId": "BA483_378"
+          },
+          {
+            "referenceId": "BA483_378-P0h3c8qy0oawwwz",
+            "currentId": "BA483_378-P0h3c8qy0oawwwz",
+            "sameId": true,
+            "blockId": "BA483_378"
+          }
+        ]
+      },
+      "quayLotMetrics": {
+        "north": {
+          "lots": 8,
+          "lotAreaM2": 967,
+          "landAreaByProgramM2": {
+            "procedural": 0,
+            "R": 0,
+            "M": 0,
+            "W": 966
+          },
+          "buildings": 0,
+          "footprintM2": 0,
+          "siteCoverage": 0,
+          "floorAreaM2": 0,
+          "far": 0,
+          "commons": {
+            "spaces": 8,
+            "areaM2": 966,
+            "waterEdgeM": 100.5,
+            "connected": 8,
+            "connectedAreaM2": 966
+          },
+          "mixedUse": {
+            "buildings": 0,
+            "activeFrontageM": 0,
+            "lotFrontageM": 0
+          }
+        },
+        "south": {
+          "lots": 8,
+          "lotAreaM2": 1244,
+          "landAreaByProgramM2": {
+            "procedural": 1244,
+            "R": 0,
+            "M": 0,
+            "W": 0
+          },
+          "buildings": 6,
+          "footprintM2": 811,
+          "siteCoverage": 0.652,
+          "floorAreaM2": 18449,
+          "far": 14.83,
+          "commons": {
+            "spaces": 0,
+            "areaM2": 0,
+            "waterEdgeM": 0,
+            "connected": 0,
+            "connectedAreaM2": 0
+          },
+          "mixedUse": {
+            "buildings": 0,
+            "activeFrontageM": 0,
+            "lotFrontageM": 0
+          }
+        }
+      },
+      "c2LandingToQuayM": {
+        "north": 75.9,
+        "south": 74.2
+      }
+    },
+    "P1-S1": {
+      "id": "P1-S1",
+      "crossing": "P1",
+      "crossingLabel": "C2 at P1 anchor (2060, 1213)",
+      "southProgram": "S1",
+      "southProgramLabel": "south bank Mixed Use as in F (north bank Waterfront Commons)",
+      "input": {
+        "seed": 6202,
+        "urbanSeed": 620221,
+        "cell": {
+          "gx": 2,
+          "gy": 1
+        },
+        "generator": "HYBRID-01.5 v1 (refine on by default; refine: false = HYBRID-01 v1)",
+        "controlPoints": [
+          {
+            "x": 1830,
+            "z": 1180
+          },
+          {
+            "x": 1990,
+            "z": 1110
+          },
+          {
+            "x": 2210,
+            "z": 1050
+          },
+          {
+            "x": 2240,
+            "z": 820
+          }
+        ],
+        "preset": "grid",
+        "canal": {
+          "points": [
+            {
+              "x": 2090,
+              "z": 1212
+            },
+            {
+              "x": 1990,
+              "z": 1215
+            },
+            {
+              "x": 1860,
+              "z": 1225
+            }
+          ]
+        },
+        "bridgeEdits": {
+          "C2": {
+            "anchor": {
+              "x": 2060,
+              "z": 1213
+            },
+            "target": "K1"
+          }
+        },
+        "dna": [
+          {
+            "x": 1880,
+            "z": 915,
+            "r": 60,
+            "s": 1,
+            "t": "a"
+          },
+          {
+            "x": 1880,
+            "z": 960,
+            "r": 60,
+            "s": -1,
+            "t": "a"
+          },
+          {
+            "x": 1880,
+            "z": 1005,
+            "r": 60,
+            "s": 1,
+            "t": "a"
+          },
+          {
+            "x": 1925,
+            "z": 915,
+            "r": 60,
+            "s": -1,
+            "t": "a"
+          },
+          {
+            "x": 1925,
+            "z": 960,
+            "r": 60,
+            "s": 1,
+            "t": "a"
+          },
+          {
+            "x": 1925,
+            "z": 1005,
+            "r": 60,
+            "s": -1,
+            "t": "a"
+          },
+          {
+            "x": 1970,
+            "z": 915,
+            "r": 60,
+            "s": 1,
+            "t": "a"
+          },
+          {
+            "x": 1970,
+            "z": 960,
+            "r": 60,
+            "s": -1,
+            "t": "a"
+          },
+          {
+            "x": 1970,
+            "z": 1005,
+            "r": 60,
+            "s": 1,
+            "t": "a"
+          }
+        ],
+        "density": [
+          {
+            "x": 1990,
+            "z": 1195,
+            "r": 110,
+            "s": 0.3
+          }
+        ],
+        "landUse": [
+          {
+            "id": "BA466_301-P17c19d61rv4lo7",
+            "p": "W",
+            "ax": 1962.9,
+            "az": 1190.1,
+            "a": 170
+          },
+          {
+            "id": "BA466_301-P17xgmrn1c2muhu",
+            "p": "W",
+            "ax": 1925.8,
+            "az": 1197.1,
+            "a": 123
+          },
+          {
+            "id": "BA466_301-P1ajam4b15xz4zi",
+            "p": "W",
+            "ax": 1935.9,
+            "az": 1197.3,
+            "a": 118
+          },
+          {
+            "id": "BA466_301-P1ecroeh17o6m1o",
+            "p": "W",
+            "ax": 1916.1,
+            "az": 1197.7,
+            "a": 83
+          },
+          {
+            "id": "BA466_301-P1kqsszh1dpb6rc",
+            "p": "W",
+            "ax": 1975.1,
+            "az": 1188.1,
+            "a": 214
+          },
+          {
+            "id": "BA466_301-P1mkwiv00iz9nj1",
+            "p": "W",
+            "ax": 1945.7,
+            "az": 1195.5,
+            "a": 84
+          },
+          {
+            "id": "BA466_301-P1n3cacv1qrhvo6",
+            "p": "W",
+            "ax": 1971.1,
+            "az": 1194.8,
+            "a": 83
+          },
+          {
+            "id": "BA466_301-P1pbfw1i0iie723",
+            "p": "W",
+            "ax": 1952.7,
+            "az": 1196,
+            "a": 91
+          },
+          {
+            "id": "BA483_378-P02vykr608ybfon",
+            "p": "M",
+            "ax": 1957,
+            "az": 1241.8,
+            "a": 139
+          },
+          {
+            "id": "BA483_378-P03aa9py0vmhcvz",
+            "p": "M",
+            "ax": 1926.9,
+            "az": 1246.6,
+            "a": 145
+          },
+          {
+            "id": "BA483_378-P0bbutf80ucx8xd",
+            "p": "M",
+            "ax": 1964.4,
+            "az": 1245.6,
+            "a": 156
+          },
+          {
+            "id": "BA483_378-P0h3c8qy0oawwwz",
+            "p": "M",
+            "ax": 1982.7,
+            "az": 1245.2,
+            "a": 175
+          },
+          {
+            "id": "BA483_378-P0qfnaae0e7w4xr",
+            "p": "M",
+            "ax": 1936.9,
+            "az": 1242.9,
+            "a": 148
+          },
+          {
+            "id": "BA483_378-P0yomrke140eotj",
+            "p": "M",
+            "ax": 1918.8,
+            "az": 1243.9,
+            "a": 154
+          },
+          {
+            "id": "BA483_378-P1ei1r6801knp3x",
+            "p": "M",
+            "ax": 1945.7,
+            "az": 1245.6,
+            "a": 185
+          },
+          {
+            "id": "BA483_378-P1igmquz0cb8oui",
+            "p": "M",
+            "ax": 1975.1,
+            "az": 1240.8,
+            "a": 142
+          }
+        ]
+      },
+      "valid": true,
+      "integrity": {
+        "valid": true,
+        "exactRoadSamplesInWater": 0,
+        "exactBuildingsInWater": 0,
+        "roadSamplesInsideBuildings": 0,
+        "roadCanalCrossings": 0,
+        "selfIntersectingParcels": 0
+      },
+      "signatures": {
+        "network": "35D48E1E",
+        "blocks": "E0B88C02",
+        "parcels": "9471CF14",
+        "buildings": "7B211C07"
+      },
+      "geometryHash": "127e02ee",
+      "reproduced": {
+        "signaturesEqual": true,
+        "geometryHashEqual": true
+      },
+      "timingMs": {
+        "first": 3338,
+        "second": 3165
+      },
+      "bridgeC2": {
+        "source": "crossing",
+        "spanM": 14.5,
+        "deck": {
+          "a": {
+            "x": 2058.7,
+            "z": 1205.61
+          },
+          "b": {
+            "x": 2061.22,
+            "z": 1219.89
+          }
+        }
+      },
+      "bridgesCell": [
+        "C2",
+        "M1",
+        "V1606_682",
+        "V1624_962",
+        "V1750_566",
+        "V1848_924",
+        "V2070_950",
+        "V2114_1148",
+        "V2144_1380"
+      ],
+      "route": {
+        "networkM": 126.4,
+        "completeM": 148.3,
+        "straightM": 60,
+        "snappedStraightM": 46.2,
+        "accessOffsetM": {
+          "origin": 4,
+          "destination": 17.9
+        },
+        "detourRatio": 2.74,
+        "bridgesUsed": [
+          "C2"
+        ]
+      },
+      "metrics": {
+        "landComponents": {
+          "cell": 2,
+          "generator": 2
+        },
+        "blocks": {
+          "cell": 53
+        },
+        "parcels": {
+          "study": 443,
+          "cell": 1409
+        },
+        "buildings": {
+          "study": 389,
+          "cell": 1207
+        },
+        "landRoadM": {
+          "study": 4903,
+          "cell": 11140
+        },
+        "waterAreaM2": {
+          "study": 37104
+        },
+        "bridges": {
+          "cell": 9,
+          "study": 5
+        },
+        "conflicts": {
+          "exact": {
+            "field": "phi_total (authoritative water incl. the designer canal), whole cell",
+            "roadSamplesInWater": 0,
+            "buildingsInWater": 0
+          },
+          "planningGrid": {
+            "roadSamplesInWater": 0,
+            "roadsCrossingCanals": 0,
+            "buildingsInWater": 0,
+            "buildingsTouchingBankCells": 1
+          }
+        }
+      },
+      "landUseReport": {
+        "overrides": 16,
+        "byId": 16,
+        "byAnchor": [],
+        "conflicts": [],
+        "applied": 16,
+        "programs": {
+          "W": 8,
+          "M": 8
+        }
+      },
+      "program": {
+        "M": {
+          "lots": 8,
+          "metrics": {
+            "lots": 8,
+            "lotAreaM2": 1244,
+            "landAreaByProgramM2": {
+              "procedural": 0,
+              "R": 0,
+              "M": 1244,
+              "W": 0
+            },
+            "buildings": 8,
+            "builtLots": 8,
+            "footprintM2": 1165,
+            "siteCoverage": 0.937,
+            "unbuiltM2": 78,
+            "floorAreaM2": 26157,
+            "far": 21.03,
+            "commons": {
+              "spaces": 0,
+              "areaM2": 0,
+              "waterEdgeM": 0,
+              "connected": 0,
+              "connectedAreaM2": 0
+            },
+            "mixedUse": {
+              "buildings": 8,
+              "activeFrontageM": 37.3,
+              "lotFrontageM": 75.7
+            }
+          }
+        },
+        "W": {
+          "lots": 8,
+          "metrics": {
+            "lots": 8,
+            "lotAreaM2": 967,
+            "landAreaByProgramM2": {
+              "procedural": 0,
+              "R": 0,
+              "M": 0,
+              "W": 966
+            },
+            "buildings": 0,
+            "builtLots": 0,
+            "footprintM2": 0,
+            "siteCoverage": 0,
+            "unbuiltM2": 967,
+            "floorAreaM2": 0,
+            "far": 0,
+            "commons": {
+              "spaces": 8,
+              "areaM2": 966,
+              "waterEdgeM": 100.5,
+              "connected": 8,
+              "connectedAreaM2": 966
+            },
+            "mixedUse": {
+              "buildings": 0,
+              "activeFrontageM": 0,
+              "lotFrontageM": 0
+            }
+          }
+        },
+        "R": {
+          "lots": 0,
+          "metrics": null
+        }
+      },
+      "quay": {
+        "north": {
+          "referenceLots": 8,
+          "referenceAreaM2": 966,
+          "lotsUnchanged": 8,
+          "areaM2": {
+            "unchangedLot": 966,
+            "recutLot": 0,
+            "notInAnyLot": 0
+          },
+          "recutAreaByProgramM2": {
+            "procedural": 0,
+            "M": 0,
+            "W": 0,
+            "R": 0
+          },
+          "unchangedAreaByProgramM2": {
+            "procedural": 0,
+            "M": 0,
+            "W": 966,
+            "R": 0
+          },
+          "changedReferenceLots": []
+        },
+        "south": {
+          "referenceLots": 8,
+          "referenceAreaM2": 1245,
+          "lotsUnchanged": 8,
+          "areaM2": {
+            "unchangedLot": 1245,
+            "recutLot": 0,
+            "notInAnyLot": 0
+          },
+          "recutAreaByProgramM2": {
+            "procedural": 0,
+            "M": 0,
+            "W": 0,
+            "R": 0
+          },
+          "unchangedAreaByProgramM2": {
+            "procedural": 0,
+            "M": 1245,
+            "W": 0,
+            "R": 0
+          },
+          "changedReferenceLots": []
+        }
+      },
+      "referenceLotIdentity": {
+        "north": [
+          {
+            "referenceId": "BA466_301-P1ecroeh17o6m1o",
+            "currentId": "BA466_301-P1ecroeh17o6m1o",
+            "sameId": true,
+            "blockId": "BA466_301"
+          },
+          {
+            "referenceId": "BA466_301-P17xgmrn1c2muhu",
+            "currentId": "BA466_301-P17xgmrn1c2muhu",
+            "sameId": true,
+            "blockId": "BA466_301"
+          },
+          {
+            "referenceId": "BA466_301-P1ajam4b15xz4zi",
+            "currentId": "BA466_301-P1ajam4b15xz4zi",
+            "sameId": true,
+            "blockId": "BA466_301"
+          },
+          {
+            "referenceId": "BA466_301-P1mkwiv00iz9nj1",
+            "currentId": "BA466_301-P1mkwiv00iz9nj1",
+            "sameId": true,
+            "blockId": "BA466_301"
+          },
+          {
+            "referenceId": "BA466_301-P1pbfw1i0iie723",
+            "currentId": "BA466_301-P1pbfw1i0iie723",
+            "sameId": true,
+            "blockId": "BA466_301"
+          },
+          {
+            "referenceId": "BA466_301-P17c19d61rv4lo7",
+            "currentId": "BA466_301-P17c19d61rv4lo7",
+            "sameId": true,
+            "blockId": "BA466_301"
+          },
+          {
+            "referenceId": "BA466_301-P1n3cacv1qrhvo6",
+            "currentId": "BA466_301-P1n3cacv1qrhvo6",
+            "sameId": true,
+            "blockId": "BA466_301"
+          },
+          {
+            "referenceId": "BA466_301-P1kqsszh1dpb6rc",
+            "currentId": "BA466_301-P1kqsszh1dpb6rc",
+            "sameId": true,
+            "blockId": "BA466_301"
+          }
+        ],
+        "south": [
+          {
+            "referenceId": "BA483_378-P0yomrke140eotj",
+            "currentId": "BA483_378-P0yomrke140eotj",
+            "sameId": true,
+            "blockId": "BA483_378"
+          },
+          {
+            "referenceId": "BA483_378-P03aa9py0vmhcvz",
+            "currentId": "BA483_378-P03aa9py0vmhcvz",
+            "sameId": true,
+            "blockId": "BA483_378"
+          },
+          {
+            "referenceId": "BA483_378-P0qfnaae0e7w4xr",
+            "currentId": "BA483_378-P0qfnaae0e7w4xr",
+            "sameId": true,
+            "blockId": "BA483_378"
+          },
+          {
+            "referenceId": "BA483_378-P1ei1r6801knp3x",
+            "currentId": "BA483_378-P1ei1r6801knp3x",
+            "sameId": true,
+            "blockId": "BA483_378"
+          },
+          {
+            "referenceId": "BA483_378-P02vykr608ybfon",
+            "currentId": "BA483_378-P02vykr608ybfon",
+            "sameId": true,
+            "blockId": "BA483_378"
+          },
+          {
+            "referenceId": "BA483_378-P0bbutf80ucx8xd",
+            "currentId": "BA483_378-P0bbutf80ucx8xd",
+            "sameId": true,
+            "blockId": "BA483_378"
+          },
+          {
+            "referenceId": "BA483_378-P1igmquz0cb8oui",
+            "currentId": "BA483_378-P1igmquz0cb8oui",
+            "sameId": true,
+            "blockId": "BA483_378"
+          },
+          {
+            "referenceId": "BA483_378-P0h3c8qy0oawwwz",
+            "currentId": "BA483_378-P0h3c8qy0oawwwz",
+            "sameId": true,
+            "blockId": "BA483_378"
+          }
+        ]
+      },
+      "quayLotMetrics": {
+        "north": {
+          "lots": 8,
+          "lotAreaM2": 967,
+          "landAreaByProgramM2": {
+            "procedural": 0,
+            "R": 0,
+            "M": 0,
+            "W": 966
+          },
+          "buildings": 0,
+          "footprintM2": 0,
+          "siteCoverage": 0,
+          "floorAreaM2": 0,
+          "far": 0,
+          "commons": {
+            "spaces": 8,
+            "areaM2": 966,
+            "waterEdgeM": 100.5,
+            "connected": 8,
+            "connectedAreaM2": 966
+          },
+          "mixedUse": {
+            "buildings": 0,
+            "activeFrontageM": 0,
+            "lotFrontageM": 0
+          }
+        },
+        "south": {
+          "lots": 8,
+          "lotAreaM2": 1244,
+          "landAreaByProgramM2": {
+            "procedural": 0,
+            "R": 0,
+            "M": 1244,
+            "W": 0
+          },
+          "buildings": 8,
+          "footprintM2": 1165,
+          "siteCoverage": 0.937,
+          "floorAreaM2": 26157,
+          "far": 21.03,
+          "commons": {
+            "spaces": 0,
+            "areaM2": 0,
+            "waterEdgeM": 0,
+            "connected": 0,
+            "connectedAreaM2": 0
+          },
+          "mixedUse": {
+            "buildings": 8,
+            "activeFrontageM": 37.3,
+            "lotFrontageM": 75.7
+          }
+        }
+      },
+      "c2LandingToQuayM": {
+        "north": 75.9,
+        "south": 74.2
+      }
+    },
+    "P2-S0": {
+      "id": "P2-S0",
+      "crossing": "P2",
+      "crossingLabel": "C2 at P2 anchor (2020, 1214)",
+      "southProgram": "S0",
+      "southProgramLabel": "south bank procedural (north bank Waterfront Commons)",
+      "input": {
+        "seed": 6202,
+        "urbanSeed": 620221,
+        "cell": {
+          "gx": 2,
+          "gy": 1
+        },
+        "generator": "HYBRID-01.5 v1 (refine on by default; refine: false = HYBRID-01 v1)",
+        "controlPoints": [
+          {
+            "x": 1830,
+            "z": 1180
+          },
+          {
+            "x": 1990,
+            "z": 1110
+          },
+          {
+            "x": 2210,
+            "z": 1050
+          },
+          {
+            "x": 2240,
+            "z": 820
+          }
+        ],
+        "preset": "grid",
+        "canal": {
+          "points": [
+            {
+              "x": 2090,
+              "z": 1212
+            },
+            {
+              "x": 1990,
+              "z": 1215
+            },
+            {
+              "x": 1860,
+              "z": 1225
+            }
+          ]
+        },
+        "bridgeEdits": {
+          "C2": {
+            "anchor": {
+              "x": 2020,
+              "z": 1214
+            },
+            "target": "K1"
+          }
+        },
+        "dna": [
+          {
+            "x": 1880,
+            "z": 915,
+            "r": 60,
+            "s": 1,
+            "t": "a"
+          },
+          {
+            "x": 1880,
+            "z": 960,
+            "r": 60,
+            "s": -1,
+            "t": "a"
+          },
+          {
+            "x": 1880,
+            "z": 1005,
+            "r": 60,
+            "s": 1,
+            "t": "a"
+          },
+          {
+            "x": 1925,
+            "z": 915,
+            "r": 60,
+            "s": -1,
+            "t": "a"
+          },
+          {
+            "x": 1925,
+            "z": 960,
+            "r": 60,
+            "s": 1,
+            "t": "a"
+          },
+          {
+            "x": 1925,
+            "z": 1005,
+            "r": 60,
+            "s": -1,
+            "t": "a"
+          },
+          {
+            "x": 1970,
+            "z": 915,
+            "r": 60,
+            "s": 1,
+            "t": "a"
+          },
+          {
+            "x": 1970,
+            "z": 960,
+            "r": 60,
+            "s": -1,
+            "t": "a"
+          },
+          {
+            "x": 1970,
+            "z": 1005,
+            "r": 60,
+            "s": 1,
+            "t": "a"
+          }
+        ],
+        "density": [
+          {
+            "x": 1990,
+            "z": 1195,
+            "r": 110,
+            "s": 0.3
+          }
+        ],
+        "landUse": [
+          {
+            "id": "BA466_301-P17c19d61rv4lo7",
+            "p": "W",
+            "ax": 1962.9,
+            "az": 1190.1,
+            "a": 170
+          },
+          {
+            "id": "BA466_301-P17xgmrn1c2muhu",
+            "p": "W",
+            "ax": 1925.8,
+            "az": 1197.1,
+            "a": 123
+          },
+          {
+            "id": "BA466_301-P1ajam4b15xz4zi",
+            "p": "W",
+            "ax": 1935.9,
+            "az": 1197.3,
+            "a": 118
+          },
+          {
+            "id": "BA466_301-P1ecroeh17o6m1o",
+            "p": "W",
+            "ax": 1916.1,
+            "az": 1197.7,
+            "a": 83
+          },
+          {
+            "id": "BA466_301-P1kqsszh1dpb6rc",
+            "p": "W",
+            "ax": 1975.1,
+            "az": 1188.1,
+            "a": 214
+          },
+          {
+            "id": "BA466_301-P1mkwiv00iz9nj1",
+            "p": "W",
+            "ax": 1945.7,
+            "az": 1195.5,
+            "a": 84
+          },
+          {
+            "id": "BA466_301-P1n3cacv1qrhvo6",
+            "p": "W",
+            "ax": 1971.1,
+            "az": 1194.8,
+            "a": 83
+          },
+          {
+            "id": "BA466_301-P1pbfw1i0iie723",
+            "p": "W",
+            "ax": 1952.7,
+            "az": 1196,
+            "a": 91
+          }
+        ]
+      },
+      "valid": true,
+      "integrity": {
+        "valid": true,
+        "exactRoadSamplesInWater": 0,
+        "exactBuildingsInWater": 0,
+        "roadSamplesInsideBuildings": 0,
+        "roadCanalCrossings": 0,
+        "selfIntersectingParcels": 0
+      },
+      "signatures": {
+        "network": "4FD6DD85",
+        "blocks": "2FEAF802",
+        "parcels": "69183F67",
+        "buildings": "BC4546C3"
+      },
+      "geometryHash": "e9c7ac54",
+      "reproduced": {
+        "signaturesEqual": true,
+        "geometryHashEqual": true
+      },
+      "timingMs": {
+        "first": 3468,
+        "second": 3223
+      },
+      "bridgeC2": {
+        "source": "crossing",
+        "spanM": 15,
+        "deck": {
+          "a": {
+            "x": 2002.87,
+            "z": 1207.6
+          },
+          "b": {
+            "x": 2005.48,
+            "z": 1222.37
+          }
+        }
+      },
+      "bridgesCell": [
+        "C2",
+        "M1",
+        "V1606_682",
+        "V1624_962",
+        "V1750_566",
+        "V1848_924",
+        "V2070_950",
+        "V2114_1148",
+        "V2144_1380"
+      ],
+      "route": {
+        "networkM": 124.4,
+        "completeM": 146.3,
+        "straightM": 60,
+        "snappedStraightM": 46.2,
+        "accessOffsetM": {
+          "origin": 4,
+          "destination": 17.9
+        },
+        "detourRatio": 2.69,
+        "bridgesUsed": [
+          "C2"
+        ]
+      },
+      "metrics": {
+        "landComponents": {
+          "cell": 2,
+          "generator": 2
+        },
+        "blocks": {
+          "cell": 53
+        },
+        "parcels": {
+          "study": 443,
+          "cell": 1409
+        },
+        "buildings": {
+          "study": 387,
+          "cell": 1205
+        },
+        "landRoadM": {
+          "study": 4902,
+          "cell": 11140
+        },
+        "waterAreaM2": {
+          "study": 37104
+        },
+        "bridges": {
+          "cell": 9,
+          "study": 5
+        },
+        "conflicts": {
+          "exact": {
+            "field": "phi_total (authoritative water incl. the designer canal), whole cell",
+            "roadSamplesInWater": 0,
+            "buildingsInWater": 0
+          },
+          "planningGrid": {
+            "roadSamplesInWater": 0,
+            "roadsCrossingCanals": 0,
+            "buildingsInWater": 0,
+            "buildingsTouchingBankCells": 1
+          }
+        }
+      },
+      "landUseReport": {
+        "overrides": 8,
+        "byId": 8,
+        "byAnchor": [],
+        "conflicts": [],
+        "applied": 8,
+        "programs": {
+          "W": 8
+        }
+      },
+      "program": {
+        "M": {
+          "lots": 0,
+          "metrics": null
+        },
+        "W": {
+          "lots": 8,
+          "metrics": {
+            "lots": 8,
+            "lotAreaM2": 967,
+            "landAreaByProgramM2": {
+              "procedural": 0,
+              "R": 0,
+              "M": 0,
+              "W": 966
+            },
+            "buildings": 0,
+            "builtLots": 0,
+            "footprintM2": 0,
+            "siteCoverage": 0,
+            "unbuiltM2": 967,
+            "floorAreaM2": 0,
+            "far": 0,
+            "commons": {
+              "spaces": 8,
+              "areaM2": 966,
+              "waterEdgeM": 100.5,
+              "connected": 8,
+              "connectedAreaM2": 966
+            },
+            "mixedUse": {
+              "buildings": 0,
+              "activeFrontageM": 0,
+              "lotFrontageM": 0
+            }
+          }
+        },
+        "R": {
+          "lots": 0,
+          "metrics": null
+        }
+      },
+      "quay": {
+        "north": {
+          "referenceLots": 8,
+          "referenceAreaM2": 966,
+          "lotsUnchanged": 8,
+          "areaM2": {
+            "unchangedLot": 966,
+            "recutLot": 0,
+            "notInAnyLot": 0
+          },
+          "recutAreaByProgramM2": {
+            "procedural": 0,
+            "M": 0,
+            "W": 0,
+            "R": 0
+          },
+          "unchangedAreaByProgramM2": {
+            "procedural": 0,
+            "M": 0,
+            "W": 966,
+            "R": 0
+          },
+          "changedReferenceLots": []
+        },
+        "south": {
+          "referenceLots": 8,
+          "referenceAreaM2": 1245,
+          "lotsUnchanged": 8,
+          "areaM2": {
+            "unchangedLot": 1245,
+            "recutLot": 0,
+            "notInAnyLot": 0
+          },
+          "recutAreaByProgramM2": {
+            "procedural": 0,
+            "M": 0,
+            "W": 0,
+            "R": 0
+          },
+          "unchangedAreaByProgramM2": {
+            "procedural": 1245,
+            "M": 0,
+            "W": 0,
+            "R": 0
+          },
+          "changedReferenceLots": []
+        }
+      },
+      "referenceLotIdentity": {
+        "north": [
+          {
+            "referenceId": "BA466_301-P1ecroeh17o6m1o",
+            "currentId": "BA466_301-P1ecroeh17o6m1o",
+            "sameId": true,
+            "blockId": "BA466_301"
+          },
+          {
+            "referenceId": "BA466_301-P17xgmrn1c2muhu",
+            "currentId": "BA466_301-P17xgmrn1c2muhu",
+            "sameId": true,
+            "blockId": "BA466_301"
+          },
+          {
+            "referenceId": "BA466_301-P1ajam4b15xz4zi",
+            "currentId": "BA466_301-P1ajam4b15xz4zi",
+            "sameId": true,
+            "blockId": "BA466_301"
+          },
+          {
+            "referenceId": "BA466_301-P1mkwiv00iz9nj1",
+            "currentId": "BA466_301-P1mkwiv00iz9nj1",
+            "sameId": true,
+            "blockId": "BA466_301"
+          },
+          {
+            "referenceId": "BA466_301-P1pbfw1i0iie723",
+            "currentId": "BA466_301-P1pbfw1i0iie723",
+            "sameId": true,
+            "blockId": "BA466_301"
+          },
+          {
+            "referenceId": "BA466_301-P17c19d61rv4lo7",
+            "currentId": "BA466_301-P17c19d61rv4lo7",
+            "sameId": true,
+            "blockId": "BA466_301"
+          },
+          {
+            "referenceId": "BA466_301-P1n3cacv1qrhvo6",
+            "currentId": "BA466_301-P1n3cacv1qrhvo6",
+            "sameId": true,
+            "blockId": "BA466_301"
+          },
+          {
+            "referenceId": "BA466_301-P1kqsszh1dpb6rc",
+            "currentId": "BA466_301-P1kqsszh1dpb6rc",
+            "sameId": true,
+            "blockId": "BA466_301"
+          }
+        ],
+        "south": [
+          {
+            "referenceId": "BA483_378-P0yomrke140eotj",
+            "currentId": "BA483_378-P0fx5evx1ho9m74",
+            "sameId": false,
+            "blockId": "BA483_378"
+          },
+          {
+            "referenceId": "BA483_378-P03aa9py0vmhcvz",
+            "currentId": "BA483_378-P1mol8ny0pasfqz",
+            "sameId": false,
+            "blockId": "BA483_378"
+          },
+          {
+            "referenceId": "BA483_378-P0qfnaae0e7w4xr",
+            "currentId": "BA483_378-P04l4kcw1psyc59",
+            "sameId": false,
+            "blockId": "BA483_378"
+          },
+          {
+            "referenceId": "BA483_378-P1ei1r6801knp3x",
+            "currentId": "BA483_378-P1cbc2zx1xnrgy0",
+            "sameId": false,
+            "blockId": "BA483_378"
+          },
+          {
+            "referenceId": "BA483_378-P02vykr608ybfon",
+            "currentId": "BA483_378-P1u79vfm1gqb4er",
+            "sameId": false,
+            "blockId": "BA483_378"
+          },
+          {
+            "referenceId": "BA483_378-P0bbutf80ucx8xd",
+            "currentId": "BA483_378-P1xny6j40dbzcrh",
+            "sameId": false,
+            "blockId": "BA483_378"
+          },
+          {
+            "referenceId": "BA483_378-P1igmquz0cb8oui",
+            "currentId": "BA483_378-P1907sai025k45z",
+            "sameId": false,
+            "blockId": "BA483_378"
+          },
+          {
+            "referenceId": "BA483_378-P0h3c8qy0oawwwz",
+            "currentId": "BA483_378-P1i5gljf1goy936",
+            "sameId": false,
+            "blockId": "BA483_378"
+          }
+        ]
+      },
+      "quayLotMetrics": {
+        "north": {
+          "lots": 8,
+          "lotAreaM2": 967,
+          "landAreaByProgramM2": {
+            "procedural": 0,
+            "R": 0,
+            "M": 0,
+            "W": 966
+          },
+          "buildings": 0,
+          "footprintM2": 0,
+          "siteCoverage": 0,
+          "floorAreaM2": 0,
+          "far": 0,
+          "commons": {
+            "spaces": 8,
+            "areaM2": 966,
+            "waterEdgeM": 100.5,
+            "connected": 8,
+            "connectedAreaM2": 966
+          },
+          "mixedUse": {
+            "buildings": 0,
+            "activeFrontageM": 0,
+            "lotFrontageM": 0
+          }
+        },
+        "south": {
+          "lots": 8,
+          "lotAreaM2": 1244,
+          "landAreaByProgramM2": {
+            "procedural": 1244,
+            "R": 0,
+            "M": 0,
+            "W": 0
+          },
+          "buildings": 6,
+          "footprintM2": 811,
+          "siteCoverage": 0.652,
+          "floorAreaM2": 18444,
+          "far": 14.83,
+          "commons": {
+            "spaces": 0,
+            "areaM2": 0,
+            "waterEdgeM": 0,
+            "connected": 0,
+            "connectedAreaM2": 0
+          },
+          "mixedUse": {
+            "buildings": 0,
+            "activeFrontageM": 0,
+            "lotFrontageM": 0
+          }
+        }
+      },
+      "c2LandingToQuayM": {
+        "north": 21.1,
+        "south": 20.3
+      }
+    },
+    "P2-S1": {
+      "id": "P2-S1",
+      "crossing": "P2",
+      "crossingLabel": "C2 at P2 anchor (2020, 1214)",
+      "southProgram": "S1",
+      "southProgramLabel": "south bank Mixed Use as in F (north bank Waterfront Commons)",
+      "input": {
+        "seed": 6202,
+        "urbanSeed": 620221,
+        "cell": {
+          "gx": 2,
+          "gy": 1
+        },
+        "generator": "HYBRID-01.5 v1 (refine on by default; refine: false = HYBRID-01 v1)",
+        "controlPoints": [
+          {
+            "x": 1830,
+            "z": 1180
+          },
+          {
+            "x": 1990,
+            "z": 1110
+          },
+          {
+            "x": 2210,
+            "z": 1050
+          },
+          {
+            "x": 2240,
+            "z": 820
+          }
+        ],
+        "preset": "grid",
+        "canal": {
+          "points": [
+            {
+              "x": 2090,
+              "z": 1212
+            },
+            {
+              "x": 1990,
+              "z": 1215
+            },
+            {
+              "x": 1860,
+              "z": 1225
+            }
+          ]
+        },
+        "bridgeEdits": {
+          "C2": {
+            "anchor": {
+              "x": 2020,
+              "z": 1214
+            },
+            "target": "K1"
+          }
+        },
+        "dna": [
+          {
+            "x": 1880,
+            "z": 915,
+            "r": 60,
+            "s": 1,
+            "t": "a"
+          },
+          {
+            "x": 1880,
+            "z": 960,
+            "r": 60,
+            "s": -1,
+            "t": "a"
+          },
+          {
+            "x": 1880,
+            "z": 1005,
+            "r": 60,
+            "s": 1,
+            "t": "a"
+          },
+          {
+            "x": 1925,
+            "z": 915,
+            "r": 60,
+            "s": -1,
+            "t": "a"
+          },
+          {
+            "x": 1925,
+            "z": 960,
+            "r": 60,
+            "s": 1,
+            "t": "a"
+          },
+          {
+            "x": 1925,
+            "z": 1005,
+            "r": 60,
+            "s": -1,
+            "t": "a"
+          },
+          {
+            "x": 1970,
+            "z": 915,
+            "r": 60,
+            "s": 1,
+            "t": "a"
+          },
+          {
+            "x": 1970,
+            "z": 960,
+            "r": 60,
+            "s": -1,
+            "t": "a"
+          },
+          {
+            "x": 1970,
+            "z": 1005,
+            "r": 60,
+            "s": 1,
+            "t": "a"
+          }
+        ],
+        "density": [
+          {
+            "x": 1990,
+            "z": 1195,
+            "r": 110,
+            "s": 0.3
+          }
+        ],
+        "landUse": [
+          {
+            "id": "BA466_301-P17c19d61rv4lo7",
+            "p": "W",
+            "ax": 1962.9,
+            "az": 1190.1,
+            "a": 170
+          },
+          {
+            "id": "BA466_301-P17xgmrn1c2muhu",
+            "p": "W",
+            "ax": 1925.8,
+            "az": 1197.1,
+            "a": 123
+          },
+          {
+            "id": "BA466_301-P1ajam4b15xz4zi",
+            "p": "W",
+            "ax": 1935.9,
+            "az": 1197.3,
+            "a": 118
+          },
+          {
+            "id": "BA466_301-P1ecroeh17o6m1o",
+            "p": "W",
+            "ax": 1916.1,
+            "az": 1197.7,
+            "a": 83
+          },
+          {
+            "id": "BA466_301-P1kqsszh1dpb6rc",
+            "p": "W",
+            "ax": 1975.1,
+            "az": 1188.1,
+            "a": 214
+          },
+          {
+            "id": "BA466_301-P1mkwiv00iz9nj1",
+            "p": "W",
+            "ax": 1945.7,
+            "az": 1195.5,
+            "a": 84
+          },
+          {
+            "id": "BA466_301-P1n3cacv1qrhvo6",
+            "p": "W",
+            "ax": 1971.1,
+            "az": 1194.8,
+            "a": 83
+          },
+          {
+            "id": "BA466_301-P1pbfw1i0iie723",
+            "p": "W",
+            "ax": 1952.7,
+            "az": 1196,
+            "a": 91
+          },
+          {
+            "id": "BA483_378-P02vykr608ybfon",
+            "p": "M",
+            "ax": 1957,
+            "az": 1241.8,
+            "a": 139
+          },
+          {
+            "id": "BA483_378-P03aa9py0vmhcvz",
+            "p": "M",
+            "ax": 1926.9,
+            "az": 1246.6,
+            "a": 145
+          },
+          {
+            "id": "BA483_378-P0bbutf80ucx8xd",
+            "p": "M",
+            "ax": 1964.4,
+            "az": 1245.6,
+            "a": 156
+          },
+          {
+            "id": "BA483_378-P0h3c8qy0oawwwz",
+            "p": "M",
+            "ax": 1982.7,
+            "az": 1245.2,
+            "a": 175
+          },
+          {
+            "id": "BA483_378-P0qfnaae0e7w4xr",
+            "p": "M",
+            "ax": 1936.9,
+            "az": 1242.9,
+            "a": 148
+          },
+          {
+            "id": "BA483_378-P0yomrke140eotj",
+            "p": "M",
+            "ax": 1918.8,
+            "az": 1243.9,
+            "a": 154
+          },
+          {
+            "id": "BA483_378-P1ei1r6801knp3x",
+            "p": "M",
+            "ax": 1945.7,
+            "az": 1245.6,
+            "a": 185
+          },
+          {
+            "id": "BA483_378-P1igmquz0cb8oui",
+            "p": "M",
+            "ax": 1975.1,
+            "az": 1240.8,
+            "a": 142
+          }
+        ]
+      },
+      "valid": true,
+      "integrity": {
+        "valid": true,
+        "exactRoadSamplesInWater": 0,
+        "exactBuildingsInWater": 0,
+        "roadSamplesInsideBuildings": 0,
+        "roadCanalCrossings": 0,
+        "selfIntersectingParcels": 0
+      },
+      "signatures": {
+        "network": "4FD6DD85",
+        "blocks": "2FEAF802",
+        "parcels": "69183F67",
+        "buildings": "2AFFF938"
+      },
+      "geometryHash": "547d71f0",
+      "reproduced": {
+        "signaturesEqual": true,
+        "geometryHashEqual": true
+      },
+      "timingMs": {
+        "first": 3231,
+        "second": 3293
+      },
+      "bridgeC2": {
+        "source": "crossing",
+        "spanM": 15,
+        "deck": {
+          "a": {
+            "x": 2002.87,
+            "z": 1207.6
+          },
+          "b": {
+            "x": 2005.48,
+            "z": 1222.37
+          }
+        }
+      },
+      "bridgesCell": [
+        "C2",
+        "M1",
+        "V1606_682",
+        "V1624_962",
+        "V1750_566",
+        "V1848_924",
+        "V2070_950",
+        "V2114_1148",
+        "V2144_1380"
+      ],
+      "route": {
+        "networkM": 124.4,
+        "completeM": 146.3,
+        "straightM": 60,
+        "snappedStraightM": 46.2,
+        "accessOffsetM": {
+          "origin": 4,
+          "destination": 17.9
+        },
+        "detourRatio": 2.69,
+        "bridgesUsed": [
+          "C2"
+        ]
+      },
+      "metrics": {
+        "landComponents": {
+          "cell": 2,
+          "generator": 2
+        },
+        "blocks": {
+          "cell": 53
+        },
+        "parcels": {
+          "study": 443,
+          "cell": 1409
+        },
+        "buildings": {
+          "study": 389,
+          "cell": 1207
+        },
+        "landRoadM": {
+          "study": 4902,
+          "cell": 11140
+        },
+        "waterAreaM2": {
+          "study": 37104
+        },
+        "bridges": {
+          "cell": 9,
+          "study": 5
+        },
+        "conflicts": {
+          "exact": {
+            "field": "phi_total (authoritative water incl. the designer canal), whole cell",
+            "roadSamplesInWater": 0,
+            "buildingsInWater": 0
+          },
+          "planningGrid": {
+            "roadSamplesInWater": 0,
+            "roadsCrossingCanals": 0,
+            "buildingsInWater": 0,
+            "buildingsTouchingBankCells": 1
+          }
+        }
+      },
+      "landUseReport": {
+        "overrides": 16,
+        "byId": 8,
+        "byAnchor": [
+          {
+            "from": "BA483_378-P02vykr608ybfon",
+            "to": "BA483_378-P1u79vfm1gqb4er",
+            "program": "M"
+          },
+          {
+            "from": "BA483_378-P03aa9py0vmhcvz",
+            "to": "BA483_378-P1mol8ny0pasfqz",
+            "program": "M"
+          },
+          {
+            "from": "BA483_378-P0bbutf80ucx8xd",
+            "to": "BA483_378-P1xny6j40dbzcrh",
+            "program": "M"
+          },
+          {
+            "from": "BA483_378-P0h3c8qy0oawwwz",
+            "to": "BA483_378-P1i5gljf1goy936",
+            "program": "M"
+          },
+          {
+            "from": "BA483_378-P0qfnaae0e7w4xr",
+            "to": "BA483_378-P04l4kcw1psyc59",
+            "program": "M"
+          },
+          {
+            "from": "BA483_378-P0yomrke140eotj",
+            "to": "BA483_378-P0fx5evx1ho9m74",
+            "program": "M"
+          },
+          {
+            "from": "BA483_378-P1ei1r6801knp3x",
+            "to": "BA483_378-P1cbc2zx1xnrgy0",
+            "program": "M"
+          },
+          {
+            "from": "BA483_378-P1igmquz0cb8oui",
+            "to": "BA483_378-P1907sai025k45z",
+            "program": "M"
+          }
+        ],
+        "conflicts": [],
+        "applied": 16,
+        "programs": {
+          "W": 8,
+          "M": 8
+        }
+      },
+      "program": {
+        "M": {
+          "lots": 8,
+          "metrics": {
+            "lots": 8,
+            "lotAreaM2": 1244,
+            "landAreaByProgramM2": {
+              "procedural": 0,
+              "R": 0,
+              "M": 1244,
+              "W": 0
+            },
+            "buildings": 8,
+            "builtLots": 8,
+            "footprintM2": 1165,
+            "siteCoverage": 0.937,
+            "unbuiltM2": 78,
+            "floorAreaM2": 26150,
+            "far": 21.03,
+            "commons": {
+              "spaces": 0,
+              "areaM2": 0,
+              "waterEdgeM": 0,
+              "connected": 0,
+              "connectedAreaM2": 0
+            },
+            "mixedUse": {
+              "buildings": 8,
+              "activeFrontageM": 37.2,
+              "lotFrontageM": 75.7
+            }
+          }
+        },
+        "W": {
+          "lots": 8,
+          "metrics": {
+            "lots": 8,
+            "lotAreaM2": 967,
+            "landAreaByProgramM2": {
+              "procedural": 0,
+              "R": 0,
+              "M": 0,
+              "W": 966
+            },
+            "buildings": 0,
+            "builtLots": 0,
+            "footprintM2": 0,
+            "siteCoverage": 0,
+            "unbuiltM2": 967,
+            "floorAreaM2": 0,
+            "far": 0,
+            "commons": {
+              "spaces": 8,
+              "areaM2": 966,
+              "waterEdgeM": 100.5,
+              "connected": 8,
+              "connectedAreaM2": 966
+            },
+            "mixedUse": {
+              "buildings": 0,
+              "activeFrontageM": 0,
+              "lotFrontageM": 0
+            }
+          }
+        },
+        "R": {
+          "lots": 0,
+          "metrics": null
+        }
+      },
+      "quay": {
+        "north": {
+          "referenceLots": 8,
+          "referenceAreaM2": 966,
+          "lotsUnchanged": 8,
+          "areaM2": {
+            "unchangedLot": 966,
+            "recutLot": 0,
+            "notInAnyLot": 0
+          },
+          "recutAreaByProgramM2": {
+            "procedural": 0,
+            "M": 0,
+            "W": 0,
+            "R": 0
+          },
+          "unchangedAreaByProgramM2": {
+            "procedural": 0,
+            "M": 0,
+            "W": 966,
+            "R": 0
+          },
+          "changedReferenceLots": []
+        },
+        "south": {
+          "referenceLots": 8,
+          "referenceAreaM2": 1245,
+          "lotsUnchanged": 8,
+          "areaM2": {
+            "unchangedLot": 1245,
+            "recutLot": 0,
+            "notInAnyLot": 0
+          },
+          "recutAreaByProgramM2": {
+            "procedural": 0,
+            "M": 0,
+            "W": 0,
+            "R": 0
+          },
+          "unchangedAreaByProgramM2": {
+            "procedural": 0,
+            "M": 1245,
+            "W": 0,
+            "R": 0
+          },
+          "changedReferenceLots": []
+        }
+      },
+      "referenceLotIdentity": {
+        "north": [
+          {
+            "referenceId": "BA466_301-P1ecroeh17o6m1o",
+            "currentId": "BA466_301-P1ecroeh17o6m1o",
+            "sameId": true,
+            "blockId": "BA466_301"
+          },
+          {
+            "referenceId": "BA466_301-P17xgmrn1c2muhu",
+            "currentId": "BA466_301-P17xgmrn1c2muhu",
+            "sameId": true,
+            "blockId": "BA466_301"
+          },
+          {
+            "referenceId": "BA466_301-P1ajam4b15xz4zi",
+            "currentId": "BA466_301-P1ajam4b15xz4zi",
+            "sameId": true,
+            "blockId": "BA466_301"
+          },
+          {
+            "referenceId": "BA466_301-P1mkwiv00iz9nj1",
+            "currentId": "BA466_301-P1mkwiv00iz9nj1",
+            "sameId": true,
+            "blockId": "BA466_301"
+          },
+          {
+            "referenceId": "BA466_301-P1pbfw1i0iie723",
+            "currentId": "BA466_301-P1pbfw1i0iie723",
+            "sameId": true,
+            "blockId": "BA466_301"
+          },
+          {
+            "referenceId": "BA466_301-P17c19d61rv4lo7",
+            "currentId": "BA466_301-P17c19d61rv4lo7",
+            "sameId": true,
+            "blockId": "BA466_301"
+          },
+          {
+            "referenceId": "BA466_301-P1n3cacv1qrhvo6",
+            "currentId": "BA466_301-P1n3cacv1qrhvo6",
+            "sameId": true,
+            "blockId": "BA466_301"
+          },
+          {
+            "referenceId": "BA466_301-P1kqsszh1dpb6rc",
+            "currentId": "BA466_301-P1kqsszh1dpb6rc",
+            "sameId": true,
+            "blockId": "BA466_301"
+          }
+        ],
+        "south": [
+          {
+            "referenceId": "BA483_378-P0yomrke140eotj",
+            "currentId": "BA483_378-P0fx5evx1ho9m74",
+            "sameId": false,
+            "blockId": "BA483_378"
+          },
+          {
+            "referenceId": "BA483_378-P03aa9py0vmhcvz",
+            "currentId": "BA483_378-P1mol8ny0pasfqz",
+            "sameId": false,
+            "blockId": "BA483_378"
+          },
+          {
+            "referenceId": "BA483_378-P0qfnaae0e7w4xr",
+            "currentId": "BA483_378-P04l4kcw1psyc59",
+            "sameId": false,
+            "blockId": "BA483_378"
+          },
+          {
+            "referenceId": "BA483_378-P1ei1r6801knp3x",
+            "currentId": "BA483_378-P1cbc2zx1xnrgy0",
+            "sameId": false,
+            "blockId": "BA483_378"
+          },
+          {
+            "referenceId": "BA483_378-P02vykr608ybfon",
+            "currentId": "BA483_378-P1u79vfm1gqb4er",
+            "sameId": false,
+            "blockId": "BA483_378"
+          },
+          {
+            "referenceId": "BA483_378-P0bbutf80ucx8xd",
+            "currentId": "BA483_378-P1xny6j40dbzcrh",
+            "sameId": false,
+            "blockId": "BA483_378"
+          },
+          {
+            "referenceId": "BA483_378-P1igmquz0cb8oui",
+            "currentId": "BA483_378-P1907sai025k45z",
+            "sameId": false,
+            "blockId": "BA483_378"
+          },
+          {
+            "referenceId": "BA483_378-P0h3c8qy0oawwwz",
+            "currentId": "BA483_378-P1i5gljf1goy936",
+            "sameId": false,
+            "blockId": "BA483_378"
+          }
+        ]
+      },
+      "quayLotMetrics": {
+        "north": {
+          "lots": 8,
+          "lotAreaM2": 967,
+          "landAreaByProgramM2": {
+            "procedural": 0,
+            "R": 0,
+            "M": 0,
+            "W": 966
+          },
+          "buildings": 0,
+          "footprintM2": 0,
+          "siteCoverage": 0,
+          "floorAreaM2": 0,
+          "far": 0,
+          "commons": {
+            "spaces": 8,
+            "areaM2": 966,
+            "waterEdgeM": 100.5,
+            "connected": 8,
+            "connectedAreaM2": 966
+          },
+          "mixedUse": {
+            "buildings": 0,
+            "activeFrontageM": 0,
+            "lotFrontageM": 0
+          }
+        },
+        "south": {
+          "lots": 8,
+          "lotAreaM2": 1244,
+          "landAreaByProgramM2": {
+            "procedural": 0,
+            "R": 0,
+            "M": 1244,
+            "W": 0
+          },
+          "buildings": 8,
+          "footprintM2": 1165,
+          "siteCoverage": 0.937,
+          "floorAreaM2": 26150,
+          "far": 21.03,
+          "commons": {
+            "spaces": 0,
+            "areaM2": 0,
+            "waterEdgeM": 0,
+            "connected": 0,
+            "connectedAreaM2": 0
+          },
+          "mixedUse": {
+            "buildings": 8,
+            "activeFrontageM": 37.2,
+            "lotFrontageM": 75.7
+          }
+        }
+      },
+      "c2LandingToQuayM": {
+        "north": 21.1,
+        "south": 20.3
+      }
+    }
+  },
+  "crossingEffects": {
+    "P1vsX0-S0": {
+      "ref": "X0-S0",
+      "cur": "P1-S0",
+      "identical": false,
+      "bridges": {
+        "added": [
+          "C2"
+        ],
+        "removed": [],
+        "moved": []
+      },
+      "roadM": {
+        "added": {
+          "study": 8,
+          "cell": 8
+        },
+        "removed": {
+          "study": 0,
+          "cell": 0
+        }
+      },
+      "bridgeDeckM": {
+        "added": {
+          "study": 15,
+          "cell": 15
+        },
+        "removed": {
+          "study": 0,
+          "cell": 0
+        }
+      },
+      "blocks": {
+        "added": 4,
+        "removed": 3
+      },
+      "parcels": {
+        "added": 1,
+        "removed": 1,
+        "perturbedWithin5cm": 3
+      },
+      "buildings": {
+        "added": 2,
+        "removed": 2,
+        "heightChanged": 0
+      },
+      "attribution": {
+        "identityOnly": 15,
+        "parcelsRemoved": {
+          "total": 1,
+          "explainedByBlock": 0,
+          "explainedByNearbyChange": 1,
+          "propagatedInReshapedBlock": 0,
+          "propagatedAlongChangedStreet": 0,
+          "unexplained": 0,
+          "propagatedAreaM2": 0,
+          "unexplainedAreaM2": 0,
+          "areaM2": 119,
+          "byDistanceM": {
+            "≤10": 1
+          }
+        },
+        "parcelsAdded": {
+          "total": 1,
+          "explainedByBlock": 0,
+          "explainedByNearbyChange": 1,
+          "propagatedInReshapedBlock": 0,
+          "propagatedAlongChangedStreet": 0,
+          "unexplained": 0,
+          "propagatedAreaM2": 0,
+          "unexplainedAreaM2": 0,
+          "areaM2": 120,
+          "byDistanceM": {
+            "≤10": 1
+          }
+        }
+      },
+      "consequences": {
+        "totals": {
+          "direct": 6,
+          "secondary": 0,
+          "unexpected": 0
+        },
+        "classes": {
+          "direct": {
+            "building added": 2,
+            "building removed": 2,
+            "building height": 0,
+            "lot added": 1,
+            "lot removed": 1
+          },
+          "secondary": {
+            "building added": 0,
+            "building removed": 0,
+            "building height": 0,
+            "lot added": 0,
+            "lot removed": 0
+          },
+          "unexpected": {
+            "building added": 0,
+            "building removed": 0,
+            "building height": 0,
+            "lot added": 0,
+            "lot removed": 0
+          }
+        }
+      },
+      "changedLotKeys": {
+        "removed": [
+          "203797,123000|204300,122998|204400,122942|204452,123000|204545,124700|204520,124800|204000,124834|203898,124800"
+        ],
+        "added": [
+          "203797,123000|204200,122998|204300,122925|204400,122941|204452,123000|204545,124700|204520,124800|204000,124834|203898,124800"
+        ]
+      },
+      "changedLots": [
+        {
+          "side": "removed",
+          "centroid": {
+            "x": 2042.4,
+            "z": 1238.8
+          },
+          "areaM2": 119,
+          "vertices": 8,
+          "blockId": "BA483_378",
+          "program": null,
+          "counterpart": {
+            "centroidDistM": 1.068,
+            "maxVertexShiftM": null,
+            "sameVertexCount": false,
+            "areaDiffM2": 0.75
+          },
+          "distToDeckM": {
+            "P1": 27,
+            "P2": 40
+          },
+          "overlapsReferenceK1Lot": false
+        },
+        {
+          "side": "added",
+          "centroid": {
+            "x": 2042.3,
+            "z": 1237.8
+          },
+          "areaM2": 120,
+          "vertices": 9,
+          "blockId": "BA483_378",
+          "program": null,
+          "counterpart": {
+            "centroidDistM": 1.068,
+            "maxVertexShiftM": null,
+            "sameVertexCount": false,
+            "areaDiffM2": -0.75
+          },
+          "distToDeckM": {
+            "P1": 26,
+            "P2": 40
+          },
+          "overlapsReferenceK1Lot": false
+        }
+      ],
+      "changedBuildings": [
+        {
+          "side": "removed",
+          "centroid": {
+            "x": 2042.2,
+            "z": 1239
+          },
+          "footprintM2": 99,
+          "height": 97.2,
+          "onLotCentroid": {
+            "x": 2042.4,
+            "z": 1238.8
+          },
+          "program": null,
+          "distToDeckM": {
+            "P1": 27,
+            "P2": 40
+          }
+        },
+        {
+          "side": "removed",
+          "centroid": {
+            "x": 2049.2,
+            "z": 1237
+          },
+          "footprintM2": 98,
+          "height": 93.60000000000001,
+          "onLotCentroid": {
+            "x": 2048.9,
+            "z": 1237.9
+          },
+          "program": null,
+          "distToDeckM": {
+            "P1": 21,
+            "P2": 46
+          }
+        },
+        {
+          "side": "added",
+          "centroid": {
+            "x": 2041.7,
+            "z": 1238
+          },
+          "footprintM2": 99,
+          "height": 97.2,
+          "onLotCentroid": {
+            "x": 2042.3,
+            "z": 1237.8
+          },
+          "program": null,
+          "distToDeckM": {
+            "P1": 27,
+            "P2": 39
+          }
+        },
+        {
+          "side": "added",
+          "centroid": {
+            "x": 2049.1,
+            "z": 1237
+          },
+          "footprintM2": 98,
+          "height": 93.60000000000001,
+          "onLotCentroid": {
+            "x": 2048.9,
+            "z": 1237.8
+          },
+          "program": null,
+          "distToDeckM": {
+            "P1": 21,
+            "P2": 46
+          }
+        }
+      ],
+      "quayOverlapM2": {
+        "southRemovedLots": 0,
+        "southAddedLots": 0,
+        "northRemovedLots": 0,
+        "northAddedLots": 0
+      },
+      "routeM": [
+        398.7,
+        126.4
+      ]
+    },
+    "P2vsX0-S0": {
+      "ref": "X0-S0",
+      "cur": "P2-S0",
+      "identical": false,
+      "bridges": {
+        "added": [
+          "C2"
+        ],
+        "removed": [],
+        "moved": []
+      },
+      "roadM": {
+        "added": {
+          "study": 9,
+          "cell": 9
+        },
+        "removed": {
+          "study": 0,
+          "cell": 0
+        }
+      },
+      "bridgeDeckM": {
+        "added": {
+          "study": 15,
+          "cell": 15
+        },
+        "removed": {
+          "study": 0,
+          "cell": 0
+        }
+      },
+      "blocks": {
+        "added": 4,
+        "removed": 3
+      },
+      "parcels": {
+        "added": 0,
+        "removed": 0,
+        "perturbedWithin5cm": 1
+      },
+      "buildings": {
+        "added": 0,
+        "removed": 0,
+        "heightChanged": 0
+      },
+      "attribution": {
+        "identityOnly": 16,
+        "parcelsRemoved": {
+          "total": 0,
+          "explainedByBlock": 0,
+          "explainedByNearbyChange": 0,
+          "propagatedInReshapedBlock": 0,
+          "propagatedAlongChangedStreet": 0,
+          "unexplained": 0,
+          "propagatedAreaM2": 0,
+          "unexplainedAreaM2": 0,
+          "areaM2": 0,
+          "byDistanceM": {}
+        },
+        "parcelsAdded": {
+          "total": 0,
+          "explainedByBlock": 0,
+          "explainedByNearbyChange": 0,
+          "propagatedInReshapedBlock": 0,
+          "propagatedAlongChangedStreet": 0,
+          "unexplained": 0,
+          "propagatedAreaM2": 0,
+          "unexplainedAreaM2": 0,
+          "areaM2": 0,
+          "byDistanceM": {}
+        }
+      },
+      "consequences": {
+        "totals": {
+          "direct": 0,
+          "secondary": 0,
+          "unexpected": 0
+        },
+        "classes": {
+          "direct": {
+            "building added": 0,
+            "building removed": 0,
+            "building height": 0,
+            "lot added": 0,
+            "lot removed": 0
+          },
+          "secondary": {
+            "building added": 0,
+            "building removed": 0,
+            "building height": 0,
+            "lot added": 0,
+            "lot removed": 0
+          },
+          "unexpected": {
+            "building added": 0,
+            "building removed": 0,
+            "building height": 0,
+            "lot added": 0,
+            "lot removed": 0
+          }
+        }
+      },
+      "changedLotKeys": {
+        "removed": [],
+        "added": []
+      },
+      "changedLots": [],
+      "changedBuildings": [],
+      "quayOverlapM2": {
+        "southRemovedLots": 0,
+        "southAddedLots": 0,
+        "northRemovedLots": 0,
+        "northAddedLots": 0
+      },
+      "routeM": [
+        398.7,
+        124.4
+      ]
+    },
+    "P2vsP1-S0": {
+      "ref": "P1-S0",
+      "cur": "P2-S0",
+      "identical": false,
+      "bridges": {
+        "added": [],
+        "removed": [],
+        "moved": [
+          {
+            "id": "C2",
+            "shiftM": 55.9
+          }
+        ]
+      },
+      "roadM": {
+        "added": {
+          "study": 9,
+          "cell": 9
+        },
+        "removed": {
+          "study": 8,
+          "cell": 8
+        }
+      },
+      "bridgeDeckM": {
+        "added": {
+          "study": 15,
+          "cell": 15
+        },
+        "removed": {
+          "study": 15,
+          "cell": 15
+        }
+      },
+      "blocks": {
+        "added": 4,
+        "removed": 4
+      },
+      "parcels": {
+        "added": 4,
+        "removed": 4,
+        "perturbedWithin5cm": 1
+      },
+      "buildings": {
+        "added": 2,
+        "removed": 2,
+        "heightChanged": 0
+      },
+      "attribution": {
+        "identityOnly": 14,
+        "parcelsRemoved": {
+          "total": 4,
+          "explainedByBlock": 0,
+          "explainedByNearbyChange": 4,
+          "propagatedInReshapedBlock": 0,
+          "propagatedAlongChangedStreet": 0,
+          "unexplained": 0,
+          "propagatedAreaM2": 0,
+          "unexplainedAreaM2": 0,
+          "areaM2": 540,
+          "byDistanceM": {
+            "≤10": 4
+          }
+        },
+        "parcelsAdded": {
+          "total": 4,
+          "explainedByBlock": 0,
+          "explainedByNearbyChange": 4,
+          "propagatedInReshapedBlock": 0,
+          "propagatedAlongChangedStreet": 0,
+          "unexplained": 0,
+          "propagatedAreaM2": 0,
+          "unexplainedAreaM2": 0,
+          "areaM2": 539,
+          "byDistanceM": {
+            "≤10": 4
+          }
+        }
+      },
+      "consequences": {
+        "totals": {
+          "direct": 12,
+          "secondary": 0,
+          "unexpected": 0
+        },
+        "classes": {
+          "direct": {
+            "building added": 2,
+            "building removed": 2,
+            "building height": 0,
+            "lot added": 4,
+            "lot removed": 4
+          },
+          "secondary": {
+            "building added": 0,
+            "building removed": 0,
+            "building height": 0,
+            "lot added": 0,
+            "lot removed": 0
+          },
+          "unexpected": {
+            "building added": 0,
+            "building removed": 0,
+            "building height": 0,
+            "lot added": 0,
+            "lot removed": 0
+          }
+        }
+      },
+      "changedLotKeys": {
+        "removed": [
+          "199421,123200|199860,123200|199971,125000|199800,125067|199053,125100|199009,125000|198913,123300|199000,123234",
+          "201194,123100|201527,123100|201624,124900|201500,124970|201000,125001|200962,124900|200866,123200|200900,123149|201000,123113",
+          "203797,123000|204200,122998|204300,122925|204400,122941|204452,123000|204545,124700|204520,124800|204000,124834|203898,124800",
+          "204741,122900|205291,122900|205355,124000|205343,124100|204800,124757|204700,124785|204645,124700|204549,123000|204600,122923"
+        ],
+        "added": [
+          "199427,123200|199859,123200|199971,125000|199800,125067|199053,125100|199009,125000|198913,123300|199000,123234",
+          "201201,123100|201527,123100|201624,124900|201500,124970|201000,125001|200962,124900|200866,123200|200900,123150|201000,123113",
+          "203797,123000|204300,122998|204400,122942|204452,123000|204545,124700|204520,124800|204000,124834|203898,124800",
+          "204748,122900|205291,122900|205355,124000|205343,124100|204800,124757|204700,124785|204645,124700|204549,123000|204600,122924"
+        ]
+      },
+      "changedLots": [
+        {
+          "side": "removed",
+          "centroid": {
+            "x": 1993.8,
+            "z": 1241.4
+          },
+          "areaM2": 178,
+          "vertices": 8,
+          "blockId": "BA483_378",
+          "program": null,
+          "counterpart": {
+            "centroidDistM": 0.006,
+            "maxVertexShiftM": 0.06,
+            "sameVertexCount": true,
+            "areaDiffM2": -0.1
+          },
+          "distToDeckM": {
+            "P1": 71,
+            "P2": 22
+          },
+          "overlapsReferenceK1Lot": false
+        },
+        {
+          "side": "removed",
+          "centroid": {
+            "x": 2011.7,
+            "z": 1239.4
+          },
+          "areaM2": 124,
+          "vertices": 9,
+          "blockId": "BA483_378",
+          "program": null,
+          "counterpart": {
+            "centroidDistM": 0.008,
+            "maxVertexShiftM": 0.07,
+            "sameVertexCount": true,
+            "areaDiffM2": -0.01
+          },
+          "distToDeckM": {
+            "P1": 53,
+            "P2": 18
+          },
+          "overlapsReferenceK1Lot": false
+        },
+        {
+          "side": "removed",
+          "centroid": {
+            "x": 2042.3,
+            "z": 1237.8
+          },
+          "areaM2": 120,
+          "vertices": 9,
+          "blockId": "BA483_378",
+          "program": null,
+          "counterpart": {
+            "centroidDistM": 1.068,
+            "maxVertexShiftM": null,
+            "sameVertexCount": false,
+            "areaDiffM2": -0.75
+          },
+          "distToDeckM": {
+            "P1": 26,
+            "P2": 40
+          },
+          "overlapsReferenceK1Lot": false
+        },
+        {
+          "side": "removed",
+          "centroid": {
+            "x": 2048.9,
+            "z": 1237.8
+          },
+          "areaM2": 118,
+          "vertices": 9,
+          "blockId": "BA483_378",
+          "program": null,
+          "counterpart": {
+            "centroidDistM": 0.008,
+            "maxVertexShiftM": 0.07,
+            "sameVertexCount": true,
+            "areaDiffM2": -0.02
+          },
+          "distToDeckM": {
+            "P1": 22,
+            "P2": 46
+          },
+          "overlapsReferenceK1Lot": false
+        },
+        {
+          "side": "added",
+          "centroid": {
+            "x": 1993.8,
+            "z": 1241.4
+          },
+          "areaM2": 178,
+          "vertices": 8,
+          "blockId": "BA483_378",
+          "program": null,
+          "counterpart": {
+            "centroidDistM": 0.006,
+            "maxVertexShiftM": 0.06,
+            "sameVertexCount": true,
+            "areaDiffM2": 0.1
+          },
+          "distToDeckM": {
+            "P1": 71,
+            "P2": 22
+          },
+          "overlapsReferenceK1Lot": false
+        },
+        {
+          "side": "added",
+          "centroid": {
+            "x": 2011.8,
+            "z": 1239.4
+          },
+          "areaM2": 124,
+          "vertices": 9,
+          "blockId": "BA483_378",
+          "program": null,
+          "counterpart": {
+            "centroidDistM": 0.008,
+            "maxVertexShiftM": 0.07,
+            "sameVertexCount": true,
+            "areaDiffM2": 0.01
+          },
+          "distToDeckM": {
+            "P1": 53,
+            "P2": 18
+          },
+          "overlapsReferenceK1Lot": false
+        },
+        {
+          "side": "added",
+          "centroid": {
+            "x": 2042.4,
+            "z": 1238.8
+          },
+          "areaM2": 119,
+          "vertices": 8,
+          "blockId": "BA483_378",
+          "program": null,
+          "counterpart": {
+            "centroidDistM": 1.068,
+            "maxVertexShiftM": null,
+            "sameVertexCount": false,
+            "areaDiffM2": 0.75
+          },
+          "distToDeckM": {
+            "P1": 27,
+            "P2": 40
+          },
+          "overlapsReferenceK1Lot": false
+        },
+        {
+          "side": "added",
+          "centroid": {
+            "x": 2048.9,
+            "z": 1237.9
+          },
+          "areaM2": 118,
+          "vertices": 9,
+          "blockId": "BA483_378",
+          "program": null,
+          "counterpart": {
+            "centroidDistM": 0.008,
+            "maxVertexShiftM": 0.07,
+            "sameVertexCount": true,
+            "areaDiffM2": 0.02
+          },
+          "distToDeckM": {
+            "P1": 22,
+            "P2": 46
+          },
+          "overlapsReferenceK1Lot": false
+        }
+      ],
+      "changedBuildings": [
+        {
+          "side": "removed",
+          "centroid": {
+            "x": 2041.7,
+            "z": 1238
+          },
+          "footprintM2": 99,
+          "height": 97.2,
+          "onLotCentroid": {
+            "x": 2042.3,
+            "z": 1237.8
+          },
+          "program": null,
+          "distToDeckM": {
+            "P1": 27,
+            "P2": 39
+          }
+        },
+        {
+          "side": "removed",
+          "centroid": {
+            "x": 2049.1,
+            "z": 1237
+          },
+          "footprintM2": 98,
+          "height": 93.60000000000001,
+          "onLotCentroid": {
+            "x": 2048.9,
+            "z": 1237.8
+          },
+          "program": null,
+          "distToDeckM": {
+            "P1": 21,
+            "P2": 46
+          }
+        },
+        {
+          "side": "added",
+          "centroid": {
+            "x": 2042.2,
+            "z": 1239
+          },
+          "footprintM2": 99,
+          "height": 97.2,
+          "onLotCentroid": {
+            "x": 2042.4,
+            "z": 1238.8
+          },
+          "program": null,
+          "distToDeckM": {
+            "P1": 27,
+            "P2": 40
+          }
+        },
+        {
+          "side": "added",
+          "centroid": {
+            "x": 2049.2,
+            "z": 1237
+          },
+          "footprintM2": 98,
+          "height": 93.60000000000001,
+          "onLotCentroid": {
+            "x": 2048.9,
+            "z": 1237.9
+          },
+          "program": null,
+          "distToDeckM": {
+            "P1": 21,
+            "P2": 46
+          }
+        }
+      ],
+      "quayOverlapM2": {
+        "southRemovedLots": 0,
+        "southAddedLots": 0,
+        "northRemovedLots": 0,
+        "northAddedLots": 0
+      },
+      "routeM": [
+        126.4,
+        124.4
+      ]
+    },
+    "P1vsX0-S1": {
+      "ref": "X0-S1",
+      "cur": "P1-S1",
+      "identical": false,
+      "bridges": {
+        "added": [
+          "C2"
+        ],
+        "removed": [],
+        "moved": []
+      },
+      "roadM": {
+        "added": {
+          "study": 8,
+          "cell": 8
+        },
+        "removed": {
+          "study": 0,
+          "cell": 0
+        }
+      },
+      "bridgeDeckM": {
+        "added": {
+          "study": 15,
+          "cell": 15
+        },
+        "removed": {
+          "study": 0,
+          "cell": 0
+        }
+      },
+      "blocks": {
+        "added": 4,
+        "removed": 3
+      },
+      "parcels": {
+        "added": 1,
+        "removed": 1,
+        "perturbedWithin5cm": 3
+      },
+      "buildings": {
+        "added": 2,
+        "removed": 2,
+        "heightChanged": 0
+      },
+      "attribution": {
+        "identityOnly": 15,
+        "parcelsRemoved": {
+          "total": 1,
+          "explainedByBlock": 0,
+          "explainedByNearbyChange": 1,
+          "propagatedInReshapedBlock": 0,
+          "propagatedAlongChangedStreet": 0,
+          "unexplained": 0,
+          "propagatedAreaM2": 0,
+          "unexplainedAreaM2": 0,
+          "areaM2": 119,
+          "byDistanceM": {
+            "≤10": 1
+          }
+        },
+        "parcelsAdded": {
+          "total": 1,
+          "explainedByBlock": 0,
+          "explainedByNearbyChange": 1,
+          "propagatedInReshapedBlock": 0,
+          "propagatedAlongChangedStreet": 0,
+          "unexplained": 0,
+          "propagatedAreaM2": 0,
+          "unexplainedAreaM2": 0,
+          "areaM2": 120,
+          "byDistanceM": {
+            "≤10": 1
+          }
+        }
+      },
+      "consequences": {
+        "totals": {
+          "direct": 6,
+          "secondary": 0,
+          "unexpected": 0
+        },
+        "classes": {
+          "direct": {
+            "building added": 2,
+            "building removed": 2,
+            "building height": 0,
+            "lot added": 1,
+            "lot removed": 1
+          },
+          "secondary": {
+            "building added": 0,
+            "building removed": 0,
+            "building height": 0,
+            "lot added": 0,
+            "lot removed": 0
+          },
+          "unexpected": {
+            "building added": 0,
+            "building removed": 0,
+            "building height": 0,
+            "lot added": 0,
+            "lot removed": 0
+          }
+        }
+      },
+      "changedLotKeys": {
+        "removed": [
+          "203797,123000|204300,122998|204400,122942|204452,123000|204545,124700|204520,124800|204000,124834|203898,124800"
+        ],
+        "added": [
+          "203797,123000|204200,122998|204300,122925|204400,122941|204452,123000|204545,124700|204520,124800|204000,124834|203898,124800"
+        ]
+      },
+      "changedLots": [
+        {
+          "side": "removed",
+          "centroid": {
+            "x": 2042.4,
+            "z": 1238.8
+          },
+          "areaM2": 119,
+          "vertices": 8,
+          "blockId": "BA483_378",
+          "program": null,
+          "counterpart": {
+            "centroidDistM": 1.068,
+            "maxVertexShiftM": null,
+            "sameVertexCount": false,
+            "areaDiffM2": 0.75
+          },
+          "distToDeckM": {
+            "P1": 27,
+            "P2": 40
+          },
+          "overlapsReferenceK1Lot": false
+        },
+        {
+          "side": "added",
+          "centroid": {
+            "x": 2042.3,
+            "z": 1237.8
+          },
+          "areaM2": 120,
+          "vertices": 9,
+          "blockId": "BA483_378",
+          "program": null,
+          "counterpart": {
+            "centroidDistM": 1.068,
+            "maxVertexShiftM": null,
+            "sameVertexCount": false,
+            "areaDiffM2": -0.75
+          },
+          "distToDeckM": {
+            "P1": 26,
+            "P2": 40
+          },
+          "overlapsReferenceK1Lot": false
+        }
+      ],
+      "changedBuildings": [
+        {
+          "side": "removed",
+          "centroid": {
+            "x": 2042.2,
+            "z": 1239
+          },
+          "footprintM2": 99,
+          "height": 97.2,
+          "onLotCentroid": {
+            "x": 2042.4,
+            "z": 1238.8
+          },
+          "program": null,
+          "distToDeckM": {
+            "P1": 27,
+            "P2": 40
+          }
+        },
+        {
+          "side": "removed",
+          "centroid": {
+            "x": 2049.2,
+            "z": 1237
+          },
+          "footprintM2": 98,
+          "height": 93.60000000000001,
+          "onLotCentroid": {
+            "x": 2048.9,
+            "z": 1237.9
+          },
+          "program": null,
+          "distToDeckM": {
+            "P1": 21,
+            "P2": 46
+          }
+        },
+        {
+          "side": "added",
+          "centroid": {
+            "x": 2041.7,
+            "z": 1238
+          },
+          "footprintM2": 99,
+          "height": 97.2,
+          "onLotCentroid": {
+            "x": 2042.3,
+            "z": 1237.8
+          },
+          "program": null,
+          "distToDeckM": {
+            "P1": 27,
+            "P2": 39
+          }
+        },
+        {
+          "side": "added",
+          "centroid": {
+            "x": 2049.1,
+            "z": 1237
+          },
+          "footprintM2": 98,
+          "height": 93.60000000000001,
+          "onLotCentroid": {
+            "x": 2048.9,
+            "z": 1237.8
+          },
+          "program": null,
+          "distToDeckM": {
+            "P1": 21,
+            "P2": 46
+          }
+        }
+      ],
+      "quayOverlapM2": {
+        "southRemovedLots": 0,
+        "southAddedLots": 0,
+        "northRemovedLots": 0,
+        "northAddedLots": 0
+      },
+      "routeM": [
+        398.7,
+        126.4
+      ]
+    },
+    "P2vsX0-S1": {
+      "ref": "X0-S1",
+      "cur": "P2-S1",
+      "identical": false,
+      "bridges": {
+        "added": [
+          "C2"
+        ],
+        "removed": [],
+        "moved": []
+      },
+      "roadM": {
+        "added": {
+          "study": 9,
+          "cell": 9
+        },
+        "removed": {
+          "study": 0,
+          "cell": 0
+        }
+      },
+      "bridgeDeckM": {
+        "added": {
+          "study": 15,
+          "cell": 15
+        },
+        "removed": {
+          "study": 0,
+          "cell": 0
+        }
+      },
+      "blocks": {
+        "added": 4,
+        "removed": 3
+      },
+      "parcels": {
+        "added": 0,
+        "removed": 0,
+        "perturbedWithin5cm": 1
+      },
+      "buildings": {
+        "added": 0,
+        "removed": 0,
+        "heightChanged": 0
+      },
+      "attribution": {
+        "identityOnly": 16,
+        "parcelsRemoved": {
+          "total": 0,
+          "explainedByBlock": 0,
+          "explainedByNearbyChange": 0,
+          "propagatedInReshapedBlock": 0,
+          "propagatedAlongChangedStreet": 0,
+          "unexplained": 0,
+          "propagatedAreaM2": 0,
+          "unexplainedAreaM2": 0,
+          "areaM2": 0,
+          "byDistanceM": {}
+        },
+        "parcelsAdded": {
+          "total": 0,
+          "explainedByBlock": 0,
+          "explainedByNearbyChange": 0,
+          "propagatedInReshapedBlock": 0,
+          "propagatedAlongChangedStreet": 0,
+          "unexplained": 0,
+          "propagatedAreaM2": 0,
+          "unexplainedAreaM2": 0,
+          "areaM2": 0,
+          "byDistanceM": {}
+        }
+      },
+      "consequences": {
+        "totals": {
+          "direct": 0,
+          "secondary": 0,
+          "unexpected": 0
+        },
+        "classes": {
+          "direct": {
+            "building added": 0,
+            "building removed": 0,
+            "building height": 0,
+            "lot added": 0,
+            "lot removed": 0
+          },
+          "secondary": {
+            "building added": 0,
+            "building removed": 0,
+            "building height": 0,
+            "lot added": 0,
+            "lot removed": 0
+          },
+          "unexpected": {
+            "building added": 0,
+            "building removed": 0,
+            "building height": 0,
+            "lot added": 0,
+            "lot removed": 0
+          }
+        }
+      },
+      "changedLotKeys": {
+        "removed": [],
+        "added": []
+      },
+      "changedLots": [],
+      "changedBuildings": [],
+      "quayOverlapM2": {
+        "southRemovedLots": 0,
+        "southAddedLots": 0,
+        "northRemovedLots": 0,
+        "northAddedLots": 0
+      },
+      "routeM": [
+        398.7,
+        124.4
+      ]
+    },
+    "P2vsP1-S1": {
+      "ref": "P1-S1",
+      "cur": "P2-S1",
+      "identical": false,
+      "bridges": {
+        "added": [],
+        "removed": [],
+        "moved": [
+          {
+            "id": "C2",
+            "shiftM": 55.9
+          }
+        ]
+      },
+      "roadM": {
+        "added": {
+          "study": 9,
+          "cell": 9
+        },
+        "removed": {
+          "study": 8,
+          "cell": 8
+        }
+      },
+      "bridgeDeckM": {
+        "added": {
+          "study": 15,
+          "cell": 15
+        },
+        "removed": {
+          "study": 15,
+          "cell": 15
+        }
+      },
+      "blocks": {
+        "added": 4,
+        "removed": 4
+      },
+      "parcels": {
+        "added": 4,
+        "removed": 4,
+        "perturbedWithin5cm": 1
+      },
+      "buildings": {
+        "added": 2,
+        "removed": 2,
+        "heightChanged": 0
+      },
+      "attribution": {
+        "identityOnly": 14,
+        "parcelsRemoved": {
+          "total": 4,
+          "explainedByBlock": 0,
+          "explainedByNearbyChange": 4,
+          "propagatedInReshapedBlock": 0,
+          "propagatedAlongChangedStreet": 0,
+          "unexplained": 0,
+          "propagatedAreaM2": 0,
+          "unexplainedAreaM2": 0,
+          "areaM2": 540,
+          "byDistanceM": {
+            "≤10": 4
+          }
+        },
+        "parcelsAdded": {
+          "total": 4,
+          "explainedByBlock": 0,
+          "explainedByNearbyChange": 4,
+          "propagatedInReshapedBlock": 0,
+          "propagatedAlongChangedStreet": 0,
+          "unexplained": 0,
+          "propagatedAreaM2": 0,
+          "unexplainedAreaM2": 0,
+          "areaM2": 539,
+          "byDistanceM": {
+            "≤10": 4
+          }
+        }
+      },
+      "consequences": {
+        "totals": {
+          "direct": 12,
+          "secondary": 0,
+          "unexpected": 0
+        },
+        "classes": {
+          "direct": {
+            "building added": 2,
+            "building removed": 2,
+            "building height": 0,
+            "lot added": 4,
+            "lot removed": 4
+          },
+          "secondary": {
+            "building added": 0,
+            "building removed": 0,
+            "building height": 0,
+            "lot added": 0,
+            "lot removed": 0
+          },
+          "unexpected": {
+            "building added": 0,
+            "building removed": 0,
+            "building height": 0,
+            "lot added": 0,
+            "lot removed": 0
+          }
+        }
+      },
+      "changedLotKeys": {
+        "removed": [
+          "199421,123200|199860,123200|199971,125000|199800,125067|199053,125100|199009,125000|198913,123300|199000,123234",
+          "201194,123100|201527,123100|201624,124900|201500,124970|201000,125001|200962,124900|200866,123200|200900,123149|201000,123113",
+          "203797,123000|204200,122998|204300,122925|204400,122941|204452,123000|204545,124700|204520,124800|204000,124834|203898,124800",
+          "204741,122900|205291,122900|205355,124000|205343,124100|204800,124757|204700,124785|204645,124700|204549,123000|204600,122923"
+        ],
+        "added": [
+          "199427,123200|199859,123200|199971,125000|199800,125067|199053,125100|199009,125000|198913,123300|199000,123234",
+          "201201,123100|201527,123100|201624,124900|201500,124970|201000,125001|200962,124900|200866,123200|200900,123150|201000,123113",
+          "203797,123000|204300,122998|204400,122942|204452,123000|204545,124700|204520,124800|204000,124834|203898,124800",
+          "204748,122900|205291,122900|205355,124000|205343,124100|204800,124757|204700,124785|204645,124700|204549,123000|204600,122924"
+        ]
+      },
+      "changedLots": [
+        {
+          "side": "removed",
+          "centroid": {
+            "x": 1993.8,
+            "z": 1241.4
+          },
+          "areaM2": 178,
+          "vertices": 8,
+          "blockId": "BA483_378",
+          "program": null,
+          "counterpart": {
+            "centroidDistM": 0.006,
+            "maxVertexShiftM": 0.06,
+            "sameVertexCount": true,
+            "areaDiffM2": -0.1
+          },
+          "distToDeckM": {
+            "P1": 71,
+            "P2": 22
+          },
+          "overlapsReferenceK1Lot": false
+        },
+        {
+          "side": "removed",
+          "centroid": {
+            "x": 2011.7,
+            "z": 1239.4
+          },
+          "areaM2": 124,
+          "vertices": 9,
+          "blockId": "BA483_378",
+          "program": null,
+          "counterpart": {
+            "centroidDistM": 0.008,
+            "maxVertexShiftM": 0.07,
+            "sameVertexCount": true,
+            "areaDiffM2": -0.01
+          },
+          "distToDeckM": {
+            "P1": 53,
+            "P2": 18
+          },
+          "overlapsReferenceK1Lot": false
+        },
+        {
+          "side": "removed",
+          "centroid": {
+            "x": 2042.3,
+            "z": 1237.8
+          },
+          "areaM2": 120,
+          "vertices": 9,
+          "blockId": "BA483_378",
+          "program": null,
+          "counterpart": {
+            "centroidDistM": 1.068,
+            "maxVertexShiftM": null,
+            "sameVertexCount": false,
+            "areaDiffM2": -0.75
+          },
+          "distToDeckM": {
+            "P1": 26,
+            "P2": 40
+          },
+          "overlapsReferenceK1Lot": false
+        },
+        {
+          "side": "removed",
+          "centroid": {
+            "x": 2048.9,
+            "z": 1237.8
+          },
+          "areaM2": 118,
+          "vertices": 9,
+          "blockId": "BA483_378",
+          "program": null,
+          "counterpart": {
+            "centroidDistM": 0.008,
+            "maxVertexShiftM": 0.07,
+            "sameVertexCount": true,
+            "areaDiffM2": -0.02
+          },
+          "distToDeckM": {
+            "P1": 22,
+            "P2": 46
+          },
+          "overlapsReferenceK1Lot": false
+        },
+        {
+          "side": "added",
+          "centroid": {
+            "x": 1993.8,
+            "z": 1241.4
+          },
+          "areaM2": 178,
+          "vertices": 8,
+          "blockId": "BA483_378",
+          "program": null,
+          "counterpart": {
+            "centroidDistM": 0.006,
+            "maxVertexShiftM": 0.06,
+            "sameVertexCount": true,
+            "areaDiffM2": 0.1
+          },
+          "distToDeckM": {
+            "P1": 71,
+            "P2": 22
+          },
+          "overlapsReferenceK1Lot": false
+        },
+        {
+          "side": "added",
+          "centroid": {
+            "x": 2011.8,
+            "z": 1239.4
+          },
+          "areaM2": 124,
+          "vertices": 9,
+          "blockId": "BA483_378",
+          "program": null,
+          "counterpart": {
+            "centroidDistM": 0.008,
+            "maxVertexShiftM": 0.07,
+            "sameVertexCount": true,
+            "areaDiffM2": 0.01
+          },
+          "distToDeckM": {
+            "P1": 53,
+            "P2": 18
+          },
+          "overlapsReferenceK1Lot": false
+        },
+        {
+          "side": "added",
+          "centroid": {
+            "x": 2042.4,
+            "z": 1238.8
+          },
+          "areaM2": 119,
+          "vertices": 8,
+          "blockId": "BA483_378",
+          "program": null,
+          "counterpart": {
+            "centroidDistM": 1.068,
+            "maxVertexShiftM": null,
+            "sameVertexCount": false,
+            "areaDiffM2": 0.75
+          },
+          "distToDeckM": {
+            "P1": 27,
+            "P2": 40
+          },
+          "overlapsReferenceK1Lot": false
+        },
+        {
+          "side": "added",
+          "centroid": {
+            "x": 2048.9,
+            "z": 1237.9
+          },
+          "areaM2": 118,
+          "vertices": 9,
+          "blockId": "BA483_378",
+          "program": null,
+          "counterpart": {
+            "centroidDistM": 0.008,
+            "maxVertexShiftM": 0.07,
+            "sameVertexCount": true,
+            "areaDiffM2": 0.02
+          },
+          "distToDeckM": {
+            "P1": 22,
+            "P2": 46
+          },
+          "overlapsReferenceK1Lot": false
+        }
+      ],
+      "changedBuildings": [
+        {
+          "side": "removed",
+          "centroid": {
+            "x": 2041.7,
+            "z": 1238
+          },
+          "footprintM2": 99,
+          "height": 97.2,
+          "onLotCentroid": {
+            "x": 2042.3,
+            "z": 1237.8
+          },
+          "program": null,
+          "distToDeckM": {
+            "P1": 27,
+            "P2": 39
+          }
+        },
+        {
+          "side": "removed",
+          "centroid": {
+            "x": 2049.1,
+            "z": 1237
+          },
+          "footprintM2": 98,
+          "height": 93.60000000000001,
+          "onLotCentroid": {
+            "x": 2048.9,
+            "z": 1237.8
+          },
+          "program": null,
+          "distToDeckM": {
+            "P1": 21,
+            "P2": 46
+          }
+        },
+        {
+          "side": "added",
+          "centroid": {
+            "x": 2042.2,
+            "z": 1239
+          },
+          "footprintM2": 99,
+          "height": 97.2,
+          "onLotCentroid": {
+            "x": 2042.4,
+            "z": 1238.8
+          },
+          "program": null,
+          "distToDeckM": {
+            "P1": 27,
+            "P2": 40
+          }
+        },
+        {
+          "side": "added",
+          "centroid": {
+            "x": 2049.2,
+            "z": 1237
+          },
+          "footprintM2": 98,
+          "height": 93.60000000000001,
+          "onLotCentroid": {
+            "x": 2048.9,
+            "z": 1237.9
+          },
+          "program": null,
+          "distToDeckM": {
+            "P1": 21,
+            "P2": 46
+          }
+        }
+      ],
+      "quayOverlapM2": {
+        "southRemovedLots": 0,
+        "southAddedLots": 0,
+        "northRemovedLots": 0,
+        "northAddedLots": 0
+      },
+      "routeM": [
+        126.4,
+        124.4
+      ]
+    }
+  },
+  "programEffects": {
+    "X0": {
+      "ref": "X0-S0",
+      "cur": "X0-S1",
+      "identical": false,
+      "bridges": {
+        "added": [],
+        "removed": [],
+        "moved": []
+      },
+      "roadM": {
+        "added": {
+          "study": 0,
+          "cell": 0
+        },
+        "removed": {
+          "study": 0,
+          "cell": 0
+        }
+      },
+      "bridgeDeckM": {
+        "added": {
+          "study": 0,
+          "cell": 0
+        },
+        "removed": {
+          "study": 0,
+          "cell": 0
+        }
+      },
+      "blocks": {
+        "added": 0,
+        "removed": 0
+      },
+      "parcels": {
+        "added": 0,
+        "removed": 0,
+        "perturbedWithin5cm": 0
+      },
+      "buildings": {
+        "added": 8,
+        "removed": 6,
+        "heightChanged": 0
+      },
+      "attribution": {
+        "identityOnly": 0,
+        "parcelsRemoved": {
+          "total": 0,
+          "explainedByBlock": 0,
+          "explainedByNearbyChange": 0,
+          "propagatedInReshapedBlock": 0,
+          "propagatedAlongChangedStreet": 0,
+          "unexplained": 0,
+          "propagatedAreaM2": 0,
+          "unexplainedAreaM2": 0,
+          "areaM2": 0,
+          "byDistanceM": {}
+        },
+        "parcelsAdded": {
+          "total": 0,
+          "explainedByBlock": 0,
+          "explainedByNearbyChange": 0,
+          "propagatedInReshapedBlock": 0,
+          "propagatedAlongChangedStreet": 0,
+          "unexplained": 0,
+          "propagatedAreaM2": 0,
+          "unexplainedAreaM2": 0,
+          "areaM2": 0,
+          "byDistanceM": {}
+        }
+      },
+      "consequences": {
+        "totals": {
+          "direct": 14,
+          "secondary": 0,
+          "unexpected": 0
+        },
+        "classes": {
+          "direct": {
+            "building added": 8,
+            "building removed": 6,
+            "building height": 0,
+            "lot added": 0,
+            "lot removed": 0
+          },
+          "secondary": {
+            "building added": 0,
+            "building removed": 0,
+            "building height": 0,
+            "lot added": 0,
+            "lot removed": 0
+          },
+          "unexpected": {
+            "building added": 0,
+            "building removed": 0,
+            "building height": 0,
+            "lot added": 0,
+            "lot removed": 0
+          }
+        }
+      },
+      "changedLotKeys": {
+        "removed": [],
+        "added": []
+      },
+      "changedLots": [],
+      "changedBuildings": [
+        {
+          "side": "removed",
+          "centroid": {
+            "x": 1918.6,
+            "z": 1244.9
+          },
+          "footprintM2": 132,
+          "height": 75.60000000000001,
+          "onLotCentroid": {
+            "x": 1918.8,
+            "z": 1243.9
+          },
+          "program": null,
+          "distToDeckM": {
+            "P1": 145,
+            "P2": 90
+          }
+        },
+        {
+          "side": "removed",
+          "centroid": {
+            "x": 1936.3,
+            "z": 1243
+          },
+          "footprintM2": 127,
+          "height": 79.2,
+          "onLotCentroid": {
+            "x": 1936.9,
+            "z": 1242.9
+          },
+          "program": null,
+          "distToDeckM": {
+            "P1": 127,
+            "P2": 72
+          }
+        },
+        {
+          "side": "removed",
+          "centroid": {
+            "x": 1945.7,
+            "z": 1244.1
+          },
+          "footprintM2": 162,
+          "height": 79.2,
+          "onLotCentroid": {
+            "x": 1945.7,
+            "z": 1245.6
+          },
+          "program": null,
+          "distToDeckM": {
+            "P1": 118,
+            "P2": 64
+          }
+        },
+        {
+          "side": "removed",
+          "centroid": {
+            "x": 1956.2,
+            "z": 1241.6
+          },
+          "footprintM2": 118,
+          "height": 79.2,
+          "onLotCentroid": {
+            "x": 1957,
+            "z": 1241.8
+          },
+          "program": null,
+          "distToDeckM": {
+            "P1": 107,
+            "P2": 53
+          }
+        },
+        {
+          "side": "removed",
+          "centroid": {
+            "x": 1974.3,
+            "z": 1240.6
+          },
+          "footprintM2": 120,
+          "height": 82.8,
+          "onLotCentroid": {
+            "x": 1975.1,
+            "z": 1240.8
+          },
+          "program": null,
+          "distToDeckM": {
+            "P1": 89,
+            "P2": 36
+          }
+        },
+        {
+          "side": "removed",
+          "centroid": {
+            "x": 1983.6,
+            "z": 1241.3
+          },
+          "footprintM2": 152,
+          "height": 93.60000000000001,
+          "onLotCentroid": {
+            "x": 1982.7,
+            "z": 1245.2
+          },
+          "program": null,
+          "distToDeckM": {
+            "P1": 81,
+            "P2": 29
+          }
+        },
+        {
+          "side": "added",
+          "centroid": {
+            "x": 1918.2,
+            "z": 1243.3
+          },
+          "footprintM2": 145,
+          "height": 75.60000000000001,
+          "onLotCentroid": {
+            "x": 1918.8,
+            "z": 1243.9
+          },
+          "program": "M",
+          "distToDeckM": {
+            "P1": 145,
+            "P2": 90
+          }
+        },
+        {
+          "side": "added",
+          "centroid": {
+            "x": 1927.4,
+            "z": 1246.1
+          },
+          "footprintM2": 135,
+          "height": 72,
+          "onLotCentroid": {
+            "x": 1926.9,
+            "z": 1246.6
+          },
+          "program": "M",
+          "distToDeckM": {
+            "P1": 136,
+            "P2": 82
+          }
+        },
+        {
+          "side": "added",
+          "centroid": {
+            "x": 1936.7,
+            "z": 1243.9
+          },
+          "footprintM2": 139,
+          "height": 79.2,
+          "onLotCentroid": {
+            "x": 1936.9,
+            "z": 1242.9
+          },
+          "program": "M",
+          "distToDeckM": {
+            "P1": 127,
+            "P2": 72
+          }
+        },
+        {
+          "side": "added",
+          "centroid": {
+            "x": 1945.8,
+            "z": 1244.2
+          },
+          "footprintM2": 174,
+          "height": 79.2,
+          "onLotCentroid": {
+            "x": 1945.7,
+            "z": 1245.6
+          },
+          "program": "M",
+          "distToDeckM": {
+            "P1": 118,
+            "P2": 64
+          }
+        },
+        {
+          "side": "added",
+          "centroid": {
+            "x": 1956.4,
+            "z": 1242
+          },
+          "footprintM2": 130,
+          "height": 79.2,
+          "onLotCentroid": {
+            "x": 1957,
+            "z": 1241.8
+          },
+          "program": "M",
+          "distToDeckM": {
+            "P1": 107,
+            "P2": 53
+          }
+        },
+        {
+          "side": "added",
+          "centroid": {
+            "x": 1965.1,
+            "z": 1244.3
+          },
+          "footprintM2": 145,
+          "height": 82.8,
+          "onLotCentroid": {
+            "x": 1964.4,
+            "z": 1245.5
+          },
+          "program": "M",
+          "distToDeckM": {
+            "P1": 99,
+            "P2": 46
+          }
+        },
+        {
+          "side": "added",
+          "centroid": {
+            "x": 1974.6,
+            "z": 1241.8
+          },
+          "footprintM2": 132,
+          "height": 82.8,
+          "onLotCentroid": {
+            "x": 1975.1,
+            "z": 1240.8
+          },
+          "program": "M",
+          "distToDeckM": {
+            "P1": 89,
+            "P2": 36
+          }
+        },
+        {
+          "side": "added",
+          "centroid": {
+            "x": 1983.8,
+            "z": 1243.2
+          },
+          "footprintM2": 164,
+          "height": 93.60000000000001,
+          "onLotCentroid": {
+            "x": 1982.7,
+            "z": 1245.2
+          },
+          "program": "M",
+          "distToDeckM": {
+            "P1": 81,
+            "P2": 30
+          }
+        }
+      ],
+      "quayOverlapM2": {
+        "southRemovedLots": 0,
+        "southAddedLots": 0,
+        "northRemovedLots": 0,
+        "northAddedLots": 0
+      },
+      "routeM": [
+        398.7,
+        398.7
+      ],
+      "invariant": {
+        "networkSigEqual": true,
+        "blocksSigEqual": true,
+        "parcelsSigEqual": true,
+        "lotPolygonsIdentical": true,
+        "lotIdsIdentical": true,
+        "noLotAddedOrRemoved": true
+      }
+    },
+    "P1": {
+      "ref": "P1-S0",
+      "cur": "P1-S1",
+      "identical": false,
+      "bridges": {
+        "added": [],
+        "removed": [],
+        "moved": []
+      },
+      "roadM": {
+        "added": {
+          "study": 0,
+          "cell": 0
+        },
+        "removed": {
+          "study": 0,
+          "cell": 0
+        }
+      },
+      "bridgeDeckM": {
+        "added": {
+          "study": 0,
+          "cell": 0
+        },
+        "removed": {
+          "study": 0,
+          "cell": 0
+        }
+      },
+      "blocks": {
+        "added": 0,
+        "removed": 0
+      },
+      "parcels": {
+        "added": 0,
+        "removed": 0,
+        "perturbedWithin5cm": 0
+      },
+      "buildings": {
+        "added": 8,
+        "removed": 6,
+        "heightChanged": 0
+      },
+      "attribution": {
+        "identityOnly": 0,
+        "parcelsRemoved": {
+          "total": 0,
+          "explainedByBlock": 0,
+          "explainedByNearbyChange": 0,
+          "propagatedInReshapedBlock": 0,
+          "propagatedAlongChangedStreet": 0,
+          "unexplained": 0,
+          "propagatedAreaM2": 0,
+          "unexplainedAreaM2": 0,
+          "areaM2": 0,
+          "byDistanceM": {}
+        },
+        "parcelsAdded": {
+          "total": 0,
+          "explainedByBlock": 0,
+          "explainedByNearbyChange": 0,
+          "propagatedInReshapedBlock": 0,
+          "propagatedAlongChangedStreet": 0,
+          "unexplained": 0,
+          "propagatedAreaM2": 0,
+          "unexplainedAreaM2": 0,
+          "areaM2": 0,
+          "byDistanceM": {}
+        }
+      },
+      "consequences": {
+        "totals": {
+          "direct": 14,
+          "secondary": 0,
+          "unexpected": 0
+        },
+        "classes": {
+          "direct": {
+            "building added": 8,
+            "building removed": 6,
+            "building height": 0,
+            "lot added": 0,
+            "lot removed": 0
+          },
+          "secondary": {
+            "building added": 0,
+            "building removed": 0,
+            "building height": 0,
+            "lot added": 0,
+            "lot removed": 0
+          },
+          "unexpected": {
+            "building added": 0,
+            "building removed": 0,
+            "building height": 0,
+            "lot added": 0,
+            "lot removed": 0
+          }
+        }
+      },
+      "changedLotKeys": {
+        "removed": [],
+        "added": []
+      },
+      "changedLots": [],
+      "changedBuildings": [
+        {
+          "side": "removed",
+          "centroid": {
+            "x": 1918.6,
+            "z": 1244.9
+          },
+          "footprintM2": 132,
+          "height": 75.60000000000001,
+          "onLotCentroid": {
+            "x": 1918.8,
+            "z": 1243.9
+          },
+          "program": null,
+          "distToDeckM": {
+            "P1": 145,
+            "P2": 90
+          }
+        },
+        {
+          "side": "removed",
+          "centroid": {
+            "x": 1936.3,
+            "z": 1243
+          },
+          "footprintM2": 127,
+          "height": 79.2,
+          "onLotCentroid": {
+            "x": 1936.9,
+            "z": 1242.9
+          },
+          "program": null,
+          "distToDeckM": {
+            "P1": 127,
+            "P2": 72
+          }
+        },
+        {
+          "side": "removed",
+          "centroid": {
+            "x": 1945.7,
+            "z": 1244.1
+          },
+          "footprintM2": 162,
+          "height": 79.2,
+          "onLotCentroid": {
+            "x": 1945.7,
+            "z": 1245.6
+          },
+          "program": null,
+          "distToDeckM": {
+            "P1": 118,
+            "P2": 64
+          }
+        },
+        {
+          "side": "removed",
+          "centroid": {
+            "x": 1956.2,
+            "z": 1241.6
+          },
+          "footprintM2": 118,
+          "height": 79.2,
+          "onLotCentroid": {
+            "x": 1957,
+            "z": 1241.8
+          },
+          "program": null,
+          "distToDeckM": {
+            "P1": 107,
+            "P2": 53
+          }
+        },
+        {
+          "side": "removed",
+          "centroid": {
+            "x": 1974.3,
+            "z": 1240.6
+          },
+          "footprintM2": 120,
+          "height": 82.8,
+          "onLotCentroid": {
+            "x": 1975.1,
+            "z": 1240.8
+          },
+          "program": null,
+          "distToDeckM": {
+            "P1": 89,
+            "P2": 36
+          }
+        },
+        {
+          "side": "removed",
+          "centroid": {
+            "x": 1983.6,
+            "z": 1241.3
+          },
+          "footprintM2": 152,
+          "height": 93.60000000000001,
+          "onLotCentroid": {
+            "x": 1982.7,
+            "z": 1245.2
+          },
+          "program": null,
+          "distToDeckM": {
+            "P1": 81,
+            "P2": 29
+          }
+        },
+        {
+          "side": "added",
+          "centroid": {
+            "x": 1918.2,
+            "z": 1243.3
+          },
+          "footprintM2": 145,
+          "height": 75.60000000000001,
+          "onLotCentroid": {
+            "x": 1918.8,
+            "z": 1243.9
+          },
+          "program": "M",
+          "distToDeckM": {
+            "P1": 145,
+            "P2": 90
+          }
+        },
+        {
+          "side": "added",
+          "centroid": {
+            "x": 1927.4,
+            "z": 1246.1
+          },
+          "footprintM2": 135,
+          "height": 72,
+          "onLotCentroid": {
+            "x": 1926.9,
+            "z": 1246.6
+          },
+          "program": "M",
+          "distToDeckM": {
+            "P1": 136,
+            "P2": 82
+          }
+        },
+        {
+          "side": "added",
+          "centroid": {
+            "x": 1936.7,
+            "z": 1243.9
+          },
+          "footprintM2": 139,
+          "height": 79.2,
+          "onLotCentroid": {
+            "x": 1936.9,
+            "z": 1242.9
+          },
+          "program": "M",
+          "distToDeckM": {
+            "P1": 127,
+            "P2": 72
+          }
+        },
+        {
+          "side": "added",
+          "centroid": {
+            "x": 1945.8,
+            "z": 1244.2
+          },
+          "footprintM2": 174,
+          "height": 79.2,
+          "onLotCentroid": {
+            "x": 1945.7,
+            "z": 1245.6
+          },
+          "program": "M",
+          "distToDeckM": {
+            "P1": 118,
+            "P2": 64
+          }
+        },
+        {
+          "side": "added",
+          "centroid": {
+            "x": 1956.4,
+            "z": 1242
+          },
+          "footprintM2": 130,
+          "height": 79.2,
+          "onLotCentroid": {
+            "x": 1957,
+            "z": 1241.8
+          },
+          "program": "M",
+          "distToDeckM": {
+            "P1": 107,
+            "P2": 53
+          }
+        },
+        {
+          "side": "added",
+          "centroid": {
+            "x": 1965.1,
+            "z": 1244.3
+          },
+          "footprintM2": 145,
+          "height": 82.8,
+          "onLotCentroid": {
+            "x": 1964.4,
+            "z": 1245.5
+          },
+          "program": "M",
+          "distToDeckM": {
+            "P1": 99,
+            "P2": 46
+          }
+        },
+        {
+          "side": "added",
+          "centroid": {
+            "x": 1974.6,
+            "z": 1241.8
+          },
+          "footprintM2": 133,
+          "height": 82.8,
+          "onLotCentroid": {
+            "x": 1975.1,
+            "z": 1240.8
+          },
+          "program": "M",
+          "distToDeckM": {
+            "P1": 89,
+            "P2": 36
+          }
+        },
+        {
+          "side": "added",
+          "centroid": {
+            "x": 1983.8,
+            "z": 1243.2
+          },
+          "footprintM2": 164,
+          "height": 93.60000000000001,
+          "onLotCentroid": {
+            "x": 1982.7,
+            "z": 1245.2
+          },
+          "program": "M",
+          "distToDeckM": {
+            "P1": 81,
+            "P2": 30
+          }
+        }
+      ],
+      "quayOverlapM2": {
+        "southRemovedLots": 0,
+        "southAddedLots": 0,
+        "northRemovedLots": 0,
+        "northAddedLots": 0
+      },
+      "routeM": [
+        126.4,
+        126.4
+      ],
+      "invariant": {
+        "networkSigEqual": true,
+        "blocksSigEqual": true,
+        "parcelsSigEqual": true,
+        "lotPolygonsIdentical": true,
+        "lotIdsIdentical": true,
+        "noLotAddedOrRemoved": true
+      }
+    },
+    "P2": {
+      "ref": "P2-S0",
+      "cur": "P2-S1",
+      "identical": false,
+      "bridges": {
+        "added": [],
+        "removed": [],
+        "moved": []
+      },
+      "roadM": {
+        "added": {
+          "study": 0,
+          "cell": 0
+        },
+        "removed": {
+          "study": 0,
+          "cell": 0
+        }
+      },
+      "bridgeDeckM": {
+        "added": {
+          "study": 0,
+          "cell": 0
+        },
+        "removed": {
+          "study": 0,
+          "cell": 0
+        }
+      },
+      "blocks": {
+        "added": 0,
+        "removed": 0
+      },
+      "parcels": {
+        "added": 0,
+        "removed": 0,
+        "perturbedWithin5cm": 0
+      },
+      "buildings": {
+        "added": 8,
+        "removed": 6,
+        "heightChanged": 0
+      },
+      "attribution": {
+        "identityOnly": 0,
+        "parcelsRemoved": {
+          "total": 0,
+          "explainedByBlock": 0,
+          "explainedByNearbyChange": 0,
+          "propagatedInReshapedBlock": 0,
+          "propagatedAlongChangedStreet": 0,
+          "unexplained": 0,
+          "propagatedAreaM2": 0,
+          "unexplainedAreaM2": 0,
+          "areaM2": 0,
+          "byDistanceM": {}
+        },
+        "parcelsAdded": {
+          "total": 0,
+          "explainedByBlock": 0,
+          "explainedByNearbyChange": 0,
+          "propagatedInReshapedBlock": 0,
+          "propagatedAlongChangedStreet": 0,
+          "unexplained": 0,
+          "propagatedAreaM2": 0,
+          "unexplainedAreaM2": 0,
+          "areaM2": 0,
+          "byDistanceM": {}
+        }
+      },
+      "consequences": {
+        "totals": {
+          "direct": 14,
+          "secondary": 0,
+          "unexpected": 0
+        },
+        "classes": {
+          "direct": {
+            "building added": 8,
+            "building removed": 6,
+            "building height": 0,
+            "lot added": 0,
+            "lot removed": 0
+          },
+          "secondary": {
+            "building added": 0,
+            "building removed": 0,
+            "building height": 0,
+            "lot added": 0,
+            "lot removed": 0
+          },
+          "unexpected": {
+            "building added": 0,
+            "building removed": 0,
+            "building height": 0,
+            "lot added": 0,
+            "lot removed": 0
+          }
+        }
+      },
+      "changedLotKeys": {
+        "removed": [],
+        "added": []
+      },
+      "changedLots": [],
+      "changedBuildings": [
+        {
+          "side": "removed",
+          "centroid": {
+            "x": 1918.6,
+            "z": 1244.9
+          },
+          "footprintM2": 132,
+          "height": 75.60000000000001,
+          "onLotCentroid": {
+            "x": 1918.8,
+            "z": 1243.9
+          },
+          "program": null,
+          "distToDeckM": {
+            "P1": 145,
+            "P2": 90
+          }
+        },
+        {
+          "side": "removed",
+          "centroid": {
+            "x": 1936.3,
+            "z": 1243
+          },
+          "footprintM2": 127,
+          "height": 79.2,
+          "onLotCentroid": {
+            "x": 1936.9,
+            "z": 1242.9
+          },
+          "program": null,
+          "distToDeckM": {
+            "P1": 127,
+            "P2": 72
+          }
+        },
+        {
+          "side": "removed",
+          "centroid": {
+            "x": 1945.7,
+            "z": 1244.1
+          },
+          "footprintM2": 162,
+          "height": 79.2,
+          "onLotCentroid": {
+            "x": 1945.7,
+            "z": 1245.6
+          },
+          "program": null,
+          "distToDeckM": {
+            "P1": 118,
+            "P2": 64
+          }
+        },
+        {
+          "side": "removed",
+          "centroid": {
+            "x": 1956.2,
+            "z": 1241.6
+          },
+          "footprintM2": 118,
+          "height": 79.2,
+          "onLotCentroid": {
+            "x": 1957,
+            "z": 1241.8
+          },
+          "program": null,
+          "distToDeckM": {
+            "P1": 107,
+            "P2": 53
+          }
+        },
+        {
+          "side": "removed",
+          "centroid": {
+            "x": 1974.3,
+            "z": 1240.6
+          },
+          "footprintM2": 120,
+          "height": 82.8,
+          "onLotCentroid": {
+            "x": 1975.1,
+            "z": 1240.8
+          },
+          "program": null,
+          "distToDeckM": {
+            "P1": 89,
+            "P2": 36
+          }
+        },
+        {
+          "side": "removed",
+          "centroid": {
+            "x": 1983.6,
+            "z": 1241.3
+          },
+          "footprintM2": 152,
+          "height": 93.60000000000001,
+          "onLotCentroid": {
+            "x": 1982.7,
+            "z": 1245.2
+          },
+          "program": null,
+          "distToDeckM": {
+            "P1": 81,
+            "P2": 29
+          }
+        },
+        {
+          "side": "added",
+          "centroid": {
+            "x": 1918.2,
+            "z": 1243.3
+          },
+          "footprintM2": 145,
+          "height": 75.60000000000001,
+          "onLotCentroid": {
+            "x": 1918.8,
+            "z": 1243.9
+          },
+          "program": "M",
+          "distToDeckM": {
+            "P1": 145,
+            "P2": 90
+          }
+        },
+        {
+          "side": "added",
+          "centroid": {
+            "x": 1927.4,
+            "z": 1246.1
+          },
+          "footprintM2": 135,
+          "height": 72,
+          "onLotCentroid": {
+            "x": 1926.9,
+            "z": 1246.6
+          },
+          "program": "M",
+          "distToDeckM": {
+            "P1": 136,
+            "P2": 82
+          }
+        },
+        {
+          "side": "added",
+          "centroid": {
+            "x": 1936.7,
+            "z": 1243.9
+          },
+          "footprintM2": 139,
+          "height": 79.2,
+          "onLotCentroid": {
+            "x": 1936.9,
+            "z": 1242.9
+          },
+          "program": "M",
+          "distToDeckM": {
+            "P1": 127,
+            "P2": 72
+          }
+        },
+        {
+          "side": "added",
+          "centroid": {
+            "x": 1945.8,
+            "z": 1244.2
+          },
+          "footprintM2": 174,
+          "height": 79.2,
+          "onLotCentroid": {
+            "x": 1945.7,
+            "z": 1245.6
+          },
+          "program": "M",
+          "distToDeckM": {
+            "P1": 118,
+            "P2": 64
+          }
+        },
+        {
+          "side": "added",
+          "centroid": {
+            "x": 1956.4,
+            "z": 1242
+          },
+          "footprintM2": 130,
+          "height": 79.2,
+          "onLotCentroid": {
+            "x": 1957,
+            "z": 1241.8
+          },
+          "program": "M",
+          "distToDeckM": {
+            "P1": 107,
+            "P2": 53
+          }
+        },
+        {
+          "side": "added",
+          "centroid": {
+            "x": 1965.1,
+            "z": 1244.3
+          },
+          "footprintM2": 145,
+          "height": 82.8,
+          "onLotCentroid": {
+            "x": 1964.4,
+            "z": 1245.5
+          },
+          "program": "M",
+          "distToDeckM": {
+            "P1": 99,
+            "P2": 46
+          }
+        },
+        {
+          "side": "added",
+          "centroid": {
+            "x": 1974.6,
+            "z": 1241.8
+          },
+          "footprintM2": 132,
+          "height": 82.8,
+          "onLotCentroid": {
+            "x": 1975.1,
+            "z": 1240.8
+          },
+          "program": "M",
+          "distToDeckM": {
+            "P1": 89,
+            "P2": 36
+          }
+        },
+        {
+          "side": "added",
+          "centroid": {
+            "x": 1983.8,
+            "z": 1243.2
+          },
+          "footprintM2": 164,
+          "height": 93.60000000000001,
+          "onLotCentroid": {
+            "x": 1982.7,
+            "z": 1245.2
+          },
+          "program": "M",
+          "distToDeckM": {
+            "P1": 81,
+            "P2": 30
+          }
+        }
+      ],
+      "quayOverlapM2": {
+        "southRemovedLots": 0,
+        "southAddedLots": 0,
+        "northRemovedLots": 0,
+        "northAddedLots": 0
+      },
+      "routeM": [
+        124.4,
+        124.4
+      ],
+      "invariant": {
+        "networkSigEqual": true,
+        "blocksSigEqual": true,
+        "parcelsSigEqual": true,
+        "lotPolygonsIdentical": true,
+        "lotIdsIdentical": true,
+        "noLotAddedOrRemoved": true
+      }
+    }
+  },
+  "interaction": {
+    "P1vsX0": {
+      "sameRemovedLots": true,
+      "sameAddedLots": true,
+      "lotsChanged": [
+        2,
+        2
+      ],
+      "buildingsChanged": [
+        4,
+        4
+      ],
+      "southQuayRemovedM2": [
+        0,
+        0
+      ]
+    },
+    "P2vsX0": {
+      "sameRemovedLots": true,
+      "sameAddedLots": true,
+      "lotsChanged": [
+        0,
+        0
+      ],
+      "buildingsChanged": [
+        0,
+        0
+      ],
+      "southQuayRemovedM2": [
+        0,
+        0
+      ]
+    },
+    "P2vsP1": {
+      "sameRemovedLots": true,
+      "sameAddedLots": true,
+      "lotsChanged": [
+        8,
+        8
+      ],
+      "buildingsChanged": [
+        4,
+        4
+      ],
+      "southQuayRemovedM2": [
+        0,
+        0
+      ]
+    }
+  },
+  "odSensitivity": {
+    "note": "supplementary; the matrix uses only the fixed O (2030, 1184) / D (2030, 1244). Network S0 = S1 (identical signatures), so S0 cities are used.",
+    "pairs": [
+      {
+        "x": 1950,
+        "routes": {
+          "X0": {
+            "networkM": 247.4,
+            "completeM": 282.2,
+            "bridgesUsed": [],
+            "accessOffsetM": {
+              "origin": 21.4,
+              "destination": 13.4
+            }
+          },
+          "P1": {
+            "networkM": 247.4,
+            "completeM": 282.2,
+            "bridgesUsed": [],
+            "accessOffsetM": {
+              "origin": 21.4,
+              "destination": 13.4
+            }
+          },
+          "P2": {
+            "networkM": 247.4,
+            "completeM": 282.2,
+            "bridgesUsed": [],
+            "accessOffsetM": {
+              "origin": 21.4,
+              "destination": 13.4
+            }
+          }
+        }
+      },
+      {
+        "x": 1990,
+        "routes": {
+          "X0": {
+            "networkM": 314.7,
+            "completeM": 330.3,
+            "bridgesUsed": [],
+            "accessOffsetM": {
+              "origin": 0,
+              "destination": 15.6
+            }
+          },
+          "P1": {
+            "networkM": 185.5,
+            "completeM": 201.1,
+            "bridgesUsed": [
+              "C2"
+            ],
+            "accessOffsetM": {
+              "origin": 0,
+              "destination": 15.6
+            }
+          },
+          "P2": {
+            "networkM": 73.8,
+            "completeM": 89.4,
+            "bridgesUsed": [
+              "C2"
+            ],
+            "accessOffsetM": {
+              "origin": 0,
+              "destination": 15.6
+            }
+          }
+        }
+      },
+      {
+        "x": 2030,
+        "routes": {
+          "X0": {
+            "networkM": 398.7,
+            "completeM": 420.6,
+            "bridgesUsed": [],
+            "accessOffsetM": {
+              "origin": 4,
+              "destination": 17.9
+            }
+          },
+          "P1": {
+            "networkM": 126.4,
+            "completeM": 148.3,
+            "bridgesUsed": [
+              "C2"
+            ],
+            "accessOffsetM": {
+              "origin": 4,
+              "destination": 17.9
+            }
+          },
+          "P2": {
+            "networkM": 124.4,
+            "completeM": 146.3,
+            "bridgesUsed": [
+              "C2"
+            ],
+            "accessOffsetM": {
+              "origin": 4,
+              "destination": 17.9
+            }
+          }
+        }
+      },
+      {
+        "x": 2070,
+        "routes": {
+          "X0": {
+            "networkM": 487.6,
+            "completeM": 488.1,
+            "bridgesUsed": [],
+            "accessOffsetM": {
+              "origin": 0,
+              "destination": 0.5
+            }
+          },
+          "P1": {
+            "networkM": 76.5,
+            "completeM": 77,
+            "bridgesUsed": [
+              "C2"
+            ],
+            "accessOffsetM": {
+              "origin": 0,
+              "destination": 0.5
+            }
+          },
+          "P2": {
+            "networkM": 188,
+            "completeM": 188.5,
+            "bridgesUsed": [
+              "C2"
+            ],
+            "accessOffsetM": {
+              "origin": 0,
+              "destination": 0.5
+            }
+          }
+        }
+      },
+      {
+        "x": 2110,
+        "routes": {
+          "X0": {
+            "networkM": 55.3,
+            "completeM": 127.1,
+            "bridgesUsed": [],
+            "accessOffsetM": {
+              "origin": 34.7,
+              "destination": 37.1
+            }
+          },
+          "P1": {
+            "networkM": 55.3,
+            "completeM": 127.1,
+            "bridgesUsed": [],
+            "accessOffsetM": {
+              "origin": 34.7,
+              "destination": 37.1
+            }
+          },
+          "P2": {
+            "networkM": 55.3,
+            "completeM": 127.1,
+            "bridgesUsed": [],
+            "accessOffsetM": {
+              "origin": 34.7,
+              "destination": 37.1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "historical": {
+    "HYBRID-12 final F (evidence/hybrid-12.json final)": {
+      "conditionsMatch": "yes: same canal, C2 at P1, DNA, density, landUse (F list), no C1, seed, generator",
+      "reproducedBy": "P1-S1",
+      "signaturesEqual": true,
+      "geometryHashEqual": true,
+      "routeEqual": true
+    },
+    "FINAL-01 F with P2 (evidence/hybrid-12/final-p1-vs-p2.json F_P2)": {
+      "conditionsMatch": "yes: F inputs with C2 at P2",
+      "reproducedBy": "P2-S1",
+      "routeEqual": true,
+      "byAnchorEqual": true,
+      "mixedUseFrontageEqual": true,
+      "P2vsP1DirectEqual": true
+    },
+    "HYBRID-12 experiment A (none / P1 / P2)": {
+      "conditionsMatch": "no: C1 present, no DNA, no density, no land use",
+      "used": false
+    },
+    "HYBRID-12 experiment C (program A / B / C)": {
+      "conditionsMatch": "no: C1 present, no C2, different DNA (one stroke, buildings only) and density",
+      "used": false
+    },
+    "HYBRID-12 baseline O": {
+      "conditionsMatch": "no: no K1, no DNA, no density",
+      "used": false
+    }
+  },
+  "notMeasured": [
+    "pedestrian movement and walking time",
+    "more than one O / D pair",
+    "population, dwellings or jobs",
+    "use or footfall on the quay",
+    "bridge deck clearance and boat navigation under C2",
+    "bridge cost",
+    "other seeds, cells or program selections"
+  ],
+  "protectedFiles": {
+    "snapshot": "Gameeeeeeee-2026-11-16-pre-FINAL-02",
+    "n": 95,
+    "changed": []
+  },
+  "hybridSourceUnchangedDuringRun": true
+}

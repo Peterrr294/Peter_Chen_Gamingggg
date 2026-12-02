@@ -1,0 +1,1132 @@
+{
+  "task": "CITY-03C pocket-scale morphology benchmark (Node)",
+  "node": "v24.19.0",
+  "policy": {
+    "manhattanGrid": {
+      "priority": [
+        "perimeterCourt",
+        "streetWall"
+      ],
+      "waterfront": true,
+      "frontDepthM": 24,
+      "minRearYardM": 5,
+      "ringDepthM": 14,
+      "minCourtWidthM": 14,
+      "minCourtParcels": 8,
+      "courtIntensityMax": 0.5,
+      "wallFloors": [
+        7,
+        30
+      ],
+      "courtFloors": [
+        8,
+        12
+      ],
+      "waterFloors": [
+        6,
+        10
+      ],
+      "waterDepthM": 16,
+      "waterSetbackM": 3,
+      "cornerAccentFloors": 3,
+      "corniceJitterFloors": 1,
+      "floorM": 3.6,
+      "intensityRadiusM": 1100
+    },
+    "veniceWaterNetwork": {
+      "priority": [
+        "waterfront",
+        "perimeterCourt",
+        "streetWall"
+      ],
+      "waterfront": true,
+      "frontDepthM": 12,
+      "minRearYardM": 3,
+      "ringDepthM": 9,
+      "minCourtWidthM": 8,
+      "minCourtParcels": 6,
+      "courtIntensityMax": 1,
+      "wallFloors": [
+        3,
+        5
+      ],
+      "courtFloors": [
+        3,
+        4
+      ],
+      "waterFloors": [
+        4,
+        5
+      ],
+      "waterDepthM": 12,
+      "waterSetbackM": 1.5,
+      "cornerAccentFloors": 1,
+      "corniceJitterFloors": 1,
+      "floorM": 3.3,
+      "intensityRadiusM": 700
+    }
+  },
+  "checks": [
+    {
+      "id": "windows",
+      "text": "four observation windows of complete blocks (Manhattan core, Manhattan outer, Venice, transition) are measured on authoritative geometry with the same function before and after",
+      "pass": true,
+      "detail": {
+        "A1": {
+          "blocks": 3,
+          "parcels": 55,
+          "extentM": [
+            228,
+            133
+          ]
+        },
+        "A2": {
+          "blocks": 2,
+          "parcels": 56,
+          "extentM": [
+            68,
+            380
+          ]
+        },
+        "B": {
+          "blocks": 1,
+          "parcels": 152,
+          "extentM": [
+            602,
+            715
+          ]
+        },
+        "C": {
+          "blocks": 4,
+          "parcels": 88,
+          "extentM": [
+            148,
+            180
+          ]
+        }
+      }
+    },
+    {
+      "id": "integrity",
+      "text": "every grammar footprint validates (inside its parcel, off the water, legal plinth), no two footprints overlap, streets / blocks / parcels are unchanged, buildings outside the windows keep their identity and geometry, and the grammar is deterministic",
+      "pass": true,
+      "detail": {
+        "A1": {
+          "grammarBuildings": 61,
+          "invalid": 0,
+          "overlaps": 0,
+          "deterministic": true,
+          "streetsBlocksParcelsUnchanged": true,
+          "outsideUnchanged": true,
+          "outsideBuildings": 1666,
+          "hashChanged": true
+        },
+        "A2": {
+          "grammarBuildings": 64,
+          "invalid": 0,
+          "overlaps": 0,
+          "deterministic": true,
+          "streetsBlocksParcelsUnchanged": true,
+          "outsideUnchanged": true,
+          "outsideBuildings": 1700,
+          "hashChanged": true
+        },
+        "B": {
+          "grammarBuildings": 113,
+          "invalid": 0,
+          "overlaps": 0,
+          "deterministic": true,
+          "streetsBlocksParcelsUnchanged": true,
+          "outsideUnchanged": true,
+          "outsideBuildings": 603,
+          "hashChanged": true
+        },
+        "C": {
+          "grammarBuildings": 87,
+          "invalid": 0,
+          "overlaps": 0,
+          "deterministic": true,
+          "streetsBlocksParcelsUnchanged": true,
+          "outsideUnchanged": true,
+          "outsideBuildings": 2205,
+          "hashChanged": true
+        }
+      }
+    },
+    {
+      "id": "real-courtyards",
+      "text": "every block the grammar assigns to perimeterCourt encloses a real courtyard (GROWTH-02B courtyard measure: void of at least 100 m2, openings up to 5 m closed); blocks whose parcel ring is open are refused the rule",
+      "pass": true,
+      "detail": [
+        {
+          "k": "A2",
+          "blockId": "B16ql3e61q08x95",
+          "minDimM": 78.9,
+          "ringGapM": 2,
+          "before": {
+            "n": 1,
+            "areaM2": 2033
+          },
+          "after": {
+            "n": 1,
+            "areaM2": 6085
+          }
+        },
+        {
+          "k": "A2",
+          "blockId": "B0shx0pi11ztert",
+          "minDimM": 78.9,
+          "ringGapM": 2,
+          "before": {
+            "n": 1,
+            "areaM2": 2033
+          },
+          "after": {
+            "n": 1,
+            "areaM2": 6085
+          }
+        }
+      ]
+    },
+    {
+      "id": "distinct-configurations",
+      "text": "the same engine produces at least two distinct valid organisations in response to context: street-wall blocks with corner accents (Manhattan core), perimeter-court blocks (Manhattan outer), and waterfront rows (Venice)",
+      "pass": true,
+      "detail": [
+        {
+          "k": "A1",
+          "dominant": "streetWall",
+          "water": 0,
+          "h50": 93.6,
+          "courts": 0
+        },
+        {
+          "k": "A2",
+          "dominant": "perimeterCourt",
+          "water": 0,
+          "h50": 36,
+          "courts": 2
+        },
+        {
+          "k": "B",
+          "dominant": "streetWall",
+          "water": 11,
+          "h50": 13.2,
+          "courts": 0
+        },
+        {
+          "k": "C",
+          "dominant": "streetWall",
+          "water": 0,
+          "h50": 24.1,
+          "courts": 2
+        }
+      ]
+    },
+    {
+      "id": "street-wall",
+      "text": "street-wall continuity is kept or improved in every window and shared party walls increase where the grammar applies",
+      "pass": true,
+      "detail": {
+        "A1": {
+          "wall": [
+            0.941,
+            0.949
+          ],
+          "attached": [
+            0.2,
+            1
+          ]
+        },
+        "A2": {
+          "wall": [
+            0.92,
+            0.955
+          ],
+          "attached": [
+            0,
+            1
+          ]
+        },
+        "B": {
+          "wall": [
+            0.724,
+            0.715
+          ],
+          "attached": [
+            0.008,
+            0.871
+          ]
+        },
+        "C": {
+          "wall": [
+            0.812,
+            0.858
+          ],
+          "attached": [
+            0.075,
+            0.954
+          ]
+        }
+      }
+    },
+    {
+      "id": "hybrid-grammar",
+      "text": "in the transition window the same grammar runs with parameters blended by the local Venice share w (recorded per building)",
+      "pass": true,
+      "detail": [
+        0.472,
+        0.519,
+        0.756
+      ]
+    },
+    {
+      "id": "undo-replay",
+      "text": "the world with four pocket events replays to the identical hash; undo removes the last pocket event exactly",
+      "pass": true,
+      "detail": {
+        "hash": "ee7cfb71",
+        "events": [
+          "plant",
+          "plant",
+          "found",
+          "found",
+          "grow",
+          "grow",
+          "grow",
+          "grow",
+          "grow",
+          "pocket",
+          "pocket",
+          "pocket",
+          "pocket"
+        ]
+      }
+    },
+    {
+      "id": "legacy",
+      "text": "the CITY-03B world (6a1dcb34) replays unchanged under its own class",
+      "pass": true,
+      "detail": "6a1dcb34"
+    }
+  ],
+  "windows": {
+    "A1": {
+      "name": "Manhattan core",
+      "region": "c_-5_2",
+      "x": -5120,
+      "z": 2048,
+      "r": 100,
+      "window": {
+        "blocks": 3,
+        "parcels": 55,
+        "extentM": [
+          228,
+          133
+        ]
+      },
+      "before": {
+        "roads": {
+          "edges": 19,
+          "junctions": 5,
+          "deadEnds": 14,
+          "kmByClass": {
+            "primary": 0.56,
+            "secondary": 1.678
+          },
+          "widthP50": 12,
+          "orientation": 1
+        },
+        "blocks": {
+          "n": 3,
+          "areaP50": 8770,
+          "areaP90": 8964.6
+        },
+        "parcels": {
+          "n": 55,
+          "areaP50": 430.2,
+          "frontageP50": 15,
+          "depthP50": 30.9,
+          "withoutBuilding": 0
+        },
+        "buildings": {
+          "n": 55,
+          "coverage": 0.769,
+          "heightP10": 90,
+          "heightP50": 93.6,
+          "heightP90": 104.4,
+          "heightStd": 5.5
+        },
+        "streetWall": {
+          "samples": 903,
+          "continuity": 0.941
+        },
+        "sharedBoundaries": {
+          "attachM": 1.2,
+          "attachedBuildings": 11,
+          "share": 0.2,
+          "neighbourGapP50": 1.5
+        },
+        "courtyards": {
+          "n": 0,
+          "areaM2": 0,
+          "largestM2": 0,
+          "examples": []
+        },
+        "waterfront": {
+          "parcels": 6,
+          "withBuildingAtWater": 6
+        },
+        "ms": 25
+      },
+      "after": {
+        "roads": {
+          "edges": 19,
+          "junctions": 5,
+          "deadEnds": 14,
+          "kmByClass": {
+            "primary": 0.56,
+            "secondary": 1.678
+          },
+          "widthP50": 12,
+          "orientation": 1
+        },
+        "blocks": {
+          "n": 3,
+          "areaP50": 8770,
+          "areaP90": 8964.6
+        },
+        "parcels": {
+          "n": 55,
+          "areaP50": 430.2,
+          "frontageP50": 15,
+          "depthP50": 30.9,
+          "withoutBuilding": 0
+        },
+        "buildings": {
+          "n": 61,
+          "coverage": 0.784,
+          "heightP10": 82.8,
+          "heightP50": 93.6,
+          "heightP90": 104.4,
+          "heightStd": 9.4
+        },
+        "streetWall": {
+          "samples": 903,
+          "continuity": 0.949
+        },
+        "sharedBoundaries": {
+          "attachM": 1.2,
+          "attachedBuildings": 61,
+          "share": 1,
+          "neighbourGapP50": 1
+        },
+        "courtyards": {
+          "n": 0,
+          "areaM2": 0,
+          "largestM2": 0,
+          "examples": []
+        },
+        "waterfront": {
+          "parcels": 6,
+          "withBuildingAtWater": 6
+        },
+        "ms": 20
+      },
+      "accepted": true,
+      "reason": null,
+      "rules": {
+        "streetWall": 49,
+        "streetWall+corner": 12
+      },
+      "roles": {
+        "street wall": 55,
+        "corner": 6
+      },
+      "blockRules": {
+        "streetWall": 3
+      },
+      "courtBlocks": [],
+      "wSample": null,
+      "integrity": {
+        "grammarBuildings": 61,
+        "invalid": 0,
+        "overlaps": 0,
+        "deterministic": true,
+        "streetsBlocksParcelsUnchanged": true,
+        "outsideUnchanged": true,
+        "outsideBuildings": 1666,
+        "hashChanged": true
+      },
+      "performance": {
+        "grammarMs": 9,
+        "overlapMs": 1,
+        "validateMs": 4,
+        "eventMs": 8,
+        "measureMs": 20
+      }
+    },
+    "A2": {
+      "name": "Manhattan outer ring (court-eligible blocks)",
+      "region": "c_-4_2",
+      "x": -4490,
+      "z": 2134,
+      "r": 110,
+      "window": {
+        "blocks": 2,
+        "parcels": 56,
+        "extentM": [
+          68,
+          380
+        ]
+      },
+      "before": {
+        "roads": {
+          "edges": 16,
+          "junctions": 5,
+          "deadEnds": 8,
+          "kmByClass": {
+            "primary": 0.504,
+            "secondary": 1.8
+          },
+          "widthP50": 12,
+          "orientation": 1
+        },
+        "blocks": {
+          "n": 2,
+          "areaP50": 12207.1,
+          "areaP90": 12207.1
+        },
+        "parcels": {
+          "n": 56,
+          "areaP50": 420.8,
+          "frontageP50": 14,
+          "depthP50": 30.9,
+          "withoutBuilding": 0
+        },
+        "buildings": {
+          "n": 56,
+          "coverage": 0.794,
+          "heightP10": 32.4,
+          "heightP50": 39.6,
+          "heightP90": 43.2,
+          "heightStd": 4.2
+        },
+        "streetWall": {
+          "samples": 928,
+          "continuity": 0.92
+        },
+        "sharedBoundaries": {
+          "attachM": 1.2,
+          "attachedBuildings": 0,
+          "share": 0,
+          "neighbourGapP50": 1.8
+        },
+        "courtyards": {
+          "n": 2,
+          "areaM2": 4066,
+          "largestM2": 2033,
+          "examples": [
+            {
+              "blockId": "B16ql3e61q08x95",
+              "areaM2": 2033,
+              "xM": 16,
+              "zM": 128,
+              "clearWidthM": 16,
+              "box": [
+                -4472.1,
+                1931.5,
+                -4456.1,
+                2059.5
+              ]
+            },
+            {
+              "blockId": "B0shx0pi11ztert",
+              "areaM2": 2033,
+              "xM": 16,
+              "zM": 128,
+              "clearWidthM": 16,
+              "box": [
+                -4472.1,
+                2131.5,
+                -4456.1,
+                2259.5
+              ]
+            }
+          ]
+        },
+        "waterfront": {
+          "parcels": 0,
+          "withBuildingAtWater": 0
+        },
+        "ms": 47
+      },
+      "after": {
+        "roads": {
+          "edges": 16,
+          "junctions": 5,
+          "deadEnds": 8,
+          "kmByClass": {
+            "primary": 0.504,
+            "secondary": 1.8
+          },
+          "widthP50": 12,
+          "orientation": 1
+        },
+        "blocks": {
+          "n": 2,
+          "areaP50": 12207.1,
+          "areaP90": 12207.1
+        },
+        "parcels": {
+          "n": 56,
+          "areaP50": 420.8,
+          "frontageP50": 14,
+          "depthP50": 30.9,
+          "withoutBuilding": 0
+        },
+        "buildings": {
+          "n": 64,
+          "coverage": 0.496,
+          "heightP10": 32.4,
+          "heightP50": 36,
+          "heightP90": 43.2,
+          "heightStd": 5
+        },
+        "streetWall": {
+          "samples": 928,
+          "continuity": 0.955
+        },
+        "sharedBoundaries": {
+          "attachM": 1.2,
+          "attachedBuildings": 64,
+          "share": 1,
+          "neighbourGapP50": 1.1
+        },
+        "courtyards": {
+          "n": 2,
+          "areaM2": 12170,
+          "largestM2": 6085,
+          "examples": [
+            {
+              "blockId": "B16ql3e61q08x95",
+              "areaM2": 6085,
+              "xM": 40,
+              "zM": 152.5,
+              "clearWidthM": 40,
+              "box": [
+                -4484.1,
+                1919.5,
+                -4444.1,
+                2072
+              ]
+            },
+            {
+              "blockId": "B0shx0pi11ztert",
+              "areaM2": 6085,
+              "xM": 40,
+              "zM": 152.5,
+              "clearWidthM": 40,
+              "box": [
+                -4484.1,
+                2119.5,
+                -4444.1,
+                2272
+              ]
+            }
+          ]
+        },
+        "waterfront": {
+          "parcels": 0,
+          "withBuildingAtWater": 0
+        },
+        "ms": 27
+      },
+      "accepted": true,
+      "reason": null,
+      "rules": {
+        "perimeterCourt+corner": 16,
+        "perimeterCourt": 48
+      },
+      "roles": {
+        "court ring": 56,
+        "corner": 8
+      },
+      "blockRules": {
+        "perimeterCourt": 2
+      },
+      "courtBlocks": [
+        {
+          "blockId": "B16ql3e61q08x95",
+          "minDimM": 78.9,
+          "ringGapM": 2,
+          "before": {
+            "n": 1,
+            "areaM2": 2033
+          },
+          "after": {
+            "n": 1,
+            "areaM2": 6085
+          }
+        },
+        {
+          "blockId": "B0shx0pi11ztert",
+          "minDimM": 78.9,
+          "ringGapM": 2,
+          "before": {
+            "n": 1,
+            "areaM2": 2033
+          },
+          "after": {
+            "n": 1,
+            "areaM2": 6085
+          }
+        }
+      ],
+      "wSample": [
+        0.001,
+        0.003,
+        0.01
+      ],
+      "integrity": {
+        "grammarBuildings": 64,
+        "invalid": 0,
+        "overlaps": 0,
+        "deterministic": true,
+        "streetsBlocksParcelsUnchanged": true,
+        "outsideUnchanged": true,
+        "outsideBuildings": 1700,
+        "hashChanged": true
+      },
+      "performance": {
+        "grammarMs": 5,
+        "overlapMs": 0,
+        "validateMs": 3,
+        "eventMs": 6,
+        "measureMs": 27
+      }
+    },
+    "B": {
+      "name": "Venice waterfront and interior",
+      "region": "c_-1_0",
+      "x": -1184,
+      "z": -49,
+      "r": 110,
+      "window": {
+        "blocks": 1,
+        "parcels": 152,
+        "extentM": [
+          602,
+          715
+        ]
+      },
+      "before": {
+        "roads": {
+          "edges": 2,
+          "junctions": 0,
+          "deadEnds": 4,
+          "kmByClass": {
+            "primary": 0.445,
+            "lane": 0.172
+          },
+          "widthP50": 6,
+          "orientation": 0.955
+        },
+        "blocks": {
+          "n": 1,
+          "areaP50": 238951.2,
+          "areaP90": 238951.2
+        },
+        "parcels": {
+          "n": 152,
+          "areaP50": 148.9,
+          "frontageP50": 8,
+          "depthP50": 19,
+          "withoutBuilding": 28
+        },
+        "buildings": {
+          "n": 124,
+          "coverage": 0.494,
+          "heightP10": 6.6,
+          "heightP50": 9.9,
+          "heightP90": 13.2,
+          "heightStd": 1.9
+        },
+        "streetWall": {
+          "samples": 1281,
+          "continuity": 0.724
+        },
+        "sharedBoundaries": {
+          "attachM": 1.2,
+          "attachedBuildings": 1,
+          "share": 0.008,
+          "neighbourGapP50": 1.8
+        },
+        "courtyards": {
+          "n": 0,
+          "areaM2": 0,
+          "largestM2": 0,
+          "examples": []
+        },
+        "waterfront": {
+          "parcels": 19,
+          "withBuildingAtWater": 6
+        },
+        "ms": 1977
+      },
+      "after": {
+        "roads": {
+          "edges": 2,
+          "junctions": 0,
+          "deadEnds": 4,
+          "kmByClass": {
+            "primary": 0.445,
+            "lane": 0.172
+          },
+          "widthP50": 6,
+          "orientation": 0.955
+        },
+        "blocks": {
+          "n": 1,
+          "areaP50": 238951.2,
+          "areaP90": 238951.2
+        },
+        "parcels": {
+          "n": 152,
+          "areaP50": 148.9,
+          "frontageP50": 8,
+          "depthP50": 19,
+          "withoutBuilding": 28
+        },
+        "buildings": {
+          "n": 124,
+          "coverage": 0.498,
+          "heightP10": 9.9,
+          "heightP50": 13.2,
+          "heightP90": 16.5,
+          "heightStd": 2.8
+        },
+        "streetWall": {
+          "samples": 1281,
+          "continuity": 0.715
+        },
+        "sharedBoundaries": {
+          "attachM": 1.2,
+          "attachedBuildings": 108,
+          "share": 0.871,
+          "neighbourGapP50": 1.1
+        },
+        "courtyards": {
+          "n": 0,
+          "areaM2": 0,
+          "largestM2": 0,
+          "examples": []
+        },
+        "waterfront": {
+          "parcels": 19,
+          "withBuildingAtWater": 13
+        },
+        "ms": 1955
+      },
+      "accepted": true,
+      "reason": null,
+      "rules": {
+        "kept": 11,
+        "streetWall": 102,
+        "waterfront": 11
+      },
+      "roles": {
+        "original": 11,
+        "street wall": 102,
+        "waterfront": 11
+      },
+      "blockRules": {
+        "streetWall": 1
+      },
+      "courtBlocks": [],
+      "wSample": null,
+      "integrity": {
+        "grammarBuildings": 113,
+        "invalid": 0,
+        "overlaps": 0,
+        "deterministic": true,
+        "streetsBlocksParcelsUnchanged": true,
+        "outsideUnchanged": true,
+        "outsideBuildings": 603,
+        "hashChanged": true
+      },
+      "performance": {
+        "grammarMs": 24,
+        "overlapMs": 1,
+        "validateMs": 4,
+        "eventMs": 22,
+        "measureMs": 1955
+      }
+    },
+    "C": {
+      "name": "Manhattan-Venice transition",
+      "region": "c_-3_1",
+      "x": -3072,
+      "z": 1024,
+      "r": 100,
+      "window": {
+        "blocks": 4,
+        "parcels": 88,
+        "extentM": [
+          148,
+          180
+        ]
+      },
+      "before": {
+        "roads": {
+          "edges": 40,
+          "junctions": 18,
+          "deadEnds": 10,
+          "kmByClass": {
+            "primary": 0.79,
+            "secondary": 1.216,
+            "local": 0.008,
+            "lane": 0.32
+          },
+          "widthP50": 12,
+          "orientation": 0.934
+        },
+        "blocks": {
+          "n": 4,
+          "areaP50": 5967.1,
+          "areaP90": 5967.1
+        },
+        "parcels": {
+          "n": 88,
+          "areaP50": 208.1,
+          "frontageP50": 11,
+          "depthP50": 23.9,
+          "withoutBuilding": 8
+        },
+        "buildings": {
+          "n": 80,
+          "coverage": 0.695,
+          "heightP10": 17,
+          "heightP50": 20.6,
+          "heightP90": 24.2,
+          "heightStd": 3.7
+        },
+        "streetWall": {
+          "samples": 1117,
+          "continuity": 0.812
+        },
+        "sharedBoundaries": {
+          "attachM": 1.2,
+          "attachedBuildings": 6,
+          "share": 0.075,
+          "neighbourGapP50": 1.8
+        },
+        "courtyards": {
+          "n": 2,
+          "areaM2": 2849,
+          "largestM2": 1534,
+          "examples": [
+            {
+              "blockId": "B12p0f1m1shl8eb",
+              "areaM2": 1534,
+              "xM": 33,
+              "zM": 50.5,
+              "clearWidthM": 33,
+              "box": [
+                -3040.6,
+                923.5,
+                -3007.6,
+                974
+              ]
+            },
+            {
+              "blockId": "B0od9t4a0nfkpe1",
+              "areaM2": 1315,
+              "xM": 28,
+              "zM": 47.5,
+              "clearWidthM": 28,
+              "box": [
+                -3118.1,
+                1018,
+                -3090.1,
+                1065.5
+              ]
+            }
+          ]
+        },
+        "waterfront": {
+          "parcels": 0,
+          "withBuildingAtWater": 0
+        },
+        "ms": 31
+      },
+      "after": {
+        "roads": {
+          "edges": 40,
+          "junctions": 18,
+          "deadEnds": 10,
+          "kmByClass": {
+            "primary": 0.79,
+            "secondary": 1.216,
+            "local": 0.008,
+            "lane": 0.32
+          },
+          "widthP50": 12,
+          "orientation": 0.934
+        },
+        "blocks": {
+          "n": 4,
+          "areaP50": 5967.1,
+          "areaP90": 5967.1
+        },
+        "parcels": {
+          "n": 88,
+          "areaP50": 208.1,
+          "frontageP50": 11,
+          "depthP50": 23.9,
+          "withoutBuilding": 8
+        },
+        "buildings": {
+          "n": 87,
+          "coverage": 0.705,
+          "heightP10": 17.1,
+          "heightP50": 24.1,
+          "heightP90": 27.6,
+          "heightStd": 3.6
+        },
+        "streetWall": {
+          "samples": 1117,
+          "continuity": 0.858
+        },
+        "sharedBoundaries": {
+          "attachM": 1.2,
+          "attachedBuildings": 83,
+          "share": 0.954,
+          "neighbourGapP50": 1
+        },
+        "courtyards": {
+          "n": 2,
+          "areaM2": 3505,
+          "largestM2": 1870,
+          "examples": [
+            {
+              "blockId": "B12p0f1m1shl8eb",
+              "areaM2": 1870,
+              "xM": 36.5,
+              "zM": 54.5,
+              "clearWidthM": 36,
+              "box": [
+                -3042.1,
+                921.5,
+                -3005.6,
+                976
+              ]
+            },
+            {
+              "blockId": "B0od9t4a0nfkpe1",
+              "areaM2": 1635,
+              "xM": 32.5,
+              "zM": 51.5,
+              "clearWidthM": 32,
+              "box": [
+                -3120.6,
+                1016,
+                -3088.1,
+                1067.5
+              ]
+            }
+          ]
+        },
+        "waterfront": {
+          "parcels": 0,
+          "withBuildingAtWater": 0
+        },
+        "ms": 18
+      },
+      "accepted": true,
+      "reason": null,
+      "rules": {
+        "streetWall": 73,
+        "streetWall+corner": 14
+      },
+      "roles": {
+        "street wall": 80,
+        "corner": 7
+      },
+      "blockRules": {
+        "streetWall": 4
+      },
+      "courtBlocks": [],
+      "wSample": [
+        0.472,
+        0.519,
+        0.756
+      ],
+      "integrity": {
+        "grammarBuildings": 87,
+        "invalid": 0,
+        "overlaps": 0,
+        "deterministic": true,
+        "streetsBlocksParcelsUnchanged": true,
+        "outsideUnchanged": true,
+        "outsideBuildings": 2205,
+        "hashChanged": true
+      },
+      "performance": {
+        "grammarMs": 5,
+        "overlapMs": 1,
+        "validateMs": 6,
+        "eventMs": 11,
+        "measureMs": 18
+      }
+    }
+  },
+  "venice": {
+    "c_-1_0": {
+      "dna": "veniceWaterNetwork",
+      "streets": 76,
+      "canals": 11,
+      "blocks": 43,
+      "blockAreaP50": 639,
+      "parcelShareOfBlockArea": 0.17,
+      "parcelDepthP50": 19,
+      "parcelsWithoutBuilding": 136,
+      "parcels": 863,
+      "coverage": 0.52,
+      "waterShare": 0.164
+    },
+    "c_-2_0": {
+      "dna": "veniceWaterNetwork",
+      "streets": 70,
+      "canals": 10,
+      "blocks": 29,
+      "blockAreaP50": 364,
+      "parcelShareOfBlockArea": 0.148,
+      "parcelDepthP50": 19.7,
+      "parcelsWithoutBuilding": 124,
+      "parcels": 763,
+      "coverage": 0.534,
+      "waterShare": 0.106
+    },
+    "c_-5_2": {
+      "dna": "manhattanGrid",
+      "streets": 160,
+      "canals": 0,
+      "blocks": 94,
+      "blockAreaP50": 10178,
+      "parcelShareOfBlockArea": 0.821,
+      "parcelDepthP50": 30.9,
+      "parcelsWithoutBuilding": 5,
+      "parcels": 1726,
+      "coverage": 0.772,
+      "waterShare": 0.028
+    }
+  },
+  "performance": {
+    "worldMs": 52706,
+    "replayMs": 51494,
+    "heapMB": 256
+  },
+  "baseHash": "9fcda722",
+  "finalHash": "ee7cfb71"
+}

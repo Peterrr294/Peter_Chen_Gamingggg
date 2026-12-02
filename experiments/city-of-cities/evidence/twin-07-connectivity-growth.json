@@ -1,0 +1,389 @@
+{
+  "task": "TWIN-07 connectivity and growth recovery",
+  "testedAt": "2026-11-11T08:42:10.597Z",
+  "node": "v24.20.0",
+  "checks": [
+    {
+      "name": "A default TWIN-04 unchanged: 36 saved signatures; path 6,495 m with 1 cross-city join",
+      "pass": true,
+      "detail": "6495 m"
+    },
+    {
+      "name": "B TWIN-05 zoning unchanged (land-use counts equal the TWIN-05 evidence)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "TWIN-06 run unchanged: its 30 regions replay to their saved signatures (the new rules are separate saved flags)",
+      "pass": true,
+      "detail": "30 regions"
+    },
+    {
+      "name": "TWIN-07 replay is deterministic: all regions regenerate to their saved signatures in growth order and reverse order",
+      "pass": true,
+      "detail": "42 regions, step 40"
+    },
+    {
+      "name": "same seed and growth sequence: rebuilding the TWIN-07 run gives the same world (timing fields aside); committed regions are generated once from their saved context",
+      "pass": true,
+      "detail": "0 differences"
+    },
+    {
+      "name": "Manhattan and Fez are connected on the RoadGraph in frontier mode (recorded joins only, height-checked); the route appears at the join step",
+      "pass": true,
+      "detail": "before (step 18): no path; contact (step 23): no path; after (step 40): 14547 m over 15 regions, 1 join(s); join(s) at step 38: icx:fezOrganicCore|manhattanGrid:c_1_-1:maxZ:1184 built in c_1_0 (manhattanGrid newcomer)"
+    },
+    {
+      "name": "joins are real and legal: height step ≤ 0.06 m, dry land, slope within the grid limit; grid gate connectors cross no other road",
+      "pass": true,
+      "detail": "xconn:c_1_-1:maxZ:1184: step 0 m, slope 1.93 deg; connectors c_1_0 connector 16 m; crossings 0"
+    },
+    {
+      "name": "seed 6202 grows at least 35 real committed steps (no stall through step 40; step 41 also commits in Node)",
+      "pass": true,
+      "detail": "40 steps; step 41 c_2_-1; failed attempts 18"
+    },
+    {
+      "name": "frontier growth stays non-rectangular: edge coincidence well below TWIN-04 and building coverage still rises from the outer edge inward",
+      "pass": true,
+      "detail": "edge coincidence TWIN-04 0.302, TWIN-06 0.023, TWIN-07 0.104; TWIN-07 coverage 0-64 m 0.079, 64-160 m 0.09, 160-320 m 0.136, 320-512 m 0.178; Manhattan parcels on buildable land 0.606 / 0.264 / 0.364"
+    },
+    {
+      "name": "D zoning on the TWIN-07 world: deterministic in both orders, buildings only on urban / low parcels, RoadGraph path unchanged",
+      "pass": true,
+      "detail": "Manhattan {\"urban\":21544,\"low\":2244,\"productive\":702,\"natural\":779}; Fez {\"urban\":7084,\"low\":924,\"productive\":343,\"natural\":304}"
+    },
+    {
+      "name": "browser: C frontier mode loads the TWIN-07 run (six workers) with all saved signatures and the same RoadGraph path as Node (network signature excluded: known axisDeg rounding)",
+      "pass": true,
+      "detail": "42 regions; path 14547 m; ready 27304 ms (TWIN-06 16491 ms); longest frame gap 442 ms"
+    },
+    {
+      "name": "browser: Grow continues after the saved run (step 41) with the Node reference region",
+      "pass": true,
+      "detail": "READY · 2 CITIES · 43 CHUNKS · GROWTH STEP 41; c_2_-1 vs Node c_2_-1"
+    },
+    {
+      "name": "browser: D frontier mode with zoning loads; land-use counts equal Node",
+      "pass": true,
+      "detail": "ready 25318 ms"
+    },
+    {
+      "name": "no browser errors",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "twin04Path": {
+    "reachable": true,
+    "crossings": 1,
+    "lengthM": 6495,
+    "from": "c_-4_0:109",
+    "to": "c_-1_-3:47",
+    "nodes": 80,
+    "chunks": [
+      "c_-4_0",
+      "c_-3_0",
+      "c_-3_1",
+      "c_-2_1",
+      "c_-2_0",
+      "c_-2_-1",
+      "c_-2_-2",
+      "c_-2_-3",
+      "c_-1_-3"
+    ],
+    "invalidJoins": [],
+    "joinsUsed": 237
+  },
+  "paths": {
+    "before": {
+      "step": 18,
+      "reachable": false,
+      "crossings": 0,
+      "lengthM": null,
+      "chunks": [],
+      "invalidJoins": [],
+      "joinsUsed": 61
+    },
+    "contact": {
+      "step": 23,
+      "reachable": false,
+      "crossings": 0,
+      "lengthM": null,
+      "chunks": [],
+      "invalidJoins": [],
+      "joinsUsed": 87
+    },
+    "after": {
+      "step": 40,
+      "reachable": true,
+      "crossings": 1,
+      "lengthM": 14547,
+      "from": "c_-4_0:100",
+      "to": "c_-1_-3:47",
+      "nodes": 141,
+      "chunks": [
+        "c_-4_0",
+        "c_-3_0",
+        "c_-2_0",
+        "c_-1_0",
+        "c_-1_1",
+        "c_0_1",
+        "c_0_0",
+        "c_1_0",
+        "c_1_-1",
+        "c_0_-1",
+        "c_-1_-1",
+        "c_-2_-1",
+        "c_-2_-2",
+        "c_-2_-3",
+        "c_-1_-3"
+      ],
+      "invalidJoins": [],
+      "joinsUsed": 152
+    }
+  },
+  "joins": [
+    {
+      "connectionId": "icx:fezOrganicCore|manhattanGrid:c_1_-1:maxZ:1184",
+      "step": 38,
+      "builtIn": "c_1_0",
+      "newcomer": "manhattanGrid",
+      "point": {
+        "x": 1184,
+        "y": 46.68,
+        "z": -512
+      }
+    }
+  ],
+  "components": {
+    "manhattan": {
+      "components": 4,
+      "largestNodes": 1731,
+      "nodes": 1745
+    },
+    "fez": {
+      "components": 1,
+      "largestNodes": 635,
+      "nodes": 635
+    },
+    "both": {
+      "components": 4,
+      "largestNodes": 2366,
+      "nodes": 2380
+    }
+  },
+  "gateConnectors": [
+    {
+      "chunkId": "c_1_0",
+      "connectionId": "xconn:c_1_-1:maxZ:1184",
+      "side": "minZ",
+      "linkM": 16,
+      "status": "connector"
+    }
+  ],
+  "joinsOnGround": [
+    {
+      "connectionId": "xconn:c_1_-1:maxZ:1184",
+      "elevationStepM": 0,
+      "water": 0,
+      "slopeDeg": 1.93
+    }
+  ],
+  "growth": {
+    "committedSteps": 40,
+    "stalled": null,
+    "failedAttempts": {
+      "manhattanGrid networkConflict: network integrity: # orphan road component(s), # m, on passable land not reacha": 11,
+      "manhattanGrid networkConflict: no parent road joined a child road (# usable entries unmatched)": 4,
+      "fezOrganicCore networkConflict: network integrity: # orphan road component(s), # m, on passable land not reach": 2,
+      "fezOrganicCore networkConflict: no parent road joined a child road (# usable entries unmatched)": 1
+    },
+    "refusedCandidates": {
+      "fezOrganicCore: no road port on this side (no road growth front)": 189,
+      "manhattanGrid: no road port on this side (no road growth front)": 67,
+      "fezOrganicCore: occupied by c_#_# (manhattanGrid)": 43,
+      "manhattanGrid: occupied by c_#_# (fezOrganicCore)": 43,
+      "manhattanGrid: terrain: slope barrier: mean land slope #° > #°": 16,
+      "manhattanGrid: network integrity: # orphan road component(s), # m, on passable land not reachable from the cit": 11,
+      "manhattanGrid: no parent road joined a child road (# usable entries unmatched)": 4,
+      "fezOrganicCore: network integrity: # orphan road component(s), # m, on passable land not reachable from the ci": 2,
+      "fezOrganicCore: no parent road joined a child road (# usable entries unmatched)": 1
+    }
+  },
+  "nodeStep41": {
+    "chunkId": "c_2_-1",
+    "signatures": {
+      "height": "19E562E3",
+      "water": "D03A151F",
+      "network": "DB0F8C6C",
+      "blocks": "07309C35",
+      "parcels": "F2761916",
+      "buildings": "5F155C13",
+      "ramps": "1497F253"
+    },
+    "stalled": null
+  },
+  "footprint": {
+    "twin04": {
+      "edgeCoincidence": 0.302,
+      "edgeProfile": [
+        {
+          "band": "0-64 m",
+          "roadKmPerKm2": 8.64,
+          "buildingCoverage": 0.221
+        },
+        {
+          "band": "64-160 m",
+          "roadKmPerKm2": 9.71,
+          "buildingCoverage": 0.25
+        },
+        {
+          "band": "160-320 m",
+          "roadKmPerKm2": 11.11,
+          "buildingCoverage": 0.26
+        },
+        {
+          "band": "320-512 m",
+          "roadKmPerKm2": 11,
+          "buildingCoverage": 0.27
+        }
+      ],
+      "manhattanParcelOfBuildable": 0.606,
+      "fezParcelOfBuildable": 0.15
+    },
+    "twin06": {
+      "edgeCoincidence": 0.023,
+      "edgeProfile": [
+        {
+          "band": "0-64 m",
+          "roadKmPerKm2": 0.54,
+          "buildingCoverage": 0.015
+        },
+        {
+          "band": "64-160 m",
+          "roadKmPerKm2": 0.81,
+          "buildingCoverage": 0.026
+        },
+        {
+          "band": "160-320 m",
+          "roadKmPerKm2": 2.02,
+          "buildingCoverage": 0.048
+        },
+        {
+          "band": "320-512 m",
+          "roadKmPerKm2": 3.81,
+          "buildingCoverage": 0.09
+        }
+      ],
+      "manhattanParcelOfBuildable": 0.264,
+      "fezParcelOfBuildable": 0.135
+    },
+    "twin07": {
+      "edgeCoincidence": 0.104,
+      "edgeProfile": [
+        {
+          "band": "0-64 m",
+          "roadKmPerKm2": 2.96,
+          "buildingCoverage": 0.079
+        },
+        {
+          "band": "64-160 m",
+          "roadKmPerKm2": 3.1,
+          "buildingCoverage": 0.09
+        },
+        {
+          "band": "160-320 m",
+          "roadKmPerKm2": 5.3,
+          "buildingCoverage": 0.136
+        },
+        {
+          "band": "320-512 m",
+          "roadKmPerKm2": 7.17,
+          "buildingCoverage": 0.178
+        }
+      ],
+      "manhattanParcelOfBuildable": 0.364,
+      "fezParcelOfBuildable": 0.147
+    }
+  },
+  "zoning": {
+    "fezOrganicCore": {
+      "urban": 7084,
+      "low": 924,
+      "productive": 343,
+      "natural": 304
+    },
+    "manhattanGrid": {
+      "urban": 21544,
+      "low": 2244,
+      "productive": 702,
+      "natural": 779
+    }
+  },
+  "screenshots": {
+    "twin-07-connection-before.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/twin-07-connection-before.png",
+      "caption": "Seed 6202, Manhattan x Fez; BEFORE: TWIN-06 frontier run (step 28), RoadGraph path debug on: no Manhattan–Fez path"
+    },
+    "twin-07-world-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/twin-07-world-after.png",
+      "caption": "Seed 6202, Manhattan x Fez; AFTER: TWIN-07 frontier world (step 40), top view"
+    },
+    "twin-07-world-axo.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/twin-07-world-axo.png",
+      "caption": "Seed 6202, Manhattan x Fez; TWIN-07 frontier world, axonometric"
+    },
+    "twin-07-connection-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/twin-07-connection-after.png",
+      "caption": "Seed 6202, Manhattan x Fez; AFTER: RoadGraph path Manhattan root → Fez root (14547 m), join built in c_1_0 at step 38"
+    },
+    "twin-07-join-closeup.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/twin-07-join-closeup.png",
+      "caption": "Seed 6202, Manhattan x Fez; the join: grid gate connector in c_1_0 meets the Fez road end"
+    },
+    "twin-07-city-nature.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/twin-07-city-nature.png",
+      "caption": "Seed 6202, Manhattan x Fez; city-to-nature transition at the frontier (Manhattan fingers, open land, river)"
+    },
+    "twin-07-growth-before.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/twin-07-growth-before.png",
+      "caption": "Seed 6202, Manhattan x Fez; growth sequence, stage before (step 18)"
+    },
+    "twin-07-growth-contact.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/twin-07-growth-contact.png",
+      "caption": "Seed 6202, Manhattan x Fez; growth sequence, stage contact (step 23)"
+    },
+    "twin-07-growth-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/twin-07-growth-after.png",
+      "caption": "Seed 6202, Manhattan x Fez; growth sequence, stage after (step 40)"
+    },
+    "twin-07-zoning.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/twin-07-zoning.png",
+      "caption": "Seed 6202, Manhattan x Fez; TWIN-07 frontier world with zoning, city-to-nature close-up"
+    }
+  },
+  "browser": {
+    "twin06": {
+      "regions": 30,
+      "firstRegionMs": 1494,
+      "observationMs": 3261,
+      "worldReadyMs": 16491,
+      "longestFrameGapMs": 283
+    },
+    "twin07": {
+      "regions": 42,
+      "firstRegionMs": 1251,
+      "observationMs": 3338,
+      "worldReadyMs": 27304,
+      "longestFrameGapMs": 442
+    },
+    "twin07Zoning": {
+      "regions": 42,
+      "firstRegionMs": 1164,
+      "observationMs": 3296,
+      "worldReadyMs": 25318,
+      "longestFrameGapMs": 456
+    }
+  }
+}

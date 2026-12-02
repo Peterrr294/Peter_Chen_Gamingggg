@@ -1,0 +1,40 @@
+{
+  "task": "CITY-03C production verification",
+  "testedAt": "2026-11-24T04:20:03.868Z",
+  "checks": [
+    {
+      "id": "built-control",
+      "text": "the built page has the pocket control and the rule overlay toggle inside History and debug (no new view-mode buttons)",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "built-pocket",
+      "text": "the built worker commits a pocket event at the Manhattan core (street wall + corner rules)",
+      "pass": true,
+      "detail": {
+        "accepted": true,
+        "reason": null,
+        "rules": [
+          {
+            "streetWall": 49,
+            "streetWall+corner": 12
+          }
+        ]
+      }
+    },
+    {
+      "id": "built-errors",
+      "text": "no page errors in the built page",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "built-replay",
+      "text": "the built page history replays exactly in Node",
+      "pass": true,
+      "detail": "ddec94a7"
+    }
+  ],
+  "errors": []
+}

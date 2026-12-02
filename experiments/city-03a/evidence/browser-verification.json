@@ -1,0 +1,483 @@
+{
+  "task": "CITY-03A browser verification",
+  "testedAt": "2026-11-23T05:51:37.822Z",
+  "checks": [
+    {
+      "id": "card-used",
+      "text": "after the Manhattan card is placed, its card is disabled (aria-disabled), desaturated and tagged \"Placed\"; Venice stays available",
+      "pass": true,
+      "detail": [
+        {
+          "dna": "manhattanGrid",
+          "used": true,
+          "disabled": "true",
+          "tag": "Placed",
+          "grey": "grayscale(1) contrast(0.85)"
+        },
+        {
+          "dna": "veniceWaterNetwork",
+          "used": false,
+          "disabled": "false",
+          "tag": null,
+          "grey": "none"
+        }
+      ]
+    },
+    {
+      "id": "card-blocked",
+      "text": "dragging the used Manhattan card again creates no origin and explains why (one origin per DNA)",
+      "pass": true,
+      "detail": {
+        "origins": [
+          [
+            "origin-1",
+            "manhattanGrid",
+            false
+          ]
+        ],
+        "status": "Manhattan is already placed in this world (origin-1): one origin per DNA. Select its origin on the map to move it, or grow the city."
+      }
+    },
+    {
+      "id": "undo-restores-card",
+      "text": "with both origins placed both cards are used; undoing the unfounded Venice placement makes the Venice card available again (state derived from the world)",
+      "pass": true,
+      "detail": {
+        "both": true,
+        "afterUndo": [
+          {
+            "dna": "manhattanGrid",
+            "used": true,
+            "disabled": "true",
+            "tag": "Placed",
+            "grey": "grayscale(1) contrast(0.85)"
+          },
+          {
+            "dna": "veniceWaterNetwork",
+            "used": false,
+            "disabled": "false",
+            "tag": null,
+            "grey": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transition-growth",
+      "text": "clicking the Manhattan candidate with the strongest Venice influence grows it (the CITY-02C chunk-centre refusal is gone) and the committed region is negotiated with Venice",
+      "pass": true,
+      "detail": {
+        "candidate": {
+          "gx": -3,
+          "gy": 1,
+          "v": 0.63060411981455,
+          "preferred": true
+        },
+        "candidates": [
+          {
+            "gx": -3,
+            "gy": 1,
+            "v": 0.63060411981455,
+            "preferred": true
+          },
+          {
+            "gx": -3,
+            "gy": 2,
+            "v": 0.3384105551795408,
+            "preferred": false
+          },
+          {
+            "gx": -4,
+            "gy": 0,
+            "v": 0.2592592592592593,
+            "preferred": false
+          },
+          {
+            "gx": -5,
+            "gy": 3,
+            "v": 0,
+            "preferred": false
+          }
+        ],
+        "status": "grow committed · c_-3_1 (Road network can continue)",
+        "policy": {
+          "id": "c_-3_1",
+          "gx": -3,
+          "gy": 1,
+          "cityId": "manhattanGrid",
+          "hybrid": {
+            "primary": "manhattanGrid",
+            "secondary": "veniceWaterNetwork",
+            "rules": {
+              "keep-base": 160,
+              "adopt-canal": 1,
+              "refuse-inland-venice-street": 13,
+              "adopt-street": 26,
+              "refuse-duplicate": 1,
+              "negotiated-junction": 28,
+              "refuse-shallow-crossing": 1,
+              "stitch-connector": 27,
+              "no-lane-block-short": 40,
+              "lane-subdivision": 33,
+              "refuse-lane": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "dna-diagnostics",
+      "text": "the optional diagnostics layer shows absolute influence per origin, relative composition and the encounter state; it is off by default and toggles without changing the world",
+      "pass": true,
+      "detail": {
+        "on": true,
+        "hover": [
+          "absolute: origin-1 Manhattan 0.63 · origin-2 Venice 0.63",
+          "relative: Manhattan 50 % / Venice 50 % · strength 1.26"
+        ]
+      }
+    },
+    {
+      "id": "failure-then-growth",
+      "text": "an injected generator exception reports \"Growth failed. Existing world preserved.\" with the world unchanged, and another growth then commits",
+      "pass": true,
+      "detail": {
+        "status": "Growth failed. Existing world preserved. (Details in Debug.)",
+        "alt": {
+          "gx": -3,
+          "gy": 2,
+          "parentChunkId": "c_-4_2",
+          "direction": "east",
+          "status": "eligible",
+          "reason": null,
+          "buildable": 0.994,
+          "water": 0,
+          "progressM": 796,
+          "labels": [
+            "Road network can continue",
+            "Available buildable terrain (99 %)",
+            "Toward origin-2 (Venice): 796 m closer",
+            "Transition: Venice 0.34 beside Manhattan 0.74: negotiated per position"
+          ],
+          "heading": {
+            "x": 1,
+            "z": 0
+          },
+          "rank": 2,
+          "preferred": false,
+          "why": "Rank 2: 796 m progress, 99 % buildable",
+          "influence": {
+            "absolute": {
+              "manhattanGrid": 0.7407407407407407,
+              "veniceWaterNetwork": 0.3384105551795408
+            },
+            "strength": 1.079151,
+            "relative": {
+              "manhattanGrid": 0.6864104630565724,
+              "veniceWaterNetwork": 0.31358953694342745
+            }
+          }
+        },
+        "ra": {
+          "accepted": true,
+          "reason": null
+        }
+      }
+    },
+    {
+      "id": "camera-unchanged",
+      "text": "World / City views, minimap footprint and compass behave as in CITY-02F and do not change the world hash",
+      "pass": true,
+      "detail": {
+        "mode": "city",
+        "footprint": 4,
+        "compass": true
+      }
+    },
+    {
+      "id": "replay",
+      "text": "the exported browser world (CITY-03A policy) replays in Node to the identical hash",
+      "pass": true,
+      "detail": {
+        "exported": "ee4095d7",
+        "replay": "ee4095d7"
+      }
+    },
+    {
+      "id": "seed-switch",
+      "text": "a new World Seed opens an empty CITY-03A world quickly with both cards available",
+      "pass": true,
+      "detail": {
+        "readyMs": 296,
+        "cards": [
+          {
+            "dna": "manhattanGrid",
+            "used": false,
+            "disabled": "false",
+            "tag": null,
+            "grey": "none"
+          },
+          {
+            "dna": "veniceWaterNetwork",
+            "used": false,
+            "disabled": "false",
+            "tag": null,
+            "grey": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "no-errors",
+      "text": "no page errors during the run",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "performance": {
+    "firstReadyMs": 408,
+    "transitionGrowMs": 9202,
+    "alternativeGrowMs": 9198,
+    "frames": {
+      "n": 2000,
+      "p50": 7,
+      "p95": 13.9,
+      "max": 125.1
+    },
+    "heapMB": 102,
+    "seedSwitchReadyMs": 296
+  },
+  "captures": [
+    {
+      "file": "city-03a-a-cards-used-after.png",
+      "seed": 6202,
+      "state": "A. both DNA cards placed: used cards desaturated with \"Placed\" tag; ghosts of Manhattan (-5, 2) and Venice (-1, 0) on the map"
+    },
+    {
+      "file": "city-03a-b-dna-diagnostics-debug.png",
+      "seed": 6202,
+      "state": "B. developer DNA diagnostics: absolute influence per origin, relative composition, grower and negotiated rules per region, encounter state"
+    },
+    {
+      "file": "city-03a-d-transition-city-view-after.png",
+      "seed": 6202,
+      "state": "D. City View (3D) of the Manhattan-Venice transition: committed negotiated regions, no DNA colouring"
+    },
+    {
+      "file": "city-03a-c-transition-world-view-after.png",
+      "seed": 6202,
+      "state": "C. World View of the transition between Manhattan (-5, 2) and Venice (-1, 0): normal geometry, no DNA overlay"
+    },
+    {
+      "file": "city-03a-e-compare-a-compare.png",
+      "seed": 6202,
+      "state": "EA. pure Manhattan on the same chunks and seed, normal geometry",
+      "growth": [
+        [
+          "manhattanGrid",
+          -4,
+          2,
+          true,
+          null
+        ],
+        [
+          "manhattanGrid",
+          -4,
+          1,
+          true,
+          null
+        ],
+        [
+          "manhattanGrid",
+          -3,
+          1,
+          true,
+          null
+        ],
+        [
+          "manhattanGrid",
+          -2,
+          1,
+          true,
+          null
+        ]
+      ]
+    },
+    {
+      "file": "city-03a-e-compare-b-compare.png",
+      "seed": 6202,
+      "state": "EB. pure Venice on the same chunks and seed, normal geometry",
+      "growth": [
+        [
+          "veniceWaterNetwork",
+          -2,
+          0,
+          true,
+          null
+        ],
+        [
+          "veniceWaterNetwork",
+          -2,
+          1,
+          true,
+          null
+        ],
+        [
+          "veniceWaterNetwork",
+          -3,
+          1,
+          false,
+          "Candidate refused by the growth validator: The 3 street(s) that lead here belong to land your city cannot reach: water already separates them from your city in c_-2_1."
+        ],
+        [
+          "veniceWaterNetwork",
+          -4,
+          1,
+          false,
+          "(-4, 1) is not an eligible growth candidate of Venice: nothing is generated."
+        ]
+      ]
+    },
+    {
+      "file": "city-03a-e-compare-c-compare.png",
+      "seed": 6202,
+      "state": "EC. co-growth Manhattan + Venice on the same chunks and seed, normal geometry",
+      "growth": [
+        [
+          "manhattanGrid",
+          -4,
+          2,
+          true,
+          null
+        ],
+        [
+          "veniceWaterNetwork",
+          -2,
+          0,
+          true,
+          null
+        ],
+        [
+          "manhattanGrid",
+          -4,
+          1,
+          true,
+          null
+        ],
+        [
+          "manhattanGrid",
+          -3,
+          1,
+          true,
+          null
+        ],
+        [
+          "manhattanGrid",
+          -2,
+          1,
+          true,
+          null
+        ]
+      ]
+    }
+  ],
+  "errors": [],
+  "hashes": {},
+  "compareA": [
+    [
+      "manhattanGrid",
+      -4,
+      2,
+      true,
+      null
+    ],
+    [
+      "manhattanGrid",
+      -4,
+      1,
+      true,
+      null
+    ],
+    [
+      "manhattanGrid",
+      -3,
+      1,
+      true,
+      null
+    ],
+    [
+      "manhattanGrid",
+      -2,
+      1,
+      true,
+      null
+    ]
+  ],
+  "compareB": [
+    [
+      "veniceWaterNetwork",
+      -2,
+      0,
+      true,
+      null
+    ],
+    [
+      "veniceWaterNetwork",
+      -2,
+      1,
+      true,
+      null
+    ],
+    [
+      "veniceWaterNetwork",
+      -3,
+      1,
+      false,
+      "Candidate refused by the growth validator: The 3 street(s) that lead here belong to land your city cannot reach: water already separates them from your city in c_-2_1."
+    ],
+    [
+      "veniceWaterNetwork",
+      -4,
+      1,
+      false,
+      "(-4, 1) is not an eligible growth candidate of Venice: nothing is generated."
+    ]
+  ],
+  "compareC": [
+    [
+      "manhattanGrid",
+      -4,
+      2,
+      true,
+      null
+    ],
+    [
+      "veniceWaterNetwork",
+      -2,
+      0,
+      true,
+      null
+    ],
+    [
+      "manhattanGrid",
+      -4,
+      1,
+      true,
+      null
+    ],
+    [
+      "manhattanGrid",
+      -3,
+      1,
+      true,
+      null
+    ],
+    [
+      "manhattanGrid",
+      -2,
+      1,
+      true,
+      null
+    ]
+  ]
+}

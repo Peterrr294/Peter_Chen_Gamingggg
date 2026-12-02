@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Urban Seed Playground — EXP-01</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../../typography.css" />
+    <link rel="stylesheet" href="./playground.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <section class="view">
+        <canvas id="map" aria-label="Top-down study area. Drag the city origin."></canvas>
+        <p id="status" class="status" role="status">Loading terrain…</p>
+      </section>
+      <aside class="panel">
+        <header>
+          <p class="eyebrow">A City of Cities · EXP-01</p>
+          <h1>Urban Seed Playground</h1>
+          <p class="lead">Drag the city origin. Apply runs the real generators again: roads, blocks, parcels and buildings on the same fixed terrain.</p>
+        </header>
+        <section class="group">
+          <label>City DNA
+            <select id="dna"><option value="fezOrganicCore">Fez (organic)</option><option value="manhattanGrid">Manhattan (grid)</option></select>
+          </label>
+          <dl class="kv" id="origin"></dl>
+        </section>
+        <section class="group">
+          <h2>Terrain suitability at the origin <span id="suitScore" class="score"></span></h2>
+          <dl class="kv" id="suit"></dl>
+        </section>
+        <section class="group actions">
+          <button id="apply" class="primary" type="button">Apply</button>
+          <button id="reset" type="button">Reset</button>
+          <button id="saveA" type="button">Save as A</button>
+          <button id="saveB" type="button">Save as B</button>
+        </section>
+        <section class="group">
+          <h2>Generated (512 m study area)</h2>
+          <dl class="kv" id="metrics"></dl>
+        </section>
+        <section class="group">
+          <h2>A / B comparison</h2>
+          <div class="seg" role="group" aria-label="View">
+            <button type="button" data-view="current" aria-pressed="true">Current</button>
+            <button type="button" data-view="A" aria-pressed="false">A</button>
+            <button type="button" data-view="B" aria-pressed="false">B</button>
+            <button type="button" data-view="AB" aria-pressed="false">A + B</button>
+          </div>
+          <table id="compare" class="compare"></table>
+        </section>
+        <p class="foot">World seed 6202 · one fixed 1,024 m cell of the continuous terrain · the origin and every metric stay inside the central 512 m window.</p>
+      </aside>
+    </main>
+    <script type="module" src="./playground.js"></script>
+  </body>
+</html>

@@ -1,0 +1,2527 @@
+{
+  "task": "P01-02a frontage-based parcel generation",
+  "testedAt": "2026-11-07T05:50:09.942Z",
+  "node": "v24.20.0",
+  "params": {
+    "preferredFrontageM": {
+      "value": 15,
+      "min": 6,
+      "max": 40,
+      "meaning": "width of a parcel along its street (m)"
+    },
+    "preferredDepthM": {
+      "value": 30,
+      "min": 10,
+      "max": 60,
+      "meaning": "how far parcels reach into the block from the street (m); land beyond stays unallocated"
+    },
+    "irregularity": {
+      "value": 0.2,
+      "min": 0,
+      "max": 0.5,
+      "meaning": "cut positions move by up to ± half this share of the piece width (0 = even cuts)"
+    },
+    "minParcelAreaM2": {
+      "value": 90,
+      "min": 30,
+      "max": 500,
+      "meaning": "smallest valid parcel (m²); a validity limit, not a target size"
+    }
+  },
+  "rules": {
+    "cellM": 0.5,
+    "minFrontageM": 5,
+    "cornerJoinM": 12,
+    "cornerGroupMax": 3,
+    "continuationDeg": 30,
+    "runSimplifyM": 0.5,
+    "minMeanWidthM": 4,
+    "maxDepthToFrontage": 6,
+    "waterSampleCells": 4,
+    "shoreToleranceM": 2,
+    "steepParcelDeg": 15,
+    "touchFrontageM": 1
+  },
+  "checks": [
+    {
+      "name": "gate: P01-01a blocks exist on the three seeds, all valid, frontage on real road ids",
+      "pass": true,
+      "detail": "19 of 19 blocks"
+    },
+    {
+      "name": "no legacy parcel layout: the generator imports only geometry helpers (fnv, ringArea, ringsIntersect); legacy code unchanged",
+      "pass": true,
+      "detail": "imports ../p00b-road-front/roadGrowth.js, ../seed-terrain/BlockGenerator.js; legacy diff empty"
+    },
+    {
+      "name": "the four public parameters are bounded (values outside their declared range are refused)",
+      "pass": true,
+      "detail": "preferredFrontageM, preferredDepthM, irregularity, minParcelAreaM2"
+    },
+    {
+      "name": "A rectangle: valid street-fronting parcels, no overlap, area partition exact, raster within 1 % of the block, deterministic",
+      "pass": true,
+      "detail": "40 parcels, 16558 m² parcels + 10064 m² unallocated = 26622 m² raster (block 26621.933 m²)"
+    },
+    {
+      "name": "B irregular / trapezoid / concave: block boundary kept (parcels inside the block), non-rectangular parcels, no overlap, every parcel passes its checks",
+      "pass": true,
+      "detail": "irregular 69, trapezoid 36, concave 42; 109 non-rectangular parcels"
+    },
+    {
+      "name": "C corner frontage: corner lots carry two street frontages with a stable primary (longest), each frontage piece belongs to exactly one parcel",
+      "pass": true,
+      "detail": "13 corner parcels in rectangle, trapezoid and concave; e.g. e3 16.388 m + e0 14.397 m (primary e3)"
+    },
+    {
+      "name": "D no street frontage: 0 valid parcels, all land unallocated with the reason, no road invented",
+      "pass": true,
+      "detail": "island 1083 m²: 1083.5 m² unallocated, boundary environmental"
+    },
+    {
+      "name": "E narrow block and wedge: invalid candidates refused with reasons, residual land recorded, no strip parcel kept",
+      "pass": true,
+      "detail": "narrow: 22 refused (minimumArea), 750 m² residual; wedge: 12 valid, 7 refused, 350.5 m² residual"
+    },
+    {
+      "name": "F water: no parcel enters water, water never used as frontage, the lake stays a hole",
+      "pass": true,
+      "detail": "104 parcels, wet samples 0, shoreline samples 15; lake 65086 m² excluded; 54817 m² unallocated along the shore"
+    },
+    {
+      "name": "G cross-chunk: a block across a 1024 m cell edge keeps whole parcels across the edge; the same block translated across an edge gives identical parcels; ids stable on re-run",
+      "pass": true,
+      "detail": "real loop across x = 4096: 2 parcel(s) span the edge; translation by 1644 m across x = 5120: 40 parcels identical to the original (2 span the edge)"
+    },
+    {
+      "name": "6201: parcels on every subdivided real block; every committed parcel passes its six checks; no overlap; root-reachable access roads",
+      "pass": true,
+      "detail": "6 of 8 blocks subdivided → 230 candidates, 229 valid (1 refused); 88371 m² parcels, 115255 m² unallocated; frontage coverage 0.992"
+    },
+    {
+      "name": "6201: growth history: parcels created at the step of their block; supersessions never delete parcels (crossed ones marked \"Urban Fabric Conflict / Requires Redevelopment\"); deterministic ids",
+      "pass": true,
+      "detail": "events 17:+99 27:+46 35:+24 37:+0/conflict 5 38:+21 39:+19 40:+20; 2 child block(s) not re-subdivided; committed parcels under a later road band: 0"
+    },
+    {
+      "name": "6202: parcels on every subdivided real block; every committed parcel passes its six checks; no overlap; root-reachable access roads",
+      "pass": true,
+      "detail": "4 of 8 blocks subdivided → 195 candidates, 195 valid (0 refused); 77846 m² parcels, 42451 m² unallocated; frontage coverage 1"
+    },
+    {
+      "name": "6202: growth history: parcels created at the step of their block; supersessions never delete parcels (crossed ones marked \"Urban Fabric Conflict / Requires Redevelopment\"); deterministic ids",
+      "pass": true,
+      "detail": "events 10:+20 18:+21 28:+118 31:+0/conflict 5 32:+0/conflict 4 36:+36; 4 child block(s) not re-subdivided; committed parcels under a later road band: 0"
+    },
+    {
+      "name": "6203: parcels on every subdivided real block; every committed parcel passes its six checks; no overlap; root-reachable access roads",
+      "pass": true,
+      "detail": "4 of 8 blocks subdivided → 137 candidates, 137 valid (0 refused); 49757 m² parcels, 14208 m² unallocated; frontage coverage 1"
+    },
+    {
+      "name": "6203: growth history: parcels created at the step of their block; supersessions never delete parcels (crossed ones marked \"Urban Fabric Conflict / Requires Redevelopment\"); deterministic ids",
+      "pass": true,
+      "detail": "events 14:+37 15:+0/conflict 4 19:+19 28:+19 38:+62 39:+0/conflict 3; 4 child block(s) not re-subdivided; committed parcels under a later road band: 0"
+    },
+    {
+      "name": "sensitivity (same real block, only width and depth change): narrower frontage → more parcels; deeper → less unallocated land; same block id in all 9 runs",
+      "pass": true,
+      "detail": "block blk:p00b-city-1:76129B6E (89832 m²): parcels at depth 30 = 174 / 118 / 69 for width 10 / 15 / 25; unallocated at width 15 = 61 % / 44 % / 23 % for depth 20 / 30 / 45"
+    },
+    {
+      "name": "Chrome generates the same parcels (ids, status, creation step) as Node on the three seeds and eight fixtures",
+      "pass": true,
+      "detail": "seed6201 229, seed6202 195, seed6203 137, A 40, B1 69, B2 36, B3 42, E1 0, E2 12, F 104, G 40"
+    },
+    {
+      "name": "real clicks on the six stage buttons show the six stages of the same real block",
+      "pass": true,
+      "detail": "1 → 2 → 3 → 4 → 5 → 6"
+    },
+    {
+      "name": "real click on a parcel opens its record (id, parent block, road, area, frontage, depth, city, parameters, step, validation)",
+      "pass": true,
+      "detail": "parcel id prc:p00b-city-1:2CC824E6 / parent block blk:p00b-city-1:76129B6E · city p00b-city-1 / related road e20 (primary) · frontages e20 15.783 m (secondaryStreet); e12 15.609 m (secondaryStreet) · corner lot / area 111.25 m² · frontage 31.391 m · depth 6.238 m"
+    },
+    {
+      "name": "parameter board in Chrome equals the Node sensitivity runs",
+      "pass": true,
+      "detail": "10/20: 174, 15/20: 118, 25/20: 69, 10/30: 174, 15/30: 118, 25/30: 69, 10/45: 174, 15/45: 118, 25/45: 69"
+    },
+    {
+      "name": "no browser errors",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "fixtures": {
+    "A": {
+      "title": "Rectangular block",
+      "source": "controlled geometry fixture",
+      "blockId": "blk:fixture-rect:D1EE54C5",
+      "blockArea": 26621.933,
+      "rasterBlockArea": 26622,
+      "streets": [
+        {
+          "roadIds": [
+            0
+          ],
+          "lengthM": 207.414,
+          "kind": "primaryStreet"
+        },
+        {
+          "roadIds": [
+            1
+          ],
+          "lengthM": 127.414,
+          "kind": "primaryStreet"
+        },
+        {
+          "roadIds": [
+            2
+          ],
+          "lengthM": 207.414,
+          "kind": "primaryStreet"
+        },
+        {
+          "roadIds": [
+            3
+          ],
+          "lengthM": 127.414,
+          "kind": "primaryStreet"
+        }
+      ],
+      "candidates": 40,
+      "valid": 40,
+      "rejected": [],
+      "corner": 4,
+      "parcelArea": 16558,
+      "unallocated": 10064,
+      "unallocatedAreas": [
+        {
+          "area": 10064,
+          "boundaryType": [
+            "interior"
+          ],
+          "reasons": [
+            {
+              "reason": "beyond the preferred depth (30 m) from any street frontage",
+              "areaM2": 10064
+            }
+          ]
+        }
+      ],
+      "excluded": 0,
+      "frontageCoverage": 1,
+      "summary": {
+        "candidates": 40,
+        "valid": 40,
+        "rejected": 0,
+        "overlaps": 0,
+        "areaPartitionM2": 0,
+        "rasterVsBlockRelative": 0,
+        "cornerParcels": 4,
+        "steepFlagged": 0
+      }
+    },
+    "B1": {
+      "title": "Irregular block (P01-00 case C, with a dead-end road inside)",
+      "source": "controlled geometry fixture",
+      "blockId": "blk:fixture-irregular-loop:D758B424",
+      "blockArea": 46841.47,
+      "rasterBlockArea": 46841.75,
+      "streets": [
+        {
+          "roadIds": [
+            1
+          ],
+          "lengthM": 120.865,
+          "kind": "secondaryStreet"
+        },
+        {
+          "roadIds": [
+            2
+          ],
+          "lengthM": 138.253,
+          "kind": "primaryStreet"
+        },
+        {
+          "roadIds": [
+            6
+          ],
+          "lengthM": 333.93,
+          "kind": "secondaryStreet"
+        },
+        {
+          "roadIds": [
+            3
+          ],
+          "lengthM": 134.518,
+          "kind": "secondaryStreet"
+        },
+        {
+          "roadIds": [
+            4
+          ],
+          "lengthM": 160.285,
+          "kind": "primaryStreet"
+        },
+        {
+          "roadIds": [
+            5
+          ],
+          "lengthM": 113.895,
+          "kind": "secondaryStreet"
+        },
+        {
+          "roadIds": [
+            0
+          ],
+          "lengthM": 141.979,
+          "kind": "primaryStreet"
+        }
+      ],
+      "candidates": 69,
+      "valid": 69,
+      "rejected": [],
+      "corner": 7,
+      "parcelArea": 29922,
+      "unallocated": 16919.75,
+      "unallocatedAreas": [
+        {
+          "area": 16919.5,
+          "boundaryType": [
+            "interior"
+          ],
+          "reasons": [
+            {
+              "reason": "beyond the preferred depth (30 m) from any street frontage",
+              "areaM2": 16919.5
+            }
+          ]
+        },
+        {
+          "area": 0.25,
+          "boundaryType": [
+            "interior"
+          ],
+          "reasons": [
+            {
+              "reason": "detached from its frontage (cut off by the block shape)",
+              "areaM2": 0.25
+            }
+          ]
+        }
+      ],
+      "excluded": 0,
+      "frontageCoverage": 1,
+      "summary": {
+        "candidates": 69,
+        "valid": 69,
+        "rejected": 0,
+        "overlaps": 0,
+        "areaPartitionM2": 0,
+        "rasterVsBlockRelative": 0,
+        "cornerParcels": 7,
+        "steepFlagged": 0
+      }
+    },
+    "B2": {
+      "title": "Trapezoidal block",
+      "source": "controlled geometry fixture",
+      "blockId": "blk:fixture-trapezoid:23088A4C",
+      "blockArea": 21509.153,
+      "rasterBlockArea": 21508.25,
+      "streets": [
+        {
+          "roadIds": [
+            0
+          ],
+          "lengthM": 222.331,
+          "kind": "primaryStreet"
+        },
+        {
+          "roadIds": [
+            1
+          ],
+          "lengthM": 126.067,
+          "kind": "primaryStreet"
+        },
+        {
+          "roadIds": [
+            2
+          ],
+          "lengthM": 141.329,
+          "kind": "primaryStreet"
+        },
+        {
+          "roadIds": [
+            3
+          ],
+          "lengthM": 122.518,
+          "kind": "primaryStreet"
+        }
+      ],
+      "candidates": 36,
+      "valid": 36,
+      "rejected": [],
+      "corner": 4,
+      "parcelArea": 14618.5,
+      "unallocated": 6889.75,
+      "unallocatedAreas": [
+        {
+          "area": 6889.75,
+          "boundaryType": [
+            "interior"
+          ],
+          "reasons": [
+            {
+              "reason": "beyond the preferred depth (30 m) from any street frontage",
+              "areaM2": 6889.75
+            }
+          ]
+        }
+      ],
+      "excluded": 0,
+      "frontageCoverage": 1,
+      "summary": {
+        "candidates": 36,
+        "valid": 36,
+        "rejected": 0,
+        "overlaps": 0,
+        "areaPartitionM2": 0,
+        "rasterVsBlockRelative": 0,
+        "cornerParcels": 4,
+        "steepFlagged": 0
+      }
+    },
+    "B3": {
+      "title": "Concave (L-shaped) block",
+      "source": "controlled geometry fixture",
+      "blockId": "blk:fixture-concave:1DF7C117",
+      "blockArea": 21370.446,
+      "rasterBlockArea": 21369.75,
+      "streets": [
+        {
+          "roadIds": [
+            0
+          ],
+          "lengthM": 187.414,
+          "kind": "primaryStreet"
+        },
+        {
+          "roadIds": [
+            1
+          ],
+          "lengthM": 67.414,
+          "kind": "primaryStreet"
+        },
+        {
+          "roadIds": [
+            2,
+            3
+          ],
+          "lengthM": 216.695,
+          "kind": "primaryStreet"
+        },
+        {
+          "roadIds": [
+            4
+          ],
+          "lengthM": 77.414,
+          "kind": "primaryStreet"
+        },
+        {
+          "roadIds": [
+            5
+          ],
+          "lengthM": 177.414,
+          "kind": "primaryStreet"
+        }
+      ],
+      "candidates": 42,
+      "valid": 42,
+      "rejected": [],
+      "corner": 5,
+      "parcelArea": 18082.25,
+      "unallocated": 3287.5,
+      "unallocatedAreas": [
+        {
+          "area": 3287.5,
+          "boundaryType": [
+            "interior"
+          ],
+          "reasons": [
+            {
+              "reason": "beyond the preferred depth (30 m) from any street frontage",
+              "areaM2": 3287.5
+            }
+          ]
+        }
+      ],
+      "excluded": 0,
+      "frontageCoverage": 1,
+      "summary": {
+        "candidates": 42,
+        "valid": 42,
+        "rejected": 0,
+        "overlaps": 0,
+        "areaPartitionM2": 0,
+        "rasterVsBlockRelative": 0,
+        "cornerParcels": 5,
+        "steepFlagged": 0
+      }
+    },
+    "E1": {
+      "title": "Narrow block (roads 16 m apart)",
+      "source": "controlled geometry fixture",
+      "blockId": "blk:fixture-narrow:7A472199",
+      "blockArea": 749.962,
+      "rasterBlockArea": 750,
+      "streets": [
+        {
+          "roadIds": [
+            0
+          ],
+          "lengthM": 187.414,
+          "kind": "primaryStreet"
+        },
+        {
+          "roadIds": [
+            1
+          ],
+          "lengthM": 3.414,
+          "kind": "primaryStreet"
+        },
+        {
+          "roadIds": [
+            2
+          ],
+          "lengthM": 187.414,
+          "kind": "primaryStreet"
+        },
+        {
+          "roadIds": [
+            3
+          ],
+          "lengthM": 3.414,
+          "kind": "primaryStreet"
+        }
+      ],
+      "candidates": 22,
+      "valid": 0,
+      "rejected": [
+        "area 60.5 m² < 90 m²",
+        "area 31 m² < 90 m²",
+        "area 31 m² < 90 m²",
+        "area 65.5 m² < 90 m²",
+        "area 31 m² < 90 m²",
+        "area 31 m² < 90 m²",
+        "area 32 m² < 90 m²",
+        "area 31 m² < 90 m²",
+        "area 31 m² < 90 m²",
+        "area 32 m² < 90 m²",
+        "area 31 m² < 90 m²",
+        "area 33 m² < 90 m²",
+        "area 31 m² < 90 m²",
+        "area 31 m² < 90 m²",
+        "area 31 m² < 90 m²",
+        "area 31 m² < 90 m²",
+        "area 32 m² < 90 m²",
+        "area 31 m² < 90 m²",
+        "area 31 m² < 90 m²",
+        "area 31 m² < 90 m²",
+        "area 32 m² < 90 m²",
+        "area 29 m² < 90 m²"
+      ],
+      "corner": 0,
+      "parcelArea": 0,
+      "unallocated": 750,
+      "unallocatedAreas": [
+        {
+          "area": 750,
+          "boundaryType": [
+            "primaryStreet"
+          ],
+          "reasons": [
+            {
+              "reason": "rejected candidate: area 31 m² < 90 m²",
+              "areaM2": 434
+            },
+            {
+              "reason": "rejected candidate: area 32 m² < 90 m²",
+              "areaM2": 128
+            },
+            {
+              "reason": "rejected candidate: area 65.5 m² < 90 m²",
+              "areaM2": 65.5
+            },
+            {
+              "reason": "rejected candidate: area 60.5 m² < 90 m²",
+              "areaM2": 60.5
+            },
+            {
+              "reason": "rejected candidate: area 33 m² < 90 m²",
+              "areaM2": 33
+            },
+            {
+              "reason": "rejected candidate: area 29 m² < 90 m²",
+              "areaM2": 29
+            }
+          ]
+        }
+      ],
+      "excluded": 0,
+      "frontageCoverage": 0,
+      "summary": {
+        "candidates": 22,
+        "valid": 0,
+        "rejected": 22,
+        "overlaps": 0,
+        "areaPartitionM2": 0,
+        "rasterVsBlockRelative": 0,
+        "cornerParcels": 0,
+        "steepFlagged": 0
+      }
+    },
+    "E2": {
+      "title": "Narrow wedge",
+      "source": "controlled geometry fixture",
+      "blockId": "blk:fixture-wedge:E76BA557",
+      "blockArea": 2132.76,
+      "rasterBlockArea": 2134.25,
+      "streets": [
+        {
+          "roadIds": [
+            0
+          ],
+          "lengthM": 153,
+          "kind": "primaryStreet"
+        },
+        {
+          "roadIds": [
+            1
+          ],
+          "lengthM": 27.395,
+          "kind": "primaryStreet"
+        },
+        {
+          "roadIds": [
+            2
+          ],
+          "lengthM": 155.969,
+          "kind": "primaryStreet"
+        }
+      ],
+      "candidates": 19,
+      "valid": 12,
+      "rejected": [
+        "area 24.25 m² < 90 m²",
+        "area 34 m² < 90 m²",
+        "area 53 m² < 90 m²",
+        "area 76 m² < 90 m²",
+        "area 75.5 m² < 90 m²",
+        "area 54.75 m² < 90 m²",
+        "area 33 m² < 90 m²"
+      ],
+      "corner": 2,
+      "parcelArea": 1783.75,
+      "unallocated": 350.5,
+      "unallocatedAreas": [
+        {
+          "area": 350.5,
+          "boundaryType": [
+            "primaryStreet"
+          ],
+          "reasons": [
+            {
+              "reason": "rejected candidate: area 76 m² < 90 m²",
+              "areaM2": 76
+            },
+            {
+              "reason": "rejected candidate: area 75.5 m² < 90 m²",
+              "areaM2": 75.5
+            },
+            {
+              "reason": "rejected candidate: area 54.75 m² < 90 m²",
+              "areaM2": 54.75
+            },
+            {
+              "reason": "rejected candidate: area 53 m² < 90 m²",
+              "areaM2": 53
+            },
+            {
+              "reason": "rejected candidate: area 34 m² < 90 m²",
+              "areaM2": 34
+            },
+            {
+              "reason": "rejected candidate: area 33 m² < 90 m²",
+              "areaM2": 33
+            },
+            {
+              "reason": "rejected candidate: area 24.25 m² < 90 m²",
+              "areaM2": 24.25
+            }
+          ]
+        }
+      ],
+      "excluded": 0,
+      "frontageCoverage": 0.634,
+      "summary": {
+        "candidates": 19,
+        "valid": 12,
+        "rejected": 7,
+        "overlaps": 0,
+        "areaPartitionM2": 0,
+        "rasterVsBlockRelative": 0.001,
+        "cornerParcels": 2,
+        "steepFlagged": 0
+      }
+    },
+    "F": {
+      "title": "Water-constrained block",
+      "source": "controlled geometry fixture",
+      "blockId": "blk:fixture-water-loop:CAE07197",
+      "blockArea": 99775.656,
+      "rasterBlockArea": 99775.75,
+      "streets": [
+        {
+          "roadIds": [
+            0
+          ],
+          "lengthM": 367.414,
+          "kind": "primaryStreet"
+        },
+        {
+          "roadIds": [
+            1
+          ],
+          "lengthM": 447.414,
+          "kind": "primaryStreet"
+        },
+        {
+          "roadIds": [
+            2
+          ],
+          "lengthM": 367.414,
+          "kind": "primaryStreet"
+        },
+        {
+          "roadIds": [
+            3
+          ],
+          "lengthM": 447.414,
+          "kind": "primaryStreet"
+        }
+      ],
+      "candidates": 104,
+      "valid": 104,
+      "rejected": [],
+      "corner": 4,
+      "parcelArea": 44958.5,
+      "unallocated": 54817.25,
+      "unallocatedAreas": [
+        {
+          "area": 39456.5,
+          "boundaryType": [
+            "environmental"
+          ],
+          "reasons": [
+            {
+              "reason": "beyond the preferred depth (30 m) from any street frontage",
+              "areaM2": 39456.5
+            }
+          ]
+        },
+        {
+          "area": 15360.75,
+          "boundaryType": [
+            "environmental"
+          ],
+          "reasons": [
+            {
+              "reason": "beyond the preferred depth (30 m) from any street frontage",
+              "areaM2": 15360.75
+            }
+          ]
+        }
+      ],
+      "excluded": 65086.153,
+      "frontageCoverage": 1,
+      "summary": {
+        "candidates": 104,
+        "valid": 104,
+        "rejected": 0,
+        "overlaps": 0,
+        "areaPartitionM2": 0,
+        "rasterVsBlockRelative": 0,
+        "cornerParcels": 4,
+        "steepFlagged": 0
+      }
+    },
+    "G": {
+      "title": "Cross-chunk block (rectangle A moved across a 1024 m storage-cell edge)",
+      "source": "controlled geometry fixture",
+      "blockId": "blk:fixture-cross-cell:42D9675D",
+      "blockArea": 26621.933,
+      "rasterBlockArea": 26622,
+      "streets": [
+        {
+          "roadIds": [
+            0
+          ],
+          "lengthM": 207.414,
+          "kind": "primaryStreet"
+        },
+        {
+          "roadIds": [
+            1
+          ],
+          "lengthM": 127.414,
+          "kind": "primaryStreet"
+        },
+        {
+          "roadIds": [
+            2
+          ],
+          "lengthM": 207.414,
+          "kind": "primaryStreet"
+        },
+        {
+          "roadIds": [
+            3
+          ],
+          "lengthM": 127.414,
+          "kind": "primaryStreet"
+        }
+      ],
+      "candidates": 40,
+      "valid": 40,
+      "rejected": [],
+      "corner": 4,
+      "parcelArea": 16558,
+      "unallocated": 10064,
+      "unallocatedAreas": [
+        {
+          "area": 10064,
+          "boundaryType": [
+            "interior"
+          ],
+          "reasons": [
+            {
+              "reason": "beyond the preferred depth (30 m) from any street frontage",
+              "areaM2": 10064
+            }
+          ]
+        }
+      ],
+      "excluded": 0,
+      "frontageCoverage": 1,
+      "summary": {
+        "candidates": 40,
+        "valid": 40,
+        "rejected": 0,
+        "overlaps": 0,
+        "areaPartitionM2": 0,
+        "rasterVsBlockRelative": 0,
+        "cornerParcels": 4,
+        "steepFlagged": 0
+      }
+    },
+    "D": {
+      "title": "no street frontage: the island inside the lake of test F (refused by the block stage)",
+      "source": "controlled geometry fixture",
+      "blockId": "blk:fixture-water-loop:island",
+      "blockArea": 1082.668,
+      "rasterBlockArea": 1083.5,
+      "streets": [],
+      "candidates": 0,
+      "valid": 0,
+      "rejected": [],
+      "corner": 0,
+      "parcelArea": 0,
+      "unallocated": 1083.5,
+      "unallocatedAreas": [
+        {
+          "area": 1083.5,
+          "boundaryType": [
+            "environmental"
+          ],
+          "reasons": [
+            {
+              "reason": "no street frontage on this block (no road access; no road is invented)",
+              "areaM2": 1083.5
+            }
+          ]
+        }
+      ],
+      "excluded": 0,
+      "frontageCoverage": 0,
+      "summary": {
+        "candidates": 0,
+        "valid": 0,
+        "rejected": 0,
+        "overlaps": 0,
+        "areaPartitionM2": 0,
+        "rasterVsBlockRelative": 0.001,
+        "cornerParcels": 0,
+        "steepFlagged": 0
+      }
+    }
+  },
+  "seeds": {
+    "6201": {
+      "validBlocksFinal": 7,
+      "blocksEverRecorded": 8,
+      "subdividedBlocks": 6,
+      "notResubdivided": [
+        {
+          "blockId": "blk:p00b-city-1:42C94DFA",
+          "step": 37,
+          "reason": "contains committed parcels of a superseded block: not re-subdivided (redevelopment pending)"
+        },
+        {
+          "blockId": "blk:p00b-city-1:C86C9FAE",
+          "step": 37,
+          "reason": "contains committed parcels of a superseded block: not re-subdivided (redevelopment pending)"
+        }
+      ],
+      "candidates": 230,
+      "validParcels": 229,
+      "committed": 224,
+      "conflicts": [
+        {
+          "id": "prc:p00b-city-1:B80EE545",
+          "step": 37,
+          "note": "Urban Fabric Conflict / Requires Redevelopment",
+          "byRoadIds": [
+            39
+          ]
+        },
+        {
+          "id": "prc:p00b-city-1:B90EE6D8",
+          "step": 37,
+          "note": "Urban Fabric Conflict / Requires Redevelopment",
+          "byRoadIds": [
+            39
+          ]
+        },
+        {
+          "id": "prc:p00b-city-1:BA0EE86B",
+          "step": 37,
+          "note": "Urban Fabric Conflict / Requires Redevelopment",
+          "byRoadIds": [
+            39
+          ]
+        },
+        {
+          "id": "prc:p00b-city-1:B05C869E",
+          "step": 37,
+          "note": "Urban Fabric Conflict / Requires Redevelopment",
+          "byRoadIds": [
+            39
+          ]
+        },
+        {
+          "id": "prc:p00b-city-1:AF5C850B",
+          "step": 37,
+          "note": "Urban Fabric Conflict / Requires Redevelopment",
+          "byRoadIds": [
+            39
+          ]
+        }
+      ],
+      "rejected": 1,
+      "frontageCoverage": 0.992,
+      "parcelArea": 88371,
+      "unallocatedArea": 115255,
+      "invalidGeometry": 0,
+      "overlaps": 0,
+      "events": [
+        {
+          "step": 17,
+          "created": 99,
+          "conflicts": []
+        },
+        {
+          "step": 27,
+          "created": 46,
+          "conflicts": []
+        },
+        {
+          "step": 35,
+          "created": 24,
+          "conflicts": []
+        },
+        {
+          "step": 37,
+          "created": 0,
+          "conflicts": [
+            "prc:p00b-city-1:B80EE545",
+            "prc:p00b-city-1:B90EE6D8",
+            "prc:p00b-city-1:BA0EE86B",
+            "prc:p00b-city-1:B05C869E",
+            "prc:p00b-city-1:AF5C850B"
+          ]
+        },
+        {
+          "step": 38,
+          "created": 21,
+          "conflicts": []
+        },
+        {
+          "step": 39,
+          "created": 19,
+          "conflicts": []
+        },
+        {
+          "step": 40,
+          "created": 20,
+          "conflicts": []
+        }
+      ],
+      "blocks": [
+        {
+          "blockId": "blk:p00b-city-1:74F5E561",
+          "blockArea": 140701.891,
+          "rasterBlockArea": 140701.5,
+          "streets": [
+            {
+              "roadIds": [
+                11,
+                10,
+                9,
+                8
+              ],
+              "lengthM": 472.845,
+              "kind": "secondaryStreet"
+            },
+            {
+              "roadIds": [
+                6,
+                5
+              ],
+              "lengthM": 231.497,
+              "kind": "secondaryStreet"
+            },
+            {
+              "roadIds": [
+                1,
+                0,
+                4,
+                18
+              ],
+              "lengthM": 432.378,
+              "kind": "primaryStreet"
+            },
+            {
+              "roadIds": [
+                16,
+                15,
+                14
+              ],
+              "lengthM": 300.1,
+              "kind": "secondaryStreet"
+            },
+            {
+              "roadIds": [
+                12
+              ],
+              "lengthM": 115.179,
+              "kind": "secondaryStreet"
+            }
+          ],
+          "candidates": 99,
+          "valid": 99,
+          "rejected": [],
+          "corner": 5,
+          "parcelArea": 43160,
+          "unallocated": 97541.5,
+          "unallocatedAreas": [
+            {
+              "area": 97541.5,
+              "boundaryType": [
+                "interior"
+              ],
+              "reasons": [
+                {
+                  "reason": "beyond the preferred depth (30 m) from any street frontage",
+                  "areaM2": 97541.5
+                }
+              ]
+            }
+          ],
+          "excluded": 0,
+          "frontageCoverage": 1,
+          "summary": {
+            "candidates": 99,
+            "valid": 99,
+            "rejected": 0,
+            "overlaps": 0,
+            "areaPartitionM2": 0,
+            "rasterVsBlockRelative": 0,
+            "cornerParcels": 5,
+            "steepFlagged": 0
+          },
+          "createdAtStep": 17
+        },
+        {
+          "blockId": "blk:p00b-city-1:134652BC",
+          "blockArea": 33973.797,
+          "rasterBlockArea": 33974.75,
+          "streets": [
+            {
+              "roadIds": [
+                17,
+                20
+              ],
+              "lengthM": 160.239,
+              "kind": "secondaryStreet"
+            },
+            {
+              "roadIds": [
+                25,
+                26
+              ],
+              "lengthM": 229.251,
+              "kind": "secondaryStreet"
+            },
+            {
+              "roadIds": [
+                29,
+                28
+              ],
+              "lengthM": 215.345,
+              "kind": "secondaryStreet"
+            },
+            {
+              "roadIds": [
+                21,
+                19
+              ],
+              "lengthM": 157.104,
+              "kind": "primaryStreet"
+            }
+          ],
+          "candidates": 46,
+          "valid": 46,
+          "rejected": [],
+          "corner": 4,
+          "parcelArea": 19030.25,
+          "unallocated": 14944.5,
+          "unallocatedAreas": [
+            {
+              "area": 0.25,
+              "boundaryType": [
+                "interior"
+              ],
+              "reasons": [
+                {
+                  "reason": "detached from its frontage (cut off by the block shape)",
+                  "areaM2": 0.25
+                }
+              ]
+            },
+            {
+              "area": 14944.25,
+              "boundaryType": [
+                "interior"
+              ],
+              "reasons": [
+                {
+                  "reason": "beyond the preferred depth (30 m) from any street frontage",
+                  "areaM2": 14944.25
+                }
+              ]
+            }
+          ],
+          "excluded": 0,
+          "frontageCoverage": 1,
+          "summary": {
+            "candidates": 46,
+            "valid": 46,
+            "rejected": 0,
+            "overlaps": 0,
+            "areaPartitionM2": 0,
+            "rasterVsBlockRelative": 0,
+            "cornerParcels": 4,
+            "steepFlagged": 0
+          },
+          "createdAtStep": 27
+        },
+        {
+          "blockId": "blk:p00b-city-1:E63F2AC4",
+          "blockArea": 12543.413,
+          "rasterBlockArea": 12543.75,
+          "streets": [
+            {
+              "roadIds": [
+                37
+              ],
+              "lengthM": 111.528,
+              "kind": "secondaryStreet"
+            },
+            {
+              "roadIds": [
+                10
+              ],
+              "lengthM": 111.528,
+              "kind": "secondaryStreet"
+            },
+            {
+              "roadIds": [
+                30
+              ],
+              "lengthM": 111.528,
+              "kind": "secondaryStreet"
+            },
+            {
+              "roadIds": [
+                35
+              ],
+              "lengthM": 111.528,
+              "kind": "secondaryStreet"
+            }
+          ],
+          "candidates": 24,
+          "valid": 24,
+          "rejected": [],
+          "corner": 4,
+          "parcelArea": 9888.25,
+          "unallocated": 2655.5,
+          "unallocatedAreas": [
+            {
+              "area": 2655.5,
+              "boundaryType": [
+                "interior"
+              ],
+              "reasons": [
+                {
+                  "reason": "beyond the preferred depth (30 m) from any street frontage",
+                  "areaM2": 2655.5
+                }
+              ]
+            }
+          ],
+          "excluded": 0,
+          "frontageCoverage": 1,
+          "summary": {
+            "candidates": 24,
+            "valid": 24,
+            "rejected": 0,
+            "overlaps": 0,
+            "areaPartitionM2": 0,
+            "rasterVsBlockRelative": 0,
+            "cornerParcels": 4,
+            "steepFlagged": 0
+          },
+          "createdAtStep": 35
+        },
+        {
+          "blockId": "blk:p00b-city-1:7F45CC2C",
+          "blockArea": 5651.492,
+          "rasterBlockArea": 5651.5,
+          "streets": [
+            {
+              "roadIds": [
+                24
+              ],
+              "lengthM": 105.93,
+              "kind": "secondaryStreet"
+            },
+            {
+              "roadIds": [
+                40
+              ],
+              "lengthM": 148.964,
+              "kind": "secondaryStreet"
+            },
+            {
+              "roadIds": [
+                25
+              ],
+              "lengthM": 104.808,
+              "kind": "secondaryStreet"
+            }
+          ],
+          "candidates": 21,
+          "valid": 21,
+          "rejected": [],
+          "corner": 3,
+          "parcelArea": 5644.75,
+          "unallocated": 6.75,
+          "unallocatedAreas": [
+            {
+              "area": 0.25,
+              "boundaryType": [
+                "interior"
+              ],
+              "reasons": [
+                {
+                  "reason": "detached from its frontage (cut off by the block shape)",
+                  "areaM2": 0.25
+                }
+              ]
+            },
+            {
+              "area": 6.5,
+              "boundaryType": [
+                "interior"
+              ],
+              "reasons": [
+                {
+                  "reason": "beyond the preferred depth (30 m) from any street frontage",
+                  "areaM2": 6.5
+                }
+              ]
+            }
+          ],
+          "excluded": 0,
+          "frontageCoverage": 1,
+          "summary": {
+            "candidates": 21,
+            "valid": 21,
+            "rejected": 0,
+            "overlaps": 0,
+            "areaPartitionM2": 0,
+            "rasterVsBlockRelative": 0,
+            "cornerParcels": 3,
+            "steepFlagged": 0
+          },
+          "createdAtStep": 38
+        },
+        {
+          "blockId": "blk:p00b-city-1:9D5660FA",
+          "blockArea": 5338.16,
+          "rasterBlockArea": 5337.5,
+          "streets": [
+            {
+              "roadIds": [
+                33
+              ],
+              "lengthM": 105.353,
+              "kind": "secondaryStreet"
+            },
+            {
+              "roadIds": [
+                38
+              ],
+              "lengthM": 106.387,
+              "kind": "secondaryStreet"
+            },
+            {
+              "roadIds": [
+                41
+              ],
+              "lengthM": 121.311,
+              "kind": "secondaryStreet"
+            }
+          ],
+          "candidates": 19,
+          "valid": 19,
+          "rejected": [],
+          "corner": 3,
+          "parcelArea": 5320.25,
+          "unallocated": 17.25,
+          "unallocatedAreas": [
+            {
+              "area": 17.25,
+              "boundaryType": [
+                "interior"
+              ],
+              "reasons": [
+                {
+                  "reason": "beyond the preferred depth (30 m) from any street frontage",
+                  "areaM2": 17.25
+                }
+              ]
+            }
+          ],
+          "excluded": 0,
+          "frontageCoverage": 1,
+          "summary": {
+            "candidates": 19,
+            "valid": 19,
+            "rejected": 0,
+            "overlaps": 0,
+            "areaPartitionM2": 0,
+            "rasterVsBlockRelative": 0,
+            "cornerParcels": 3,
+            "steepFlagged": 0
+          },
+          "createdAtStep": 39
+        },
+        {
+          "blockId": "blk:p00b-city-1:9F528976",
+          "blockArea": 5417.521,
+          "rasterBlockArea": 5416.5,
+          "streets": [
+            {
+              "roadIds": [
+                28
+              ],
+              "lengthM": 103.293,
+              "kind": "secondaryStreet"
+            },
+            {
+              "roadIds": [
+                42
+              ],
+              "lengthM": 146.815,
+              "kind": "secondaryStreet"
+            },
+            {
+              "roadIds": [
+                22
+              ],
+              "lengthM": 103.868,
+              "kind": "primaryStreet"
+            }
+          ],
+          "candidates": 21,
+          "valid": 20,
+          "rejected": [
+            "area 88 m² < 90 m²"
+          ],
+          "corner": 2,
+          "parcelArea": 5327.5,
+          "unallocated": 89,
+          "unallocatedAreas": [
+            {
+              "area": 88,
+              "boundaryType": [
+                "primaryStreet",
+                "secondaryStreet"
+              ],
+              "reasons": [
+                {
+                  "reason": "rejected candidate: area 88 m² < 90 m²",
+                  "areaM2": 88
+                }
+              ]
+            },
+            {
+              "area": 0.25,
+              "boundaryType": [
+                "interior"
+              ],
+              "reasons": [
+                {
+                  "reason": "detached from its frontage (cut off by the block shape)",
+                  "areaM2": 0.25
+                }
+              ]
+            },
+            {
+              "area": 0.75,
+              "boundaryType": [
+                "interior"
+              ],
+              "reasons": [
+                {
+                  "reason": "beyond the preferred depth (30 m) from any street frontage",
+                  "areaM2": 0.75
+                }
+              ]
+            }
+          ],
+          "excluded": 0,
+          "frontageCoverage": 0.919,
+          "summary": {
+            "candidates": 21,
+            "valid": 20,
+            "rejected": 1,
+            "overlaps": 0,
+            "areaPartitionM2": 0,
+            "rasterVsBlockRelative": 0,
+            "cornerParcels": 2,
+            "steepFlagged": 0
+          },
+          "createdAtStep": 40
+        }
+      ]
+    },
+    "6202": {
+      "validBlocksFinal": 6,
+      "blocksEverRecorded": 8,
+      "subdividedBlocks": 4,
+      "notResubdivided": [
+        {
+          "blockId": "blk:p00b-city-1:32D761F9",
+          "step": 31,
+          "reason": "contains committed parcels of a superseded block: not re-subdivided (redevelopment pending)"
+        },
+        {
+          "blockId": "blk:p00b-city-1:BA1B828F",
+          "step": 31,
+          "reason": "contains committed parcels of a superseded block: not re-subdivided (redevelopment pending)"
+        },
+        {
+          "blockId": "blk:p00b-city-1:DE40CF48",
+          "step": 32,
+          "reason": "contains committed parcels of a superseded block: not re-subdivided (redevelopment pending)"
+        },
+        {
+          "blockId": "blk:p00b-city-1:E6E21210",
+          "step": 32,
+          "reason": "contains committed parcels of a superseded block: not re-subdivided (redevelopment pending)"
+        }
+      ],
+      "candidates": 195,
+      "validParcels": 195,
+      "committed": 186,
+      "conflicts": [
+        {
+          "id": "prc:p00b-city-1:7A2F52E6",
+          "step": 32,
+          "note": "Urban Fabric Conflict / Requires Redevelopment",
+          "byRoadIds": [
+            33
+          ]
+        },
+        {
+          "id": "prc:p00b-city-1:792F5153",
+          "step": 32,
+          "note": "Urban Fabric Conflict / Requires Redevelopment",
+          "byRoadIds": [
+            33
+          ]
+        },
+        {
+          "id": "prc:p00b-city-1:04326ABB",
+          "step": 31,
+          "note": "Urban Fabric Conflict / Requires Redevelopment",
+          "byRoadIds": [
+            32
+          ]
+        },
+        {
+          "id": "prc:p00b-city-1:0932729A",
+          "step": 31,
+          "note": "Urban Fabric Conflict / Requires Redevelopment",
+          "byRoadIds": [
+            32
+          ]
+        },
+        {
+          "id": "prc:p00b-city-1:ACD44651",
+          "step": 31,
+          "note": "Urban Fabric Conflict / Requires Redevelopment",
+          "byRoadIds": [
+            32
+          ]
+        },
+        {
+          "id": "prc:p00b-city-1:61783A11",
+          "step": 31,
+          "note": "Urban Fabric Conflict / Requires Redevelopment",
+          "byRoadIds": [
+            32
+          ]
+        },
+        {
+          "id": "prc:p00b-city-1:5E783558",
+          "step": 31,
+          "note": "Urban Fabric Conflict / Requires Redevelopment",
+          "byRoadIds": [
+            32
+          ]
+        },
+        {
+          "id": "prc:p00b-city-1:5B75F208",
+          "step": 32,
+          "note": "Urban Fabric Conflict / Requires Redevelopment",
+          "byRoadIds": [
+            33
+          ]
+        },
+        {
+          "id": "prc:p00b-city-1:6275FD0D",
+          "step": 32,
+          "note": "Urban Fabric Conflict / Requires Redevelopment",
+          "byRoadIds": [
+            33
+          ]
+        }
+      ],
+      "rejected": 0,
+      "frontageCoverage": 1,
+      "parcelArea": 77846,
+      "unallocatedArea": 42451,
+      "invalidGeometry": 0,
+      "overlaps": 0,
+      "events": [
+        {
+          "step": 10,
+          "created": 20,
+          "conflicts": []
+        },
+        {
+          "step": 18,
+          "created": 21,
+          "conflicts": []
+        },
+        {
+          "step": 28,
+          "created": 118,
+          "conflicts": []
+        },
+        {
+          "step": 31,
+          "created": 0,
+          "conflicts": [
+            "prc:p00b-city-1:04326ABB",
+            "prc:p00b-city-1:0932729A",
+            "prc:p00b-city-1:ACD44651",
+            "prc:p00b-city-1:61783A11",
+            "prc:p00b-city-1:5E783558"
+          ]
+        },
+        {
+          "step": 32,
+          "created": 0,
+          "conflicts": [
+            "prc:p00b-city-1:7A2F52E6",
+            "prc:p00b-city-1:792F5153",
+            "prc:p00b-city-1:5B75F208",
+            "prc:p00b-city-1:6275FD0D"
+          ]
+        },
+        {
+          "step": 36,
+          "created": 36,
+          "conflicts": []
+        }
+      ],
+      "blocks": [
+        {
+          "blockId": "blk:p00b-city-1:92763911",
+          "blockArea": 8292.401,
+          "rasterBlockArea": 8293.25,
+          "streets": [
+            {
+              "roadIds": [
+                11
+              ],
+              "lengthM": 75.001,
+              "kind": "secondaryStreet"
+            },
+            {
+              "roadIds": [
+                9
+              ],
+              "lengthM": 76.26,
+              "kind": "secondaryStreet"
+            },
+            {
+              "roadIds": [
+                3
+              ],
+              "lengthM": 107.985,
+              "kind": "secondaryStreet"
+            },
+            {
+              "roadIds": [
+                0
+              ],
+              "lengthM": 109.001,
+              "kind": "primaryStreet"
+            }
+          ],
+          "candidates": 20,
+          "valid": 20,
+          "rejected": [],
+          "corner": 4,
+          "parcelArea": 7405.5,
+          "unallocated": 887.75,
+          "unallocatedAreas": [
+            {
+              "area": 887.75,
+              "boundaryType": [
+                "interior"
+              ],
+              "reasons": [
+                {
+                  "reason": "beyond the preferred depth (30 m) from any street frontage",
+                  "areaM2": 887.75
+                }
+              ]
+            }
+          ],
+          "excluded": 0,
+          "frontageCoverage": 1,
+          "summary": {
+            "candidates": 20,
+            "valid": 20,
+            "rejected": 0,
+            "overlaps": 0,
+            "areaPartitionM2": 0,
+            "rasterVsBlockRelative": 0,
+            "cornerParcels": 4,
+            "steepFlagged": 0
+          },
+          "createdAtStep": 10
+        },
+        {
+          "blockId": "blk:p00b-city-1:A5E74B8F",
+          "blockArea": 5635.751,
+          "rasterBlockArea": 5635,
+          "streets": [
+            {
+              "roadIds": [
+                13
+              ],
+              "lengthM": 105.73,
+              "kind": "secondaryStreet"
+            },
+            {
+              "roadIds": [
+                19
+              ],
+              "lengthM": 149.223,
+              "kind": "secondaryStreet"
+            },
+            {
+              "roadIds": [
+                15
+              ],
+              "lengthM": 105.624,
+              "kind": "secondaryStreet"
+            }
+          ],
+          "candidates": 21,
+          "valid": 21,
+          "rejected": [],
+          "corner": 3,
+          "parcelArea": 5629.25,
+          "unallocated": 5.75,
+          "unallocatedAreas": [
+            {
+              "area": 5.5,
+              "boundaryType": [
+                "interior"
+              ],
+              "reasons": [
+                {
+                  "reason": "beyond the preferred depth (30 m) from any street frontage",
+                  "areaM2": 5.5
+                }
+              ]
+            },
+            {
+              "area": 0.25,
+              "boundaryType": [
+                "interior"
+              ],
+              "reasons": [
+                {
+                  "reason": "beyond the preferred depth (30 m) from any street frontage",
+                  "areaM2": 0.25
+                }
+              ]
+            }
+          ],
+          "excluded": 0,
+          "frontageCoverage": 1,
+          "summary": {
+            "candidates": 21,
+            "valid": 21,
+            "rejected": 0,
+            "overlaps": 0,
+            "areaPartitionM2": 0,
+            "rasterVsBlockRelative": 0,
+            "cornerParcels": 3,
+            "steepFlagged": 0
+          },
+          "createdAtStep": 18
+        },
+        {
+          "blockId": "blk:p00b-city-1:76129B6E",
+          "blockArea": 89831.786,
+          "rasterBlockArea": 89837,
+          "streets": [
+            {
+              "roadIds": [
+                25,
+                26,
+                27,
+                28,
+                29
+              ],
+              "lengthM": 567.288,
+              "kind": "secondaryStreet"
+            },
+            {
+              "roadIds": [
+                6,
+                5,
+                4
+              ],
+              "lengthM": 349.651,
+              "kind": "secondaryStreet"
+            },
+            {
+              "roadIds": [
+                9,
+                10,
+                12
+              ],
+              "lengthM": 224.818,
+              "kind": "secondaryStreet"
+            },
+            {
+              "roadIds": [
+                20,
+                21,
+                13
+              ],
+              "lengthM": 597.982,
+              "kind": "secondaryStreet"
+            },
+            {
+              "roadIds": [
+                22
+              ],
+              "lengthM": 112.349,
+              "kind": "secondaryStreet"
+            }
+          ],
+          "candidates": 118,
+          "valid": 118,
+          "rejected": [],
+          "corner": 5,
+          "parcelArea": 50401.5,
+          "unallocated": 39435.5,
+          "unallocatedAreas": [
+            {
+              "area": 33963.75,
+              "boundaryType": [
+                "interior"
+              ],
+              "reasons": [
+                {
+                  "reason": "beyond the preferred depth (30 m) from any street frontage",
+                  "areaM2": 33963.75
+                }
+              ]
+            },
+            {
+              "area": 5471.75,
+              "boundaryType": [
+                "interior"
+              ],
+              "reasons": [
+                {
+                  "reason": "beyond the preferred depth (30 m) from any street frontage",
+                  "areaM2": 5471.75
+                }
+              ]
+            }
+          ],
+          "excluded": 0,
+          "frontageCoverage": 1,
+          "summary": {
+            "candidates": 118,
+            "valid": 118,
+            "rejected": 0,
+            "overlaps": 0,
+            "areaPartitionM2": 0,
+            "rasterVsBlockRelative": 0,
+            "cornerParcels": 5,
+            "steepFlagged": 0
+          },
+          "createdAtStep": 28
+        },
+        {
+          "blockId": "blk:p00b-city-1:EF6C4EB5",
+          "blockArea": 16531.387,
+          "rasterBlockArea": 16531,
+          "streets": [
+            {
+              "roadIds": [
+                36,
+                38
+              ],
+              "lengthM": 203.22,
+              "kind": "secondaryStreet"
+            },
+            {
+              "roadIds": [
+                34
+              ],
+              "lengthM": 62.983,
+              "kind": "secondaryStreet"
+            },
+            {
+              "roadIds": [
+                26,
+                25
+              ],
+              "lengthM": 230.641,
+              "kind": "secondaryStreet"
+            },
+            {
+              "roadIds": [
+                23
+              ],
+              "lengthM": 108.766,
+              "kind": "secondaryStreet"
+            }
+          ],
+          "candidates": 36,
+          "valid": 36,
+          "rejected": [],
+          "corner": 4,
+          "parcelArea": 14409.5,
+          "unallocated": 2121.5,
+          "unallocatedAreas": [
+            {
+              "area": 2121.5,
+              "boundaryType": [
+                "interior"
+              ],
+              "reasons": [
+                {
+                  "reason": "beyond the preferred depth (30 m) from any street frontage",
+                  "areaM2": 2121.5
+                }
+              ]
+            }
+          ],
+          "excluded": 0,
+          "frontageCoverage": 1,
+          "summary": {
+            "candidates": 36,
+            "valid": 36,
+            "rejected": 0,
+            "overlaps": 0,
+            "areaPartitionM2": 0,
+            "rasterVsBlockRelative": 0,
+            "cornerParcels": 4,
+            "steepFlagged": 0
+          },
+          "createdAtStep": 36
+        }
+      ]
+    },
+    "6203": {
+      "validBlocksFinal": 6,
+      "blocksEverRecorded": 8,
+      "subdividedBlocks": 4,
+      "notResubdivided": [
+        {
+          "blockId": "blk:p00b-city-1:8ACA3634",
+          "step": 15,
+          "reason": "contains committed parcels of a superseded block: not re-subdivided (redevelopment pending)"
+        },
+        {
+          "blockId": "blk:p00b-city-1:918DDD0B",
+          "step": 15,
+          "reason": "contains committed parcels of a superseded block: not re-subdivided (redevelopment pending)"
+        },
+        {
+          "blockId": "blk:p00b-city-1:5610BAFC",
+          "step": 39,
+          "reason": "contains committed parcels of a superseded block: not re-subdivided (redevelopment pending)"
+        },
+        {
+          "blockId": "blk:p00b-city-1:99E796FE",
+          "step": 39,
+          "reason": "contains committed parcels of a superseded block: not re-subdivided (redevelopment pending)"
+        }
+      ],
+      "candidates": 137,
+      "validParcels": 137,
+      "committed": 130,
+      "conflicts": [
+        {
+          "id": "prc:p00b-city-1:53D18EF5",
+          "step": 15,
+          "note": "Urban Fabric Conflict / Requires Redevelopment",
+          "byRoadIds": [
+            15,
+            16
+          ]
+        },
+        {
+          "id": "prc:p00b-city-1:319D6BCB",
+          "step": 15,
+          "note": "Urban Fabric Conflict / Requires Redevelopment",
+          "byRoadIds": [
+            15,
+            16
+          ]
+        },
+        {
+          "id": "prc:p00b-city-1:2E9D6712",
+          "step": 15,
+          "note": "Urban Fabric Conflict / Requires Redevelopment",
+          "byRoadIds": [
+            15,
+            16
+          ]
+        },
+        {
+          "id": "prc:p00b-city-1:2F9D68A5",
+          "step": 15,
+          "note": "Urban Fabric Conflict / Requires Redevelopment",
+          "byRoadIds": [
+            15,
+            16
+          ]
+        },
+        {
+          "id": "prc:p00b-city-1:E19D4177",
+          "step": 39,
+          "note": "Urban Fabric Conflict / Requires Redevelopment",
+          "byRoadIds": [
+            40
+          ]
+        },
+        {
+          "id": "prc:p00b-city-1:E09D3FE4",
+          "step": 39,
+          "note": "Urban Fabric Conflict / Requires Redevelopment",
+          "byRoadIds": [
+            40
+          ]
+        },
+        {
+          "id": "prc:p00b-city-1:AC143F13",
+          "step": 39,
+          "note": "Urban Fabric Conflict / Requires Redevelopment",
+          "byRoadIds": [
+            40
+          ]
+        }
+      ],
+      "rejected": 0,
+      "frontageCoverage": 1,
+      "parcelArea": 49757,
+      "unallocatedArea": 14208,
+      "invalidGeometry": 0,
+      "overlaps": 0,
+      "events": [
+        {
+          "step": 14,
+          "created": 37,
+          "conflicts": []
+        },
+        {
+          "step": 15,
+          "created": 0,
+          "conflicts": [
+            "prc:p00b-city-1:53D18EF5",
+            "prc:p00b-city-1:319D6BCB",
+            "prc:p00b-city-1:2E9D6712",
+            "prc:p00b-city-1:2F9D68A5"
+          ]
+        },
+        {
+          "step": 19,
+          "created": 19,
+          "conflicts": []
+        },
+        {
+          "step": 28,
+          "created": 19,
+          "conflicts": []
+        },
+        {
+          "step": 38,
+          "created": 62,
+          "conflicts": []
+        },
+        {
+          "step": 39,
+          "created": 0,
+          "conflicts": [
+            "prc:p00b-city-1:E19D4177",
+            "prc:p00b-city-1:E09D3FE4",
+            "prc:p00b-city-1:AC143F13"
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "blockId": "blk:p00b-city-1:B27B6A6D",
+          "blockArea": 17969.326,
+          "rasterBlockArea": 17970,
+          "streets": [
+            {
+              "roadIds": [
+                14,
+                13
+              ],
+              "lengthM": 269.26,
+              "kind": "secondaryStreet"
+            },
+            {
+              "roadIds": [
+                0
+              ],
+              "lengthM": 110.857,
+              "kind": "primaryStreet"
+            },
+            {
+              "roadIds": [
+                3,
+                4
+              ],
+              "lengthM": 223.288,
+              "kind": "secondaryStreet"
+            }
+          ],
+          "candidates": 37,
+          "valid": 37,
+          "rejected": [],
+          "corner": 3,
+          "parcelArea": 13735.25,
+          "unallocated": 4234.75,
+          "unallocatedAreas": [
+            {
+              "area": 4234.75,
+              "boundaryType": [
+                "interior"
+              ],
+              "reasons": [
+                {
+                  "reason": "beyond the preferred depth (30 m) from any street frontage",
+                  "areaM2": 4234.75
+                }
+              ]
+            }
+          ],
+          "excluded": 0,
+          "frontageCoverage": 1,
+          "summary": {
+            "candidates": 37,
+            "valid": 37,
+            "rejected": 0,
+            "overlaps": 0,
+            "areaPartitionM2": 0,
+            "rasterVsBlockRelative": 0,
+            "cornerParcels": 3,
+            "steepFlagged": 0
+          },
+          "createdAtStep": 14
+        },
+        {
+          "blockId": "blk:p00b-city-1:175A113F",
+          "blockArea": 5106.306,
+          "rasterBlockArea": 5106.5,
+          "streets": [
+            {
+              "roadIds": [
+                20
+              ],
+              "lengthM": 119.058,
+              "kind": "secondaryStreet"
+            },
+            {
+              "roadIds": [
+                17
+              ],
+              "lengthM": 102.953,
+              "kind": "secondaryStreet"
+            },
+            {
+              "roadIds": [
+                1
+              ],
+              "lengthM": 103.325,
+              "kind": "primaryStreet"
+            }
+          ],
+          "candidates": 19,
+          "valid": 19,
+          "rejected": [],
+          "corner": 3,
+          "parcelArea": 5099,
+          "unallocated": 7.5,
+          "unallocatedAreas": [
+            {
+              "area": 0.25,
+              "boundaryType": [
+                "interior"
+              ],
+              "reasons": [
+                {
+                  "reason": "detached from its frontage (cut off by the block shape)",
+                  "areaM2": 0.25
+                }
+              ]
+            },
+            {
+              "area": 7.25,
+              "boundaryType": [
+                "interior"
+              ],
+              "reasons": [
+                {
+                  "reason": "beyond the preferred depth (30 m) from any street frontage",
+                  "areaM2": 7.25
+                }
+              ]
+            }
+          ],
+          "excluded": 0,
+          "frontageCoverage": 1,
+          "summary": {
+            "candidates": 19,
+            "valid": 19,
+            "rejected": 0,
+            "overlaps": 0,
+            "areaPartitionM2": 0,
+            "rasterVsBlockRelative": 0,
+            "cornerParcels": 3,
+            "steepFlagged": 0
+          },
+          "createdAtStep": 19
+        },
+        {
+          "blockId": "blk:p00b-city-1:9370F093",
+          "blockArea": 5337.732,
+          "rasterBlockArea": 5338,
+          "streets": [
+            {
+              "roadIds": [
+                29
+              ],
+              "lengthM": 121.503,
+              "kind": "secondaryStreet"
+            },
+            {
+              "roadIds": [
+                28
+              ],
+              "lengthM": 105.033,
+              "kind": "secondaryStreet"
+            },
+            {
+              "roadIds": [
+                10
+              ],
+              "lengthM": 105.681,
+              "kind": "secondaryStreet"
+            }
+          ],
+          "candidates": 19,
+          "valid": 19,
+          "rejected": [],
+          "corner": 3,
+          "parcelArea": 5321.25,
+          "unallocated": 16.75,
+          "unallocatedAreas": [
+            {
+              "area": 16.75,
+              "boundaryType": [
+                "interior"
+              ],
+              "reasons": [
+                {
+                  "reason": "beyond the preferred depth (30 m) from any street frontage",
+                  "areaM2": 16.75
+                }
+              ]
+            }
+          ],
+          "excluded": 0,
+          "frontageCoverage": 1,
+          "summary": {
+            "candidates": 19,
+            "valid": 19,
+            "rejected": 0,
+            "overlaps": 0,
+            "areaPartitionM2": 0,
+            "rasterVsBlockRelative": 0,
+            "cornerParcels": 3,
+            "steepFlagged": 0
+          },
+          "createdAtStep": 28
+        },
+        {
+          "blockId": "blk:p00b-city-1:E832CFB5",
+          "blockArea": 35503.158,
+          "rasterBlockArea": 35549.5,
+          "streets": [
+            {
+              "roadIds": [
+                7
+              ],
+              "lengthM": 111.664,
+              "kind": "primaryStreet"
+            },
+            {
+              "roadIds": [
+                1
+              ],
+              "lengthM": 112.899,
+              "kind": "primaryStreet"
+            },
+            {
+              "roadIds": [
+                13,
+                14,
+                15
+              ],
+              "lengthM": 283.656,
+              "kind": "secondaryStreet"
+            },
+            {
+              "roadIds": [
+                5
+              ],
+              "lengthM": 106.265,
+              "kind": "secondaryStreet"
+            },
+            {
+              "roadIds": [
+                39,
+                38,
+                37
+              ],
+              "lengthM": 392.592,
+              "kind": "secondaryStreet"
+            }
+          ],
+          "candidates": 62,
+          "valid": 62,
+          "rejected": [],
+          "corner": 5,
+          "parcelArea": 25601,
+          "unallocated": 9948.5,
+          "unallocatedAreas": [
+            {
+              "area": 0.25,
+              "boundaryType": [
+                "interior"
+              ],
+              "reasons": [
+                {
+                  "reason": "detached from its frontage (cut off by the block shape)",
+                  "areaM2": 0.25
+                }
+              ]
+            },
+            {
+              "area": 9948.25,
+              "boundaryType": [
+                "interior"
+              ],
+              "reasons": [
+                {
+                  "reason": "beyond the preferred depth (30 m) from any street frontage",
+                  "areaM2": 9948.25
+                }
+              ]
+            }
+          ],
+          "excluded": 0,
+          "frontageCoverage": 1,
+          "summary": {
+            "candidates": 62,
+            "valid": 62,
+            "rejected": 0,
+            "overlaps": 0,
+            "areaPartitionM2": 0,
+            "rasterVsBlockRelative": 0.001,
+            "cornerParcels": 5,
+            "steepFlagged": 0
+          },
+          "createdAtStep": 38
+        }
+      ]
+    }
+  },
+  "sensitivity": {
+    "blockIndex": 2,
+    "blockId": "blk:p00b-city-1:76129B6E",
+    "blockArea": 89831.786,
+    "rows": [
+      {
+        "width": 10,
+        "depth": 20,
+        "blockId": "blk:p00b-city-1:76129B6E",
+        "parcels": 174,
+        "meanArea": 198,
+        "medianArea": 199,
+        "p10": 180,
+        "p90": 205,
+        "meanFrontage": 10.2,
+        "unallocatedShare": 0.617,
+        "invalidRate": 0.033
+      },
+      {
+        "width": 15,
+        "depth": 20,
+        "blockId": "blk:p00b-city-1:76129B6E",
+        "parcels": 118,
+        "meanArea": 295,
+        "medianArea": 299,
+        "p10": 246,
+        "p90": 310,
+        "meanFrontage": 15.7,
+        "unallocatedShare": 0.613,
+        "invalidRate": 0
+      },
+      {
+        "width": 25,
+        "depth": 20,
+        "blockId": "blk:p00b-city-1:76129B6E",
+        "parcels": 69,
+        "meanArea": 504,
+        "medianArea": 495,
+        "p10": 427,
+        "p90": 565,
+        "meanFrontage": 26.8,
+        "unallocatedShare": 0.613,
+        "invalidRate": 0
+      },
+      {
+        "width": 10,
+        "depth": 30,
+        "blockId": "blk:p00b-city-1:76129B6E",
+        "parcels": 174,
+        "meanArea": 287,
+        "medianArea": 298,
+        "p10": 208,
+        "p90": 307,
+        "meanFrontage": 10.2,
+        "unallocatedShare": 0.443,
+        "invalidRate": 0.033
+      },
+      {
+        "width": 15,
+        "depth": 30,
+        "blockId": "blk:p00b-city-1:76129B6E",
+        "parcels": 118,
+        "meanArea": 427,
+        "medianArea": 448,
+        "p10": 274,
+        "p90": 457,
+        "meanFrontage": 15.7,
+        "unallocatedShare": 0.439,
+        "invalidRate": 0
+      },
+      {
+        "width": 25,
+        "depth": 30,
+        "blockId": "blk:p00b-city-1:76129B6E",
+        "parcels": 69,
+        "meanArea": 730,
+        "medianArea": 744,
+        "p10": 468,
+        "p90": 768,
+        "meanFrontage": 26.8,
+        "unallocatedShare": 0.439,
+        "invalidRate": 0
+      },
+      {
+        "width": 10,
+        "depth": 45,
+        "blockId": "blk:p00b-city-1:76129B6E",
+        "parcels": 174,
+        "meanArea": 396,
+        "medianArea": 445,
+        "p10": 208,
+        "p90": 459,
+        "meanFrontage": 10.2,
+        "unallocatedShare": 0.233,
+        "invalidRate": 0.033
+      },
+      {
+        "width": 15,
+        "depth": 45,
+        "blockId": "blk:p00b-city-1:76129B6E",
+        "parcels": 118,
+        "meanArea": 587,
+        "medianArea": 667,
+        "p10": 319,
+        "p90": 683,
+        "meanFrontage": 15.7,
+        "unallocatedShare": 0.229,
+        "invalidRate": 0
+      },
+      {
+        "width": 25,
+        "depth": 45,
+        "blockId": "blk:p00b-city-1:76129B6E",
+        "parcels": 69,
+        "meanArea": 1004,
+        "medianArea": 1109,
+        "p10": 574,
+        "p90": 1127,
+        "meanFrontage": 26.8,
+        "unallocatedShare": 0.229,
+        "invalidRate": 0
+      }
+    ]
+  },
+  "screenshots": {
+    "p01-02a-stage1-block.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/p01-02a-stage1-block.png",
+      "caption": "real P00b growth output, seed 6202, block blk:p00b-city-1:76129B6E (created at step 28), stage 1; parameters: width 15 m, depth 30 m, irregularity 0.2, minimum area 90 m²"
+    },
+    "p01-02a-stage2-frontage.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/p01-02a-stage2-frontage.png",
+      "caption": "real P00b growth output, seed 6202, block blk:p00b-city-1:76129B6E (created at step 28), stage 2; parameters: width 15 m, depth 30 m, irregularity 0.2, minimum area 90 m²"
+    },
+    "p01-02a-stage3-guides.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/p01-02a-stage3-guides.png",
+      "caption": "real P00b growth output, seed 6202, block blk:p00b-city-1:76129B6E (created at step 28), stage 3; parameters: width 15 m, depth 30 m, irregularity 0.2, minimum area 90 m²"
+    },
+    "p01-02a-stage4-candidates.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/p01-02a-stage4-candidates.png",
+      "caption": "real P00b growth output, seed 6202, block blk:p00b-city-1:76129B6E (created at step 28), stage 4; parameters: width 15 m, depth 30 m, irregularity 0.2, minimum area 90 m²"
+    },
+    "p01-02a-stage5-validation.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/p01-02a-stage5-validation.png",
+      "caption": "real P00b growth output, seed 6202, block blk:p00b-city-1:76129B6E (created at step 28), stage 5; parameters: width 15 m, depth 30 m, irregularity 0.2, minimum area 90 m²"
+    },
+    "p01-02a-stage6-parcels.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/p01-02a-stage6-parcels.png",
+      "caption": "real P00b growth output, seed 6202, block blk:p00b-city-1:76129B6E (created at step 28), stage 6; parameters: width 15 m, depth 30 m, irregularity 0.2, minimum area 90 m²"
+    },
+    "p01-02a-parcel-inspector.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/p01-02a-parcel-inspector.png",
+      "caption": "seed 6202: real click on parcel prc:p00b-city-1:2CC824E6"
+    },
+    "p01-02a-seed6201-parcels.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/p01-02a-seed6201-parcels.png",
+      "caption": "real P00b growth output, seed 6201, 40 decisions, junctions on: committed parcels (pink: Urban Fabric Conflict / Requires Redevelopment)"
+    },
+    "p01-02a-seed6202-parcels.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/p01-02a-seed6202-parcels.png",
+      "caption": "real P00b growth output, seed 6202, 40 decisions, junctions on: committed parcels (pink: Urban Fabric Conflict / Requires Redevelopment)"
+    },
+    "p01-02a-seed6203-parcels.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/p01-02a-seed6203-parcels.png",
+      "caption": "real P00b growth output, seed 6203, 40 decisions, junctions on: committed parcels (pink: Urban Fabric Conflict / Requires Redevelopment)"
+    },
+    "p01-02a-irregular-fixture.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/p01-02a-irregular-fixture.png",
+      "caption": "controlled geometry fixture B: irregular loop with a dead-end road inside"
+    },
+    "p01-02a-concave-fixture.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/p01-02a-concave-fixture.png",
+      "caption": "controlled geometry fixture B: concave (L-shaped) block, validation stage"
+    },
+    "p01-02a-wedge-fixture.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/p01-02a-wedge-fixture.png",
+      "caption": "controlled geometry fixture E: narrow wedge, refused candidates (red) and residual land (hatched)"
+    },
+    "p01-02a-water-fixture.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/p01-02a-water-fixture.png",
+      "caption": "controlled geometry fixture F: block around a lake; parcels stop at the road-fronting depth, the shore land stays unallocated"
+    },
+    "p01-02a-cross-chunk-fixture.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/p01-02a-cross-chunk-fixture.png",
+      "caption": "controlled geometry fixture G: block across the 1024 m storage-cell edge (dashed); parcels are not cut by it"
+    },
+    "p01-02a-parameter-comparison.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/p01-02a-parameter-comparison.png",
+      "caption": "same real block (seed 6202, blk:p00b-city-1:76129B6E), same frame, roads as at the step that created the block; columns: preferred frontage 10 / 15 / 25 m; rows: preferred depth 20 / 30 / 45 m"
+    }
+  }
+}

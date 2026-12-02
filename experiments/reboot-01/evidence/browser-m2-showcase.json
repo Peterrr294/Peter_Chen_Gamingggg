@@ -1,0 +1,232 @@
+{
+ "task": "REBOOT-01-M2 3D agents + 12-city Chrome proof",
+ "testedAt": "2026-11-26T23:08:07.250Z",
+ "port": 4490,
+ "seed": 6202,
+ "shots": [
+  {
+   "file": "reboot-01-m2-12cities-simultaneous.png",
+   "cam": "world centre (2304, 2304), dist 6400, top-down"
+  },
+  {
+   "file": "reboot-01-m2-3d-agents-and-flora.png",
+   "dna": "venice",
+   "style": "quays-and-campi",
+   "window": {
+    "sc": 5.7,
+    "cx": 4209.575223196764,
+    "cz": 102.61654599256745,
+    "spread": 24.8,
+    "counts": [
+     8,
+     1,
+     6
+    ],
+    "trees": 0,
+    "boat": {
+     "x": 4217.469307652694,
+     "z": 103.91401684104059,
+     "yaw": -1.4078929173885897
+    }
+   },
+   "species": [],
+   "frame": {
+    "mode": "city",
+    "wakes": 26,
+    "dist": 62
+   },
+   "cam": {
+    "target": {
+     "x": 4208.2,
+     "z": 111
+    },
+    "yaw": -1.408,
+    "pitch": -1.2,
+    "dist": 62
+   },
+   "searchTries": 1
+  },
+  {
+   "file": "reboot-01-m2-3d-agents-inland-flora-after.png",
+   "dna": "kyoto",
+   "style": "courtyard-gardens",
+   "window": {
+    "sc": 37.6,
+    "cx": 466.80594508717496,
+    "cz": 1351.333882965612,
+    "spread": 22.2,
+    "counts": [
+     1,
+     1,
+     0
+    ],
+    "trees": 14
+   },
+   "species": [
+    "pine",
+    "bamboo",
+    "maple"
+   ],
+   "frame": {
+    "mode": "city",
+    "wakes": 23,
+    "dist": 51
+   },
+   "cam": {
+    "target": {
+     "x": 462.3,
+     "z": 1358.1
+    },
+    "yaw": -0.6,
+    "pitch": -0.95,
+    "dist": 51
+   },
+   "searchTries": 1
+  }
+ ],
+ "cities": [
+  {
+   "dna": "venice",
+   "gx": 16,
+   "gy": 1
+  },
+  {
+   "dna": "santorini",
+   "gx": 16,
+   "gy": 4
+  },
+  {
+   "dna": "amsterdam",
+   "gx": 15,
+   "gy": 7
+  },
+  {
+   "dna": "lisbon",
+   "gx": 12,
+   "gy": 6
+  },
+  {
+   "dna": "manhattan",
+   "gx": 13,
+   "gy": 2
+  },
+  {
+   "dna": "chicago",
+   "gx": 10,
+   "gy": 1
+  },
+  {
+   "dna": "paris",
+   "gx": 7,
+   "gy": 2
+  },
+  {
+   "dna": "barcelona",
+   "gx": 4,
+   "gy": 1
+  },
+  {
+   "dna": "tokyo",
+   "gx": 1,
+   "gy": 2
+  },
+  {
+   "dna": "kyoto",
+   "gx": 2,
+   "gy": 5
+  },
+  {
+   "dna": "fez",
+   "gx": 6,
+   "gy": 5
+  },
+  {
+   "dna": "singapore",
+   "gx": 7,
+   "gy": 8
+  }
+ ],
+ "cards": [
+  {
+   "dna": "manhattan",
+   "founded": true
+  },
+  {
+   "dna": "chicago",
+   "founded": true
+  },
+  {
+   "dna": "venice",
+   "founded": true
+  },
+  {
+   "dna": "amsterdam",
+   "founded": true
+  },
+  {
+   "dna": "paris",
+   "founded": true
+  },
+  {
+   "dna": "barcelona",
+   "founded": true
+  },
+  {
+   "dna": "lisbon",
+   "founded": true
+  },
+  {
+   "dna": "santorini",
+   "founded": true
+  },
+  {
+   "dna": "tokyo",
+   "founded": true
+  },
+  {
+   "dna": "kyoto",
+   "founded": true
+  },
+  {
+   "dna": "fez",
+   "founded": true
+  },
+  {
+   "dna": "singapore",
+   "founded": true
+  }
+ ],
+ "events": 14,
+ "hash": "591e0178",
+ "nodeReplayHash": "591e0178",
+ "origins": 12,
+ "committed": 607,
+ "agentLayer": {
+  "agents": 300,
+  "pedestrians": 198,
+  "vehicles": 75,
+  "boats": 27,
+  "setAgentsMs": 0.055,
+  "instancedMeshes": 7,
+  "verts": [
+   72,
+   36,
+   384,
+   108,
+   96,
+   48,
+   216
+  ]
+ },
+ "clipping": {
+  "agents": 300,
+  "footprintHits": 0,
+  "offenders": []
+ },
+ "gl": {
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "error": 0,
+  "lost": false
+ },
+ "errors": []
+}

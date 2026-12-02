@@ -1,0 +1,518 @@
+{
+  "task": "CITY-02B browser verification",
+  "testedAt": "2026-11-22T08:18:17.871Z",
+  "checks": [
+    {
+      "id": "unknown-hidden",
+      "text": "before any growth the map shows no terrain: only the quiet background, the coordinate grid and the map furniture",
+      "pass": true,
+      "detail": {
+        "terrain": 321,
+        "n": 24209
+      }
+    },
+    {
+      "id": "invalid-placement",
+      "text": "an origin 2,048 m from another DNA is refused with the measured reason and is not committed",
+      "pass": true,
+      "detail": "Not planted: Too close to Manhattan (origin-1): 2,048 m, 4,096 m required for a different DNA."
+    },
+    {
+      "id": "valid-placement",
+      "text": "a Venice origin 4,198 m away is committed with id, DNA, world point, origin cell and policy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "rectangles",
+      "text": "every generated cell fills its rectangle to the corners, and just outside its free edges the plain background starts (no halo, no cutout)",
+      "pass": true,
+      "detail": [
+        {
+          "id": "c_-2_0",
+          "cornersFilled": 4,
+          "outsideBg": 4,
+          "outside": 4
+        },
+        {
+          "id": "c_2_0",
+          "cornersFilled": 4,
+          "outsideBg": 4,
+          "outside": 4
+        }
+      ]
+    },
+    {
+      "id": "coordinates",
+      "text": "the cursor readout gives projected Easting/Northing of the world point under the cursor (E = x, N = -z)",
+      "pass": true,
+      "detail": "E -1,000 m · N -600 m"
+    },
+    {
+      "id": "candidates",
+      "text": "the selected city shows 2-4 growth candidates, each from the real frontier evaluation with measured labels",
+      "pass": true,
+      "detail": [
+        {
+          "gx": -3,
+          "gy": 0,
+          "direction": "west",
+          "labels": [
+            "Road network can continue",
+            "Available buildable terrain (99 %)"
+          ],
+          "anchor": {
+            "x": -2620,
+            "z": 0
+          }
+        },
+        {
+          "gx": -2,
+          "gy": 1,
+          "direction": "south",
+          "labels": [
+            "Road network can continue",
+            "Available buildable terrain (99 %)"
+          ],
+          "anchor": {
+            "x": -2048,
+            "z": 572
+          }
+        },
+        {
+          "gx": -1,
+          "gy": 0,
+          "direction": "east",
+          "labels": [
+            "Road network can continue",
+            "Available buildable terrain (82 %)"
+          ],
+          "anchor": {
+            "x": -1476,
+            "z": 0
+          }
+        },
+        {
+          "gx": -2,
+          "gy": -1,
+          "direction": "north",
+          "labels": [
+            "Road network can continue",
+            "Available buildable terrain (75 %)",
+            "Limited by terrain (water 4 %, mean slope 7.4 deg)"
+          ],
+          "anchor": {
+            "x": -2048,
+            "z": -572
+          }
+        }
+      ]
+    },
+    {
+      "id": "guidance-cheap",
+      "text": "hovering candidates is presentation only: no worker request, draw p95 under 4 ms, no long tasks",
+      "pass": true,
+      "detail": {
+        "drawMs": {
+          "n": 41,
+          "p50": 0.6,
+          "p95": 1.1,
+          "max": 1.2
+        },
+        "frameMs": {
+          "n": 41,
+          "p50": 7,
+          "p95": 13.5,
+          "max": 20.9
+        },
+        "longTasks": 0
+      }
+    },
+    {
+      "id": "candidate-growth",
+      "text": "clicking a candidate commits one real growth region through the same pull growth as manual play",
+      "pass": true,
+      "detail": {
+        "index": 5,
+        "kind": "grow",
+        "city": "manhattanGrid",
+        "gx": -1,
+        "gy": 0,
+        "parentHash": "487eea23",
+        "resultHash": "221daee0",
+        "id": "e3e86990",
+        "summary": "c_-1_0 (Road network can continue)"
+      }
+    },
+    {
+      "id": "invalid-direction",
+      "text": "a direction that is not an evaluated candidate is refused explicitly; no geometry and no event",
+      "pass": true,
+      "detail": "(-2, 3) is not an eligible growth candidate of Manhattan: nothing is generated."
+    },
+    {
+      "id": "touch-pull",
+      "text": "Touch commits one lot change and Pull commits continuous changes along the drag",
+      "pass": true,
+      "detail": {
+        "touchThenPull": [
+          6,
+          30
+        ]
+      }
+    },
+    {
+      "id": "independent",
+      "text": "both cities establish independently from their committed geometry (states from measured regions, blocks, buildings, root share); no fusion",
+      "pass": true,
+      "detail": [
+        {
+          "id": "origin-1",
+          "dna": "manhattanGrid",
+          "state": "ESTABLISHED",
+          "measure": {
+            "regions": 3,
+            "regionsReached": 3,
+            "blocks": 213,
+            "buildings": 4324,
+            "rootLengthShare": 0.738
+          },
+          "nearestOtherRegionM": 3072
+        },
+        {
+          "id": "origin-2",
+          "dna": "veniceWaterNetwork",
+          "state": "ESTABLISHED",
+          "measure": {
+            "regions": 2,
+            "regionsReached": 2,
+            "blocks": 52,
+            "buildings": 1325,
+            "rootLengthShare": 1
+          },
+          "nearestOtherRegionM": 3072
+        }
+      ]
+    },
+    {
+      "id": "undo",
+      "text": "Undo restores the exact previous world",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "no-errors",
+      "text": "no page errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "replay",
+      "text": "the browser history replays exactly in Node (configuration + events)",
+      "pass": true,
+      "detail": {
+        "events": [
+          "plant",
+          "plant",
+          "found",
+          "found",
+          "grow",
+          "play",
+          "play",
+          "play",
+          "play",
+          "play",
+          "play",
+          "play",
+          "play",
+          "play",
+          "play",
+          "play",
+          "play",
+          "play",
+          "play",
+          "play",
+          "play",
+          "play",
+          "play",
+          "play",
+          "play",
+          "play",
+          "play",
+          "play",
+          "play",
+          "play",
+          "grow",
+          "grow"
+        ],
+        "hash": "87021741"
+      }
+    },
+    {
+      "id": "browser-north",
+      "text": "in the browser world every Manhattan grid segment is exactly north/east aligned",
+      "pass": true,
+      "detail": {
+        "segments": 444,
+        "max": 0
+      }
+    }
+  ],
+  "performance": {
+    "worldLoad": {
+      "requestToMapMs": 128.59999999403954,
+      "workerMs": 0.7000000029802322
+    },
+    "placementFeedbackMs": 535,
+    "found-origin-1": 10803,
+    "found-origin-2": 7471,
+    "guidanceHover": {
+      "drawMs": {
+        "n": 41,
+        "p50": 0.6,
+        "p95": 1.1,
+        "max": 1.2
+      },
+      "frameMs": {
+        "n": 41,
+        "p50": 7,
+        "p95": 13.5,
+        "max": 20.9
+      },
+      "longTasks": 0
+    },
+    "candidateToCommitMs": 4216,
+    "candidateToSettledMs": 8618,
+    "undoVisibleMs": 17618,
+    "timings": {
+      "actions": [
+        {
+          "kind": "plant",
+          "requestToVisibleMs": 1.4000000059604645,
+          "workerMs": 0.4000000059604645,
+          "accepted": true
+        },
+        {
+          "kind": "plant",
+          "requestToVisibleMs": 0.7000000029802322,
+          "workerMs": 0.10000000894069672,
+          "accepted": true
+        },
+        {
+          "kind": "plant",
+          "requestToVisibleMs": 1,
+          "workerMs": 0,
+          "accepted": true
+        },
+        {
+          "kind": "found",
+          "requestToVisibleMs": 6343.800000011921,
+          "workerMs": 6301.399999991059,
+          "accepted": true
+        },
+        {
+          "kind": "found",
+          "requestToVisibleMs": 3058.6000000089407,
+          "workerMs": 2988.699999988079,
+          "accepted": true
+        },
+        {
+          "kind": "grow",
+          "requestToVisibleMs": 4212.0999999940395,
+          "workerMs": 4120.79999999702,
+          "accepted": true
+        },
+        {
+          "kind": "grow",
+          "requestToVisibleMs": 0.8999999910593033,
+          "workerMs": 0.5999999940395355,
+          "accepted": false
+        },
+        {
+          "kind": "grow",
+          "requestToVisibleMs": 3150.5,
+          "workerMs": 3040.699999988079,
+          "accepted": true
+        },
+        {
+          "kind": "grow",
+          "requestToVisibleMs": 3601.7999999970198,
+          "workerMs": 3601.2999999970198,
+          "accepted": false
+        },
+        {
+          "kind": "grow",
+          "requestToVisibleMs": 4755.70000000298,
+          "workerMs": 4592.800000011921,
+          "accepted": true
+        }
+      ],
+      "candidates": [
+        1.3,
+        0.5,
+        1.2,
+        0.5,
+        0.6,
+        0.9,
+        1.4,
+        1,
+        0.6,
+        1.9,
+        1.5
+      ],
+      "world": {
+        "requestToMapMs": 128.59999999403954,
+        "workerMs": 0.7000000029802322
+      },
+      "undo": {
+        "ms": 17586.60000000894,
+        "workerMs": 17476
+      }
+    },
+    "heapMB": 51.3,
+    "nodeReplayMs": 24082
+  },
+  "captures": [
+    {
+      "file": "city-02b-a-island-before.png",
+      "seed": 6202,
+      "state": "A · before: CITY-02A island-like world (genesis islands on ocean)",
+      "camera": {
+        "s": 0.17,
+        "ox": -4600,
+        "oz": -2900
+      }
+    },
+    {
+      "file": "city-02b-unknown-before.png",
+      "seed": 6202,
+      "state": "CITY-02B initial: unknown world, coordinate grid, compass, scale bar",
+      "camera": {
+        "s": 0.17,
+        "ox": -4600,
+        "oz": -2900
+      }
+    },
+    {
+      "file": "city-02b-e-placement-debug.png",
+      "seed": 6202,
+      "state": "E · invalid Venice origin (2,048 m) with reason; spacing rings of the Manhattan origin"
+    },
+    {
+      "file": "city-02b-b-grid-after.png",
+      "seed": 6202,
+      "state": "B · after: complete rectangular generated cells on the quiet grid world (same camera as A)",
+      "camera": {
+        "s": 0.17,
+        "ox": -4600,
+        "oz": -2900
+      }
+    },
+    {
+      "file": "city-02b-c-map-after.png",
+      "seed": 6202,
+      "state": "C · compass, scale bar, cursor coordinates, two origins and their states"
+    },
+    {
+      "file": "city-02b-d-manhattan-north-after.png",
+      "seed": 6202,
+      "state": "D · Manhattan primary grid aligned with world north (compass top right)"
+    },
+    {
+      "file": "city-02b-f-candidates-after.png",
+      "seed": 6202,
+      "state": "F · Manhattan selected: 4 candidates; hovering east",
+      "labels": [
+        "Road network can continue",
+        "Available buildable terrain (82 %)"
+      ]
+    },
+    {
+      "file": "city-02b-g-growth-after.png",
+      "seed": 6202,
+      "state": "G · after choosing the east candidate: region (-1, 0) generated and validated"
+    },
+    {
+      "file": "city-02b-h-two-cities-after.png",
+      "seed": 6202,
+      "state": "H · two independently established cities, no fusion",
+      "camera": {
+        "s": 0.17,
+        "ox": -4600,
+        "oz": -2900
+      },
+      "states": [
+        "ESTABLISHED",
+        "ESTABLISHED"
+      ]
+    }
+  ],
+  "errors": [],
+  "establishing": [
+    {
+      "id": "origin-1",
+      "dna": "manhattanGrid",
+      "state": "ESTABLISHING",
+      "measure": {
+        "regions": 2,
+        "regionsReached": 2,
+        "blocks": 130,
+        "buildings": 2678,
+        "rootLengthShare": 0.574
+      }
+    },
+    {
+      "id": "origin-1",
+      "dna": "manhattanGrid",
+      "state": "ESTABLISHING",
+      "measure": {
+        "regions": 2,
+        "regionsReached": 2,
+        "blocks": 130,
+        "buildings": 2678,
+        "rootLengthShare": 0.574
+      }
+    },
+    {
+      "id": "origin-1",
+      "dna": "manhattanGrid",
+      "state": "ESTABLISHED",
+      "measure": {
+        "regions": 3,
+        "regionsReached": 3,
+        "blocks": 213,
+        "buildings": 4324,
+        "rootLengthShare": 0.738
+      },
+      "nearestOtherRegionM": 3072
+    }
+  ],
+  "states": [
+    {
+      "id": "origin-1",
+      "dna": "manhattanGrid",
+      "state": "ESTABLISHED",
+      "measure": {
+        "regions": 3,
+        "regionsReached": 3,
+        "blocks": 213,
+        "buildings": 4324,
+        "rootLengthShare": 0.738
+      },
+      "nearestOtherRegionM": 3072
+    },
+    {
+      "id": "origin-2",
+      "dna": "veniceWaterNetwork",
+      "state": "ESTABLISHED",
+      "measure": {
+        "regions": 2,
+        "regionsReached": 2,
+        "blocks": 52,
+        "buildings": 1325,
+        "rootLengthShare": 1
+      },
+      "nearestOtherRegionM": 3072
+    }
+  ]
+}

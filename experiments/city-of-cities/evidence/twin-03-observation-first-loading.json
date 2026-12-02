@@ -1,0 +1,241 @@
+{
+  "task": "TWIN-03 observation-first loading",
+  "testedAt": "2026-11-11T06:08:37.503Z",
+  "node": "v24.20.0",
+  "checks": [
+    {
+      "name": "observation area visible clearly earlier than the serial load (same device, same snapshot)",
+      "pass": true,
+      "detail": "progressive 5940 ms vs serial 122225 ms; first region 3168 vs 1596 ms"
+    },
+    {
+      "name": "full world ready time reported for both loaders",
+      "pass": true,
+      "detail": "progressive 36515 ms (6 workers; regions 27724 ms, frontier warm-up 8782 ms, connections + territory 9 ms) vs serial 130852 ms"
+    },
+    {
+      "name": "all 36 region signatures equal the saved showcase in both loaders (network signature excluded: known axisDeg rounding); load mismatches only in network and the same regions in both loaders",
+      "pass": true,
+      "detail": "36 regions; serial and progressive identical including network: true; load mismatches 13 / 13, fields [\"network\"] / [\"network\"]"
+    },
+    {
+      "name": "vegetation identical in both loaders (instance count and position hash)",
+      "pass": true,
+      "detail": "21144 instances, hash 2389144611 / 2389144611"
+    },
+    {
+      "name": "camera operated while the rest loads: drag and zoom change the view while loading continues",
+      "pass": true,
+      "detail": "regions 7 → 13 of 36 during the interaction; camera [-2560,4201.49,1] → [-2560,3284.55,0]"
+    },
+    {
+      "name": "the loader keeps the camera the user set",
+      "pass": true,
+      "detail": "at ready [-2560,3284.55,0]"
+    },
+    {
+      "name": "no stall of seconds while loading (longest frame gap and page response under 1 s)",
+      "pass": true,
+      "detail": "progressive: longest frame gap 397 ms, 28 frames over 200 ms, page response max 178 ms; serial: longest frame gap 4221 ms"
+    },
+    {
+      "name": "Grow disabled until the world is ready, enabled after",
+      "pass": true,
+      "detail": "early [true,true,true,true], at ready [false,false,false,false]"
+    },
+    {
+      "name": "Grow after the progressive load reaches step 35 with the Node reference region (network excluded: known axisDeg rounding)",
+      "pass": true,
+      "detail": "READY · 2 CITIES · 37 CHUNKS · GROWTH STEP 35; c_-4_5 vs Node c_-4_5; {\"step\":35,\"chunkId\":\"c_-4_5\",\"cityId\":\"manhattanGrid\",\"evaluateMs\":3,\"generateMs\":4181,\"refreshMs\":1128,\"renderMs\":570,\"animationMs\":null,\"totalMs\":5883,\"heapMB\":832}"
+    },
+    {
+      "name": "no browser errors",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "nodeStep35": {
+    "chunkId": "c_-4_5",
+    "signatures": {
+      "height": "82D202B1",
+      "water": "AB379C49",
+      "network": "0A11C89C",
+      "blocks": "73690D16",
+      "parcels": "7FD601DA",
+      "buildings": "C9AC769C",
+      "ramps": "1680B4EA"
+    },
+    "ms": 125065
+  },
+  "screenshots": {
+    "twin-03-observe-early-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/twin-03-observe-early-after.png",
+      "caption": "Seed 6202, Manhattan x Fez showcase, after contact (step 34), 36 regions, default progressive loader; observation area complete at 5940 ms, 7 of 36 regions drawn, the rest still loading (status line)"
+    },
+    "twin-03-world-loaded-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/twin-03-world-loaded-after.png",
+      "caption": "Seed 6202, Manhattan x Fez showcase, after contact (step 34), 36 regions, default progressive loader; full world ready at 36515 ms, overview camera"
+    }
+  },
+  "serial": {
+    "firstRegionMs": 1596,
+    "observationMs": 122225,
+    "allRegionsMs": 122225,
+    "worldReadyMs": 130852,
+    "previewMs": 1671,
+    "workers": null,
+    "warmMs": null,
+    "finishMs": null,
+    "frames": {
+      "maxGapMs": 4221,
+      "longFrames": 36,
+      "frames": 41
+    },
+    "heapMB": 689,
+    "pageS": 132.9
+  },
+  "progressive": {
+    "firstRegionMs": 3168,
+    "observationMs": 5940,
+    "allRegionsMs": 27724,
+    "worldReadyMs": 36515,
+    "previewMs": 1712,
+    "workers": 6,
+    "warmMs": 8782,
+    "finishMs": 9,
+    "frames": {
+      "maxGapMs": 397,
+      "longFrames": 28,
+      "frames": 3434
+    },
+    "heapMB": 664,
+    "pageS": 38.6
+  },
+  "interaction": {
+    "regionsWhenStarted": 7,
+    "regionsWhenDone": 13,
+    "stillLoading": true,
+    "dragAndZoomMs": 866,
+    "evaluateLatencyMs": {
+      "max": 178,
+      "median": 6
+    },
+    "cameraAtObservation": {
+      "position": [
+        -2560,
+        4201.49,
+        1
+      ],
+      "target": [
+        -2560,
+        0,
+        0
+      ]
+    },
+    "cameraAfterUser": {
+      "position": [
+        -2560,
+        3284.55,
+        0
+      ],
+      "target": [
+        -2560,
+        0,
+        0
+      ]
+    },
+    "cameraAtReady": {
+      "position": [
+        -2560,
+        3284.55,
+        0
+      ],
+      "target": [
+        -2560,
+        0,
+        0
+      ]
+    },
+    "growLockedEarly": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "growLockedAtReady": [
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "loadMismatches": {
+    "serial": {
+      "regions": [
+        "c_-1_-4",
+        "c_-2_-1",
+        "c_-2_-2",
+        "c_-2_-3",
+        "c_-3_-1",
+        "c_-4_1",
+        "c_-5_1",
+        "c_0_-4",
+        "c_0_-5",
+        "c_1_-1",
+        "c_1_-3",
+        "c_1_-4",
+        "c_2_-1"
+      ],
+      "fields": [
+        "network"
+      ]
+    },
+    "progressive": {
+      "regions": [
+        "c_-1_-4",
+        "c_-2_-1",
+        "c_-2_-2",
+        "c_-2_-3",
+        "c_-3_-1",
+        "c_-4_1",
+        "c_-5_1",
+        "c_0_-4",
+        "c_0_-5",
+        "c_1_-1",
+        "c_1_-3",
+        "c_1_-4",
+        "c_2_-1"
+      ],
+      "fields": [
+        "network"
+      ]
+    }
+  },
+  "grow": {
+    "status": "READY · 2 CITIES · 37 CHUNKS · GROWTH STEP 35",
+    "timing": {
+      "step": 35,
+      "chunkId": "c_-4_5",
+      "cityId": "manhattanGrid",
+      "evaluateMs": 3,
+      "generateMs": 4181,
+      "refreshMs": 1128,
+      "renderMs": 570,
+      "animationMs": null,
+      "totalMs": 5883,
+      "heapMB": 832
+    },
+    "chunk": {
+      "chunkId": "c_-4_5",
+      "signatures": {
+        "height": "82D202B1",
+        "water": "AB379C49",
+        "network": "0A11C89C",
+        "blocks": "73690D16",
+        "parcels": "7FD601DA",
+        "buildings": "C9AC769C",
+        "ramps": "1680B4EA"
+      }
+    }
+  }
+}

@@ -1,0 +1,2540 @@
+{
+  "task": "CITY-03A encounter growth (Node)",
+  "node": "v24.19.0",
+  "orders": {
+    "alternate-manhattan-first": {
+      "events": [
+        {
+          "i": 0,
+          "city": "manhattanGrid",
+          "chunk": [
+            -4,
+            2
+          ],
+          "influence": {
+            "manhattanGrid": 1,
+            "veniceWaterNetwork": 0.04731717678516523
+          },
+          "outcome": "committed",
+          "reason": null,
+          "ms": 10440,
+          "unchanged": null,
+          "policy": {
+            "kind": "hybrid",
+            "version": "PLAY-01E/negotiation-v2 + CITY-02D/dna-influence/v1",
+            "primary": "manhattanGrid",
+            "secondary": "veniceWaterNetwork",
+            "parentSide": "minX",
+            "influence": {
+              "primaryMax": 1,
+              "secondaryMax": 0.263
+            },
+            "params": {
+              "version": "CITY-03A/dna-influence/v1",
+              "coreM": 1024,
+              "outerM": 4096,
+              "minStrength": 0.05,
+              "baseline": "no significant influence: the growing city keeps its own DNA (growth provenance), no other DNA is assumed"
+            }
+          },
+          "hybridRules": {
+            "keep-base": 151
+          },
+          "stages": [
+            [
+              "DNA influence sampling",
+              0.4,
+              true
+            ],
+            [
+              "growth context",
+              0.7,
+              true
+            ],
+            [
+              "hybrid negotiation (network, b",
+              5173.4,
+              true
+            ],
+            [
+              "chunk generation (terrain, net",
+              10412.9,
+              true
+            ],
+            [
+              "growth-front build",
+              10414.7,
+              true
+            ],
+            [
+              "network connectivity validatio",
+              2,
+              true
+            ],
+            [
+              "morphology refinement",
+              0.1,
+              true
+            ],
+            [
+              "seam reconciliation",
+              1.3,
+              true
+            ]
+          ]
+        },
+        {
+          "i": 1,
+          "city": "veniceWaterNetwork",
+          "chunk": [
+            -2,
+            0
+          ],
+          "influence": {
+            "manhattanGrid": 0.04731717678516523,
+            "veniceWaterNetwork": 1
+          },
+          "outcome": "committed",
+          "reason": null,
+          "ms": 5445,
+          "unchanged": null,
+          "policy": {
+            "kind": "hybrid",
+            "version": "PLAY-01E/negotiation-v2 + CITY-02D/dna-influence/v1",
+            "primary": "veniceWaterNetwork",
+            "secondary": "manhattanGrid",
+            "parentSide": "maxX",
+            "influence": {
+              "primaryMax": 1,
+              "secondaryMax": 0.263
+            },
+            "params": {
+              "version": "CITY-03A/dna-influence/v1",
+              "coreM": 1024,
+              "outerM": 4096,
+              "minStrength": 0.05,
+              "baseline": "no significant influence: the growing city keeps its own DNA (growth provenance), no other DNA is assumed"
+            }
+          },
+          "hybridRules": {
+            "keep-base": 80
+          },
+          "stages": [
+            [
+              "DNA influence sampling",
+              0.1,
+              true
+            ],
+            [
+              "growth context",
+              0.3,
+              true
+            ],
+            [
+              "hybrid negotiation (network, b",
+              2037,
+              true
+            ],
+            [
+              "chunk generation (terrain, net",
+              5363.9,
+              true
+            ],
+            [
+              "growth-front build",
+              5364.8,
+              true
+            ],
+            [
+              "network connectivity validatio",
+              48.1,
+              true
+            ],
+            [
+              "morphology refinement",
+              0.1,
+              true
+            ],
+            [
+              "seam reconciliation",
+              0.7,
+              true
+            ]
+          ]
+        },
+        {
+          "i": 2,
+          "city": "manhattanGrid",
+          "chunk": [
+            -3,
+            2
+          ],
+          "influence": {
+            "manhattanGrid": 0.7407407407407407,
+            "veniceWaterNetwork": 0.3384105551795408
+          },
+          "outcome": "committed",
+          "reason": null,
+          "ms": 8894,
+          "unchanged": null,
+          "policy": {
+            "kind": "hybrid",
+            "version": "PLAY-01E/negotiation-v2 + CITY-02D/dna-influence/v1",
+            "primary": "manhattanGrid",
+            "secondary": "veniceWaterNetwork",
+            "parentSide": "minX",
+            "influence": {
+              "primaryMax": 0.91,
+              "secondaryMax": 0.648
+            },
+            "params": {
+              "version": "CITY-03A/dna-influence/v1",
+              "coreM": 1024,
+              "outerM": 4096,
+              "minStrength": 0.05,
+              "baseline": "no significant influence: the growing city keeps its own DNA (growth provenance), no other DNA is assumed"
+            }
+          },
+          "hybridRules": {
+            "keep-base": 151,
+            "no-lane-block-short": 24,
+            "lane-subdivision": 3,
+            "refuse-lane": 3
+          },
+          "stages": [
+            [
+              "DNA influence sampling",
+              0.2,
+              true
+            ],
+            [
+              "growth context",
+              0.2,
+              true
+            ],
+            [
+              "hybrid negotiation (network, b",
+              4660.7,
+              true
+            ],
+            [
+              "chunk generation (terrain, net",
+              8856.4,
+              true
+            ],
+            [
+              "growth-front build",
+              8857.2,
+              true
+            ],
+            [
+              "network connectivity validatio",
+              1.4,
+              true
+            ],
+            [
+              "morphology refinement",
+              0.1,
+              true
+            ],
+            [
+              "seam reconciliation",
+              0.7,
+              true
+            ]
+          ]
+        },
+        {
+          "i": 3,
+          "city": "veniceWaterNetwork",
+          "chunk": [
+            -2,
+            1
+          ],
+          "influence": {
+            "manhattanGrid": 0.19037840916328475,
+            "veniceWaterNetwork": 0.9480733239424689
+          },
+          "outcome": "committed",
+          "reason": null,
+          "ms": 4148,
+          "unchanged": null,
+          "policy": {
+            "kind": "hybrid",
+            "version": "PLAY-01E/negotiation-v2 + CITY-02D/dna-influence/v1",
+            "primary": "veniceWaterNetwork",
+            "secondary": "manhattanGrid",
+            "parentSide": "minZ",
+            "influence": {
+              "primaryMax": 1,
+              "secondaryMax": 0.442
+            },
+            "params": {
+              "version": "CITY-03A/dna-influence/v1",
+              "coreM": 1024,
+              "outerM": 4096,
+              "minStrength": 0.05,
+              "baseline": "no significant influence: the growing city keeps its own DNA (growth provenance), no other DNA is assumed"
+            }
+          },
+          "hybridRules": {
+            "keep-base": 55
+          },
+          "stages": [
+            [
+              "DNA influence sampling",
+              0.1,
+              true
+            ],
+            [
+              "growth context",
+              0.3,
+              true
+            ],
+            [
+              "hybrid negotiation (network, b",
+              1615.1,
+              true
+            ],
+            [
+              "chunk generation (terrain, net",
+              4065.9,
+              true
+            ],
+            [
+              "growth-front build",
+              4066.5,
+              true
+            ],
+            [
+              "network connectivity validatio",
+              58.7,
+              true
+            ],
+            [
+              "morphology refinement",
+              0,
+              true
+            ],
+            [
+              "seam reconciliation",
+              0.1,
+              true
+            ]
+          ]
+        },
+        {
+          "i": 4,
+          "city": "manhattanGrid",
+          "chunk": [
+            -2,
+            2
+          ],
+          "influence": {
+            "manhattanGrid": 0.2592592592592593,
+            "veniceWaterNetwork": 0.63060411981455
+          },
+          "outcome": "committed",
+          "reason": null,
+          "ms": 8672,
+          "unchanged": null,
+          "policy": {
+            "kind": "hybrid",
+            "version": "PLAY-01E/negotiation-v2 + CITY-02D/dna-influence/v1",
+            "primary": "manhattanGrid",
+            "secondary": "veniceWaterNetwork",
+            "parentSide": "minX",
+            "influence": {
+              "primaryMax": 0.472,
+              "secondaryMax": 0.879
+            },
+            "params": {
+              "version": "CITY-03A/dna-influence/v1",
+              "coreM": 1024,
+              "outerM": 4096,
+              "minStrength": 0.05,
+              "baseline": "no significant influence: the growing city keeps its own DNA (growth provenance), no other DNA is assumed"
+            }
+          },
+          "hybridRules": {
+            "keep-base": 148,
+            "refuse-inland-venice-street": 32,
+            "no-lane-block-short": 18,
+            "lane-subdivision": 72,
+            "refuse-lane": 15
+          },
+          "stages": [
+            [
+              "DNA influence sampling",
+              0.1,
+              true
+            ],
+            [
+              "growth context",
+              0.1,
+              true
+            ],
+            [
+              "hybrid negotiation (network, b",
+              4741.7,
+              true
+            ],
+            [
+              "chunk generation (terrain, net",
+              8623.1,
+              true
+            ],
+            [
+              "growth-front build",
+              8623.6,
+              true
+            ],
+            [
+              "network connectivity validatio",
+              1.6,
+              true
+            ],
+            [
+              "morphology refinement",
+              0.1,
+              true
+            ],
+            [
+              "seam reconciliation",
+              0.8,
+              true
+            ]
+          ]
+        },
+        {
+          "i": 5,
+          "city": "veniceWaterNetwork",
+          "chunk": [
+            -3,
+            1
+          ],
+          "influence": {
+            "manhattanGrid": 0.63060411981455,
+            "veniceWaterNetwork": 0.63060411981455
+          },
+          "outcome": "invalid topology (network validator)",
+          "reason": "Candidate refused by the growth validator: The 3 street(s) that lead here belong to land your city cannot reach: water already separates them from your city in c_-2_1.",
+          "ms": 4928,
+          "unchanged": true,
+          "policy": null,
+          "hybridRules": null,
+          "stages": [
+            [
+              "DNA influence sampling",
+              0.1,
+              true
+            ],
+            [
+              "growth context",
+              0.3,
+              true
+            ],
+            [
+              "hybrid negotiation (network, b",
+              2647.4,
+              true
+            ],
+            [
+              "chunk generation (terrain, net",
+              4873.7,
+              true
+            ],
+            [
+              "growth-front build",
+              4874.3,
+              true
+            ],
+            [
+              "network connectivity validatio",
+              0.9,
+              true
+            ]
+          ],
+          "retry": {
+            "outcome": "not a frontier candidate",
+            "reason": "(-3, 1) is not an eligible growth candidate of Venice: nothing is generated.",
+            "ms": 3,
+            "unchanged": true
+          },
+          "alternative": {
+            "chunk": [
+              -1,
+              1
+            ],
+            "outcome": "committed",
+            "reason": null,
+            "ms": 3267
+          }
+        },
+        {
+          "i": 6,
+          "city": "manhattanGrid",
+          "chunk": [
+            -1,
+            2
+          ],
+          "influence": {
+            "veniceWaterNetwork": 0.7407407407407407
+          },
+          "outcome": "other refusal",
+          "reason": "Candidate refused by the growth validator: No street of the new land joins your city: no parent road joined a child road (0 usable entries unmatched).",
+          "ms": 8929,
+          "unchanged": true,
+          "policy": null,
+          "hybridRules": null,
+          "stages": [
+            [
+              "DNA influence sampling",
+              0.2,
+              true
+            ],
+            [
+              "growth context",
+              0.2,
+              true
+            ],
+            [
+              "hybrid negotiation (network, b",
+              5107.3,
+              true
+            ],
+            [
+              "chunk generation (terrain, net",
+              8867.2,
+              true
+            ],
+            [
+              "growth-front build",
+              8868,
+              true
+            ],
+            [
+              "network connectivity validatio",
+              0.1,
+              true
+            ]
+          ],
+          "retry": {
+            "outcome": "not a frontier candidate",
+            "reason": "(-1, 2) is not an eligible growth candidate of Manhattan: nothing is generated.",
+            "ms": 4,
+            "unchanged": true
+          },
+          "alternative": {
+            "chunk": [
+              -4,
+              3
+            ],
+            "outcome": "committed",
+            "reason": null,
+            "ms": 6669
+          }
+        },
+        {
+          "i": 7,
+          "city": "veniceWaterNetwork",
+          "chunk": [
+            0,
+            0
+          ],
+          "influence": {
+            "veniceWaterNetwork": 1
+          },
+          "outcome": "committed",
+          "reason": null,
+          "ms": 2584,
+          "unchanged": null,
+          "policy": {
+            "kind": "single",
+            "engineDNA": "veniceWaterNetwork",
+            "absolute": {
+              "veniceWaterNetwork": 1
+            }
+          },
+          "hybridRules": null,
+          "stages": [
+            [
+              "DNA influence sampling",
+              0,
+              true
+            ],
+            [
+              "growth context",
+              0.1,
+              true
+            ],
+            [
+              "chunk generation (terrain, net",
+              2251.7,
+              true
+            ],
+            [
+              "growth-front build",
+              2251.9,
+              true
+            ],
+            [
+              "network connectivity validatio",
+              0.5,
+              true
+            ],
+            [
+              "morphology refinement",
+              0,
+              true
+            ],
+            [
+              "seam reconciliation",
+              284.9,
+              true
+            ]
+          ]
+        },
+        {
+          "i": 8,
+          "city": "manhattanGrid",
+          "chunk": [
+            -3,
+            1
+          ],
+          "influence": {
+            "manhattanGrid": 0.63060411981455,
+            "veniceWaterNetwork": 0.63060411981455
+          },
+          "outcome": "committed",
+          "reason": null,
+          "ms": 8282,
+          "unchanged": null,
+          "policy": {
+            "kind": "hybrid",
+            "version": "PLAY-01E/negotiation-v2 + CITY-02D/dna-influence/v1",
+            "primary": "manhattanGrid",
+            "secondary": "veniceWaterNetwork",
+            "parentSide": "maxZ",
+            "influence": {
+              "primaryMax": 0.879,
+              "secondaryMax": 0.879
+            },
+            "params": {
+              "version": "CITY-03A/dna-influence/v1",
+              "coreM": 1024,
+              "outerM": 4096,
+              "minStrength": 0.05,
+              "baseline": "no significant influence: the growing city keeps its own DNA (growth provenance), no other DNA is assumed"
+            }
+          },
+          "hybridRules": {
+            "keep-base": 160,
+            "adopt-canal": 1,
+            "refuse-inland-venice-street": 13,
+            "adopt-street": 26,
+            "refuse-duplicate": 1,
+            "negotiated-junction": 28,
+            "refuse-shallow-crossing": 1,
+            "stitch-connector": 27,
+            "no-lane-block-short": 40,
+            "lane-subdivision": 33,
+            "refuse-lane": 4
+          },
+          "stages": [
+            [
+              "DNA influence sampling",
+              0.1,
+              true
+            ],
+            [
+              "growth context",
+              0.2,
+              true
+            ],
+            [
+              "hybrid negotiation (network, b",
+              4661.5,
+              true
+            ],
+            [
+              "chunk generation (terrain, net",
+              8190.6,
+              true
+            ],
+            [
+              "growth-front build",
+              8191.4,
+              true
+            ],
+            [
+              "network connectivity validatio",
+              2.8,
+              true
+            ],
+            [
+              "morphology refinement",
+              0.2,
+              true
+            ],
+            [
+              "seam reconciliation",
+              0.5,
+              true
+            ]
+          ]
+        },
+        {
+          "i": 9,
+          "city": "veniceWaterNetwork",
+          "chunk": [
+            1,
+            0
+          ],
+          "influence": {
+            "veniceWaterNetwork": 0.7407407407407407
+          },
+          "outcome": "committed",
+          "reason": null,
+          "ms": 3283,
+          "unchanged": null,
+          "policy": {
+            "kind": "single",
+            "engineDNA": "veniceWaterNetwork",
+            "absolute": {
+              "veniceWaterNetwork": 0.7407407407407407
+            }
+          },
+          "hybridRules": null,
+          "stages": [
+            [
+              "DNA influence sampling",
+              0.2,
+              true
+            ],
+            [
+              "growth context",
+              0.5,
+              true
+            ],
+            [
+              "chunk generation (terrain, net",
+              2803.7,
+              true
+            ],
+            [
+              "growth-front build",
+              2804.5,
+              true
+            ],
+            [
+              "network connectivity validatio",
+              0.7,
+              true
+            ],
+            [
+              "morphology refinement",
+              0,
+              true
+            ],
+            [
+              "seam reconciliation",
+              383.8,
+              true
+            ]
+          ]
+        }
+      ],
+      "finalHash": "283aca9d",
+      "history": 14,
+      "cells": [
+        [
+          "c_-5_2",
+          "manhattanGrid"
+        ],
+        [
+          "c_-1_0",
+          "veniceWaterNetwork"
+        ],
+        [
+          "c_-4_2",
+          "manhattanGrid"
+        ],
+        [
+          "c_-2_0",
+          "veniceWaterNetwork"
+        ],
+        [
+          "c_-3_2",
+          "manhattanGrid"
+        ],
+        [
+          "c_-2_1",
+          "veniceWaterNetwork"
+        ],
+        [
+          "c_-2_2",
+          "manhattanGrid"
+        ],
+        [
+          "c_-1_1",
+          "veniceWaterNetwork"
+        ],
+        [
+          "c_-4_3",
+          "manhattanGrid"
+        ],
+        [
+          "c_0_0",
+          "veniceWaterNetwork"
+        ],
+        [
+          "c_-3_1",
+          "manhattanGrid"
+        ],
+        [
+          "c_1_0",
+          "veniceWaterNetwork"
+        ]
+      ],
+      "encounter": {
+        "state": "MORPHOLOGICALLY_NEGOTIATED",
+        "flags": {
+          "approaching": true,
+          "adjacent": true,
+          "networkConnected": false,
+          "morphologicallyNegotiated": true,
+          "fused": false
+        },
+        "nearestRegionsM": 1024,
+        "negotiatedRegions": [
+          "c_-3_2",
+          "c_-2_2",
+          "c_-3_1"
+        ]
+      },
+      "totalMs": 96717,
+      "exceptions": 0,
+      "refusals": [
+        [
+          "veniceWaterNetwork",
+          [
+            -3,
+            1
+          ],
+          "invalid topology (network validator)",
+          "Candidate refused by the growth validator: The 3 street(s) that lead here belong to land your city cannot reach: water already separates them from your city in c_-2_1."
+        ],
+        [
+          "manhattanGrid",
+          [
+            -1,
+            2
+          ],
+          "other refusal",
+          "Candidate refused by the growth validator: No street of the new land joins your city: no parent road joined a child road (0 usable entries unmatched)."
+        ]
+      ]
+    },
+    "alternate-venice-first": {
+      "events": [
+        {
+          "i": 0,
+          "city": "veniceWaterNetwork",
+          "chunk": [
+            -2,
+            0
+          ],
+          "influence": {
+            "manhattanGrid": 0.04731717678516523,
+            "veniceWaterNetwork": 1
+          },
+          "outcome": "committed",
+          "reason": null,
+          "ms": 4952,
+          "unchanged": null,
+          "policy": {
+            "kind": "hybrid",
+            "version": "PLAY-01E/negotiation-v2 + CITY-02D/dna-influence/v1",
+            "primary": "veniceWaterNetwork",
+            "secondary": "manhattanGrid",
+            "parentSide": "maxX",
+            "influence": {
+              "primaryMax": 1,
+              "secondaryMax": 0.263
+            },
+            "params": {
+              "version": "CITY-03A/dna-influence/v1",
+              "coreM": 1024,
+              "outerM": 4096,
+              "minStrength": 0.05,
+              "baseline": "no significant influence: the growing city keeps its own DNA (growth provenance), no other DNA is assumed"
+            }
+          },
+          "hybridRules": {
+            "keep-base": 80
+          },
+          "stages": [
+            [
+              "DNA influence sampling",
+              0.1,
+              true
+            ],
+            [
+              "growth context",
+              0.3,
+              true
+            ],
+            [
+              "hybrid negotiation (network, b",
+              1865.6,
+              true
+            ],
+            [
+              "chunk generation (terrain, net",
+              4896.5,
+              true
+            ],
+            [
+              "growth-front build",
+              4897.1,
+              true
+            ],
+            [
+              "network connectivity validatio",
+              40.3,
+              true
+            ],
+            [
+              "morphology refinement",
+              0.1,
+              true
+            ],
+            [
+              "seam reconciliation",
+              0.3,
+              true
+            ]
+          ]
+        },
+        {
+          "i": 1,
+          "city": "manhattanGrid",
+          "chunk": [
+            -4,
+            2
+          ],
+          "influence": {
+            "manhattanGrid": 1,
+            "veniceWaterNetwork": 0.04731717678516523
+          },
+          "outcome": "committed",
+          "reason": null,
+          "ms": 9037,
+          "unchanged": null,
+          "policy": {
+            "kind": "hybrid",
+            "version": "PLAY-01E/negotiation-v2 + CITY-02D/dna-influence/v1",
+            "primary": "manhattanGrid",
+            "secondary": "veniceWaterNetwork",
+            "parentSide": "minX",
+            "influence": {
+              "primaryMax": 1,
+              "secondaryMax": 0.263
+            },
+            "params": {
+              "version": "CITY-03A/dna-influence/v1",
+              "coreM": 1024,
+              "outerM": 4096,
+              "minStrength": 0.05,
+              "baseline": "no significant influence: the growing city keeps its own DNA (growth provenance), no other DNA is assumed"
+            }
+          },
+          "hybridRules": {
+            "keep-base": 151
+          },
+          "stages": [
+            [
+              "DNA influence sampling",
+              0.1,
+              true
+            ],
+            [
+              "growth context",
+              0.4,
+              true
+            ],
+            [
+              "hybrid negotiation (network, b",
+              4943.6,
+              true
+            ],
+            [
+              "chunk generation (terrain, net",
+              9021.2,
+              true
+            ],
+            [
+              "growth-front build",
+              9022,
+              true
+            ],
+            [
+              "network connectivity validatio",
+              1.7,
+              true
+            ],
+            [
+              "morphology refinement",
+              0.1,
+              true
+            ],
+            [
+              "seam reconciliation",
+              0.2,
+              true
+            ]
+          ]
+        },
+        {
+          "i": 2,
+          "city": "veniceWaterNetwork",
+          "chunk": [
+            -2,
+            1
+          ],
+          "influence": {
+            "manhattanGrid": 0.19037840916328475,
+            "veniceWaterNetwork": 0.9480733239424689
+          },
+          "outcome": "committed",
+          "reason": null,
+          "ms": 4415,
+          "unchanged": null,
+          "policy": {
+            "kind": "hybrid",
+            "version": "PLAY-01E/negotiation-v2 + CITY-02D/dna-influence/v1",
+            "primary": "veniceWaterNetwork",
+            "secondary": "manhattanGrid",
+            "parentSide": "minZ",
+            "influence": {
+              "primaryMax": 1,
+              "secondaryMax": 0.442
+            },
+            "params": {
+              "version": "CITY-03A/dna-influence/v1",
+              "coreM": 1024,
+              "outerM": 4096,
+              "minStrength": 0.05,
+              "baseline": "no significant influence: the growing city keeps its own DNA (growth provenance), no other DNA is assumed"
+            }
+          },
+          "hybridRules": {
+            "keep-base": 55
+          },
+          "stages": [
+            [
+              "DNA influence sampling",
+              0.1,
+              true
+            ],
+            [
+              "growth context",
+              0.3,
+              true
+            ],
+            [
+              "hybrid negotiation (network, b",
+              1689.3,
+              true
+            ],
+            [
+              "chunk generation (terrain, net",
+              4317.6,
+              true
+            ],
+            [
+              "growth-front build",
+              4318.1,
+              true
+            ],
+            [
+              "network connectivity validatio",
+              72.1,
+              true
+            ],
+            [
+              "morphology refinement",
+              0.1,
+              true
+            ],
+            [
+              "seam reconciliation",
+              0.3,
+              true
+            ]
+          ]
+        },
+        {
+          "i": 3,
+          "city": "manhattanGrid",
+          "chunk": [
+            -3,
+            2
+          ],
+          "influence": {
+            "manhattanGrid": 0.7407407407407407,
+            "veniceWaterNetwork": 0.3384105551795408
+          },
+          "outcome": "committed",
+          "reason": null,
+          "ms": 8611,
+          "unchanged": null,
+          "policy": {
+            "kind": "hybrid",
+            "version": "PLAY-01E/negotiation-v2 + CITY-02D/dna-influence/v1",
+            "primary": "manhattanGrid",
+            "secondary": "veniceWaterNetwork",
+            "parentSide": "minX",
+            "influence": {
+              "primaryMax": 0.91,
+              "secondaryMax": 0.648
+            },
+            "params": {
+              "version": "CITY-03A/dna-influence/v1",
+              "coreM": 1024,
+              "outerM": 4096,
+              "minStrength": 0.05,
+              "baseline": "no significant influence: the growing city keeps its own DNA (growth provenance), no other DNA is assumed"
+            }
+          },
+          "hybridRules": {
+            "keep-base": 151,
+            "no-lane-block-short": 24,
+            "lane-subdivision": 3,
+            "refuse-lane": 3
+          },
+          "stages": [
+            [
+              "DNA influence sampling",
+              0.1,
+              true
+            ],
+            [
+              "growth context",
+              0.1,
+              true
+            ],
+            [
+              "hybrid negotiation (network, b",
+              4660.8,
+              true
+            ],
+            [
+              "chunk generation (terrain, net",
+              8576.1,
+              true
+            ],
+            [
+              "growth-front build",
+              8576.7,
+              true
+            ],
+            [
+              "network connectivity validatio",
+              1.7,
+              true
+            ],
+            [
+              "morphology refinement",
+              0.3,
+              true
+            ],
+            [
+              "seam reconciliation",
+              0.7,
+              true
+            ]
+          ]
+        },
+        {
+          "i": 4,
+          "city": "veniceWaterNetwork",
+          "chunk": [
+            -1,
+            1
+          ],
+          "influence": {
+            "veniceWaterNetwork": 1
+          },
+          "outcome": "committed",
+          "reason": null,
+          "ms": 3192,
+          "unchanged": null,
+          "policy": {
+            "kind": "single",
+            "engineDNA": "veniceWaterNetwork",
+            "absolute": {
+              "veniceWaterNetwork": 1
+            }
+          },
+          "hybridRules": null,
+          "stages": [
+            [
+              "DNA influence sampling",
+              0.1,
+              true
+            ],
+            [
+              "growth context",
+              0.3,
+              true
+            ],
+            [
+              "chunk generation (terrain, net",
+              2391.9,
+              true
+            ],
+            [
+              "growth-front build",
+              2392.5,
+              true
+            ],
+            [
+              "network connectivity validatio",
+              0.4,
+              true
+            ],
+            [
+              "morphology refinement",
+              0,
+              true
+            ],
+            [
+              "seam reconciliation",
+              758.4,
+              true
+            ]
+          ]
+        },
+        {
+          "i": 5,
+          "city": "manhattanGrid",
+          "chunk": [
+            -2,
+            2
+          ],
+          "influence": {
+            "manhattanGrid": 0.2592592592592593,
+            "veniceWaterNetwork": 0.63060411981455
+          },
+          "outcome": "committed",
+          "reason": null,
+          "ms": 8555,
+          "unchanged": null,
+          "policy": {
+            "kind": "hybrid",
+            "version": "PLAY-01E/negotiation-v2 + CITY-02D/dna-influence/v1",
+            "primary": "manhattanGrid",
+            "secondary": "veniceWaterNetwork",
+            "parentSide": "minX",
+            "influence": {
+              "primaryMax": 0.472,
+              "secondaryMax": 0.879
+            },
+            "params": {
+              "version": "CITY-03A/dna-influence/v1",
+              "coreM": 1024,
+              "outerM": 4096,
+              "minStrength": 0.05,
+              "baseline": "no significant influence: the growing city keeps its own DNA (growth provenance), no other DNA is assumed"
+            }
+          },
+          "hybridRules": {
+            "keep-base": 148,
+            "refuse-inland-venice-street": 32,
+            "no-lane-block-short": 18,
+            "lane-subdivision": 72,
+            "refuse-lane": 15
+          },
+          "stages": [
+            [
+              "DNA influence sampling",
+              0.2,
+              true
+            ],
+            [
+              "growth context",
+              0.3,
+              true
+            ],
+            [
+              "hybrid negotiation (network, b",
+              4695,
+              true
+            ],
+            [
+              "chunk generation (terrain, net",
+              8493.5,
+              true
+            ],
+            [
+              "growth-front build",
+              8494.5,
+              true
+            ],
+            [
+              "network connectivity validatio",
+              2.1,
+              true
+            ],
+            [
+              "morphology refinement",
+              0.2,
+              true
+            ],
+            [
+              "seam reconciliation",
+              0.5,
+              true
+            ]
+          ]
+        },
+        {
+          "i": 6,
+          "city": "veniceWaterNetwork",
+          "chunk": [
+            -3,
+            1
+          ],
+          "influence": {
+            "manhattanGrid": 0.63060411981455,
+            "veniceWaterNetwork": 0.63060411981455
+          },
+          "outcome": "committed",
+          "reason": null,
+          "ms": 5195,
+          "unchanged": null,
+          "policy": {
+            "kind": "hybrid",
+            "version": "PLAY-01E/negotiation-v2 + CITY-02D/dna-influence/v1",
+            "primary": "veniceWaterNetwork",
+            "secondary": "manhattanGrid",
+            "parentSide": "maxX",
+            "influence": {
+              "primaryMax": 0.879,
+              "secondaryMax": 0.879
+            },
+            "params": {
+              "version": "CITY-03A/dna-influence/v1",
+              "coreM": 1024,
+              "outerM": 4096,
+              "minStrength": 0.05,
+              "baseline": "no significant influence: the growing city keeps its own DNA (growth provenance), no other DNA is assumed"
+            }
+          },
+          "hybridRules": {
+            "keep-base": 57,
+            "adopt-street": 60,
+            "refuse-duplicate": 1,
+            "junction-dissolved": 2,
+            "negotiated-junction": 8,
+            "stitch-connector": 7,
+            "yield-base": 2
+          },
+          "stages": [
+            [
+              "DNA influence sampling",
+              0.1,
+              true
+            ],
+            [
+              "growth context",
+              0.2,
+              true
+            ],
+            [
+              "hybrid negotiation (network, b",
+              2900.2,
+              true
+            ],
+            [
+              "chunk generation (terrain, net",
+              5149.4,
+              true
+            ],
+            [
+              "growth-front build",
+              5149.8,
+              true
+            ],
+            [
+              "network connectivity validatio",
+              0.9,
+              true
+            ],
+            [
+              "morphology refinement",
+              0,
+              true
+            ],
+            [
+              "seam reconciliation",
+              0.1,
+              true
+            ]
+          ]
+        },
+        {
+          "i": 7,
+          "city": "manhattanGrid",
+          "chunk": [
+            -1,
+            2
+          ],
+          "influence": {
+            "veniceWaterNetwork": 0.7407407407407407
+          },
+          "outcome": "other refusal",
+          "reason": "Candidate refused by the growth validator: No street of the new land joins your city: no parent road joined a child road (0 usable entries unmatched).",
+          "ms": 9273,
+          "unchanged": true,
+          "policy": null,
+          "hybridRules": null,
+          "stages": [
+            [
+              "DNA influence sampling",
+              0.1,
+              true
+            ],
+            [
+              "growth context",
+              0.2,
+              true
+            ],
+            [
+              "hybrid negotiation (network, b",
+              5298.3,
+              true
+            ],
+            [
+              "chunk generation (terrain, net",
+              9202.9,
+              true
+            ],
+            [
+              "growth-front build",
+              9203.5,
+              true
+            ],
+            [
+              "network connectivity validatio",
+              0.1,
+              true
+            ]
+          ],
+          "retry": {
+            "outcome": "not a frontier candidate",
+            "reason": "(-1, 2) is not an eligible growth candidate of Manhattan: nothing is generated.",
+            "ms": 4,
+            "unchanged": true
+          },
+          "alternative": {
+            "chunk": [
+              -4,
+              3
+            ],
+            "outcome": "committed",
+            "reason": null,
+            "ms": 7244
+          }
+        },
+        {
+          "i": 8,
+          "city": "veniceWaterNetwork",
+          "chunk": [
+            -4,
+            1
+          ],
+          "influence": {
+            "manhattanGrid": 0.9480733239424689,
+            "veniceWaterNetwork": 0.19037840916328475
+          },
+          "outcome": "committed",
+          "reason": null,
+          "ms": 6579,
+          "unchanged": null,
+          "policy": {
+            "kind": "hybrid",
+            "version": "PLAY-01E/negotiation-v2 + CITY-02D/dna-influence/v1",
+            "primary": "veniceWaterNetwork",
+            "secondary": "manhattanGrid",
+            "parentSide": "maxX",
+            "influence": {
+              "primaryMax": 0.442,
+              "secondaryMax": 1
+            },
+            "params": {
+              "version": "CITY-03A/dna-influence/v1",
+              "coreM": 1024,
+              "outerM": 4096,
+              "minStrength": 0.05,
+              "baseline": "no significant influence: the growing city keeps its own DNA (growth provenance), no other DNA is assumed"
+            }
+          },
+          "hybridRules": {
+            "keep-base": 66,
+            "adopt-street": 138,
+            "negotiated-junction": 32,
+            "junction-dissolved": 19,
+            "refuse-shallow-crossing": 2,
+            "stitch-connector": 18,
+            "yield-base": 13
+          },
+          "stages": [
+            [
+              "DNA influence sampling",
+              0.1,
+              true
+            ],
+            [
+              "growth context",
+              0.2,
+              true
+            ],
+            [
+              "hybrid negotiation (network, b",
+              3844.7,
+              true
+            ],
+            [
+              "chunk generation (terrain, net",
+              6515.8,
+              true
+            ],
+            [
+              "growth-front build",
+              6516.2,
+              true
+            ],
+            [
+              "network connectivity validatio",
+              2.4,
+              true
+            ],
+            [
+              "morphology refinement",
+              0,
+              true
+            ],
+            [
+              "seam reconciliation",
+              0.1,
+              true
+            ]
+          ]
+        },
+        {
+          "i": 9,
+          "city": "manhattanGrid",
+          "chunk": [
+            -5,
+            3
+          ],
+          "influence": {
+            "manhattanGrid": 1
+          },
+          "outcome": "committed",
+          "reason": null,
+          "ms": 13511,
+          "unchanged": null,
+          "policy": {
+            "kind": "single",
+            "engineDNA": "manhattanGrid",
+            "absolute": {
+              "manhattanGrid": 1
+            }
+          },
+          "hybridRules": null,
+          "stages": [
+            [
+              "DNA influence sampling",
+              0.2,
+              true
+            ],
+            [
+              "growth context",
+              0.3,
+              true
+            ],
+            [
+              "chunk generation (terrain, net",
+              4208.2,
+              true
+            ],
+            [
+              "growth-front build",
+              4208.8,
+              true
+            ],
+            [
+              "network connectivity validatio",
+              4,
+              true
+            ],
+            [
+              "morphology refinement",
+              2839.7,
+              true
+            ],
+            [
+              "seam reconciliation",
+              6392.2,
+              true
+            ]
+          ]
+        }
+      ],
+      "finalHash": "cfbea8e2",
+      "history": 14,
+      "cells": [
+        [
+          "c_-5_2",
+          "manhattanGrid"
+        ],
+        [
+          "c_-1_0",
+          "veniceWaterNetwork"
+        ],
+        [
+          "c_-2_0",
+          "veniceWaterNetwork"
+        ],
+        [
+          "c_-4_2",
+          "manhattanGrid"
+        ],
+        [
+          "c_-2_1",
+          "veniceWaterNetwork"
+        ],
+        [
+          "c_-3_2",
+          "manhattanGrid"
+        ],
+        [
+          "c_-1_1",
+          "veniceWaterNetwork"
+        ],
+        [
+          "c_-2_2",
+          "manhattanGrid"
+        ],
+        [
+          "c_-3_1",
+          "veniceWaterNetwork"
+        ],
+        [
+          "c_-4_3",
+          "manhattanGrid"
+        ],
+        [
+          "c_-4_1",
+          "veniceWaterNetwork"
+        ],
+        [
+          "c_-5_3",
+          "manhattanGrid"
+        ]
+      ],
+      "encounter": {
+        "state": "MORPHOLOGICALLY_NEGOTIATED",
+        "flags": {
+          "approaching": true,
+          "adjacent": true,
+          "networkConnected": false,
+          "morphologicallyNegotiated": true,
+          "fused": false
+        },
+        "nearestRegionsM": 1024,
+        "negotiatedRegions": [
+          "c_-3_2",
+          "c_-2_2",
+          "c_-3_1",
+          "c_-4_1"
+        ]
+      },
+      "totalMs": 101145,
+      "exceptions": 0,
+      "refusals": [
+        [
+          "manhattanGrid",
+          [
+            -1,
+            2
+          ],
+          "other refusal",
+          "Candidate refused by the growth validator: No street of the new land joins your city: no parent road joined a child road (0 usable entries unmatched)."
+        ]
+      ]
+    },
+    "encounter-first": {
+      "events": [
+        {
+          "i": 0,
+          "city": "manhattanGrid",
+          "chunk": [
+            -4,
+            2
+          ],
+          "influence": {
+            "manhattanGrid": 1,
+            "veniceWaterNetwork": 0.04731717678516523
+          },
+          "outcome": "committed",
+          "reason": null,
+          "ms": 8259,
+          "unchanged": null,
+          "policy": {
+            "kind": "hybrid",
+            "version": "PLAY-01E/negotiation-v2 + CITY-02D/dna-influence/v1",
+            "primary": "manhattanGrid",
+            "secondary": "veniceWaterNetwork",
+            "parentSide": "minX",
+            "influence": {
+              "primaryMax": 1,
+              "secondaryMax": 0.263
+            },
+            "params": {
+              "version": "CITY-03A/dna-influence/v1",
+              "coreM": 1024,
+              "outerM": 4096,
+              "minStrength": 0.05,
+              "baseline": "no significant influence: the growing city keeps its own DNA (growth provenance), no other DNA is assumed"
+            }
+          },
+          "hybridRules": {
+            "keep-base": 151
+          },
+          "stages": [
+            [
+              "DNA influence sampling",
+              0.2,
+              true
+            ],
+            [
+              "growth context",
+              0.4,
+              true
+            ],
+            [
+              "hybrid negotiation (network, b",
+              4468.9,
+              true
+            ],
+            [
+              "chunk generation (terrain, net",
+              8240.1,
+              true
+            ],
+            [
+              "growth-front build",
+              8241,
+              true
+            ],
+            [
+              "network connectivity validatio",
+              1.1,
+              true
+            ],
+            [
+              "morphology refinement",
+              0,
+              true
+            ],
+            [
+              "seam reconciliation",
+              0.2,
+              true
+            ]
+          ]
+        },
+        {
+          "i": 1,
+          "city": "veniceWaterNetwork",
+          "chunk": [
+            -2,
+            0
+          ],
+          "influence": {
+            "manhattanGrid": 0.04731717678516523,
+            "veniceWaterNetwork": 1
+          },
+          "outcome": "committed",
+          "reason": null,
+          "ms": 4152,
+          "unchanged": null,
+          "policy": {
+            "kind": "hybrid",
+            "version": "PLAY-01E/negotiation-v2 + CITY-02D/dna-influence/v1",
+            "primary": "veniceWaterNetwork",
+            "secondary": "manhattanGrid",
+            "parentSide": "maxX",
+            "influence": {
+              "primaryMax": 1,
+              "secondaryMax": 0.263
+            },
+            "params": {
+              "version": "CITY-03A/dna-influence/v1",
+              "coreM": 1024,
+              "outerM": 4096,
+              "minStrength": 0.05,
+              "baseline": "no significant influence: the growing city keeps its own DNA (growth provenance), no other DNA is assumed"
+            }
+          },
+          "hybridRules": {
+            "keep-base": 80
+          },
+          "stages": [
+            [
+              "DNA influence sampling",
+              0.1,
+              true
+            ],
+            [
+              "growth context",
+              0.1,
+              true
+            ],
+            [
+              "hybrid negotiation (network, b",
+              1481.8,
+              true
+            ],
+            [
+              "chunk generation (terrain, net",
+              4095.7,
+              true
+            ],
+            [
+              "growth-front build",
+              4096,
+              true
+            ],
+            [
+              "network connectivity validatio",
+              40.8,
+              true
+            ],
+            [
+              "morphology refinement",
+              0,
+              true
+            ],
+            [
+              "seam reconciliation",
+              0.1,
+              true
+            ]
+          ]
+        },
+        {
+          "i": 2,
+          "city": "manhattanGrid",
+          "chunk": [
+            -3,
+            2
+          ],
+          "influence": {
+            "manhattanGrid": 0.7407407407407407,
+            "veniceWaterNetwork": 0.3384105551795408
+          },
+          "outcome": "committed",
+          "reason": null,
+          "ms": 8160,
+          "unchanged": null,
+          "policy": {
+            "kind": "hybrid",
+            "version": "PLAY-01E/negotiation-v2 + CITY-02D/dna-influence/v1",
+            "primary": "manhattanGrid",
+            "secondary": "veniceWaterNetwork",
+            "parentSide": "minX",
+            "influence": {
+              "primaryMax": 0.91,
+              "secondaryMax": 0.648
+            },
+            "params": {
+              "version": "CITY-03A/dna-influence/v1",
+              "coreM": 1024,
+              "outerM": 4096,
+              "minStrength": 0.05,
+              "baseline": "no significant influence: the growing city keeps its own DNA (growth provenance), no other DNA is assumed"
+            }
+          },
+          "hybridRules": {
+            "keep-base": 151,
+            "no-lane-block-short": 24,
+            "lane-subdivision": 3,
+            "refuse-lane": 3
+          },
+          "stages": [
+            [
+              "DNA influence sampling",
+              0.1,
+              true
+            ],
+            [
+              "growth context",
+              0.2,
+              true
+            ],
+            [
+              "hybrid negotiation (network, b",
+              4366.2,
+              true
+            ],
+            [
+              "chunk generation (terrain, net",
+              8137.9,
+              true
+            ],
+            [
+              "growth-front build",
+              8138.3,
+              true
+            ],
+            [
+              "network connectivity validatio",
+              1.3,
+              true
+            ],
+            [
+              "morphology refinement",
+              0,
+              true
+            ],
+            [
+              "seam reconciliation",
+              0.1,
+              true
+            ]
+          ]
+        },
+        {
+          "i": 3,
+          "city": "veniceWaterNetwork",
+          "chunk": [
+            -2,
+            1
+          ],
+          "influence": {
+            "manhattanGrid": 0.19037840916328475,
+            "veniceWaterNetwork": 0.9480733239424689
+          },
+          "outcome": "committed",
+          "reason": null,
+          "ms": 4044,
+          "unchanged": null,
+          "policy": {
+            "kind": "hybrid",
+            "version": "PLAY-01E/negotiation-v2 + CITY-02D/dna-influence/v1",
+            "primary": "veniceWaterNetwork",
+            "secondary": "manhattanGrid",
+            "parentSide": "minZ",
+            "influence": {
+              "primaryMax": 1,
+              "secondaryMax": 0.442
+            },
+            "params": {
+              "version": "CITY-03A/dna-influence/v1",
+              "coreM": 1024,
+              "outerM": 4096,
+              "minStrength": 0.05,
+              "baseline": "no significant influence: the growing city keeps its own DNA (growth provenance), no other DNA is assumed"
+            }
+          },
+          "hybridRules": {
+            "keep-base": 55
+          },
+          "stages": [
+            [
+              "DNA influence sampling",
+              0.1,
+              true
+            ],
+            [
+              "growth context",
+              0.1,
+              true
+            ],
+            [
+              "hybrid negotiation (network, b",
+              1673.2,
+              true
+            ],
+            [
+              "chunk generation (terrain, net",
+              3958.9,
+              true
+            ],
+            [
+              "growth-front build",
+              3959.1,
+              true
+            ],
+            [
+              "network connectivity validatio",
+              55.6,
+              true
+            ],
+            [
+              "morphology refinement",
+              0,
+              true
+            ],
+            [
+              "seam reconciliation",
+              0.1,
+              true
+            ]
+          ]
+        },
+        {
+          "i": 4,
+          "city": "manhattanGrid",
+          "chunk": [
+            -3,
+            1
+          ],
+          "influence": {
+            "manhattanGrid": 0.63060411981455,
+            "veniceWaterNetwork": 0.63060411981455
+          },
+          "outcome": "committed",
+          "reason": null,
+          "ms": 7833,
+          "unchanged": null,
+          "policy": {
+            "kind": "hybrid",
+            "version": "PLAY-01E/negotiation-v2 + CITY-02D/dna-influence/v1",
+            "primary": "manhattanGrid",
+            "secondary": "veniceWaterNetwork",
+            "parentSide": "maxZ",
+            "influence": {
+              "primaryMax": 0.879,
+              "secondaryMax": 0.879
+            },
+            "params": {
+              "version": "CITY-03A/dna-influence/v1",
+              "coreM": 1024,
+              "outerM": 4096,
+              "minStrength": 0.05,
+              "baseline": "no significant influence: the growing city keeps its own DNA (growth provenance), no other DNA is assumed"
+            }
+          },
+          "hybridRules": {
+            "keep-base": 160,
+            "adopt-canal": 1,
+            "refuse-inland-venice-street": 13,
+            "adopt-street": 26,
+            "refuse-duplicate": 1,
+            "negotiated-junction": 28,
+            "refuse-shallow-crossing": 1,
+            "stitch-connector": 27,
+            "no-lane-block-short": 40,
+            "lane-subdivision": 33,
+            "refuse-lane": 4
+          },
+          "stages": [
+            [
+              "DNA influence sampling",
+              0.2,
+              true
+            ],
+            [
+              "growth context",
+              0.3,
+              true
+            ],
+            [
+              "hybrid negotiation (network, b",
+              4357.6,
+              true
+            ],
+            [
+              "chunk generation (terrain, net",
+              7798.5,
+              true
+            ],
+            [
+              "growth-front build",
+              7799,
+              true
+            ],
+            [
+              "network connectivity validatio",
+              1.5,
+              true
+            ],
+            [
+              "morphology refinement",
+              0,
+              true
+            ],
+            [
+              "seam reconciliation",
+              0.2,
+              true
+            ]
+          ]
+        },
+        {
+          "i": 5,
+          "city": "veniceWaterNetwork",
+          "chunk": [
+            -2,
+            -1
+          ],
+          "influence": {
+            "veniceWaterNetwork": 0.9480733239424689
+          },
+          "outcome": "invalid topology (network validator)",
+          "reason": "Candidate refused by the growth validator: The 6 street(s) that lead here belong to land your city cannot reach: water already separates them from your city in c_-2_0.",
+          "ms": 2063,
+          "unchanged": true,
+          "policy": null,
+          "hybridRules": null,
+          "stages": [
+            [
+              "DNA influence sampling",
+              0,
+              true
+            ],
+            [
+              "growth context",
+              0.1,
+              true
+            ],
+            [
+              "chunk generation (terrain, net",
+              2040.1,
+              true
+            ],
+            [
+              "growth-front build",
+              2040.3,
+              true
+            ],
+            [
+              "network connectivity validatio",
+              0.3,
+              true
+            ]
+          ],
+          "retry": {
+            "outcome": "not a frontier candidate",
+            "reason": "(-2, -1) is not an eligible growth candidate of Venice: nothing is generated.",
+            "ms": 1,
+            "unchanged": true
+          },
+          "alternative": {
+            "chunk": [
+              -1,
+              1
+            ],
+            "outcome": "committed",
+            "reason": null,
+            "ms": 2677
+          }
+        },
+        {
+          "i": 6,
+          "city": "manhattanGrid",
+          "chunk": [
+            -3,
+            0
+          ],
+          "influence": {
+            "manhattanGrid": 0.3384105551795408,
+            "veniceWaterNetwork": 0.7407407407407407
+          },
+          "outcome": "committed",
+          "reason": null,
+          "ms": 7942,
+          "unchanged": null,
+          "policy": {
+            "kind": "hybrid",
+            "version": "PLAY-01E/negotiation-v2 + CITY-02D/dna-influence/v1",
+            "primary": "manhattanGrid",
+            "secondary": "veniceWaterNetwork",
+            "parentSide": "maxZ",
+            "influence": {
+              "primaryMax": 0.648,
+              "secondaryMax": 0.91
+            },
+            "params": {
+              "version": "CITY-03A/dna-influence/v1",
+              "coreM": 1024,
+              "outerM": 4096,
+              "minStrength": 0.05,
+              "baseline": "no significant influence: the growing city keeps its own DNA (growth provenance), no other DNA is assumed"
+            }
+          },
+          "hybridRules": {
+            "keep-base": 175,
+            "refuse-inland-venice-street": 27,
+            "refuse-lane": 17,
+            "lane-subdivision": 67,
+            "no-lane-block-short": 16
+          },
+          "stages": [
+            [
+              "DNA influence sampling",
+              0.1,
+              true
+            ],
+            [
+              "growth context",
+              0.1,
+              true
+            ],
+            [
+              "hybrid negotiation (network, b",
+              4490.9,
+              true
+            ],
+            [
+              "chunk generation (terrain, net",
+              7908.2,
+              true
+            ],
+            [
+              "growth-front build",
+              7908.5,
+              true
+            ],
+            [
+              "network connectivity validatio",
+              1.9,
+              true
+            ],
+            [
+              "morphology refinement",
+              0,
+              true
+            ],
+            [
+              "seam reconciliation",
+              0.1,
+              true
+            ]
+          ]
+        },
+        {
+          "i": 7,
+          "city": "veniceWaterNetwork",
+          "chunk": [
+            -2,
+            -1
+          ],
+          "influence": {
+            "veniceWaterNetwork": 0.9480733239424689
+          },
+          "outcome": "committed",
+          "reason": null,
+          "ms": 2152,
+          "unchanged": null,
+          "policy": {
+            "kind": "single",
+            "engineDNA": "veniceWaterNetwork",
+            "absolute": {
+              "veniceWaterNetwork": 0.9480733239424689
+            }
+          },
+          "hybridRules": null,
+          "stages": [
+            [
+              "DNA influence sampling",
+              0,
+              true
+            ],
+            [
+              "growth context",
+              0.1,
+              true
+            ],
+            [
+              "chunk generation (terrain, net",
+              2111.6,
+              true
+            ],
+            [
+              "growth-front build",
+              2111.7,
+              true
+            ],
+            [
+              "network connectivity validatio",
+              0.3,
+              true
+            ],
+            [
+              "morphology refinement",
+              0,
+              true
+            ],
+            [
+              "seam reconciliation",
+              0,
+              true
+            ]
+          ]
+        },
+        {
+          "i": 8,
+          "city": "manhattanGrid",
+          "chunk": [
+            -2,
+            2
+          ],
+          "influence": {
+            "manhattanGrid": 0.2592592592592593,
+            "veniceWaterNetwork": 0.63060411981455
+          },
+          "outcome": "committed",
+          "reason": null,
+          "ms": 8253,
+          "unchanged": null,
+          "policy": {
+            "kind": "hybrid",
+            "version": "PLAY-01E/negotiation-v2 + CITY-02D/dna-influence/v1",
+            "primary": "manhattanGrid",
+            "secondary": "veniceWaterNetwork",
+            "parentSide": "minX",
+            "influence": {
+              "primaryMax": 0.472,
+              "secondaryMax": 0.879
+            },
+            "params": {
+              "version": "CITY-03A/dna-influence/v1",
+              "coreM": 1024,
+              "outerM": 4096,
+              "minStrength": 0.05,
+              "baseline": "no significant influence: the growing city keeps its own DNA (growth provenance), no other DNA is assumed"
+            }
+          },
+          "hybridRules": {
+            "keep-base": 148,
+            "refuse-inland-venice-street": 32,
+            "no-lane-block-short": 18,
+            "lane-subdivision": 72,
+            "refuse-lane": 15
+          },
+          "stages": [
+            [
+              "DNA influence sampling",
+              0.1,
+              true
+            ],
+            [
+              "growth context",
+              0.2,
+              true
+            ],
+            [
+              "hybrid negotiation (network, b",
+              4469.5,
+              true
+            ],
+            [
+              "chunk generation (terrain, net",
+              8202.4,
+              true
+            ],
+            [
+              "growth-front build",
+              8202.9,
+              true
+            ],
+            [
+              "network connectivity validatio",
+              2.2,
+              true
+            ],
+            [
+              "morphology refinement",
+              0,
+              true
+            ],
+            [
+              "seam reconciliation",
+              0.1,
+              true
+            ]
+          ]
+        },
+        {
+          "i": 9,
+          "city": "veniceWaterNetwork",
+          "chunk": [
+            -3,
+            -1
+          ],
+          "influence": {
+            "manhattanGrid": 0.04731717678516523,
+            "veniceWaterNetwork": 0.63060411981455
+          },
+          "outcome": "committed",
+          "reason": null,
+          "ms": 3966,
+          "unchanged": null,
+          "policy": {
+            "kind": "hybrid",
+            "version": "PLAY-01E/negotiation-v2 + CITY-02D/dna-influence/v1",
+            "primary": "veniceWaterNetwork",
+            "secondary": "manhattanGrid",
+            "parentSide": "maxX",
+            "influence": {
+              "primaryMax": 0.879,
+              "secondaryMax": 0.263
+            },
+            "params": {
+              "version": "CITY-03A/dna-influence/v1",
+              "coreM": 1024,
+              "outerM": 4096,
+              "minStrength": 0.05,
+              "baseline": "no significant influence: the growing city keeps its own DNA (growth provenance), no other DNA is assumed"
+            }
+          },
+          "hybridRules": {
+            "keep-base": 62
+          },
+          "stages": [
+            [
+              "DNA influence sampling",
+              0.1,
+              true
+            ],
+            [
+              "growth context",
+              0.1,
+              true
+            ],
+            [
+              "hybrid negotiation (network, b",
+              1649.5,
+              true
+            ],
+            [
+              "chunk generation (terrain, net",
+              3913.8,
+              true
+            ],
+            [
+              "growth-front build",
+              3914,
+              true
+            ],
+            [
+              "network connectivity validatio",
+              0.5,
+              true
+            ],
+            [
+              "morphology refinement",
+              0,
+              true
+            ],
+            [
+              "seam reconciliation",
+              0.1,
+              true
+            ]
+          ]
+        }
+      ],
+      "finalHash": "1c2a5240",
+      "history": 14,
+      "cells": [
+        [
+          "c_-5_2",
+          "manhattanGrid"
+        ],
+        [
+          "c_-1_0",
+          "veniceWaterNetwork"
+        ],
+        [
+          "c_-4_2",
+          "manhattanGrid"
+        ],
+        [
+          "c_-2_0",
+          "veniceWaterNetwork"
+        ],
+        [
+          "c_-3_2",
+          "manhattanGrid"
+        ],
+        [
+          "c_-2_1",
+          "veniceWaterNetwork"
+        ],
+        [
+          "c_-3_1",
+          "manhattanGrid"
+        ],
+        [
+          "c_-1_1",
+          "veniceWaterNetwork"
+        ],
+        [
+          "c_-3_0",
+          "manhattanGrid"
+        ],
+        [
+          "c_-2_-1",
+          "veniceWaterNetwork"
+        ],
+        [
+          "c_-2_2",
+          "manhattanGrid"
+        ],
+        [
+          "c_-3_-1",
+          "veniceWaterNetwork"
+        ]
+      ],
+      "encounter": {
+        "state": "MORPHOLOGICALLY_NEGOTIATED",
+        "flags": {
+          "approaching": true,
+          "adjacent": true,
+          "networkConnected": false,
+          "morphologicallyNegotiated": true,
+          "fused": false
+        },
+        "nearestRegionsM": 1024,
+        "negotiatedRegions": [
+          "c_-3_2",
+          "c_-3_1",
+          "c_-3_0",
+          "c_-2_2"
+        ]
+      },
+      "totalMs": 78379,
+      "exceptions": 0,
+      "refusals": [
+        [
+          "veniceWaterNetwork",
+          [
+            -2,
+            -1
+          ],
+          "invalid topology (network validator)",
+          "Candidate refused by the growth validator: The 6 street(s) that lead here belong to land your city cannot reach: water already separates them from your city in c_-2_0."
+        ]
+      ]
+    }
+  }
+}

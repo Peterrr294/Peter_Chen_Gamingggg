@@ -1,0 +1,1025 @@
+{
+  "task": "WORLD-03 Venice water-land growth",
+  "testedAt": "2026-11-08T17:43:45.519Z",
+  "node": "v24.20.0",
+  "configuration": {
+    "city": "veniceWaterNetwork",
+    "growthMode": "road",
+    "gradeProfile": "baseline",
+    "junctionRamps": true,
+    "terrainSource": "continuous",
+    "steps": 10,
+    "canalPortToleranceM": 8
+  },
+  "checks": [
+    {
+      "name": "seed 6202: initial Venice world: the origin chunk from the existing origin rule, with canals, roads, blocks, parcels and buildings",
+      "pass": true,
+      "detail": "c_-4_-4: 73 network edges, canals 2412 m, 707 buildings"
+    },
+    {
+      "name": "seed 6202: growth steps 1, 5 and 10 each add a real chunk next to the city (no stall before step 10)",
+      "pass": true,
+      "detail": "c_-4_-3, c_-5_-4, c_-5_-3, c_-6_-3, c_-6_-4, c_-7_-3, c_-7_-4, c_-4_-2, c_-8_-4, c_-8_-3"
+    },
+    {
+      "name": "seed 6202: existing world stable (every chunk keeps its signatures until step 10)",
+      "pass": true,
+      "detail": "11 states"
+    },
+    {
+      "name": "seed 6202: terrain and water continuous on every shared edge (water level and shoreline identical on both sides)",
+      "pass": true,
+      "detail": "14 shared edges; 12 with water on the edge; max height step 0 m"
+    },
+    {
+      "name": "seed 6202: canals continue across chunk edges where both sides carry a canal end (same water run, within 8 m)",
+      "pass": true,
+      "detail": "c_-4_-4|c_-4_-3 1/2-1, c_-4_-3|c_-4_-2 1/1-1, c_-5_-4|c_-4_-4 1/1-1, c_-5_-4|c_-5_-3 1/1-1, c_-5_-3|c_-4_-3 2/2-2, c_-6_-3|c_-5_-3 1/1-1, c_-6_-4|c_-6_-3 1/1-1, c_-7_-4|c_-6_-4 1/1-1, c_-7_-4|c_-7_-3 1/1-1, c_-8_-4|c_-7_-4 2/5-2, c_-8_-4|c_-8_-3 1/1-1, c_-8_-3|c_-7_-3 1/1-1"
+    },
+    {
+      "name": "seed 6202: roads continue from the parent into every grown chunk (at least one parent road end joined per growth)",
+      "pass": true,
+      "detail": "25 of 33 parent road ends joined on 10 growths"
+    },
+    {
+      "name": "seed 6202: Venice morphology in every chunk: canals or waterfront, irregular lanes (primary + lane classes), bridges where canals allow; buildings on land and inside their chunk",
+      "pass": true,
+      "detail": "11 of 11 chunks with canals (17592 m), bridges 36, buildings 6780 (centre on water 0), median orientation concentration 0.364, frontage 8 m, height 8.9 m"
+    },
+    {
+      "name": "seed 6202: replay: same seed, same 10 steps, same chunks, signatures and history",
+      "pass": true,
+      "detail": "1:c_-4_-3<c_-4_-4 2:c_-5_-4<c_-4_-4 3:c_-5_-3<c_-4_-3 4:c_-6_-3<c_-5_-3 5:c_-6_-4<c_-6_-3 6:c_-7_-3<c_-6_-3 7:c_-7_-4<c_-6_-4 8:c_-4_-2<c_-4_-3 9:c_-8_-4<c_-7_-4 10:c_-8_-3<c_-7_-3"
+    },
+    {
+      "name": "seed 6201: initial Venice world: the origin chunk from the existing origin rule, with canals, roads, blocks, parcels and buildings",
+      "pass": true,
+      "detail": "c_-3_-5: 33 network edges, canals 1649 m, 436 buildings"
+    },
+    {
+      "name": "seed 6201: growth steps 1, 5 and 10 each add a real chunk next to the city (no stall before step 10)",
+      "pass": true,
+      "detail": "c_-2_-5, c_-1_-5, c_-1_-4, c_0_-4, c_-1_-6, c_0_-5, c_-1_-3, c_-1_-7, c_1_-4, c_-2_-6"
+    },
+    {
+      "name": "seed 6201: existing world stable (every chunk keeps its signatures until step 10)",
+      "pass": true,
+      "detail": "11 states"
+    },
+    {
+      "name": "seed 6201: terrain and water continuous on every shared edge (water level and shoreline identical on both sides)",
+      "pass": true,
+      "detail": "12 shared edges; 10 with water on the edge; max height step 0 m"
+    },
+    {
+      "name": "seed 6201: canals continue across chunk edges where both sides carry a canal end (same water run, within 8 m)",
+      "pass": true,
+      "detail": "c_-3_-5|c_-2_-5 1/1-1, c_-2_-5|c_-1_-5 0/1-0, c_-1_-4|c_0_-4 1/1-1, c_-1_-4|c_-1_-3 1/1-1, c_0_-4|c_1_-4 1/1-1, c_-1_-6|c_-1_-5 2/2-2, c_0_-5|c_0_-4 1/1-1, c_-1_-7|c_-1_-6 0/1-0, c_-2_-6|c_-1_-6 1/1-1, c_-2_-6|c_-2_-5 1/1-1"
+    },
+    {
+      "name": "seed 6201: roads continue from the parent into every grown chunk (at least one parent road end joined per growth)",
+      "pass": true,
+      "detail": "19 of 24 parent road ends joined on 10 growths"
+    },
+    {
+      "name": "seed 6201: Venice morphology in every chunk: canals or waterfront, irregular lanes (primary + lane classes), bridges where canals allow; buildings on land and inside their chunk",
+      "pass": true,
+      "detail": "11 of 11 chunks with canals (14229 m), bridges 23, buildings 6178 (centre on water 0), median orientation concentration 0.347, frontage 8 m, height 8.9 m"
+    },
+    {
+      "name": "three identities: Manhattan orthogonal (WORLD-02), Fez organic (WORLD-02), Venice canal-led and less orthogonal than Manhattan (this run)",
+      "pass": true,
+      "detail": "orientation concentration: Manhattan 1, Fez 0.532, Venice 0.364; frontage: 14 / 9 / 8 m"
+    },
+    {
+      "name": "browser steps 0, 1, 5, 10: same chunks and same terrain, water, blocks, parcels, buildings and ramp signatures as Node (real clicks)",
+      "pass": true,
+      "detail": "0: 1 chunks, 1: 2 chunks, 5: 6 chunks, 10: 11 chunks"
+    },
+    {
+      "name": "browser network signatures equal Node (strict; known risk: derived axisDeg rounding, WORLD-02)",
+      "pass": false,
+      "detail": "0: 1 differ, 1: 2 differ, 5: 5 differ, 10: 9 differ"
+    },
+    {
+      "name": "layer switches (real click on Buildings) change the view; Terrain, Water, Roads stay on",
+      "pass": true,
+      "detail": "{\"terrain\":true,\"water\":true,\"roads\":true,\"buildings\":false}"
+    },
+    {
+      "name": "no browser errors",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "seeds": {
+    "6201": {
+      "stall": null,
+      "placementFailures": [],
+      "history": [
+        "1:c_-2_-5<c_-3_-5",
+        "2:c_-1_-5<c_-2_-5",
+        "3:c_-1_-4<c_-1_-5",
+        "4:c_0_-4<c_-1_-4",
+        "5:c_-1_-6<c_-1_-5",
+        "6:c_0_-5<c_0_-4",
+        "7:c_-1_-3<c_-1_-4",
+        "8:c_-1_-7<c_-1_-6",
+        "9:c_1_-4<c_0_-4",
+        "10:c_-2_-6<c_-1_-6"
+      ],
+      "milestones": {
+        "0": [
+          "c_-3_-5"
+        ],
+        "1": [
+          "c_-3_-5",
+          "c_-2_-5"
+        ],
+        "5": [
+          "c_-3_-5",
+          "c_-2_-5",
+          "c_-1_-5",
+          "c_-1_-4",
+          "c_0_-4",
+          "c_-1_-6"
+        ],
+        "10": [
+          "c_-3_-5",
+          "c_-2_-5",
+          "c_-1_-5",
+          "c_-1_-4",
+          "c_0_-4",
+          "c_-1_-6",
+          "c_0_-5",
+          "c_-1_-3",
+          "c_-1_-7",
+          "c_1_-4",
+          "c_-2_-6"
+        ]
+      },
+      "edges": [
+        {
+          "pair": "c_-3_-5|c_-2_-5",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "wetSamplesOnEdge": 3,
+          "canalPorts": [
+            1,
+            1
+          ],
+          "canalMatched": 1,
+          "parentRoadPorts": 1,
+          "roadMatched": 1
+        },
+        {
+          "pair": "c_-2_-5|c_-1_-5",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "wetSamplesOnEdge": 9,
+          "canalPorts": [
+            1,
+            0
+          ],
+          "canalMatched": 0,
+          "parentRoadPorts": 4,
+          "roadMatched": 2
+        },
+        {
+          "pair": "c_-1_-5|c_0_-5",
+          "relation": "neighbours",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "wetSamplesOnEdge": 0,
+          "canalPorts": [
+            0,
+            0
+          ],
+          "canalMatched": 0,
+          "parentRoadPorts": null,
+          "roadMatched": null
+        },
+        {
+          "pair": "c_-1_-5|c_-1_-4",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "wetSamplesOnEdge": 0,
+          "canalPorts": [
+            0,
+            0
+          ],
+          "canalMatched": 0,
+          "parentRoadPorts": 1,
+          "roadMatched": 1
+        },
+        {
+          "pair": "c_-1_-4|c_0_-4",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "wetSamplesOnEdge": 2,
+          "canalPorts": [
+            1,
+            1
+          ],
+          "canalMatched": 1,
+          "parentRoadPorts": 2,
+          "roadMatched": 2
+        },
+        {
+          "pair": "c_-1_-4|c_-1_-3",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "wetSamplesOnEdge": 12,
+          "canalPorts": [
+            1,
+            1
+          ],
+          "canalMatched": 1,
+          "parentRoadPorts": 2,
+          "roadMatched": 2
+        },
+        {
+          "pair": "c_0_-4|c_1_-4",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "wetSamplesOnEdge": 111,
+          "canalPorts": [
+            1,
+            1
+          ],
+          "canalMatched": 1,
+          "parentRoadPorts": 3,
+          "roadMatched": 2
+        },
+        {
+          "pair": "c_-1_-6|c_-1_-5",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "wetSamplesOnEdge": 9,
+          "canalPorts": [
+            2,
+            2
+          ],
+          "canalMatched": 2,
+          "parentRoadPorts": 3,
+          "roadMatched": 3
+        },
+        {
+          "pair": "c_0_-5|c_0_-4",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "wetSamplesOnEdge": 53,
+          "canalPorts": [
+            1,
+            1
+          ],
+          "canalMatched": 1,
+          "parentRoadPorts": 3,
+          "roadMatched": 3
+        },
+        {
+          "pair": "c_-1_-7|c_-1_-6",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "wetSamplesOnEdge": 2,
+          "canalPorts": [
+            1,
+            0
+          ],
+          "canalMatched": 0,
+          "parentRoadPorts": 2,
+          "roadMatched": 2
+        },
+        {
+          "pair": "c_-2_-6|c_-1_-6",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "wetSamplesOnEdge": 6,
+          "canalPorts": [
+            1,
+            1
+          ],
+          "canalMatched": 1,
+          "parentRoadPorts": 3,
+          "roadMatched": 1
+        },
+        {
+          "pair": "c_-2_-6|c_-2_-5",
+          "relation": "neighbours",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "wetSamplesOnEdge": 5,
+          "canalPorts": [
+            1,
+            1
+          ],
+          "canalMatched": 1,
+          "parentRoadPorts": null,
+          "roadMatched": null
+        }
+      ],
+      "fabric": [
+        {
+          "chunkId": "c_-3_-5",
+          "canalM": 1649,
+          "roadM": 3553,
+          "bridges": 1,
+          "roadClasses": [
+            "lane",
+            "primary"
+          ],
+          "waterShare": 0.099,
+          "landBodies": null,
+          "buildings": 436,
+          "buildingsOnWater": 0,
+          "buildingsOutsideChunk": 0,
+          "orientationConcentration": 0.218,
+          "parcelFrontageMedianM": 8,
+          "heightMeanM": 9.8
+        },
+        {
+          "chunkId": "c_-2_-5",
+          "canalM": 1614,
+          "roadM": 5541,
+          "bridges": 2,
+          "roadClasses": [
+            "lane",
+            "primary",
+            "secondary"
+          ],
+          "waterShare": 0.091,
+          "landBodies": null,
+          "buildings": 489,
+          "buildingsOnWater": 0,
+          "buildingsOutsideChunk": 0,
+          "orientationConcentration": 0.573,
+          "parcelFrontageMedianM": 8,
+          "heightMeanM": 8.8
+        },
+        {
+          "chunkId": "c_-1_-5",
+          "canalM": 847,
+          "roadM": 5910,
+          "bridges": 2,
+          "roadClasses": [
+            "lane",
+            "primary",
+            "secondary"
+          ],
+          "waterShare": 0.037,
+          "landBodies": null,
+          "buildings": 729,
+          "buildingsOnWater": 0,
+          "buildingsOutsideChunk": 0,
+          "orientationConcentration": 0.347,
+          "parcelFrontageMedianM": 8,
+          "heightMeanM": 8.9
+        },
+        {
+          "chunkId": "c_-1_-4",
+          "canalM": 975,
+          "roadM": 5437,
+          "bridges": 3,
+          "roadClasses": [
+            "lane",
+            "primary",
+            "secondary"
+          ],
+          "waterShare": 0.039,
+          "landBodies": null,
+          "buildings": 555,
+          "buildingsOnWater": 0,
+          "buildingsOutsideChunk": 0,
+          "orientationConcentration": 0.204,
+          "parcelFrontageMedianM": 8,
+          "heightMeanM": 8.8
+        },
+        {
+          "chunkId": "c_0_-4",
+          "canalM": 1730,
+          "roadM": 4282,
+          "bridges": 1,
+          "roadClasses": [
+            "lane",
+            "primary",
+            "secondary"
+          ],
+          "waterShare": 0.62,
+          "landBodies": null,
+          "buildings": 428,
+          "buildingsOnWater": 0,
+          "buildingsOutsideChunk": 0,
+          "orientationConcentration": 0.31,
+          "parcelFrontageMedianM": 8,
+          "heightMeanM": 9.2
+        },
+        {
+          "chunkId": "c_-1_-6",
+          "canalM": 1224,
+          "roadM": 7037,
+          "bridges": 4,
+          "roadClasses": [
+            "lane",
+            "primary",
+            "secondary"
+          ],
+          "waterShare": 0.05,
+          "landBodies": null,
+          "buildings": 764,
+          "buildingsOnWater": 0,
+          "buildingsOutsideChunk": 0,
+          "orientationConcentration": 0.442,
+          "parcelFrontageMedianM": 8,
+          "heightMeanM": 9.2
+        },
+        {
+          "chunkId": "c_0_-5",
+          "canalM": 590,
+          "roadM": 5245,
+          "bridges": 1,
+          "roadClasses": [
+            "lane",
+            "primary",
+            "secondary"
+          ],
+          "waterShare": 0.045,
+          "landBodies": null,
+          "buildings": 644,
+          "buildingsOnWater": 0,
+          "buildingsOutsideChunk": 0,
+          "orientationConcentration": 0.402,
+          "parcelFrontageMedianM": 8,
+          "heightMeanM": 8.9
+        },
+        {
+          "chunkId": "c_-1_-3",
+          "canalM": 1638,
+          "roadM": 6676,
+          "bridges": 5,
+          "roadClasses": [
+            "lane",
+            "primary",
+            "secondary"
+          ],
+          "waterShare": 0.069,
+          "landBodies": null,
+          "buildings": 671,
+          "buildingsOnWater": 0,
+          "buildingsOutsideChunk": 0,
+          "orientationConcentration": 0.363,
+          "parcelFrontageMedianM": 8,
+          "heightMeanM": 8.6
+        },
+        {
+          "chunkId": "c_-1_-7",
+          "canalM": 1738,
+          "roadM": 5121,
+          "bridges": 3,
+          "roadClasses": [
+            "lane",
+            "primary",
+            "secondary"
+          ],
+          "waterShare": 0.035,
+          "landBodies": null,
+          "buildings": 533,
+          "buildingsOnWater": 0,
+          "buildingsOutsideChunk": 0,
+          "orientationConcentration": 0.302,
+          "parcelFrontageMedianM": 8,
+          "heightMeanM": 9
+        },
+        {
+          "chunkId": "c_1_-4",
+          "canalM": 1788,
+          "roadM": 4551,
+          "bridges": 0,
+          "roadClasses": [
+            "lane",
+            "primary"
+          ],
+          "waterShare": 0.544,
+          "landBodies": null,
+          "buildings": 473,
+          "buildingsOnWater": 0,
+          "buildingsOutsideChunk": 0,
+          "orientationConcentration": 0.154,
+          "parcelFrontageMedianM": 8,
+          "heightMeanM": 8.6
+        },
+        {
+          "chunkId": "c_-2_-6",
+          "canalM": 436,
+          "roadM": 4518,
+          "bridges": 1,
+          "roadClasses": [
+            "lane",
+            "primary",
+            "secondary"
+          ],
+          "waterShare": 0.02,
+          "landBodies": null,
+          "buildings": 456,
+          "buildingsOnWater": 0,
+          "buildingsOutsideChunk": 0,
+          "orientationConcentration": 0.533,
+          "parcelFrontageMedianM": 8,
+          "heightMeanM": 8.7
+        }
+      ]
+    },
+    "6202": {
+      "stall": null,
+      "placementFailures": [],
+      "history": [
+        "1:c_-4_-3<c_-4_-4",
+        "2:c_-5_-4<c_-4_-4",
+        "3:c_-5_-3<c_-4_-3",
+        "4:c_-6_-3<c_-5_-3",
+        "5:c_-6_-4<c_-6_-3",
+        "6:c_-7_-3<c_-6_-3",
+        "7:c_-7_-4<c_-6_-4",
+        "8:c_-4_-2<c_-4_-3",
+        "9:c_-8_-4<c_-7_-4",
+        "10:c_-8_-3<c_-7_-3"
+      ],
+      "milestones": {
+        "0": [
+          "c_-4_-4"
+        ],
+        "1": [
+          "c_-4_-4",
+          "c_-4_-3"
+        ],
+        "5": [
+          "c_-4_-4",
+          "c_-4_-3",
+          "c_-5_-4",
+          "c_-5_-3",
+          "c_-6_-3",
+          "c_-6_-4"
+        ],
+        "10": [
+          "c_-4_-4",
+          "c_-4_-3",
+          "c_-5_-4",
+          "c_-5_-3",
+          "c_-6_-3",
+          "c_-6_-4",
+          "c_-7_-3",
+          "c_-7_-4",
+          "c_-4_-2",
+          "c_-8_-4",
+          "c_-8_-3"
+        ]
+      },
+      "edges": [
+        {
+          "pair": "c_-4_-4|c_-4_-3",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "wetSamplesOnEdge": 75,
+          "canalPorts": [
+            2,
+            1
+          ],
+          "canalMatched": 1,
+          "parentRoadPorts": 4,
+          "roadMatched": 3
+        },
+        {
+          "pair": "c_-4_-3|c_-4_-2",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "wetSamplesOnEdge": 3,
+          "canalPorts": [
+            1,
+            1
+          ],
+          "canalMatched": 1,
+          "parentRoadPorts": 3,
+          "roadMatched": 3
+        },
+        {
+          "pair": "c_-5_-4|c_-4_-4",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "wetSamplesOnEdge": 59,
+          "canalPorts": [
+            1,
+            1
+          ],
+          "canalMatched": 1,
+          "parentRoadPorts": 3,
+          "roadMatched": 3
+        },
+        {
+          "pair": "c_-5_-4|c_-5_-3",
+          "relation": "neighbours",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "wetSamplesOnEdge": 71,
+          "canalPorts": [
+            1,
+            1
+          ],
+          "canalMatched": 1,
+          "parentRoadPorts": null,
+          "roadMatched": null
+        },
+        {
+          "pair": "c_-5_-3|c_-4_-3",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "wetSamplesOnEdge": 54,
+          "canalPorts": [
+            2,
+            2
+          ],
+          "canalMatched": 2,
+          "parentRoadPorts": 4,
+          "roadMatched": 4
+        },
+        {
+          "pair": "c_-6_-3|c_-5_-3",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "wetSamplesOnEdge": 88,
+          "canalPorts": [
+            1,
+            1
+          ],
+          "canalMatched": 1,
+          "parentRoadPorts": 2,
+          "roadMatched": 2
+        },
+        {
+          "pair": "c_-6_-4|c_-5_-4",
+          "relation": "neighbours",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "wetSamplesOnEdge": 0,
+          "canalPorts": [
+            0,
+            0
+          ],
+          "canalMatched": 0,
+          "parentRoadPorts": null,
+          "roadMatched": null
+        },
+        {
+          "pair": "c_-6_-4|c_-6_-3",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "wetSamplesOnEdge": 4,
+          "canalPorts": [
+            1,
+            1
+          ],
+          "canalMatched": 1,
+          "parentRoadPorts": 3,
+          "roadMatched": 3
+        },
+        {
+          "pair": "c_-7_-3|c_-6_-3",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "wetSamplesOnEdge": 0,
+          "canalPorts": [
+            0,
+            0
+          ],
+          "canalMatched": 0,
+          "parentRoadPorts": 1,
+          "roadMatched": 1
+        },
+        {
+          "pair": "c_-7_-4|c_-6_-4",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "wetSamplesOnEdge": 6,
+          "canalPorts": [
+            1,
+            1
+          ],
+          "canalMatched": 1,
+          "parentRoadPorts": 3,
+          "roadMatched": 3
+        },
+        {
+          "pair": "c_-7_-4|c_-7_-3",
+          "relation": "neighbours",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "wetSamplesOnEdge": 78,
+          "canalPorts": [
+            1,
+            1
+          ],
+          "canalMatched": 1,
+          "parentRoadPorts": null,
+          "roadMatched": null
+        },
+        {
+          "pair": "c_-8_-4|c_-7_-4",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "wetSamplesOnEdge": 70,
+          "canalPorts": [
+            5,
+            2
+          ],
+          "canalMatched": 2,
+          "parentRoadPorts": 8,
+          "roadMatched": 1
+        },
+        {
+          "pair": "c_-8_-4|c_-8_-3",
+          "relation": "neighbours",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "wetSamplesOnEdge": 7,
+          "canalPorts": [
+            1,
+            1
+          ],
+          "canalMatched": 1,
+          "parentRoadPorts": null,
+          "roadMatched": null
+        },
+        {
+          "pair": "c_-8_-3|c_-7_-3",
+          "relation": "parent-child",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "wetSamplesOnEdge": 94,
+          "canalPorts": [
+            1,
+            1
+          ],
+          "canalMatched": 1,
+          "parentRoadPorts": 2,
+          "roadMatched": 2
+        }
+      ],
+      "fabric": [
+        {
+          "chunkId": "c_-4_-4",
+          "canalM": 2412,
+          "roadM": 6741,
+          "bridges": 6,
+          "roadClasses": [
+            "lane",
+            "primary",
+            "secondary"
+          ],
+          "waterShare": 0.282,
+          "landBodies": null,
+          "buildings": 707,
+          "buildingsOnWater": 0,
+          "buildingsOutsideChunk": 0,
+          "orientationConcentration": 0.688,
+          "parcelFrontageMedianM": 8,
+          "heightMeanM": 10.9
+        },
+        {
+          "chunkId": "c_-4_-3",
+          "canalM": 1659,
+          "roadM": 7715,
+          "bridges": 5,
+          "roadClasses": [
+            "lane",
+            "primary",
+            "secondary"
+          ],
+          "waterShare": 0.243,
+          "landBodies": null,
+          "buildings": 720,
+          "buildingsOnWater": 0,
+          "buildingsOutsideChunk": 0,
+          "orientationConcentration": 0.274,
+          "parcelFrontageMedianM": 8,
+          "heightMeanM": 8.7
+        },
+        {
+          "chunkId": "c_-5_-4",
+          "canalM": 512,
+          "roadM": 5194,
+          "bridges": 0,
+          "roadClasses": [
+            "lane",
+            "primary"
+          ],
+          "waterShare": 0.123,
+          "landBodies": null,
+          "buildings": 648,
+          "buildingsOnWater": 0,
+          "buildingsOutsideChunk": 0,
+          "orientationConcentration": 0.433,
+          "parcelFrontageMedianM": 8,
+          "heightMeanM": 9
+        },
+        {
+          "chunkId": "c_-5_-3",
+          "canalM": 2861,
+          "roadM": 6364,
+          "bridges": 5,
+          "roadClasses": [
+            "lane",
+            "primary",
+            "secondary"
+          ],
+          "waterShare": 0.583,
+          "landBodies": null,
+          "buildings": 591,
+          "buildingsOnWater": 0,
+          "buildingsOutsideChunk": 0,
+          "orientationConcentration": 0.291,
+          "parcelFrontageMedianM": 8,
+          "heightMeanM": 8.9
+        },
+        {
+          "chunkId": "c_-6_-3",
+          "canalM": 1797,
+          "roadM": 5899,
+          "bridges": 5,
+          "roadClasses": [
+            "lane",
+            "primary",
+            "secondary"
+          ],
+          "waterShare": 0.115,
+          "landBodies": null,
+          "buildings": 612,
+          "buildingsOnWater": 0,
+          "buildingsOutsideChunk": 0,
+          "orientationConcentration": 0.635,
+          "parcelFrontageMedianM": 8,
+          "heightMeanM": 8.6
+        },
+        {
+          "chunkId": "c_-6_-4",
+          "canalM": 1433,
+          "roadM": 6431,
+          "bridges": 6,
+          "roadClasses": [
+            "lane",
+            "primary",
+            "secondary"
+          ],
+          "waterShare": 0.056,
+          "landBodies": null,
+          "buildings": 693,
+          "buildingsOnWater": 0,
+          "buildingsOutsideChunk": 0,
+          "orientationConcentration": 0.489,
+          "parcelFrontageMedianM": 8,
+          "heightMeanM": 8.8
+        },
+        {
+          "chunkId": "c_-7_-3",
+          "canalM": 1587,
+          "roadM": 4628,
+          "bridges": 2,
+          "roadClasses": [
+            "lane",
+            "primary",
+            "secondary"
+          ],
+          "waterShare": 0.474,
+          "landBodies": null,
+          "buildings": 483,
+          "buildingsOnWater": 0,
+          "buildingsOutsideChunk": 0,
+          "orientationConcentration": 0.056,
+          "parcelFrontageMedianM": 8,
+          "heightMeanM": 9
+        },
+        {
+          "chunkId": "c_-7_-4",
+          "canalM": 1164,
+          "roadM": 6129,
+          "bridges": 2,
+          "roadClasses": [
+            "lane",
+            "primary",
+            "secondary"
+          ],
+          "waterShare": 0.188,
+          "landBodies": null,
+          "buildings": 642,
+          "buildingsOnWater": 0,
+          "buildingsOutsideChunk": 0,
+          "orientationConcentration": 0.38,
+          "parcelFrontageMedianM": 8,
+          "heightMeanM": 9
+        },
+        {
+          "chunkId": "c_-4_-2",
+          "canalM": 1325,
+          "roadM": 6322,
+          "bridges": 5,
+          "roadClasses": [
+            "lane",
+            "primary",
+            "secondary"
+          ],
+          "waterShare": 0.042,
+          "landBodies": null,
+          "buildings": 685,
+          "buildingsOnWater": 0,
+          "buildingsOutsideChunk": 0,
+          "orientationConcentration": 0.282,
+          "parcelFrontageMedianM": 8,
+          "heightMeanM": 9.1
+        },
+        {
+          "chunkId": "c_-8_-4",
+          "canalM": 2446,
+          "roadM": 4469,
+          "bridges": 0,
+          "roadClasses": [
+            "lane",
+            "primary"
+          ],
+          "waterShare": 0.68,
+          "landBodies": null,
+          "buildings": 441,
+          "buildingsOnWater": 0,
+          "buildingsOutsideChunk": 0,
+          "orientationConcentration": 0.243,
+          "parcelFrontageMedianM": 8,
+          "heightMeanM": 8.8
+        },
+        {
+          "chunkId": "c_-8_-3",
+          "canalM": 396,
+          "roadM": 4943,
+          "bridges": 0,
+          "roadClasses": [
+            "lane",
+            "primary"
+          ],
+          "waterShare": 0.261,
+          "landBodies": null,
+          "buildings": 558,
+          "buildingsOnWater": 0,
+          "buildingsOutsideChunk": 0,
+          "orientationConcentration": 0.364,
+          "parcelFrontageMedianM": 8,
+          "heightMeanM": 8.7
+        }
+      ]
+    }
+  },
+  "screenshots": {
+    "world-03-venice-step00.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/world-03-venice-step00.png",
+      "caption": "Venice, seed 6202, step 0: the origin chunk; top camera over cells (-9, -5)-(-3, -1)"
+    },
+    "world-03-venice-step01.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/world-03-venice-step01.png",
+      "caption": "Venice, seed 6202, growth step 1 (real clicks on Grow one step); top camera over cells (-9, -5)-(-3, -1)"
+    },
+    "world-03-venice-step05.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/world-03-venice-step05.png",
+      "caption": "Venice, seed 6202, growth step 5 (real clicks on Grow one step); top camera over cells (-9, -5)-(-3, -1)"
+    },
+    "world-03-venice-step10.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/world-03-venice-step10.png",
+      "caption": "Venice, seed 6202, growth step 10 (real clicks on Grow one step); top camera over cells (-9, -5)-(-3, -1)"
+    },
+    "world-03-venice-canal-seam.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/world-03-venice-canal-seam.png",
+      "caption": "canal crossing the shared edge c_-4_-4|c_-4_-3 (water and canal continuous); top camera over cells (-4, -4)-(-4, -3)"
+    },
+    "world-03-venice-island.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/world-03-venice-island.png",
+      "caption": "island fabric in c_-4_-3: canals, quays, lanes and buildings; top camera over cells (-4, -3)-(-4, -3)"
+    },
+    "world-03-venice-island-no-buildings.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/world-03-venice-island-no-buildings.png",
+      "caption": "c_-4_-3 with the Buildings layer switched off: canals, quays, lanes and bridges; top camera over cells (-4, -3)-(-4, -3)"
+    }
+  }
+}

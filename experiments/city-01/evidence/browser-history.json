@@ -1,0 +1,532 @@
+{
+  "version": "PLAY-01A/v1",
+  "config": {
+    "version": "CITY-01/world-config/v1",
+    "worldSeed": 6202,
+    "terrain": "shared continuous terrain and water of the World Seed",
+    "origins": [
+      {
+        "id": "origin-1",
+        "dna": "manhattanGrid",
+        "x": -4056,
+        "z": 30,
+        "influenceRadiusM": 1200
+      },
+      {
+        "id": "origin-2",
+        "dna": "veniceWaterNetwork",
+        "x": -4100,
+        "z": -4150,
+        "influenceRadiusM": 1200
+      }
+    ],
+    "minSeparationM": 4096,
+    "extent": {
+      "gx0": -9,
+      "gx1": 1,
+      "gy0": -7,
+      "gy1": 3
+    },
+    "policies": {
+      "composer": "CITY-01/world-config/v1",
+      "terrain": "continuous/v1",
+      "network": "g01b",
+      "geometry": "g02b",
+      "transition": "PLAY-01E/negotiation-v2",
+      "interCity": "G03c-02 + TWIN-07 grid gates",
+      "scheduler": "CITY-01/scheduler-v1",
+      "encounter": "CITY-01/encounter-v1",
+      "play": "PLAY-01A/v1"
+    },
+    "originDNA": "manhattanGrid",
+    "discovery": true,
+    "sources": [
+      {
+        "dna": "manhattanGrid",
+        "prototype": "manhattan",
+        "x": -4056,
+        "z": 30,
+        "radiusM": 1200
+      },
+      {
+        "dna": "veniceWaterNetwork",
+        "prototype": "venice",
+        "x": -4100,
+        "z": -4150,
+        "radiusM": 1200
+      }
+    ],
+    "configId": "db427c1d",
+    "instanceId": "composer-db427c1d"
+  },
+  "initialHash": "ffb62a92",
+  "events": [
+    {
+      "version": "PLAY-01A/v1",
+      "worldInstanceId": "composer-db427c1d",
+      "configId": "db427c1d",
+      "parentHash": "ffb62a92",
+      "gestureId": "auto-1",
+      "interaction": "pull",
+      "position": {
+        "x": -3072,
+        "z": 0
+      },
+      "direction": {
+        "x": 1,
+        "z": 0
+      },
+      "index": 1,
+      "policies": {
+        "composer": "CITY-01/world-config/v1",
+        "terrain": "continuous/v1",
+        "network": "g01b",
+        "geometry": "g02b",
+        "transition": "PLAY-01E/negotiation-v2",
+        "interCity": "G03c-02 + TWIN-07 grid gates",
+        "scheduler": "CITY-01/scheduler-v1",
+        "encounter": "CITY-01/encounter-v1",
+        "play": "PLAY-01A/v1"
+      },
+      "target": {
+        "kind": "region",
+        "chunkId": "c_-3_0",
+        "gx": -3,
+        "gy": 0,
+        "parentChunkId": "c_-4_0"
+      },
+      "variation": "world-owned terrain and recorded region seeds",
+      "id": "bd4fa0bd",
+      "resultHash": "7af3fb49"
+    },
+    {
+      "version": "PLAY-01A/v1",
+      "worldInstanceId": "composer-db427c1d",
+      "configId": "db427c1d",
+      "parentHash": "7af3fb49",
+      "gestureId": "auto-2",
+      "interaction": "pull",
+      "position": {
+        "x": -5120,
+        "z": -4096
+      },
+      "direction": {
+        "x": -1,
+        "z": 0
+      },
+      "index": 2,
+      "policies": {
+        "composer": "CITY-01/world-config/v1",
+        "terrain": "continuous/v1",
+        "network": "g01b",
+        "geometry": "g02b",
+        "transition": "PLAY-01E/negotiation-v2",
+        "interCity": "G03c-02 + TWIN-07 grid gates",
+        "scheduler": "CITY-01/scheduler-v1",
+        "encounter": "CITY-01/encounter-v1",
+        "play": "PLAY-01A/v1"
+      },
+      "target": {
+        "kind": "region",
+        "chunkId": "c_-5_-4",
+        "gx": -5,
+        "gy": -4,
+        "parentChunkId": "c_-4_-4"
+      },
+      "variation": "world-owned terrain and recorded region seeds",
+      "id": "c1af3883",
+      "resultHash": "88a4bd7f"
+    },
+    {
+      "version": "PLAY-01A/v1",
+      "worldInstanceId": "composer-db427c1d",
+      "configId": "db427c1d",
+      "parentHash": "88a4bd7f",
+      "gestureId": "auto-3",
+      "interaction": "pull",
+      "position": {
+        "x": -4096,
+        "z": -1024
+      },
+      "direction": {
+        "x": 0,
+        "z": -1
+      },
+      "index": 3,
+      "policies": {
+        "composer": "CITY-01/world-config/v1",
+        "terrain": "continuous/v1",
+        "network": "g01b",
+        "geometry": "g02b",
+        "transition": "PLAY-01E/negotiation-v2",
+        "interCity": "G03c-02 + TWIN-07 grid gates",
+        "scheduler": "CITY-01/scheduler-v1",
+        "encounter": "CITY-01/encounter-v1",
+        "play": "PLAY-01A/v1"
+      },
+      "target": {
+        "kind": "region",
+        "chunkId": "c_-4_-1",
+        "gx": -4,
+        "gy": -1,
+        "parentChunkId": "c_-4_0"
+      },
+      "variation": "world-owned terrain and recorded region seeds",
+      "id": "eaa889f3",
+      "resultHash": "8044dad4"
+    },
+    {
+      "version": "PLAY-01A/v1",
+      "worldInstanceId": "composer-db427c1d",
+      "configId": "db427c1d",
+      "parentHash": "8044dad4",
+      "gestureId": "auto-4",
+      "interaction": "pull",
+      "position": {
+        "x": -4096,
+        "z": -3072
+      },
+      "direction": {
+        "x": 0,
+        "z": 1
+      },
+      "index": 4,
+      "policies": {
+        "composer": "CITY-01/world-config/v1",
+        "terrain": "continuous/v1",
+        "network": "g01b",
+        "geometry": "g02b",
+        "transition": "PLAY-01E/negotiation-v2",
+        "interCity": "G03c-02 + TWIN-07 grid gates",
+        "scheduler": "CITY-01/scheduler-v1",
+        "encounter": "CITY-01/encounter-v1",
+        "play": "PLAY-01A/v1"
+      },
+      "target": {
+        "kind": "region",
+        "chunkId": "c_-4_-3",
+        "gx": -4,
+        "gy": -3,
+        "parentChunkId": "c_-4_-4"
+      },
+      "variation": "world-owned terrain and recorded region seeds",
+      "id": "39498adb",
+      "resultHash": "0db4a117"
+    },
+    {
+      "version": "PLAY-01A/v1",
+      "worldInstanceId": "composer-db427c1d",
+      "configId": "db427c1d",
+      "parentHash": "0db4a117",
+      "gestureId": "auto-5",
+      "interaction": "pull",
+      "position": {
+        "x": -4096,
+        "z": -2048
+      },
+      "direction": {
+        "x": 0,
+        "z": -1
+      },
+      "index": 5,
+      "policies": {
+        "composer": "CITY-01/world-config/v1",
+        "terrain": "continuous/v1",
+        "network": "g01b",
+        "geometry": "g02b",
+        "transition": "PLAY-01E/negotiation-v2",
+        "interCity": "G03c-02 + TWIN-07 grid gates",
+        "scheduler": "CITY-01/scheduler-v1",
+        "encounter": "CITY-01/encounter-v1",
+        "play": "PLAY-01A/v1"
+      },
+      "target": {
+        "kind": "region",
+        "chunkId": "c_-4_-2",
+        "gx": -4,
+        "gy": -2,
+        "parentChunkId": "c_-4_-1"
+      },
+      "variation": "world-owned terrain and recorded region seeds",
+      "id": "39d49eb0",
+      "resultHash": "6b657cc9"
+    }
+  ],
+  "resultHash": "6b657cc9",
+  "composer": {
+    "version": "CITY-01/world-config/v1",
+    "worldSeed": 6202,
+    "terrain": "shared continuous terrain and water of the World Seed",
+    "origins": [
+      {
+        "id": "origin-1",
+        "dna": "manhattanGrid",
+        "x": -4056,
+        "z": 30,
+        "influenceRadiusM": 1200
+      },
+      {
+        "id": "origin-2",
+        "dna": "veniceWaterNetwork",
+        "x": -4100,
+        "z": -4150,
+        "influenceRadiusM": 1200
+      }
+    ],
+    "minSeparationM": 4096,
+    "extent": {
+      "gx0": -9,
+      "gx1": 1,
+      "gy0": -7,
+      "gy1": 3
+    },
+    "policies": {
+      "composer": "CITY-01/world-config/v1",
+      "terrain": "continuous/v1",
+      "network": "g01b",
+      "geometry": "g02b",
+      "transition": "PLAY-01E/negotiation-v2",
+      "interCity": "G03c-02 + TWIN-07 grid gates",
+      "scheduler": "CITY-01/scheduler-v1",
+      "encounter": "CITY-01/encounter-v1"
+    },
+    "configId": "8aa3b380"
+  },
+  "autoLog": [
+    {
+      "phase": "establish",
+      "city": "manhattanGrid",
+      "cell": {
+        "gx": -3,
+        "gy": 0
+      },
+      "reason": "establish Manhattan: uncontested region with 99 % buildable land, not toward Venice",
+      "accepted": true,
+      "eventId": "bd4fa0bd",
+      "refusal": null,
+      "grownBy": "manhattanGrid",
+      "ms": 3226
+    },
+    {
+      "phase": "establish",
+      "city": "veniceWaterNetwork",
+      "cell": {
+        "gx": -5,
+        "gy": -4
+      },
+      "reason": "establish Venice: uncontested region with 88 % buildable land, not toward Manhattan",
+      "accepted": true,
+      "eventId": "c1af3883",
+      "refusal": null,
+      "grownBy": "veniceWaterNetwork",
+      "ms": 1902
+    },
+    {
+      "phase": "approach",
+      "city": "manhattanGrid",
+      "cell": {
+        "gx": -4,
+        "gy": -1
+      },
+      "reason": "approach: Manhattan grows toward Venice (3126 m from its origin)",
+      "accepted": true,
+      "eventId": "eaa889f3",
+      "refusal": null,
+      "grownBy": "manhattanGrid",
+      "ms": 2983
+    },
+    {
+      "phase": "approach",
+      "city": "veniceWaterNetwork",
+      "cell": {
+        "gx": -4,
+        "gy": -3
+      },
+      "reason": "approach: Venice grows toward Manhattan (3102 m from its origin)",
+      "accepted": true,
+      "eventId": "39498adb",
+      "refusal": null,
+      "grownBy": "veniceWaterNetwork",
+      "ms": 1865
+    },
+    {
+      "phase": "approach",
+      "city": "manhattanGrid",
+      "cell": {
+        "gx": -4,
+        "gy": -2
+      },
+      "reason": "approach: Manhattan grows toward Venice (2102 m from its origin)",
+      "accepted": true,
+      "eventId": "39d49eb0",
+      "refusal": null,
+      "grownBy": "manhattanGrid",
+      "ms": 6382
+    }
+  ],
+  "encounters": [
+    {
+      "kind": "encounter",
+      "id": "8d792d22",
+      "afterEvent": "39d49eb0",
+      "eventIndex": 5,
+      "region": "c_-4_-2",
+      "grownBy": "manhattanGrid",
+      "pair": [
+        "manhattanGrid",
+        "veniceWaterNetwork"
+      ],
+      "from": "apart",
+      "level": "verified road connection",
+      "levels": {
+        "influenceOverlap": true,
+        "adjacentTerritory": true,
+        "adjacentBlocks": true,
+        "potentialConnection": true,
+        "verifiedConnection": true,
+        "terrainSeparated": false
+      },
+      "overlap": 0.495,
+      "edges": [
+        {
+          "a": "c_-4_-2",
+          "b": "c_-4_-3",
+          "sideA": "minZ",
+          "sideB": "maxZ",
+          "blocksA": 7,
+          "blocksB": 4,
+          "roadEndsA": 6,
+          "roadEndsB": 3,
+          "potential": [
+            {
+              "a": -4196,
+              "b": -4196,
+              "gapM": 0
+            },
+            {
+              "a": -3788,
+              "b": -3788,
+              "gapM": 0
+            }
+          ],
+          "waterShare": 0.027,
+          "barrier": false
+        }
+      ],
+      "joins": [
+        {
+          "kind": "crossCity",
+          "step": 5,
+          "parent": {
+            "chunkId": "c_-4_-3",
+            "nodeId": 71,
+            "edgeId": 75
+          },
+          "child": {
+            "chunkId": "c_-4_-2",
+            "nodeId": 120,
+            "edgeId": 96,
+            "roadClass": "secondary"
+          },
+          "connectionId": "xconn:c_-4_-3:maxZ:-4196"
+        },
+        {
+          "kind": "crossCity",
+          "step": 5,
+          "parent": {
+            "chunkId": "c_-4_-3",
+            "nodeId": 74,
+            "edgeId": 78
+          },
+          "child": {
+            "chunkId": "c_-4_-2",
+            "nodeId": 123,
+            "edgeId": 207,
+            "roadClass": "primary"
+          },
+          "connectionId": "xconn:c_-4_-3:maxZ:-3788"
+        }
+      ],
+      "path": {
+        "reachable": true,
+        "nodes": 50,
+        "chunks": [
+          "c_-4_0",
+          "c_-4_-1",
+          "c_-4_-2",
+          "c_-4_-3",
+          "c_-4_-4"
+        ],
+        "reached": 563
+      },
+      "history": {
+        "manhattanGrid": {
+          "regions": 4,
+          "grownRegions": [
+            "c_-3_0",
+            "c_-4_-1",
+            "c_-4_-2"
+          ]
+        },
+        "veniceWaterNetwork": {
+          "regions": 3,
+          "grownRegions": [
+            "c_-5_-4",
+            "c_-4_-3"
+          ]
+        }
+      },
+      "detectMs": 1.1
+    }
+  ],
+  "establishment": [
+    {
+      "originId": "origin-1",
+      "dna": "manhattanGrid",
+      "chunkId": "c_-4_0",
+      "cell": {
+        "gx": -4,
+        "gy": 0
+      },
+      "point": {
+        "x": -4056,
+        "z": 30
+      },
+      "streets": 135,
+      "streetKm": 15.29,
+      "canals": 0,
+      "blocks": 55,
+      "parcels": 1463,
+      "buildings": 1430,
+      "orientationConcentration": 0.994,
+      "blockAreaMedianM2": 12220,
+      "heightMeanM": 63.2,
+      "viable": true,
+      "note": "standalone fabric established"
+    },
+    {
+      "originId": "origin-2",
+      "dna": "veniceWaterNetwork",
+      "chunkId": "c_-4_-4",
+      "cell": {
+        "gx": -4,
+        "gy": -4
+      },
+      "point": {
+        "x": -4100,
+        "z": -4150
+      },
+      "streets": 69,
+      "streetKm": 6.89,
+      "canals": 4,
+      "blocks": 28,
+      "parcels": 849,
+      "buildings": 707,
+      "orientationConcentration": 0.688,
+      "blockAreaMedianM2": 825,
+      "heightMeanM": 10.9,
+      "viable": true,
+      "note": "standalone fabric established"
+    }
+  ]
+}

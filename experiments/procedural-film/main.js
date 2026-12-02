@@ -24,7 +24,8 @@ const store = value => { try { sessionStorage.setItem(STORAGE_KEY, JSON.stringif
 
 const stored = readStored();
 const hasDeepLink = query.has('stage') || query.has('t') || query.has('city');
-const requestedCity = query.get('city') ?? (hasDeepLink ? null : stored.city);
+const PRESENTATION = query.get('presentation') === '1'; // WEB-PRESENTATION: classroom mode (presentation.js)
+const requestedCity = query.get('city') ?? (PRESENTATION ? 'manhattanGrid' : hasDeepLink ? null : stored.city);
 const state = {
   city: FILM_CITIES[requestedCity] ? requestedCity : DEFAULT_CITY,
   camera: ['film', 'terrain', 'axon', 'plan', 'close'].includes(query.get('cam')) ? query.get('cam') : 'film',
@@ -978,6 +979,7 @@ if (!renderer) {
 }
 
 // Read-only handle for scripts/verify-procedural-film.mjs.
+if (PRESENTATION) import('./presentation.js'); // loaded only in presentation mode
 window.__film = {
   get ready() { return state.ready; },
   get t() { return timeline.t; },

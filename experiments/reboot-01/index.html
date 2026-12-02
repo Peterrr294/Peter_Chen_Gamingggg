@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="REBOOT-01 playable prototype: place city origins, grow them on one shared spatial plan, and explore the result." />
+  <meta name="theme-color" content="#b2bac3" />
+  <title>A City of Cities — Playable World</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header>
+    <div class="identity"><h1>A City of Cities</h1><output id="worldLabel">Seed · unknown world</output><output id="scorePill" class="score-pill" title="World Harmony Score: cities, blocks, bridges, DNA crossovers &amp; green balance">0 pts · Surveyor</output></div>
+    <nav aria-label="World actions">
+      <span id="views" role="group" aria-label="Camera view">
+        <button type="button" data-view="world" aria-pressed="true" title="World View (1)"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2a9 9 0 0 1 0 12M8 2a9 9 0 0 0 0 12"/></svg>World</button>
+        <button type="button" data-view="city" aria-pressed="false" title="City View (2)"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 14V6l4-2v10M6 14V2l4 2v10M10 14V8l4-1.5V14"/></svg>City</button>
+        <button type="button" data-view="explore" aria-pressed="false" title="Explore View (3)"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><polygon points="10.5,5.5 9,9 5.5,10.5 7,7" fill="currentColor" stroke="none"/></svg>Explore</button>
+      </span>
+      <form id="seedForm" class="seed">
+        <label for="seed">World Seed</label><input id="seed" type="number" min="1" max="99999" value="6202" />
+        <button type="submit"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9L13.5 5.5M13.5 2.5v3h-3"/></svg>New world</button>
+        <button id="randomSeed" type="button" title="New world with a random seed"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/><circle cx="5.5" cy="5.5" r=".9" fill="currentColor"/><circle cx="10.5" cy="5.5" r=".9" fill="currentColor"/><circle cx="8" cy="8" r=".9" fill="currentColor"/><circle cx="5.5" cy="10.5" r=".9" fill="currentColor"/><circle cx="10.5" cy="10.5" r=".9" fill="currentColor"/></svg>Random</button>
+        <button id="resumeBtn" type="button" hidden title="Resume last auto-saved world"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="5,3 13,8 5,13" fill="currentColor" stroke="none"/></svg>Resume</button>
+      </form>
+      <span class="tool-cluster">
+        <button id="zones" type="button" aria-pressed="false" title="Tint frontier blocks by zone (Z): Commercial, Mixed, Residential, Civic/Green"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>Zones</button>
+        <button id="agentsBtn" class="g2" type="button" aria-pressed="true" title="City agents on the built street / canal graph (A)"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="5.5" cy="5" r="2.2"/><path d="M1.5 13c0-2.2 1.8-3.5 4-3.5s4 1.3 4 3.5"/><circle cx="11.2" cy="5.8" r="1.8"/><path d="M10.5 9.8c1.9.2 3.5 1.3 3.5 3.2"/></svg><span class="tool-label">Agents · on</span></button>
+        <button id="flowBtn" class="g2" type="button" aria-pressed="false" title="Debug Particle Layer (P): terrain slope / drainage, DNA influence gradient, frontier fitness pull"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5h8.5a2 2 0 1 0-2-2M2 8.5h11a1.8 1.8 0 1 1-1.8 1.8M2 12h6.5a1.5 1.5 0 1 1-1.5 1.5"/></svg><span class="tool-label">Debug Flow</span></button>
+        <button id="traceBtn" class="g2" type="button" aria-pressed="false" title="Translucent Debug & Growth Process Layer (G)"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4h10M3 8h7M3 12h9"/><circle cx="12.5" cy="8" r="1.5" fill="currentColor" stroke="none"/></svg><span class="tool-label">Growth Trace</span></button>
+        <button id="soundBtn" class="g2" type="button" aria-pressed="true" title="Toggle subtle Web Audio sound feedback"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h3l4-3v10L6 10H3zM12.5 5.5a4 4 0 0 1 0 5"/></svg><span class="tool-label">Sound</span></button>
+        <button id="atlasBtn" class="g2" type="button" title="Archipelago World Atlas: every charted island and its city DNAs"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg><span class="tool-label">Archipelago · 0 isl · 0/12 DNA</span></button>
+        <button id="export" type="button"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2.5v7.5M5 7.5 8 10.5l3-3M2.5 12.5h11"/></svg>Export</button>
+      </span>
+    </nav>
+  </header>
+  <div id="app">
+    <main id="stage" aria-label="World. Drag a city card here; double-click its preview to found it. Click a highlighted frontier block to grow, or hold and move to guide growth. World View: drag pans. City View: drag rotates, right drag pans. Wheel zooms.">
+      <div id="ghostTip" hidden></div>
+    </main>
+    <div class="map-help">
+      <div id="labBar" class="lab-bar" role="toolbar" aria-label="PWB Lab: shader view, weather, agent vision, time control and performance">
+        <label class="lab-viz" for="vizMode"><span>Shader</span><select id="vizMode" title="Render / Shader Viz Mode (switches uniforms only; the World is unchanged)">
+          <option value="painterly">Painterly</option><option value="slope">Slope &amp; Cliffs</option><option value="hypsometric">Hypsometric</option><option value="normals">Normals</option><option value="wireframe">Wireframe</option><option value="dna">DNA Blend</option>
+        </select></label>
+        <button id="atmoBtn" class="g2" type="button" aria-pressed="true" title="Toggle clouds, cloud shadows, mist and rain"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 6h8a2 2 0 1 0-2-2M2 10h10a2 2 0 1 1-2 2"/></svg><span class="tool-label">Atmosphere · on</span></button>
+        <label class="lab-viz" for="weatherMode"><span>Weather</span><select id="weatherMode">
+          <option value="clear">Clear</option><option value="breeze" selected>Breeze</option><option value="fog">Coastal Fog</option><option value="rain">Rain Squall</option>
+        </select></label>
+        <button id="weatherDebugBtn" class="g2" type="button" aria-pressed="false" title="Per-weather 3D procedural debug layer: flowing wind streamlines, cloud deck / fog banks / precipitation cones"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M8 2v12M4 4l8 8"/></svg><span class="tool-label">Weather Debug</span></button>
+        <button id="windRotBtn" class="g2" type="button" title="Rotate prevailing wind direction by +45 deg (updates clouds, fog, rain & flowing debug streamlines)"><span class="tool-label">Wind 37°</span></button>
+        <button id="visionBtn" class="g2" type="button" aria-pressed="false" title="Agent perception cones, velocity arrows and FSM state colours"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 8 3l5 10"/><circle cx="8" cy="11" r="1.4" fill="currentColor" stroke="none"/></svg><span class="tool-label">Agent Vision</span></button>
+        <span id="timeBar" class="time-bar" role="group" aria-label="Simulation time control">
+          <button type="button" data-ts="0" aria-pressed="false" title="Pause agents, water, weather and Auto-Grow">Pause</button><button id="stepBtn" type="button" title="Advance one fixed 1/60 s frame (pauses first)">Step</button><button type="button" data-ts="0.25" aria-pressed="false">0.25x</button><button type="button" data-ts="1" aria-pressed="true">1x</button><button type="button" data-ts="4" aria-pressed="false">4x</button>
+        </span>
+        <output id="perfHud" class="perf-hud" title="Live renderer.info.render of the last frame (shadow pass included)">FPS –</output>
+      </div>
+      <div id="guideBar" class="guide-bar" role="region" aria-label="Founding guide">
+        <span id="guideStep" class="guide-step">Step 1/3</span>
+        <span id="guideText">Drag a city card onto the 18×18 grid. Click for a 2D plan or double-click for 3D.</span>
+        <button id="guideClose" type="button" class="flip-back" aria-label="Hide guide" title="Hide guide">&times;</button>
+      </div>
+      <div id="exploreHelp" hidden>Explore · W A S D walk · Shift runs · drag to look · Esc returns to City View</div>
+    </div>
+    <aside id="panel" aria-label="City library and status">
+      <div class="section-title lib-title"><span>Library</span><h2 id="cardsHeading">City cards</h2><button id="customCityBtn" type="button" class="add-city" aria-haspopup="dialog" title="Register a custom City DNA (simple fields or JSON) and add its card to the library">+ Custom City</button></div>
+      <div id="cardFilters" class="filters" role="group" aria-label="Filter city cards by spatial family"></div>
+      <div id="cards" class="cards" role="region" aria-labelledby="cardsHeading" tabindex="0"></div>
+      <div class="section-title controls-title"><span>Controls</span><h2 id="macroHeading">Macro-Control</h2></div>
+      <section id="macro" class="macro" aria-labelledby="macroHeading">
+        <label class="mrow" for="directive"><span>Directive</span><select id="directive"><option value="balanced">Balanced</option><option value="core">Core Intensify</option><option value="corridor">Corridor Expand</option><option value="green">Green &amp; Open</option></select></label>
+        <label class="mrow" for="density"><span>Skyline Density</span><input id="density" type="range" min="0.6" max="1.6" step="0.1" value="1.0" /><output id="densityOut" for="density">1.0x</output></label>
+        <div class="mrow mbtns"><button id="wave" type="button" title="Commit 8 frontier blocks ranked by the directive">Grow Wave (+8)</button><button id="auto" type="button" aria-pressed="false" title="Grow a wave every 350 ms">Auto-Grow</button></div>
+        <div class="mrow mbtns"><button id="fillIslandBtn" type="button" title="Develop the whole island into city, grown from the founded city DNA">Convert All to City (DNA)</button><button id="archiveBtn" type="button" title="Preserve this island as it is (full city, or with its natural coastline and forest kept) in the Archipelago World Atlas, then sail to the next island">Archive Island &amp; Next</button></div>
+      </section>
+      <details id="telemetryBox">
+        <summary>World Telemetry &amp; Log</summary>
+        <div class="tele-body">
+          <p id="stats" class="stats"></p>
+          <p id="probe" class="probe" aria-live="polite"></p>
+          <ol id="log" class="log" aria-label="Recent events"></ol>
+          <p class="muted small">Renderer: <span id="renderer"></span></p>
+        </div>
+      </details>
+    </aside>
+    <div class="map-hud">
+      <div id="miniBox"><canvas id="minimap" width="192" height="192" aria-label="Navigator: click to move the camera"></canvas><output id="miniStats"></output></div>
+      <div class="map-legends">
+        <span id="zoneLegend" class="zone-legend" hidden></span>
+        <span id="vizLegend" class="zone-legend" hidden></span>
+        <span id="visionLegend" class="zone-legend vision-legend" hidden></span>
+        <span id="weatherLegend" class="zone-legend vision-legend" hidden></span>
+        <span id="flowLegend" class="zone-legend" hidden><i style="--zc:#218c85">Slope &le;33&deg;</i><i style="--zc:#e6851a">&gt;33&deg;</i><i style="--zc:#c72e1f">&gt;45&deg;</i><i style="--zc:#5b6f8a">DNA gradient</i><i style="--zc:#a8662e">Frontier pull</i></span>
+      </div>
+      <aside id="inspector" class="inspector" aria-label="Inspector" aria-live="polite" hidden><div class="ins-head"><h2>Inspector</h2><button id="inspectorClose" type="button" class="flip-back" aria-label="Close inspector" title="Close">&times;</button></div><div id="inspectorBody"></div></aside>
+      <aside id="debugLayer" class="debug-layer" aria-label="Translucent Growth & Research Debug Layer" hidden>
+        <div class="ins-head"><h2>Growth &amp; Research Trace</h2><button id="debugClose" type="button" class="flip-back" aria-label="Close debug layer" title="Close">&times;</button></div>
+        <div class="dbg-tabs" role="tablist"><button type="button" class="pill" data-tab="growth" aria-pressed="true">Growth</button><button type="button" class="pill" data-tab="code" aria-pressed="false">Code</button><button type="button" class="pill" data-tab="research" aria-pressed="false">Research</button></div>
+        <div class="dbg-body"></div>
+      </aside>
+      <div id="cartoHud" aria-label="Compass, scale and map coordinates">
+        <svg id="compassSvg" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+          <g transform="translate(32 32)">
+          <circle r="29" class="c-ring" /><circle r="22" class="c-ring thin" />
+          <g id="compassDial" transform="rotate(0)">
+            <g class="c-ticks"><path d="M0 -29V-24M29 0H24M0 29V24M-29 0H-24" /><path class="minor" d="M20.5 -20.5L17 -17M20.5 20.5L17 17M-20.5 20.5L-17 17M-20.5 -20.5L-17 -17" /></g>
+            <path d="M0 -20L4.2 0H-4.2Z" fill="#a8652e" /><path d="M0 20L4.2 0H-4.2Z" fill="#22252b" /><circle r="1.8" fill="#fbfaf7" stroke="#22252b" stroke-width="0.8" />
+            <text y="-24.5" class="c-n">N</text><text x="25" y="0">E</text><text y="25">S</text><text x="-25" y="0">W</text>
+          </g>
+          </g>
+        </svg>
+        <div class="carto-read"><div id="scaleRow" class="scale-row"><span id="scaleBar"></span><output id="scaleLabel">1 km</output></div><output id="coordOut">Island Archipelago · 18×18</output></div>
+      </div>
+    </div>
+  </div>
+  <footer><p id="status" role="status" aria-live="polite">Loading…</p><p class="keys"><kbd>1</kbd> World <kbd>2</kbd> City <kbd>3</kbd> Explore <kbd>Z</kbd> Zones <kbd>A</kbd> Agents <kbd>P</kbd> Flow · Wheel zoom · Right drag pan</p></footer>
+  <div id="cardModal" class="card-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-backdrop" data-close="1"></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-title-wrap"><h2 id="modalTitle">City</h2><span id="modalFamily" class="modal-family"></span></div>
+        <div class="modal-acts">
+          <span class="modal-switch" role="group" aria-label="View mode">
+            <button type="button" id="modalToPlan" aria-pressed="true">2D Plan</button>
+            <button type="button" id="modalToChunk" aria-pressed="false">3D Chunk</button>
+          </span>
+          <button type="button" id="modalClose" class="flip-back" aria-label="Close" title="Close (Esc)">&times;</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="modalVisual" class="modal-visual"></div>
+        <div id="modalInfo" class="modal-info"></div>
+      </div>
+    </div>
+  </div>
+  <div id="atlasModal" class="card-modal" role="dialog" aria-modal="true" aria-labelledby="atlasTitle" hidden>
+    <div class="modal-backdrop" data-close="atlas"></div>
+    <div class="modal-card atlas-card">
+      <div class="modal-head">
+        <div class="modal-title-wrap"><h2 id="atlasTitle">Archipelago World Atlas</h2><span class="modal-family">Archived Islands &amp; Cities</span></div>
+        <button type="button" id="atlasClose" class="flip-back" aria-label="Close World Atlas" title="Close (Esc)">&times;</button>
+      </div>
+      <div id="atlasGrid" class="atlas-grid"></div>
+    </div>
+  </div>
+  <div id="cityApiModal" class="card-modal" role="dialog" aria-modal="true" aria-labelledby="cityApiTitle" hidden>
+    <div class="modal-backdrop" data-close="api"></div>
+    <div class="modal-card api-card">
+      <div class="modal-head">
+        <div class="modal-title-wrap"><h2 id="cityApiTitle">Custom City DNA</h2><span class="modal-family">Fixed pipeline: placement → network → zoning → morphology → flora &amp; narrative</span></div>
+        <button type="button" id="cityApiClose" class="flip-back" aria-label="Close" title="Close (Esc)">&times;</button>
+      </div>
+      <form id="cityApiForm" class="api-body" novalidate>
+        <div class="api-tabs" role="group" aria-label="Spec input mode"><button type="button" class="pill" data-api-tab="ai" aria-pressed="false">AI Search (ChatGPT / Gemini)</button><button type="button" class="pill" data-api-tab="fields" aria-pressed="true">Simple fields</button><button type="button" class="pill" data-api-tab="json" aria-pressed="false">JSON spec</button></div>
+        <div class="api-pane api-ai" data-pane="ai" hidden>
+          <label class="wide">City / Urbanism Search<span class="ai-search-row"><input name="aiQuery" maxlength="80" placeholder="e.g. Dubrovnik, Suzhou, Reykjavik, Prague…" /><button type="button" id="aiRunBtn" class="ai-run-btn">Search &amp; Generate</button></span></label>
+          <label>AI Provider<select name="aiProvider"><option value="openai">OpenAI (ChatGPT)</option><option value="gemini">Google Gemini</option><option value="offline">Local Demo (No API Key)</option></select></label>
+          <label>Model<input name="aiModel" maxlength="60" value="gpt-4o-mini" /></label>
+          <label class="wide">API Key (stored locally in browser only)<input name="aiKey" type="password" autocomplete="off" placeholder="sk-... or AIza... (or choose Local Demo)" /></label>
+          <ol id="aiPipeline" class="ai-pipeline" aria-live="polite"></ol>
+        </div>
+        <div class="api-pane api-fields" data-pane="fields">
+          <label>City name<input name="name" maxlength="40" value="Zermatt (Alpine)" /></label>
+          <label>Category<select name="category"><option value="grid">grid</option><option value="canal">canal</option><option value="radial">radial</option><option value="hillside" selected>hillside</option><option value="organic">organic</option><option value="polycentric">polycentric</option></select></label>
+          <label>Density / height<span class="api-range"><input name="density" type="range" min="0.5" max="2" step="0.1" value="0.8" /><output id="apiDensityOut">0.8x</output></span></label>
+          <label>Card colour<input name="cardColor" type="color" value="#5b6f8a" /></label>
+          <label class="wide">Descriptor<input name="descriptor" maxlength="120" value="Chalet terraces stepping up an alpine valley flank" /></label>
+        </div>
+        <div class="api-pane" data-pane="json" hidden><textarea name="json" rows="14" spellcheck="false" aria-label="City DNA JSON spec"></textarea></div>
+        <p class="api-hint">Missing fields come from a built-in template of the same category; numbers are clamped to their spatial ranges. Console API: <code>__reboot.registerCity(spec)</code> · <code>__reboot.listCities()</code> · <code>__reboot.citySchema()</code></p>
+        <output id="cityApiOut" class="api-out" aria-live="polite"></output>
+        <div class="api-acts"><button type="submit" class="api-submit">Register &amp; Add to Library</button></div>
+      </form>
+    </div>
+  </div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

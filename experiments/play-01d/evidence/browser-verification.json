@@ -1,0 +1,427 @@
+{
+  "task": "PLAY-01D browser verification",
+  "testedAt": "2026-11-22T03:42:38.257Z",
+  "checks": [
+    {
+      "id": "geometry-parity",
+      "text": "PLAY-01D initial chunk geometry signatures equal PLAY-01C/01B",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "no-cell-rectangle",
+      "text": "the visible discovery edge mostly no longer follows the computational cell perimeter (share near perimeter falls well below PLAY-01C)",
+      "pass": true,
+      "detail": {
+        "playC": {
+          "edgePixels": 1517,
+          "nearCellPerimeter": 1517,
+          "share": 1
+        },
+        "playD": {
+          "edgePixels": 2262,
+          "nearCellPerimeter": 1062,
+          "share": 0.469
+        },
+        "visibility": {
+          "visibleOutsideData": 0,
+          "dataPixels": 131072,
+          "visibleShare": 0.755,
+          "hiddenComputedShare": 0.245,
+          "buildMs": 32
+        },
+        "seed1009": {
+          "edgePixels": 1832,
+          "nearCellPerimeter": 978,
+          "share": 0.534
+        }
+      }
+    },
+    {
+      "id": "respects-data",
+      "text": "nothing outside computed data is ever shown; hidden computed data is reported separately",
+      "pass": true,
+      "detail": {
+        "visibleOutsideData": 0,
+        "dataPixels": 131072,
+        "visibleShare": 0.755,
+        "hiddenComputedShare": 0.245,
+        "buildMs": 32
+      }
+    },
+    {
+      "id": "natural-terrain",
+      "text": "known natural terrain (visible, no building within 60 m) exists and is distinct from unexplored slate",
+      "pass": true,
+      "detail": {
+        "samples": 232
+      }
+    },
+    {
+      "id": "transition-commit",
+      "text": "a real pull from Manhattan territory surveys c_-3_1 with a recorded negotiation (yield, adopt, junction rules)",
+      "pass": true,
+      "detail": {
+        "chunkId": "c_-3_1",
+        "status": "transition",
+        "primary": "manhattanGrid",
+        "secondary": "veniceWaterNetwork",
+        "parentSide": "minZ",
+        "rules": {
+          "keep-base": 47,
+          "adopt-canal": 1,
+          "adopt-street": 51,
+          "junction-dissolved": 43,
+          "negotiated-junction": 6,
+          "refuse-shallow-crossing": 2,
+          "refuse-stitch": 22,
+          "stitch-connector": 1,
+          "yield-base": 107,
+          "keep-access-spine": 1
+        },
+        "ms": 2381
+      }
+    },
+    {
+      "id": "status-shows-rules",
+      "text": "the status line reports the real negotiation, not a colour change",
+      "pass": true,
+      "detail": "Committed region c_-3_1 · Manhattan streets met Venice influence: 47 kept, 107 yielded, 51 adopted, 6 new junctions"
+    },
+    {
+      "id": "browser-replay",
+      "text": "the browser growth history (survey + pull lots + transition survey) replays exactly in Node",
+      "pass": true,
+      "detail": {
+        "browser": "dad2dc05",
+        "node": "dad2dc05"
+      }
+    },
+    {
+      "id": "replay-skip",
+      "text": "construction Replay/Skip changes no geometry and sends no request",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "undo",
+      "text": "Undo of the pull gesture restores the exact post-north world and its discovery (transition region gone)",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "undo-all",
+      "text": "second Undo restores the initial world",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "recording",
+      "text": "a real screencast covers the survey and the transition pull",
+      "pass": true,
+      "detail": {
+        "frames": 727
+      }
+    },
+    {
+      "id": "seed-switch",
+      "text": "interrupted seed switch: stale world discarded, camera stays navigable, mask matches the new world",
+      "pass": true,
+      "detail": {
+        "seed": 6202,
+        "discovery": false,
+        "discarded": 1,
+        "mask": [
+          "c_-4_0"
+        ],
+        "regions": [
+          "c_-4_0"
+        ]
+      }
+    },
+    {
+      "id": "same-region-debug",
+      "text": "with debug rendering the transition region c_-3_1 has identical geometry signatures to the normal run",
+      "pass": true,
+      "detail": {
+        "normal": "{\"height\":\"73CB1787\",\"water\":\"DA6E17E0\",\"network\":\"BAA9A324\",\"blocks\":\"A0F98B6A\",\"parcels\":\"CE10CDFE\",\"buildings\":\"A135C08B\",\"ramps\":\"4FCD6391\"}"
+      }
+    },
+    {
+      "id": "seed-1009",
+      "text": "seed 1009 initializes with feature-derived coverage",
+      "pass": true,
+      "detail": {
+        "hash": "577c3c0e",
+        "regions": 2,
+        "share": 0.534,
+        "edgePixels": 1832,
+        "nearCellPerimeter": 978
+      }
+    },
+    {
+      "id": "no-errors",
+      "text": "no page or console errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "performance": {
+    "hover": {
+      "pointerToFeedbackMs": {
+        "n": 80,
+        "p50": 0.1,
+        "p95": 0.1,
+        "max": 0.2
+      },
+      "frameIntervalMs": {
+        "n": 80,
+        "p50": 7,
+        "p95": 13.9,
+        "max": 14.5
+      }
+    },
+    "growth": {
+      "timeToFirstRealCommitMs": 7847,
+      "commitRequestToCommitMs": [
+        [
+          "touch",
+          "region",
+          7830
+        ],
+        [
+          "pull",
+          "lot",
+          19
+        ],
+        [
+          "pull",
+          "region",
+          6254
+        ]
+      ],
+      "betweenCommitsMs": [
+        4613,
+        6354
+      ],
+      "frameIntervalMs": {
+        "n": 2976,
+        "p50": 7,
+        "p95": 7.8,
+        "max": 166.9
+      },
+      "drawMs": {
+        "n": 2968,
+        "p50": 0.3,
+        "p95": 1.9,
+        "max": 34.4
+      },
+      "longTasksOver50": [],
+      "maskBuildMs": [
+        32,
+        42.3,
+        44.2
+      ],
+      "maskStampMs": {
+        "n": 1,
+        "p50": 6,
+        "p95": 6,
+        "max": 6
+      },
+      "heapBytes": 43389556
+    }
+  },
+  "captures": [
+    {
+      "file": "play-01d-frontier-before.png",
+      "state": "before · PLAY-01C blurred region squares",
+      "seed": 6202,
+      "view": {
+        "s": 0.3,
+        "ox": -5900,
+        "oz": -950
+      }
+    },
+    {
+      "file": "play-01d-frontier-after.png",
+      "state": "after · coverage derived from streets, buildings and survey points",
+      "seed": 6202,
+      "view": {
+        "s": 0.3,
+        "ox": -5900,
+        "oz": -950
+      }
+    },
+    {
+      "file": "play-01d-transition-growing.png",
+      "state": "pull from Manhattan territory reaches unexplored c_-3_1: survey computing",
+      "seed": 6202,
+      "view": {
+        "s": 0.3,
+        "ox": -5900,
+        "oz": -950
+      }
+    },
+    {
+      "file": "play-01d-transition-construction.png",
+      "state": "GROWTH-02A playback of the negotiated region (parcel stage)",
+      "seed": 6202,
+      "view": {
+        "s": 0.3,
+        "ox": -5900,
+        "oz": -950
+      }
+    },
+    {
+      "file": "play-01d-transition-after.png",
+      "state": "after: Manhattan grid continuing into Venice influence (normal rendering, no DNA colours)",
+      "seed": 6202,
+      "view": {
+        "s": 0.3,
+        "ox": -5900,
+        "oz": -950
+      }
+    },
+    {
+      "file": "play-01d-transition-zoom.png",
+      "state": "transition region c_-3_1, normal rendering",
+      "seed": 6202,
+      "view": {
+        "s": 0.85,
+        "ox": -3640,
+        "oz": 420
+      }
+    },
+    {
+      "file": "play-01d-debug-dna.png",
+      "state": "debug: Venice influence (heat), kept (dark) / adopted (blue) / stitch (purple) streets, yields (red x), junctions (orange rings)",
+      "seed": 6202,
+      "view": {
+        "s": 0.85,
+        "ox": -3640,
+        "oz": 420
+      }
+    },
+    {
+      "file": "play-01d-frontier-1009.png",
+      "state": "seed 1009 coverage",
+      "seed": 1009
+    },
+    {
+      "file": "play-01d-compare-pure-hybrid.png",
+      "state": "A pure Manhattan · B pure Venice · C transition, same terrain c_-3_1"
+    }
+  ],
+  "errors": [],
+  "frontier": {
+    "playC": {
+      "edgePixels": 1517,
+      "nearCellPerimeter": 1517,
+      "share": 1
+    },
+    "playD": {
+      "edgePixels": 2262,
+      "nearCellPerimeter": 1062,
+      "share": 0.469
+    },
+    "visibility": {
+      "visibleOutsideData": 0,
+      "dataPixels": 131072,
+      "visibleShare": 0.755,
+      "hiddenComputedShare": 0.245,
+      "buildMs": 32
+    },
+    "seed1009": {
+      "edgePixels": 1832,
+      "nearCellPerimeter": 978,
+      "share": 0.534
+    }
+  },
+  "run": {
+    "commits": [
+      {
+        "interaction": "touch",
+        "target": {
+          "kind": "region",
+          "chunkId": "c_-3_0",
+          "gx": -3,
+          "gy": 0,
+          "parentChunkId": "c_-4_0"
+        },
+        "ms": 7830,
+        "workerMs": 7569,
+        "at": 19826.79999999702
+      },
+      {
+        "interaction": "pull",
+        "target": {
+          "owner": "c_-3_0",
+          "parcelId": "B17hd8br04w8n3i-P1h5x4x311m7goy",
+          "blockId": "B17hd8br04w8n3i"
+        },
+        "ms": 19,
+        "workerMs": 18,
+        "at": 24439.79999999702
+      },
+      {
+        "interaction": "pull",
+        "target": {
+          "kind": "region",
+          "chunkId": "c_-3_1",
+          "gx": -3,
+          "gy": 1,
+          "parentChunkId": "c_-3_0"
+        },
+        "ms": 6254,
+        "workerMs": 5915,
+        "at": 30793.69999998808
+      }
+    ],
+    "status": "Committed region c_-3_1 · Manhattan streets met Venice influence: 47 kept, 107 yielded, 51 adopted, 6 new junctions",
+    "hash": "dad2dc05",
+    "log": [
+      {
+        "chunkId": "c_-3_0",
+        "status": "transition",
+        "primary": "manhattanGrid",
+        "secondary": "veniceWaterNetwork",
+        "parentSide": "minX",
+        "rules": {
+          "keep-base": 147
+        },
+        "ms": 3335
+      },
+      {
+        "chunkId": "c_-3_1",
+        "status": "transition",
+        "primary": "manhattanGrid",
+        "secondary": "veniceWaterNetwork",
+        "parentSide": "minZ",
+        "rules": {
+          "keep-base": 47,
+          "adopt-canal": 1,
+          "adopt-street": 51,
+          "junction-dissolved": 43,
+          "negotiated-junction": 6,
+          "refuse-shallow-crossing": 2,
+          "refuse-stitch": 22,
+          "stitch-connector": 1,
+          "yield-base": 107,
+          "keep-access-spine": 1
+        },
+        "ms": 2381
+      }
+    ],
+    "longTasks": [],
+    "mask": [
+      32.00000001490116,
+      42.30000001192093,
+      44.19999997317791
+    ],
+    "stamp": [
+      6
+    ],
+    "heap": 43389556
+  },
+  "regionSig": "{\"height\":\"73CB1787\",\"water\":\"DA6E17E0\",\"network\":\"BAA9A324\",\"blocks\":\"A0F98B6A\",\"parcels\":\"CE10CDFE\",\"buildings\":\"A135C08B\",\"ramps\":\"4FCD6391\"}"
+}

@@ -1,0 +1,446 @@
+{
+  "task": "HYBRID-06 Local Density Control",
+  "testedAt": "2026-11-15T23:07:44.688Z",
+  "checks": [
+    {
+      "name": "P0 · HYBRID-01.5 check 12 audit: the refine-off network signature changed only by the HYBRID-02B bridge-identity tags — removing them reproduces the recorded HYBRID-01 signature 9DDC91B1 exactly; blocks / parcels / buildings identical (E5CEF26C / 607DC5E4 / 85A9E86F)",
+      "pass": true,
+      "detail": "{\"raw\":\"57509F68\",\"withoutTags\":\"9DDC91B1\",\"taggedEdges\":21}"
+    },
+    {
+      "name": "N1 · no density = the HYBRID-05.1 city exactly (signatures of scenario A unchanged; an empty stroke list is the same input); density does not enter earlier draft keys",
+      "pass": true,
+      "detail": "{\"network\":\"F3FF553F\",\"blocks\":\"94D36D77\",\"parcels\":\"1A5A6F4D\",\"buildings\":\"77825712\"}"
+    },
+    {
+      "name": "N2 · roads, canals, water and bridges are never modified (network and block signatures, bridge decks, water area and canal length identical to A); B and C are valid: no building in water, no road through a building, no invalid lot",
+      "pass": true,
+      "detail": "{\"network\":[\"F3FF553F\",\"F3FF553F\",\"F3FF553F\"],\"buildings\":[\"77825712\",\"0F5A1E2E\",\"545122AE\"]}"
+    },
+    {
+      "name": "N3 · B (denser near the Manhattan grid) changes real buildings inside the brush: more floor area (FAR) and taller buildings, never fewer buildings or less coverage; no change outside the brush",
+      "pass": true,
+      "detail": "{\"A\":{\"parcels\":34,\"lotAreaM2\":4991,\"buildings\":28,\"builtLots\":28,\"footprintM2\":3512,\"siteCoverage\":0.704,\"floorAreaM2\":94649,\"far\":18.96,\"meanFloors\":26.5,\"meanFootprintM2\":125},\"B\":{\"parcels\":34,\"lotAreaM2\":4991,\"buildings\":29,\"builtLots\":29,\"footprintM2\":3576,\"siteCoverage\":0.716,\"floorAreaM2\":107670,\"far\":21.57,\"meanFloors\":30,\"meanFootprintM2\":123},\"changes\":{\"removed\":0,\"added\":1,\"heightOnly\":26,\"outside\":{\"removed\":0,\"added\":0,\"heightOnly\":0,\"maxBeyondEdgeM\":0},\"lots\":{\"removed\":0,\"added\":0}}}"
+    },
+    {
+      "name": "N4 · C (sparser along the K1 waterfront) removes and enlarges buildings inside the brush (fewer buildings, wider lots, lower coverage and FAR, larger mean footprint); the few changes outside the brush lie on frontage runs crossing its edge (within 40 m of it) and are reported",
+      "pass": true,
+      "detail": "{\"A\":{\"parcels\":38,\"lotAreaM2\":5289,\"buildings\":31,\"builtLots\":31,\"footprintM2\":3753,\"siteCoverage\":0.71,\"floorAreaM2\":88738,\"far\":16.78,\"meanFloors\":23.6,\"meanFootprintM2\":121},\"C\":{\"parcels\":30,\"lotAreaM2\":5267,\"buildings\":21,\"builtLots\":21,\"footprintM2\":3339,\"siteCoverage\":0.634,\"floorAreaM2\":73725,\"far\":14,\"meanFloors\":22.1,\"meanFootprintM2\":159},\"changes\":{\"removed\":36,\"added\":27,\"heightOnly\":3,\"outside\":{\"removed\":8,\"added\":9,\"heightOnly\":0,\"maxBeyondEdgeM\":24},\"lots\":{\"removed\":47,\"added\":40}}}"
+    },
+    {
+      "name": "N5 · occupancy is monotonic per lot (each lot keeps its own stable random draw): on unchanged lots, \"denser\" only adds buildings and \"sparser\" only removes them",
+      "pass": true,
+      "detail": "{\"B\":{\"lost\":0,\"gained\":1},\"C\":{\"lost\":0,\"gained\":0}}"
+    },
+    {
+      "name": "N6 · Manhattan and Venice expression stays recognisable: no building above 48 floors (Manhattan max 32 × 1.5); the Venice-zone mean height stays within 10 % of A; Manhattan stays more than twice as tall on average as Venice in every scenario (zone = building centroid; lots on the district edge carry the Manhattan rule even in A, hence Venice-zone maxima of 20 floors in A)",
+      "pass": true,
+      "detail": "{\"A\":{\"manhattan\":{\"n\":484,\"maxFloors\":32,\"meanFloors\":21.4},\"venice\":{\"n\":729,\"maxFloors\":20,\"meanFloors\":3.2}},\"B\":{\"manhattan\":{\"n\":485,\"maxFloors\":41,\"meanFloors\":21.6},\"venice\":{\"n\":729,\"maxFloors\":20,\"meanFloors\":3.2}},\"C\":{\"manhattan\":{\"n\":475,\"maxFloors\":32,\"meanFloors\":21.3},\"venice\":{\"n\":729,\"maxFloors\":20,\"meanFloors\":3.2}}}"
+    },
+    {
+      "name": "N7 · deterministic: strokes in another order, a repeated Apply, and the reused-blocks path vs a full generation all give identical signatures and render geometry",
+      "pass": true,
+      "detail": "{\"B\":\"0F5A1E2E\",\"C\":\"545122AE\"}"
+    },
+    {
+      "name": "N8 · scenario snapshot carries the density strokes (Save State field `density` and the effective input); regenerating it from scratch gives the same city",
+      "pass": true,
+      "detail": "[{\"x\":2012,\"z\":1068,\"r\":60,\"s\":0.8}]"
+    },
+    {
+      "name": "N9 · Apply duration: a density-only Apply reuses the cached blocks and regenerates lots + buildings (well under a full generation)",
+      "pass": true,
+      "detail": "{\"fullMs\":2327,\"densityApplyReusedMs\":[1305,1156],\"densityApplyFullMs\":[2110,2042]}"
+    },
+    {
+      "name": "P1 · shared generators (building, parcel, block, network), Twin World, film, environment.js and hybrid-core unchanged (sha256 vs the snapshot before HYBRID-06)",
+      "pass": true,
+      "detail": "95 files; changed []"
+    },
+    {
+      "name": "B1 · page A = Node A (procedural density baseline), saved as scenario A",
+      "pass": true,
+      "detail": "{\"network\":\"F3FF553F\",\"blocks\":\"94D36D77\",\"parcels\":\"1A5A6F4D\",\"buildings\":\"77825712\"}"
+    },
+    {
+      "name": "B2 · painting stores a world-space stroke and shows a lightweight preview (lots under the field) without generating anything (applied city unchanged, worker idle)",
+      "pass": true,
+      "detail": "{\"draft\":[{\"x\":2012,\"z\":1068,\"r\":60,\"s\":0.8}],\"preview\":{\"strokes\":1,\"lots\":29,\"up\":29,\"down\":0},\"paintMs\":[0.1]}"
+    },
+    {
+      "name": "B3 · Apply regenerates through the worker (blocks reused, lots + buildings regenerated) = Node B; roads / water / bridges unchanged",
+      "pass": true,
+      "detail": "Apply 1506 ms (worker 1166 ms)"
+    },
+    {
+      "name": "B4 · Reset to Procedural removes the stroke under the brush; Decrease strokes along K1 → Apply = Node C",
+      "pass": true,
+      "detail": "Apply 1508 ms; draft [{\"x\":1935,\"z\":1218,\"r\":55,\"s\":-0.8},{\"x\":2035,\"z\":1214,\"r\":55,\"s\":-0.8}]"
+    },
+    {
+      "name": "B5 · Compare: B and C against A show the real building changes (new / removed footprints and, for B, buildings with a new height only, drawn amber) but no road, bridge or canal difference; the page summary = Node",
+      "pass": true,
+      "detail": "{\"BA\":{\"added\":{\"cell\":1,\"study\":1},\"removed\":{\"cell\":0,\"study\":0},\"perturbedWithin5cm\":0,\"heightChanged\":{\"cell\":26,\"study\":26}},\"CA\":{\"added\":{\"cell\":27,\"study\":27},\"removed\":{\"cell\":36,\"study\":36},\"perturbedWithin5cm\":0,\"heightChanged\":{\"cell\":3,\"study\":3}}}"
+    },
+    {
+      "name": "B6 · Restore B (density restored in the draft, nothing to Apply); Verify regenerates C from scratch identically; Save state carries `density` and Load state + Apply reproduces B in a new page",
+      "pass": true,
+      "detail": "{\"verify\":true,\"saved\":[{\"x\":2012,\"z\":1068,\"r\":60,\"s\":0.8}],\"load\":\"0F5A1E2E\"}"
+    },
+    {
+      "name": "B7 · Undo returns to the previous applied city (C); Edit Roads still previews; Edit Canal still has K1; Reset clears density, canal and edits",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "B8 · performance: density Apply ≤ 2.5 s in the page; painting ≤ 5 ms per stroke; drag frames ≤ 50 ms; no browser errors",
+      "pass": true,
+      "detail": "{\"applyB\":1506,\"applyC\":1508,\"applies\":[1977,2286,1307,1278,1940],\"maxDragFrameMs\":2.4,\"paintMs\":[0.1,0.1,0,0.1],\"errors\":[]}"
+    }
+  ],
+  "audit": {
+    "recordedHybrid01": "9DDC91B1",
+    "raw": "57509F68",
+    "withoutIdentityTags": "9DDC91B1",
+    "taggedEdges": 21,
+    "blocksPartsBuildings": [
+      "E5CEF26C",
+      "607DC5E4",
+      "85A9E86F"
+    ],
+    "snapshots": {
+      "pre-HYBRID-02": "9DDC91B1",
+      "pre-HYBRID-02B": "9DDC91B1",
+      "pre-HYBRID-03": "57509F68"
+    },
+    "verdict": "outdated expected signature after a legitimate metadata-only change (HYBRID-02B bridge-identity tags in edge source text); geometry identical; not a functional regression"
+  },
+  "inputs": {
+    "worldSeed": 6202,
+    "canal": {
+      "points": [
+        {
+          "x": 2090,
+          "z": 1212
+        },
+        {
+          "x": 1990,
+          "z": 1215
+        },
+        {
+          "x": 1860,
+          "z": 1225
+        }
+      ]
+    },
+    "bridgeEdits": {
+      "C1": {
+        "anchor": {
+          "x": 1950,
+          "z": 925
+        }
+      }
+    },
+    "strokes": {
+      "B": [
+        {
+          "x": 2012,
+          "z": 1068,
+          "r": 60,
+          "s": 0.8
+        }
+      ],
+      "C": [
+        {
+          "x": 1935,
+          "z": 1218,
+          "r": 55,
+          "s": -0.8
+        },
+        {
+          "x": 2035,
+          "z": 1214,
+          "r": 55,
+          "s": -0.8
+        }
+      ]
+    },
+    "rules": {
+      "maxStrokes": 40,
+      "radiusM": {
+        "min": 20,
+        "max": 160,
+        "default": 60
+      },
+      "strength": {
+        "min": 0.1,
+        "max": 1,
+        "default": 0.6
+      },
+      "levelStep": 0.05,
+      "depthScale": 0.5,
+      "floorsScale": 0.5,
+      "frontageDenser": 0,
+      "frontageSparser": 0.6
+    }
+  },
+  "experiments": {
+    "A": {
+      "metricsB": {
+        "parcels": 34,
+        "lotAreaM2": 4991,
+        "buildings": 28,
+        "builtLots": 28,
+        "footprintM2": 3512,
+        "siteCoverage": 0.704,
+        "floorAreaM2": 94649,
+        "far": 18.96,
+        "meanFloors": 26.5,
+        "meanFootprintM2": 125
+      },
+      "metricsC": {
+        "parcels": 38,
+        "lotAreaM2": 5289,
+        "buildings": 31,
+        "builtLots": 31,
+        "footprintM2": 3753,
+        "siteCoverage": 0.71,
+        "floorAreaM2": 88738,
+        "far": 16.78,
+        "meanFloors": 23.6,
+        "meanFootprintM2": 121
+      },
+      "cell": {
+        "parcels": 1414,
+        "lotAreaM2": 210735,
+        "buildings": 1213,
+        "builtLots": 1213,
+        "footprintM2": 128367,
+        "siteCoverage": 0.609,
+        "floorAreaM2": 1499569,
+        "far": 7.12,
+        "meanFloors": 10.4,
+        "meanFootprintM2": 106
+      },
+      "ms": {
+        "route": 11,
+        "grid": 142,
+        "network": 524,
+        "urban": 1625,
+        "buildings": 1365,
+        "total": 2327
+      }
+    },
+    "B": {
+      "metrics": {
+        "parcels": 34,
+        "lotAreaM2": 4991,
+        "buildings": 29,
+        "builtLots": 29,
+        "footprintM2": 3576,
+        "siteCoverage": 0.716,
+        "floorAreaM2": 107670,
+        "far": 21.57,
+        "meanFloors": 30,
+        "meanFootprintM2": 123
+      },
+      "cell": {
+        "parcels": 1414,
+        "lotAreaM2": 210735,
+        "buildings": 1214,
+        "builtLots": 1214,
+        "footprintM2": 128430,
+        "siteCoverage": 0.609,
+        "floorAreaM2": 1512590,
+        "far": 7.18,
+        "meanFloors": 10.5,
+        "meanFootprintM2": 106
+      },
+      "changes": {
+        "removed": 0,
+        "added": 1,
+        "heightOnly": 26,
+        "outside": {
+          "removed": 0,
+          "added": 0,
+          "heightOnly": 0,
+          "maxBeyondEdgeM": 0
+        },
+        "lots": {
+          "removed": 0,
+          "added": 0
+        }
+      },
+      "ms": {
+        "route": 0,
+        "grid": 0,
+        "network": 0,
+        "urban": 1276,
+        "buildings": 1276,
+        "total": 1305,
+        "reusedUrban": true
+      },
+      "wallMs": 1319,
+      "fullWallMs": 2110
+    },
+    "C": {
+      "metrics": {
+        "parcels": 30,
+        "lotAreaM2": 5267,
+        "buildings": 21,
+        "builtLots": 21,
+        "footprintM2": 3339,
+        "siteCoverage": 0.634,
+        "floorAreaM2": 73725,
+        "far": 14,
+        "meanFloors": 22.1,
+        "meanFootprintM2": 159
+      },
+      "cell": {
+        "parcels": 1407,
+        "lotAreaM2": 210938,
+        "buildings": 1204,
+        "builtLots": 1204,
+        "footprintM2": 128124,
+        "siteCoverage": 0.607,
+        "floorAreaM2": 1488453,
+        "far": 7.06,
+        "meanFloors": 10.3,
+        "meanFootprintM2": 106
+      },
+      "changes": {
+        "removed": 36,
+        "added": 27,
+        "heightOnly": 3,
+        "outside": {
+          "removed": 8,
+          "added": 9,
+          "heightOnly": 0,
+          "maxBeyondEdgeM": 24
+        },
+        "lots": {
+          "removed": 47,
+          "added": 40
+        }
+      },
+      "ms": {
+        "route": 0,
+        "grid": 0,
+        "network": 0,
+        "urban": 1132,
+        "buildings": 1132,
+        "total": 1156,
+        "reusedUrban": true
+      },
+      "wallMs": 1169,
+      "fullWallMs": 2042
+    }
+  },
+  "monotonic": {
+    "B": {
+      "lost": 0,
+      "gained": 1
+    },
+    "C": {
+      "lost": 0,
+      "gained": 0
+    }
+  },
+  "dna": {
+    "A": {
+      "manhattan": {
+        "n": 484,
+        "maxFloors": 32,
+        "meanFloors": 21.4
+      },
+      "venice": {
+        "n": 729,
+        "maxFloors": 20,
+        "meanFloors": 3.2
+      }
+    },
+    "B": {
+      "manhattan": {
+        "n": 485,
+        "maxFloors": 41,
+        "meanFloors": 21.6
+      },
+      "venice": {
+        "n": 729,
+        "maxFloors": 20,
+        "meanFloors": 3.2
+      }
+    },
+    "C": {
+      "manhattan": {
+        "n": 475,
+        "maxFloors": 32,
+        "meanFloors": 21.3
+      },
+      "venice": {
+        "n": 729,
+        "maxFloors": 20,
+        "meanFloors": 3.2
+      }
+    }
+  },
+  "performance": {
+    "fullMs": 2327,
+    "densityApplyReusedMs": [
+      1305,
+      1156
+    ],
+    "densityApplyFullMs": [
+      2110,
+      2042
+    ]
+  },
+  "screenshots": {
+    "hybrid-06-a-procedural-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-06-a-procedural-after.png",
+      "caption": "HYBRID-06, world seed 6202, cell (2, 1), canal K1 [{\"x\":2090,\"z\":1212},{\"x\":1990,\"z\":1215},{\"x\":1860,\"z\":1225}], C1 at (1950, 925); A · procedural density (no density strokes), View mode"
+    },
+    "hybrid-06-b-brush-debug.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-06-b-brush-debug.png",
+      "caption": "HYBRID-06, world seed 6202, cell (2, 1), canal K1 [{\"x\":2090,\"z\":1212},{\"x\":1990,\"z\":1215},{\"x\":1860,\"z\":1225}], C1 at (1950, 925); Edit Density · Increase brush (r 60 m, strength 0.8) painted near the Manhattan grid: draft preview (green lots), nothing generated yet"
+    },
+    "hybrid-06-b-denser-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-06-b-denser-after.png",
+      "caption": "HYBRID-06, world seed 6202, cell (2, 1), canal K1 [{\"x\":2090,\"z\":1212},{\"x\":1990,\"z\":1215},{\"x\":1860,\"z\":1225}], C1 at (1950, 925); B · denser near the Manhattan grid (stroke (2012, 1068), r 60 m, +0.8), View mode, same camera as A"
+    },
+    "hybrid-06-c-sparser-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-06-c-sparser-after.png",
+      "caption": "HYBRID-06, world seed 6202, cell (2, 1), canal K1 [{\"x\":2090,\"z\":1212},{\"x\":1990,\"z\":1215},{\"x\":1860,\"z\":1225}], C1 at (1950, 925); C · sparser along the K1 waterfront (two strokes r 55 m, −0.8), View mode, same camera as A"
+    },
+    "hybrid-06-b-vs-a-compare.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-06-b-vs-a-compare.png",
+      "caption": "HYBRID-06, world seed 6202, cell (2, 1), canal K1 [{\"x\":2090,\"z\":1212},{\"x\":1990,\"z\":1215},{\"x\":1860,\"z\":1225}], C1 at (1950, 925); Compare · B against A: changed buildings only inside the brush (green new / red removed); no road, bridge or water difference"
+    },
+    "hybrid-06-c-vs-a-compare.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-06-c-vs-a-compare.png",
+      "caption": "HYBRID-06, world seed 6202, cell (2, 1), canal K1 [{\"x\":2090,\"z\":1212},{\"x\":1990,\"z\":1215},{\"x\":1860,\"z\":1225}], C1 at (1950, 925); Compare · C against A: fewer, larger buildings along the K1 waterfront"
+    },
+    "hybrid-06-metrics-debug.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-06-metrics-debug.png",
+      "caption": "HYBRID-06, world seed 6202, cell (2, 1), canal K1 [{\"x\":2090,\"z\":1212},{\"x\":1990,\"z\":1215},{\"x\":1860,\"z\":1225}], C1 at (1950, 925); Scenario table: A / B / C final metrics incl. density strokes, footprint and floor area"
+    }
+  },
+  "browser": {
+    "applyB": 1506,
+    "applyC": 1508,
+    "applies": [
+      1977,
+      2286,
+      1307,
+      1278,
+      1940
+    ],
+    "maxDragFrameMs": 2.4,
+    "paintMs": [
+      0.1,
+      0.1,
+      0,
+      0.1
+    ]
+  }
+}

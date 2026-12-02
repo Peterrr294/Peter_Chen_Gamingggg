@@ -57,6 +57,13 @@ export const NETWORK_COMMON = Object.freeze({
   simplifyTolerance: 3, // m; least-cost paths are simplified only if the chord stays valid
 });
 
+// GROWTH-01B connectivity policy (used only inside withConnectivityPolicy('G01B', ...); CONNECTIVITY below is unchanged).
+// Link threshold = NETWORK_COMMON.minComponentLength (every retained piece is a demand); land route around water bounded
+// by search cost (same as the mountain road) and by built length. Test assumptions (A).
+export const CONNECTIVITY_G01B = Object.freeze({
+  landRouteAroundWater: { maxSearchCost: 12000, maxLengthM: 400 },
+});
+
 // 03.2 connectivity: surface mountain roads first, tunnels only when justified.
 // Engineering values are test assumptions (A), not design-code values.
 export const CONNECTIVITY = Object.freeze({
@@ -110,6 +117,14 @@ export const STRATEGIES = Object.freeze({
     label: 'Organic',
     maxSlopeDeg: 20, // = low-suitability limit; lanes may climb where a grid cannot
     widths: { primary: 8, lane: 4 },
+    // TWIN-04 (used only with growth.entryBridges): one bridge may join a cross-city gate across a river.
+    entryBridges: {
+      maxBridgeSpan: 80, // m of continuous water; the grid strategy's bridge limit
+      maxBridgeGrade: 0.06, // rise / span between the two abutments; the baseline ramp profile of the growing world
+      waterCostFactor: 12, // search cost of one water cell relative to flat land (keeps the crossing short)
+      // Joins stay few: one per shared edge; after the first join of a region a further gate joins only if its new road is at
+      // most laneMaxLength m (an ordinary lane), so no trunk is traced between gates along the city edge.
+    },
     slopePenalty: 3, // cost × (1 + p·(slope/max)²)
     climbPenalty: 0.5, // cost per metre of height change
     reuseDiscount: 0.35, // cost multiplier on existing network cells (paths merge into trunks)

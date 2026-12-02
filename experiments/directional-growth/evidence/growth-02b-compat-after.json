@@ -1,0 +1,422 @@
+{
+ "task": "GROWTH-01B compatibility battery",
+ "name": "growth-02b-compat-after",
+ "multiOrigin": {
+  "1009": {
+   "c_-1_-5": {
+    "dna": "lisbonHillCore",
+    "height": "D8AAAF4B",
+    "water": "A06D2D7C",
+    "network": "94280ECF",
+    "blocks": "69F9BBA3",
+    "parcels": "D828040F",
+    "buildings": "7AC254EE"
+   },
+   "c_-1_2": {
+    "dna": "fezOrganicCore",
+    "height": "0D6C98EB",
+    "water": "86537BFD",
+    "network": "80D04BB1",
+    "blocks": "8015C79F",
+    "parcels": "90803530",
+    "buildings": "5A51C922"
+   },
+   "c_-4_-1": {
+    "dna": "amsterdamCanalRing",
+    "height": "CAEF60B6",
+    "water": "BB2884C2",
+    "network": "C375669E",
+    "blocks": "CE900226",
+    "parcels": "741638A5",
+    "buildings": "741638A5"
+   },
+   "c_-4_-4": {
+    "dna": "veniceWaterNetwork",
+    "height": "43326DEB",
+    "water": "B49D7076",
+    "network": "80D4782F",
+    "blocks": "E5E91C56",
+    "parcels": "F87D9B7D",
+    "buildings": "3622B51D"
+   },
+   "c_0_-1": {
+    "dna": "manhattanGrid",
+    "height": "C09FAF97",
+    "water": "D03A151F",
+    "network": "62092813",
+    "blocks": "A7941EB3",
+    "parcels": "83186BBD",
+    "buildings": "6B07FCBB"
+   },
+   "c_3_-4": {
+    "dna": "chicagoGrid",
+    "height": "E11C8925",
+    "water": "D03A151F",
+    "network": "6FCA0342",
+    "blocks": "E41892F6",
+    "parcels": "CE18FA09",
+    "buildings": "110149F2"
+   }
+  },
+  "6202": {
+   "c_-4_0": {
+    "dna": "manhattanGrid",
+    "height": "20525663",
+    "water": "D03A151F",
+    "network": "90C0EBF0",
+    "blocks": "F0E837FB",
+    "parcels": "33DC981D",
+    "buildings": "16D5E8AF"
+   },
+   "c_-5_-3": {
+    "dna": "amsterdamCanalRing",
+    "height": "180CD865",
+    "water": "31997873",
+    "network": "DB7AD024",
+    "blocks": "3B11C286",
+    "parcels": "474AD35B",
+    "buildings": "3D80D6A5"
+   },
+   "c_1_-1": {
+    "dna": "veniceWaterNetwork",
+    "height": "DB335158",
+    "water": "B530109C",
+    "network": "F5E7A1AE",
+    "blocks": "862663B7",
+    "parcels": "B478939C",
+    "buildings": "B4BD8260"
+   },
+   "c_1_2": {
+    "dna": "chicagoGrid",
+    "height": "365A0BA0",
+    "water": "D03A151F",
+    "network": "130B64C5",
+    "blocks": "79AA2C23",
+    "parcels": "9A35F673",
+    "buildings": "7793AA4F"
+   },
+   "c_5_-3": {
+    "dna": "lisbonHillCore",
+    "height": "0FEB3849",
+    "water": "D03A151F",
+    "network": "DBACCAAB",
+    "blocks": "0D63E87B",
+    "parcels": "15AB7267",
+    "buildings": "4D7582F1"
+   },
+   "c_5_1": {
+    "dna": "fezOrganicCore",
+    "height": "4BA545A0",
+    "water": "D03A151F",
+    "network": "02277B5D",
+    "blocks": "AE5767A5",
+    "parcels": "DAE89414",
+    "buildings": "E4564FEA"
+   }
+  }
+ },
+ "hybrid": {
+  "network": "18F302E8"
+ },
+ "growth01": {
+  "east": {
+   "stateHash": "e6d2869a",
+   "grown": [
+    "c_-3_0"
+   ],
+   "attempts": [
+    [
+     -3,
+     0,
+     "grown",
+     null
+    ],
+    [
+     -2,
+     0,
+     "refused",
+     "network integrity: 3 orphan road component(s), 841 m, on passable land not reachable from the city root"
+    ]
+   ],
+   "integrity": {
+    "manhattanGrid": {
+     "rootStatus": "ok",
+     "rootComponentId": "c_-4_0:n0",
+     "coreComponents": 4,
+     "chunks": 2,
+     "roadLengthM": 33266,
+     "rootReachableLengthM": 32496,
+     "rootReachableRatio": 0.9769,
+     "disconnectedComponents": 3,
+     "orphanLengthM": 0,
+     "geographicLengthM": 0,
+     "unclassifiedLengthM": 770,
+     "pieces": [
+      {
+       "componentId": "c_-4_0:n48",
+       "chunkId": "c_-4_0",
+       "lengthM": 251,
+       "class": "unclassified",
+       "reason": null
+      },
+      {
+       "componentId": "c_-4_0:n50",
+       "chunkId": "c_-4_0",
+       "lengthM": 234,
+       "class": "unclassified",
+       "reason": null
+      },
+      {
+       "componentId": "c_-4_0:n62",
+       "chunkId": "c_-4_0",
+       "lengthM": 285,
+       "class": "unclassified",
+       "reason": null
+      }
+     ]
+    }
+   }
+  },
+  "north": {
+   "stateHash": "71826a8f",
+   "grown": [
+    "c_-4_-1"
+   ],
+   "attempts": [
+    [
+     -4,
+     -1,
+     "grown",
+     null
+    ],
+    [
+     -4,
+     -2,
+     "refused",
+     "network integrity: 1 orphan road component(s), 3692 m, on passable land not reachable from the city root"
+    ]
+   ],
+   "integrity": {
+    "manhattanGrid": {
+     "rootStatus": "ok",
+     "rootComponentId": "c_-4_0:n0",
+     "coreComponents": 4,
+     "chunks": 2,
+     "roadLengthM": 30057,
+     "rootReachableLengthM": 28720,
+     "rootReachableRatio": 0.9555,
+     "disconnectedComponents": 4,
+     "orphanLengthM": 0,
+     "geographicLengthM": 567,
+     "unclassifiedLengthM": 770,
+     "pieces": [
+      {
+       "componentId": "c_-4_0:n48",
+       "chunkId": "c_-4_0",
+       "lengthM": 251,
+       "class": "unclassified",
+       "reason": null
+      },
+      {
+       "componentId": "c_-4_0:n50",
+       "chunkId": "c_-4_0",
+       "lengthM": 234,
+       "class": "unclassified",
+       "reason": null
+      },
+      {
+       "componentId": "c_-4_0:n62",
+       "chunkId": "c_-4_0",
+       "lengthM": 285,
+       "class": "unclassified",
+       "reason": null
+      },
+      {
+       "componentId": "c_-4_-1:n0",
+       "chunkId": "c_-4_-1",
+       "lengthM": 567,
+       "class": "geographicWater",
+       "reason": "water separates it from every root-reached road of c_-4_-1, and its land reaches no edge shared with a root-connected chunk of the city"
+      }
+     ]
+    }
+   }
+  },
+  "south": {
+   "stateHash": "75dcceaa",
+   "grown": [
+    "c_-4_1",
+    "c_-4_2"
+   ],
+   "attempts": [
+    [
+     -4,
+     1,
+     "grown",
+     null
+    ],
+    [
+     -4,
+     2,
+     "grown",
+     null
+    ]
+   ],
+   "integrity": {
+    "manhattanGrid": {
+     "rootStatus": "ok",
+     "rootComponentId": "c_-4_0:n0",
+     "coreComponents": 4,
+     "chunks": 3,
+     "roadLengthM": 49057,
+     "rootReachableLengthM": 48287,
+     "rootReachableRatio": 0.9843,
+     "disconnectedComponents": 3,
+     "orphanLengthM": 0,
+     "geographicLengthM": 0,
+     "unclassifiedLengthM": 770,
+     "pieces": [
+      {
+       "componentId": "c_-4_0:n48",
+       "chunkId": "c_-4_0",
+       "lengthM": 251,
+       "class": "unclassified",
+       "reason": null
+      },
+      {
+       "componentId": "c_-4_0:n50",
+       "chunkId": "c_-4_0",
+       "lengthM": 234,
+       "class": "unclassified",
+       "reason": null
+      },
+      {
+       "componentId": "c_-4_0:n62",
+       "chunkId": "c_-4_0",
+       "lengthM": 285,
+       "class": "unclassified",
+       "reason": null
+      }
+     ]
+    }
+   }
+  },
+  "west": {
+   "stateHash": "53a1fe4b",
+   "grown": [],
+   "attempts": [
+    [
+     -5,
+     0,
+     "refused",
+     "no parent road joined a child road (0 usable entries unmatched)"
+    ]
+   ],
+   "integrity": {
+    "manhattanGrid": {
+     "rootStatus": "ok",
+     "rootComponentId": "c_-4_0:n0",
+     "coreComponents": 4,
+     "chunks": 1,
+     "roadLengthM": 15111,
+     "rootReachableLengthM": 14341,
+     "rootReachableRatio": 0.949,
+     "disconnectedComponents": 3,
+     "orphanLengthM": 0,
+     "geographicLengthM": 0,
+     "unclassifiedLengthM": 770,
+     "pieces": [
+      {
+       "componentId": "c_-4_0:n48",
+       "chunkId": "c_-4_0",
+       "lengthM": 251,
+       "class": "unclassified",
+       "reason": null
+      },
+      {
+       "componentId": "c_-4_0:n50",
+       "chunkId": "c_-4_0",
+       "lengthM": 234,
+       "class": "unclassified",
+       "reason": null
+      },
+      {
+       "componentId": "c_-4_0:n62",
+       "chunkId": "c_-4_0",
+       "lengthM": 285,
+       "class": "unclassified",
+       "reason": null
+      }
+     ]
+    }
+   }
+  },
+  "diagonal": {
+   "stateHash": "280531d6",
+   "grown": [
+    "c_-4_1",
+    "c_-3_0",
+    "c_-3_1"
+   ],
+   "attempts": [
+    [
+     -4,
+     1,
+     "grown",
+     null
+    ],
+    [
+     -3,
+     0,
+     "grown",
+     null
+    ],
+    [
+     -3,
+     1,
+     "grown",
+     null
+    ]
+   ],
+   "integrity": {
+    "manhattanGrid": {
+     "rootStatus": "ok",
+     "rootComponentId": "c_-4_0:n0",
+     "coreComponents": 4,
+     "chunks": 4,
+     "roadLengthM": 68066,
+     "rootReachableLengthM": 67296,
+     "rootReachableRatio": 0.9887,
+     "disconnectedComponents": 3,
+     "orphanLengthM": 0,
+     "geographicLengthM": 0,
+     "unclassifiedLengthM": 770,
+     "pieces": [
+      {
+       "componentId": "c_-4_0:n48",
+       "chunkId": "c_-4_0",
+       "lengthM": 251,
+       "class": "unclassified",
+       "reason": null
+      },
+      {
+       "componentId": "c_-4_0:n50",
+       "chunkId": "c_-4_0",
+       "lengthM": 234,
+       "class": "unclassified",
+       "reason": null
+      },
+      {
+       "componentId": "c_-4_0:n62",
+       "chunkId": "c_-4_0",
+       "lengthM": 285,
+       "class": "unclassified",
+       "reason": null
+      }
+     ]
+    }
+   }
+  }
+ },
+ "ms": 110823
+}

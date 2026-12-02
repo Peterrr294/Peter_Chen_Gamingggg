@@ -1,0 +1,857 @@
+{
+  "task": "TWIN-04 inter-city road connectivity",
+  "testedAt": "2026-11-11T06:02:17.015Z",
+  "node": "v24.20.0",
+  "checks": [
+    {
+      "name": "same-seed replay: all 36 regions of the TWIN-04 snapshot regenerate to their saved signatures (growth order and reverse order)",
+      "pass": true,
+      "detail": "36 regions"
+    },
+    {
+      "name": "every difference from TWIN-01 is explained: the bridged Fez newcomer (entryBridges in its saved context) or a later scheduler choice; no unexpected generation difference",
+      "pass": true,
+      "detail": "identical 34, bridged c_-2_0, first different scheduler choice at step 34: added c_-1_-2 (new at step 34), not grown c_-3_-1 (step 34); unexpected 0"
+    },
+    {
+      "name": "RoadGraph connection: a path from the Manhattan root to the Fez root exists over both road graphs and recorded cross-city joins (contact and after stages)",
+      "pass": true,
+      "detail": "before: no path; invalid joins 0 | contact: 6495 m, 1 cross-city join(s) on the graph, 9 regions; invalid joins 0 | after: 6495 m, 1 cross-city join(s) on the graph, 9 regions; invalid joins 0"
+    },
+    {
+      "name": "each cross-city join meets in height (≤ 0.06 m) and lies on dry land within the Manhattan grid slope limit (10 degrees)",
+      "pass": true,
+      "detail": "xconn:c_-2_1:minZ:-2327.6: step 0 m, slope 3.31 deg, water 0"
+    },
+    {
+      "name": "bridges follow the existing rules (span ≤ 80 m, grade ≤ 6 %) and are edges of the final road graph; refusals keep their reason",
+      "pass": true,
+      "detail": "c_-2_0 xconn:c_-2_1:minZ:-2327.6: bridge (28 m, 3.6 %); c_-2_0 xconn:c_-2_1:minZ:-2527.7: refused - one join per shared edge (maxZ already joined); c_-2_0 xconn:c_-3_0:maxX:-496.6: refused - further join: new road 1216 m > 320 m (laneMaxLength); c_-2_0 xconn:c_-3_0:maxX:-256.6: refused - further join: new road 976 m > 320 m (laneMaxLength)"
+    },
+    {
+      "name": "city morphology kept: every Manhattan region is grid, every Fez region organic; the bridged region keeps organic lanes and valid buildings (no road sample inside a building footprint) and no long road added along its edge (increase over TWIN-01 ≤ 320 m, one lane; the criterion first used an absolute 320 m, which TWIN-01 itself nearly reaches with 310 m)",
+      "pass": true,
+      "detail": "36 regions, 0 with another strategy; c_-2_0: roads 0.79 → 6.75 km, edges 13 → 73, buildings 84 → 741, road samples inside buildings 0 → 0, road along the edge 310 → 375 m"
+    },
+    {
+      "name": "Grow continues from the TWIN-04 snapshot in Node (step 35)",
+      "pass": true,
+      "detail": "c_-4_5 (manhattanGrid)"
+    },
+    {
+      "name": "browser: the TWIN-04 snapshot loads with the TWIN-03 loader (observation first, workers) and reproduces all 36 saved signatures (network excluded: known axisDeg rounding); no stall over 1 s",
+      "pass": true,
+      "detail": "observation area (5 regions) 5585 ms, all regions 26089 ms, ready 34445 ms, 6 workers, longest frame gap 375 ms; network-only load mismatches 14"
+    },
+    {
+      "name": "browser: the page finds the same RoadGraph path as Node (Manhattan root to Fez root)",
+      "pass": true,
+      "detail": "after: 6495 m over 9 regions, 1 cross-city join(s); before: no path"
+    },
+    {
+      "name": "browser: Grow after loading TWIN-04 reaches step 35 with the Node reference region (network excluded: known axisDeg rounding)",
+      "pass": true,
+      "detail": "READY · 2 CITIES · 37 CHUNKS · GROWTH STEP 35; c_-4_5 vs Node c_-4_5"
+    },
+    {
+      "name": "no browser errors",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "differences": {
+    "firstDivergedStep": 34,
+    "identical": [
+      "c_-1_-3",
+      "c_-4_0",
+      "c_-4_1",
+      "c_-1_-4",
+      "c_-3_0",
+      "c_0_-3",
+      "c_-3_1",
+      "c_-3_2",
+      "c_-5_1",
+      "c_-2_-3",
+      "c_-2_1",
+      "c_0_-4",
+      "c_-1_1",
+      "c_0_1",
+      "c_0_-2",
+      "c_-2_2",
+      "c_1_1",
+      "c_1_-3",
+      "c_2_1",
+      "c_-1_2",
+      "c_-2_-2",
+      "c_0_0",
+      "c_1_0",
+      "c_1_-4",
+      "c_-2_-1",
+      "c_-4_2",
+      "c_1_-1",
+      "c_-1_-1",
+      "c_-4_3",
+      "c_0_-5",
+      "c_2_0",
+      "c_3_0",
+      "c_-4_4",
+      "c_2_-1"
+    ],
+    "bridged": [
+      "c_-2_0"
+    ],
+    "schedulerConsequence": [
+      "c_-1_-2 (new at step 34)"
+    ],
+    "removedByScheduler": [
+      "c_-3_-1 (step 34)"
+    ],
+    "unexpected": [],
+    "counts": {
+      "identical": 34,
+      "bridged": 1,
+      "schedulerConsequence": 1,
+      "removedByScheduler": 1,
+      "unexpected": 0
+    }
+  },
+  "paths": {
+    "before": {
+      "reachable": false,
+      "crossings": 0,
+      "lengthM": null,
+      "chunks": [],
+      "invalidJoins": [],
+      "joinsUsed": 161
+    },
+    "contact": {
+      "reachable": true,
+      "crossings": 1,
+      "lengthM": 6495,
+      "from": "c_-4_0:109",
+      "to": "c_-1_-3:47",
+      "nodes": 80,
+      "chunks": [
+        "c_-4_0",
+        "c_-3_0",
+        "c_-3_1",
+        "c_-2_1",
+        "c_-2_0",
+        "c_-2_-1",
+        "c_-2_-2",
+        "c_-2_-3",
+        "c_-1_-3"
+      ],
+      "invalidJoins": [],
+      "joinsUsed": 186
+    },
+    "after": {
+      "reachable": true,
+      "crossings": 1,
+      "lengthM": 6495,
+      "from": "c_-4_0:109",
+      "to": "c_-1_-3:47",
+      "nodes": 80,
+      "chunks": [
+        "c_-4_0",
+        "c_-3_0",
+        "c_-3_1",
+        "c_-2_1",
+        "c_-2_0",
+        "c_-2_-1",
+        "c_-2_-2",
+        "c_-2_-3",
+        "c_-1_-3"
+      ],
+      "invalidJoins": [],
+      "joinsUsed": 237
+    }
+  },
+  "joins": [
+    {
+      "connectionId": "xconn:c_-2_1:minZ:-2327.6",
+      "step": 27,
+      "child": "c_-2_0",
+      "parent": "c_-2_1",
+      "point": {
+        "x": -2327.6,
+        "y": 16.19,
+        "z": 512
+      },
+      "positionErrorM": 0,
+      "elevationStepM": 0,
+      "water": 0,
+      "slopeDeg": 3.31
+    }
+  ],
+  "bridges": [
+    {
+      "chunkId": "c_-2_0",
+      "connectionId": "xconn:c_-2_1:minZ:-2327.6",
+      "gate": {
+        "x": -2328,
+        "z": 512
+      },
+      "linkM": 1580,
+      "bridge": {
+        "from": {
+          "x": -1676,
+          "z": -232
+        },
+        "to": {
+          "x": -1676,
+          "z": -260
+        },
+        "spanM": 28,
+        "riseM": 1.01,
+        "grade": 0.0361
+      },
+      "status": "bridge",
+      "inFinalNetwork": true
+    },
+    {
+      "chunkId": "c_-2_0",
+      "connectionId": "xconn:c_-2_1:minZ:-2527.7",
+      "gate": {
+        "x": -2528,
+        "z": 512
+      },
+      "linkM": 204,
+      "status": "refused",
+      "reason": "one join per shared edge (maxZ already joined)",
+      "inFinalNetwork": true
+    },
+    {
+      "chunkId": "c_-2_0",
+      "connectionId": "xconn:c_-3_0:maxX:-496.6",
+      "gate": {
+        "x": -2560,
+        "z": -496
+      },
+      "linkM": 1216,
+      "status": "refused",
+      "reason": "further join: new road 1216 m > 320 m (laneMaxLength)",
+      "inFinalNetwork": true
+    },
+    {
+      "chunkId": "c_-2_0",
+      "connectionId": "xconn:c_-3_0:maxX:-256.6",
+      "gate": {
+        "x": -2560,
+        "z": -256
+      },
+      "linkM": 976,
+      "status": "refused",
+      "reason": "further join: new road 976 m > 320 m (laneMaxLength)",
+      "inFinalNetwork": true
+    }
+  ],
+  "morphology": {
+    "c_-2_0": {
+      "strategy": "organic",
+      "roadKm": [
+        0.79,
+        6.75
+      ],
+      "edges": [
+        13,
+        73
+      ],
+      "blocks": [
+        3,
+        20
+      ],
+      "parcels": [
+        100,
+        930
+      ],
+      "buildings": [
+        84,
+        741
+      ],
+      "roadSamplesInsideBuildings": [
+        0,
+        0
+      ],
+      "edgeTracedRoadM": [
+        310,
+        375
+      ]
+    }
+  },
+  "nodeStep35": {
+    "chunkId": "c_-4_5",
+    "cityId": "manhattanGrid",
+    "signatures": {
+      "height": "82D202B1",
+      "water": "AB379C49",
+      "network": "0A11C89C",
+      "blocks": "73690D16",
+      "parcels": "7FD601DA",
+      "buildings": "C9AC769C",
+      "ramps": "1680B4EA"
+    },
+    "stalled": null
+  },
+  "screenshots": {
+    "twin-04-observe-before.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/twin-04-observe-before.png",
+      "caption": "BEFORE (TWIN-01 snapshot): observation area, no cross-city road join"
+    },
+    "twin-04-join-before.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/twin-04-join-before.png",
+      "caption": "BEFORE (TWIN-01 snapshot): Fez c_-2_0, its roads stay east of the river, the Manhattan gates on the west bank are unjoined"
+    },
+    "twin-04-observe-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/twin-04-observe-after.png",
+      "caption": "AFTER (TWIN-04 snapshot): observation area with the bridged Fez region joined to Manhattan"
+    },
+    "twin-04-roadgraph-debug.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/twin-04-roadgraph-debug.png",
+      "caption": "AFTER, debug: the RoadGraph path from the Manhattan root to the Fez root (yellow), recorded cross-city joins (magenta), new bridge (cyan)"
+    },
+    "twin-04-join-closeup-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/twin-04-join-closeup-after.png",
+      "caption": "AFTER, debug on: Fez c_-2_0, the bridge over the river and the joins at the Manhattan edges"
+    },
+    "twin-04-world-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/twin-04-world-after.png",
+      "caption": "AFTER: full twin world, overview camera"
+    }
+  },
+  "browserBefore": {
+    "load": {
+      "started": 326.79999999981374,
+      "placementMs": 0,
+      "probes": 0,
+      "chunks": [
+        {
+          "chunkId": "c_-2_-1",
+          "cityId": "fezOrganicCore",
+          "dataMs": 2305,
+          "renderMs": 318,
+          "stages": {
+            "terrain": 180,
+            "network": 461,
+            "urban": 1655,
+            "total": 2296
+          }
+        },
+        {
+          "chunkId": "c_-3_-1",
+          "cityId": "fezOrganicCore",
+          "dataMs": 2593,
+          "renderMs": 244,
+          "stages": {
+            "terrain": 217,
+            "network": 719,
+            "urban": 1645,
+            "total": 2582
+          }
+        },
+        {
+          "chunkId": "c_-2_0",
+          "cityId": "fezOrganicCore",
+          "dataMs": 4150,
+          "renderMs": 148,
+          "stages": {
+            "terrain": 208,
+            "network": 3105,
+            "urban": 829,
+            "total": 4142
+          }
+        },
+        {
+          "chunkId": "c_-3_0",
+          "cityId": "manhattanGrid",
+          "dataMs": 4375,
+          "renderMs": 394,
+          "stages": {
+            "terrain": 170,
+            "network": 14,
+            "urban": 4177,
+            "total": 4361
+          }
+        },
+        {
+          "chunkId": "c_-3_1",
+          "cityId": "manhattanGrid",
+          "dataMs": 4523,
+          "renderMs": 350,
+          "stages": {
+            "terrain": 185,
+            "network": 22,
+            "urban": 4300,
+            "total": 4506
+          }
+        },
+        {
+          "chunkId": "c_-2_1",
+          "cityId": "manhattanGrid",
+          "dataMs": 4642,
+          "renderMs": 294,
+          "stages": {
+            "terrain": 183,
+            "network": 19,
+            "urban": 4426,
+            "total": 4627
+          }
+        },
+        {
+          "chunkId": "c_-1_-3",
+          "cityId": "fezOrganicCore",
+          "dataMs": 2554,
+          "renderMs": 166,
+          "stages": {
+            "terrain": 214,
+            "network": 572,
+            "urban": 1768,
+            "total": 2553
+          }
+        },
+        {
+          "chunkId": "c_0_-3",
+          "cityId": "fezOrganicCore",
+          "dataMs": 2943,
+          "renderMs": 166,
+          "stages": {
+            "terrain": 229,
+            "network": 618,
+            "urban": 2089,
+            "total": 2936
+          }
+        },
+        {
+          "chunkId": "c_-1_-4",
+          "cityId": "fezOrganicCore",
+          "dataMs": 3401,
+          "renderMs": 147,
+          "stages": {
+            "terrain": 264,
+            "network": 1891,
+            "urban": 1242,
+            "total": 3396
+          }
+        },
+        {
+          "chunkId": "c_-4_0",
+          "cityId": "manhattanGrid",
+          "dataMs": 5585,
+          "renderMs": 219,
+          "stages": {
+            "terrain": 224,
+            "network": 798,
+            "urban": 4561,
+            "total": 5583
+          }
+        },
+        {
+          "chunkId": "c_-4_1",
+          "cityId": "manhattanGrid",
+          "dataMs": 5047,
+          "renderMs": 243,
+          "stages": {
+            "terrain": 256,
+            "network": 31,
+            "urban": 4751,
+            "total": 5037
+          }
+        },
+        {
+          "chunkId": "c_-5_1",
+          "cityId": "manhattanGrid",
+          "dataMs": 4552,
+          "renderMs": 229,
+          "stages": {
+            "terrain": 230,
+            "network": 22,
+            "urban": 4290,
+            "total": 4542
+          }
+        },
+        {
+          "chunkId": "c_-3_2",
+          "cityId": "manhattanGrid",
+          "dataMs": 5124,
+          "renderMs": 228,
+          "stages": {
+            "terrain": 220,
+            "network": 15,
+            "urban": 4880,
+            "total": 5116
+          }
+        },
+        {
+          "chunkId": "c_0_-4",
+          "cityId": "fezOrganicCore",
+          "dataMs": 3416,
+          "renderMs": 175,
+          "stages": {
+            "terrain": 238,
+            "network": 950,
+            "urban": 2222,
+            "total": 3410
+          }
+        },
+        {
+          "chunkId": "c_-2_-3",
+          "cityId": "fezOrganicCore",
+          "dataMs": 3972,
+          "renderMs": 158,
+          "stages": {
+            "terrain": 279,
+            "network": 2500,
+            "urban": 1188,
+            "total": 3966
+          }
+        },
+        {
+          "chunkId": "c_0_-2",
+          "cityId": "fezOrganicCore",
+          "dataMs": 2653,
+          "renderMs": 134,
+          "stages": {
+            "terrain": 188,
+            "network": 1201,
+            "urban": 1258,
+            "total": 2647
+          }
+        },
+        {
+          "chunkId": "c_-1_1",
+          "cityId": "manhattanGrid",
+          "dataMs": 5074,
+          "renderMs": 230,
+          "stages": {
+            "terrain": 274,
+            "network": 14,
+            "urban": 4778,
+            "total": 5066
+          }
+        },
+        {
+          "chunkId": "c_0_1",
+          "cityId": "manhattanGrid",
+          "dataMs": 5123,
+          "renderMs": 260,
+          "stages": {
+            "terrain": 269,
+            "network": 15,
+            "urban": 4827,
+            "total": 5112
+          }
+        },
+        {
+          "chunkId": "c_-2_2",
+          "cityId": "manhattanGrid",
+          "dataMs": 4922,
+          "renderMs": 239,
+          "stages": {
+            "terrain": 225,
+            "network": 13,
+            "urban": 4672,
+            "total": 4910
+          }
+        },
+        {
+          "chunkId": "c_1_1",
+          "cityId": "manhattanGrid",
+          "dataMs": 4468,
+          "renderMs": 234,
+          "stages": {
+            "terrain": 234,
+            "network": 42,
+            "urban": 4183,
+            "total": 4460
+          }
+        },
+        {
+          "chunkId": "c_2_1",
+          "cityId": "manhattanGrid",
+          "dataMs": 4175,
+          "renderMs": 211,
+          "stages": {
+            "terrain": 164,
+            "network": 18,
+            "urban": 3987,
+            "total": 4169
+          }
+        },
+        {
+          "chunkId": "c_1_-3",
+          "cityId": "fezOrganicCore",
+          "dataMs": 5344,
+          "renderMs": 98,
+          "stages": {
+            "terrain": 160,
+            "network": 4543,
+            "urban": 641,
+            "total": 5343
+          }
+        },
+        {
+          "chunkId": "c_-2_-2",
+          "cityId": "fezOrganicCore",
+          "dataMs": 2773,
+          "renderMs": 172,
+          "stages": {
+            "terrain": 195,
+            "network": 911,
+            "urban": 1664,
+            "total": 2769
+          }
+        },
+        {
+          "chunkId": "c_-1_2",
+          "cityId": "manhattanGrid",
+          "dataMs": 4992,
+          "renderMs": 228,
+          "stages": {
+            "terrain": 187,
+            "network": 12,
+            "urban": 4785,
+            "total": 4984
+          }
+        },
+        {
+          "chunkId": "c_0_0",
+          "cityId": "manhattanGrid",
+          "dataMs": 4147,
+          "renderMs": 220,
+          "stages": {
+            "terrain": 242,
+            "network": 36,
+            "urban": 3864,
+            "total": 4141
+          }
+        },
+        {
+          "chunkId": "c_1_-4",
+          "cityId": "fezOrganicCore",
+          "dataMs": 3360,
+          "renderMs": 175,
+          "stages": {
+            "terrain": 193,
+            "network": 881,
+            "urban": 2282,
+            "total": 3355
+          }
+        },
+        {
+          "chunkId": "c_1_0",
+          "cityId": "manhattanGrid",
+          "dataMs": 4410,
+          "renderMs": 224,
+          "stages": {
+            "terrain": 202,
+            "network": 26,
+            "urban": 4175,
+            "total": 4403
+          }
+        },
+        {
+          "chunkId": "c_1_-1",
+          "cityId": "manhattanGrid",
+          "dataMs": 4195,
+          "renderMs": 206,
+          "stages": {
+            "terrain": 231,
+            "network": 328,
+            "urban": 3628,
+            "total": 4188
+          }
+        },
+        {
+          "chunkId": "c_-1_-1",
+          "cityId": "fezOrganicCore",
+          "dataMs": 3158,
+          "renderMs": 101,
+          "stages": {
+            "terrain": 240,
+            "network": 2271,
+            "urban": 645,
+            "total": 3156
+          }
+        },
+        {
+          "chunkId": "c_-4_2",
+          "cityId": "manhattanGrid",
+          "dataMs": 4665,
+          "renderMs": 224,
+          "stages": {
+            "terrain": 168,
+            "network": 20,
+            "urban": 4468,
+            "total": 4656
+          }
+        },
+        {
+          "chunkId": "c_0_-5",
+          "cityId": "fezOrganicCore",
+          "dataMs": 2714,
+          "renderMs": 137,
+          "stages": {
+            "terrain": 181,
+            "network": 1014,
+            "urban": 1516,
+            "total": 2711
+          }
+        },
+        {
+          "chunkId": "c_-4_3",
+          "cityId": "manhattanGrid",
+          "dataMs": 4903,
+          "renderMs": 211,
+          "stages": {
+            "terrain": 195,
+            "network": 20,
+            "urban": 4680,
+            "total": 4895
+          }
+        },
+        {
+          "chunkId": "c_2_0",
+          "cityId": "manhattanGrid",
+          "dataMs": 4608,
+          "renderMs": 209,
+          "stages": {
+            "terrain": 213,
+            "network": 6,
+            "urban": 4383,
+            "total": 4602
+          }
+        },
+        {
+          "chunkId": "c_2_-1",
+          "cityId": "manhattanGrid",
+          "dataMs": 3221,
+          "renderMs": 164,
+          "stages": {
+            "terrain": 184,
+            "network": 105,
+            "urban": 2925,
+            "total": 3213
+          }
+        },
+        {
+          "chunkId": "c_-4_4",
+          "cityId": "manhattanGrid",
+          "dataMs": 3879,
+          "renderMs": 196,
+          "stages": {
+            "terrain": 182,
+            "network": 23,
+            "urban": 3669,
+            "total": 3874
+          }
+        },
+        {
+          "chunkId": "c_3_0",
+          "cityId": "manhattanGrid",
+          "dataMs": 4596,
+          "renderMs": 194,
+          "stages": {
+            "terrain": 217,
+            "network": 18,
+            "urban": 4351,
+            "total": 4586
+          }
+        }
+      ],
+      "firstRenderMs": 3113,
+      "totalMs": 26651,
+      "memoryMB": 623,
+      "loader": "progressive",
+      "observeIds": [
+        "c_-2_-1",
+        "c_-2_0",
+        "c_-2_1",
+        "c_-3_-1",
+        "c_-3_0",
+        "c_-3_1"
+      ],
+      "observeMs": 5826,
+      "readyMs": 35310,
+      "workers": 6,
+      "warmMs": 8638,
+      "warmWorkerMs": 8538,
+      "finishMs": 22,
+      "previewMs": 1506,
+      "frames": {
+        "maxGapMs": 444,
+        "longFrames": 26,
+        "frames": 2898
+      }
+    },
+    "path": {
+      "reachable": false,
+      "crossings": 0,
+      "lengthM": null,
+      "chunks": [],
+      "invalidJoins": [],
+      "joinsUsed": 236,
+      "routeNodes": 0
+    }
+  },
+  "browser": {
+    "firstRegionMs": 2215,
+    "observationMs": 5585,
+    "observationRegions": 5,
+    "allRegionsMs": 26089,
+    "worldReadyMs": 34445,
+    "workers": 6,
+    "frames": {
+      "maxGapMs": 375,
+      "longFrames": 27,
+      "frames": 2833
+    },
+    "file": "./showcase/twin-04-manhattan-fez-6202.json",
+    "path": {
+      "reachable": true,
+      "crossings": 1,
+      "lengthM": 6495,
+      "from": "c_-4_0:109",
+      "to": "c_-1_-3:47",
+      "nodes": 80,
+      "chunks": [
+        "c_-4_0",
+        "c_-3_0",
+        "c_-3_1",
+        "c_-2_1",
+        "c_-2_0",
+        "c_-2_-1",
+        "c_-2_-2",
+        "c_-2_-3",
+        "c_-1_-3"
+      ],
+      "invalidJoins": [],
+      "joinsUsed": 237,
+      "routeNodes": 80
+    },
+    "grow": {
+      "status": "READY · 2 CITIES · 37 CHUNKS · GROWTH STEP 35",
+      "chunkId": "c_-4_5",
+      "signatures": {
+        "height": "82D202B1",
+        "water": "AB379C49",
+        "network": "0A11C89C",
+        "blocks": "73690D16",
+        "parcels": "7FD601DA",
+        "buildings": "C9AC769C",
+        "ramps": "1680B4EA"
+      },
+      "timing": {
+        "step": 35,
+        "chunkId": "c_-4_5",
+        "cityId": "manhattanGrid",
+        "evaluateMs": 3,
+        "generateMs": 3742,
+        "refreshMs": 1006,
+        "renderMs": 558,
+        "animationMs": null,
+        "totalMs": 5311,
+        "heapMB": 869
+      }
+    }
+  }
+}

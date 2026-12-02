@@ -1,0 +1,462 @@
+{
+  "task": "P00b-02a browser evidence",
+  "testedAt": "2026-11-04T07:35:50.748Z",
+  "checks": [
+    {
+      "name": "cross-runtime: all 27 Chrome runs equal the Node sweep signatures",
+      "pass": true,
+      "detail": "27 of 27 equal"
+    },
+    {
+      "name": "matrix page: 0 grade violations in all 27 runs (page computation)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "viewer reproduces the representative run (Chrome vs Node)",
+      "pass": true,
+      "detail": "history B2AD1739"
+    },
+    {
+      "name": "real click on the rejected straight continuation shows the grade reason",
+      "pass": true,
+      "detail": "REJECTED — grade: 8.29 % > limit 8 % at 82.5 m"
+    },
+    {
+      "name": "real click on the selected row shows its score terms",
+      "pass": true,
+      "detail": "SELECTED — score 1.192 (persistence 0.94, terrainCost 0.327, kind 0.5, join 0, variation 0.042)"
+    },
+    {
+      "name": "no browser errors",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "screenshots": {
+    "p00b-02a-board-a-seed6201.png": "docs/assets/screenshots/procedural-mini-world/p00b-02a-board-a-seed6201.png",
+    "p00b-02a-board-b-seed6202.png": "docs/assets/screenshots/procedural-mini-world/p00b-02a-board-b-seed6202.png",
+    "p00b-02a-board-c-seed6203.png": "docs/assets/screenshots/procedural-mini-world/p00b-02a-board-c-seed6203.png",
+    "p00b-02a-metric-charts.png": "docs/assets/screenshots/procedural-mini-world/p00b-02a-metric-charts.png",
+    "p00b-02a-decision-1-existing-road-and-fronts.png": "docs/assets/screenshots/procedural-mini-world/p00b-02a-decision-1-existing-road-and-fronts.png",
+    "p00b-02a-decision-2-candidates.png": "docs/assets/screenshots/procedural-mini-world/p00b-02a-decision-2-candidates.png",
+    "p00b-02a-decision-3-terrain-evaluation.png": "docs/assets/screenshots/procedural-mini-world/p00b-02a-decision-3-terrain-evaluation.png",
+    "p00b-02a-decision-4-selection-and-scores.png": "docs/assets/screenshots/procedural-mini-world/p00b-02a-decision-4-selection-and-scores.png",
+    "p00b-02a-decision-5-commit.png": "docs/assets/screenshots/procedural-mini-world/p00b-02a-decision-5-commit.png",
+    "p00b-02a-decision-6-updated-fronts.png": "docs/assets/screenshots/procedural-mini-world/p00b-02a-decision-6-updated-fronts.png",
+    "p00b-02a-decision-straight-rejected.png": "docs/assets/screenshots/procedural-mini-world/p00b-02a-decision-straight-rejected.png"
+  },
+  "captions": {
+    "p00b-02a-board-a-seed6201.png": "Board A: seed 6201; 3 × 3 runs (directional persistence rows, branching tendency columns), same frame in every cell; 40 growth decisions each",
+    "p00b-02a-board-b-seed6202.png": "Board B: seed 6202; 3 × 3 runs (directional persistence rows, branching tendency columns), same frame in every cell; 40 growth decisions each",
+    "p00b-02a-board-c-seed6203.png": "Board C: seed 6203; 3 × 3 runs (directional persistence rows, branching tendency columns), same frame in every cell; 40 growth decisions each",
+    "p00b-02a-metric-charts.png": "Metric charts and table view of the 27 runs (real results)",
+    "p00b-02a-decision-1-existing-road-and-fronts.png": "seed 6202, P 0.9, B 0.5 (Board B, row high, column medium), step 28, phase 1 (existing-road-and-fronts); front front:23:tip",
+    "p00b-02a-decision-2-candidates.png": "seed 6202, P 0.9, B 0.5 (Board B, row high, column medium), step 28, phase 2 (candidates); front front:23:tip",
+    "p00b-02a-decision-3-terrain-evaluation.png": "seed 6202, P 0.9, B 0.5 (Board B, row high, column medium), step 28, phase 3 (terrain-evaluation); front front:23:tip",
+    "p00b-02a-decision-4-selection-and-scores.png": "seed 6202, P 0.9, B 0.5 (Board B, row high, column medium), step 28, phase 4 (selection-and-scores); front front:23:tip",
+    "p00b-02a-decision-5-commit.png": "seed 6202, P 0.9, B 0.5 (Board B, row high, column medium), step 28, phase 5 (commit); front front:23:tip",
+    "p00b-02a-decision-6-updated-fronts.png": "seed 6202, P 0.9, B 0.5 (Board B, row high, column medium), step 28, phase 6 (updated-fronts); front front:23:tip",
+    "p00b-02a-decision-straight-rejected.png": "seed 6202, P 0.9, B 0.5, step 28: real click on the straight continuation cand:28:front:23:tip:0 — grade: 8.29 % > limit 8 % at 82.5 m"
+  },
+  "representative": {
+    "seed": 6202,
+    "persistence": 0.9,
+    "branching": 0.5,
+    "budget": 40,
+    "step": 28,
+    "sourceFrontId": "front:23:tip",
+    "selected": "cand:28:front:23:tip:2",
+    "straight": {
+      "candidateId": "cand:28:front:23:tip:0",
+      "reason": "grade: 8.29 % > limit 8 % at 82.5 m"
+    },
+    "candidates": 78,
+    "nodeSignatures": {
+      "graph": "CF56A44D",
+      "history": "B2AD1739",
+      "fronts": "8E94E877"
+    }
+  },
+  "crossRuntime": [
+    {
+      "id": "6201-Plow-Blow",
+      "same": true,
+      "node": {
+        "graph": "06C9B404",
+        "history": "42DFE565",
+        "fronts": "F831C5F6"
+      },
+      "page": {
+        "graph": "06C9B404",
+        "history": "42DFE565",
+        "fronts": "F831C5F6"
+      }
+    },
+    {
+      "id": "6201-Plow-Bmedium",
+      "same": true,
+      "node": {
+        "graph": "42010446",
+        "history": "D4F135B1",
+        "fronts": "FDA36D05"
+      },
+      "page": {
+        "graph": "42010446",
+        "history": "D4F135B1",
+        "fronts": "FDA36D05"
+      }
+    },
+    {
+      "id": "6201-Plow-Bhigh",
+      "same": true,
+      "node": {
+        "graph": "E64A3711",
+        "history": "3B4B678A",
+        "fronts": "1241AD2E"
+      },
+      "page": {
+        "graph": "E64A3711",
+        "history": "3B4B678A",
+        "fronts": "1241AD2E"
+      }
+    },
+    {
+      "id": "6201-Pmedium-Blow",
+      "same": true,
+      "node": {
+        "graph": "0389C22E",
+        "history": "20C6BC64",
+        "fronts": "A5CCE764"
+      },
+      "page": {
+        "graph": "0389C22E",
+        "history": "20C6BC64",
+        "fronts": "A5CCE764"
+      }
+    },
+    {
+      "id": "6201-Pmedium-Bmedium",
+      "same": true,
+      "node": {
+        "graph": "1586AE76",
+        "history": "29D05F65",
+        "fronts": "DD00CC61"
+      },
+      "page": {
+        "graph": "1586AE76",
+        "history": "29D05F65",
+        "fronts": "DD00CC61"
+      }
+    },
+    {
+      "id": "6201-Pmedium-Bhigh",
+      "same": true,
+      "node": {
+        "graph": "9A41DEB8",
+        "history": "97454A73",
+        "fronts": "5F3C06C5"
+      },
+      "page": {
+        "graph": "9A41DEB8",
+        "history": "97454A73",
+        "fronts": "5F3C06C5"
+      }
+    },
+    {
+      "id": "6201-Phigh-Blow",
+      "same": true,
+      "node": {
+        "graph": "A66DDC5D",
+        "history": "68923121",
+        "fronts": "A0258665"
+      },
+      "page": {
+        "graph": "A66DDC5D",
+        "history": "68923121",
+        "fronts": "A0258665"
+      }
+    },
+    {
+      "id": "6201-Phigh-Bmedium",
+      "same": true,
+      "node": {
+        "graph": "318068E2",
+        "history": "06F41806",
+        "fronts": "B4EB7FD8"
+      },
+      "page": {
+        "graph": "318068E2",
+        "history": "06F41806",
+        "fronts": "B4EB7FD8"
+      }
+    },
+    {
+      "id": "6201-Phigh-Bhigh",
+      "same": true,
+      "node": {
+        "graph": "29368A75",
+        "history": "08017201",
+        "fronts": "F878379B"
+      },
+      "page": {
+        "graph": "29368A75",
+        "history": "08017201",
+        "fronts": "F878379B"
+      }
+    },
+    {
+      "id": "6202-Plow-Blow",
+      "same": true,
+      "node": {
+        "graph": "3A9D0EE7",
+        "history": "F4009142",
+        "fronts": "EB997B7C"
+      },
+      "page": {
+        "graph": "3A9D0EE7",
+        "history": "F4009142",
+        "fronts": "EB997B7C"
+      }
+    },
+    {
+      "id": "6202-Plow-Bmedium",
+      "same": true,
+      "node": {
+        "graph": "93B5B06E",
+        "history": "3353E943",
+        "fronts": "147091A6"
+      },
+      "page": {
+        "graph": "93B5B06E",
+        "history": "3353E943",
+        "fronts": "147091A6"
+      }
+    },
+    {
+      "id": "6202-Plow-Bhigh",
+      "same": true,
+      "node": {
+        "graph": "0267B6B7",
+        "history": "3661E772",
+        "fronts": "E541F076"
+      },
+      "page": {
+        "graph": "0267B6B7",
+        "history": "3661E772",
+        "fronts": "E541F076"
+      }
+    },
+    {
+      "id": "6202-Pmedium-Blow",
+      "same": true,
+      "node": {
+        "graph": "BFFADC82",
+        "history": "15C51022",
+        "fronts": "1945B28C"
+      },
+      "page": {
+        "graph": "BFFADC82",
+        "history": "15C51022",
+        "fronts": "1945B28C"
+      }
+    },
+    {
+      "id": "6202-Pmedium-Bmedium",
+      "same": true,
+      "node": {
+        "graph": "ECEE4919",
+        "history": "AE33CA5D",
+        "fronts": "B8E41BC5"
+      },
+      "page": {
+        "graph": "ECEE4919",
+        "history": "AE33CA5D",
+        "fronts": "B8E41BC5"
+      }
+    },
+    {
+      "id": "6202-Pmedium-Bhigh",
+      "same": true,
+      "node": {
+        "graph": "B0761459",
+        "history": "59629BF9",
+        "fronts": "41A24FC0"
+      },
+      "page": {
+        "graph": "B0761459",
+        "history": "59629BF9",
+        "fronts": "41A24FC0"
+      }
+    },
+    {
+      "id": "6202-Phigh-Blow",
+      "same": true,
+      "node": {
+        "graph": "F5906310",
+        "history": "6D87CDE0",
+        "fronts": "B14AB09A"
+      },
+      "page": {
+        "graph": "F5906310",
+        "history": "6D87CDE0",
+        "fronts": "B14AB09A"
+      }
+    },
+    {
+      "id": "6202-Phigh-Bmedium",
+      "same": true,
+      "node": {
+        "graph": "CF56A44D",
+        "history": "B2AD1739",
+        "fronts": "8E94E877"
+      },
+      "page": {
+        "graph": "CF56A44D",
+        "history": "B2AD1739",
+        "fronts": "8E94E877"
+      }
+    },
+    {
+      "id": "6202-Phigh-Bhigh",
+      "same": true,
+      "node": {
+        "graph": "A40B7E9F",
+        "history": "F122AE85",
+        "fronts": "F78CABC7"
+      },
+      "page": {
+        "graph": "A40B7E9F",
+        "history": "F122AE85",
+        "fronts": "F78CABC7"
+      }
+    },
+    {
+      "id": "6203-Plow-Blow",
+      "same": true,
+      "node": {
+        "graph": "CEF14CCD",
+        "history": "D84B3245",
+        "fronts": "3A21ED67"
+      },
+      "page": {
+        "graph": "CEF14CCD",
+        "history": "D84B3245",
+        "fronts": "3A21ED67"
+      }
+    },
+    {
+      "id": "6203-Plow-Bmedium",
+      "same": true,
+      "node": {
+        "graph": "BA2FBB31",
+        "history": "86A80239",
+        "fronts": "0D6F3EB5"
+      },
+      "page": {
+        "graph": "BA2FBB31",
+        "history": "86A80239",
+        "fronts": "0D6F3EB5"
+      }
+    },
+    {
+      "id": "6203-Plow-Bhigh",
+      "same": true,
+      "node": {
+        "graph": "B6028429",
+        "history": "DE68A4C5",
+        "fronts": "5E55E9CF"
+      },
+      "page": {
+        "graph": "B6028429",
+        "history": "DE68A4C5",
+        "fronts": "5E55E9CF"
+      }
+    },
+    {
+      "id": "6203-Pmedium-Blow",
+      "same": true,
+      "node": {
+        "graph": "2E6938DC",
+        "history": "8197E936",
+        "fronts": "00DFAAE2"
+      },
+      "page": {
+        "graph": "2E6938DC",
+        "history": "8197E936",
+        "fronts": "00DFAAE2"
+      }
+    },
+    {
+      "id": "6203-Pmedium-Bmedium",
+      "same": true,
+      "node": {
+        "graph": "30CFF573",
+        "history": "9417DB9F",
+        "fronts": "645D35AE"
+      },
+      "page": {
+        "graph": "30CFF573",
+        "history": "9417DB9F",
+        "fronts": "645D35AE"
+      }
+    },
+    {
+      "id": "6203-Pmedium-Bhigh",
+      "same": true,
+      "node": {
+        "graph": "5F14E34B",
+        "history": "7699E585",
+        "fronts": "091736C0"
+      },
+      "page": {
+        "graph": "5F14E34B",
+        "history": "7699E585",
+        "fronts": "091736C0"
+      }
+    },
+    {
+      "id": "6203-Phigh-Blow",
+      "same": true,
+      "node": {
+        "graph": "4B92DA5C",
+        "history": "E89CF8F1",
+        "fronts": "171C88A2"
+      },
+      "page": {
+        "graph": "4B92DA5C",
+        "history": "E89CF8F1",
+        "fronts": "171C88A2"
+      }
+    },
+    {
+      "id": "6203-Phigh-Bmedium",
+      "same": true,
+      "node": {
+        "graph": "CFB52C7A",
+        "history": "289B8F1F",
+        "fronts": "2F1FE48D"
+      },
+      "page": {
+        "graph": "CFB52C7A",
+        "history": "289B8F1F",
+        "fronts": "2F1FE48D"
+      }
+    },
+    {
+      "id": "6203-Phigh-Bhigh",
+      "same": true,
+      "node": {
+        "graph": "68EA1617",
+        "history": "E46FB541",
+        "fronts": "F9F5DBDB"
+      },
+      "page": {
+        "graph": "68EA1617",
+        "history": "E46FB541",
+        "fronts": "F9F5DBDB"
+      }
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,1232 @@
+{
+  "task": "ORIGIN-01 origin-driven continuous growth",
+  "testedAt": "2026-11-10T05:28:00.961Z",
+  "node": "v24.20.0",
+  "configuration": {
+    "city": "manhattanGrid",
+    "growthMode": "road",
+    "gradeProfile": "baseline",
+    "junctionRamps": true,
+    "networkIntegrity": true,
+    "originGrowth": true,
+    "boundaryTransition": false,
+    "interCity": false,
+    "terrainSource": "continuous",
+    "steps": 20
+  },
+  "checks": [
+    {
+      "name": "seed 6202: the world starts from one origin: one manhattanGrid chunk, no other city core",
+      "pass": true,
+      "detail": "c_-4_0"
+    },
+    {
+      "name": "seed 6202: growth to step 20: every step commits one real chunk next to the committed world",
+      "pass": true,
+      "detail": "21 chunks, 145.7 s"
+    },
+    {
+      "name": "seed 6202: committed chunks never change (signatures to the last step)",
+      "pass": true,
+      "detail": "21 states"
+    },
+    {
+      "name": "seed 6202: terrain continuous on every shared edge",
+      "pass": true,
+      "detail": "23 shared edges, max step 0 m"
+    },
+    {
+      "name": "seed 6202: roads: no visual-only joins; every parent-child edge carries at least one joined road",
+      "pass": true,
+      "detail": "178 joined road ends on 23 edges (23 edges with a join); unmatched ends 19; visual-only 0"
+    },
+    {
+      "name": "seed 6202: the origin orders growth: committed chunks stay nearer the origin than with the WORLD-04 scheduler (same city, same seed)",
+      "pass": true,
+      "detail": "mean / max distance in cells: origin 2.28 / 4.12, WORLD-04 3 / 6.08; bounding-box fill 0.44 vs 0.53"
+    },
+    {
+      "name": "seed 6202: Manhattan stays recognisable (one orthogonal grid; narrow lots; tall buildings)",
+      "pass": true,
+      "detail": "orientation concentration 1, frontage 14 m, height 37.8 m"
+    },
+    {
+      "name": "seed 6202: no rectangular drop of buildings at inner chunk edges (coverage within 64 m of an inner edge vs. 64-192 m inside, both sides built)",
+      "pass": true,
+      "detail": "23 inner edges: mean coverage at the edge 0.388, inside 0.420; edges with a drop below 25 %: none"
+    },
+    {
+      "name": "seed 6202: city and nature mix inside the committed world (chunks are not all-built or all-empty)",
+      "pass": false,
+      "detail": "c_-4_0 0.89, c_-4_1 0.97, c_-3_0 1, c_-4_2 0.97, c_-3_1 0.99, c_-4_-1 0.84, c_-5_-1 0.21, c_-5_1 0.91, c_-4_3 1, c_-2_1 1, c_-3_2 1, c_-1_1 1, c_0_1 1, c_-1_0 0.8, c_-2_2 1, c_-5_-2 1, c_-5_3 0.95, c_-6_-2 0.97, c_-7_-2 0.89, c_-7_-1 0.7, c_-7_0 0.91"
+    },
+    {
+      "name": "seed 6202: replay: same seed, same 20 steps, same chunks, signatures and history",
+      "pass": true,
+      "detail": "130.6 s"
+    },
+    {
+      "name": "seed 6201: the world starts from one origin: one manhattanGrid chunk, no other city core",
+      "pass": true,
+      "detail": "c_-3_-2"
+    },
+    {
+      "name": "seed 6201: growth to step 20: every step commits one real chunk next to the committed world",
+      "pass": false,
+      "detail": "stalled at step 6: {\"step\":6,\"failureClass\":\"growthStalled\",\"reason\":\"every eligible road candidate failed validation\",\"attempts\":[{\"step\":6,\"cityId\":\"manhattanGrid\",\"candidateId\":\"road:manhattanGrid:-4:-3\",\"growthFront"
+    },
+    {
+      "name": "seed 6201: committed chunks never change (signatures to the last step)",
+      "pass": true,
+      "detail": "6 states"
+    },
+    {
+      "name": "seed 6201: terrain continuous on every shared edge",
+      "pass": true,
+      "detail": "6 shared edges, max step 0 m"
+    },
+    {
+      "name": "seed 6201: roads: no visual-only joins; every parent-child edge carries at least one joined road",
+      "pass": true,
+      "detail": "33 joined road ends on 6 edges (6 edges with a join); unmatched ends 11; visual-only 0"
+    },
+    {
+      "name": "browser: ?world=origin offers Manhattan, Fez and Venice as the origin city",
+      "pass": true,
+      "detail": "[[\"Manhattan\",\"Fez\",\"Venice\"],[\"All cities\",\"Amsterdam\",\"Chicago\",\"Fez\",\"Lisbon\",\"Manhattan\",\"Venice\"],[\"Chunk frontier (G02)\",\"Real road fronts (G02c)\"],[\"No ramp plan (G02c-01: 3 m rule)\",\"Conservative 4 %\",\"Baseline 6 %\",\"Permissive 8 %\"],[\"By class\",\"By component\"],[\"Compatible road interface\",\"Incompatible street geometry\",\"Natural barrier\"],[\"Amsterdam\",\"Chicago\",\"Fez\",\"Lisbon\",\"Manhattan\",\"Venice\"]]"
+    },
+    {
+      "name": "browser: Reset and steps 1, 5, 10, 20 by real clicks equal Node (chunks, terrain, water, blocks, parcels, buildings, ramps)",
+      "pass": true,
+      "detail": "0: 1 chunks, 1: 2 chunks, 5: 6 chunks, 10: 11 chunks, 20: 21 chunks"
+    },
+    {
+      "name": "browser network signatures equal Node (strict; known risk: axisDeg rounding, WORLD-02 to 04)",
+      "pass": false,
+      "detail": "0: 0 differ, 1: 1 differ, 5: 1 differ, 10: 2 differ, 20: 3 differ"
+    },
+    {
+      "name": "browser: every committed chunk is rendered; the preview covers only uncommitted cells (2 rings) and is never counted as growth",
+      "pass": true,
+      "detail": "{\"committedChunks\":21,\"renderedChunks\":21,\"previewCells\":77,\"previewCellsAtStart\":24,\"previewOverlappingCommitted\":0,\"beyondPreview\":\"not generated (background)\"}"
+    },
+    {
+      "name": "browser: the preview switch (real click) hides every preview cell and keeps the committed world",
+      "pass": true,
+      "detail": "preview cells on 77, off 0"
+    },
+    {
+      "name": "no browser errors",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "seeds": {
+    "6201": {
+      "stall": {
+        "step": 6,
+        "stalled": {
+          "step": 6,
+          "failureClass": "growthStalled",
+          "reason": "every eligible road candidate failed validation",
+          "attempts": [
+            {
+              "step": 6,
+              "cityId": "manhattanGrid",
+              "candidateId": "road:manhattanGrid:-4:-3",
+              "growthFrontId": "rgf:c_-3_-3:minX:-2719.9",
+              "failureClass": "networkConflict",
+              "reason": "network integrity: 1 orphan road component(s), 6916 m, on passable land not reachable from the city root",
+              "integrity": {
+                "rootComponentId": "c_-3_-2:n0",
+                "rootStatus": "ok",
+                "totalComponents": 3,
+                "rootConnected": 1,
+                "rootReachableLengthM": 1262,
+                "disconnectedLengthM": 7075,
+                "orphan": 1,
+                "orphanLengthM": 6916,
+                "geographic": 1,
+                "geographicLengthM": 159,
+                "parentJoins": 5,
+                "parentJoinsOnRoot": 2,
+                "result": "rejected",
+                "reason": "network integrity: 1 orphan road component(s), 6916 m, on passable land not reachable from the city root",
+                "components": [
+                  {
+                    "componentId": "c_-4_-3:n0",
+                    "edges": 71,
+                    "lengthM": 6916,
+                    "roadClasses": {
+                      "primary": 32,
+                      "secondary": 39
+                    },
+                    "rootReachable": false,
+                    "boundaryPorts": 19,
+                    "class": "orphan",
+                    "reason": "passable land runs from it to the maxX edge, shared with root-connected c_-3_-3; its roads are not joined there",
+                    "nodeCount": 65
+                  },
+                  {
+                    "componentId": "c_-4_-3:n38",
+                    "edges": 6,
+                    "lengthM": 159,
+                    "roadClasses": {
+                      "primary": 3,
+                      "bridge": 1,
+                      "secondary": 2
+                    },
+                    "rootReachable": false,
+                    "boundaryPorts": 0,
+                    "class": "geographicWater",
+                    "reason": "water separates it from every root-reached road of c_-4_-3, and its land reaches no edge shared with a root-connected chunk of the city",
+                    "nodeCount": 7
+                  }
+                ]
+              }
+            },
+            {
+              "step": 6,
+              "cityId": "manhattanGrid",
+              "candidateId": "road:manhattanGrid:-2:-3",
+              "growthFrontId": "rgf:c_-2_-2:minZ:-1914.9",
+              "failureClass": "networkConflict",
+              "reason": "no parent road joined a child road (0 usable entries unmatched)"
+            },
+            {
+              "step": 6,
+              "cityId": "manhattanGrid",
+              "candidateId": "road:manhattanGrid:-4:-1",
+              "growthFrontId": "rgf:c_-3_-1:minX:-1119.9",
+              "failureClass": "networkConflict",
+              "reason": "network integrity: 2 orphan road component(s), 769 m, on passable land not reachable from the city root",
+              "integrity": {
+                "rootComponentId": "c_-3_-2:n0",
+                "rootStatus": "ok",
+                "totalComponents": 10,
+                "rootConnected": 1,
+                "rootReachableLengthM": 6338,
+                "disconnectedLengthM": 7400,
+                "orphan": 2,
+                "orphanLengthM": 769,
+                "geographic": 7,
+                "geographicLengthM": 6631,
+                "parentJoins": 3,
+                "parentJoinsOnRoot": 2,
+                "result": "rejected",
+                "reason": "network integrity: 2 orphan road component(s), 769 m, on passable land not reachable from the city root",
+                "components": [
+                  {
+                    "componentId": "c_-4_-1:n10",
+                    "edges": 4,
+                    "lengthM": 323,
+                    "roadClasses": {
+                      "primary": 2,
+                      "secondary": 2
+                    },
+                    "rootReachable": false,
+                    "boundaryPorts": 1,
+                    "class": "geographicWater",
+                    "reason": "water separates it from every root-reached road of c_-4_-1, and its land reaches no edge shared with a root-connected chunk of the city",
+                    "nodeCount": 5
+                  },
+                  {
+                    "componentId": "c_-4_-1:n13",
+                    "edges": 28,
+                    "lengthM": 2400,
+                    "roadClasses": {
+                      "primary": 13,
+                      "secondary": 15
+                    },
+                    "rootReachable": false,
+                    "boundaryPorts": 0,
+                    "class": "geographicWater",
+                    "reason": "water separates it from every root-reached road of c_-4_-1, and its land reaches no edge shared with a root-connected chunk of the city",
+                    "nodeCount": 28
+                  },
+                  {
+                    "componentId": "c_-4_-1:n25",
+                    "edges": 6,
+                    "lengthM": 233,
+                    "roadClasses": {
+                      "primary": 3,
+                      "secondary": 3
+                    },
+                    "rootReachable": false,
+                    "boundaryPorts": 0,
+                    "class": "geographicWater",
+                    "reason": "water separates it from every root-reached road of c_-4_-1, and its land reaches no edge shared with a root-connected chunk of the city",
+                    "nodeCount": 7
+                  },
+                  {
+                    "componentId": "c_-4_-1:n29",
+                    "edges": 4,
+                    "lengthM": 192,
+                    "roadClasses": {
+                      "primary": 2,
+                      "secondary": 2
+                    },
+                    "rootReachable": false,
+                    "boundaryPorts": 0,
+                    "class": "geographicWater",
+                    "reason": "water separates it from every root-reached road of c_-4_-1, and its land reaches no edge shared with a root-connected chunk of the city",
+                    "nodeCount": 5
+                  },
+                  {
+                    "componentId": "c_-4_-1:n44",
+                    "edges": 7,
+                    "lengthM": 465,
+                    "roadClasses": {
+                      "primary": 3,
+                      "secondary": 4
+                    },
+                    "rootReachable": false,
+                    "boundaryPorts": 0,
+                    "class": "geographicWater",
+                    "reason": "water separates it from every root-reached road of c_-4_-1, and its land reaches no edge shared with a root-connected chunk of the city",
+                    "nodeCount": 8
+                  },
+                  {
+                    "componentId": "c_-4_-1:n48",
+                    "edges": 32,
+                    "lengthM": 2850,
+                    "roadClasses": {
+                      "primary": 14,
+                      "secondary": 18
+                    },
+                    "rootReachable": false,
+                    "boundaryPorts": 7,
+                    "class": "geographicWater",
+                    "reason": "water separates it from every root-reached road of c_-4_-1, and its land reaches no edge shared with a root-connected chunk of the city",
+                    "nodeCount": 29
+                  },
+                  {
+                    "componentId": "c_-4_-1:n55",
+                    "edges": 4,
+                    "lengthM": 168,
+                    "roadClasses": {
+                      "primary": 2,
+                      "secondary": 2
+                    },
+                    "rootReachable": false,
+                    "boundaryPorts": 0,
+                    "class": "geographicWater",
+                    "reason": "water separates it from every root-reached road of c_-4_-1, and its land reaches no edge shared with a root-connected chunk of the city",
+                    "nodeCount": 5
+                  },
+                  {
+                    "componentId": "c_-4_-1:n77",
+                    "edges": 3,
+                    "lengthM": 254,
+                    "roadClasses": {
+                      "primary": 1,
+                      "secondary": 2
+                    },
+                    "rootReachable": false,
+                    "boundaryPorts": 0,
+                    "class": "orphan",
+                    "reason": "passable land runs from it to the maxX edge, shared with root-connected c_-3_-1; its roads are not joined there",
+                    "nodeCount": 4
+                  },
+                  {
+                    "componentId": "c_-4_-1:n90",
+                    "edges": 10,
+                    "lengthM": 515,
+                    "roadClasses": {
+                      "primary": 4,
+                      "secondary": 6
+                    },
+                    "rootReachable": false,
+                    "boundaryPorts": 4,
+                    "class": "orphan",
+                    "reason": "passable land runs from it to the maxX edge, shared with root-connected c_-3_-1; its roads are not joined there",
+                    "nodeCount": 11
+                  }
+                ]
+              }
+            },
+            {
+              "step": 6,
+              "cityId": "manhattanGrid",
+              "candidateId": "road:manhattanGrid:-5:-2",
+              "growthFrontId": "rgf:c_-4_-2:minX:-1719.9",
+              "failureClass": "networkConflict",
+              "reason": "network integrity: no road of c_-5_-2 reaches the city root (5 parent join(s), 0 on a root-reached road)",
+              "cached": true
+            },
+            {
+              "step": 6,
+              "cityId": "manhattanGrid",
+              "candidateId": "road:manhattanGrid:-3:-4",
+              "growthFrontId": "rgf:c_-3_-3:minZ:-2794.9",
+              "failureClass": "networkConflict",
+              "reason": "no parent road joined a child road (0 usable entries unmatched)"
+            },
+            {
+              "step": 6,
+              "cityId": "manhattanGrid",
+              "candidateId": "road:manhattanGrid:-3:0",
+              "growthFrontId": "rgf:c_-3_-1:maxZ:-2634.9",
+              "failureClass": "networkConflict",
+              "reason": "network integrity: no road of c_-3_0 reaches the city root (5 parent join(s), 0 on a root-reached road)",
+              "integrity": {
+                "rootComponentId": "c_-3_-2:n0",
+                "rootStatus": "ok",
+                "totalComponents": 4,
+                "rootConnected": 0,
+                "rootReachableLengthM": 0,
+                "disconnectedLengthM": 11807,
+                "orphan": 0,
+                "orphanLengthM": 0,
+                "geographic": 0,
+                "geographicLengthM": 0,
+                "parentJoins": 5,
+                "parentJoinsOnRoot": 0,
+                "result": "rejected",
+                "reason": "network integrity: no road of c_-3_0 reaches the city root (5 parent join(s), 0 on a root-reached road)",
+                "components": [
+                  {
+                    "componentId": "c_-3_0:n0",
+                    "edges": 79,
+                    "lengthM": 7616,
+                    "roadClasses": {
+                      "primary": 34,
+                      "secondary": 45
+                    },
+                    "rootReachable": false,
+                    "boundaryPorts": 10,
+                    "class": null,
+                    "reason": "no road of this chunk reaches the city root",
+                    "nodeCount": 73
+                  },
+                  {
+                    "componentId": "c_-3_0:n30",
+                    "edges": 39,
+                    "lengthM": 3688,
+                    "roadClasses": {
+                      "primary": 17,
+                      "secondary": 22
+                    },
+                    "rootReachable": false,
+                    "boundaryPorts": 8,
+                    "class": null,
+                    "reason": "no road of this chunk reaches the city root",
+                    "nodeCount": 39
+                  },
+                  {
+                    "componentId": "c_-3_0:n33",
+                    "edges": 4,
+                    "lengthM": 335,
+                    "roadClasses": {
+                      "primary": 2,
+                      "secondary": 2
+                    },
+                    "rootReachable": false,
+                    "boundaryPorts": 1,
+                    "class": null,
+                    "reason": "no road of this chunk reaches the city root",
+                    "nodeCount": 5
+                  },
+                  {
+                    "componentId": "c_-3_0:n82",
+                    "edges": 1,
+                    "lengthM": 168,
+                    "roadClasses": {
+                      "secondary": 1
+                    },
+                    "rootReachable": false,
+                    "boundaryPorts": 1,
+                    "class": null,
+                    "reason": "no road of this chunk reaches the city root",
+                    "nodeCount": 2
+                  }
+                ]
+              }
+            },
+            {
+              "step": 6,
+              "cityId": "manhattanGrid",
+              "candidateId": "road:manhattanGrid:-1:-1",
+              "growthFrontId": "rgf:c_-2_-1:maxX:-1119.9",
+              "failureClass": "networkConflict",
+              "reason": "network integrity: no road of c_-1_-1 reaches the city root (2 parent join(s), 0 on a root-reached road)",
+              "integrity": {
+                "rootComponentId": "c_-3_-2:n0",
+                "rootStatus": "ok",
+                "totalComponents": 2,
+                "rootConnected": 0,
+                "rootReachableLengthM": 0,
+                "disconnectedLengthM": 3128,
+                "orphan": 0,
+                "orphanLengthM": 0,
+                "geographic": 0,
+                "geographicLengthM": 0,
+                "parentJoins": 2,
+                "parentJoinsOnRoot": 0,
+                "result": "rejected",
+                "reason": "network integrity: no road of c_-1_-1 reaches the city root (2 parent join(s), 0 on a root-reached road)",
+                "components": [
+                  {
+                    "componentId": "c_-1_-1:n0",
+                    "edges": 24,
+                    "lengthM": 2964,
+                    "roadClasses": {
+                      "primary": 11,
+                      "secondary": 13
+                    },
+                    "rootReachable": false,
+                    "boundaryPorts": 5,
+                    "class": null,
+                    "reason": "no road of this chunk reaches the city root",
+                    "nodeCount": 25
+                  },
+                  {
+                    "componentId": "c_-1_-1:n13",
+                    "edges": 2,
+                    "lengthM": 164,
+                    "roadClasses": {
+                      "primary": 1,
+                      "secondary": 1
+                    },
+                    "rootReachable": false,
+                    "boundaryPorts": 0,
+                    "class": null,
+                    "reason": "no road of this chunk reaches the city root",
+                    "nodeCount": 3
+                  }
+                ]
+              }
+            }
+          ],
+          "cities": {
+            "amsterdamCanalRing": {
+              "chunks": 0,
+              "grown": 0,
+              "eligible": 0,
+              "rejected": 0,
+              "rejectionReasons": {},
+              "stepsSinceLastGrowth": 5,
+              "best": 0
+            },
+            "chicagoGrid": {
+              "chunks": 0,
+              "grown": 0,
+              "eligible": 0,
+              "rejected": 0,
+              "rejectionReasons": {},
+              "stepsSinceLastGrowth": 5,
+              "best": 0
+            },
+            "fezOrganicCore": {
+              "chunks": 0,
+              "grown": 0,
+              "eligible": 0,
+              "rejected": 0,
+              "rejectionReasons": {},
+              "stepsSinceLastGrowth": 5,
+              "best": 0
+            },
+            "lisbonHillCore": {
+              "chunks": 0,
+              "grown": 0,
+              "eligible": 0,
+              "rejected": 0,
+              "rejectionReasons": {},
+              "stepsSinceLastGrowth": 5,
+              "best": 0
+            },
+            "manhattanGrid": {
+              "chunks": 6,
+              "grown": 5,
+              "eligible": 0,
+              "rejected": 9,
+              "rejectionReasons": {
+                "no parent road joined a child road (# usable entries unmatched)": 2,
+                "network integrity: # orphan road component(s), # m, on passable land not reachable from the city root": 2,
+                "network integrity: no road of c_#_# reaches the city root (# parent join(s), # on a root-reached road)": 3,
+                "no road port on this side (no road growth front)": 1,
+                "terrain: DNA conflict: noContinuousLand": 1
+              },
+              "stepsSinceLastGrowth": 0,
+              "best": 0
+            },
+            "veniceWaterNetwork": {
+              "chunks": 0,
+              "grown": 0,
+              "eligible": 0,
+              "rejected": 0,
+              "rejectionReasons": {},
+              "stepsSinceLastGrowth": 5,
+              "best": 0
+            }
+          }
+        }
+      },
+      "runtimeS": 41.2,
+      "shape": {
+        "chunks": 6,
+        "meanDistCells": 0.9,
+        "maxDistCells": 1.41,
+        "boundingBoxFill": 0.67,
+        "map": [
+          "  .  4  .",
+          "  2  O  1",
+          "  .  5  3"
+        ]
+      },
+      "history": [
+        "1:c_-2_-2<c_-3_-2 d=1",
+        "2:c_-4_-2<c_-3_-2 d=1",
+        "3:c_-2_-1<c_-2_-2 d=1.414",
+        "4:c_-3_-3<c_-3_-2 d=1",
+        "5:c_-3_-1<c_-2_-1 d=1"
+      ],
+      "counts": {
+        "chunks": 6,
+        "roadKm": 78,
+        "blocks": 361,
+        "parcels": 7243,
+        "buildings": 6641
+      },
+      "refusals": [
+        [
+          "networkConflict: network integrity: no road of c_-#_-# reaches the city root (# parent join(s), # on a root",
+          4
+        ],
+        [
+          "networkConflict: no parent road joined a child road (# usable entries unmatched)",
+          3
+        ],
+        [
+          "networkConflict: network integrity: # orphan road component(s), # m, on passable land not reachable from th",
+          2
+        ],
+        [
+          "networkConflict: network integrity: no road of c_-#_# reaches the city root (# parent join(s), # on a root-",
+          1
+        ]
+      ],
+      "integrity": {
+        "rootStatus": "ok",
+        "rootComponentId": "c_-3_-2:n0",
+        "coreComponents": 1,
+        "chunks": 6,
+        "roadLengthM": 77627,
+        "rootReachableLengthM": 58593,
+        "rootReachableRatio": 0.7548,
+        "disconnectedComponents": 9,
+        "orphanLengthM": 0,
+        "geographicLengthM": 19034,
+        "unclassifiedLengthM": 0,
+        "pieces": [
+          {
+            "componentId": "c_-4_-2:n0",
+            "chunkId": "c_-4_-2",
+            "lengthM": 6721,
+            "class": "geographicWater",
+            "reason": "water separates it from every root-reached road of c_-4_-2, and its land reaches no edge shared with a root-connected chunk of the city"
+          },
+          {
+            "componentId": "c_-2_-1:n38",
+            "chunkId": "c_-2_-1",
+            "lengthM": 6807,
+            "class": "geographicWater",
+            "reason": "water separates it from every root-reached road of c_-2_-1, and its land reaches no edge shared with a root-connected chunk of the city"
+          },
+          {
+            "componentId": "c_-3_-3:n0",
+            "chunkId": "c_-3_-3",
+            "lengthM": 3501,
+            "class": "geographicWater",
+            "reason": "water separates it from every root-reached road of c_-3_-3, and its land reaches no edge shared with a root-connected chunk of the city"
+          },
+          {
+            "componentId": "c_-3_-3:n5",
+            "chunkId": "c_-3_-3",
+            "lengthM": 199,
+            "class": "geographicWater",
+            "reason": "water separates it from every root-reached road of c_-3_-3, and its land reaches no edge shared with a root-connected chunk of the city"
+          },
+          {
+            "componentId": "c_-3_-3:n8",
+            "chunkId": "c_-3_-3",
+            "lengthM": 355,
+            "class": "geographicWater",
+            "reason": "water separates it from every root-reached road of c_-3_-3, and its land reaches no edge shared with a root-connected chunk of the city"
+          },
+          {
+            "componentId": "c_-3_-3:n11",
+            "chunkId": "c_-3_-3",
+            "lengthM": 396,
+            "class": "geographicWater",
+            "reason": "water separates it from every root-reached road of c_-3_-3, and its land reaches no edge shared with a root-connected chunk of the city"
+          },
+          {
+            "componentId": "c_-3_-3:n19",
+            "chunkId": "c_-3_-3",
+            "lengthM": 196,
+            "class": "geographicWater",
+            "reason": "water separates it from every root-reached road of c_-3_-3, and its land reaches no edge shared with a root-connected chunk of the city"
+          },
+          {
+            "componentId": "c_-3_-1:n60",
+            "chunkId": "c_-3_-1",
+            "lengthM": 635,
+            "class": "geographicWater",
+            "reason": "water separates it from every root-reached road of c_-3_-1, and its land reaches no edge shared with a root-connected chunk of the city"
+          },
+          {
+            "componentId": "c_-3_-1:n65",
+            "chunkId": "c_-3_-1",
+            "lengthM": 224,
+            "class": "geographicWater",
+            "reason": "water separates it from every root-reached road of c_-3_-1, and its land reaches no edge shared with a root-connected chunk of the city"
+          }
+        ]
+      }
+    },
+    "6202": {
+      "stall": null,
+      "runtimeS": 145.7,
+      "shape": {
+        "chunks": 21,
+        "meanDistCells": 2.28,
+        "maxDistCells": 4.12,
+        "boundingBoxFill": 0.44,
+        "map": [
+          " 18 17 15  .  .  .  .  .",
+          " 19  .  6  5  .  .  .  .",
+          " 20  .  .  O  2  . 13  .",
+          "  .  .  7  1  4  9 11 12",
+          "  .  .  .  3 10 14  .  .",
+          "  .  . 16  8  .  .  .  ."
+        ]
+      },
+      "history": [
+        "1:c_-4_1<c_-4_0 d=1",
+        "2:c_-3_0<c_-4_0 d=1",
+        "3:c_-4_2<c_-4_1 d=2",
+        "4:c_-3_1<c_-3_0 d=1.414",
+        "5:c_-4_-1<c_-4_0 d=1",
+        "6:c_-5_-1<c_-4_-1 d=1.414",
+        "7:c_-5_1<c_-4_1 d=1.414",
+        "8:c_-4_3<c_-4_2 d=3",
+        "9:c_-2_1<c_-3_1 d=2.236",
+        "10:c_-3_2<c_-3_1 d=2.236",
+        "11:c_-1_1<c_-2_1 d=3.162",
+        "12:c_0_1<c_-1_1 d=4.123",
+        "13:c_-1_0<c_-1_1 d=3",
+        "14:c_-2_2<c_-2_1 d=2.828",
+        "15:c_-5_-2<c_-5_-1 d=2.236",
+        "16:c_-5_3<c_-4_3 d=3.162",
+        "17:c_-6_-2<c_-5_-2 d=2.828",
+        "18:c_-7_-2<c_-6_-2 d=3.606",
+        "19:c_-7_-1<c_-7_-2 d=3.162",
+        "20:c_-7_0<c_-7_-1 d=3"
+      ],
+      "counts": {
+        "chunks": 21,
+        "roadKm": 340,
+        "blocks": 1512,
+        "parcels": 33136,
+        "buildings": 30466
+      },
+      "refusals": [
+        [
+          "networkConflict: network integrity: # orphan road component(s), # m, on passable land not reachable from th",
+          33
+        ],
+        [
+          "networkConflict: network integrity: no road of c_-#_# reaches the city root (# parent join(s), # on a root-",
+          12
+        ],
+        [
+          "networkConflict: network integrity: no road of c_-#_-# reaches the city root (# parent join(s), # on a root",
+          1
+        ]
+      ],
+      "integrity": {
+        "rootStatus": "ok",
+        "rootComponentId": "c_-4_0:n0",
+        "coreComponents": 4,
+        "chunks": 21,
+        "roadLengthM": 340108,
+        "rootReachableLengthM": 326704,
+        "rootReachableRatio": 0.9606,
+        "disconnectedComponents": 7,
+        "orphanLengthM": 0,
+        "geographicLengthM": 12634,
+        "unclassifiedLengthM": 770,
+        "pieces": [
+          {
+            "componentId": "c_-4_0:n48",
+            "chunkId": "c_-4_0",
+            "lengthM": 251,
+            "class": "unclassified",
+            "reason": null
+          },
+          {
+            "componentId": "c_-4_0:n50",
+            "chunkId": "c_-4_0",
+            "lengthM": 234,
+            "class": "unclassified",
+            "reason": null
+          },
+          {
+            "componentId": "c_-4_0:n62",
+            "chunkId": "c_-4_0",
+            "lengthM": 285,
+            "class": "unclassified",
+            "reason": null
+          },
+          {
+            "componentId": "c_-4_-1:n0",
+            "chunkId": "c_-4_-1",
+            "lengthM": 567,
+            "class": "geographicWater",
+            "reason": "water separates it from every root-reached road of c_-4_-1, and its land reaches no edge shared with a root-connected chunk of the city"
+          },
+          {
+            "componentId": "c_-5_-1:n11",
+            "chunkId": "c_-5_-1",
+            "lengthM": 578,
+            "class": "geographicWater",
+            "reason": "water separates it from every root-reached road of c_-5_-1, and its land reaches no edge shared with a root-connected chunk of the city"
+          },
+          {
+            "componentId": "c_-5_1:n13",
+            "chunkId": "c_-5_1",
+            "lengthM": 9788,
+            "class": "geographicWater",
+            "reason": "water separates it from every root-reached road of c_-5_1, and its land reaches no edge shared with a root-connected chunk of the city"
+          },
+          {
+            "componentId": "c_-7_-2:n54",
+            "chunkId": "c_-7_-2",
+            "lengthM": 1701,
+            "class": "geographicWater",
+            "reason": "water separates it from every root-reached road of c_-7_-2, and its land reaches no edge shared with a root-connected chunk of the city"
+          }
+        ]
+      },
+      "identity": {
+        "orientation": 1,
+        "frontageM": 14,
+        "heightM": 37.8
+      },
+      "fabric": {
+        "inner": [
+          {
+            "pair": "c_-4_0|c_-3_0",
+            "edgeA": 0.46,
+            "innerA": 0.428,
+            "edgeB": 0.381,
+            "innerB": 0.499
+          },
+          {
+            "pair": "c_-4_0|c_-4_1",
+            "edgeA": 0.368,
+            "innerA": 0.416,
+            "edgeB": 0.23,
+            "innerB": 0.382
+          },
+          {
+            "pair": "c_-4_1|c_-3_1",
+            "edgeA": 0.385,
+            "innerA": 0.444,
+            "edgeB": 0.471,
+            "innerB": 0.441
+          },
+          {
+            "pair": "c_-4_1|c_-4_2",
+            "edgeA": 0.367,
+            "innerA": 0.477,
+            "edgeB": 0.426,
+            "innerB": 0.487
+          },
+          {
+            "pair": "c_-3_0|c_-3_1",
+            "edgeA": 0.504,
+            "innerA": 0.472,
+            "edgeB": 0.484,
+            "innerB": 0.501
+          },
+          {
+            "pair": "c_-4_2|c_-3_2",
+            "edgeA": 0.452,
+            "innerA": 0.453,
+            "edgeB": 0.519,
+            "innerB": 0.432
+          },
+          {
+            "pair": "c_-4_2|c_-4_3",
+            "edgeA": 0.357,
+            "innerA": 0.458,
+            "edgeB": 0.408,
+            "innerB": 0.491
+          },
+          {
+            "pair": "c_-3_1|c_-2_1",
+            "edgeA": 0.501,
+            "innerA": 0.464,
+            "edgeB": 0.373,
+            "innerB": 0.507
+          },
+          {
+            "pair": "c_-3_1|c_-3_2",
+            "edgeA": 0.477,
+            "innerA": 0.454,
+            "edgeB": 0.334,
+            "innerB": 0.486
+          },
+          {
+            "pair": "c_-4_-1|c_-4_0",
+            "edgeA": 0.286,
+            "innerA": 0.261,
+            "edgeB": 0.332,
+            "innerB": 0.322
+          },
+          {
+            "pair": "c_-5_-1|c_-4_-1",
+            "edgeA": 0.109,
+            "innerA": 0.139,
+            "edgeB": 0.227,
+            "innerB": 0.311
+          },
+          {
+            "pair": "c_-5_1|c_-4_1",
+            "edgeA": 0.414,
+            "innerA": 0.421,
+            "edgeB": 0.394,
+            "innerB": 0.409
+          },
+          {
+            "pair": "c_-2_1|c_-1_1",
+            "edgeA": 0.446,
+            "innerA": 0.455,
+            "edgeB": 0.408,
+            "innerB": 0.468
+          },
+          {
+            "pair": "c_-2_1|c_-2_2",
+            "edgeA": 0.419,
+            "innerA": 0.483,
+            "edgeB": 0.509,
+            "innerB": 0.449
+          },
+          {
+            "pair": "c_-3_2|c_-2_2",
+            "edgeA": 0.47,
+            "innerA": 0.463,
+            "edgeB": 0.454,
+            "innerB": 0.463
+          },
+          {
+            "pair": "c_-1_1|c_0_1",
+            "edgeA": 0.408,
+            "innerA": 0.503,
+            "edgeB": 0.421,
+            "innerB": 0.463
+          },
+          {
+            "pair": "c_-1_0|c_-1_1",
+            "edgeA": 0.384,
+            "innerA": 0.462,
+            "edgeB": 0.422,
+            "innerB": 0.448
+          },
+          {
+            "pair": "c_-5_-2|c_-5_-1",
+            "edgeA": 0.484,
+            "innerA": 0.451,
+            "edgeB": 0.136,
+            "innerB": 0.107
+          },
+          {
+            "pair": "c_-5_3|c_-4_3",
+            "edgeA": 0.491,
+            "innerA": 0.47,
+            "edgeB": 0.454,
+            "innerB": 0.492
+          },
+          {
+            "pair": "c_-6_-2|c_-5_-2",
+            "edgeA": 0.284,
+            "innerA": 0.372,
+            "edgeB": 0.336,
+            "innerB": 0.461
+          },
+          {
+            "pair": "c_-7_-2|c_-6_-2",
+            "edgeA": 0.446,
+            "innerA": 0.456,
+            "edgeB": 0.529,
+            "innerB": 0.42
+          },
+          {
+            "pair": "c_-7_-2|c_-7_-1",
+            "edgeA": 0.267,
+            "innerA": 0.304,
+            "edgeB": 0.247,
+            "innerB": 0.3
+          },
+          {
+            "pair": "c_-7_-1|c_-7_0",
+            "edgeA": 0.232,
+            "innerA": 0.339,
+            "edgeB": 0.358,
+            "innerB": 0.345
+          }
+        ],
+        "per": [
+          {
+            "chunkId": "c_-4_0",
+            "buildings": 1318,
+            "builtShare": 0.89,
+            "waterShare": 0.02,
+            "pruned": []
+          },
+          {
+            "chunkId": "c_-4_1",
+            "buildings": 1534,
+            "builtShare": 0.97,
+            "waterShare": 0.03,
+            "pruned": []
+          },
+          {
+            "chunkId": "c_-3_0",
+            "buildings": 1656,
+            "builtShare": 1,
+            "waterShare": 0.01,
+            "pruned": []
+          },
+          {
+            "chunkId": "c_-4_2",
+            "buildings": 1528,
+            "builtShare": 0.97,
+            "waterShare": 0,
+            "pruned": []
+          },
+          {
+            "chunkId": "c_-3_1",
+            "buildings": 1630,
+            "builtShare": 0.99,
+            "waterShare": 0.03,
+            "pruned": []
+          },
+          {
+            "chunkId": "c_-4_-1",
+            "buildings": 1345,
+            "builtShare": 0.84,
+            "waterShare": 0.03,
+            "pruned": [
+              228
+            ]
+          },
+          {
+            "chunkId": "c_-5_-1",
+            "buildings": 201,
+            "builtShare": 0.21,
+            "waterShare": 0.02,
+            "pruned": [
+              3241,
+              1027
+            ]
+          },
+          {
+            "chunkId": "c_-5_1",
+            "buildings": 1402,
+            "builtShare": 0.91,
+            "waterShare": 0.06,
+            "pruned": []
+          },
+          {
+            "chunkId": "c_-4_3",
+            "buildings": 1700,
+            "builtShare": 1,
+            "waterShare": 0,
+            "pruned": []
+          },
+          {
+            "chunkId": "c_-2_1",
+            "buildings": 1660,
+            "builtShare": 1,
+            "waterShare": 0.01,
+            "pruned": []
+          },
+          {
+            "chunkId": "c_-3_2",
+            "buildings": 1624,
+            "builtShare": 1,
+            "waterShare": 0,
+            "pruned": []
+          },
+          {
+            "chunkId": "c_-1_1",
+            "buildings": 1621,
+            "builtShare": 1,
+            "waterShare": 0,
+            "pruned": []
+          },
+          {
+            "chunkId": "c_0_1",
+            "buildings": 1640,
+            "builtShare": 1,
+            "waterShare": 0,
+            "pruned": []
+          },
+          {
+            "chunkId": "c_-1_0",
+            "buildings": 1178,
+            "builtShare": 0.8,
+            "waterShare": 0.03,
+            "pruned": []
+          },
+          {
+            "chunkId": "c_-2_2",
+            "buildings": 1693,
+            "builtShare": 1,
+            "waterShare": 0,
+            "pruned": []
+          },
+          {
+            "chunkId": "c_-5_-2",
+            "buildings": 1653,
+            "builtShare": 1,
+            "waterShare": 0.02,
+            "pruned": []
+          },
+          {
+            "chunkId": "c_-5_3",
+            "buildings": 1560,
+            "builtShare": 0.95,
+            "waterShare": 0.02,
+            "pruned": []
+          },
+          {
+            "chunkId": "c_-6_-2",
+            "buildings": 1549,
+            "builtShare": 0.97,
+            "waterShare": 0.04,
+            "pruned": []
+          },
+          {
+            "chunkId": "c_-7_-2",
+            "buildings": 1385,
+            "builtShare": 0.89,
+            "waterShare": 0.03,
+            "pruned": []
+          },
+          {
+            "chunkId": "c_-7_-1",
+            "buildings": 1081,
+            "builtShare": 0.7,
+            "waterShare": 0.04,
+            "pruned": []
+          },
+          {
+            "chunkId": "c_-7_0",
+            "buildings": 1508,
+            "builtShare": 0.91,
+            "waterShare": 0,
+            "pruned": [
+              457
+            ]
+          }
+        ]
+      },
+      "prunedPieces": [
+        "c_-4_-1: 228 m",
+        "c_-5_-1: 3241 / 1027 m",
+        "c_-7_0: 457 m"
+      ]
+    }
+  },
+  "baseline": {
+    "shape": {
+      "chunks": 21,
+      "meanDistCells": 3,
+      "maxDistCells": 6.08,
+      "boundingBoxFill": 0.53,
+      "map": [
+        "  .  O  4  . 10  .  . 19",
+        " 13  1  2  8  9 12 15 17",
+        "  . 11  3  5  6  .  .  .",
+        " 16 14  .  7  .  .  .  .",
+        "  . 18 20  .  .  .  .  ."
+      ]
+    },
+    "history": [
+      "c_-4_1",
+      "c_-3_1",
+      "c_-3_2",
+      "c_-3_0",
+      "c_-2_2",
+      "c_-1_2",
+      "c_-2_3",
+      "c_-2_1",
+      "c_-1_1",
+      "c_-1_0",
+      "c_-4_2",
+      "c_0_1",
+      "c_-5_1",
+      "c_-4_3",
+      "c_1_1",
+      "c_-5_3",
+      "c_2_1",
+      "c_-4_4",
+      "c_2_0",
+      "c_-3_4"
+    ]
+  },
+  "screenshots": {
+    "origin-01-step00.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/origin-01-step00.png",
+      "caption": "World seed 6202 · origin city Manhattan · growth step 0 · 1 generated regions (chunks) · origin chunk and surrounding terrain preview (faded, not grown)"
+    },
+    "origin-01-step01.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/origin-01-step01.png",
+      "caption": "World seed 6202 · origin city Manhattan · growth step 1 · 2 generated regions (chunks) · fixed top camera (real clicks on Grow one step)"
+    },
+    "origin-01-step05.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/origin-01-step05.png",
+      "caption": "World seed 6202 · origin city Manhattan · growth step 5 · 6 generated regions (chunks) · fixed top camera (real clicks on Grow one step)"
+    },
+    "origin-01-step10.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/origin-01-step10.png",
+      "caption": "World seed 6202 · origin city Manhattan · growth step 10 · 11 generated regions (chunks) · fixed top camera (real clicks on Grow one step)"
+    },
+    "origin-01-step20.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/origin-01-step20.png",
+      "caption": "World seed 6202 · origin city Manhattan · growth step 20 · 21 generated regions (chunks) · fixed top camera (real clicks on Grow one step)"
+    },
+    "origin-01-frontier-debug.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/origin-01-frontier-debug.png",
+      "caption": "World seed 6202 · origin city Manhattan · growth step 20 · 21 generated regions (chunks) · growth frontier debug view: solid = eligible candidate (score), dashed = refused (reason), white = last chosen cell"
+    },
+    "origin-01-terrain-preview-on.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/origin-01-terrain-preview-on.png",
+      "caption": "World seed 6202 · origin city Manhattan · growth step 20 · 21 generated regions (chunks) · committed world plus terrain preview (2 rings, faded)"
+    },
+    "origin-01-terrain-preview-off.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/origin-01-terrain-preview-off.png",
+      "caption": "World seed 6202 · origin city Manhattan · growth step 20 · 21 generated regions (chunks) · committed world only (preview switched off by a real click): what is actually generated"
+    },
+    "origin-01-road-continuity.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/origin-01-road-continuity.png",
+      "caption": "World seed 6202 · origin city Manhattan · growth step 20 · 21 generated regions (chunks) · road continuity across c_-3_1|c_-2_1: 13 road ends joined on the road graph"
+    },
+    "origin-01-urban-nature.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/origin-01-urban-nature.png",
+      "caption": "World seed 6202 · origin city Manhattan · growth step 20 · 21 generated regions (chunks) · urban-to-nature relation in c_-5_-1 (built share 0.21, water 0.02)"
+    }
+  },
+  "blackAreas": {
+    "committedChunks": 21,
+    "renderedChunks": 21,
+    "previewCells": 77,
+    "previewCellsAtStart": 24,
+    "previewOverlappingCommitted": 0,
+    "beyondPreview": "not generated (background)"
+  }
+}

@@ -1,0 +1,2215 @@
+{
+  "task": "CITY-03A Phase 0 reproduction (legacy CITY-02F world)",
+  "node": "v24.19.0",
+  "events": [
+    {
+      "n": 1,
+      "action": {
+        "kind": "plant",
+        "dna": "manhattanGrid",
+        "gx": -5,
+        "gy": 2
+      },
+      "accepted": true,
+      "reason": null,
+      "ms": 0,
+      "hash": "26533d6c",
+      "trace": {
+        "index": 1,
+        "action": {
+          "kind": "plant",
+          "dna": "manhattanGrid",
+          "gx": -5,
+          "gy": 2
+        },
+        "origins": [],
+        "worldHash": "7f2e06cf",
+        "stages": [],
+        "ms": 0,
+        "accepted": true,
+        "reason": null,
+        "unchanged": null
+      }
+    },
+    {
+      "n": 2,
+      "action": {
+        "kind": "plant",
+        "dna": "veniceWaterNetwork",
+        "gx": -1,
+        "gy": 0
+      },
+      "accepted": true,
+      "reason": null,
+      "ms": 0,
+      "hash": "45bfa63c",
+      "trace": {
+        "index": 2,
+        "action": {
+          "kind": "plant",
+          "dna": "veniceWaterNetwork",
+          "gx": -1,
+          "gy": 0
+        },
+        "origins": [],
+        "worldHash": "26533d6c",
+        "stages": [],
+        "ms": 0,
+        "accepted": true,
+        "reason": null,
+        "unchanged": null
+      }
+    },
+    {
+      "n": 3,
+      "action": {
+        "kind": "plant",
+        "dna": "veniceWaterNetwork",
+        "gx": 0,
+        "gy": -3
+      },
+      "accepted": true,
+      "reason": null,
+      "ms": 0,
+      "hash": "3e2dbf05",
+      "trace": {
+        "index": 3,
+        "action": {
+          "kind": "plant",
+          "dna": "veniceWaterNetwork",
+          "gx": 0,
+          "gy": -3
+        },
+        "origins": [],
+        "worldHash": "45bfa63c",
+        "stages": [],
+        "ms": 0,
+        "accepted": true,
+        "reason": null,
+        "unchanged": null
+      }
+    },
+    {
+      "n": 4,
+      "action": {
+        "kind": "found",
+        "originId": "origin-1"
+      },
+      "accepted": true,
+      "reason": null,
+      "ms": 6446,
+      "hash": "00ce133f",
+      "trace": {
+        "index": 4,
+        "action": {
+          "kind": "found",
+          "originId": "origin-1"
+        },
+        "origins": [],
+        "worldHash": "3e2dbf05",
+        "stages": [],
+        "ms": 6446,
+        "accepted": true,
+        "reason": null,
+        "unchanged": null
+      }
+    },
+    {
+      "n": 5,
+      "action": {
+        "kind": "found",
+        "originId": "origin-2"
+      },
+      "accepted": true,
+      "reason": null,
+      "ms": 2689,
+      "hash": "8e105c5b",
+      "trace": {
+        "index": 5,
+        "action": {
+          "kind": "found",
+          "originId": "origin-2"
+        },
+        "origins": [
+          "origin-1"
+        ],
+        "worldHash": "00ce133f",
+        "stages": [
+          {
+            "stage": "chunk generation (terrain, network, blocks, parcels, buildings)",
+            "ms": 2138,
+            "ok": true,
+            "detail": {
+              "chunkId": "c_-1_0"
+            }
+          },
+          {
+            "stage": "morphology refinement",
+            "ms": 0,
+            "ok": true
+          },
+          {
+            "stage": "seam reconciliation",
+            "ms": 0.2,
+            "ok": true
+          }
+        ],
+        "ms": 2689,
+        "accepted": true,
+        "reason": null,
+        "unchanged": null
+      }
+    },
+    {
+      "n": 6,
+      "action": {
+        "kind": "found",
+        "originId": "origin-3"
+      },
+      "accepted": false,
+      "reason": "A second Venice city cannot be founded: the engine keys a city by its DNA id. origin-3 stays PLANTED.",
+      "ms": 0,
+      "hash": "8e105c5b",
+      "trace": {
+        "index": 6,
+        "action": {
+          "kind": "found",
+          "originId": "origin-3"
+        },
+        "origins": [
+          "origin-1",
+          "origin-2"
+        ],
+        "worldHash": "8e105c5b",
+        "stages": [],
+        "ms": 0,
+        "accepted": false,
+        "reason": "A second Venice city cannot be founded: the engine keys a city by its DNA id. origin-3 stays PLANTED.",
+        "unchanged": true
+      }
+    },
+    {
+      "n": 7,
+      "action": {
+        "kind": "grow",
+        "city": "manhattanGrid",
+        "gx": -4,
+        "gy": 2
+      },
+      "accepted": true,
+      "reason": null,
+      "ms": 9984,
+      "hash": "e7f91498",
+      "trace": {
+        "index": 6,
+        "action": {
+          "kind": "grow",
+          "city": "manhattanGrid",
+          "gx": -4,
+          "gy": 2
+        },
+        "origins": [
+          "origin-1",
+          "origin-2"
+        ],
+        "worldHash": "8e105c5b",
+        "stages": [
+          {
+            "stage": "DNA influence sampling",
+            "ms": 0.2,
+            "ok": true,
+            "detail": {
+              "chunk": [
+                -4,
+                2
+              ],
+              "city": "manhattanGrid"
+            }
+          },
+          {
+            "stage": "growth context",
+            "ms": 0.5,
+            "ok": true,
+            "detail": {
+              "chunk": [
+                -4,
+                2
+              ],
+              "city": "manhattanGrid"
+            }
+          },
+          {
+            "stage": "chunk generation (terrain, network, blocks, parcels, buildings)",
+            "ms": 3959.3,
+            "ok": true,
+            "detail": {
+              "chunkId": "c_-4_2"
+            }
+          },
+          {
+            "stage": "growth-front build",
+            "ms": 3960.8,
+            "ok": true
+          },
+          {
+            "stage": "network connectivity validation",
+            "ms": 2.8,
+            "ok": true
+          },
+          {
+            "stage": "morphology refinement",
+            "ms": 4661.4,
+            "ok": true
+          },
+          {
+            "stage": "seam reconciliation",
+            "ms": 1343.6,
+            "ok": true
+          }
+        ],
+        "ms": 9984,
+        "accepted": true,
+        "reason": null,
+        "unchanged": null,
+        "policy": {
+          "kind": "single",
+          "engineDNA": "manhattanGrid",
+          "absolute": {
+            "manhattanGrid": 1
+          }
+        },
+        "generationMs": {
+          "terrain": 184,
+          "network": 8,
+          "urban": 3758,
+          "total": 3950
+        },
+        "hybridRules": null
+      }
+    },
+    {
+      "n": 8,
+      "action": {
+        "kind": "grow",
+        "city": "veniceWaterNetwork",
+        "gx": 0,
+        "gy": 0
+      },
+      "accepted": true,
+      "reason": null,
+      "ms": 2743,
+      "hash": "76b6cd69",
+      "trace": {
+        "index": 7,
+        "action": {
+          "kind": "grow",
+          "city": "veniceWaterNetwork",
+          "gx": 0,
+          "gy": 0
+        },
+        "origins": [
+          "origin-1",
+          "origin-2"
+        ],
+        "worldHash": "e7f91498",
+        "stages": [
+          {
+            "stage": "DNA influence sampling",
+            "ms": 0.2,
+            "ok": true,
+            "detail": {
+              "chunk": [
+                0,
+                0
+              ],
+              "city": "veniceWaterNetwork"
+            }
+          },
+          {
+            "stage": "growth context",
+            "ms": 0.4,
+            "ok": true,
+            "detail": {
+              "chunk": [
+                0,
+                0
+              ],
+              "city": "veniceWaterNetwork"
+            }
+          },
+          {
+            "stage": "chunk generation (terrain, network, blocks, parcels, buildings)",
+            "ms": 2409.8,
+            "ok": true,
+            "detail": {
+              "chunkId": "c_0_0"
+            }
+          },
+          {
+            "stage": "growth-front build",
+            "ms": 2411.1,
+            "ok": true
+          },
+          {
+            "stage": "network connectivity validation",
+            "ms": 1.1,
+            "ok": true
+          },
+          {
+            "stage": "morphology refinement",
+            "ms": 0,
+            "ok": true
+          },
+          {
+            "stage": "seam reconciliation",
+            "ms": 291.6,
+            "ok": true
+          }
+        ],
+        "ms": 2743,
+        "accepted": true,
+        "reason": null,
+        "unchanged": null,
+        "policy": {
+          "kind": "single",
+          "engineDNA": "veniceWaterNetwork",
+          "absolute": {
+            "veniceWaterNetwork": 1
+          }
+        },
+        "generationMs": {
+          "terrain": 245,
+          "network": 745,
+          "urban": 1413,
+          "total": 2403
+        },
+        "hybridRules": null
+      }
+    },
+    {
+      "n": 9,
+      "action": {
+        "kind": "grow",
+        "city": "manhattanGrid",
+        "gx": -3,
+        "gy": 2
+      },
+      "accepted": true,
+      "reason": null,
+      "ms": 9547,
+      "hash": "1b254cb1",
+      "trace": {
+        "index": 8,
+        "action": {
+          "kind": "grow",
+          "city": "manhattanGrid",
+          "gx": -3,
+          "gy": 2
+        },
+        "origins": [
+          "origin-1",
+          "origin-2"
+        ],
+        "worldHash": "76b6cd69",
+        "stages": [
+          {
+            "stage": "DNA influence sampling",
+            "ms": 0.1,
+            "ok": true,
+            "detail": {
+              "chunk": [
+                -3,
+                2
+              ],
+              "city": "manhattanGrid"
+            }
+          },
+          {
+            "stage": "growth context",
+            "ms": 0.2,
+            "ok": true,
+            "detail": {
+              "chunk": [
+                -3,
+                2
+              ],
+              "city": "manhattanGrid"
+            }
+          },
+          {
+            "stage": "hybrid negotiation (network, blocks, parcels, buildings)",
+            "ms": 4752.6,
+            "ok": true
+          },
+          {
+            "stage": "chunk generation (terrain, network, blocks, parcels, buildings)",
+            "ms": 9504.9,
+            "ok": true,
+            "detail": {
+              "chunkId": "c_-3_2"
+            }
+          },
+          {
+            "stage": "growth-front build",
+            "ms": 9505.4,
+            "ok": true
+          },
+          {
+            "stage": "network connectivity validation",
+            "ms": 1.4,
+            "ok": true
+          },
+          {
+            "stage": "morphology refinement",
+            "ms": 0.1,
+            "ok": true
+          },
+          {
+            "stage": "seam reconciliation",
+            "ms": 0.2,
+            "ok": true
+          }
+        ],
+        "ms": 9547,
+        "accepted": true,
+        "reason": null,
+        "unchanged": null,
+        "policy": {
+          "kind": "hybrid",
+          "version": "PLAY-01E/negotiation-v2 + CITY-02D/dna-influence/v1",
+          "primary": "manhattanGrid",
+          "secondary": "veniceWaterNetwork",
+          "parentSide": "minX",
+          "influence": {
+            "primaryMax": 0.811,
+            "secondaryMax": 0.352
+          },
+          "params": {
+            "coreM": 1024,
+            "outerM": 3072,
+            "minStrength": 0.05
+          }
+        },
+        "generationMs": {
+          "terrain": 228,
+          "network": 10,
+          "urban": 4505,
+          "total": 4743
+        },
+        "hybridRules": {
+          "keep-base": 151,
+          "no-lane-block-short": 6,
+          "lane-subdivision": 3,
+          "refuse-lane": 3
+        }
+      }
+    },
+    {
+      "n": 10,
+      "action": {
+        "kind": "grow",
+        "city": "veniceWaterNetwork",
+        "gx": -1,
+        "gy": 1
+      },
+      "accepted": true,
+      "reason": null,
+      "ms": 3268,
+      "hash": "58150d0c",
+      "trace": {
+        "index": 9,
+        "action": {
+          "kind": "grow",
+          "city": "veniceWaterNetwork",
+          "gx": -1,
+          "gy": 1
+        },
+        "origins": [
+          "origin-1",
+          "origin-2"
+        ],
+        "worldHash": "1b254cb1",
+        "stages": [
+          {
+            "stage": "DNA influence sampling",
+            "ms": 0.1,
+            "ok": true,
+            "detail": {
+              "chunk": [
+                -1,
+                1
+              ],
+              "city": "veniceWaterNetwork"
+            }
+          },
+          {
+            "stage": "growth context",
+            "ms": 0.2,
+            "ok": true,
+            "detail": {
+              "chunk": [
+                -1,
+                1
+              ],
+              "city": "veniceWaterNetwork"
+            }
+          },
+          {
+            "stage": "chunk generation (terrain, network, blocks, parcels, buildings)",
+            "ms": 2279.7,
+            "ok": true,
+            "detail": {
+              "chunkId": "c_-1_1"
+            }
+          },
+          {
+            "stage": "growth-front build",
+            "ms": 2280.3,
+            "ok": true
+          },
+          {
+            "stage": "network connectivity validation",
+            "ms": 0.3,
+            "ok": true
+          },
+          {
+            "stage": "morphology refinement",
+            "ms": 0,
+            "ok": true
+          },
+          {
+            "stage": "seam reconciliation",
+            "ms": 958,
+            "ok": true
+          }
+        ],
+        "ms": 3268,
+        "accepted": true,
+        "reason": null,
+        "unchanged": null,
+        "policy": {
+          "kind": "single",
+          "engineDNA": "veniceWaterNetwork",
+          "absolute": {
+            "veniceWaterNetwork": 1
+          }
+        },
+        "generationMs": {
+          "terrain": 230,
+          "network": 710,
+          "urban": 1332,
+          "total": 2272
+        },
+        "hybridRules": null
+      }
+    },
+    {
+      "n": 11,
+      "action": {
+        "kind": "grow",
+        "city": "manhattanGrid",
+        "gx": -3,
+        "gy": 1
+      },
+      "accepted": true,
+      "reason": null,
+      "ms": 8909,
+      "hash": "e0ab1bfb",
+      "trace": {
+        "index": 10,
+        "action": {
+          "kind": "grow",
+          "city": "manhattanGrid",
+          "gx": -3,
+          "gy": 1
+        },
+        "origins": [
+          "origin-1",
+          "origin-2"
+        ],
+        "worldHash": "58150d0c",
+        "stages": [
+          {
+            "stage": "DNA influence sampling",
+            "ms": 0.1,
+            "ok": true,
+            "detail": {
+              "chunk": [
+                -3,
+                1
+              ],
+              "city": "manhattanGrid"
+            }
+          },
+          {
+            "stage": "growth context",
+            "ms": 0.1,
+            "ok": true,
+            "detail": {
+              "chunk": [
+                -3,
+                1
+              ],
+              "city": "manhattanGrid"
+            }
+          },
+          {
+            "stage": "hybrid negotiation (network, blocks, parcels, buildings)",
+            "ms": 4991.4,
+            "ok": true
+          },
+          {
+            "stage": "chunk generation (terrain, network, blocks, parcels, buildings)",
+            "ms": 8836,
+            "ok": true,
+            "detail": {
+              "chunkId": "c_-3_1"
+            }
+          },
+          {
+            "stage": "growth-front build",
+            "ms": 8837.3,
+            "ok": true
+          },
+          {
+            "stage": "network connectivity validation",
+            "ms": 6.3,
+            "ok": true
+          },
+          {
+            "stage": "morphology refinement",
+            "ms": 0.3,
+            "ok": true
+          },
+          {
+            "stage": "seam reconciliation",
+            "ms": 0.5,
+            "ok": true
+          }
+        ],
+        "ms": 8909,
+        "accepted": true,
+        "reason": null,
+        "unchanged": null,
+        "policy": {
+          "kind": "hybrid",
+          "version": "PLAY-01E/negotiation-v2 + CITY-02D/dna-influence/v1",
+          "primary": "manhattanGrid",
+          "secondary": "veniceWaterNetwork",
+          "parentSide": "maxZ",
+          "influence": {
+            "primaryMax": 0.751,
+            "secondaryMax": 0.751
+          },
+          "params": {
+            "coreM": 1024,
+            "outerM": 3072,
+            "minStrength": 0.05
+          }
+        },
+        "generationMs": {
+          "terrain": 206,
+          "network": 8,
+          "urban": 3626,
+          "total": 3839
+        },
+        "hybridRules": {
+          "keep-base": 160,
+          "adopt-canal": 1,
+          "refuse-inland-venice-street": 13,
+          "adopt-street": 22,
+          "negotiated-junction": 23,
+          "refuse-shallow-crossing": 1,
+          "stitch-connector": 23,
+          "no-lane-block-short": 22,
+          "lane-subdivision": 43,
+          "refuse-lane": 10
+        }
+      }
+    },
+    {
+      "n": 12,
+      "action": {
+        "kind": "grow",
+        "city": "veniceWaterNetwork",
+        "gx": -2,
+        "gy": 1
+      },
+      "accepted": true,
+      "reason": null,
+      "ms": 4171,
+      "hash": "728eeaf5",
+      "trace": {
+        "index": 11,
+        "action": {
+          "kind": "grow",
+          "city": "veniceWaterNetwork",
+          "gx": -2,
+          "gy": 1
+        },
+        "origins": [
+          "origin-1",
+          "origin-2"
+        ],
+        "worldHash": "e0ab1bfb",
+        "stages": [
+          {
+            "stage": "DNA influence sampling",
+            "ms": 0.4,
+            "ok": true,
+            "detail": {
+              "chunk": [
+                -2,
+                1
+              ],
+              "city": "veniceWaterNetwork"
+            }
+          },
+          {
+            "stage": "growth context",
+            "ms": 1,
+            "ok": true,
+            "detail": {
+              "chunk": [
+                -2,
+                1
+              ],
+              "city": "veniceWaterNetwork"
+            }
+          },
+          {
+            "stage": "hybrid negotiation (network, blocks, parcels, buildings)",
+            "ms": 1739.3,
+            "ok": true
+          },
+          {
+            "stage": "chunk generation (terrain, network, blocks, parcels, buildings)",
+            "ms": 4103.6,
+            "ok": true,
+            "detail": {
+              "chunkId": "c_-2_1"
+            }
+          },
+          {
+            "stage": "growth-front build",
+            "ms": 4104.9,
+            "ok": true
+          },
+          {
+            "stage": "network connectivity validation",
+            "ms": 0.6,
+            "ok": true
+          },
+          {
+            "stage": "morphology refinement",
+            "ms": 0,
+            "ok": true
+          },
+          {
+            "stage": "seam reconciliation",
+            "ms": 0.1,
+            "ok": true
+          }
+        ],
+        "ms": 4171,
+        "accepted": true,
+        "reason": null,
+        "unchanged": null,
+        "policy": {
+          "kind": "hybrid",
+          "version": "PLAY-01E/negotiation-v2 + CITY-02D/dna-influence/v1",
+          "primary": "veniceWaterNetwork",
+          "secondary": "manhattanGrid",
+          "parentSide": "maxX",
+          "influence": {
+            "primaryMax": 1,
+            "secondaryMax": 0.097
+          },
+          "params": {
+            "coreM": 1024,
+            "outerM": 3072,
+            "minStrength": 0.05
+          }
+        },
+        "generationMs": {
+          "terrain": 222,
+          "network": 825,
+          "urban": 1313,
+          "total": 2360
+        },
+        "hybridRules": {
+          "keep-base": 57
+        }
+      }
+    },
+    {
+      "n": 13,
+      "action": {
+        "kind": "grow",
+        "city": "manhattanGrid",
+        "gx": -5,
+        "gy": 1
+      },
+      "accepted": true,
+      "reason": null,
+      "ms": 8878,
+      "hash": "aed981b2",
+      "trace": {
+        "index": 12,
+        "action": {
+          "kind": "grow",
+          "city": "manhattanGrid",
+          "gx": -5,
+          "gy": 1
+        },
+        "origins": [
+          "origin-1",
+          "origin-2"
+        ],
+        "worldHash": "728eeaf5",
+        "stages": [
+          {
+            "stage": "DNA influence sampling",
+            "ms": 0.2,
+            "ok": true,
+            "detail": {
+              "chunk": [
+                -5,
+                1
+              ],
+              "city": "manhattanGrid"
+            }
+          },
+          {
+            "stage": "growth context",
+            "ms": 0.3,
+            "ok": true,
+            "detail": {
+              "chunk": [
+                -5,
+                1
+              ],
+              "city": "manhattanGrid"
+            }
+          },
+          {
+            "stage": "chunk generation (terrain, network, blocks, parcels, buildings)",
+            "ms": 3945.2,
+            "ok": true,
+            "detail": {
+              "chunkId": "c_-5_1"
+            }
+          },
+          {
+            "stage": "growth-front build",
+            "ms": 3945.9,
+            "ok": true
+          },
+          {
+            "stage": "network connectivity validation",
+            "ms": 2,
+            "ok": true
+          },
+          {
+            "stage": "morphology refinement",
+            "ms": 2715.3,
+            "ok": true
+          },
+          {
+            "stage": "seam reconciliation",
+            "ms": 2157.1,
+            "ok": true
+          }
+        ],
+        "ms": 8878,
+        "accepted": true,
+        "reason": null,
+        "unchanged": null,
+        "policy": {
+          "kind": "single",
+          "engineDNA": "manhattanGrid",
+          "absolute": {
+            "manhattanGrid": 1
+          }
+        },
+        "generationMs": {
+          "terrain": 204,
+          "network": 78,
+          "urban": 3654,
+          "total": 3936
+        },
+        "hybridRules": null
+      }
+    },
+    {
+      "n": 14,
+      "action": {
+        "kind": "grow",
+        "city": "veniceWaterNetwork",
+        "gx": -2,
+        "gy": 0
+      },
+      "accepted": true,
+      "reason": null,
+      "ms": 3292,
+      "hash": "849ccb1d",
+      "trace": {
+        "index": 13,
+        "action": {
+          "kind": "grow",
+          "city": "veniceWaterNetwork",
+          "gx": -2,
+          "gy": 0
+        },
+        "origins": [
+          "origin-1",
+          "origin-2"
+        ],
+        "worldHash": "aed981b2",
+        "stages": [
+          {
+            "stage": "DNA influence sampling",
+            "ms": 0.1,
+            "ok": true,
+            "detail": {
+              "chunk": [
+                -2,
+                0
+              ],
+              "city": "veniceWaterNetwork"
+            }
+          },
+          {
+            "stage": "growth context",
+            "ms": 0.1,
+            "ok": true,
+            "detail": {
+              "chunk": [
+                -2,
+                0
+              ],
+              "city": "veniceWaterNetwork"
+            }
+          },
+          {
+            "stage": "chunk generation (terrain, network, blocks, parcels, buildings)",
+            "ms": 2872.3,
+            "ok": true,
+            "detail": {
+              "chunkId": "c_-2_0"
+            }
+          },
+          {
+            "stage": "growth-front build",
+            "ms": 2872.8,
+            "ok": true
+          },
+          {
+            "stage": "network connectivity validation",
+            "ms": 1,
+            "ok": true
+          },
+          {
+            "stage": "morphology refinement",
+            "ms": 0,
+            "ok": true
+          },
+          {
+            "stage": "seam reconciliation",
+            "ms": 342.4,
+            "ok": true
+          }
+        ],
+        "ms": 3292,
+        "accepted": true,
+        "reason": null,
+        "unchanged": null,
+        "policy": {
+          "kind": "single",
+          "engineDNA": "veniceWaterNetwork",
+          "absolute": {
+            "veniceWaterNetwork": 1
+          }
+        },
+        "generationMs": {
+          "terrain": 233,
+          "network": 1115,
+          "urban": 1522,
+          "total": 2869
+        },
+        "hybridRules": null
+      }
+    },
+    {
+      "n": 15,
+      "action": {
+        "kind": "grow",
+        "city": "manhattanGrid",
+        "gx": -4,
+        "gy": 1
+      },
+      "accepted": true,
+      "reason": null,
+      "ms": 8014,
+      "hash": "cea77997",
+      "trace": {
+        "index": 14,
+        "action": {
+          "kind": "grow",
+          "city": "manhattanGrid",
+          "gx": -4,
+          "gy": 1
+        },
+        "origins": [
+          "origin-1",
+          "origin-2"
+        ],
+        "worldHash": "849ccb1d",
+        "stages": [
+          {
+            "stage": "DNA influence sampling",
+            "ms": 0.2,
+            "ok": true,
+            "detail": {
+              "chunk": [
+                -4,
+                1
+              ],
+              "city": "manhattanGrid"
+            }
+          },
+          {
+            "stage": "growth context",
+            "ms": 0.2,
+            "ok": true,
+            "detail": {
+              "chunk": [
+                -4,
+                1
+              ],
+              "city": "manhattanGrid"
+            }
+          },
+          {
+            "stage": "hybrid negotiation (network, blocks, parcels, buildings)",
+            "ms": 4406,
+            "ok": true
+          },
+          {
+            "stage": "chunk generation (terrain, network, blocks, parcels, buildings)",
+            "ms": 7950.1,
+            "ok": true,
+            "detail": {
+              "chunkId": "c_-4_1"
+            }
+          },
+          {
+            "stage": "growth-front build",
+            "ms": 7950.8,
+            "ok": true
+          },
+          {
+            "stage": "network connectivity validation",
+            "ms": 2.6,
+            "ok": true
+          },
+          {
+            "stage": "morphology refinement",
+            "ms": 0.1,
+            "ok": true
+          },
+          {
+            "stage": "seam reconciliation",
+            "ms": 0.2,
+            "ok": true
+          }
+        ],
+        "ms": 8014,
+        "accepted": true,
+        "reason": null,
+        "unchanged": null,
+        "policy": {
+          "kind": "hybrid",
+          "version": "PLAY-01E/negotiation-v2 + CITY-02D/dna-influence/v1",
+          "primary": "manhattanGrid",
+          "secondary": "veniceWaterNetwork",
+          "parentSide": "minX",
+          "influence": {
+            "primaryMax": 1,
+            "secondaryMax": 0.097
+          },
+          "params": {
+            "coreM": 1024,
+            "outerM": 3072,
+            "minStrength": 0.05
+          }
+        },
+        "generationMs": {
+          "terrain": 185,
+          "network": 11,
+          "urban": 3344,
+          "total": 3540
+        },
+        "hybridRules": {
+          "keep-base": 158
+        }
+      }
+    },
+    {
+      "n": 16,
+      "action": {
+        "kind": "grow",
+        "city": "veniceWaterNetwork",
+        "gx": -2,
+        "gy": -1
+      },
+      "accepted": true,
+      "reason": null,
+      "ms": 2865,
+      "hash": "cd6442f3",
+      "trace": {
+        "index": 15,
+        "action": {
+          "kind": "grow",
+          "city": "veniceWaterNetwork",
+          "gx": -2,
+          "gy": -1
+        },
+        "origins": [
+          "origin-1",
+          "origin-2"
+        ],
+        "worldHash": "cea77997",
+        "stages": [
+          {
+            "stage": "DNA influence sampling",
+            "ms": 0.1,
+            "ok": true,
+            "detail": {
+              "chunk": [
+                -2,
+                -1
+              ],
+              "city": "veniceWaterNetwork"
+            }
+          },
+          {
+            "stage": "growth context",
+            "ms": 0.2,
+            "ok": true,
+            "detail": {
+              "chunk": [
+                -2,
+                -1
+              ],
+              "city": "veniceWaterNetwork"
+            }
+          },
+          {
+            "stage": "chunk generation (terrain, network, blocks, parcels, buildings)",
+            "ms": 2232.6,
+            "ok": true,
+            "detail": {
+              "chunkId": "c_-2_-1"
+            }
+          },
+          {
+            "stage": "growth-front build",
+            "ms": 2233,
+            "ok": true
+          },
+          {
+            "stage": "network connectivity validation",
+            "ms": 0.4,
+            "ok": true
+          },
+          {
+            "stage": "morphology refinement",
+            "ms": 0,
+            "ok": true
+          },
+          {
+            "stage": "seam reconciliation",
+            "ms": 565.1,
+            "ok": true
+          }
+        ],
+        "ms": 2865,
+        "accepted": true,
+        "reason": null,
+        "unchanged": null,
+        "policy": {
+          "kind": "single",
+          "engineDNA": "veniceWaterNetwork",
+          "absolute": {
+            "veniceWaterNetwork": 0.8890872965260114
+          }
+        },
+        "generationMs": {
+          "terrain": 203,
+          "network": 838,
+          "urban": 1189,
+          "total": 2231
+        },
+        "hybridRules": null
+      }
+    },
+    {
+      "n": 17,
+      "action": {
+        "kind": "grow",
+        "city": "manhattanGrid",
+        "gx": -4,
+        "gy": 0
+      },
+      "accepted": true,
+      "reason": null,
+      "ms": 9299,
+      "hash": "7f58f289",
+      "trace": {
+        "index": 16,
+        "action": {
+          "kind": "grow",
+          "city": "manhattanGrid",
+          "gx": -4,
+          "gy": 0
+        },
+        "origins": [
+          "origin-1",
+          "origin-2"
+        ],
+        "worldHash": "cd6442f3",
+        "stages": [
+          {
+            "stage": "DNA influence sampling",
+            "ms": 0.1,
+            "ok": true,
+            "detail": {
+              "chunk": [
+                -4,
+                0
+              ],
+              "city": "manhattanGrid"
+            }
+          },
+          {
+            "stage": "growth context",
+            "ms": 0.1,
+            "ok": true,
+            "detail": {
+              "chunk": [
+                -4,
+                0
+              ],
+              "city": "manhattanGrid"
+            }
+          },
+          {
+            "stage": "hybrid negotiation (network, blocks, parcels, buildings)",
+            "ms": 5717.9,
+            "ok": true
+          },
+          {
+            "stage": "chunk generation (terrain, network, blocks, parcels, buildings)",
+            "ms": 9235.5,
+            "ok": true,
+            "detail": {
+              "chunkId": "c_-4_0"
+            }
+          },
+          {
+            "stage": "growth-front build",
+            "ms": 9235.9,
+            "ok": true
+          },
+          {
+            "stage": "network connectivity validation",
+            "ms": 1.9,
+            "ok": true
+          },
+          {
+            "stage": "morphology refinement",
+            "ms": 0,
+            "ok": true
+          },
+          {
+            "stage": "seam reconciliation",
+            "ms": 0.1,
+            "ok": true
+          }
+        ],
+        "ms": 9299,
+        "accepted": true,
+        "reason": null,
+        "unchanged": null,
+        "policy": {
+          "kind": "hybrid",
+          "version": "PLAY-01E/negotiation-v2 + CITY-02D/dna-influence/v1",
+          "primary": "manhattanGrid",
+          "secondary": "veniceWaterNetwork",
+          "parentSide": "maxZ",
+          "influence": {
+            "primaryMax": 0.751,
+            "secondaryMax": 0.126
+          },
+          "params": {
+            "coreM": 1024,
+            "outerM": 3072,
+            "minStrength": 0.05
+          }
+        },
+        "generationMs": {
+          "terrain": 210,
+          "network": 91,
+          "urban": 3210,
+          "total": 3511
+        },
+        "hybridRules": {
+          "keep-base": 184,
+          "refuse-lane": 5,
+          "no-lane-block-short": 2,
+          "lane-subdivision": 1
+        }
+      }
+    },
+    {
+      "n": 18,
+      "action": {
+        "kind": "grow",
+        "city": "veniceWaterNetwork",
+        "gx": -2,
+        "gy": -2
+      },
+      "accepted": true,
+      "reason": null,
+      "ms": 2073,
+      "hash": "393d723a",
+      "trace": {
+        "index": 17,
+        "action": {
+          "kind": "grow",
+          "city": "veniceWaterNetwork",
+          "gx": -2,
+          "gy": -2
+        },
+        "origins": [
+          "origin-1",
+          "origin-2"
+        ],
+        "worldHash": "7f58f289",
+        "stages": [
+          {
+            "stage": "DNA influence sampling",
+            "ms": 0,
+            "ok": true,
+            "detail": {
+              "chunk": [
+                -2,
+                -2
+              ],
+              "city": "veniceWaterNetwork"
+            }
+          },
+          {
+            "stage": "growth context",
+            "ms": 0.1,
+            "ok": true,
+            "detail": {
+              "chunk": [
+                -2,
+                -2
+              ],
+              "city": "veniceWaterNetwork"
+            }
+          },
+          {
+            "stage": "chunk generation (terrain, network, blocks, parcels, buildings)",
+            "ms": 1730.8,
+            "ok": true,
+            "detail": {
+              "chunkId": "c_-2_-2"
+            }
+          },
+          {
+            "stage": "growth-front build",
+            "ms": 1731,
+            "ok": true
+          },
+          {
+            "stage": "network connectivity validation",
+            "ms": 0.8,
+            "ok": true
+          },
+          {
+            "stage": "morphology refinement",
+            "ms": 0,
+            "ok": true
+          },
+          {
+            "stage": "seam reconciliation",
+            "ms": 263.4,
+            "ok": true
+          }
+        ],
+        "ms": 2073,
+        "accepted": true,
+        "reason": null,
+        "unchanged": null,
+        "policy": {
+          "kind": "single",
+          "engineDNA": "veniceWaterNetwork",
+          "absolute": {
+            "veniceWaterNetwork": 0.3262379212492639
+          }
+        },
+        "generationMs": {
+          "terrain": 244,
+          "network": 474,
+          "urban": 1011,
+          "total": 1729
+        },
+        "hybridRules": null
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "step": 0,
+      "city": "manhattanGrid",
+      "eligible": [
+        [
+          -4,
+          2,
+          "preferred"
+        ],
+        [
+          -5,
+          1,
+          ""
+        ],
+        [
+          -5,
+          3,
+          ""
+        ],
+        [
+          -6,
+          2,
+          ""
+        ]
+      ],
+      "blocked": []
+    },
+    {
+      "step": 1,
+      "city": "veniceWaterNetwork",
+      "eligible": [
+        [
+          0,
+          0,
+          "preferred"
+        ],
+        [
+          -2,
+          0,
+          ""
+        ],
+        [
+          -1,
+          1,
+          ""
+        ]
+      ],
+      "blocked": [
+        [
+          -1,
+          -1,
+          "rejected",
+          "terrain: slope barrier: mean land slope 12.18° > 12°"
+        ]
+      ]
+    },
+    {
+      "step": 2,
+      "city": "manhattanGrid",
+      "eligible": [
+        [
+          -3,
+          2,
+          "preferred"
+        ],
+        [
+          -4,
+          1,
+          ""
+        ],
+        [
+          -5,
+          1,
+          ""
+        ],
+        [
+          -5,
+          3,
+          ""
+        ]
+      ],
+      "blocked": []
+    },
+    {
+      "step": 3,
+      "city": "veniceWaterNetwork",
+      "eligible": [
+        [
+          -1,
+          1,
+          "preferred"
+        ],
+        [
+          -2,
+          0,
+          ""
+        ],
+        [
+          1,
+          0,
+          ""
+        ]
+      ],
+      "blocked": [
+        [
+          -1,
+          -1,
+          "rejected",
+          "terrain: slope barrier: mean land slope 12.18° > 12°"
+        ],
+        [
+          0,
+          -1,
+          "rejected",
+          "terrain: water required, water share 0.004"
+        ],
+        [
+          0,
+          1,
+          "rejected",
+          "terrain: water required, water share 0.009"
+        ]
+      ]
+    },
+    {
+      "step": 4,
+      "city": "manhattanGrid",
+      "eligible": [
+        [
+          -3,
+          1,
+          "preferred"
+        ],
+        [
+          -4,
+          1,
+          ""
+        ],
+        [
+          -5,
+          1,
+          ""
+        ],
+        [
+          -5,
+          3,
+          ""
+        ]
+      ],
+      "blocked": [
+        [
+          -2,
+          2,
+          "other-dna",
+          "inside Venice influence: cross-DNA growth is not integrated (no fusion in CITY-02C)"
+        ]
+      ]
+    },
+    {
+      "step": 5,
+      "city": "veniceWaterNetwork",
+      "eligible": [
+        [
+          -2,
+          1,
+          "preferred"
+        ],
+        [
+          -2,
+          0,
+          ""
+        ],
+        [
+          1,
+          0,
+          ""
+        ]
+      ],
+      "blocked": [
+        [
+          -1,
+          -1,
+          "rejected",
+          "terrain: slope barrier: mean land slope 12.18° > 12°"
+        ],
+        [
+          0,
+          -1,
+          "rejected",
+          "terrain: water required, water share 0.004"
+        ],
+        [
+          0,
+          1,
+          "rejected",
+          "terrain: water required, water share 0.009"
+        ],
+        [
+          -1,
+          2,
+          "rejected",
+          "terrain: 02.6 DNA conflict: noWater"
+        ]
+      ]
+    },
+    {
+      "step": 6,
+      "city": "manhattanGrid",
+      "eligible": [
+        [
+          -5,
+          1,
+          "preferred"
+        ],
+        [
+          -4,
+          1,
+          ""
+        ],
+        [
+          -5,
+          3,
+          ""
+        ],
+        [
+          -6,
+          2,
+          ""
+        ]
+      ],
+      "blocked": [
+        [
+          -3,
+          0,
+          "other-dna",
+          "inside Venice influence: cross-DNA growth is not integrated (no fusion in CITY-02C)"
+        ],
+        [
+          -2,
+          2,
+          "other-dna",
+          "inside Venice influence: cross-DNA growth is not integrated (no fusion in CITY-02C)"
+        ]
+      ]
+    },
+    {
+      "step": 7,
+      "city": "veniceWaterNetwork",
+      "eligible": [
+        [
+          -2,
+          0,
+          "preferred"
+        ],
+        [
+          1,
+          0,
+          ""
+        ]
+      ],
+      "blocked": [
+        [
+          -1,
+          -1,
+          "rejected",
+          "terrain: slope barrier: mean land slope 12.18° > 12°"
+        ],
+        [
+          0,
+          -1,
+          "rejected",
+          "terrain: water required, water share 0.004"
+        ],
+        [
+          0,
+          1,
+          "rejected",
+          "terrain: water required, water share 0.009"
+        ],
+        [
+          -2,
+          2,
+          "rejected",
+          "terrain: terrain type mountain incompatible"
+        ],
+        [
+          -1,
+          2,
+          "rejected",
+          "terrain: 02.6 DNA conflict: noWater"
+        ]
+      ]
+    },
+    {
+      "step": 8,
+      "city": "manhattanGrid",
+      "eligible": [
+        [
+          -4,
+          1,
+          "preferred"
+        ],
+        [
+          -5,
+          0,
+          ""
+        ],
+        [
+          -5,
+          3,
+          ""
+        ],
+        [
+          -6,
+          2,
+          ""
+        ]
+      ],
+      "blocked": [
+        [
+          -3,
+          0,
+          "other-dna",
+          "inside Venice influence: cross-DNA growth is not integrated (no fusion in CITY-02C)"
+        ],
+        [
+          -2,
+          2,
+          "other-dna",
+          "inside Venice influence: cross-DNA growth is not integrated (no fusion in CITY-02C)"
+        ]
+      ]
+    },
+    {
+      "step": 9,
+      "city": "veniceWaterNetwork",
+      "eligible": [
+        [
+          -2,
+          -1,
+          "preferred"
+        ],
+        [
+          1,
+          0,
+          ""
+        ]
+      ],
+      "blocked": [
+        [
+          -1,
+          -1,
+          "rejected",
+          "terrain: slope barrier: mean land slope 12.18° > 12°"
+        ],
+        [
+          0,
+          -1,
+          "rejected",
+          "terrain: water required, water share 0.004"
+        ],
+        [
+          -3,
+          0,
+          "rejected",
+          "terrain: water required, water share 0.008"
+        ],
+        [
+          0,
+          1,
+          "rejected",
+          "terrain: water required, water share 0.009"
+        ],
+        [
+          -2,
+          2,
+          "rejected",
+          "terrain: terrain type mountain incompatible"
+        ],
+        [
+          -1,
+          2,
+          "rejected",
+          "terrain: 02.6 DNA conflict: noWater"
+        ]
+      ]
+    },
+    {
+      "step": 10,
+      "city": "manhattanGrid",
+      "eligible": [
+        [
+          -4,
+          0,
+          "preferred"
+        ],
+        [
+          -5,
+          0,
+          ""
+        ],
+        [
+          -5,
+          3,
+          ""
+        ],
+        [
+          -6,
+          2,
+          ""
+        ]
+      ],
+      "blocked": [
+        [
+          -3,
+          0,
+          "other-dna",
+          "inside Venice influence: cross-DNA growth is not integrated (no fusion in CITY-02C)"
+        ],
+        [
+          -2,
+          2,
+          "other-dna",
+          "inside Venice influence: cross-DNA growth is not integrated (no fusion in CITY-02C)"
+        ]
+      ]
+    },
+    {
+      "step": 11,
+      "city": "veniceWaterNetwork",
+      "eligible": [
+        [
+          -2,
+          -2,
+          "preferred"
+        ],
+        [
+          1,
+          0,
+          ""
+        ],
+        [
+          -3,
+          -1,
+          ""
+        ]
+      ],
+      "blocked": [
+        [
+          -1,
+          -1,
+          "rejected",
+          "terrain: slope barrier: mean land slope 12.18° > 12°"
+        ],
+        [
+          0,
+          -1,
+          "rejected",
+          "terrain: water required, water share 0.004"
+        ],
+        [
+          -3,
+          0,
+          "rejected",
+          "terrain: water required, water share 0.008"
+        ],
+        [
+          0,
+          1,
+          "rejected",
+          "terrain: water required, water share 0.009"
+        ],
+        [
+          -2,
+          2,
+          "rejected",
+          "terrain: terrain type mountain incompatible"
+        ],
+        [
+          -1,
+          2,
+          "rejected",
+          "terrain: 02.6 DNA conflict: noWater"
+        ]
+      ]
+    }
+  ],
+  "summary": {
+    "grows": 12,
+    "accepted": 12,
+    "refused": [],
+    "slowest": [
+      [
+        "manhattanGrid",
+        -4,
+        2,
+        9984
+      ],
+      [
+        "manhattanGrid",
+        -3,
+        2,
+        9547
+      ],
+      [
+        "manhattanGrid",
+        -4,
+        0,
+        9299
+      ],
+      [
+        "manhattanGrid",
+        -3,
+        1,
+        8909
+      ],
+      [
+        "manhattanGrid",
+        -5,
+        1,
+        8878
+      ]
+    ],
+    "blockedOtherDNA": [
+      [
+        "manhattanGrid",
+        3,
+        0,
+        4
+      ],
+      [
+        "veniceWaterNetwork",
+        1,
+        0,
+        3
+      ]
+    ]
+  },
+  "final": {
+    "hash": "393d723a",
+    "cells": [
+      [
+        "c_-5_2",
+        "manhattanGrid"
+      ],
+      [
+        "c_-1_0",
+        "veniceWaterNetwork"
+      ],
+      [
+        "c_-4_2",
+        "manhattanGrid"
+      ],
+      [
+        "c_0_0",
+        "veniceWaterNetwork"
+      ],
+      [
+        "c_-3_2",
+        "manhattanGrid"
+      ],
+      [
+        "c_-1_1",
+        "veniceWaterNetwork"
+      ],
+      [
+        "c_-3_1",
+        "manhattanGrid"
+      ],
+      [
+        "c_-2_1",
+        "veniceWaterNetwork"
+      ],
+      [
+        "c_-5_1",
+        "manhattanGrid"
+      ],
+      [
+        "c_-2_0",
+        "veniceWaterNetwork"
+      ],
+      [
+        "c_-4_1",
+        "manhattanGrid"
+      ],
+      [
+        "c_-2_-1",
+        "veniceWaterNetwork"
+      ],
+      [
+        "c_-4_0",
+        "manhattanGrid"
+      ],
+      [
+        "c_-2_-2",
+        "veniceWaterNetwork"
+      ]
+    ],
+    "encounters": [
+      {
+        "pair": [
+          "manhattanGrid",
+          "veniceWaterNetwork"
+        ],
+        "state": "MORPHOLOGICALLY_NEGOTIATED",
+        "flags": {
+          "approaching": true,
+          "adjacent": true,
+          "networkConnected": false,
+          "morphologicallyNegotiated": true,
+          "fused": false
+        },
+        "nearestRegionsM": 1024,
+        "negotiatedRegions": [
+          "c_-3_2",
+          "c_-3_1",
+          "c_-4_0"
+        ],
+        "fusedBlocker": "FUSED requires a verified road join, negotiated morphology on both sides and a mixed-DNA seam rule; the seam rule is not implemented (see CITY-02D residual)"
+      }
+    ],
+    "candidates": [
+      {
+        "city": "manhattanGrid",
+        "eligible": [
+          [
+            -5,
+            3,
+            "preferred"
+          ],
+          [
+            -6,
+            2,
+            ""
+          ],
+          [
+            -4,
+            3,
+            ""
+          ],
+          [
+            -6,
+            1,
+            ""
+          ]
+        ],
+        "blocked": [
+          [
+            -4,
+            -1,
+            "other-dna",
+            "inside undefined influence: cross-DNA growth is not integrated (no fusion in CITY-02C)"
+          ],
+          [
+            -3,
+            0,
+            "other-dna",
+            "inside Venice influence: cross-DNA growth is not integrated (no fusion in CITY-02C)"
+          ],
+          [
+            -2,
+            2,
+            "other-dna",
+            "inside Venice influence: cross-DNA growth is not integrated (no fusion in CITY-02C)"
+          ]
+        ]
+      },
+      {
+        "city": "veniceWaterNetwork",
+        "eligible": [
+          [
+            -1,
+            -2,
+            "preferred"
+          ],
+          [
+            1,
+            0,
+            ""
+          ],
+          [
+            -3,
+            -1,
+            ""
+          ]
+        ],
+        "blocked": [
+          [
+            -2,
+            -3,
+            "rejected",
+            "terrain: water required, water share 0.019"
+          ],
+          [
+            -3,
+            -2,
+            "other-dna",
+            "inside undefined influence: cross-DNA growth is not integrated (no fusion in CITY-02C)"
+          ],
+          [
+            -1,
+            -1,
+            "rejected",
+            "terrain: slope barrier: mean land slope 12.18° > 12°"
+          ],
+          [
+            0,
+            -1,
+            "rejected",
+            "terrain: water required, water share 0.004"
+          ],
+          [
+            -3,
+            0,
+            "rejected",
+            "terrain: water required, water share 0.008"
+          ],
+          [
+            0,
+            1,
+            "rejected",
+            "terrain: water required, water share 0.009"
+          ],
+          [
+            -2,
+            2,
+            "rejected",
+            "terrain: terrain type mountain incompatible"
+          ],
+          [
+            -1,
+            2,
+            "rejected",
+            "terrain: 02.6 DNA conflict: noWater"
+          ]
+        ]
+      }
+    ]
+  }
+}

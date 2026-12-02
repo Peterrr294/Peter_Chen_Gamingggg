@@ -1,0 +1,998 @@
+{
+  "task": "P01-00 road-to-plot geometry verification",
+  "testedAt": "2026-11-04T17:23:31.348Z",
+  "contract": {
+    "widthByOrder": [
+      12,
+      8
+    ],
+    "minBuildableAreaM2": 100,
+    "windowMarginM": 40,
+    "gradeSeparationM": 5,
+    "fieldSpacingM": 4
+  },
+  "checks": [
+    {
+      "name": "Case A (real P00b tree): 0 graph cycles, 0 bounded faces, 0 blocks",
+      "pass": true,
+      "detail": "41 roads, 3 dead ends"
+    },
+    {
+      "name": "Case B (fixture loop): 1 cycle, 1 bounded face, 1 enclosed block; area = face minus half road widths",
+      "pass": true,
+      "detail": "face 25600 m² → block 22493.94 m² (analytic 22496 m²); 4 frontage roads"
+    },
+    {
+      "name": "outer (infinite) face is never a block",
+      "pass": true,
+      "detail": "1 outer face(s) traced and excluded"
+    },
+    {
+      "name": "Case C (fixture irregular loop): 1 block, irregular boundary kept (not forced orthogonal), frontage on every enclosing road and on the dead end",
+      "pass": true,
+      "detail": "20 vertices, 46841.47 m² of 52450 m²; frontage roads 0:142m 1:121m 2:138m 3:135m 4:160m 5:114m 6:334m"
+    },
+    {
+      "name": "Real loops (seed 6201): bounded faces = cycle rank; every block enclosed by roads",
+      "pass": true,
+      "detail": "13 cycles, 13 faces, 13 blocks, 0 rejected"
+    },
+    {
+      "name": "all 27 P00b-02a runs: bounded faces = cycle rank",
+      "pass": true,
+      "detail": "faces 153, blocks 153, rejected {\"buildable area 0.019 m² < 100 m²\":1,\"buildable area 0.229 m² < 100 m²\":1,\"buildable area 0.254 m² < 100 m²\":1}; tree runs (rank 0) with 0 blocks: 5 of 5"
+    },
+    {
+      "name": "chunk independence: the loop straddling a 1024 m storage-cell edge gives one block of the same area",
+      "pass": true,
+      "detail": "block spans 2 storage cells; 22493.94 m² vs 22493.94 m²"
+    },
+    {
+      "name": "XY crossing at a 10 m height difference is reported as grade-separated, never a junction; no block from it",
+      "pass": true,
+      "detail": "no planar reading: 1 crossing(s) (gradeSeparated), 0 duplicate(s), 0 self loop(s)"
+    },
+    {
+      "name": "deterministic (second run identical)",
+      "pass": true,
+      "detail": "real loops case, all fields of the result"
+    }
+  ],
+  "cases": {
+    "A": {
+      "label": "Case A: tree network (seed 6202, P 0.9, B 0.1, 40 decisions)",
+      "source": "real P00b growth output",
+      "cycleRank": 0,
+      "planarFaces": 0,
+      "crossings": [],
+      "danglingNodes": 3,
+      "blocks": [],
+      "rejected": []
+    },
+    "B": {
+      "label": "Case B: closed road loop with real junctions (160 m square; corner 1 is a degree-3 junction)",
+      "source": "controlled geometry fixture",
+      "cycleRank": 1,
+      "planarFaces": 1,
+      "crossings": [],
+      "danglingNodes": 1,
+      "blocks": [
+        {
+          "blockId": "face:0-1-2-3#1",
+          "buildableArea": 22493.94,
+          "facePolygonArea": 25600,
+          "vertices": 8,
+          "frontageEdges": [
+            {
+              "roadId": 0,
+              "lengthM": 151.414
+            },
+            {
+              "roadId": 1,
+              "lengthM": 147.414
+            },
+            {
+              "roadId": 2,
+              "lengthM": 151.414
+            },
+            {
+              "roadId": 3,
+              "lengthM": 147.414
+            }
+          ],
+          "sourceGrowthEvents": [
+            null
+          ],
+          "danglingRoadIdsInside": [],
+          "waterBoundaryM": 0
+        }
+      ],
+      "rejected": []
+    },
+    "C": {
+      "label": "Case C: irregular loop (six roads of unequal length and angle) with one dead-end road inside",
+      "source": "controlled geometry fixture",
+      "cycleRank": 1,
+      "planarFaces": 1,
+      "crossings": [],
+      "danglingNodes": 1,
+      "blocks": [
+        {
+          "blockId": "face:0-1-2-3-4-5#1",
+          "buildableArea": 46841.47,
+          "facePolygonArea": 52450,
+          "vertices": 20,
+          "frontageEdges": [
+            {
+              "roadId": 0,
+              "lengthM": 142.021
+            },
+            {
+              "roadId": 1,
+              "lengthM": 120.897
+            },
+            {
+              "roadId": 2,
+              "lengthM": 138.31
+            },
+            {
+              "roadId": 3,
+              "lengthM": 134.583
+            },
+            {
+              "roadId": 4,
+              "lengthM": 160.363
+            },
+            {
+              "roadId": 5,
+              "lengthM": 113.958
+            },
+            {
+              "roadId": 6,
+              "lengthM": 334.348
+            }
+          ],
+          "sourceGrowthEvents": [
+            null
+          ],
+          "danglingRoadIdsInside": [
+            6
+          ],
+          "waterBoundaryM": 0
+        }
+      ],
+      "rejected": []
+    },
+    "D": {
+      "label": "Real loops: seed 6201, P 0.5, B 0.9, 40 decisions (cycle rank 13)",
+      "source": "real P00b growth output",
+      "cycleRank": 13,
+      "planarFaces": 13,
+      "crossings": [],
+      "danglingNodes": 0,
+      "blocks": [
+        {
+          "blockId": "face:0-2-11-13-16-35-36#1",
+          "buildableArea": 29014.261,
+          "facePolygonArea": 32631.262,
+          "vertices": 12,
+          "frontageEdges": [
+            {
+              "roadId": 0,
+              "lengthM": 108.56
+            },
+            {
+              "roadId": 2,
+              "lengthM": 114.811
+            },
+            {
+              "roadId": 11,
+              "lengthM": 114.286
+            },
+            {
+              "roadId": 13,
+              "lengthM": 115.04
+            },
+            {
+              "roadId": 16,
+              "lengthM": 114.282
+            },
+            {
+              "roadId": 21,
+              "lengthM": 1.342
+            },
+            {
+              "roadId": 35,
+              "lengthM": 112.182
+            },
+            {
+              "roadId": 36,
+              "lengthM": 145.943
+            }
+          ],
+          "sourceGrowthEvents": [
+            0,
+            2,
+            11,
+            13,
+            16,
+            21,
+            35,
+            36
+          ],
+          "danglingRoadIdsInside": [],
+          "waterBoundaryM": 0
+        },
+        {
+          "blockId": "face:1-3-5#1",
+          "buildableArea": 4011.815,
+          "facePolygonArea": 5515.5,
+          "vertices": 6,
+          "frontageEdges": [
+            {
+              "roadId": 1,
+              "lengthM": 101.962
+            },
+            {
+              "roadId": 3,
+              "lengthM": 102.191
+            },
+            {
+              "roadId": 5,
+              "lengthM": 85.816
+            }
+          ],
+          "sourceGrowthEvents": [
+            1,
+            3,
+            5
+          ],
+          "danglingRoadIdsInside": [],
+          "waterBoundaryM": 0
+        },
+        {
+          "blockId": "face:10-11-20-21#1",
+          "buildableArea": 13042.751,
+          "facePolygonArea": 15262.974,
+          "vertices": 8,
+          "frontageEdges": [
+            {
+              "roadId": 10,
+              "lengthM": 113.569
+            },
+            {
+              "roadId": 11,
+              "lengthM": 108.673
+            },
+            {
+              "roadId": 20,
+              "lengthM": 95.236
+            },
+            {
+              "roadId": 21,
+              "lengthM": 151.017
+            }
+          ],
+          "sourceGrowthEvents": [
+            10,
+            11,
+            20,
+            21
+          ],
+          "danglingRoadIdsInside": [],
+          "waterBoundaryM": 0
+        },
+        {
+          "blockId": "face:10-12-34#1",
+          "buildableArea": 5121.06,
+          "facePolygonArea": 6765.819,
+          "vertices": 6,
+          "frontageEdges": [
+            {
+              "roadId": 10,
+              "lengthM": 104.498
+            },
+            {
+              "roadId": 12,
+              "lengthM": 103.275
+            },
+            {
+              "roadId": 34,
+              "lengthM": 119.184
+            }
+          ],
+          "sourceGrowthEvents": [
+            10,
+            12,
+            34
+          ],
+          "danglingRoadIdsInside": [],
+          "waterBoundaryM": 0
+        },
+        {
+          "blockId": "face:4-6-8#1",
+          "buildableArea": 3848.625,
+          "facePolygonArea": 5091.217,
+          "vertices": 7,
+          "frontageEdges": [
+            {
+              "roadId": 4,
+              "lengthM": 103.734
+            },
+            {
+              "roadId": 6,
+              "lengthM": 102.895
+            },
+            {
+              "roadId": 8,
+              "lengthM": 79.551
+            }
+          ],
+          "sourceGrowthEvents": [
+            4,
+            6,
+            8
+          ],
+          "danglingRoadIdsInside": [],
+          "waterBoundaryM": 0
+        },
+        {
+          "blockId": "face:7-9-37-38#1",
+          "buildableArea": 8984.649,
+          "facePolygonArea": 10876.202,
+          "vertices": 7,
+          "frontageEdges": [
+            {
+              "roadId": 7,
+              "lengthM": 108.692
+            },
+            {
+              "roadId": 9,
+              "lengthM": 108.077
+            },
+            {
+              "roadId": 37,
+              "lengthM": 108.711
+            },
+            {
+              "roadId": 38,
+              "lengthM": 119.122
+            }
+          ],
+          "sourceGrowthEvents": [
+            7,
+            9,
+            37,
+            38
+          ],
+          "danglingRoadIdsInside": [],
+          "waterBoundaryM": 0
+        },
+        {
+          "blockId": "face:20-22-25-33#1",
+          "buildableArea": 7312.269,
+          "facePolygonArea": 8910.415,
+          "vertices": 10,
+          "frontageEdges": [
+            {
+              "roadId": 20,
+              "lengthM": 95.867
+            },
+            {
+              "roadId": 22,
+              "lengthM": 107.824
+            },
+            {
+              "roadId": 25,
+              "lengthM": 108.809
+            },
+            {
+              "roadId": 33,
+              "lengthM": 65.18
+            }
+          ],
+          "sourceGrowthEvents": [
+            20,
+            22,
+            25,
+            33
+          ],
+          "danglingRoadIdsInside": [],
+          "waterBoundaryM": 0
+        },
+        {
+          "blockId": "face:13-15-19-21#1",
+          "buildableArea": 14399.31,
+          "facePolygonArea": 16428.458,
+          "vertices": 7,
+          "frontageEdges": [
+            {
+              "roadId": 13,
+              "lengthM": 111.497
+            },
+            {
+              "roadId": 15,
+              "lengthM": 112.501
+            },
+            {
+              "roadId": 19,
+              "lengthM": 112.228
+            },
+            {
+              "roadId": 21,
+              "lengthM": 151.022
+            }
+          ],
+          "sourceGrowthEvents": [
+            13,
+            15,
+            19,
+            21
+          ],
+          "danglingRoadIdsInside": [],
+          "waterBoundaryM": 0
+        },
+        {
+          "blockId": "face:14-15-18-27#1",
+          "buildableArea": 12543.186,
+          "facePolygonArea": 14400.1,
+          "vertices": 8,
+          "frontageEdges": [
+            {
+              "roadId": 14,
+              "lengthM": 111.715
+            },
+            {
+              "roadId": 15,
+              "lengthM": 111.715
+            },
+            {
+              "roadId": 18,
+              "lengthM": 111.715
+            },
+            {
+              "roadId": 27,
+              "lengthM": 111.715
+            }
+          ],
+          "sourceGrowthEvents": [
+            14,
+            15,
+            18,
+            27
+          ],
+          "danglingRoadIdsInside": [],
+          "waterBoundaryM": 0
+        },
+        {
+          "blockId": "face:17-18-28-30#1",
+          "buildableArea": 9790.702,
+          "facePolygonArea": 11503.265,
+          "vertices": 6,
+          "frontageEdges": [
+            {
+              "roadId": 17,
+              "lengthM": 111.424
+            },
+            {
+              "roadId": 18,
+              "lengthM": 110.419
+            },
+            {
+              "roadId": 28,
+              "lengthM": 110.874
+            },
+            {
+              "roadId": 30,
+              "lengthM": 72.062
+            }
+          ],
+          "sourceGrowthEvents": [
+            17,
+            18,
+            28,
+            30
+          ],
+          "danglingRoadIdsInside": [],
+          "waterBoundaryM": 0
+        },
+        {
+          "blockId": "face:17-19-22-24#1",
+          "buildableArea": 10201.049,
+          "facePolygonArea": 11913.267,
+          "vertices": 9,
+          "frontageEdges": [
+            {
+              "roadId": 17,
+              "lengthM": 111.346
+            },
+            {
+              "roadId": 19,
+              "lengthM": 109.971
+            },
+            {
+              "roadId": 22,
+              "lengthM": 111.574
+            },
+            {
+              "roadId": 24,
+              "lengthM": 76.842
+            }
+          ],
+          "sourceGrowthEvents": [
+            17,
+            19,
+            22,
+            24
+          ],
+          "danglingRoadIdsInside": [],
+          "waterBoundaryM": 0
+        },
+        {
+          "blockId": "face:23-24-29-30#1",
+          "buildableArea": 5724.516,
+          "facePolygonArea": 7308.911,
+          "vertices": 7,
+          "frontageEdges": [
+            {
+              "roadId": 23,
+              "lengthM": 105.823
+            },
+            {
+              "roadId": 24,
+              "lengthM": 75.062
+            },
+            {
+              "roadId": 29,
+              "lengthM": 116.798
+            },
+            {
+              "roadId": 30,
+              "lengthM": 68.208
+            }
+          ],
+          "sourceGrowthEvents": [
+            23,
+            24,
+            29,
+            30
+          ],
+          "danglingRoadIdsInside": [],
+          "waterBoundaryM": 0
+        },
+        {
+          "blockId": "face:26-28-31-32#1",
+          "buildableArea": 7056.469,
+          "facePolygonArea": 8765.945,
+          "vertices": 6,
+          "frontageEdges": [
+            {
+              "roadId": 26,
+              "lengthM": 108.47
+            },
+            {
+              "roadId": 28,
+              "lengthM": 107.186
+            },
+            {
+              "roadId": 31,
+              "lengthM": 108.128
+            },
+            {
+              "roadId": 32,
+              "lengthM": 71.126
+            }
+          ],
+          "sourceGrowthEvents": [
+            26,
+            28,
+            31,
+            32
+          ],
+          "danglingRoadIdsInside": [],
+          "waterBoundaryM": 0
+        }
+      ],
+      "rejected": []
+    }
+  },
+  "sweep": [
+    {
+      "id": "6201-P0.1-B0.1",
+      "cycleRank": 5,
+      "faces": 5,
+      "blocks": 5,
+      "rejected": [],
+      "blockAreas": [
+        36524.906,
+        76390.912,
+        17442.96,
+        57259.014,
+        51911.663
+      ]
+    },
+    {
+      "id": "6201-P0.1-B0.5",
+      "cycleRank": 6,
+      "faces": 6,
+      "blocks": 6,
+      "rejected": [
+        "buildable area 0.019 m² < 100 m²"
+      ],
+      "blockAreas": [
+        22234.736,
+        6325.377,
+        11667.609,
+        21312.75,
+        13493.651,
+        18138.717
+      ]
+    },
+    {
+      "id": "6201-P0.1-B0.9",
+      "cycleRank": 7,
+      "faces": 7,
+      "blocks": 7,
+      "rejected": [],
+      "blockAreas": [
+        4011.815,
+        75116.976,
+        5631.662,
+        5325.274,
+        5338.16,
+        5313.674,
+        26211.487
+      ]
+    },
+    {
+      "id": "6201-P0.5-B0.1",
+      "cycleRank": 1,
+      "faces": 1,
+      "blocks": 1,
+      "rejected": [],
+      "blockAreas": [
+        9052.714
+      ]
+    },
+    {
+      "id": "6201-P0.5-B0.5",
+      "cycleRank": 9,
+      "faces": 9,
+      "blocks": 9,
+      "rejected": [],
+      "blockAreas": [
+        23406.228,
+        9569.235,
+        9217.752,
+        22968.843,
+        21321.326,
+        12517.412,
+        5332.034,
+        12517.445,
+        5653.606
+      ]
+    },
+    {
+      "id": "6201-P0.5-B0.9",
+      "cycleRank": 13,
+      "faces": 13,
+      "blocks": 13,
+      "rejected": [],
+      "blockAreas": [
+        29014.261,
+        4011.815,
+        13042.751,
+        5121.06,
+        3848.625,
+        8984.649,
+        7312.269,
+        14399.31,
+        12543.186,
+        9790.702,
+        10201.049,
+        5724.516,
+        7056.469
+      ]
+    },
+    {
+      "id": "6201-P0.9-B0.1",
+      "cycleRank": 0,
+      "faces": 0,
+      "blocks": 0,
+      "rejected": [],
+      "blockAreas": []
+    },
+    {
+      "id": "6201-P0.9-B0.5",
+      "cycleRank": 10,
+      "faces": 10,
+      "blocks": 10,
+      "rejected": [],
+      "blockAreas": [
+        57597.068,
+        12299.801,
+        6580.086,
+        9579.469,
+        7928.142,
+        13077.861,
+        9797.094,
+        11663.144,
+        11663.144,
+        5637.694
+      ]
+    },
+    {
+      "id": "6201-P0.9-B0.9",
+      "cycleRank": 8,
+      "faces": 8,
+      "blocks": 8,
+      "rejected": [],
+      "blockAreas": [
+        4011.815,
+        11009.166,
+        9018.921,
+        14407.357,
+        4226.256,
+        9024.163,
+        8537.548,
+        13160.669
+      ]
+    },
+    {
+      "id": "6202-P0.1-B0.1",
+      "cycleRank": 0,
+      "faces": 0,
+      "blocks": 0,
+      "rejected": [],
+      "blockAreas": []
+    },
+    {
+      "id": "6202-P0.1-B0.5",
+      "cycleRank": 5,
+      "faces": 5,
+      "blocks": 5,
+      "rejected": [],
+      "blockAreas": [
+        25237.589,
+        9588.385,
+        5338.674,
+        9807.532,
+        4233.536
+      ]
+    },
+    {
+      "id": "6202-P0.1-B0.9",
+      "cycleRank": 8,
+      "faces": 8,
+      "blocks": 8,
+      "rejected": [],
+      "blockAreas": [
+        19810.504,
+        9588.385,
+        7727,
+        19851.975,
+        18315.458,
+        4223.216,
+        5326.738,
+        5132.113
+      ]
+    },
+    {
+      "id": "6202-P0.5-B0.1",
+      "cycleRank": 0,
+      "faces": 0,
+      "blocks": 0,
+      "rejected": [],
+      "blockAreas": []
+    },
+    {
+      "id": "6202-P0.5-B0.5",
+      "cycleRank": 8,
+      "faces": 8,
+      "blocks": 8,
+      "rejected": [],
+      "blockAreas": [
+        12317.956,
+        39435.524,
+        5123.992,
+        41341.501,
+        4318.222,
+        5338.423,
+        4233.405,
+        4233.405
+      ]
+    },
+    {
+      "id": "6202-P0.5-B0.9",
+      "cycleRank": 6,
+      "faces": 6,
+      "blocks": 6,
+      "rejected": [],
+      "blockAreas": [
+        9588.385,
+        28151.229,
+        5316.969,
+        49865.614,
+        5326.738,
+        4233.536
+      ]
+    },
+    {
+      "id": "6202-P0.9-B0.1",
+      "cycleRank": 0,
+      "faces": 0,
+      "blocks": 0,
+      "rejected": [],
+      "blockAreas": []
+    },
+    {
+      "id": "6202-P0.9-B0.5",
+      "cycleRank": 6,
+      "faces": 6,
+      "blocks": 6,
+      "rejected": [],
+      "blockAreas": [
+        12317.956,
+        39435.524,
+        5123.992,
+        4233.405,
+        5334.184,
+        44723.821
+      ]
+    },
+    {
+      "id": "6202-P0.9-B0.9",
+      "cycleRank": 10,
+      "faces": 10,
+      "blocks": 10,
+      "rejected": [
+        "buildable area 0.229 m² < 100 m²"
+      ],
+      "blockAreas": [
+        9588.385,
+        16005.197,
+        10567.774,
+        6956.123,
+        14399.89,
+        5329.176,
+        4223.216,
+        19691.151,
+        4099.803,
+        4223.216
+      ]
+    },
+    {
+      "id": "6203-P0.1-B0.1",
+      "cycleRank": 1,
+      "faces": 1,
+      "blocks": 1,
+      "rejected": [],
+      "blockAreas": [
+        5126.34
+      ]
+    },
+    {
+      "id": "6203-P0.1-B0.5",
+      "cycleRank": 5,
+      "faces": 5,
+      "blocks": 5,
+      "rejected": [],
+      "blockAreas": [
+        5121.929,
+        5338.399,
+        5650.49,
+        14393.705,
+        5402.89
+      ]
+    },
+    {
+      "id": "6203-P0.1-B0.9",
+      "cycleRank": 7,
+      "faces": 7,
+      "blocks": 7,
+      "rejected": [],
+      "blockAreas": [
+        20950.978,
+        5106.306,
+        34949.722,
+        5492.043,
+        4025.538,
+        27817.889,
+        5126.439
+      ]
+    },
+    {
+      "id": "6203-P0.5-B0.1",
+      "cycleRank": 0,
+      "faces": 0,
+      "blocks": 0,
+      "rejected": [],
+      "blockAreas": []
+    },
+    {
+      "id": "6203-P0.5-B0.5",
+      "cycleRank": 10,
+      "faces": 10,
+      "blocks": 10,
+      "rejected": [
+        "buildable area 0.254 m² < 100 m²"
+      ],
+      "blockAreas": [
+        11445.803,
+        5106.306,
+        5429.786,
+        5650.49,
+        4221.975,
+        4233.221,
+        22855.652,
+        19690.068,
+        4233.359,
+        3848.534
+      ]
+    },
+    {
+      "id": "6203-P0.5-B0.9",
+      "cycleRank": 12,
+      "faces": 12,
+      "blocks": 12,
+      "rejected": [],
+      "blockAreas": [
+        5121.929,
+        5106.306,
+        22518.517,
+        43778.733,
+        5171.146,
+        5492.043,
+        4004.481,
+        14396.067,
+        5653.37,
+        8094.923,
+        16191.406,
+        4217.858
+      ]
+    },
+    {
+      "id": "6203-P0.9-B0.1",
+      "cycleRank": 1,
+      "faces": 1,
+      "blocks": 1,
+      "rejected": [],
+      "blockAreas": [
+        14387.869
+      ]
+    },
+    {
+      "id": "6203-P0.9-B0.5",
+      "cycleRank": 6,
+      "faces": 6,
+      "blocks": 6,
+      "rejected": [],
+      "blockAreas": [
+        19152.37,
+        5126.34,
+        19939.95,
+        7191.141,
+        12720.575,
+        5337.754
+      ]
+    },
+    {
+      "id": "6203-P0.9-B0.9",
+      "cycleRank": 9,
+      "faces": 9,
+      "blocks": 9,
+      "rejected": [],
+      "blockAreas": [
+        5126.34,
+        5338.284,
+        4572.572,
+        4221.407,
+        3848.534,
+        5235.344,
+        4655.859,
+        11518.226,
+        4227.686
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1693 @@
+{
+  "task": "CITY-03A DNA decay and hybrid morphology (Node)",
+  "node": "v24.19.0",
+  "influence": {
+    "version": "CITY-03A/dna-influence/v1",
+    "coreM": 1024,
+    "outerM": 4096,
+    "minStrength": 0.05,
+    "baseline": "no significant influence: the growing city keeps its own DNA (growth provenance), no other DNA is assumed"
+  },
+  "decay": [
+    {
+      "t": 0,
+      "x": -5120,
+      "z": 2048,
+      "chunk": [
+        -5,
+        2
+      ],
+      "manhattan": 1,
+      "venice": 0,
+      "strength": 1,
+      "relativeVenice": 0
+    },
+    {
+      "t": 0.083,
+      "x": -4779,
+      "z": 1877,
+      "chunk": [
+        -5,
+        2
+      ],
+      "manhattan": 1,
+      "venice": 0,
+      "strength": 1,
+      "relativeVenice": 0
+    },
+    {
+      "t": 0.167,
+      "x": -4437,
+      "z": 1707,
+      "chunk": [
+        -4,
+        2
+      ],
+      "manhattan": 1,
+      "venice": 0.0234,
+      "strength": 1.023372,
+      "relativeVenice": 0.0228
+    },
+    {
+      "t": 0.25,
+      "x": -4096,
+      "z": 1536,
+      "chunk": [
+        -4,
+        2
+      ],
+      "manhattan": 0.9955,
+      "venice": 0.1191,
+      "strength": 1.114579,
+      "relativeVenice": 0.1069
+    },
+    {
+      "t": 0.333,
+      "x": -3755,
+      "z": 1365,
+      "chunk": [
+        -4,
+        1
+      ],
+      "manhattan": 0.9285,
+      "venice": 0.2676,
+      "strength": 1.19604,
+      "relativeVenice": 0.2237
+    },
+    {
+      "t": 0.417,
+      "x": -3413,
+      "z": 1195,
+      "chunk": [
+        -3,
+        1
+      ],
+      "manhattan": 0.7992,
+      "venice": 0.4457,
+      "strength": 1.244916,
+      "relativeVenice": 0.358
+    },
+    {
+      "t": 0.5,
+      "x": -3072,
+      "z": 1024,
+      "chunk": [
+        -3,
+        1
+      ],
+      "manhattan": 0.6306,
+      "venice": 0.6306,
+      "strength": 1.261208,
+      "relativeVenice": 0.5
+    },
+    {
+      "t": 0.583,
+      "x": -2731,
+      "z": 853,
+      "chunk": [
+        -3,
+        1
+      ],
+      "manhattan": 0.4457,
+      "venice": 0.7992,
+      "strength": 1.244916,
+      "relativeVenice": 0.642
+    },
+    {
+      "t": 0.667,
+      "x": -2389,
+      "z": 683,
+      "chunk": [
+        -2,
+        1
+      ],
+      "manhattan": 0.2676,
+      "venice": 0.9285,
+      "strength": 1.19604,
+      "relativeVenice": 0.7763
+    },
+    {
+      "t": 0.75,
+      "x": -2048,
+      "z": 512,
+      "chunk": [
+        -2,
+        1
+      ],
+      "manhattan": 0.1191,
+      "venice": 0.9955,
+      "strength": 1.114579,
+      "relativeVenice": 0.8931
+    },
+    {
+      "t": 0.833,
+      "x": -1707,
+      "z": 341,
+      "chunk": [
+        -2,
+        0
+      ],
+      "manhattan": 0.0234,
+      "venice": 1,
+      "strength": 1.023372,
+      "relativeVenice": 0.9772
+    },
+    {
+      "t": 0.917,
+      "x": -1365,
+      "z": 171,
+      "chunk": [
+        -1,
+        0
+      ],
+      "manhattan": 0,
+      "venice": 1,
+      "strength": 1,
+      "relativeVenice": 1
+    },
+    {
+      "t": 1,
+      "x": -1024,
+      "z": 0,
+      "chunk": [
+        -1,
+        0
+      ],
+      "manhattan": 0,
+      "venice": 1,
+      "strength": 1,
+      "relativeVenice": 1
+    }
+  ],
+  "worlds": {
+    "C": {
+      "growth": [
+        [
+          "manhattanGrid",
+          -4,
+          2,
+          "committed",
+          11976
+        ],
+        [
+          "veniceWaterNetwork",
+          -2,
+          0,
+          "committed",
+          6548
+        ],
+        [
+          "manhattanGrid",
+          -4,
+          1,
+          "committed",
+          9606
+        ],
+        [
+          "manhattanGrid",
+          -3,
+          1,
+          "committed",
+          9461
+        ],
+        [
+          "manhattanGrid",
+          -2,
+          1,
+          "committed",
+          9548
+        ],
+        [
+          "veniceWaterNetwork",
+          -2,
+          1,
+          "occupied"
+        ]
+      ],
+      "hash": "e3633574",
+      "cells": [
+        [
+          "c_-5_2",
+          "manhattanGrid"
+        ],
+        [
+          "c_-1_0",
+          "veniceWaterNetwork"
+        ],
+        [
+          "c_-4_2",
+          "manhattanGrid"
+        ],
+        [
+          "c_-2_0",
+          "veniceWaterNetwork"
+        ],
+        [
+          "c_-4_1",
+          "manhattanGrid"
+        ],
+        [
+          "c_-3_1",
+          "manhattanGrid"
+        ],
+        [
+          "c_-2_1",
+          "manhattanGrid"
+        ]
+      ]
+    },
+    "A": {
+      "growth": [
+        [
+          "manhattanGrid",
+          -4,
+          2,
+          "committed",
+          12054
+        ],
+        [
+          "manhattanGrid",
+          -4,
+          1,
+          "committed",
+          10923
+        ],
+        [
+          "manhattanGrid",
+          -3,
+          1,
+          "committed",
+          9539
+        ],
+        [
+          "manhattanGrid",
+          -2,
+          1,
+          "committed",
+          9691
+        ],
+        [
+          "manhattanGrid",
+          -2,
+          0,
+          "(-2, 0) is not an eligible growth candidate of Manhattan: nothing is generated.",
+          1534
+        ]
+      ],
+      "hash": "b51058ff",
+      "cells": [
+        [
+          "c_-5_2",
+          "manhattanGrid"
+        ],
+        [
+          "c_-4_2",
+          "manhattanGrid"
+        ],
+        [
+          "c_-4_1",
+          "manhattanGrid"
+        ],
+        [
+          "c_-3_1",
+          "manhattanGrid"
+        ],
+        [
+          "c_-2_1",
+          "manhattanGrid"
+        ]
+      ]
+    },
+    "B": {
+      "growth": [
+        [
+          "veniceWaterNetwork",
+          -2,
+          0,
+          "committed",
+          5030
+        ],
+        [
+          "veniceWaterNetwork",
+          -2,
+          1,
+          "committed",
+          3872
+        ],
+        [
+          "veniceWaterNetwork",
+          -3,
+          1,
+          "Candidate refused by the growth validator: The 3 street(s) that lead here belong to land your city cannot reach: water already separates them from your city in c_-2_1.",
+          3113
+        ],
+        [
+          "veniceWaterNetwork",
+          -4,
+          1,
+          "(-4, 1) is not an eligible growth candidate of Venice: nothing is generated.",
+          1
+        ],
+        [
+          "veniceWaterNetwork",
+          -4,
+          2,
+          "(-4, 2) is not an eligible growth candidate of Venice: nothing is generated.",
+          0
+        ]
+      ],
+      "hash": "4bf7b8ad",
+      "cells": [
+        [
+          "c_-1_0",
+          "veniceWaterNetwork"
+        ],
+        [
+          "c_-2_0",
+          "veniceWaterNetwork"
+        ],
+        [
+          "c_-2_1",
+          "veniceWaterNetwork"
+        ]
+      ]
+    }
+  },
+  "transect": [
+    {
+      "t": 0,
+      "point": {
+        "x": -5120,
+        "z": 2048
+      },
+      "chunk": "c_-5_2",
+      "influence": {
+        "manhattan": 1,
+        "venice": 0,
+        "relativeVenice": 0
+      },
+      "A": {
+        "regions": [
+          "c_-5_2:M"
+        ],
+        "roads": {
+          "edges": 17,
+          "kmPerKm2": 21.4,
+          "orientation": 1,
+          "axisDeg": 0,
+          "provenance": {
+            "kept": 17
+          }
+        },
+        "blocks": {
+          "n": 7,
+          "areaP50": 8532.1
+        },
+        "parcels": {
+          "n": 135,
+          "areaP50": 405.7,
+          "frontageP50": 15
+        },
+        "buildings": {
+          "n": 135,
+          "coverage": 0.789,
+          "heightP50": 93.6
+        }
+      },
+      "B": null,
+      "C": {
+        "regions": [
+          "c_-5_2:M"
+        ],
+        "roads": {
+          "edges": 17,
+          "kmPerKm2": 21.4,
+          "orientation": 1,
+          "axisDeg": 0,
+          "provenance": {
+            "kept": 17
+          }
+        },
+        "blocks": {
+          "n": 7,
+          "areaP50": 8532.1
+        },
+        "parcels": {
+          "n": 135,
+          "areaP50": 405.7,
+          "frontageP50": 15
+        },
+        "buildings": {
+          "n": 135,
+          "coverage": 0.789,
+          "heightP50": 93.6
+        }
+      }
+    },
+    {
+      "t": 0.167,
+      "point": {
+        "x": -4437,
+        "z": 1707
+      },
+      "chunk": "c_-4_2",
+      "influence": {
+        "manhattan": 1,
+        "venice": 0.023,
+        "relativeVenice": 0.023
+      },
+      "A": {
+        "regions": [
+          "c_-4_1:M",
+          "c_-4_2:M"
+        ],
+        "roads": {
+          "edges": 13,
+          "kmPerKm2": 19.8,
+          "orientation": 1,
+          "axisDeg": 0,
+          "provenance": {
+            "kept": 13
+          }
+        },
+        "blocks": {
+          "n": 8,
+          "areaP50": 12207.1
+        },
+        "parcels": {
+          "n": 213,
+          "areaP50": 419.8,
+          "frontageP50": 14
+        },
+        "buildings": {
+          "n": 211,
+          "coverage": 0.755,
+          "heightP50": 61.2
+        }
+      },
+      "B": null,
+      "C": {
+        "regions": [
+          "c_-4_2:M+hybrid"
+        ],
+        "roads": {
+          "edges": 13,
+          "kmPerKm2": 19.8,
+          "orientation": 1,
+          "axisDeg": 0,
+          "provenance": {
+            "kept": 13
+          }
+        },
+        "blocks": {
+          "n": 8,
+          "areaP50": 12207.1
+        },
+        "parcels": {
+          "n": 148,
+          "areaP50": 417.7,
+          "frontageP50": 14
+        },
+        "buildings": {
+          "n": 130,
+          "coverage": 0.688,
+          "heightP50": 36
+        }
+      }
+    },
+    {
+      "t": 0.333,
+      "point": {
+        "x": -3755,
+        "z": 1365
+      },
+      "chunk": "c_-4_1",
+      "influence": {
+        "manhattan": 0.928,
+        "venice": 0.268,
+        "relativeVenice": 0.224
+      },
+      "A": {
+        "regions": [
+          "c_-3_1:M",
+          "c_-4_1:M"
+        ],
+        "roads": {
+          "edges": 22,
+          "kmPerKm2": 27.6,
+          "orientation": 1,
+          "axisDeg": 0,
+          "provenance": {
+            "kept": 22
+          }
+        },
+        "blocks": {
+          "n": 8,
+          "areaP50": 12207.1
+        },
+        "parcels": {
+          "n": 149,
+          "areaP50": 390.5,
+          "frontageP50": 14
+        },
+        "buildings": {
+          "n": 185,
+          "coverage": 0.965,
+          "heightP50": 39.6
+        }
+      },
+      "B": null,
+      "C": {
+        "regions": [
+          "c_-4_1:M+hybrid"
+        ],
+        "roads": {
+          "edges": 22,
+          "kmPerKm2": 27.6,
+          "orientation": 1,
+          "axisDeg": 0,
+          "provenance": {
+            "kept": 22
+          }
+        },
+        "blocks": {
+          "n": 8,
+          "areaP50": 12207.1
+        },
+        "parcels": {
+          "n": 170,
+          "areaP50": 333.3,
+          "frontageP50": 13
+        },
+        "buildings": {
+          "n": 170,
+          "coverage": 0.772,
+          "heightP50": 31.7
+        }
+      }
+    },
+    {
+      "t": 0.5,
+      "point": {
+        "x": -3072,
+        "z": 1024
+      },
+      "chunk": "c_-3_1",
+      "influence": {
+        "manhattan": 0.631,
+        "venice": 0.631,
+        "relativeVenice": 0.5
+      },
+      "A": {
+        "regions": [
+          "c_-3_1:M"
+        ],
+        "roads": {
+          "edges": 16,
+          "kmPerKm2": 20.4,
+          "orientation": 1,
+          "axisDeg": 0,
+          "provenance": {
+            "kept": 16
+          }
+        },
+        "blocks": {
+          "n": 5,
+          "areaP50": 12207.1
+        },
+        "parcels": {
+          "n": 160,
+          "areaP50": 419,
+          "frontageP50": 14
+        },
+        "buildings": {
+          "n": 157,
+          "coverage": 0.762,
+          "heightP50": 28.8
+        }
+      },
+      "B": null,
+      "C": {
+        "regions": [
+          "c_-3_1:M+hybrid"
+        ],
+        "roads": {
+          "edges": 41,
+          "kmPerKm2": 25.5,
+          "orientation": 0.897,
+          "axisDeg": 89.4,
+          "provenance": {
+            "kept": 25,
+            "adopted": 9,
+            "stitch": 3,
+            "lane": 4
+          }
+        },
+        "blocks": {
+          "n": 15,
+          "areaP50": 5954.1
+        },
+        "parcels": {
+          "n": 231,
+          "areaP50": 222.6,
+          "frontageP50": 11
+        },
+        "buildings": {
+          "n": 200,
+          "coverage": 0.649,
+          "heightP50": 20.7
+        }
+      }
+    },
+    {
+      "t": 0.667,
+      "point": {
+        "x": -2389,
+        "z": 683
+      },
+      "chunk": "c_-2_1",
+      "influence": {
+        "manhattan": 0.268,
+        "venice": 0.928,
+        "relativeVenice": 0.776
+      },
+      "A": {
+        "regions": [
+          "c_-2_1:M",
+          "c_-3_1:M"
+        ],
+        "roads": {
+          "edges": 12,
+          "kmPerKm2": 16.5,
+          "orientation": 1,
+          "axisDeg": 0,
+          "provenance": {
+            "kept": 12
+          }
+        },
+        "blocks": {
+          "n": 7,
+          "areaP50": 8974.2
+        },
+        "parcels": {
+          "n": 132,
+          "areaP50": 423.6,
+          "frontageP50": 14
+        },
+        "buildings": {
+          "n": 136,
+          "coverage": 0.799,
+          "heightP50": 32.4
+        }
+      },
+      "B": {
+        "regions": [
+          "c_-2_1:V"
+        ],
+        "roads": {
+          "edges": 12,
+          "kmPerKm2": 15.9,
+          "orientation": 0.427,
+          "axisDeg": 37.9,
+          "provenance": {
+            "kept": 12
+          }
+        },
+        "blocks": {
+          "n": 7,
+          "areaP50": 274
+        },
+        "parcels": {
+          "n": 118,
+          "areaP50": 149.6,
+          "frontageP50": 8
+        },
+        "buildings": {
+          "n": 96,
+          "coverage": 0.517,
+          "heightP50": 6.6
+        }
+      },
+      "C": {
+        "regions": [
+          "c_-2_1:M+hybrid"
+        ],
+        "roads": {
+          "edges": 46,
+          "kmPerKm2": 30.3,
+          "orientation": 0.661,
+          "axisDeg": 1.1,
+          "provenance": {
+            "kept": 24,
+            "adopted": 13,
+            "stitch": 3,
+            "lane": 6
+          }
+        },
+        "blocks": {
+          "n": 15,
+          "areaP50": 3932.7
+        },
+        "parcels": {
+          "n": 228,
+          "areaP50": 157.3,
+          "frontageP50": 9
+        },
+        "buildings": {
+          "n": 195,
+          "coverage": 0.608,
+          "heightP50": 13.4
+        }
+      }
+    },
+    {
+      "t": 0.833,
+      "point": {
+        "x": -1707,
+        "z": 341
+      },
+      "chunk": "c_-2_0",
+      "influence": {
+        "manhattan": 0.023,
+        "venice": 1,
+        "relativeVenice": 0.977
+      },
+      "A": null,
+      "B": {
+        "regions": [
+          "c_-1_0:V",
+          "c_-2_0:V"
+        ],
+        "roads": {
+          "edges": 11,
+          "kmPerKm2": 14.1,
+          "orientation": 0.077,
+          "axisDeg": 18.2,
+          "provenance": {
+            "kept": 11
+          }
+        },
+        "blocks": {
+          "n": 10,
+          "areaP50": 993.8
+        },
+        "parcels": {
+          "n": 110,
+          "areaP50": 146.7,
+          "frontageP50": 8
+        },
+        "buildings": {
+          "n": 73,
+          "coverage": 0.416,
+          "heightP50": 9.9
+        }
+      },
+      "C": {
+        "regions": [
+          "c_-2_0:V+hybrid"
+        ],
+        "roads": {
+          "edges": 11,
+          "kmPerKm2": 14.1,
+          "orientation": 0.077,
+          "axisDeg": 18.2,
+          "provenance": {
+            "kept": 11
+          }
+        },
+        "blocks": {
+          "n": 10,
+          "areaP50": 993.8
+        },
+        "parcels": {
+          "n": 110,
+          "areaP50": 146.7,
+          "frontageP50": 8
+        },
+        "buildings": {
+          "n": 72,
+          "coverage": 0.411,
+          "heightP50": 9.9
+        }
+      }
+    },
+    {
+      "t": 1,
+      "point": {
+        "x": -1024,
+        "z": 0
+      },
+      "chunk": "c_-1_0",
+      "influence": {
+        "manhattan": 0,
+        "venice": 1,
+        "relativeVenice": 1
+      },
+      "A": null,
+      "B": {
+        "regions": [
+          "c_-1_0:V"
+        ],
+        "roads": {
+          "edges": 14,
+          "kmPerKm2": 19.6,
+          "orientation": 0.82,
+          "axisDeg": 86.1,
+          "provenance": {
+            "kept": 14
+          }
+        },
+        "blocks": {
+          "n": 1,
+          "areaP50": 720.5
+        },
+        "parcels": {
+          "n": 59,
+          "areaP50": 146.4,
+          "frontageP50": 8
+        },
+        "buildings": {
+          "n": 61,
+          "coverage": 0.639,
+          "heightP50": 9.9
+        }
+      },
+      "C": {
+        "regions": [
+          "c_-1_0:V"
+        ],
+        "roads": {
+          "edges": 14,
+          "kmPerKm2": 19.6,
+          "orientation": 0.82,
+          "axisDeg": 86.1,
+          "provenance": {
+            "kept": 14
+          }
+        },
+        "blocks": {
+          "n": 1,
+          "areaP50": 720.5
+        },
+        "parcels": {
+          "n": 59,
+          "areaP50": 146.4,
+          "frontageP50": 8
+        },
+        "buildings": {
+          "n": 61,
+          "coverage": 0.639,
+          "heightP50": 9.9
+        }
+      }
+    }
+  ],
+  "hybridBlocks": {
+    "c_-4_2": {
+      "grownBy": "manhattanGrid",
+      "primary": "manhattanGrid",
+      "secondary": "veniceWaterNetwork",
+      "rules": {
+        "keep-base": 151
+      },
+      "validity": {
+        "streets": 151,
+        "buildings": 1756,
+        "invalidBuildings": 0,
+        "crossings": 0,
+        "parcelsWithoutFrontage": 0
+      },
+      "hybridBlocks": 0,
+      "examples": []
+    },
+    "c_-2_0": {
+      "grownBy": "veniceWaterNetwork",
+      "primary": "veniceWaterNetwork",
+      "secondary": "manhattanGrid",
+      "rules": {
+        "keep-base": 80
+      },
+      "validity": {
+        "streets": 70,
+        "buildings": 639,
+        "invalidBuildings": 0,
+        "crossings": 0,
+        "parcelsWithoutFrontage": 0
+      },
+      "hybridBlocks": 0,
+      "examples": []
+    },
+    "c_-4_1": {
+      "grownBy": "manhattanGrid",
+      "primary": "manhattanGrid",
+      "secondary": "veniceWaterNetwork",
+      "rules": {
+        "keep-base": 158,
+        "adopt-canal": 1,
+        "adopt-street": 29,
+        "negotiated-junction": 13,
+        "refuse-shallow-crossing": 1,
+        "stitch-connector": 13,
+        "refuse-stitch": 3,
+        "no-lane-block-short": 10,
+        "lane-subdivision": 1
+      },
+      "validity": {
+        "streets": 241,
+        "buildings": 1718,
+        "invalidBuildings": 0,
+        "crossings": 0,
+        "parcelsWithoutFrontage": 0
+      },
+      "hybridBlocks": 27,
+      "examples": [
+        {
+          "id": "B0jp3l4w0o15r21",
+          "centre": {
+            "x": -3605.5,
+            "z": 940.8
+          },
+          "boundedBy": [
+            "adopted",
+            "kept",
+            "stitch"
+          ],
+          "area": 1665,
+          "influence": {
+            "primary": 0.812,
+            "secondary": 0.409,
+            "w": 0.638
+          },
+          "parcels": 7,
+          "parcelP50": 183.1,
+          "buildings": 7,
+          "heightP50": 24
+        },
+        {
+          "id": "B1d919xt0wzgwo4",
+          "centre": {
+            "x": -3664,
+            "z": 764.3
+          },
+          "boundedBy": [
+            "kept",
+            "lane"
+          ],
+          "area": 5967,
+          "influence": {
+            "primary": 0.786,
+            "secondary": 0.408,
+            "w": 0.362
+          },
+          "parcels": 21,
+          "parcelP50": 234.2,
+          "buildings": 19,
+          "heightP50": 27.9
+        },
+        {
+          "id": "B1htcpet1cmybww",
+          "centre": {
+            "x": -3665.3,
+            "z": 860.3
+          },
+          "boundedBy": [
+            "adopted",
+            "kept",
+            "lane",
+            "stitch"
+          ],
+          "area": 4762,
+          "influence": {
+            "primary": 0.811,
+            "secondary": 0.394,
+            "w": 0.629
+          },
+          "parcels": 19,
+          "parcelP50": 186.4,
+          "buildings": 19,
+          "heightP50": 20.7
+        },
+        {
+          "id": "B0v99sx30p0hly4",
+          "centre": {
+            "x": -3602.6,
+            "z": 1034.2
+          },
+          "boundedBy": [
+            "adopted",
+            "kept"
+          ],
+          "area": 2400,
+          "influence": {
+            "primary": 0.832,
+            "secondary": 0.394,
+            "w": 0.568
+          },
+          "parcels": 10,
+          "parcelP50": 194.2,
+          "buildings": 10,
+          "heightP50": 20.8
+        }
+      ]
+    },
+    "c_-3_1": {
+      "grownBy": "manhattanGrid",
+      "primary": "manhattanGrid",
+      "secondary": "veniceWaterNetwork",
+      "rules": {
+        "keep-base": 160,
+        "adopt-canal": 1,
+        "refuse-inland-venice-street": 13,
+        "adopt-street": 26,
+        "refuse-duplicate": 1,
+        "negotiated-junction": 28,
+        "refuse-shallow-crossing": 1,
+        "stitch-connector": 27,
+        "no-lane-block-short": 40,
+        "lane-subdivision": 33,
+        "refuse-lane": 4
+      },
+      "validity": {
+        "streets": 393,
+        "buildings": 2285,
+        "invalidBuildings": 0,
+        "crossings": 0,
+        "parcelsWithoutFrontage": 0
+      },
+      "hybridBlocks": 107,
+      "examples": [
+        {
+          "id": "B0o2f2iq17f8f5b",
+          "centre": {
+            "x": -2624,
+            "z": 568.3
+          },
+          "boundedBy": [
+            "kept",
+            "lane"
+          ],
+          "area": 5768,
+          "influence": {
+            "primary": 0.336,
+            "secondary": 0.877,
+            "w": 0.723
+          },
+          "parcels": 19,
+          "parcelP50": 205,
+          "buildings": 18,
+          "heightP50": 16.9
+        },
+        {
+          "id": "B1dtxjho1ohmop1",
+          "centre": {
+            "x": -2624.1,
+            "z": 657.3
+          },
+          "boundedBy": [
+            "kept",
+            "lane"
+          ],
+          "area": 5750,
+          "influence": {
+            "primary": 0.357,
+            "secondary": 0.866,
+            "w": 0.708
+          },
+          "parcels": 24,
+          "parcelP50": 190.2,
+          "buildings": 20,
+          "heightP50": 17
+        },
+        {
+          "id": "B05d95p50hdg5kc",
+          "centre": {
+            "x": -2624,
+            "z": 764.3
+          },
+          "boundedBy": [
+            "kept",
+            "lane"
+          ],
+          "area": 5967,
+          "influence": {
+            "primary": 0.381,
+            "secondary": 0.851,
+            "w": 0.691
+          },
+          "parcels": 24,
+          "parcelP50": 189.5,
+          "buildings": 19,
+          "heightP50": 17
+        },
+        {
+          "id": "B0lmqq2g1gng4hl",
+          "centre": {
+            "x": -2704,
+            "z": 568.3
+          },
+          "boundedBy": [
+            "kept",
+            "lane"
+          ],
+          "area": 5768,
+          "influence": {
+            "primary": 0.368,
+            "secondary": 0.85,
+            "w": 0.698
+          },
+          "parcels": 20,
+          "parcelP50": 191.8,
+          "buildings": 18,
+          "heightP50": 17
+        }
+      ]
+    },
+    "c_-2_1": {
+      "grownBy": "manhattanGrid",
+      "primary": "manhattanGrid",
+      "secondary": "veniceWaterNetwork",
+      "rules": {
+        "keep-base": 147,
+        "adopt-canal": 2,
+        "adopt-street": 20,
+        "refuse-inland-venice-street": 25,
+        "negotiated-junction": 10,
+        "junction-dissolved": 1,
+        "refuse-shallow-crossing": 3,
+        "refuse-stitch": 4,
+        "stitch-connector": 10,
+        "refuse-no-access": 2,
+        "refuse-lane": 16,
+        "lane-subdivision": 90,
+        "no-lane-block-short": 13
+      },
+      "validity": {
+        "streets": 474,
+        "buildings": 2864,
+        "invalidBuildings": 0,
+        "crossings": 0,
+        "parcelsWithoutFrontage": 0
+      },
+      "hybridBlocks": 164,
+      "examples": [
+        {
+          "id": "B03h9fyh1u442n8",
+          "centre": {
+            "x": -1904,
+            "z": 549
+          },
+          "boundedBy": [
+            "kept",
+            "lane"
+          ],
+          "area": 3800,
+          "influence": {
+            "primary": 0.084,
+            "secondary": 1,
+            "w": 0.922
+          },
+          "parcels": 16,
+          "parcelP50": 147.3,
+          "buildings": 13,
+          "heightP50": 10
+        },
+        {
+          "id": "B1ua0fc7069pzdq",
+          "centre": {
+            "x": -1824,
+            "z": 549
+          },
+          "boundedBy": [
+            "kept",
+            "lane"
+          ],
+          "area": 3800,
+          "influence": {
+            "primary": 0.064,
+            "secondary": 1,
+            "w": 0.94
+          },
+          "parcels": 17,
+          "parcelP50": 139.3,
+          "buildings": 16,
+          "heightP50": 10
+        },
+        {
+          "id": "B1vqbrns05rwtoh",
+          "centre": {
+            "x": -1744,
+            "z": 549
+          },
+          "boundedBy": [
+            "kept",
+            "lane"
+          ],
+          "area": 3800,
+          "influence": {
+            "primary": 0.047,
+            "secondary": 1,
+            "w": 0.963
+          },
+          "parcels": 16,
+          "parcelP50": 155.1,
+          "buildings": 11,
+          "heightP50": 9.9
+        },
+        {
+          "id": "B19mpr7m05yp7er",
+          "centre": {
+            "x": -1658.1,
+            "z": 638.9
+          },
+          "boundedBy": [
+            "adopted",
+            "kept",
+            "stitch"
+          ],
+          "area": 7293,
+          "influence": {
+            "primary": 0.038,
+            "secondary": 1,
+            "w": 0.989
+          },
+          "parcels": 36,
+          "parcelP50": 161.1,
+          "buildings": 31,
+          "heightP50": 9.9
+        }
+      ]
+    }
+  },
+  "checks": [
+    {
+      "id": "decay-continuous",
+      "text": "influence decays continuously in world space (1 - smoothstep 1,024-4,096 m): both DNAs overlap between the cores at the current 4.6 km spacing, no jump across chunk edges (< 1e-4 over 0.02 m), and far from both origins no influence is reported (no artificial 50/50)",
+      "pass": true,
+      "detail": {
+        "decay": [
+          {
+            "t": 0,
+            "x": -5120,
+            "z": 2048,
+            "chunk": [
+              -5,
+              2
+            ],
+            "manhattan": 1,
+            "venice": 0,
+            "strength": 1,
+            "relativeVenice": 0
+          },
+          {
+            "t": 0.083,
+            "x": -4779,
+            "z": 1877,
+            "chunk": [
+              -5,
+              2
+            ],
+            "manhattan": 1,
+            "venice": 0,
+            "strength": 1,
+            "relativeVenice": 0
+          },
+          {
+            "t": 0.167,
+            "x": -4437,
+            "z": 1707,
+            "chunk": [
+              -4,
+              2
+            ],
+            "manhattan": 1,
+            "venice": 0.0234,
+            "strength": 1.023372,
+            "relativeVenice": 0.0228
+          },
+          {
+            "t": 0.25,
+            "x": -4096,
+            "z": 1536,
+            "chunk": [
+              -4,
+              2
+            ],
+            "manhattan": 0.9955,
+            "venice": 0.1191,
+            "strength": 1.114579,
+            "relativeVenice": 0.1069
+          },
+          {
+            "t": 0.333,
+            "x": -3755,
+            "z": 1365,
+            "chunk": [
+              -4,
+              1
+            ],
+            "manhattan": 0.9285,
+            "venice": 0.2676,
+            "strength": 1.19604,
+            "relativeVenice": 0.2237
+          },
+          {
+            "t": 0.417,
+            "x": -3413,
+            "z": 1195,
+            "chunk": [
+              -3,
+              1
+            ],
+            "manhattan": 0.7992,
+            "venice": 0.4457,
+            "strength": 1.244916,
+            "relativeVenice": 0.358
+          },
+          {
+            "t": 0.5,
+            "x": -3072,
+            "z": 1024,
+            "chunk": [
+              -3,
+              1
+            ],
+            "manhattan": 0.6306,
+            "venice": 0.6306,
+            "strength": 1.261208,
+            "relativeVenice": 0.5
+          },
+          {
+            "t": 0.583,
+            "x": -2731,
+            "z": 853,
+            "chunk": [
+              -3,
+              1
+            ],
+            "manhattan": 0.4457,
+            "venice": 0.7992,
+            "strength": 1.244916,
+            "relativeVenice": 0.642
+          },
+          {
+            "t": 0.667,
+            "x": -2389,
+            "z": 683,
+            "chunk": [
+              -2,
+              1
+            ],
+            "manhattan": 0.2676,
+            "venice": 0.9285,
+            "strength": 1.19604,
+            "relativeVenice": 0.7763
+          },
+          {
+            "t": 0.75,
+            "x": -2048,
+            "z": 512,
+            "chunk": [
+              -2,
+              1
+            ],
+            "manhattan": 0.1191,
+            "venice": 0.9955,
+            "strength": 1.114579,
+            "relativeVenice": 0.8931
+          },
+          {
+            "t": 0.833,
+            "x": -1707,
+            "z": 341,
+            "chunk": [
+              -2,
+              0
+            ],
+            "manhattan": 0.0234,
+            "venice": 1,
+            "strength": 1.023372,
+            "relativeVenice": 0.9772
+          },
+          {
+            "t": 0.917,
+            "x": -1365,
+            "z": 171,
+            "chunk": [
+              -1,
+              0
+            ],
+            "manhattan": 0,
+            "venice": 1,
+            "strength": 1,
+            "relativeVenice": 1
+          },
+          {
+            "t": 1,
+            "x": -1024,
+            "z": 0,
+            "chunk": [
+              -1,
+              0
+            ],
+            "manhattan": 0,
+            "venice": 1,
+            "strength": 1,
+            "relativeVenice": 1
+          }
+        ],
+        "jumps": [
+          0.000004626043953126491,
+          0.00001528764146530026,
+          0.00001528764146530026,
+          0.000004626043953126491
+        ],
+        "far": {
+          "absolute": {},
+          "strength": 0,
+          "relative": null,
+          "dominant": null,
+          "significant": false
+        }
+      }
+    },
+    {
+      "id": "hybrid-block",
+      "text": "at least one block in a co-growth region is bounded by kept streets of the growing DNA AND streets adopted or subdivided under the other DNA, holds parcels and buildings generated with the blended weight at its position, in a region with 0 invalid buildings, 0 crossings and no duplicate building ownership",
+      "pass": true,
+      "detail": {
+        "examples": [
+          {
+            "region": "c_-4_1",
+            "id": "B0jp3l4w0o15r21",
+            "centre": {
+              "x": -3605.5,
+              "z": 940.8
+            },
+            "boundedBy": [
+              "adopted",
+              "kept",
+              "stitch"
+            ],
+            "area": 1665,
+            "influence": {
+              "primary": 0.812,
+              "secondary": 0.409,
+              "w": 0.638
+            },
+            "parcels": 7,
+            "parcelP50": 183.1,
+            "buildings": 7,
+            "heightP50": 24,
+            "validity": {
+              "streets": 241,
+              "buildings": 1718,
+              "invalidBuildings": 0,
+              "crossings": 0,
+              "parcelsWithoutFrontage": 0
+            },
+            "rules": {
+              "keep-base": 158,
+              "adopt-canal": 1,
+              "adopt-street": 29,
+              "negotiated-junction": 13,
+              "refuse-shallow-crossing": 1,
+              "stitch-connector": 13,
+              "refuse-stitch": 3,
+              "no-lane-block-short": 10,
+              "lane-subdivision": 1
+            }
+          },
+          {
+            "region": "c_-4_1",
+            "id": "B1d919xt0wzgwo4",
+            "centre": {
+              "x": -3664,
+              "z": 764.3
+            },
+            "boundedBy": [
+              "kept",
+              "lane"
+            ],
+            "area": 5967,
+            "influence": {
+              "primary": 0.786,
+              "secondary": 0.408,
+              "w": 0.362
+            },
+            "parcels": 21,
+            "parcelP50": 234.2,
+            "buildings": 19,
+            "heightP50": 27.9,
+            "validity": {
+              "streets": 241,
+              "buildings": 1718,
+              "invalidBuildings": 0,
+              "crossings": 0,
+              "parcelsWithoutFrontage": 0
+            },
+            "rules": {
+              "keep-base": 158,
+              "adopt-canal": 1,
+              "adopt-street": 29,
+              "negotiated-junction": 13,
+              "refuse-shallow-crossing": 1,
+              "stitch-connector": 13,
+              "refuse-stitch": 3,
+              "no-lane-block-short": 10,
+              "lane-subdivision": 1
+            }
+          },
+          {
+            "region": "c_-4_1",
+            "id": "B1htcpet1cmybww",
+            "centre": {
+              "x": -3665.3,
+              "z": 860.3
+            },
+            "boundedBy": [
+              "adopted",
+              "kept",
+              "lane",
+              "stitch"
+            ],
+            "area": 4762,
+            "influence": {
+              "primary": 0.811,
+              "secondary": 0.394,
+              "w": 0.629
+            },
+            "parcels": 19,
+            "parcelP50": 186.4,
+            "buildings": 19,
+            "heightP50": 20.7,
+            "validity": {
+              "streets": 241,
+              "buildings": 1718,
+              "invalidBuildings": 0,
+              "crossings": 0,
+              "parcelsWithoutFrontage": 0
+            },
+            "rules": {
+              "keep-base": 158,
+              "adopt-canal": 1,
+              "adopt-street": 29,
+              "negotiated-junction": 13,
+              "refuse-shallow-crossing": 1,
+              "stitch-connector": 13,
+              "refuse-stitch": 3,
+              "no-lane-block-short": 10,
+              "lane-subdivision": 1
+            }
+          },
+          {
+            "region": "c_-4_1",
+            "id": "B0v99sx30p0hly4",
+            "centre": {
+              "x": -3602.6,
+              "z": 1034.2
+            },
+            "boundedBy": [
+              "adopted",
+              "kept"
+            ],
+            "area": 2400,
+            "influence": {
+              "primary": 0.832,
+              "secondary": 0.394,
+              "w": 0.568
+            },
+            "parcels": 10,
+            "parcelP50": 194.2,
+            "buildings": 10,
+            "heightP50": 20.8,
+            "validity": {
+              "streets": 241,
+              "buildings": 1718,
+              "invalidBuildings": 0,
+              "crossings": 0,
+              "parcelsWithoutFrontage": 0
+            },
+            "rules": {
+              "keep-base": 158,
+              "adopt-canal": 1,
+              "adopt-street": 29,
+              "negotiated-junction": 13,
+              "refuse-shallow-crossing": 1,
+              "stitch-connector": 13,
+              "refuse-stitch": 3,
+              "no-lane-block-short": 10,
+              "lane-subdivision": 1
+            }
+          }
+        ],
+        "duplicateBuildingIds": 0
+      }
+    },
+    {
+      "id": "manhattan-canonical",
+      "text": "Manhattan primary streets keep the canonical north-aligned grid in its core (axis 0 or 90 deg within 0.5 deg); kept base streets are never rotated by the negotiation",
+      "pass": true,
+      "detail": {
+        "primaries": 71,
+        "off": []
+      }
+    },
+    {
+      "id": "geometry-responds",
+      "text": "on chunks whose committed terrain is identical in A and C (signatures equal), the co-growth geometry differs from pure Manhattan in road provenance and parcel grain; chunks whose terrain differs (inside the Venice founding taper) are reported, not compared",
+      "pass": true,
+      "detail": {
+        "sameTerrain": [
+          {
+            "id": "c_-3_1",
+            "A": "77ee8f1c",
+            "C": "77ee8f1c"
+          },
+          {
+            "id": "c_-2_1",
+            "A": "d239713d",
+            "C": "e401f3b5"
+          },
+          {
+            "id": "c_-4_1",
+            "A": "09ce976f",
+            "C": "09ce976f"
+          }
+        ],
+        "comparedWindows": [
+          [
+            0.333,
+            "c_-4_1"
+          ],
+          [
+            0.5,
+            "c_-3_1"
+          ]
+        ],
+        "terrainDiffers": [
+          "c_-2_1"
+        ]
+      }
+    }
+  ]
+}

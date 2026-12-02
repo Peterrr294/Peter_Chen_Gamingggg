@@ -1,0 +1,383 @@
+{
+ "task": "GROWTH-01B origin baseline",
+ "worldSeed": 6202,
+ "origin": "c_-4_0",
+ "states": [
+  {
+   "label": "initial",
+   "regions": [
+    "c_-4_0"
+   ],
+   "components": [
+    {
+     "componentId": "c_-4_0:n0",
+     "class": "rootConnected",
+     "lengthM": 14341,
+     "reason": null,
+     "evidence": null
+    },
+    {
+     "componentId": "c_-4_0:n48",
+     "class": "geographicSlope",
+     "lengthM": 251,
+     "reason": "land joins it to a root-reached road of c_-4_0 (inside c_-4_0), but every such path crosses slopes above 10° (the DNA road limit)",
+     "evidence": {
+      "passable": {
+       "reached": false,
+       "at": null,
+       "regions": [
+        "c_-4_0"
+       ],
+       "nodesVisited": 2499
+      },
+      "land": {
+       "reached": true,
+       "at": "c_-4_0",
+       "regions": [
+        "c_-4_0"
+       ],
+       "nodesVisited": 1380
+      }
+     }
+    },
+    {
+     "componentId": "c_-4_0:n50",
+     "class": "orphan",
+     "lengthM": 234,
+     "reason": "passable land (no water, slope ≤ 10°) joins it to a root-reached road of c_-4_0 (inside c_-4_0); the generator left it unlinked",
+     "evidence": {
+      "passable": {
+       "reached": true,
+       "at": "c_-4_0",
+       "regions": [
+        "c_-4_0"
+       ],
+       "nodesVisited": 837
+      }
+     }
+    },
+    {
+     "componentId": "c_-4_0:n62",
+     "class": "orphan",
+     "lengthM": 285,
+     "reason": "passable land (no water, slope ≤ 10°) joins it to a root-reached road of c_-4_0 (inside c_-4_0); the generator left it unlinked",
+     "evidence": {
+      "passable": {
+       "reached": true,
+       "at": "c_-4_0",
+       "regions": [
+        "c_-4_0"
+       ],
+       "nodesVisited": 1843
+      }
+     }
+    }
+   ],
+   "parcels": {
+    "total": 1445,
+    "rootAccess": 1379,
+    "rootViaSecondaryFrontage": 0,
+    "orphanOnly": 41,
+    "geographicOnly": 25,
+    "unresolvedOnly": 0,
+    "other": 0
+   },
+   "offRootPieces": {
+    "c_-4_0:n50": {
+     "parcels": 18,
+     "built": 15,
+     "kinds": {
+      "orphanOnly": 18
+     }
+    },
+    "c_-4_0:n48": {
+     "parcels": 25,
+     "built": 23,
+     "kinds": {
+      "geographicOnly": 25
+     }
+    },
+    "c_-4_0:n62": {
+     "parcels": 23,
+     "built": 22,
+     "kinds": {
+      "orphanOnly": 23
+     }
+    }
+   }
+  },
+  {
+   "label": "after east (g01b)",
+   "regions": [
+    "c_-2_0",
+    "c_-3_0",
+    "c_-4_0"
+   ],
+   "components": [
+    {
+     "componentId": "c_-4_0:n0",
+     "class": "rootConnected",
+     "lengthM": 14341,
+     "reason": null,
+     "evidence": null
+    },
+    {
+     "componentId": "c_-4_0:n48",
+     "class": "geographicSlope",
+     "lengthM": 251,
+     "reason": "land joins it to a root-reached road of c_-4_0 (inside c_-4_0), but every such path crosses slopes above 10° (the DNA road limit)",
+     "evidence": {
+      "passable": {
+       "reached": false,
+       "at": null,
+       "regions": [
+        "c_-4_0"
+       ],
+       "nodesVisited": 2499
+      },
+      "land": {
+       "reached": true,
+       "at": "c_-4_0",
+       "regions": [
+        "c_-4_0"
+       ],
+       "nodesVisited": 1380
+      }
+     }
+    },
+    {
+     "componentId": "c_-4_0:n50",
+     "class": "orphan",
+     "lengthM": 234,
+     "reason": "passable land (no water, slope ≤ 10°) joins it to a root-reached road of c_-4_0 (inside c_-4_0); the generator left it unlinked",
+     "evidence": {
+      "passable": {
+       "reached": true,
+       "at": "c_-4_0",
+       "regions": [
+        "c_-4_0"
+       ],
+       "nodesVisited": 837
+      }
+     }
+    },
+    {
+     "componentId": "c_-4_0:n62",
+     "class": "orphan",
+     "lengthM": 285,
+     "reason": "passable land (no water, slope ≤ 10°) joins it to a root-reached road of c_-4_0 (inside c_-4_0); the generator left it unlinked",
+     "evidence": {
+      "passable": {
+       "reached": true,
+       "at": "c_-4_0",
+       "regions": [
+        "c_-4_0"
+       ],
+       "nodesVisited": 1843
+      }
+     }
+    }
+   ],
+   "parcels": {
+    "total": 1445,
+    "rootAccess": 1379,
+    "rootViaSecondaryFrontage": 0,
+    "orphanOnly": 41,
+    "geographicOnly": 25,
+    "unresolvedOnly": 0,
+    "other": 0
+   },
+   "offRootPieces": {
+    "c_-4_0:n50": {
+     "parcels": 18,
+     "built": 15,
+     "kinds": {
+      "orphanOnly": 18
+     }
+    },
+    "c_-4_0:n48": {
+     "parcels": 25,
+     "built": 23,
+     "kinds": {
+      "geographicOnly": 25
+     }
+    },
+    "c_-4_0:n62": {
+     "parcels": 23,
+     "built": 22,
+     "kinds": {
+      "orphanOnly": 23
+     }
+    }
+   }
+  },
+  {
+   "label": "after north (g01b)",
+   "regions": [
+    "c_-2_0",
+    "c_-3_0",
+    "c_-4_-1",
+    "c_-4_-2",
+    "c_-4_0"
+   ],
+   "components": [
+    {
+     "componentId": "c_-4_0:n0",
+     "class": "rootConnected",
+     "lengthM": 14341,
+     "reason": null,
+     "evidence": null
+    },
+    {
+     "componentId": "c_-4_0:n48",
+     "class": "rootConnected",
+     "lengthM": 251,
+     "reason": null,
+     "evidence": null
+    },
+    {
+     "componentId": "c_-4_0:n50",
+     "class": "orphan",
+     "lengthM": 234,
+     "reason": "passable land (no water, slope ≤ 10°) joins it to a root-reached road of c_-4_0 (inside c_-4_0); the generator left it unlinked",
+     "evidence": {
+      "passable": {
+       "reached": true,
+       "at": "c_-4_0",
+       "regions": [
+        "c_-4_0"
+       ],
+       "nodesVisited": 837
+      }
+     }
+    },
+    {
+     "componentId": "c_-4_0:n62",
+     "class": "orphan",
+     "lengthM": 285,
+     "reason": "passable land (no water, slope ≤ 10°) joins it to a root-reached road of c_-4_0 (inside c_-4_0); the generator left it unlinked",
+     "evidence": {
+      "passable": {
+       "reached": true,
+       "at": "c_-4_0",
+       "regions": [
+        "c_-4_0"
+       ],
+       "nodesVisited": 1843
+      }
+     }
+    }
+   ],
+   "parcels": {
+    "total": 1445,
+    "rootAccess": 1404,
+    "rootViaSecondaryFrontage": 0,
+    "orphanOnly": 41,
+    "geographicOnly": 0,
+    "unresolvedOnly": 0,
+    "other": 0
+   },
+   "offRootPieces": {
+    "c_-4_0:n50": {
+     "parcels": 18,
+     "built": 15,
+     "kinds": {
+      "orphanOnly": 18
+     }
+    },
+    "c_-4_0:n62": {
+     "parcels": 23,
+     "built": 22,
+     "kinds": {
+      "orphanOnly": 23
+     }
+    }
+   }
+  },
+  {
+   "label": "after south (g01b)",
+   "regions": [
+    "c_-2_0",
+    "c_-3_0",
+    "c_-4_-1",
+    "c_-4_-2",
+    "c_-4_0",
+    "c_-4_1",
+    "c_-4_2"
+   ],
+   "components": [
+    {
+     "componentId": "c_-4_0:n0",
+     "class": "rootConnected",
+     "lengthM": 14341,
+     "reason": null,
+     "evidence": null
+    },
+    {
+     "componentId": "c_-4_0:n48",
+     "class": "rootConnected",
+     "lengthM": 251,
+     "reason": null,
+     "evidence": null
+    },
+    {
+     "componentId": "c_-4_0:n50",
+     "class": "orphan",
+     "lengthM": 234,
+     "reason": "passable land (no water, slope ≤ 10°) joins it to a root-reached road of c_-4_0 (inside c_-4_0); the generator left it unlinked",
+     "evidence": {
+      "passable": {
+       "reached": true,
+       "at": "c_-4_0",
+       "regions": [
+        "c_-4_0"
+       ],
+       "nodesVisited": 837
+      }
+     }
+    },
+    {
+     "componentId": "c_-4_0:n62",
+     "class": "orphan",
+     "lengthM": 285,
+     "reason": "passable land (no water, slope ≤ 10°) joins it to a root-reached road of c_-4_0 (inside c_-4_0); the generator left it unlinked",
+     "evidence": {
+      "passable": {
+       "reached": true,
+       "at": "c_-4_0",
+       "regions": [
+        "c_-4_0"
+       ],
+       "nodesVisited": 1843
+      }
+     }
+    }
+   ],
+   "parcels": {
+    "total": 1445,
+    "rootAccess": 1404,
+    "rootViaSecondaryFrontage": 0,
+    "orphanOnly": 41,
+    "geographicOnly": 0,
+    "unresolvedOnly": 0,
+    "other": 0
+   },
+   "offRootPieces": {
+    "c_-4_0:n50": {
+     "parcels": 18,
+     "built": 15,
+     "kinds": {
+      "orphanOnly": 18
+     }
+    },
+    "c_-4_0:n62": {
+     "parcels": 23,
+     "built": 22,
+     "kinds": {
+      "orphanOnly": 23
+     }
+    }
+   }
+  }
+ ]
+}

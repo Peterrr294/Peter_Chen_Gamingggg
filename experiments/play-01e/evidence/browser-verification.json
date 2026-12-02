@@ -1,0 +1,621 @@
+{
+  "task": "PLAY-01E browser verification",
+  "testedAt": "2026-11-22T04:09:24.541Z",
+  "checks": [
+    {
+      "id": "overlay-cost",
+      "text": "map overlays add no main-thread regression on hover (draw p95 within 1.5 ms of PLAY-01D, no long tasks)",
+      "pass": true,
+      "detail": {
+        "hoverPlayD": {
+          "pointerToFeedbackMs": {
+            "n": 80,
+            "p50": 0,
+            "p95": 0.1,
+            "max": 0.2
+          },
+          "frameIntervalMs": {
+            "n": 80,
+            "p50": 7,
+            "p95": 14,
+            "max": 14.5
+          },
+          "drawMs": {
+            "n": 80,
+            "p50": 0.3,
+            "p95": 0.7,
+            "max": 1.2
+          }
+        },
+        "hoverPlayE": {
+          "pointerToFeedbackMs": {
+            "n": 80,
+            "p50": 0,
+            "p95": 0.1,
+            "max": 0.1
+          },
+          "frameIntervalMs": {
+            "n": 80,
+            "p50": 7,
+            "p95": 14,
+            "max": 14.5
+          },
+          "drawMs": {
+            "n": 80,
+            "p50": 0.6,
+            "p95": 1.7,
+            "max": 2
+          },
+          "longTasks": 0
+        },
+        "growth": {
+          "timeToFirstRealCommitMs": 9440,
+          "commits": [
+            [
+              "touch",
+              "region",
+              9434
+            ],
+            [
+              "pull",
+              "lot",
+              11
+            ],
+            [
+              "pull",
+              "lot",
+              16
+            ],
+            [
+              "pull",
+              "region",
+              8845
+            ]
+          ],
+          "betweenCommitsMs": [
+            4594,
+            108,
+            8937
+          ],
+          "frameIntervalMs": {
+            "n": 3490,
+            "p50": 7,
+            "p95": 8.3,
+            "max": 222.3
+          },
+          "drawMs": {
+            "n": 3485,
+            "p50": 0.7,
+            "p95": 1.5,
+            "max": 116.5
+          },
+          "longTasksOver50": [
+            120
+          ],
+          "heapBytes": 29609863
+        }
+      }
+    },
+    {
+      "id": "rectangular-coverage",
+      "text": "every loaded cell is fully represented (no clipping or feathering); ungenerated space is not drawn as terrain",
+      "pass": true,
+      "detail": {
+        "inside": 2178,
+        "veiled": 0,
+        "outsideShown": 0,
+        "outlineEdges": 6,
+        "regions": 2
+      }
+    },
+    {
+      "id": "outline-outer-only",
+      "text": "only the outer edge of loaded coverage is outlined; shared internal cell edges are not drawn in normal play",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "no-internal-border",
+      "text": "no background or border pixels appear along the shared internal cell edge",
+      "pass": true,
+      "detail": {
+        "onEdge": [
+          550,
+          675,
+          597,
+          657,
+          676,
+          610,
+          599,
+          668,
+          673,
+          676,
+          612,
+          541,
+          673,
+          673,
+          670,
+          612,
+          597,
+          673,
+          667,
+          665,
+          558
+        ],
+        "north": [
+          304,
+          324,
+          658,
+          658,
+          674,
+          287,
+          658,
+          312,
+          316,
+          674,
+          287,
+          658,
+          306,
+          311,
+          674,
+          297,
+          658,
+          318,
+          323,
+          674,
+          595
+        ],
+        "south": [
+          498,
+          674,
+          674,
+          680,
+          677,
+          616,
+          677,
+          674,
+          674,
+          680,
+          616,
+          557,
+          677,
+          677,
+          677,
+          616,
+          674,
+          674,
+          496,
+          645,
+          608
+        ]
+      }
+    },
+    {
+      "id": "scale-bar",
+      "text": "scale bar length equals metres × view scale and stays within 80–200 px at five zoom levels",
+      "pass": true,
+      "detail": [
+        {
+          "s": 0.08,
+          "barM": 1000,
+          "barPx": 80,
+          "barPxOk": true,
+          "step": 2000,
+          "stepPx": 160
+        },
+        {
+          "s": 0.3,
+          "barM": 500,
+          "barPx": 150,
+          "barPxOk": true,
+          "step": 500,
+          "stepPx": 150
+        },
+        {
+          "s": 0.85,
+          "barM": 100,
+          "barPx": 85,
+          "barPxOk": true,
+          "step": 200,
+          "stepPx": 170
+        },
+        {
+          "s": 2.5,
+          "barM": 50,
+          "barPx": 125,
+          "barPxOk": true,
+          "step": 50,
+          "stepPx": 125
+        },
+        {
+          "s": 8,
+          "barM": 10,
+          "barPx": 80,
+          "barPxOk": true,
+          "step": 20,
+          "stepPx": 160
+        }
+      ]
+    },
+    {
+      "id": "graticule-not-cells",
+      "text": "graticule lines sit at multiples of a metric step that is never the 1,024 m cell size; at most 1 % of lines within ±8 km coincide with a cell boundary (1024 k + 512)",
+      "pass": true,
+      "detail": {
+        "lines": 444,
+        "coincident": 0
+      }
+    },
+    {
+      "id": "coordinates",
+      "text": "cursor readout shows projected Easting = x and Northing = -z of the point under the cursor",
+      "pass": true,
+      "detail": {
+        "readout": "E -3,456 m · N -789 m"
+      }
+    },
+    {
+      "id": "compass",
+      "text": "compass orientation matches the camera: Northing increases screen-up, Easting screen-right (no camera rotation)",
+      "pass": true,
+      "detail": {
+        "northIsUp": true,
+        "eastIsRight": true
+      }
+    },
+    {
+      "id": "negotiation",
+      "text": "a real pull surveys c_-3_1 with negotiation-v2: all base streets kept, block lanes added, waterfront streets adopted",
+      "pass": true,
+      "detail": {
+        "chunkId": "c_-3_1",
+        "status": "transition",
+        "primary": "manhattanGrid",
+        "secondary": "veniceWaterNetwork",
+        "parentSide": "minZ",
+        "rules": {
+          "keep-base": 155,
+          "adopt-canal": 1,
+          "refuse-inland-venice-street": 24,
+          "adopt-street": 26,
+          "refuse-duplicate": 1,
+          "negotiated-junction": 16,
+          "refuse-shallow-crossing": 2,
+          "stitch-connector": 14,
+          "refuse-stitch": 3,
+          "no-lane-block-short": 14,
+          "refuse-lane": 5,
+          "lane-subdivision": 96
+        },
+        "ms": 4330
+      }
+    },
+    {
+      "id": "browser-replay",
+      "text": "the browser history replays exactly in Node",
+      "pass": true,
+      "detail": {
+        "browser": "373164d5",
+        "node": "373164d5"
+      }
+    },
+    {
+      "id": "replay-skip",
+      "text": "construction Replay/Skip changes no geometry and sends no request",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "undo",
+      "text": "Undo of the pull restores the exact post-survey world (c_-3_1 no longer loaded)",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "undo-all",
+      "text": "second Undo restores the initial world",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "recording",
+      "text": "real screencast of the survey and transition pull",
+      "pass": true,
+      "detail": {
+        "frames": 853
+      }
+    },
+    {
+      "id": "seed-switch",
+      "text": "interrupted seed switch: stale world discarded; map identity and coverage match the new world",
+      "pass": true,
+      "detail": {
+        "seed": 6202,
+        "discarded": 1,
+        "label": "Seed 6202 · Manhattan · World 2",
+        "maskRegions": [
+          "c_-4_0"
+        ],
+        "regions": [
+          "c_-4_0"
+        ]
+      }
+    },
+    {
+      "id": "debug-same-region",
+      "text": "debug rendering does not change the negotiated region (identical c_-3_1 signatures)",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "no-errors",
+      "text": "no page or console errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "performance": {
+    "hoverPlayD": {
+      "pointerToFeedbackMs": {
+        "n": 80,
+        "p50": 0,
+        "p95": 0.1,
+        "max": 0.2
+      },
+      "frameIntervalMs": {
+        "n": 80,
+        "p50": 7,
+        "p95": 14,
+        "max": 14.5
+      },
+      "drawMs": {
+        "n": 80,
+        "p50": 0.3,
+        "p95": 0.7,
+        "max": 1.2
+      }
+    },
+    "hoverPlayE": {
+      "pointerToFeedbackMs": {
+        "n": 80,
+        "p50": 0,
+        "p95": 0.1,
+        "max": 0.1
+      },
+      "frameIntervalMs": {
+        "n": 80,
+        "p50": 7,
+        "p95": 14,
+        "max": 14.5
+      },
+      "drawMs": {
+        "n": 80,
+        "p50": 0.6,
+        "p95": 1.7,
+        "max": 2
+      },
+      "longTasks": 0
+    },
+    "growth": {
+      "timeToFirstRealCommitMs": 9440,
+      "commits": [
+        [
+          "touch",
+          "region",
+          9434
+        ],
+        [
+          "pull",
+          "lot",
+          11
+        ],
+        [
+          "pull",
+          "lot",
+          16
+        ],
+        [
+          "pull",
+          "region",
+          8845
+        ]
+      ],
+      "betweenCommitsMs": [
+        4594,
+        108,
+        8937
+      ],
+      "frameIntervalMs": {
+        "n": 3490,
+        "p50": 7,
+        "p95": 8.3,
+        "max": 222.3
+      },
+      "drawMs": {
+        "n": 3485,
+        "p50": 0.7,
+        "p95": 1.5,
+        "max": 116.5
+      },
+      "longTasksOver50": [
+        120
+      ],
+      "heapBytes": 29609863
+    }
+  },
+  "captures": [
+    {
+      "file": "play-01e-map-before.png",
+      "state": "before · PLAY-01D organic cutout coverage",
+      "seed": 6202,
+      "view": {
+        "s": 0.3,
+        "ox": -5900,
+        "oz": -950
+      }
+    },
+    {
+      "file": "play-01e-map-after.png",
+      "state": "after · full rectangular loaded terrain, graticule, compass, scale bar",
+      "seed": 6202,
+      "view": {
+        "s": 0.3,
+        "ox": -5900,
+        "oz": -950
+      }
+    },
+    {
+      "file": "play-01e-map-navigation.png",
+      "state": "map with graticule, compass, scale bar and cursor coordinates",
+      "seed": 6202,
+      "view": {
+        "s": 0.3,
+        "ox": -5900,
+        "oz": -950
+      }
+    },
+    {
+      "file": "play-01e-growth-construction.png",
+      "state": "GROWTH-02A playback of the negotiated region on the map",
+      "seed": 6202,
+      "view": {
+        "s": 0.3,
+        "ox": -5900,
+        "oz": -950
+      }
+    },
+    {
+      "file": "play-01e-growth-after.png",
+      "state": "after real growth: continuous grid subdivided by lanes toward Venice influence",
+      "seed": 6202,
+      "view": {
+        "s": 0.3,
+        "ox": -5900,
+        "oz": -950
+      }
+    },
+    {
+      "file": "play-01e-transition-zoom.png",
+      "state": "transition region c_-3_1, normal massing (no DNA colours)",
+      "seed": 6202,
+      "view": {
+        "s": 0.85,
+        "ox": -3640,
+        "oz": 420
+      }
+    },
+    {
+      "file": "play-01e-debug-dna.png",
+      "state": "debug: influence heat; kept grid (dark), adopted waterfront (blue), lanes (teal), stitches (purple), junctions (orange)",
+      "seed": 6202,
+      "view": {
+        "s": 0.85,
+        "ox": -3640,
+        "oz": 420
+      }
+    },
+    {
+      "file": "play-01e-debug-cells.png",
+      "state": "debug only: technical cell boundaries",
+      "seed": 6202,
+      "view": {
+        "s": 0.3,
+        "ox": -5900,
+        "oz": -950
+      }
+    },
+    {
+      "file": "play-01e-compare-pure-hybrid.png"
+    }
+  ],
+  "errors": [],
+  "map": {},
+  "run": {
+    "commits": [
+      {
+        "interaction": "touch",
+        "target": {
+          "kind": "region",
+          "chunkId": "c_-3_0",
+          "gx": -3,
+          "gy": 0,
+          "parentChunkId": "c_-4_0"
+        },
+        "ms": 9434,
+        "at": 21994.5
+      },
+      {
+        "interaction": "pull",
+        "target": {
+          "owner": "c_-3_0",
+          "parcelId": "B1ij2o080u7w2wd-P153dv4e0cerspb",
+          "blockId": "B1ij2o080u7w2wd"
+        },
+        "ms": 11,
+        "at": 26588.29999999702
+      },
+      {
+        "interaction": "pull",
+        "target": {
+          "owner": "c_-3_0",
+          "parcelId": "B03nxfub01rrl0e-P0vumcjg06smrip",
+          "blockId": "B03nxfub01rrl0e"
+        },
+        "ms": 16,
+        "at": 26696.5
+      },
+      {
+        "interaction": "pull",
+        "target": {
+          "kind": "region",
+          "chunkId": "c_-3_1",
+          "gx": -3,
+          "gy": 1,
+          "parentChunkId": "c_-3_0"
+        },
+        "ms": 8845,
+        "at": 35633.39999999106
+      }
+    ],
+    "status": "Committed region c_-3_1 · Manhattan streets met Venice influence: 155 kept, 0 yielded, 26 adopted, 16 new junctions, 96 block lanes",
+    "hash": "373164d5",
+    "log": [
+      {
+        "chunkId": "c_-3_0",
+        "status": "transition",
+        "primary": "manhattanGrid",
+        "secondary": "veniceWaterNetwork",
+        "parentSide": "minX",
+        "rules": {
+          "keep-base": 147,
+          "no-lane-block-short": 17,
+          "lane-subdivision": 13,
+          "refuse-lane": 5
+        },
+        "ms": 4209
+      },
+      {
+        "chunkId": "c_-3_1",
+        "status": "transition",
+        "primary": "manhattanGrid",
+        "secondary": "veniceWaterNetwork",
+        "parentSide": "minZ",
+        "rules": {
+          "keep-base": 155,
+          "adopt-canal": 1,
+          "refuse-inland-venice-street": 24,
+          "adopt-street": 26,
+          "refuse-duplicate": 1,
+          "negotiated-junction": 16,
+          "refuse-shallow-crossing": 2,
+          "stitch-connector": 14,
+          "refuse-stitch": 3,
+          "no-lane-block-short": 14,
+          "refuse-lane": 5,
+          "lane-subdivision": 96
+        },
+        "ms": 4330
+      }
+    ]
+  }
+}

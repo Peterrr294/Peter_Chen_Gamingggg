@@ -1,0 +1,410 @@
+{
+  "task": "HYBRID-04 Water–Road Co-Design",
+  "testedAt": "2026-11-15T07:12:56.524Z",
+  "checks": [
+    {
+      "name": "D1 · canal diagnosis on the real draft network and authoritative water: roads cut by the new water, dead ends at the new shore, components, reachable road length, bridges still valid, designer overrides",
+      "pass": true,
+      "detail": "{\"roadsCutByWater\":{\"edges\":3,\"lengthM\":324},\"deadEndsAtNewShore\":2,\"shoreEnds\":2,\"components\":{\"before\":3,\"after\":5},\"reachableRoadM\":{\"before\":4455,\"after\":5068},\"bridges\":{\"total\":9,\"valid\":9},\"overrides\":[{\"id\":\"C1\",\"bound\":false,\"distanceM\":1000000,\"needsReconciliation\":false}]}"
+    },
+    {
+      "name": "D2 · proposals come only from the existing solver: at least 2 distinct legal crossings over K1 (landings ≥ 1 m from the true water, deck over water, span ≤ 80 m, two real road connections, detour shortened); nothing applied yet",
+      "pass": true,
+      "detail": "[\"P1 at 30 m: span 14.5 m, +10 m road, detour 445 → 14.5 m\",\"P2 at 70 m: span 15 m, +9 m road, detour 332 → 15 m\",\"P3 at 130 m: span 15 m, +9 m road, detour 260 → 15 m\",\"P4 at 150 m: span 15 m, +9 m road, detour 188 → 15 m\"]"
+    },
+    {
+      "name": "D3 · selection = Apply: the applied crossing is exactly the proposed deck (B and C), joined to the road graph, the city valid",
+      "pass": true,
+      "detail": "B = P1 (13 m from the grid), C = P2 (detour −317 m)"
+    },
+    {
+      "name": "D4 · outcomes: different bridge locations give different valid cities; no road / building water conflict, no road in a building, no refused crossing, water network unchanged",
+      "pass": true,
+      "detail": "{\"A\":\"9 bridges, comp 2, reach 5147 m, blocks 52, parcels 448, buildings 395\",\"B\":\"10 bridges, comp 2, reach 5171 m, blocks 53, parcels 448, buildings 395\",\"C\":\"10 bridges, comp 2, reach 5170 m, blocks 53, parcels 448, buildings 395\"}"
+    },
+    {
+      "name": "D5 · designer bridges are never overwritten: the selection uses the co-design slot C2 only (C1 unchanged); removing K1 while C2 is bound is rejected explicitly",
+      "pass": true,
+      "detail": "crossing C2 (bound to canal K1): no legal bridge near the anchor: span longer than the limit (393); does not cross the canal it is bound to (98); landing on ground steeper than the road limit or not dry (49) — select another proposal or keep K1 without a crossing"
+    },
+    {
+      "name": "D6 · determinism: the same canal and selection give identical signatures and geometry",
+      "pass": true,
+      "detail": "{\"network\":\"28B1176C\",\"blocks\":\"09F5E08D\",\"parcels\":\"EA5432A4\",\"buildings\":\"06DFD569\"}"
+    },
+    {
+      "name": "P1 · Twin World, film, shared generators, environment.js and hybrid-core unchanged (sha256 vs the snapshot before HYBRID-04)",
+      "pass": true,
+      "detail": "95 files; changed []"
+    },
+    {
+      "name": "B1 · canal edit applied on the map (K1 dragged), city = Node A (no additional crossing)",
+      "pass": true,
+      "detail": "2348 ms"
+    },
+    {
+      "name": "B2 · Propose crossings returns the same legal proposals as Node for the current draft (reply tied to the draft), shown on the map; nothing applied",
+      "pass": true,
+      "detail": "300 ms; 4 proposals"
+    },
+    {
+      "name": "B3 · selecting a proposal on the map makes it the co-design crossing C2 of the draft, validated by the bridge preview; C1 untouched",
+      "pass": true,
+      "detail": "{\"anchor\":{\"x\":2060,\"z\":1213},\"target\":\"K1\"}"
+    },
+    {
+      "name": "B4 · Apply regenerates the city for each selection (B, C = Node); a different bridge gives a different city",
+      "pass": true,
+      "detail": "apply B 2214 ms, C 2339 ms"
+    },
+    {
+      "name": "B5 · \"Keep K1 without a crossing\" removes the co-design crossing and Apply returns exactly to A",
+      "pass": true,
+      "detail": "2268 ms"
+    },
+    {
+      "name": "B6 · proposals are tied to a draft version: after moving K2 they are marked stale and can no longer be selected",
+      "pass": true,
+      "detail": "proposal key current: false"
+    },
+    {
+      "name": "B7 · a stale proposal cannot be chosen (no edit added)",
+      "pass": true,
+      "detail": "{\"C1\":{\"anchor\":{\"x\":1950,\"z\":925}}}"
+    },
+    {
+      "name": "B8 · Undo restores the previous applied state (C), Reset restores the original city",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "B9 · performance: proposals (diagnosis + solver + graph metrics) and Apply measured; Apply within the HYBRID-03 range (≤ 4 s), no frame stall",
+      "pass": true,
+      "detail": "{\"proposeMs\":300,\"proposalsRoundTrip\":[266],\"proposalsWorker\":[{\"total\":266,\"diagnosis\":2,\"proposals\":216}],\"applies\":{\"canal\":2348,\"B\":2214,\"C\":2339,\"none\":2268},\"maxDragFrameMs\":2.2}"
+    },
+    {
+      "name": "B10 · no browser errors",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "nodeNetworksMs": 1332,
+  "diagnosis": {
+    "roadsCutByWater": {
+      "edges": 3,
+      "lengthM": 324
+    },
+    "deadEndsAtNewShore": 2,
+    "shoreEnds": 2,
+    "components": {
+      "before": 3,
+      "after": 5
+    },
+    "reachableRoadM": {
+      "before": 4455,
+      "after": 5068
+    },
+    "bridges": {
+      "total": 9,
+      "valid": 9
+    },
+    "overrides": [
+      {
+        "id": "C1",
+        "bound": false,
+        "distanceM": 1000000,
+        "needsReconciliation": false
+      }
+    ]
+  },
+  "proposals": [
+    {
+      "id": "P1",
+      "anchor": {
+        "x": 2060,
+        "z": 1213
+      },
+      "alongM": 30,
+      "centre": {
+        "x": 2060,
+        "z": 1212.8
+      },
+      "deck": {
+        "a": {
+          "x": 2058.7,
+          "z": 1205.61
+        },
+        "b": {
+          "x": 2061.22,
+          "z": 1219.89
+        },
+        "spanM": 14.5,
+        "grade": 0.0296,
+        "angleDeg": 80
+      },
+      "targets": [
+        {
+          "x": 2058.41,
+          "z": 1200.55
+        },
+        {
+          "x": 2061.47,
+          "z": 1224.36
+        }
+      ],
+      "spanM": 14.5,
+      "addedRoadM": 10,
+      "components": 5,
+      "reachableRoadM": 5092,
+      "detourWithoutBridgeM": 445,
+      "detourSavedM": 430,
+      "landTakenM2": 60
+    },
+    {
+      "id": "P2",
+      "anchor": {
+        "x": 2020,
+        "z": 1214
+      },
+      "alongM": 70,
+      "centre": {
+        "x": 2004.2,
+        "z": 1215
+      },
+      "deck": {
+        "a": {
+          "x": 2002.87,
+          "z": 1207.6
+        },
+        "b": {
+          "x": 2005.48,
+          "z": 1222.37
+        },
+        "spanM": 15,
+        "grade": 0.0156,
+        "angleDeg": 80
+      },
+      "targets": [
+        {
+          "x": 2002.65,
+          "z": 1203.77
+        },
+        {
+          "x": 2005.76,
+          "z": 1227.46
+        }
+      ],
+      "spanM": 15,
+      "addedRoadM": 9,
+      "components": 5,
+      "reachableRoadM": 5092,
+      "detourWithoutBridgeM": 332,
+      "detourSavedM": 317,
+      "landTakenM2": 54
+    },
+    {
+      "id": "P3",
+      "anchor": {
+        "x": 1960,
+        "z": 1218
+      },
+      "alongM": 130,
+      "centre": {
+        "x": 1967.8,
+        "z": 1217
+      },
+      "deck": {
+        "a": {
+          "x": 1966.52,
+          "z": 1209.63
+        },
+        "b": {
+          "x": 1969.13,
+          "z": 1224.4
+        },
+        "spanM": 15,
+        "grade": 0.0147,
+        "angleDeg": 80
+      },
+      "targets": [
+        {
+          "x": 1966.3,
+          "z": 1205.87
+        },
+        {
+          "x": 1969.41,
+          "z": 1229.48
+        }
+      ],
+      "spanM": 15,
+      "addedRoadM": 9,
+      "components": 5,
+      "reachableRoadM": 5091,
+      "detourWithoutBridgeM": 260,
+      "detourSavedM": 245,
+      "landTakenM2": 54
+    },
+    {
+      "id": "P4",
+      "anchor": {
+        "x": 1940,
+        "z": 1219
+      },
+      "alongM": 150,
+      "centre": {
+        "x": 1932.1,
+        "z": 1219.5
+      },
+      "deck": {
+        "a": {
+          "x": 1930.78,
+          "z": 1212.11
+        },
+        "b": {
+          "x": 1933.39,
+          "z": 1226.88
+        },
+        "spanM": 15,
+        "grade": 0.0462,
+        "angleDeg": 80
+      },
+      "targets": [
+        {
+          "x": 1930.54,
+          "z": 1207.93
+        },
+        {
+          "x": 1933.64,
+          "z": 1231.46
+        }
+      ],
+      "spanM": 15,
+      "addedRoadM": 9,
+      "components": 5,
+      "reachableRoadM": 5091,
+      "detourWithoutBridgeM": 188,
+      "detourSavedM": 173,
+      "landTakenM2": 54
+    }
+  ],
+  "proposalMs": {
+    "diagnosis": 2,
+    "proposals": 201
+  },
+  "outcomes": {
+    "A": {
+      "proposal": null,
+      "components": 2,
+      "reachableRoadM": 5147,
+      "bridges": 9,
+      "blocks": 52,
+      "parcels": 448,
+      "buildings": 395,
+      "roadCanalCrossings": 0,
+      "roadSamplesInWater": 0,
+      "buildingsTouchingWater": 0,
+      "roadsInBuildings": 0,
+      "refused": 0,
+      "crossingDeck": null,
+      "detourAcrossM": null,
+      "ms": 2243,
+      "signature": "77825712"
+    },
+    "B": {
+      "proposal": "P1",
+      "components": 2,
+      "reachableRoadM": 5171,
+      "bridges": 10,
+      "blocks": 53,
+      "parcels": 448,
+      "buildings": 395,
+      "roadCanalCrossings": 0,
+      "roadSamplesInWater": 0,
+      "buildingsTouchingWater": 0,
+      "roadsInBuildings": 0,
+      "refused": 0,
+      "crossingDeck": {
+        "a": {
+          "x": 2058.7,
+          "z": 1205.61
+        },
+        "b": {
+          "x": 2061.22,
+          "z": 1219.89
+        }
+      },
+      "detourAcrossM": 15,
+      "ms": 2073,
+      "signature": "06DFD569"
+    },
+    "C": {
+      "proposal": "P2",
+      "components": 2,
+      "reachableRoadM": 5170,
+      "bridges": 10,
+      "blocks": 53,
+      "parcels": 448,
+      "buildings": 395,
+      "roadCanalCrossings": 0,
+      "roadSamplesInWater": 0,
+      "buildingsTouchingWater": 0,
+      "roadsInBuildings": 0,
+      "refused": 0,
+      "crossingDeck": {
+        "a": {
+          "x": 2002.87,
+          "z": 1207.6
+        },
+        "b": {
+          "x": 2005.48,
+          "z": 1222.37
+        }
+      },
+      "detourAcrossM": 15,
+      "ms": 1973,
+      "signature": "32B8F18D"
+    }
+  },
+  "screenshots": {
+    "hybrid-04-a-no-crossing-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-04-a-no-crossing-after.png",
+      "caption": "HYBRID-04, world seed 6202, cell (2, 1), canal K1 [{\"x\":2090,\"z\":1212},{\"x\":1990,\"z\":1215},{\"x\":1860,\"z\":1225}], designer crossing C1 at (1950, 925), same camera (study-area view); A · K1 applied, no additional crossing"
+    },
+    "hybrid-04-proposals-debug.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-04-proposals-debug.png",
+      "caption": "HYBRID-04, world seed 6202, cell (2, 1), canal K1 [{\"x\":2090,\"z\":1212},{\"x\":1990,\"z\":1215},{\"x\":1860,\"z\":1225}], designer crossing C1 at (1950, 925), same camera (study-area view); crossing proposals over K1 (P1–P4) with diagnosis; nothing applied"
+    },
+    "hybrid-04-selected-debug.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-04-selected-debug.png",
+      "caption": "HYBRID-04, world seed 6202, cell (2, 1), canal K1 [{\"x\":2090,\"z\":1212},{\"x\":1990,\"z\":1215},{\"x\":1860,\"z\":1225}], designer crossing C1 at (1950, 925), same camera (study-area view); P1 selected on the map (teal deck): draft preview of the crossing before Apply"
+    },
+    "hybrid-04-b-grid-crossing-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-04-b-grid-crossing-after.png",
+      "caption": "HYBRID-04, world seed 6202, cell (2, 1), canal K1 [{\"x\":2090,\"z\":1212},{\"x\":1990,\"z\":1215},{\"x\":1860,\"z\":1225}], designer crossing C1 at (1950, 925), same camera (study-area view); B · P1 applied (crossing nearest the Manhattan grid)"
+    },
+    "hybrid-04-c-alternative-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-04-c-alternative-after.png",
+      "caption": "HYBRID-04, world seed 6202, cell (2, 1), canal K1 [{\"x\":2090,\"z\":1212},{\"x\":1990,\"z\":1215},{\"x\":1860,\"z\":1225}], designer crossing C1 at (1950, 925), same camera (study-area view); C · P2 applied (alternative: largest detour saving)"
+    }
+  },
+  "browser": {
+    "proposeMs": 300,
+    "proposalsRoundTrip": [
+      266
+    ],
+    "proposalsWorker": [
+      {
+        "total": 266,
+        "diagnosis": 2,
+        "proposals": 216
+      }
+    ],
+    "applies": {
+      "canal": 2348,
+      "B": 2214,
+      "C": 2339,
+      "none": 2268
+    },
+    "maxDragFrameMs": 2.2
+  }
+}

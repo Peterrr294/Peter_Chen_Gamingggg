@@ -1,0 +1,292 @@
+{
+  "task": "WORLD-01 growing world recovery",
+  "testedAt": "2026-11-08T17:18:30.843Z",
+  "node": "v24.20.0",
+  "configuration": {
+    "city": "chicagoGrid",
+    "growthMode": "road",
+    "gradeProfile": "baseline",
+    "junctionRamps": true,
+    "terrainSource": "continuous"
+  },
+  "checks": [
+    {
+      "name": "State A, initial world: one 1024 m chunk (the city origin) with terrain, roads, blocks, parcels and buildings",
+      "pass": true,
+      "detail": "c_1_2: 116 roads, 69 blocks, 2205 parcels, 1971 buildings"
+    },
+    {
+      "name": "State B, growth step 1: one new chunk next to the existing one, with its own roads and buildings",
+      "pass": true,
+      "detail": "c_1_3 (parent c_1_2): 84 roads, 1087 buildings"
+    },
+    {
+      "name": "State C, growth step 5: six connected chunks (no stall)",
+      "pass": true,
+      "detail": "c_1_2, c_1_3<c_1_2, c_1_1<c_1_2, c_1_0<c_1_1, c_2_1<c_1_1, c_0_0<c_1_0"
+    },
+    {
+      "name": "earlier chunks never change while the world grows (signatures of every chunk identical from the step it was added to step 5)",
+      "pass": true,
+      "detail": "6 states compared"
+    },
+    {
+      "name": "terrain and water are continuous across every shared chunk edge (one continuous terrain function; 8 m edge profiles)",
+      "pass": true,
+      "detail": "5 shared edges, max height step 0 m, water mismatches 0"
+    },
+    {
+      "name": "road continuity: road ends of the parent side continue into the new chunk (G02c road fronts)",
+      "pass": true,
+      "detail": "c_1_2|c_1_3 10/10, c_1_1|c_2_1 1/2, c_1_1|c_1_2 9/9, c_1_0|c_1_1 10/10, c_0_0|c_1_0 4/4"
+    },
+    {
+      "name": "State D, reset and replay: the same seed grows the same chunks with the same signatures and history",
+      "pass": true,
+      "detail": "1:c_1_3 2:c_1_1 3:c_1_0 4:c_2_1 5:c_0_0"
+    },
+    {
+      "name": "seed 6201: grows 5 steps (or records the real stall); no seam; earlier chunks stable",
+      "pass": true,
+      "detail": "6 chunks; 6 shared edges; ports 39/40"
+    },
+    {
+      "name": "default (six-city, landform terrain) world unchanged: six origins, landform terrain source",
+      "pass": true,
+      "detail": "6 cities, terrain landform"
+    }
+  ],
+  "seeds": {
+    "6201": {
+      "stall": null,
+      "chunks": [
+        {
+          "chunkId": "c_4_-4",
+          "roadKm": 13.12,
+          "networkEdges": 118,
+          "blocks": 67,
+          "parcels": 1744,
+          "buildings": 1544
+        },
+        {
+          "chunkId": "c_4_-5",
+          "roadKm": 9.81,
+          "networkEdges": 80,
+          "blocks": 51,
+          "parcels": 1399,
+          "buildings": 1265
+        },
+        {
+          "chunkId": "c_4_-6",
+          "roadKm": 14.57,
+          "networkEdges": 127,
+          "blocks": 68,
+          "parcels": 2066,
+          "buildings": 1861
+        },
+        {
+          "chunkId": "c_3_-6",
+          "roadKm": 7.54,
+          "networkEdges": 69,
+          "blocks": 22,
+          "parcels": 1012,
+          "buildings": 924
+        },
+        {
+          "chunkId": "c_3_-7",
+          "roadKm": 15.85,
+          "networkEdges": 143,
+          "blocks": 70,
+          "parcels": 2186,
+          "buildings": 1968
+        },
+        {
+          "chunkId": "c_4_-7",
+          "roadKm": 15.61,
+          "networkEdges": 141,
+          "blocks": 72,
+          "parcels": 2113,
+          "buildings": 1888
+        }
+      ],
+      "edges": [
+        {
+          "pair": "c_4_-5|c_4_-4",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "parentPorts": 5,
+          "childPorts": 5,
+          "matched": 5
+        },
+        {
+          "pair": "c_4_-6|c_4_-5",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "parentPorts": 7,
+          "childPorts": 9,
+          "matched": 7
+        },
+        {
+          "pair": "c_3_-6|c_4_-6",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "parentPorts": 3,
+          "childPorts": 2,
+          "matched": 2
+        },
+        {
+          "pair": "c_3_-7|c_4_-7",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "parentPorts": 5,
+          "childPorts": 5,
+          "matched": 5
+        },
+        {
+          "pair": "c_3_-7|c_3_-6",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "parentPorts": 10,
+          "childPorts": 10,
+          "matched": 10
+        },
+        {
+          "pair": "c_4_-7|c_4_-6",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "parentPorts": 10,
+          "childPorts": 10,
+          "matched": 10
+        }
+      ]
+    },
+    "6202": {
+      "stall": null,
+      "states": {
+        "A": [
+          "c_1_2"
+        ],
+        "B": [
+          "c_1_2",
+          "c_1_3"
+        ],
+        "C": [
+          "c_1_2",
+          "c_1_3",
+          "c_1_1",
+          "c_1_0",
+          "c_2_1",
+          "c_0_0"
+        ]
+      },
+      "counts": [
+        {
+          "chunkId": "c_1_2",
+          "step": 0,
+          "parent": null,
+          "roadKm": 15.21,
+          "networkEdges": 116,
+          "blocks": 69,
+          "parcels": 2205,
+          "buildings": 1971
+        },
+        {
+          "chunkId": "c_1_3",
+          "step": 1,
+          "parent": "c_1_2",
+          "roadKm": 9.49,
+          "networkEdges": 84,
+          "blocks": 34,
+          "parcels": 1216,
+          "buildings": 1087
+        },
+        {
+          "chunkId": "c_1_1",
+          "step": 2,
+          "parent": "c_1_2",
+          "roadKm": 14.67,
+          "networkEdges": 132,
+          "blocks": 71,
+          "parcels": 1945,
+          "buildings": 1752
+        },
+        {
+          "chunkId": "c_1_0",
+          "step": 3,
+          "parent": "c_1_1",
+          "roadKm": 14.22,
+          "networkEdges": 127,
+          "blocks": 70,
+          "parcels": 1894,
+          "buildings": 1707
+        },
+        {
+          "chunkId": "c_2_1",
+          "step": 4,
+          "parent": "c_1_1",
+          "roadKm": 13.63,
+          "networkEdges": 119,
+          "blocks": 61,
+          "parcels": 1747,
+          "buildings": 1557
+        },
+        {
+          "chunkId": "c_0_0",
+          "step": 5,
+          "parent": "c_1_0",
+          "roadKm": 14,
+          "networkEdges": 133,
+          "blocks": 56,
+          "parcels": 1642,
+          "buildings": 1469
+        }
+      ],
+      "edges": [
+        {
+          "pair": "c_1_2|c_1_3",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "parentPorts": 10,
+          "childPorts": 10,
+          "matched": 10
+        },
+        {
+          "pair": "c_1_1|c_2_1",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "parentPorts": 2,
+          "childPorts": 1,
+          "matched": 1
+        },
+        {
+          "pair": "c_1_1|c_1_2",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "parentPorts": 9,
+          "childPorts": 10,
+          "matched": 9
+        },
+        {
+          "pair": "c_1_0|c_1_1",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "parentPorts": 10,
+          "childPorts": 10,
+          "matched": 10
+        },
+        {
+          "pair": "c_0_0|c_1_0",
+          "maxHeightStepM": 0,
+          "waterMismatch": 0,
+          "parentPorts": 4,
+          "childPorts": 5,
+          "matched": 4
+        }
+      ],
+      "grade": {
+        "maxGroundGrade": 0.177,
+        "shareAbove8pct": 0.13
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>PLAY-01D Geometry Comparison</title>
+<style>
+:root{--bg:#e9e6df;--ink:#22252b}body{margin:0;background:var(--bg);color:var(--ink);font:13px system-ui,sans-serif}
+header{padding:12px 16px}h1{font-size:17px;margin:0 0 4px}p{margin:0;color:#555}
+main{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 16px 16px}figure{margin:0;background:#fbfaf7;border:1px solid #d6d1c6}
+canvas{display:block;width:100%;aspect-ratio:1}figcaption{padding:8px 10px;line-height:1.5}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+</style></head>
+<body><header><h1>Same terrain, same region, three policies (c_-3_1, Seed 6202)</h1><p>Actual generator output from scripts/evidence-play-01d.mjs. No DNA colour coding: streets, canals, parcels and building footprints only.</p></header>
+<main id="panels"></main>
+<script type="module" src="./compare.js"></script></body></html>

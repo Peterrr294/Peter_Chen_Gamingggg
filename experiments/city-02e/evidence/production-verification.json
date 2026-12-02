@@ -1,0 +1,43 @@
+{
+  "task": "CITY-02E production verification",
+  "testedAt": "2026-11-23T01:36:35.554Z",
+  "checks": [
+    {
+      "id": "built-cards",
+      "text": "the built page loads the DNA card registry (2 cards with real-geometry thumbnails) and the minimap",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "built-preview-worker",
+      "text": "the preview worker is bundled and returns an authoritative ghost",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "built-world",
+      "text": "the built page plants, founds both cities and grows the preferred chunk",
+      "pass": true,
+      "detail": [
+        "plant",
+        "plant",
+        "found",
+        "found",
+        "grow"
+      ]
+    },
+    {
+      "id": "built-errors",
+      "text": "no page errors in the built page",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "built-replay",
+      "text": "the built page history replays exactly in Node",
+      "pass": true,
+      "detail": "c88fb749"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,51 @@
+{
+  "task": "CITY-03A production verification",
+  "testedAt": "2026-11-23T05:57:47.607Z",
+  "checks": [
+    {
+      "id": "built-unique",
+      "text": "the built page marks the placed DNA card used and refuses a second Manhattan origin",
+      "pass": true,
+      "detail": {
+        "cards": [
+          [
+            "manhattanGrid",
+            true
+          ],
+          [
+            "veniceWaterNetwork",
+            false
+          ]
+        ],
+        "dup": [
+          "Manhattan is already used in this world by origin-1 (one origin per DNA, CITY-03A/unique-dna/v1)."
+        ]
+      }
+    },
+    {
+      "id": "built-world",
+      "text": "the built page founds the city by confirmation and records plant + found under the CITY-03A policy",
+      "pass": true,
+      "detail": [
+        "CITY-03A/co-growth-world/v1",
+        [
+          "plant",
+          "found"
+        ]
+      ]
+    },
+    {
+      "id": "built-errors",
+      "text": "no page errors in the built page",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "built-replay",
+      "text": "the built page history replays exactly in Node",
+      "pass": true,
+      "detail": "8b4cbba4"
+    }
+  ],
+  "errors": []
+}

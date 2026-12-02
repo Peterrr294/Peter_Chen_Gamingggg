@@ -1,0 +1,316 @@
+{
+  "task": "HYBRID-03 Editable Canal",
+  "testedAt": "2026-11-16T04:38:28.299Z",
+  "checks": [
+    {
+      "name": "N1 · canal ownership: every Venice canal edge of the cell is the centreline of the natural river (so it cannot move without moving the river); the editable canal is designer canal K1, a new branch carried by its own water term",
+      "pass": true,
+      "detail": "3 river canal edges, all on river water; K1 edge present after Apply: true"
+    },
+    {
+      "name": "N2 · authoritative water: the 4 m planning mask equals phi_total < 0 at every sample (river + canal), every canal sample is water, and the drawn shoreline lies on phi_total = 0 (one geometry for collision, buildability and rendering)",
+      "pass": true,
+      "detail": "{\"canalSamples\":113,\"canalSamplesNotWet\":0,\"maskVsPhiTotal\":0,\"addedWaterSamples\":98,\"fillSegments\":1016}"
+    },
+    {
+      "name": "N3 · water network stays valid: K1 joins the river canal at a real node, one water component, no land–water shared node, no land road across any canal, all bridges over water and on land, main road connected (A, B, C)",
+      "pass": true,
+      "detail": "{\"A\":{\"joined\":true,\"joinDistanceM\":30,\"lengthM\":143,\"addedWaterSamples\":98},\"B\":{\"joined\":true,\"joinDistanceM\":30,\"lengthM\":142,\"addedWaterSamples\":96},\"C\":{\"joined\":true,\"joinDistanceM\":30,\"lengthM\":143,\"addedWaterSamples\":98}}"
+    },
+    {
+      "name": "N4 · no road / building conflict with the new water: 1 m road samples and building footprints against phi_total, roads inside buildings, invalid parcels (A, B, C)",
+      "pass": true,
+      "detail": "{\"A\":{\"road\":0,\"bld\":0},\"B\":{\"road\":0,\"bld\":0},\"C\":{\"road\":0,\"bld\":0}}"
+    },
+    {
+      "name": "N5 · measurable urban response: water area grows by the canal, and blocks / parcels / buildings differ between no canal, A, B and C",
+      "pass": true,
+      "detail": "{\"none\":\"water 34480 m², blocks 48, parcels 449, buildings 399, land comp 2\",\"A\":\"water 36048 m², blocks 49, parcels 450, buildings 408, land comp 1\",\"B\":\"water 36016 m², blocks 48, parcels 421, buildings 381, land comp 2\",\"C\":\"water 36048 m², blocks 48, parcels 436, buildings 393, land comp 1\"}"
+    },
+    {
+      "name": "N6 · invalid canals are rejected with an actionable reason and generate nothing: mouth on land, folded (overlapping banks), too short into the land, outside the study area, conflicting designer bridge edit",
+      "pass": true,
+      "detail": "{\"mouthOnLand\":[\"canal: the canal mouth must lie in the river (at least 2 m inside the water) to keep the water network connected\"],\"foldBack\":[\"canal: the canal folds back (162° turn > 100°): banks would overlap\"],\"tooShort\":[\"canal: the canal must reach at least 40 m into the land (it is 31 m)\"],\"outside\":[\"canal: a canal point is outside the study area\"],\"bridgeConflict\":[\"canal: conflicts with the designer edit of bridge C1 (its anchor is 33 m from the canal bank, < 48 m): restore or move that bridge first\"]}"
+    },
+    {
+      "name": "N7 · existing bridges with the canal: all 8 bridge ids kept; a designer bridge edit away from the canal is preserved unchanged (same deck as without the canal); a conflicting one is rejected explicitly (N6), never moved silently",
+      "pass": true,
+      "detail": "V1848_924 edited deck with canal {\"a\":{\"x\":1876.99,\"z\":896.35},\"b\":{\"x\":1869.61,\"z\":938.2}}"
+    },
+    {
+      "name": "N8 · same input state, same result (canal points normalised to whole metres)",
+      "pass": true,
+      "detail": "{\"network\":\"DD2479F6\",\"blocks\":\"B87B2D14\",\"parcels\":\"531BEB31\",\"buildings\":\"1FE9A385\"}"
+    },
+    {
+      "name": "N9 · no canal = HYBRID-02B city exactly (the canal layer is inert when unused)",
+      "pass": true,
+      "detail": "{\"network\":\"83597867\",\"blocks\":\"90379F81\",\"parcels\":\"EB8C0EF0\",\"buildings\":\"41F20900\"}"
+    },
+    {
+      "name": "P1 · Twin World, film, shared generators, environment.js and hybrid-core unchanged (sha256 vs the snapshot before HYBRID-03)",
+      "pass": true,
+      "detail": "95 files; changed []"
+    },
+    {
+      "name": "B1 · the page opens with the HYBRID-02B city (no canal) equal to Node",
+      "pass": true,
+      "detail": "first result 2742 ms"
+    },
+    {
+      "name": "B2 · K1 / K2 can be dragged; the preview shows the proposed canal and its validity from the same rules Apply uses",
+      "pass": true,
+      "detail": "draft {\"points\":[{\"x\":2090,\"z\":1212},{\"x\":2010,\"z\":1222},{\"x\":1950,\"z\":1240}]}; preview {\"lengthM\":143,\"landLengthM\":143,\"widthM\":12,\"areaOnLandM2\":1717}"
+    },
+    {
+      "name": "B3 · Apply changes the authoritative water and the city: page result = Node for canal A (signatures), water area and navigable canal length grow",
+      "pass": true,
+      "detail": "3354 ms; water 34480 → 36048 m²"
+    },
+    {
+      "name": "B4 · B and C applied from real drags equal Node and differ from A and from each other",
+      "pass": true,
+      "detail": "apply B 3224 ms, C 2925 ms"
+    },
+    {
+      "name": "B5 · an invalid canal shows the reason, Apply is disabled and the applied city is kept",
+      "pass": true,
+      "detail": "the canal folds back (165° turn > 100°): banks would overlap"
+    },
+    {
+      "name": "B6 · Undo restores the previous canal geometry exactly (B), Reset restores the original city (no canal), Save State + Load + Apply reproduces canal C",
+      "pass": true,
+      "detail": "load + Apply 2998 ms"
+    },
+    {
+      "name": "B7 · interactive performance: canal preview checks are fast, no frame stall, Apply within the HYBRID-02B range (≤ 4 s)",
+      "pass": true,
+      "detail": "{\"canalPreviewMaxMs\":20,\"canalPreviewMedianMs\":4,\"canalCheckWorkerMaxMs\":0.4,\"mainPreviewMaxMs\":76,\"maxDragFrameMs\":5.8,\"applies\":{\"A\":3354,\"B\":3224,\"C\":2925,\"load\":2998}}"
+    },
+    {
+      "name": "B8 · no browser errors",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "comparison": {
+    "none": {
+      "waterAreaM2": 34480,
+      "navigableCanalM": 587,
+      "landComponents": 2,
+      "mainConnected": true,
+      "waterComponents": 1,
+      "bridges": {
+        "total": 8,
+        "overWater": 8,
+        "endsOnLand": 8
+      },
+      "bridgeIds": [
+        "M1",
+        "V1606_682",
+        "V1624_962",
+        "V1750_566",
+        "V1848_924",
+        "V2070_950",
+        "V2114_1148",
+        "V2144_1380"
+      ],
+      "blocks": 48,
+      "parcels": 449,
+      "buildings": 399,
+      "roadCanalCrossings": 0,
+      "roadSamplesInWater": 0,
+      "buildingsTouchingWater": 0,
+      "roadsInBuildings": 0,
+      "invalidParcels": 0,
+      "refused": 0,
+      "ms": 2286,
+      "signatures": {
+        "network": "83597867",
+        "blocks": "90379F81",
+        "parcels": "EB8C0EF0",
+        "buildings": "41F20900"
+      }
+    },
+    "A": {
+      "waterAreaM2": 36048,
+      "navigableCanalM": 760,
+      "landComponents": 1,
+      "mainConnected": true,
+      "waterComponents": 1,
+      "bridges": {
+        "total": 8,
+        "overWater": 8,
+        "endsOnLand": 8
+      },
+      "bridgeIds": [
+        "M1",
+        "V1606_682",
+        "V1624_962",
+        "V1750_566",
+        "V1848_924",
+        "V2070_950",
+        "V2114_1148",
+        "V2144_1380"
+      ],
+      "blocks": 49,
+      "parcels": 450,
+      "buildings": 408,
+      "roadCanalCrossings": 0,
+      "roadSamplesInWater": 0,
+      "buildingsTouchingWater": 0,
+      "roadsInBuildings": 0,
+      "invalidParcels": 0,
+      "refused": 0,
+      "ms": 3237,
+      "signatures": {
+        "network": "DD2479F6",
+        "blocks": "B87B2D14",
+        "parcels": "531BEB31",
+        "buildings": "1FE9A385"
+      }
+    },
+    "B": {
+      "waterAreaM2": 36016,
+      "navigableCanalM": 759,
+      "landComponents": 2,
+      "mainConnected": true,
+      "waterComponents": 1,
+      "bridges": {
+        "total": 8,
+        "overWater": 8,
+        "endsOnLand": 8
+      },
+      "bridgeIds": [
+        "M1",
+        "V1606_682",
+        "V1624_962",
+        "V1750_566",
+        "V1848_924",
+        "V2070_950",
+        "V2114_1148",
+        "V2144_1380"
+      ],
+      "blocks": 48,
+      "parcels": 421,
+      "buildings": 381,
+      "roadCanalCrossings": 0,
+      "roadSamplesInWater": 0,
+      "buildingsTouchingWater": 0,
+      "roadsInBuildings": 0,
+      "invalidParcels": 0,
+      "refused": 0,
+      "ms": 3039,
+      "signatures": {
+        "network": "49957561",
+        "blocks": "5D57D8D6",
+        "parcels": "3F146F79",
+        "buildings": "38A5EA1C"
+      }
+    },
+    "C": {
+      "waterAreaM2": 36048,
+      "navigableCanalM": 760,
+      "landComponents": 1,
+      "mainConnected": true,
+      "waterComponents": 1,
+      "bridges": {
+        "total": 8,
+        "overWater": 8,
+        "endsOnLand": 8
+      },
+      "bridgeIds": [
+        "M1",
+        "V1606_682",
+        "V1624_962",
+        "V1750_566",
+        "V1848_924",
+        "V2070_950",
+        "V2114_1148",
+        "V2144_1380"
+      ],
+      "blocks": 48,
+      "parcels": 436,
+      "buildings": 393,
+      "roadCanalCrossings": 0,
+      "roadSamplesInWater": 0,
+      "buildingsTouchingWater": 0,
+      "roadsInBuildings": 0,
+      "invalidParcels": 0,
+      "refused": 0,
+      "ms": 2829,
+      "signatures": {
+        "network": "8B6D6DED",
+        "blocks": "D0B1888A",
+        "parcels": "C521AD44",
+        "buildings": "C86B73D3"
+      }
+    }
+  },
+  "water": {
+    "canalSamples": 113,
+    "canalSamplesNotWet": 0,
+    "maskVsPhiTotal": 0,
+    "addedWaterSamples": 98,
+    "fillSegments": 1016
+  },
+  "rejections": {
+    "mouthOnLand": [
+      "canal: the canal mouth must lie in the river (at least 2 m inside the water) to keep the water network connected"
+    ],
+    "foldBack": [
+      "canal: the canal folds back (162° turn > 100°): banks would overlap"
+    ],
+    "tooShort": [
+      "canal: the canal must reach at least 40 m into the land (it is 31 m)"
+    ],
+    "outside": [
+      "canal: a canal point is outside the study area"
+    ],
+    "bridgeConflict": [
+      "canal: conflicts with the designer edit of bridge C1 (its anchor is 33 m from the canal bank, < 48 m): restore or move that bridge first"
+    ]
+  },
+  "screenshots": {
+    "hybrid-03-none-before.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-03-none-before.png",
+      "caption": "HYBRID-03, world seed 6202, cell (2, 1), baseline main road, Grid-Oriented, same camera (study-area view); no designer canal (the HYBRID-02B city)"
+    },
+    "hybrid-03-drag-debug.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-03-drag-debug.png",
+      "caption": "HYBRID-03, world seed 6202, cell (2, 1), baseline main road, Grid-Oriented, same camera (study-area view); Edit Canal: dragging K2 of the canal; lightweight corridor preview with the worker check (no city rebuild while dragging)"
+    },
+    "hybrid-03-a-original-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-03-a-original-after.png",
+      "caption": "HYBRID-03, world seed 6202, cell (2, 1), baseline main road, Grid-Oriented, same camera (study-area view); A · original canal K1 [{\"x\":2090,\"z\":1212},{\"x\":2010,\"z\":1222},{\"x\":1950,\"z\":1240}] applied"
+    },
+    "hybrid-03-b-toward-grid-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-03-b-toward-grid-after.png",
+      "caption": "HYBRID-03, world seed 6202, cell (2, 1), baseline main road, Grid-Oriented, same camera (study-area view); B · canal shifted toward the Manhattan grid [{\"x\":2090,\"z\":1212},{\"x\":2010,\"z\":1195},{\"x\":1950,\"z\":1195}]"
+    },
+    "hybrid-03-c-away-main-after.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-03-c-away-main-after.png",
+      "caption": "HYBRID-03, world seed 6202, cell (2, 1), baseline main road, Grid-Oriented, same camera (study-area view); C · canal shifted away from the main road [{\"x\":2090,\"z\":1212},{\"x\":2010,\"z\":1240},{\"x\":1955,\"z\":1258}]"
+    },
+    "hybrid-03-invalid-debug.png": {
+      "path": "docs/assets/screenshots/procedural-mini-world/hybrid-03-invalid-debug.png",
+      "caption": "HYBRID-03, world seed 6202, cell (2, 1), baseline main road, Grid-Oriented, same camera (study-area view); invalid proposal (K2 folded back toward the river): red corridor, reason in the panel, Apply disabled"
+    }
+  },
+  "browser": {
+    "firstResultMs": 2742,
+    "timing": {
+      "canalPreviewMaxMs": 20,
+      "canalPreviewMedianMs": 4,
+      "canalCheckWorkerMaxMs": 0.4,
+      "mainPreviewMaxMs": 76,
+      "maxDragFrameMs": 5.8,
+      "applies": {
+        "A": 3354,
+        "B": 3224,
+        "C": 2925,
+        "load": 2998
+      }
+    }
+  }
+}

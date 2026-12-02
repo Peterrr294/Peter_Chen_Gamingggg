@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Directional Growth</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./growth.css" />
+</head>
+<body>
+  <canvas id="map"></canvas>
+  <div class="card intro">
+    <h1>Directional growth</h1>
+    <p>Drag from the city toward where it should grow. Drag inside the city to intensify it. The drag is an intention; the city's rules decide the form.</p>
+    <p class="keys">Right-drag or Space + drag: pan · Wheel: zoom · Ctrl+Z: undo</p>
+  </div>
+  <div class="tools">
+    <button type="button" id="undo" disabled>Undo</button>
+    <button type="button" id="eventToggle" aria-pressed="false">Last event</button>
+    <button type="button" id="anim" aria-pressed="true" title="Show how each committed region forms, stage by stage">Construction</button>
+    <button type="button" id="skip" hidden>Skip</button>
+    <button type="button" id="replay" disabled title="Replay the last event from its recorded artifacts (nothing is regenerated)">Replay</button>
+  </div>
+  <aside class="card event" id="event" hidden></aside>
+  <div class="status" id="status">Loading the origin city…</div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

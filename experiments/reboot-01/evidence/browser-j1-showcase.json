@@ -1,0 +1,127 @@
+{
+ "task": "REBOOT-01-J1 bridge-walkable Explore + expanded 3-city showcase",
+ "testedAt": "2026-11-26T07:06:46.462Z",
+ "port": 4487,
+ "seed": 6202,
+ "attempts": [
+  {
+   "combo": [
+    "chicago",
+    "venice",
+    "kyoto"
+   ],
+   "cells": [
+    {
+     "dna": "chicago",
+     "gx": 3,
+     "gy": 2
+    },
+    {
+     "dna": "venice",
+     "gx": 3,
+     "gy": 6
+    },
+    {
+     "dna": "kyoto",
+     "gx": 8,
+     "gy": 4
+    }
+   ],
+   "errors": [],
+   "events": 9,
+   "hash": "bc0bebfe",
+   "nodeReplayHash": "bc0bebfe",
+   "committed": 146,
+   "bridges": 3,
+   "shot1": {
+    "file": "reboot-01-j1-expanded-3city-mix.png",
+    "cam": {
+     "target": {
+      "x": 1323,
+      "z": 1152
+     },
+     "yaw": 0.35,
+     "pitch": -0.9,
+     "dist": 3000
+    },
+    "origins": [
+     {
+      "dna": "chicago",
+      "x": 896,
+      "z": 640
+     },
+     {
+      "dna": "venice",
+      "x": 896,
+      "z": 1664
+     },
+     {
+      "dna": "kyoto",
+      "x": 2176,
+      "z": 1152
+     }
+    ]
+   },
+   "walk": {
+    "start": {
+     "x": 2603.637459463871,
+     "z": 1136.8307007536357
+    },
+    "yaw": 1.544,
+    "bridge": [
+     2613.6,
+     1136.6,
+     2654.9,
+     1135.5,
+     7,
+     7
+    ],
+    "samples": 40,
+    "overWater": 19,
+    "maxYOverWater": 4.64,
+    "minYOverWater": 4.64,
+    "last": {
+     "x": 2625.46,
+     "z": 1136.25,
+     "y": 4.64,
+     "ground": -0.35,
+     "onBridge": true
+    },
+    "pass": true
+   },
+   "look": {
+    "yaw": 4.451,
+    "score": 1.89
+   },
+   "shot2": {
+    "file": "reboot-01-j1-bridge-waterfront-explore.png",
+    "pose": {
+     "x": 2626,
+     "y": 4.64,
+     "z": 1136.2,
+     "yaw": 4.451,
+     "pitch": -0.1
+    }
+   },
+   "scatter": {
+    "candidates": 65536,
+    "land": 57712,
+    "rejectedSlope": 0,
+    "maxSlopeDeg": 20.13,
+    "rocks": 835,
+    "bushes": 3408,
+    "reeds": 270,
+    "trees": 1800,
+    "windmills": 3,
+    "visible": 6316,
+    "visibleMaxSlopeDeg": 20.12
+   },
+   "gl": {
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "error": 0,
+    "lost": false
+   }
+  }
+ ],
+ "pass": true
+}

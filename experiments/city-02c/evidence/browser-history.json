@@ -1,0 +1,119 @@
+{
+  "version": "CITY-02C/origin-world/v1",
+  "config": {
+    "version": "CITY-02C/origin-world/v1",
+    "base": "CITY-02B/grid-world/v1",
+    "worldSeed": 6202,
+    "grid": {
+      "version": "CITY-02B/canonical-grid/v1",
+      "dna": "manhattanGrid",
+      "axisDeg": 0
+    },
+    "placement": {
+      "version": "CITY-02C/chunk-placement/v1",
+      "chunkM": 1024,
+      "anchor": "chunk centre",
+      "exclusionChebyshev": 2,
+      "differentDNASpacingM": 4096,
+      "sameDNASpacingM": 3072,
+      "maxOrigins": 4
+    },
+    "extent": {
+      "gx0": -10,
+      "gx1": 6,
+      "gy0": -8,
+      "gy1": 6
+    },
+    "ranking": "CITY-02C/convergent-ranking/v1",
+    "policies": {
+      "network": "g01b",
+      "geometry": "g02b",
+      "transition": "off (CITY-02B: no cross-DNA negotiation)"
+    },
+    "spacing": {
+      "differentDNAM": 4096,
+      "sameDNAM": 3072
+    },
+    "configId": "301c2a8d"
+  },
+  "history": [
+    {
+      "index": 1,
+      "kind": "plant",
+      "dna": "manhattanGrid",
+      "gx": -2,
+      "gy": 0,
+      "parentHash": "899c1d67",
+      "resultHash": "32f0fd51",
+      "id": "751aedc8"
+    },
+    {
+      "index": 2,
+      "kind": "plant",
+      "dna": "veniceWaterNetwork",
+      "gx": 3,
+      "gy": 1,
+      "parentHash": "32f0fd51",
+      "resultHash": "8c410c55",
+      "id": "9da842c5"
+    },
+    {
+      "index": 3,
+      "kind": "move",
+      "originId": "origin-2",
+      "gx": 2,
+      "gy": 0,
+      "parentHash": "8c410c55",
+      "resultHash": "4b404d18",
+      "id": "fb1ba170"
+    },
+    {
+      "index": 4,
+      "kind": "plant",
+      "dna": "manhattanGrid",
+      "gx": -1,
+      "gy": -4,
+      "parentHash": "4b404d18",
+      "resultHash": "493f35f7",
+      "id": "b74145c3"
+    },
+    {
+      "index": 5,
+      "kind": "plant",
+      "dna": "veniceWaterNetwork",
+      "gx": 3,
+      "gy": 4,
+      "parentHash": "493f35f7",
+      "resultHash": "b886faad",
+      "id": "57eb63c6"
+    },
+    {
+      "index": 6,
+      "kind": "found",
+      "originId": "origin-1",
+      "parentHash": "b886faad",
+      "resultHash": "8a5aee39",
+      "id": "dc883081"
+    },
+    {
+      "index": 7,
+      "kind": "found",
+      "originId": "origin-2",
+      "parentHash": "8a5aee39",
+      "resultHash": "a1d1f150",
+      "id": "8cf9f312"
+    },
+    {
+      "index": 8,
+      "kind": "grow",
+      "city": "manhattanGrid",
+      "gx": -1,
+      "gy": 0,
+      "parentHash": "a1d1f150",
+      "resultHash": "48c5ad12",
+      "id": "434a3db5"
+    }
+  ],
+  "resultHash": "48c5ad12",
+  "previousVersions": []
+}

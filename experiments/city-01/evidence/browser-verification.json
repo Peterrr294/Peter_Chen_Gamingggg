@@ -1,0 +1,808 @@
+{
+  "task": "CITY-01 browser verification",
+  "testedAt": "2026-11-22T06:13:17.158Z",
+  "checks": [
+    {
+      "id": "map",
+      "text": "the shared terrain map of the study extent opens from the worker (no city yet)",
+      "pass": true,
+      "detail": {
+        "t": {
+          "requestToMapMs": 461.30000001192093,
+          "workerMs": 300.70000000298023
+        },
+        "extent": {
+          "x0": -9728,
+          "x1": 1536,
+          "z0": -7680,
+          "z1": 3584
+        },
+        "w": 704
+      }
+    },
+    {
+      "id": "preview-cost",
+      "text": "origin preview while hovering stays cheap (draw p95 under 8 ms, no long tasks)",
+      "pass": true,
+      "detail": {
+        "drawMs": {
+          "n": 80,
+          "p50": 0.3,
+          "p95": 0.4,
+          "max": 0.6
+        },
+        "longTasks": 0
+      }
+    },
+    {
+      "id": "invalid-reason",
+      "text": "an invalid nearby Venice placement is refused with a readable reason and nothing is placed",
+      "pass": true,
+      "detail": {
+        "msg": "Not placed: Too close to Manhattan: 2,078 m between origins, 4,096 m required so each city can establish its own identity first.",
+        "origins": 1
+      }
+    },
+    {
+      "id": "move",
+      "text": "dragging a placed origin moves it and re-validates the new position in the worker",
+      "pass": true,
+      "detail": {
+        "x": -3704.9,
+        "z": -4300
+      }
+    },
+    {
+      "id": "place-remove",
+      "text": "remove and re-place work; with two valid origins Generate World is enabled",
+      "pass": true,
+      "detail": {
+        "origins": [
+          {
+            "dna": "manhattanGrid",
+            "x": -4056,
+            "z": 30,
+            "ok": true
+          },
+          {
+            "dna": "veniceWaterNetwork",
+            "x": -4100,
+            "z": -4150,
+            "ok": true
+          }
+        ],
+        "generate": true,
+        "validations": [
+          670.3000000119209,
+          706.7000000029802,
+          573.2999999970198,
+          4.600000008940697,
+          0.4000000059604645,
+          0.29999999701976776
+        ]
+      }
+    },
+    {
+      "id": "growth-sequence",
+      "text": "the player watches founding, two establishment steps, approach steps and an encounter, in that order",
+      "pass": true,
+      "detail": [
+        "origin",
+        "origin",
+        "establish",
+        "establish",
+        "approach",
+        "approach",
+        "approach",
+        "encounter",
+        "done"
+      ]
+    },
+    {
+      "id": "real-encounter",
+      "text": "the encounter is a verified road connection (recorded cross-city joins and a core-to-core path)",
+      "pass": true,
+      "detail": [
+        {
+          "id": "8d792d22",
+          "level": "verified road connection",
+          "region": "c_-4_-2",
+          "grownBy": "manhattanGrid",
+          "pair": [
+            "manhattanGrid",
+            "veniceWaterNetwork"
+          ],
+          "eventIndex": 5,
+          "joins": [
+            {
+              "kind": "crossCity",
+              "x": -4196,
+              "z": -2560,
+              "child": "c_-4_-2"
+            },
+            {
+              "kind": "crossCity",
+              "x": -3788,
+              "z": -2560,
+              "child": "c_-4_-2"
+            }
+          ],
+          "path": [
+            "c_-4_0",
+            "c_-4_-1",
+            "c_-4_-2",
+            "c_-4_-3",
+            "c_-4_-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bounded-queue",
+      "text": "automatic growth keeps exactly one worker request in flight (no queue builds up)",
+      "pass": true,
+      "detail": {
+        "inFlightMax": 1,
+        "requests": 6,
+        "steps": 6
+      }
+    },
+    {
+      "id": "responsive",
+      "text": "the camera stays responsive while regions generate (frame interval p95 under 50 ms; generation never on the main thread)",
+      "pass": true,
+      "detail": {
+        "frameMs": {
+          "n": 4000,
+          "p50": 7,
+          "p95": 13.9,
+          "max": 256.8
+        },
+        "longTasks": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "max": null
+        },
+        "longTaskCount": 0,
+        "steps": [
+          {
+            "requestToReadyMs": 4731.0999999940395,
+            "workerMs": 4260.9000000059605,
+            "waitedForPlaybackMs": 0.29999999701976776,
+            "accepted": true,
+            "done": false,
+            "phase": "establish"
+          },
+          {
+            "requestToReadyMs": 3138,
+            "workerMs": 2830.5,
+            "waitedForPlaybackMs": 1324.6000000089407,
+            "accepted": true,
+            "done": false,
+            "phase": "establish"
+          },
+          {
+            "requestToReadyMs": 4396.9000000059605,
+            "workerMs": 3727.5,
+            "waitedForPlaybackMs": 67.8999999910593,
+            "accepted": true,
+            "done": false,
+            "phase": "approach"
+          },
+          {
+            "requestToReadyMs": 3053.300000011921,
+            "workerMs": 2622.9000000059605,
+            "waitedForPlaybackMs": 1415.699999988079,
+            "accepted": true,
+            "done": false,
+            "phase": "approach"
+          },
+          {
+            "requestToReadyMs": 7617.899999991059,
+            "workerMs": 7304.699999988079,
+            "waitedForPlaybackMs": 0.4000000059604645,
+            "accepted": true,
+            "done": false,
+            "phase": "approach"
+          },
+          {
+            "requestToReadyMs": 2.3999999910593033,
+            "workerMs": 1.3999999910593033,
+            "waitedForPlaybackMs": 4480.100000008941,
+            "accepted": false,
+            "done": true,
+            "phase": null
+          }
+        ],
+        "compose": {
+          "requestToSceneMs": 9331.59999999404,
+          "workerMs": 9217.59999999404,
+          "initMs": 3179.199999988079
+        },
+        "settledMs": 39561.20000000298,
+        "cameraNavigationMs": [
+          870
+        ],
+        "heapMB": 39.5
+      }
+    },
+    {
+      "id": "reproduce",
+      "text": "the browser world replays in Node from its recorded configuration and events, and equals the Node world A built from the same configuration",
+      "pass": true,
+      "detail": {
+        "browser": "6b657cc9",
+        "replay": "6b657cc9",
+        "node": "6b657cc9"
+      }
+    },
+    {
+      "id": "undo",
+      "text": "Undo removes the encounter step and restores the exact pre-encounter world",
+      "pass": true,
+      "detail": {
+        "beforeEncounter": "0db4a117"
+      }
+    },
+    {
+      "id": "versions",
+      "text": "changing an origin after a committed world creates a separate version; the first version stays stored with its history",
+      "pass": true,
+      "detail": [
+        {
+          "origins": [
+            {
+              "id": "origin-1",
+              "dna": "manhattanGrid",
+              "x": -4056,
+              "z": 30,
+              "influenceRadiusM": 1200
+            },
+            {
+              "id": "origin-2",
+              "dna": "veniceWaterNetwork",
+              "x": -4100,
+              "z": -4150,
+              "influenceRadiusM": 1200
+            }
+          ],
+          "events": 4,
+          "hash": "0db4a117"
+        },
+        {
+          "origins": [
+            {
+              "id": "origin-1",
+              "dna": "manhattanGrid",
+              "x": -4056,
+              "z": 30,
+              "influenceRadiusM": 1200
+            },
+            {
+              "id": "origin-2",
+              "dna": "veniceWaterNetwork",
+              "x": -7043,
+              "z": -3072,
+              "influenceRadiusM": 1200
+            }
+          ],
+          "events": 8,
+          "hash": "8a69fafe"
+        }
+      ]
+    },
+    {
+      "id": "player-influence",
+      "text": "a player Touch during a pause is recorded with the automatic events; the world still settles and replays exactly",
+      "pass": true,
+      "detail": {
+        "events": [
+          [
+            "pull",
+            "region"
+          ],
+          [
+            "pull",
+            "region"
+          ],
+          [
+            "touch",
+            "lot"
+          ],
+          [
+            "pull",
+            "region"
+          ],
+          [
+            "pull",
+            "region"
+          ],
+          [
+            "pull",
+            "region"
+          ]
+        ],
+        "hash": "891ed5b4"
+      }
+    },
+    {
+      "id": "no-errors",
+      "text": "no page errors during the session",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "performance": {
+    "overview": {
+      "t": {
+        "requestToMapMs": 461.30000001192093,
+        "workerMs": 300.70000000298023
+      },
+      "extent": {
+        "x0": -9728,
+        "x1": 1536,
+        "z0": -7680,
+        "z1": 3584
+      },
+      "w": 704
+    },
+    "setupHover": {
+      "drawMs": {
+        "n": 80,
+        "p50": 0.3,
+        "p95": 0.4,
+        "max": 0.6
+      },
+      "longTasks": 0
+    },
+    "validationMs": {
+      "n": 6,
+      "p50": 573.3,
+      "p95": 706.7,
+      "max": 706.7
+    },
+    "firstVisibleMs": 9364,
+    "generateToSettledMs": 39634,
+    "growth": {
+      "frameMs": {
+        "n": 4000,
+        "p50": 7,
+        "p95": 13.9,
+        "max": 256.8
+      },
+      "longTasks": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "longTaskCount": 0,
+      "steps": [
+        {
+          "requestToReadyMs": 4731.0999999940395,
+          "workerMs": 4260.9000000059605,
+          "waitedForPlaybackMs": 0.29999999701976776,
+          "accepted": true,
+          "done": false,
+          "phase": "establish"
+        },
+        {
+          "requestToReadyMs": 3138,
+          "workerMs": 2830.5,
+          "waitedForPlaybackMs": 1324.6000000089407,
+          "accepted": true,
+          "done": false,
+          "phase": "establish"
+        },
+        {
+          "requestToReadyMs": 4396.9000000059605,
+          "workerMs": 3727.5,
+          "waitedForPlaybackMs": 67.8999999910593,
+          "accepted": true,
+          "done": false,
+          "phase": "approach"
+        },
+        {
+          "requestToReadyMs": 3053.300000011921,
+          "workerMs": 2622.9000000059605,
+          "waitedForPlaybackMs": 1415.699999988079,
+          "accepted": true,
+          "done": false,
+          "phase": "approach"
+        },
+        {
+          "requestToReadyMs": 7617.899999991059,
+          "workerMs": 7304.699999988079,
+          "waitedForPlaybackMs": 0.4000000059604645,
+          "accepted": true,
+          "done": false,
+          "phase": "approach"
+        },
+        {
+          "requestToReadyMs": 2.3999999910593033,
+          "workerMs": 1.3999999910593033,
+          "waitedForPlaybackMs": 4480.100000008941,
+          "accepted": false,
+          "done": true,
+          "phase": null
+        }
+      ],
+      "compose": {
+        "requestToSceneMs": 9331.59999999404,
+        "workerMs": 9217.59999999404,
+        "initMs": 3179.199999988079
+      },
+      "settledMs": 39561.20000000298,
+      "cameraNavigationMs": [
+        870
+      ],
+      "heapMB": 39.5
+    },
+    "nodeReplayMs": 31584
+  },
+  "captures": [
+    {
+      "file": "city-01-setup-before.png",
+      "seed": 6202,
+      "state": "setup: shared terrain, no origin placed",
+      "origins": []
+    },
+    {
+      "file": "city-01-invalid-placement-debug.png",
+      "seed": 6202,
+      "state": "setup: invalid Venice 2,078 m from Manhattan, reason shown",
+      "origins": [
+        {
+          "dna": "manhattanGrid",
+          "x": -4056,
+          "z": 30
+        }
+      ]
+    },
+    {
+      "file": "city-01-setup-after.png",
+      "seed": 6202,
+      "state": "setup: two valid origins with separation and influence rings",
+      "origins": [
+        {
+          "dna": "manhattanGrid",
+          "x": -4056,
+          "z": 30,
+          "ok": true
+        },
+        {
+          "dna": "veniceWaterNetwork",
+          "x": -4100,
+          "z": -4150,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "file": "city-01-growth-founded-after.png",
+      "seed": 6202,
+      "state": "both founding regions generated (Manhattan grid, Venice waterfront)",
+      "step": 0
+    },
+    {
+      "file": "city-01-growth-establish-after.png",
+      "seed": 6202,
+      "state": "after independent establishment (one uncontested region each)",
+      "step": 2
+    },
+    {
+      "file": "city-01-world-after.png",
+      "seed": 6202,
+      "state": "final combined world after the encounter",
+      "hash": "6b657cc9"
+    },
+    {
+      "file": "city-01-encounter-zoom-after.png",
+      "seed": 6202,
+      "state": "meeting region c_-4_-2 and the recorded cross-city road joins",
+      "hash": "6b657cc9"
+    },
+    {
+      "file": "city-01-version2-diagonal-after.png",
+      "seed": 6202,
+      "state": "version 2: Venice moved to a diagonal position (3 x 3 cells)",
+      "result": "encounter reached: verified road connection"
+    },
+    {
+      "file": "city-01-encounter-debug.png",
+      "seed": 6202,
+      "state": "?debug=dna: negotiated influence and rule provenance in the meeting region",
+      "hash": "891ed5b4"
+    },
+    {
+      "file": "city-01-compare-abcd-compare.png",
+      "seed": 6202,
+      "state": "A pure Manhattan, B pure Venice, C before encounter, D after encounter; identical window and scale; no DNA colours"
+    }
+  ],
+  "errors": [],
+  "session": [
+    {
+      "t": "2026-11-22T06:13:17.965Z",
+      "text": "1 open the shared terrain map"
+    },
+    {
+      "t": "2026-11-22T06:13:20.349Z",
+      "text": "2 place Manhattan (click)"
+    },
+    {
+      "t": "2026-11-22T06:13:21.391Z",
+      "text": "3 invalid nearby Venice refused: Not placed: Too close to Manhattan: 2,078 m between origins, 4,096 m required so each city can establish its own identity first."
+    },
+    {
+      "t": "2026-11-22T06:13:22.089Z",
+      "text": "4 Venice placed at a valid distance (4,180 m)"
+    },
+    {
+      "t": "2026-11-22T06:13:22.478Z",
+      "text": "5 Generate World"
+    },
+    {
+      "t": "2026-11-22T06:13:36.869Z",
+      "text": "6 both cities founded"
+    },
+    {
+      "t": "2026-11-22T06:13:46.614Z",
+      "text": "7 establishment complete; approaching"
+    },
+    {
+      "t": "2026-11-22T06:14:02.079Z",
+      "text": "8 encounter reached and world settled"
+    },
+    {
+      "t": "2026-11-22T06:14:34.405Z",
+      "text": "10 reproduced from configuration and events"
+    }
+  ],
+  "world": {
+    "log": [
+      {
+        "kind": "origin",
+        "text": "Manhattan founded in c_-4_0: 135 streets, 55 blocks, 1430 buildings"
+      },
+      {
+        "kind": "origin",
+        "text": "Venice founded in c_-4_-4: 69 streets, 4 canals, 28 blocks, 707 buildings"
+      },
+      {
+        "kind": "establish",
+        "text": "Establish · Manhattan grew region (-3, 0)"
+      },
+      {
+        "kind": "establish",
+        "text": "Establish · Venice grew region (-5, -4)"
+      },
+      {
+        "kind": "approach",
+        "text": "Approach · Manhattan grew region (-4, -1)"
+      },
+      {
+        "kind": "approach",
+        "text": "Approach · Venice grew region (-4, -3)"
+      },
+      {
+        "kind": "approach",
+        "text": "Approach · Manhattan grew region (-4, -2) as a negotiated transition: 148 kept, 33 adopted, 25 lanes, 26 junctions"
+      },
+      {
+        "kind": "encounter",
+        "text": "Encounter · verified road connection in c_-4_-2 (grown by Manhattan): 2 cross-city road joins, core-to-core path through 5 regions"
+      },
+      {
+        "kind": "done",
+        "text": "World settled: encounter reached: verified road connection"
+      }
+    ],
+    "result": {
+      "done": true,
+      "partial": false,
+      "reason": "encounter reached: verified road connection",
+      "step": null,
+      "accepted": false,
+      "event": null,
+      "timing": null,
+      "encounters": [
+        {
+          "pair": [
+            "manhattanGrid",
+            "veniceWaterNetwork"
+          ],
+          "level": "verified road connection",
+          "levels": {
+            "influenceOverlap": true,
+            "adjacentTerritory": true,
+            "adjacentBlocks": true,
+            "potentialConnection": true,
+            "verifiedConnection": true,
+            "terrainSeparated": false
+          }
+        }
+      ]
+    },
+    "hash": "6b657cc9",
+    "encounters": [
+      {
+        "id": "8d792d22",
+        "level": "verified road connection",
+        "region": "c_-4_-2",
+        "grownBy": "manhattanGrid",
+        "pair": [
+          "manhattanGrid",
+          "veniceWaterNetwork"
+        ],
+        "eventIndex": 5,
+        "joins": [
+          {
+            "kind": "crossCity",
+            "x": -4196,
+            "z": -2560,
+            "child": "c_-4_-2"
+          },
+          {
+            "kind": "crossCity",
+            "x": -3788,
+            "z": -2560,
+            "child": "c_-4_-2"
+          }
+        ],
+        "path": [
+          "c_-4_0",
+          "c_-4_-1",
+          "c_-4_-2",
+          "c_-4_-3",
+          "c_-4_-4"
+        ]
+      }
+    ],
+    "owners": [
+      {
+        "chunkId": "c_-4_0",
+        "cityId": "manhattanGrid",
+        "role": "core",
+        "gx": -4,
+        "gy": 0,
+        "hybrid": false
+      },
+      {
+        "chunkId": "c_-4_-4",
+        "cityId": "veniceWaterNetwork",
+        "role": "core",
+        "gx": -4,
+        "gy": -4,
+        "hybrid": false
+      },
+      {
+        "chunkId": "c_-3_0",
+        "cityId": "manhattanGrid",
+        "role": "growth",
+        "gx": -3,
+        "gy": 0,
+        "hybrid": false
+      },
+      {
+        "chunkId": "c_-5_-4",
+        "cityId": "veniceWaterNetwork",
+        "role": "growth",
+        "gx": -5,
+        "gy": -4,
+        "hybrid": false
+      },
+      {
+        "chunkId": "c_-4_-1",
+        "cityId": "manhattanGrid",
+        "role": "growth",
+        "gx": -4,
+        "gy": -1,
+        "hybrid": false
+      },
+      {
+        "chunkId": "c_-4_-3",
+        "cityId": "veniceWaterNetwork",
+        "role": "growth",
+        "gx": -4,
+        "gy": -3,
+        "hybrid": false
+      },
+      {
+        "chunkId": "c_-4_-2",
+        "cityId": "manhattanGrid",
+        "role": "growth",
+        "gx": -4,
+        "gy": -2,
+        "hybrid": true
+      }
+    ]
+  },
+  "version2": {
+    "versions": [
+      {
+        "origins": [
+          {
+            "id": "origin-1",
+            "dna": "manhattanGrid",
+            "x": -4056,
+            "z": 30,
+            "influenceRadiusM": 1200
+          },
+          {
+            "id": "origin-2",
+            "dna": "veniceWaterNetwork",
+            "x": -4100,
+            "z": -4150,
+            "influenceRadiusM": 1200
+          }
+        ],
+        "events": 4,
+        "hash": "0db4a117"
+      },
+      {
+        "origins": [
+          {
+            "id": "origin-1",
+            "dna": "manhattanGrid",
+            "x": -4056,
+            "z": 30,
+            "influenceRadiusM": 1200
+          },
+          {
+            "id": "origin-2",
+            "dna": "veniceWaterNetwork",
+            "x": -7043,
+            "z": -3072,
+            "influenceRadiusM": 1200
+          }
+        ],
+        "events": 8,
+        "hash": "8a69fafe"
+      }
+    ],
+    "result": {
+      "done": true,
+      "partial": false,
+      "reason": "encounter reached: verified road connection",
+      "step": null,
+      "accepted": false,
+      "event": null,
+      "timing": null,
+      "encounters": [
+        {
+          "pair": [
+            "manhattanGrid",
+            "veniceWaterNetwork"
+          ],
+          "level": "verified road connection",
+          "levels": {
+            "influenceOverlap": true,
+            "adjacentTerritory": true,
+            "adjacentBlocks": true,
+            "potentialConnection": true,
+            "verifiedConnection": true,
+            "terrainSeparated": false
+          }
+        }
+      ]
+    },
+    "log": [
+      "Manhattan founded in c_-4_0: 135 streets, 55 blocks, 1430 buildings",
+      "Venice founded in c_-7_-3: 45 streets, 3 canals, 24 blocks, 479 buildings",
+      "Establish · Manhattan grew region (-3, 0)",
+      "Establish · Venice grew region (-7, -4)",
+      "Approach · Manhattan grew region (-4, -1)",
+      "Approach · Venice grew region (-6, -3)",
+      "Approach · Manhattan grew region (-5, -1) as a negotiated transition: 53 kept, 0 adopted, 0 lanes, 0 junctions",
+      "Encounter · influence overlap in c_-5_-1 (grown by Manhattan): 0 cross-city road joins",
+      "Approach · Venice grew region (-6, -2) as a negotiated transition: 60 kept, 0 adopted, 0 lanes, 0 junctions",
+      "Approach · Manhattan grew region (-5, -2) as a negotiated transition: 151 kept, 17 adopted, 35 lanes, 13 junctions",
+      "Encounter · potential road connection in c_-5_-2 (grown by Manhattan): 0 cross-city road joins",
+      "Meet · Venice grew region (-6, -1) as a negotiated transition: 49 kept, 51 adopted, 0 lanes, 12 junctions",
+      "Encounter · verified road connection in c_-6_-1 (grown by Venice): 1 cross-city road join, core-to-core path through 7 regions",
+      "World settled: encounter reached: verified road connection"
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "testedAt": "2026-11-22T02:42:16.815Z",
+  "errors": [],
+  "checks": [
+    {
+      "name": "built worker, two-city world and discovery mask initialize (default fog B)",
+      "pass": true,
+      "detail": {
+        "hash": "b443edf9",
+        "regions": 2,
+        "maskRegions": 2,
+        "fog": "b",
+        "frontierLots": 161
+      }
+    },
+    {
+      "name": "production Touch commits actual geometry; prediction equals committed lot",
+      "pass": true
+    },
+    {
+      "name": "production Undo restores exact state",
+      "pass": true
+    },
+    {
+      "name": "no production runtime errors",
+      "pass": true,
+      "detail": []
+    }
+  ]
+}
