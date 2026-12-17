@@ -21,7 +21,7 @@ The 12 PNGs in [`experiments/reboot-01/assets/cards/`](./experiments/reboot-01/a
 
 The library also includes authored city descriptions and fixed landmark recipes for its 3D study previews. Those landmark accents use local code that assembles geometric primitives. Their role is illustrative. The capstone's procedural outputs are the terrain, network, parcels, buildings, flora and simulation produced by the runtime rules. [Preview source](./experiments/reboot-01/chunkPreview.js)
 
-The following external references, downloaded assets, AI cover illustrations and film production materials are disclosed as supporting material outside the graded procedural world output.
+The following external references, downloaded assets, AI cover illustrations and film production materials are disclosed as supporting material (not graded) outside the graded procedural world output.
 
 ### Terrain Seam models
 
@@ -52,6 +52,12 @@ These references inform the Manhattan spatial study and its rule hypotheses. The
 - **NYC Department of City Planning PLUTO and MapPLUTO** supply tax-lot attributes and Digital Tax Map geometry references for area, frontage and building intensity. [PLUTO 25v4 README](https://s-media.nyc.gov/agencies/dcp/assets/files/pdf/data-tools/bytes/pluto_readme.pdf) · [Data dictionary](https://s-media.nyc.gov/agencies/dcp/assets/files/pdf/data-tools/bytes/pluto_datadictionary.pdf)
 - **NYC Open Data Building Footprints** supplies footprint, ground elevation and roof height reference fields. [Dataset](https://data.cityofnewyork.us/City-Government/BUILDING/5zhs-2jue/about_data)
 - **NYC Coastal Zone Map, NYC Map Tiles and USGS 3DEP** provide waterfront, base mapping and elevation context. The Manhattan study also references the historical 1811 Commissioners’ Plan. [Full source register](./docs/procedural-mini-world/research/manhattan-spatial-study.md#4-source-register)
+
+## AI assistance
+
+- **Coding, documentation and review.** AI coding assistants (Antigravity, Claude Code and Codex) helped write and refactor code, draft and edit documentation, and run verification scripts under the author's direction. The [AI project feedback](./docs/procedural-mini-world/PROJECT-FEEDBACK.md) is an AI-written review, not a teacher's or the author's assessment. The author directed the work, reviewed the changes and records review decisions in the [experiment log](./docs/procedural-mini-world/FINAL-EXPERIMENT-LOG.md).
+- **Card covers.** The 12 static covers in [`experiments/reboot-01/assets/cards/`](./experiments/reboot-01/assets/cards/) are AI-generated images (not graded), as disclosed above.
+- **Distinction from procedural output.** No AI model runs inside REBOOT-01. Terrain, water, networks, parcels, buildings, flora and simulation are produced at runtime by deterministic, seeded procedural algorithms in the project's source code. AI assistance affected how that code and its documentation were written, not the runtime generation itself.
 
 ## Course and design influences
 
