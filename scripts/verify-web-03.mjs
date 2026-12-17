@@ -1,0 +1,153 @@
+// WEB-03 flow check for the redesigned main site, against `vite preview` (or any base URL).
+// Walks Landing → Play → Back, Film (chapter jump) → Back, Archive → Learning Journey → Back, a direct-open fallback,
+// note-to-note Back, the Submission Links doc and the auth button on an archive lab, at 1440 px and 390 px.
+// Usage: node scripts/verify-web-03.mjs [baseUrl] [--capture]
+import { access } from 'node:fs/promises';
+import path from 'node:path';
+import process from 'node:process';
+import { chromium } from 'playwright-core';
+
+const base = (process.argv.find(arg => /^https?:/.test(arg)) ?? 'http://localhost:4173').replace(/\/$/, '');
+const capture = process.argv.includes('--capture');
+const shots = path.resolve('docs/assets/screenshots/procedural-mini-world');
+const exists = async file => { try { await access(file); return true; } catch { return false; } };
+async function browserPath() {
+  for (const candidate of [process.env.PLAYWRIGHT_CHROME_PATH,
+    'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
+    'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
+    'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'].filter(Boolean)) if (await exists(candidate)) return candidate;
+  throw new Error('Edge or Chrome was not found.');
+}
+
+const results = [];
+const check = (name, pass, detail = '') => { results.push({ name, pass: !!pass, detail }); console.log(`${pass ? 'PASS' : 'FAIL'}  ${name}${detail ? `  (${detail})` : ''}`); };
+const browser = await chromium.launch({ executablePath: await browserPath(), headless: true, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+
+for (const [width, height] of [[1440, 900], [390, 844]]) {
+  const tag = `${width}px`;
+  const context = await browser.newContext({ viewport: { width, height } });
+  const page = await context.newPage();
+  const siteErrors = [];
+  const frameErrors = [];
+  page.on('console', message => {
+    if (message.type() !== 'error') return;
+    (message.page() && message.location().url.includes('/experiments/') ? frameErrors : siteErrors).push(message.text());
+  });
+  page.on('pageerror', error => siteErrors.push(error.message));
+  const hash = () => page.evaluate(() => location.hash);
+  const back = async () => { await page.click('#backButton'); await page.waitForTimeout(500); };
+
+  // 1. Landing → Play → Back
+  await page.goto(`${base}/#home`, { waitUntil: 'networkidle' });
+  const home = await page.evaluate(() => ({
+    h1: document.querySelector('.home-intro h1')?.textContent,
+    lead: document.querySelector('.home-intro .lead')?.textContent,
+    primary: document.querySelectorAll('.button-primary').length,
+    nav: [...document.querySelectorAll('.site-header nav a')].map(a => a.textContent.trim()),
+    barHidden: document.querySelector('.page-bar').hidden,
+    heroLoaded: document.querySelector('.home-preview img')?.naturalWidth > 0,
+    leadTop: document.querySelector('.button-primary').getBoundingClientRect().bottom,
+  }));
+  check(`${tag} home: title, one sentence, one primary CTA above the fold`, home.h1 === 'A City of Cities' && home.lead && home.primary === 1 && home.leadTop < height, `CTA bottom ${Math.round(home.leadTop)} px`);
+  check(`${tag} home: 3 nav tabs`, home.nav.join() === 'Play,Film,Archive', home.nav.join(' · '));
+  check(`${tag} home: no page bar, hero image loaded`, home.barHidden && home.heroLoaded);
+  if (capture && width === 1440) await page.screenshot({ path: path.join(shots, 'web-03-linear-redesign-after.png') });
+  await page.click('.button-primary');
+  await page.waitForTimeout(800);
+  const frame = page.frameLocator('iframe.project-frame');
+  const canvas = await frame.locator('canvas').first().waitFor({ timeout: 30000 }).then(() => true, () => false);
+  const playState = await page.evaluate(() => ({ src: document.querySelector('iframe.project-frame')?.getAttribute('src'), back: !document.querySelector('.page-bar').hidden, frameH: document.querySelector('iframe.project-frame')?.getBoundingClientRect().height }));
+  check(`${tag} play: REBOOT-01 iframe with canvas and Back bar`, (await hash()) === '#play' && playState.src.includes('reboot-01') && canvas && playState.back, `iframe ${Math.round(playState.frameH)} px tall`);
+  await back();
+  check(`${tag} play → Back returns to #home`, ['#home', ''].includes(await hash()) && await page.locator('.home-intro h1').count() === 1, await hash());
+
+  // 2. Film: chapter jump → Back
+  await page.click('.site-header nav a[href="#film"]');
+  await page.waitForTimeout(600);
+  await page.waitForFunction(() => document.querySelector('.film-player')?.readyState >= 1, null, { timeout: 20000 }).catch(() => {});
+  const duration = await page.evaluate(() => document.querySelector('.film-player')?.duration);
+  await page.locator('.film-chapters .chip').nth(1).click();
+  await page.waitForTimeout(800);
+  const time = await page.evaluate(() => document.querySelector('.film-player').currentTime);
+  check(`${tag} film: 3:30 video, chapter 2 jumps to 0:30`, Math.round(duration) >= 205 && time >= 29.5 && time < 40, `duration ${duration?.toFixed(1)} s, at ${time.toFixed(1)} s`);
+  await back();
+  check(`${tag} film → Back returns to #home`, ['#home', ''].includes(await hash()), await hash());
+
+  // 3. Archive → Learning Journey → Back
+  await page.click('.site-header nav a[href="#archive"]');
+  await page.waitForTimeout(500);
+  const archive = await page.evaluate(() => ({ docs: [...document.querySelectorAll('.note-list li strong')].map(n => n.textContent), foldClosed: !document.querySelector('details.fold').open }));
+  check(`${tag} archive: 5 documents, earlier work folded`, archive.docs.length === 5 && archive.foldClosed, archive.docs.join(' · '));
+  await page.click('.note-list a:has-text("Learning Journey")');
+  await page.waitForFunction(() => document.querySelector('#fileRendered h1')?.textContent === 'Learning Journey', null, { timeout: 15000 });
+  await page.waitForFunction(() => document.querySelector('.mermaid-diagram svg') || document.querySelector('.mermaid-error'), null, { timeout: 20000 }).catch(() => {});
+  for (const image of await page.locator('#fileRendered img').all()) await image.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(1500);
+  const doc = await page.evaluate(() => {
+    const body = document.querySelector('#fileRendered');
+    const sheet = document.querySelector('.doc-sheet').getBoundingClientRect();
+    const style = getComputedStyle(body);
+    const svg = document.querySelector('.mermaid-diagram svg');
+    const svgText = svg?.querySelector('text, tspan, .nodeLabel');
+    return {
+      sheetWidth: sheet.width, sheetLeft: sheet.left, fontSize: parseFloat(style.fontSize), lineHeight: parseFloat(style.lineHeight) / parseFloat(style.fontSize),
+      color: style.color, sheetBg: getComputedStyle(document.querySelector('.doc-sheet')).backgroundColor,
+      mermaid: Boolean(svg), mermaidError: Boolean(document.querySelector('.mermaid-error')),
+      mermaidFont: svgText ? parseFloat(getComputedStyle(svgText).fontSize) * (svg.getBoundingClientRect().width / (svg.viewBox.baseVal?.width || svg.getBoundingClientRect().width)) : 0,
+      images: [...body.querySelectorAll('img')].map(img => img.naturalWidth),
+      captions: body.querySelectorAll('figcaption').length,
+      toolsClosed: !document.querySelector('.doc-tools').open,
+      title: document.querySelector('#sectionTitle').textContent,
+      overflowX: document.documentElement.scrollWidth > innerWidth,
+    };
+  });
+  check(`${tag} journey: centred white sheet ≤ 788 px, ${doc.fontSize}px text, line-height ${doc.lineHeight.toFixed(2)}`, doc.sheetWidth <= 788 && doc.sheetBg === 'rgb(255, 255, 255)' && doc.fontSize >= 16 && doc.lineHeight >= 1.7 && doc.color === 'rgb(31, 35, 40)' && !doc.overflowX, `sheet ${Math.round(doc.sheetWidth)} px`);
+  check(`${tag} journey: Mermaid SVG rendered`, doc.mermaid && !doc.mermaidError, `effective label size ${doc.mermaidFont.toFixed(1)} px`);
+  check(`${tag} journey: images loaded with captions`, doc.images.length >= 3 && doc.images.every(w => w > 0) && doc.captions === doc.images.length, `${doc.images.length} images, widths ${doc.images.join('/')}`);
+  check(`${tag} journey: file tools folded, page bar names the doc`, doc.toolsClosed && doc.title === 'Learning Journey');
+  if (capture && width === 1440) { await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(300); await page.screenshot({ path: path.join(shots, 'web-03-learning-journey-after.png') }); }
+
+  // Note → note link, then Back to the first note.
+  await page.click('#fileRendered a[data-note-path$="system-architecture.md"]');
+  await page.waitForTimeout(1200);
+  const second = await page.evaluate(() => location.hash);
+  await back();
+  await page.waitForTimeout(800);
+  check(`${tag} journey → linked note → Back returns to Learning Journey`, second.includes('system-architecture') && (await page.locator('#fileRendered h1').textContent()) === 'Learning Journey');
+  await back();
+  check(`${tag} journey → Back returns to #archive`, (await hash()) === '#archive' && await page.locator('.note-list').count() === 1, await hash());
+
+  // 4. Archive fold → Submission Links → Back
+  await page.click('details.fold > summary');
+  await page.click('.fold-list a:has-text("Submission Links")');
+  await page.waitForFunction(() => document.querySelector('#fileRendered h1'), null, { timeout: 15000 });
+  const submission = await page.evaluate(() => ({ h1: document.querySelector('#fileRendered h1').textContent, links: [...document.querySelectorAll('#fileRendered a[href^="http"]')].map(a => a.href) }));
+  check(`${tag} submission links doc opens from the archive fold`, submission.links.length > 0, `${submission.h1}: ${submission.links.length} external links`);
+  await back();
+  check(`${tag} submission → Back returns to #archive`, (await hash()) === '#archive');
+
+  // 5. Direct open (new tab) has no history: Back falls back to #archive.
+  const direct = await context.newPage();
+  await direct.goto(`${base}/#files?file=./docs/procedural-mini-world/LEARNING-JOURNEY.md`, { waitUntil: 'networkidle' });
+  await direct.click('#backButton');
+  await direct.waitForTimeout(500);
+  check(`${tag} direct-open doc → Back falls back to #archive`, (await direct.evaluate(() => location.hash)) === '#archive' && direct.url().startsWith(base));
+  // 6. Login: the auth button on an archive lab (Firebase) becomes ready, and Back falls back to #archive.
+  const directErrors = [];
+  direct.on('pageerror', error => directErrors.push(error.message));
+  direct.on('console', message => { if (message.type() === 'error' && !message.location().url.includes('/experiments/')) directErrors.push(message.text()); });
+  await direct.goto(`${base}/#miniWorld`);
+  await direct.reload({ waitUntil: 'networkidle' });
+  await direct.waitForFunction(() => !document.querySelector('#authButton').disabled, null, { timeout: 20000 }).catch(() => {});
+  const auth = await direct.evaluate(() => ({ visible: !document.querySelector('.auth-panel').hidden, enabled: !document.querySelector('#authButton').disabled, text: document.querySelector('#authButton').textContent }));
+  check(`${tag} login: auth button ready on #miniWorld, no site console errors`, auth.visible && auth.enabled && auth.text === 'Sign in with Google' && !directErrors.length, `${auth.text}${directErrors.length ? `; errors: ${directErrors.join(' | ')}` : ''}`);
+  await direct.close();
+
+  check(`${tag} main site: zero console errors`, !siteErrors.length, siteErrors.slice(0, 3).join(' | '));
+  if (frameErrors.length) console.log(`  note: ${frameErrors.length} console errors inside iframes: ${frameErrors.slice(0, 2).join(' | ')}`);
+  await context.close();
+}
+await browser.close();
+const failed = results.filter(result => !result.pass);
+console.log(`\n${results.length - failed.length}/${results.length} checks passed.`);
+process.exitCode = failed.length ? 1 : 0;

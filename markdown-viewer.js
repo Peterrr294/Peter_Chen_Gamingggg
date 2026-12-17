@@ -185,7 +185,13 @@ function markdownToHtml(source, sourcePath, resolveAsset) {
       paragraph.push(lines[index].trim());
       index += 1;
     }
-    output.push(`<p>${renderInline(paragraph.join(' '), sourcePath, resolveAsset)}</p>`);
+    const joined = paragraph.join(' ');
+    // A paragraph that is only an image becomes a figure, with its alt text as a readable caption.
+    const lone = joined.match(/^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)$/);
+    if (lone) {
+      const caption = lone[1] ? `<figcaption>${escapeHtml(lone[1])}</figcaption>` : '';
+      output.push(`<figure class="markdown-figure">${renderInline(joined, sourcePath, resolveAsset)}${caption}</figure>`);
+    } else output.push(`<p>${renderInline(joined, sourcePath, resolveAsset)}</p>`);
   }
 
   return output.join('\n');
@@ -202,10 +208,13 @@ async function getMermaid() {
         theme: 'base',
         flowchart: { htmlLabels: false, curve: 'basis' },
         themeVariables: {
-          background: '#f8fafc',
+          background: '#ffffff',
+          primaryColor: '#f4f4f5',
+          primaryBorderColor: '#a1a1aa',
           primaryTextColor: '#111827',
-          lineColor: '#475569',
-          fontFamily: 'Inter, Arial, sans-serif',
+          lineColor: '#52525b',
+          fontSize: '15px',
+          fontFamily: '-apple-system, "Segoe UI", Inter, Arial, sans-serif',
         },
       });
       return mermaid;

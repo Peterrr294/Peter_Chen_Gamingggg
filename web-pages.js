@@ -59,22 +59,24 @@ const heading = (title, lead) => { const head = element('header', 'page-head'); 
 
 const nextLink = (href, text) => { const p = element('p', 'next-link'); p.append(link(href, text, 'more')); return p; };
 
-export function finalReviewLinks({ summaries = true } = {}) {
-  const nav = element('nav', summaries ? 'review-links detailed' : 'review-links');
-  nav.setAttribute('aria-label', 'Final review reading order');
+// The five final review documents as one quiet list: a title and one line each.
+export const REVIEW_DOCS = [
+  ['Learning Journey', record('LEARNING-JOURNEY.md'), 'Where the project started, what it learned and where it ended up.'],
+  ['Algorithms & Parameters', record('REBOOT-01-TECHNICAL-ARCHITECTURE.md'), 'Generator stages from terrain to flora and their key parameters.'],
+  ['Debug Layers', record('DEBUG-LAYERS.md'), 'Shader, zoning, agent and growth views used to inspect the simulation.'],
+  ['Film Companion', record('FINAL-REVIEW-COMPANION.md'), 'The 3:30 film chapter by chapter, with timecodes and methods.'],
+  ['Disclosures', '#files?file=./ATTRIBUTIONS.md', 'Downloaded models, AI-generated assets and AI assistance.'],
+];
+
+export function finalReviewLinks() {
+  const nav = element('nav', 'note-list');
+  nav.setAttribute('aria-label', 'Final review documents');
   const list = element('ol');
-  const entries = [
-    ['Learning Journey', record('LEARNING-JOURNEY.md'), 'Where the project started, what it learned, what went wrong and where it ended up, with linked evidence.'],
-    ['Procedural Algorithms & Parameters', record('REBOOT-01-TECHNICAL-ARCHITECTURE.md'), 'Generator stages from terrain to flora, their key spatial parameters and the reproducible output variants.'],
-    ['Debug Layers', record('DEBUG-LAYERS.md'), 'Shader views and zoning, agent, weather and growth traces used to inspect the simulation, with runtime captures.'],
-    ['Non-Procedural & AI Disclosures', '#files?file=./ATTRIBUTIONS.md', 'Downloaded models, AI-generated card covers, AI coding assistance and narration, outside the graded procedural output.'],
-    ['Final Review Film Companion', record('FINAL-REVIEW-COMPANION.md'), 'The 3:30 film chapter by chapter, matched to timecodes, captures and methods.'],
-  ];
-  for (const [label, href, summary] of entries) {
+  for (const [label, href, summary] of REVIEW_DOCS) {
     const item = element('li');
-    const anchor = link(href, label);
-    if (summaries) item.append(anchor, element('span', '', summary));
-    else { anchor.title = summary; item.append(anchor); }
+    const anchor = link(href, '');
+    anchor.append(element('strong', '', label), element('span', '', summary));
+    item.append(anchor);
     list.append(item);
   }
   nav.append(list);
@@ -83,7 +85,7 @@ export function finalReviewLinks({ summaries = true } = {}) {
 
 export function showFilm(content, images) {
   const page = element('section', 'web-page film-page');
-  page.append(heading('A City of Cities — Final Review', 'Is growth the same as evolution? The 3:30 film follows the project from early terrain experiments to live development in REBOOT-01.'));
+  page.append(element('h1', 'page-title', 'Final Review Film'));
   const video = element('video', 'film-player');
   video.src = FINAL_FILM;
   video.controls = true;
@@ -93,17 +95,18 @@ export function showFilm(content, images) {
   if (poster) video.poster = poster;
   video.setAttribute('aria-label', 'A City of Cities, Final Review film, 3 minutes 30 seconds');
   const chapters = element('ol', 'film-chapters');
-  [[0, '00:00', 'Part 01 · Genesis'], [30, '00:30', 'Part 02 · Evolution Through Experimentation'], [150, '02:30', 'Part 03 · A World in Motion']].forEach(([time, stamp, label]) => {
+  [[0, '00:00', 'Genesis'], [30, '00:30', 'Evolution'], [150, '02:30', 'A World in Motion']].forEach(([time, stamp, label]) => {
     const item = element('li');
-    const jump = element('button', 'film-chapter', `${stamp}  ${label}`);
+    const jump = element('button', 'chip');
     jump.type = 'button';
+    jump.append(element('span', 'chip-time', stamp), ` ${label}`);
     jump.addEventListener('click', () => { video.currentTime = time; video.play().catch(() => {}); });
     item.append(jump);
     chapters.append(item);
   });
-  const more = element('p', 'links page-note');
-  more.append(link('#play', 'Play the world (REBOOT-01) →', 'more'), link(GITHUB, 'Public GitHub repository', 'more'), link(FINAL_FILM, 'Download film (MP4)', 'more'));
-  page.append(video, chapters, more, finalReviewLinks());
+  const more = element('p', 'quiet-links');
+  more.append(link(FINAL_FILM, 'Download MP4'), link(GITHUB, 'GitHub'));
+  page.append(video, chapters, more);
   content.append(page);
   return () => { video.pause(); video.removeAttribute('src'); video.load(); };
 }
@@ -215,97 +218,70 @@ export function showResearch(content, images) {
   content.append(page);
 }
 
-// Landing page: what the final game is, and one clear way into it. Every image is a real REBOOT-01 runtime capture.
-const PLAY_STEPS = [
-  ['Choose a seed, drag a city card', 'Pick a World Seed, then drag one of twelve City DNA cards onto the 18 × 18 island grid. A ghost preview shows where it will stand.', 'reboot-01-t2-gouache-cards-and-world'],
-  ['Double-click to found, then grow', 'Double-click the preview to found the city. Click warm frontier blocks, use Grow Wave, or let Auto-Grow spread it across terrain, slopes and water.', 'reboot-01-gameloop-after'],
-  ['Inspect and explore', 'Switch shaders (Painterly, DNA Blend, Zones, Debug Flow) to read the rules, then move from World to City to Explore and walk the streets.', 'reboot-01-explore-hero-trees-after'],
-];
-const DNA_NAMES = ['Manhattan', 'Chicago', 'Barcelona', 'Paris', 'Venice', 'Amsterdam', 'Santorini', 'Lisbon', 'Kyoto', 'Tokyo', 'Fez', 'Singapore'];
-
+// Landing page: what it is in one sentence, one action, one real REBOOT-01 capture.
 export function showHome(content, images) {
   const page = element('section', 'web-page home-page');
-  const hero = element('div', 'home-hero');
   const intro = element('div', 'home-intro');
   intro.append(
-    element('p', 'eyebrow', 'Final project · REBOOT-01 · plays in the browser'),
     element('h1', '', 'A City of Cities'),
-    element('p', 'lead', 'A procedural world-building sandbox. Seed an island, plant up to twelve urban DNAs and watch their rules grow, meet and blend on one shared 40 m street-and-canal lattice — then explore the result from World to City to Street scale.'),
+    element('p', 'lead', 'Plant real cities\u2019 street rules on one island and watch them grow into each other.'),
   );
   const actions = element('p', 'home-actions');
-  actions.append(link('#play', 'Start Playing (REBOOT-01) →', 'button-primary'), link('#film', 'Watch the 3:30 Final Film', 'button-secondary'));
-  const dna = element('p', 'home-dna');
-  dna.append(element('strong', '', 'Twelve City DNAs: '), DNA_NAMES.join(' · '));
-  intro.append(actions, dna);
-  const preview = link('#play', '', 'home-preview figure-link');
-  preview.setAttribute('aria-label', 'Start playing REBOOT-01');
+  actions.append(link('#play', 'Play', 'button-primary'));
+  const quiet = element('p', 'quiet-links');
+  quiet.append(link('#film', 'Watch the 3:30 film'), link('#archive', 'Docs'));
+  intro.append(actions, quiet);
+  const preview = link('#play', '', 'home-preview');
+  preview.setAttribute('aria-label', 'Play A City of Cities');
+  preview.tabIndex = -1;
   const image = element('img');
   image.src = images[shot('reboot-01-m2-12cities-simultaneous')];
-  image.alt = 'REBOOT-01 World View: twelve cities founded on one island of seed 6202, with a river and coast';
+  image.alt = 'Twelve generated cities on one island, seed 6202';
   image.width = 1600;
   image.height = 1000;
-  preview.append(image, element('span', 'caption', 'Live runtime capture · seed 6202 · all twelve DNAs founded'));
-  hero.append(intro, preview);
-  const guide = element('section', 'home-guide');
-  guide.setAttribute('aria-labelledby', 'howToPlay');
-  const guideTitle = element('h2', 'section-title', 'How to play in three steps');
-  guideTitle.id = 'howToPlay';
-  const steps = element('ol', 'home-steps');
-  PLAY_STEPS.forEach(([title, text, file], index) => {
-    const item = element('li', 'home-step');
-    const picture = element('img');
-    picture.src = images[shot(file)];
-    picture.alt = `Step ${index + 1}: ${title}`;
-    picture.loading = 'lazy';
-    item.append(picture, element('span', 'step-number', String(index + 1).padStart(2, '0')), element('h3', '', title), element('p', '', text));
-    steps.append(item);
-  });
-  const keys = element('p', 'note', 'Keys inside the game: 1 World · 2 City · 3 Explore · Z Zones · P Debug Flow · WASD walk in Explore · Esc back to City View. Best on a desktop browser.');
-  guide.append(guideTitle, steps, keys, nextLink('#play', 'Start Playing (REBOOT-01) →'));
-  const more = element('p', 'links page-note');
-  more.append(link('#archive', 'Documentation and archive', 'more'), link(GITHUB, 'Public GitHub repository', 'more'));
-  page.append(hero, guide, more);
+  image.fetchPriority = 'high';
+  preview.append(image);
+  page.append(intro, preview);
   content.append(page);
 }
 
-// One place for everything that is not the game or the film: the final review reading order first, earlier course work second.
+// Everything that is not the game or the film. Five documents in view; all earlier work folds into one disclosure.
 const EARLIER = [
-  ['#research', 'Research', 'Research question, the REBOOT-01 capstone and the earlier experiments Terrain Seam to G03b, with methods and status.'],
-  ['#process', 'The Process', 'One chunk from terrain to buildings: nine stages, each with a real capture.'],
-  ['#cities', 'Urban Identities', 'Six earlier City DNAs on the terrain each fits best, with measured values.'],
-  ['#tour', 'Procedural Film (WEB-01)', 'The earlier interactive film: one live chunk, then a recorded six-city world.'],
+  ['#research', 'Research', 'Research question, capstone and earlier experiments.'],
+  ['#process', 'The Process', 'One chunk from terrain to buildings in nine stages.'],
+  ['#cities', 'Urban Identities', 'Six earlier City DNAs with measured values.'],
+  ['#tour', 'Procedural Film (WEB-01)', 'The earlier interactive film.'],
   ['#world', 'Six Origins and Growth', 'The G-Series multi-origin growth prototype.'],
-  ['./exhibition/index.html', 'Exhibition', 'The exhibition edition of the project.'],
+  ['./exhibition/index.html', 'Exhibition', 'The exhibition edition.'],
   ['./experiments/procedural-film/index.html?presentation=1', 'Presentation', 'The WEB-01 film in presentation mode.'],
-  ['#files', 'Files & Notes', 'Every Markdown note and source file of the repository, rendered.'],
+  [record('EXPERIMENT-INDEX.md'), 'Experiment Index', 'Every experiment and its status.'],
+  [record('FINAL-EXPERIMENT-LOG.md'), 'Historical Log', 'The compass and the full experiment log.'],
+  [record('midterm-review/00-midterm-review.md'), 'Midterm Review', 'The midterm submission.'],
+  ['#files?file=./SUBMISSION_LINKS.md', 'Submission Links', 'Live site, repository and film links.'],
+  ['#files', 'All Files', 'Every note and source file, rendered.'],
 ];
 
 export function showArchive(content, sections) {
-  const page = element('section', 'web-page');
-  page.append(heading('Archive & Docs', 'Read the final review documents in order, then browse the earlier course experiments that led to REBOOT-01.'));
-  page.append(element('h2', 'section-title', 'Final review · reading order'), finalReviewLinks());
-  const records = element('p', 'links');
-  records.append(link(record('EXPERIMENT-INDEX.md'), 'Experiment Index', 'more'), link(record('FINAL-EXPERIMENT-LOG.md'), 'Historical Log', 'more'), link(record('midterm-review/00-midterm-review.md'), 'Midterm Review', 'more'));
-  page.append(records);
-  const earlier = element('section', 'archive-earlier');
-  earlier.append(element('h2', 'section-title', 'Earlier course experiments'));
-  const research = element('div', 'archive-grid');
-  for (const [href, title, text] of EARLIER) {
-    const card = link(href, '', 'archive-card');
-    card.append(element('h3', '', title), element('p', '', text));
-    research.append(card);
-  }
-  const labs = element('div', 'archive-grid');
+  const page = element('section', 'web-page archive-page');
+  page.append(element('h1', 'page-title', 'Archive'), finalReviewLinks());
+  const earlier = element('details', 'fold');
+  earlier.append(element('summary', '', 'Earlier work'));
+  const list = element('ul', 'fold-list');
+  const add = (href, title, text) => {
+    const item = element('li');
+    const anchor = link(href, '');
+    anchor.append(element('strong', '', title), element('span', '', text));
+    item.append(anchor);
+    list.append(item);
+  };
+  for (const [href, title, text] of EARLIER) add(href, title, text);
   for (const [key, section] of Object.entries(sections)) {
     if (section.main || section.parent || key === 'files') continue;
-    const card = link(`#${key}`, '', 'archive-card');
-    card.append(element('h3', '', section.title.split(' / ')[0]), element('p', '', section.description));
-    labs.append(card);
+    add(`#${key}`, section.title, section.description);
   }
-  earlier.append(research, element('h3', 'subsection-title', 'Course labs and first experiments'), labs);
-  page.append(earlier);
-  const more = element('p', 'links page-note');
-  more.append(link(GITHUB, 'GitHub repository', 'more'));
-  page.append(more);
+  earlier.append(list);
+  const more = element('p', 'quiet-links');
+  more.append(link(GITHUB, 'GitHub'));
+  page.append(earlier, more);
   content.append(page);
 }

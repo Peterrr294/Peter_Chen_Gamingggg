@@ -1,37 +1,37 @@
 import { renderMarkdown } from './markdown-viewer.js';
-import { finalReviewLinks, showArchive, showCities, showFilm, showHome, showProcess, showResearch } from './web-pages.js';
+import { showArchive, showCities, showFilm, showHome, showProcess, showResearch } from './web-pages.js';
 
-// 每个栏目描述它的名称与页面位置；新增页面时先在这里登记。
+// Each section names its title and page; register new pages here first.
 export const sections = {
-  // Three top-level tabs: Play (#home landing, #play game), Film, Archive. nav names the tab a section highlights; every
-  // other section (legacy experiments, files) falls under Archive. Old hashes all still resolve.
-  home: { title: 'A CITY OF CITIES / REBOOT-01', main: true, nav: 'home' },
+  // Three top-level tabs: Play, Film, Archive; #home is the landing page behind the brand. nav names the tab a section
+  // highlights; every other section (legacy experiments, files) falls under Archive. Old hashes all still resolve.
+  home: { title: 'A City of Cities', main: true, nav: 'home' },
   // Final review: the 3:30 film (1080p web edition) and the playable REBOOT-01 world it was recorded from.
-  film: { title: 'FINAL REVIEW FILM / 3:30', main: true },
-  play: { title: 'PLAYABLE WORLD / REBOOT-01', page: './experiments/reboot-01/index.html', main: true, keepBar: true, nav: 'home' },
-  archive: { title: 'ARCHIVE', main: true },
+  film: { title: 'Final Review Film', main: true, nav: 'film' },
+  play: { title: 'REBOOT-01', page: './experiments/reboot-01/index.html', main: true, nav: 'play' },
+  archive: { title: 'Archive', main: true, nav: 'archive' },
   // WEB-01 pages, now reached from the Archive. #home?stage=… / #home?city=… links redirect to #tour.
-  tour: { title: 'PROCEDURAL FILM / WEB-01 GUIDED TOUR', page: './experiments/procedural-film/index.html', main: true, filmLink: true },
-  process: { title: 'THE PROCESS', main: true },
-  cities: { title: 'URBAN IDENTITIES', main: true },
-  research: { title: 'RESEARCH', main: true },
-  world: { title: 'EXPLORE THE WORLD / PROTOTYPE: SIX ORIGINS AND GROWTH', page: './experiments/city-of-cities/index.html', main: true, keepBar: true },
-  miniWorld: { title: 'PROCEDURAL MINI WORLD / 3 × 3 WORLD GRID', navLabel: '3 × 3 WORLD GRID', page: './experiments/world-grid/index.html', description: 'Nine 1024 m chunks: seed terrain, City DNA per slot, roads, parcels, buildings, and harmonised seams.' },
-  seedTerrain: { title: 'PROCEDURAL MINI WORLD / SINGLE CHUNK', navLabel: 'SINGLE CHUNK', page: './experiments/seed-terrain/index.html', description: 'One seed-terrain chunk through the full chain: terrain fields, City DNA match, network, blocks, parcels, buildings.', parent: 'miniWorld' },
-  manhattanTerrain: { title: 'MANHATTAN TERRAIN / GREYBOX', page: './experiments/manhattan-terrain-greybox/index.html', description: 'Earlier seeded Manhattan terrain, water, slope, and buildability study.', parent: 'miniWorld' },
-  game: { title: 'STARLIGHT COLLECTION / FIRST GAME', page: './legacy-game.html', description: 'Guide a lantern, collect starlight, and avoid shadows in a 30-second game.' },
-  noise: { title: 'Cellular Noise / TERRAIN EXPERIMENT', page: './experiments/cellular-noise/index.html', description: 'Explore layered noise, height fields, map simulation, and terrain resolution.' },
-  voxel: { title: 'VOXEL TERRAIN / DENSITY FIELD', page: './experiments/voxel-terrain/index.html', description: 'Learn density fields, CSG, chunking, and surface meshing one stage at a time.' },
-  scene: { title: '3D LEARNING / REACT THREE FIBER', page: './scene.html', description: 'Learn 3D scenes through geometry, coordinates, cameras, and lighting.' },
-  shader: { title: 'SHADER BASICS / GPU PIPELINE', page: './experiments/shader-basics/index.html', description: 'Compare vertex and fragment work, uniforms, UV patterns, and coordinate spaces on one plane.' },
-  pcg: { title: 'PCG TERRAIN LAB / CLASS 06', page: './experiments/pcg-terrain/index.html', description: 'Experiments in terrain scattering, spline paths, vector fields, particles, and procedural environmental systems.' },
-  flavor: { title: 'FLAVOR CLASH / REGIONAL WORLD LABS', page: './experiments/flavor-clash-prototype/index.html', description: 'Open the finite map and its focused Iceland terrain, surface-query, road-projection, and road-mesh studies.' },
-  iceland: { title: 'ICELAND REGION LAB / FINITE TERRAIN', page: './experiments/iceland-region/index.html', description: 'Shape one reproducible Iceland height field with layered noise, ridges, coastal falloff, and an independent sea level.', parent: 'flavor' },
-  roadProjection: { title: 'ROAD PROJECTION LAB / SURFACE PATHS', page: './experiments/road-projection/index.html', description: 'Project normalized road inputs onto terrain data, validate slope and water constraints, and export serializable path samples.', parent: 'flavor' },
-  roadMesh: { title: 'ROAD MESH LAB / RIBBON GEOMETRY', page: './experiments/road-mesh/index.html', description: 'Turn frozen projected paths into deterministic road ribbons with terrain normals, continuous UVs, and limited miter joins.', parent: 'flavor' },
-  terrainSeam: { title: 'TERRAIN SEAM / CONNECTED ZONES', page: './experiments/terrain-seam/index.html', description: 'Compare two separate terrain meshes blended toward one deterministic shared boundary.', parent: 'flavor' },
-  portfolio: { title: 'PORTFOLIO / ORIGINAL WEBSITE', page: './archive/portfolio/index.html', description: 'Explore the original website, project stories, and development roadmap.' },
-  files: { title: 'FILES & NOTES / PROJECT LIBRARY', description: 'Read learning notes, Markdown documents, and game and experiment source code.' },
+  tour: { title: 'Procedural Film (WEB-01)', page: './experiments/procedural-film/index.html', main: true, filmLink: true },
+  process: { title: 'The Process', main: true },
+  cities: { title: 'Urban Identities', main: true },
+  research: { title: 'Research', main: true },
+  world: { title: 'Six Origins and Growth', page: './experiments/city-of-cities/index.html', main: true },
+  miniWorld: { title: '3 × 3 World Grid', navLabel: '3 × 3 World Grid', page: './experiments/world-grid/index.html', description: 'Nine 1024 m chunks: seed terrain, City DNA per slot, roads, parcels, buildings, and harmonised seams.' },
+  seedTerrain: { title: 'Single Chunk', navLabel: 'Single Chunk', page: './experiments/seed-terrain/index.html', description: 'One seed-terrain chunk through the full chain: terrain fields, City DNA match, network, blocks, parcels, buildings.', parent: 'miniWorld' },
+  manhattanTerrain: { title: 'Manhattan Terrain Greybox', page: './experiments/manhattan-terrain-greybox/index.html', description: 'Earlier seeded Manhattan terrain, water, slope, and buildability study.', parent: 'miniWorld' },
+  game: { title: 'Starlight Collection', page: './legacy-game.html', description: 'Guide a lantern, collect starlight, and avoid shadows in a 30-second game.' },
+  noise: { title: 'Cellular Noise', page: './experiments/cellular-noise/index.html', description: 'Explore layered noise, height fields, map simulation, and terrain resolution.' },
+  voxel: { title: 'Voxel Terrain', page: './experiments/voxel-terrain/index.html', description: 'Learn density fields, CSG, chunking, and surface meshing one stage at a time.' },
+  scene: { title: '3D Learning (React Three Fiber)', page: './scene.html', description: 'Learn 3D scenes through geometry, coordinates, cameras, and lighting.' },
+  shader: { title: 'Shader Basics', page: './experiments/shader-basics/index.html', description: 'Compare vertex and fragment work, uniforms, UV patterns, and coordinate spaces on one plane.' },
+  pcg: { title: 'PCG Terrain Lab', page: './experiments/pcg-terrain/index.html', description: 'Experiments in terrain scattering, spline paths, vector fields, particles, and procedural environmental systems.' },
+  flavor: { title: 'Flavor Clash', page: './experiments/flavor-clash-prototype/index.html', description: 'Open the finite map and its focused Iceland terrain, surface-query, road-projection, and road-mesh studies.' },
+  iceland: { title: 'Iceland Region Lab', page: './experiments/iceland-region/index.html', description: 'Shape one reproducible Iceland height field with layered noise, ridges, coastal falloff, and an independent sea level.', parent: 'flavor' },
+  roadProjection: { title: 'Road Projection Lab', page: './experiments/road-projection/index.html', description: 'Project normalized road inputs onto terrain data, validate slope and water constraints, and export serializable path samples.', parent: 'flavor' },
+  roadMesh: { title: 'Road Mesh Lab', page: './experiments/road-mesh/index.html', description: 'Turn frozen projected paths into deterministic road ribbons with terrain normals, continuous UVs, and limited miter joins.', parent: 'flavor' },
+  terrainSeam: { title: 'Terrain Seam', page: './experiments/terrain-seam/index.html', description: 'Compare two separate terrain meshes blended toward one deterministic shared boundary.', parent: 'flavor' },
+  portfolio: { title: 'Original Portfolio Website', page: './archive/portfolio/index.html', description: 'Explore the original website, project stories, and development roadmap.' },
+  files: { title: 'Files', main: true, description: 'Read learning notes, Markdown documents, and game and experiment source code.' },
 };
 
 // Vite 在开发和构建时登记这些文件；raw 表示把内容作为文本读取。
@@ -56,9 +56,24 @@ const documentImages = import.meta.glob([
 const content = document.querySelector('#content');
 const title = document.querySelector('#sectionTitle');
 const openPage = document.querySelector('#openPage');
+const pageBar = document.querySelector('.page-bar');
+const backButton = document.querySelector('#backButton');
 let activeSection;
 let activeFragment;
 let fileRequest = 0;
+
+// Each history entry this site creates carries its depth, so Back knows whether a previous in-site page exists.
+// Opened directly (depth 0), Back falls back to the page's parent instead of leaving the site.
+let historyDepth = -1;
+function readHistoryDepth() {
+  if (!Number.isInteger(history.state?.depth)) history.replaceState({ ...history.state, depth: historyDepth + 1 }, '');
+  historyDepth = history.state.depth;
+}
+const fallbackFor = key => (['play', 'film', 'archive'].includes(key) ? '#home' : '#archive');
+backButton.addEventListener('click', () => {
+  if (historyDepth > 0) history.back();
+  else location.hash = fallbackFor(activeSection);
+});
 
 function relatedProjects(key) {
   const root = sections[key].parent || key;
@@ -77,17 +92,17 @@ function showProject(key, section, query = '') {
     for (const relatedKey of related) {
       const link = document.createElement('a');
       link.href = `#${relatedKey}`;
-      link.textContent = sections[relatedKey].navLabel || sections[relatedKey].title.split(' / ')[0];
+      link.textContent = sections[relatedKey].navLabel || sections[relatedKey].title;
       if (relatedKey === key) link.setAttribute('aria-current', 'page');
       switcher.append(link);
     }
     project.append(switcher);
   }
-  if (key === 'play') project.append(finalReviewLinks({ summaries: false }));
   const frame = document.createElement('iframe');
   frame.src = section.filmLink && query ? `${section.page}?${query}` : section.page;
   frame.title = section.title;
   frame.className = 'project-frame';
+  if (key === 'play') frame.allow = 'fullscreen';
   project.append(frame);
   content.append(project);
 }
@@ -96,31 +111,31 @@ const authButton = document.querySelector('#authButton');
 const authStatus = document.querySelector('#authStatus');
 const userPhoto = document.querySelector('#userPhoto');
 
-// Sign-in only serves the archived terrain saves: Firebase loads when an archive page first opens, not on the film.
+// Sign-in only serves the archived terrain saves: Firebase loads when an archive lab first opens, not on the main pages.
 let authLoaded = false;
 async function startAuth() {
   if (authLoaded) return;
   authLoaded = true;
   const [{ onAuthStateChanged }, { auth }] = await Promise.all([import('firebase/auth'), import('./src/firebase.js')]);
   onAuthStateChanged(auth, user => {
-  authButton.disabled = false;
-  if (user) {
-    authStatus.textContent = user.displayName || user.email || 'Signed in';
-    authButton.textContent = 'Sign out';
-    if (user.photoURL) {
-      userPhoto.src = user.photoURL;
-      userPhoto.alt = `${user.displayName || 'Signed-in user'} profile photo`;
-      userPhoto.hidden = false;
+    authButton.disabled = false;
+    if (user) {
+      authStatus.textContent = user.displayName || user.email || 'Signed in';
+      authButton.textContent = 'Sign out';
+      if (user.photoURL) {
+        userPhoto.src = user.photoURL;
+        userPhoto.alt = `${user.displayName || 'Signed-in user'} profile photo`;
+        userPhoto.hidden = false;
+      } else {
+        userPhoto.hidden = true;
+        userPhoto.removeAttribute('src');
+      }
     } else {
+      authStatus.textContent = '';
+      authButton.textContent = 'Sign in with Google';
       userPhoto.hidden = true;
       userPhoto.removeAttribute('src');
     }
-  } else {
-    authStatus.textContent = 'Signed out';
-    authButton.textContent = 'Sign in with Google';
-    userPhoto.hidden = true;
-    userPhoto.removeAttribute('src');
-  }
   });
 }
 
@@ -133,63 +148,56 @@ authButton.addEventListener('click', async () => {
   } catch (error) {
     console.error('Firebase Authentication failed:', error);
     authStatus.textContent = 'Login failed — try again';
+  } finally {
     authButton.disabled = false;
   }
 });
 
+function fileLabel(path) {
+  return path.split('/').pop().replace(/\.md$/i, '').replace(/[-_]+/g, ' ');
+}
+
+// One centred reading sheet. The file picker, Source view and download fold into "All project files".
 function showFiles(initialPath = './docs/README.md') {
   const library = document.createElement('section');
   library.className = 'library';
-  library.innerHTML = `<aside><label for="fileSelect">Project files</label><select id="fileSelect"></select>
-    <p class="hint">Markdown opens in a safe rendered view. Switch to Source for the original text; downloads always preserve the original file.</p></aside>
-    <article><div class="file-heading"><strong id="fileName"></strong>
-    <div class="file-actions"><div class="view-controls" role="group" aria-label="Document view">
+  library.innerHTML = `<details class="doc-tools"><summary>All project files</summary>
+    <div class="doc-tools-body"><select id="fileSelect" aria-label="Project file"></select>
+    <div class="view-controls" role="group" aria-label="Document view">
     <button id="renderedView" type="button">Rendered</button><button id="sourceView" type="button">Source</button></div>
-    <a id="downloadFile">Download file ↓</a></div></div>
-    <div id="fileRendered" class="markdown-body" tabindex="0"></div><pre id="fileText" tabindex="0" hidden></pre></article>`;
+    <a id="downloadFile">Download</a></div></details>
+    <article class="doc-sheet"><div id="fileRendered" class="markdown-body"></div><pre id="fileText" hidden></pre></article>`;
   const select = library.querySelector('select');
   const markdownGroups = [
-    ['START HERE', path => path === './README.md' || path === './docs/README.md' || path === './docs/ASSIGNMENT-1-CHECKLIST.md' || path.startsWith('./docs/_meta/')],
-    ['A CITY OF CITIES / FINAL REVIEW AND RESEARCH ARCHIVE', path => path.startsWith('./docs/procedural-mini-world/')],
-    ['EXPLORATION MAPS', path => path === './docs/EXPLORATION-MAP.md'],
-    ['PLAYABLE PROJECTS', path => path === './docs/projects/README.md' || path.startsWith('./docs/projects/starlight-run/') || path.startsWith('./docs/projects/flavor-clash/')],
-    ['OPEN-SOURCE REFERENCES', path => path === './docs/OPEN_SOURCE_SOURCES.md'],
-    ['PROCEDURAL GENERATION EXPERIMENTS', path => path.startsWith('./docs/projects/cellular-noise/') || path.startsWith('./docs/projects/voxel-terrain/') || path.startsWith('./docs/learning/pcg-terrain/') || path.startsWith('./experiments/')],
-    ['3D LEARNING', path => path === './docs/learning/README.md' || path.startsWith('./docs/learning/react-three-fiber/') || path.startsWith('./docs/learning/shaders/')],
-    ['TUTORIALS & LEARNING MATERIALS', path => path.startsWith('./docs/learning/prompting-and-debugging/')],
-    ['WEBSITE & FIREBASE INFRASTRUCTURE', path => path.startsWith('./docs/infrastructure/')],
-    ['DESIGN & DOCUMENTATION STANDARDS', path => path.startsWith('./docs/standards/')],
-    ['DEVELOPMENT LOGS', path => path.startsWith('./docs/logs/')],
+    ['Start here', path => path === './README.md' || path === './SUBMISSION_LINKS.md' || path === './ATTRIBUTIONS.md' || path === './docs/README.md' || path === './docs/ASSIGNMENT-1-CHECKLIST.md' || path.startsWith('./docs/_meta/')],
+    ['A City of Cities', path => path.startsWith('./docs/procedural-mini-world/')],
+    ['Exploration maps', path => path === './docs/EXPLORATION-MAP.md'],
+    ['Playable projects', path => path === './docs/projects/README.md' || path.startsWith('./docs/projects/starlight-run/') || path.startsWith('./docs/projects/flavor-clash/')],
+    ['Open-source references', path => path === './docs/OPEN_SOURCE_SOURCES.md'],
+    ['Procedural generation experiments', path => path.startsWith('./docs/projects/cellular-noise/') || path.startsWith('./docs/projects/voxel-terrain/') || path.startsWith('./docs/learning/pcg-terrain/') || path.startsWith('./experiments/')],
+    ['3D learning', path => path === './docs/learning/README.md' || path.startsWith('./docs/learning/react-three-fiber/') || path.startsWith('./docs/learning/shaders/')],
+    ['Tutorials', path => path.startsWith('./docs/learning/prompting-and-debugging/')],
+    ['Website & Firebase', path => path.startsWith('./docs/infrastructure/')],
+    ['Standards', path => path.startsWith('./docs/standards/')],
+    ['Development logs', path => path.startsWith('./docs/logs/')],
   ];
-  // 未匹配任何栏目的笔记放入兜底分组，避免新文档在列表中消失。
+  // Notes that match no group go to a fallback group, so new documents never vanish from the list.
   const knownGroups = markdownGroups.slice();
-  markdownGroups.push(['OTHER NOTES', path => !knownGroups.some(([, matches]) => matches(path))]);
-  // 每个分组的入口页排在最前。
+  markdownGroups.push(['Other notes', path => !knownGroups.some(([, matches]) => matches(path))]);
   const pinnedFirst = new Set(['./docs/procedural-mini-world/README.md']);
   const sortedPaths = Object.keys(files).sort();
+  const addGroup = (label, paths) => {
+    const group = document.createElement('optgroup');
+    group.label = label;
+    for (const path of paths) group.append(new Option(path.slice(2), path));
+    select.append(group);
+  };
   for (const [label, matches] of markdownGroups) {
     const matchingPaths = sortedPaths.filter(path => path.endsWith('.md') && matches(path))
       .sort((a, b) => Number(pinnedFirst.has(b)) - Number(pinnedFirst.has(a)));
-    if (!matchingPaths.length) continue;
-    const group = document.createElement('optgroup');
-    group.label = label;
-    for (const path of matchingPaths) {
-      const option = document.createElement('option');
-      option.value = path;
-      option.textContent = path.slice(2);
-      group.append(option);
-    }
-    select.append(group);
+    if (matchingPaths.length) addGroup(label, matchingPaths);
   }
-  const sourceGroup = document.createElement('optgroup');
-  sourceGroup.label = 'CODE & PROJECT FILES / SOURCE';
-  for (const path of sortedPaths.filter(path => !path.endsWith('.md'))) {
-    const option = document.createElement('option');
-    option.value = path;
-    option.textContent = path.slice(2);
-    sourceGroup.append(option);
-  }
-  select.append(sourceGroup);
+  addGroup('Source code', sortedPaths.filter(path => !path.endsWith('.md')));
   content.append(library);
 
   const rendered = library.querySelector('#fileRendered');
@@ -212,30 +220,28 @@ function showFiles(initialPath = './docs/README.md') {
 
   renderedButton.addEventListener('click', () => setView('rendered'));
   sourceButton.addEventListener('click', () => setView('source'));
+  // Links between notes become real hash navigations, so Back returns to the previous note.
   rendered.addEventListener('click', event => {
     const link = event.target.closest('a[data-note-path]');
-    if (!link) return;
-    const option = [...select.options].find(item => item.value === link.dataset.notePath);
-    if (!option) return;
+    if (!link || !Object.hasOwn(files, link.dataset.notePath)) return;
     event.preventDefault();
-    select.value = option.value;
-    readFile();
+    location.hash = `files?file=${link.dataset.notePath}`;
   });
+  select.addEventListener('change', () => { location.hash = `files?file=${select.value}`; });
 
-  async function readFile() {
+  async function readFile(path) {
     const request = ++fileRequest;
-    const path = select.value;
+    select.value = path;
     currentIsMarkdown = path.endsWith('.md');
-    library.querySelector('#fileName').textContent = path.slice(2);
+    title.textContent = fileLabel(path);
     text.textContent = 'Loading…';
-    rendered.textContent = currentIsMarkdown ? 'Rendering…' : '';
+    rendered.textContent = '';
     setView(currentIsMarkdown ? preferredView : 'source', false);
     try {
       const source = await files[path]();
-      // 快速切换文件时，忽略较早请求，防止显示错文件。
+      // When files switch quickly, ignore the older request so the wrong file never shows.
       if (request !== fileRequest || activeSection !== 'files') return;
       text.textContent = source;
-      text.scrollTop = 0;
       if (downloadURL) URL.revokeObjectURL(downloadURL);
       downloadURL = URL.createObjectURL(new Blob([source], { type: 'text/plain;charset=utf-8' }));
       const download = library.querySelector('#downloadFile');
@@ -250,25 +256,40 @@ function showFiles(initialPath = './docs/README.md') {
         });
         if (request !== fileRequest || activeSection !== 'files') return;
         rendered.replaceChildren(...draft.childNodes);
+        const heading = rendered.querySelector('h1')?.textContent.trim();
+        if (heading) {
+          title.textContent = heading;
+          document.title = `${heading} — A City of Cities`;
+        }
       }
     } catch (error) {
       console.error('Could not display project file:', error);
       if (request === fileRequest) {
         text.textContent = 'Could not load this file. Refresh and try again.';
-        rendered.textContent = 'Could not render this file. Switch to Source or refresh and try again.';
+        rendered.textContent = 'Could not render this file. Open All project files → Source, or refresh.';
       }
     }
   }
 
-  select.value = Object.hasOwn(files, initialPath) ? initialPath : './docs/README.md';
-  select.addEventListener('change', readFile);
-  readFile();
-  // 离开栏目后释放下载地址。
-  return () => { if (downloadURL) URL.revokeObjectURL(downloadURL); };
+  readFile(Object.hasOwn(files, initialPath) ? initialPath : './docs/README.md');
+  return {
+    // A new ?file= on the same page swaps the document without rebuilding the reader.
+    open: path => readFile(Object.hasOwn(files, path) ? path : './docs/README.md'),
+    dispose: () => { if (downloadURL) URL.revokeObjectURL(downloadURL); },
+  };
+}
+
+// Every view enters with a short fade and rise; prefers-reduced-motion turns it off in CSS.
+function playEntrance() {
+  content.classList.remove('entering');
+  void content.offsetWidth;
+  content.classList.add('entering');
 }
 
 let cleanup;
+let fileReader;
 function navigate() {
+  readHistoryDepth();
   const fragment = location.hash.slice(1);
   const queryStart = fragment.indexOf('?');
   const requested = (queryStart === -1 ? fragment : fragment.slice(0, queryStart)) || 'home';
@@ -278,21 +299,28 @@ function navigate() {
   const key = Object.hasOwn(sections, requested) ? requested : 'home';
   if (fragment === activeFragment && key === activeSection) return;
   activeFragment = fragment;
+  window.scrollTo(0, 0);
+  if (key === 'files' && activeSection === 'files' && fileReader) {
+    fileReader.open(query.get('file') || './docs/README.md');
+    playEntrance();
+    return;
+  }
   cleanup?.();
   cleanup = null;
+  fileReader = null;
   ++fileRequest;
   activeSection = key;
   const section = sections[key];
-  // 移除旧 iframe 会卸载它的页面，停止旧游戏与实验的动画。
+  // Removing the old iframe unloads its page and stops its animation loop.
   content.replaceChildren();
   title.textContent = section.title;
   document.title = key === 'home' ? 'A City of Cities' : `${section.title} — A City of Cities`;
-  const navKey = section.nav ?? (key === 'film' ? 'film' : 'archive');
   document.body.dataset.section = key;
-  document.body.dataset.main = section.main && !section.keepBar ? 'on' : 'off';
-  document.body.dataset.auth = section.main ? 'off' : 'on';
+  document.body.dataset.frame = section.page ? 'on' : 'off';
+  pageBar.hidden = key === 'home';
   document.querySelector('.auth-panel').hidden = Boolean(section.main);
   if (!section.main) startAuth();
+  const navKey = section.nav ?? 'archive';
   document.querySelectorAll('.site-header nav a').forEach(link => {
     if (link.hash === '#' + navKey) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
@@ -307,7 +335,11 @@ function navigate() {
   else if (key === 'cities') showCities(content, documentImages);
   else if (key === 'research') showResearch(content, documentImages);
   else if (key === 'archive') showArchive(content, sections);
-  else cleanup = showFiles(query.get('file') || './docs/README.md');
+  else {
+    fileReader = showFiles(query.get('file') || './docs/README.md');
+    cleanup = fileReader.dispose;
+  }
+  playEntrance();
 }
 window.addEventListener('hashchange', navigate);
 navigate();

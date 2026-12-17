@@ -3,29 +3,33 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="A City of Cities (REBOOT-01): seed an island, plant twelve urban DNAs and grow them into one procedural world. Play in the browser." />
+    <meta name="description" content="A City of Cities: grow twelve city rule sets into one procedural island, in your browser." />
     <title>A City of Cities</title>
     <link rel="icon" href="data:," />
-    <link rel="stylesheet" href="./site.css" />
-  <link rel="stylesheet" href="./typography.css" />
-    <link rel="stylesheet" href="./web.css" /></head>
+    <!-- The main site uses web.css only; site.css and typography.css still style the archived experiment pages. -->
+    <link rel="stylesheet" href="./web.css" />
+  </head>
   <body>
     <header class="site-header">
-      <div class="header-top">
-        <a class="brand" href="#home">A City of Cities</a>
+      <a class="brand" href="#home">A City of Cities</a>
+      <nav aria-label="Main">
+        <a href="#play">Play</a>
+        <a href="#film">Film</a>
+        <a href="#archive">Archive</a>
+      </nav>
+    </header>
+    <div class="page-bar" hidden>
+      <button id="backButton" class="back-button" type="button">← Back</button>
+      <span id="sectionTitle"></span>
+      <div class="page-bar-end">
         <div class="auth-panel" aria-live="polite" hidden>
           <img id="userPhoto" alt="" hidden />
           <span id="authStatus">Checking login…</span>
           <button id="authButton" type="button" disabled>Sign in with Google</button>
         </div>
+        <a id="openPage" target="_blank" rel="noopener" hidden>Open ↗</a>
       </div>
-      <nav aria-label="Main">
-        <a href="#home">Play</a>
-        <a href="#film">Film</a>
-        <a href="#archive">Archive</a>
-      </nav>
-    </header>
-    <div class="page-bar"><span id="sectionTitle"></span><a id="openPage" target="_blank" rel="noopener" hidden>Open Separately ↗</a></div>
+    </div>
     <main id="content"></main>
     <script type="module" src="./site.js"></script>
   </body>

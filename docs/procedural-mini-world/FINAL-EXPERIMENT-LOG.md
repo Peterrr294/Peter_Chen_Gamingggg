@@ -5541,3 +5541,21 @@ Starting from the 10 high-priority candidates, complete two-source verification,
 - **Open issues** — None found in the checks above.
 - **Review status** — Pending review.
 - **Next single task** — Instructor review of the public final submission.
+
+### WEB-03 — Linear-style redesign, universal Back and reading-first documents (2026-12-16)
+
+- **Question** — Can a visitor understand the site in 3 seconds, read the Learning Journey comfortably, and leave any sub-page with one Back button?
+- **Changes** — `index.html` loads only `web.css` (a new self-contained light system: `#FAFAFA` canvas, white sheets, 8 % hairlines, system sans, 220 ms fade-and-rise view transition, reduced-motion support). `site.css` and `typography.css` are unchanged because about 20 archived experiment pages still use them. `site.js`: a `← Back` page bar on every route except `#home` (`history.back()` when an in-site entry exists, otherwise `#home` for Play/Film/Archive and `#archive` for everything else); note-to-note links and the file picker become hash navigations so Back works between documents; the file picker, Source view and download fold into "All project files". `web-pages.js`: landing reduced to title, one sentence, one `Play` button, two quiet links and one capture; Archive is a five-document list with all earlier work in one closed fold (including Submission Links); Film keeps the video and chapter chips. `markdown-viewer.js`: image-only paragraphs become captioned figures; Mermaid uses a high-contrast light theme. New `scripts/verify-web-03.mjs`.
+- **Seed / City DNA / key parameters** — Hero capture: seed 6202, all twelve DNAs. No generator changed.
+- **Entry point + verification method** — `npm run build`, `node scripts/verify-markdown-links.mjs`, `node scripts/verify-web-03.mjs http://localhost:4173 --capture` (headless Edge, `vite preview`, 1440 × 900 and 390 × 844).
+- **Result + checked data** — Build succeeded; 261 Markdown files, zero broken targets. Edge 38/38: 3 nav tabs and one primary CTA above the fold; Play renders the REBOOT-01 canvas and Back returns to `#home`; Film is 210 s and the 0:30 chip seeks to 30 s; Archive shows 5 documents with the fold closed; Learning Journey renders on a 740 px white sheet at 17 px / 1.75 (16 px on mobile), Mermaid SVG present, 3 of 3 images loaded with captions, no horizontal overflow; note → note → Back → Back returns to Learning Journey then `#archive`; a directly opened document falls back to `#archive`; Submission Links opens from the fold; the Google sign-in button becomes ready on `#miniWorld`; zero main-site console errors. Sign-in itself (popup) was not exercised: **Pending verification** with a real account.
+- **Screenshots** — 1440 × 900, seed 6202.
+
+  ![Redesigned landing page with title, one sentence, Play button and REBOOT-01 capture](../assets/screenshots/procedural-mini-world/web-03-linear-redesign-after.png)
+
+  ![Learning Journey on a centred white reading sheet with Back and a Mermaid diagram](../assets/screenshots/procedural-mini-world/web-03-learning-journey-after.png)
+
+- **Confirmed** — Every sub-page has Back; documents are readable at desktop and phone widths.
+- **Open issues** — `scripts/verify-procedural-film.mjs` home-navigation checks still expect the pre-WEB-02 four-tab header and the old Files background colour; they were already stale before this task.
+- **Review status** — Pending review.
+- **Next single task** — Instructor review of the public final submission.
