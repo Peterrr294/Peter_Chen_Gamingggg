@@ -170,9 +170,10 @@ export function showResearch(content, images) {
     nextLink('#play', 'Open the interactive capstone →'),
   );
   const world = element('img');
-  world.src = images[shot('seg02-revised-framework-after')];
+  world.src = images['./docs/assets/screenshots/procedural-mini-world/reboot-01-research-web.webp'];
   world.alt = 'Manhattan’s grid and Venetian canals in a shared generated island';
-  world.loading = 'lazy';
+  world.width = 768;
+  world.height = 432;
   capstone.append(overview, world);
   page.append(capstone);
   const archive = element('details', 'research-archive');
