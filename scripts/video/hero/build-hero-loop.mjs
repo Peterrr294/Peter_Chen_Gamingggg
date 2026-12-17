@@ -1,6 +1,6 @@
-// WEB-05: silent, seamless 1600x900 hero loop for the landing page, cut from the pure-3D REBOOT-01 film captures
-// (seg01 / seg03 raw frames, seed 6202). No UI and no text overlays are added; only in-world city labels from the app remain.
-// Usage: node scripts/video/hero/build-hero-loop.mjs   (frames default to C:/rv; override with HERO_SRC)
+// WEB-05 / WEB-06: silent, seamless 1600x900 hero loop for the landing cover, cut from fresh pure-3D REBOOT-01 captures
+// of the fixed renderer (scripts/video/hero/capture-hero.mjs, seed 6202, cinema mode: no UI, no labels, no text overlay).
+// Usage: node scripts/video/hero/capture-hero.mjs && node scripts/video/hero/build-hero-loop.mjs   (frames: C:/rv/hero; HERO_SRC)
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -8,20 +8,20 @@ import { fileURLToPath } from 'node:url';
 import { ffmpegPath } from '../seg01/lib.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
-const SRC = process.env.HERO_SRC || 'C:/rv';
+const SRC = path.join(process.env.HERO_SRC || 'C:/rv/hero', 'frames');
 const OUT = path.join(ROOT, 'docs/assets/videos/hero-loop.mp4');
 const POSTER = path.join(ROOT, 'docs/assets/screenshots/procedural-mini-world/web-05-hero-poster.jpg');
 const FPS = 30, W = 1600, H = 900, XF = 0.5; // crossfade seconds
 
-// [frames folder, first frame, last frame, speed]. Story: the finished multi-city island (theme in the first second) ->
+// [frames folder, first frame, last frame, speed]. Capture runs at ~27 fps (island fill ~10 fps), read as 30 fps. Story: the finished multi-city island (theme in the first second) ->
 // clouds over the empty island -> cities fill it -> Manhattan rises -> skyline sweep -> Venice canals -> crossfade back.
 const CLIPS = [
-  ['seg03/frames/world', 200, 458, 3.0],
-  ['seg01/frames/opening', 0, 122, 2.0],
-  ['seg01/frames/island', 150, 686, 7.0],
-  ['seg01/frames/man-grow', 0, 132, 2.5],
-  ['seg03/frames/city-manhattan', 0, 110, 1.5],
-  ['seg03/frames/city-venice', 0, 110, 1.5],
+  ['world', 0, 242, 3.1],
+  ['opening', 0, 119, 2.2],
+  ['island', 0, 708, 7.9],
+  ['man-grow', 0, 101, 2.0],
+  ['city-manhattan', 0, 140, 2.6],
+  ['city-venice', 0, 137, 2.55],
 ];
 
 const ff = args => execFileSync(ffmpegPath(), ['-hide_banner', '-loglevel', 'error', '-y', ...args], { stdio: 'inherit' });
@@ -56,6 +56,6 @@ ff([...inputs, '-filter_complex', filters.join(';'), '-map', '[vout]', '-an',
   '-profile:v', 'high', '-g', String(FPS * 2), '-movflags', '+faststart', OUT]);
 // Poster: the loop's first frame (the finished multi-city island), so the swap from poster to video does not jump.
 const posterFrame = first[1] + Math.round(XF * first[3] * FPS);
-ff(['-framerate', String(FPS), '-start_number', String(posterFrame),'-i', path.join(SRC, 'seg03/frames/world/%05d.jpg'), '-frames:v', '1',
+ff(['-framerate', String(FPS), '-start_number', String(posterFrame),'-i', path.join(SRC, 'world/%05d.jpg'), '-frames:v', '1',
   '-vf', `scale=${W}:${H}:flags=lanczos`, '-q:v', '4', POSTER]);
 console.log(`hero-loop.mp4 ${(fs.statSync(OUT).size / 1e6).toFixed(2)} MB, ~${(t - XF).toFixed(2)} s; poster ${(fs.statSync(POSTER).size / 1e3).toFixed(0)} kB`);

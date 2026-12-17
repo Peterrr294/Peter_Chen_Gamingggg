@@ -1,4 +1,4 @@
-// WEB-03 / WEB-05 flow check for the redesigned main site, against `vite preview` (or any base URL).
+// WEB-03 / WEB-05 / WEB-06 flow check for the redesigned main site, against `vite preview` (or any base URL).
 // Walks Landing → Play → Back, Film (chapter jump) → Back, Archive → Learning Journey → Back, a direct-open fallback,
 // note-to-note Back, the Submission Links doc and the auth button on an archive lab, at 1440 px and 390 px.
 // Usage: node scripts/verify-web-03.mjs [baseUrl] [--capture]
@@ -47,13 +47,27 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
     primary: document.querySelectorAll('.button-primary').length,
     nav: [...document.querySelectorAll('.site-header nav a')].map(a => a.textContent.trim()),
     barHidden: document.querySelector('.page-bar').hidden,
-    heroVideo: (() => { const v = document.querySelector('.home-preview video.hero-video'); return v && { src: v.currentSrc || v.src, poster: v.poster, muted: v.muted, loop: v.loop, inline: v.playsInline, autoplay: v.autoplay, controls: v.controls }; })(),
+    heroVideo: (() => { const v = document.querySelector('.hero-backdrop video.hero-video'); return v && { src: v.currentSrc || v.src, poster: v.poster, muted: v.muted, loop: v.loop, inline: v.playsInline, autoplay: v.autoplay, controls: v.controls }; })(),
     reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
     leadTop: document.querySelector('.button-primary').getBoundingClientRect().bottom,
   }));
   check(`${tag} home: title, one sentence, one primary CTA above the fold`, home.h1 === 'A City of Cities' && home.lead && home.primary === 1 && home.leadTop < height, `CTA bottom ${Math.round(home.leadTop)} px`);
   check(`${tag} home: 3 nav tabs`, home.nav.join() === 'Play,Film,Archive', home.nav.join(' · '));
   check(`${tag} home: no page bar`, home.barHidden);
+  // WEB-06: full-bleed immersive cover, quiet floating header, SVG brand mark with no text in the corner.
+  const cover = await page.evaluate(() => {
+    const r = e => document.querySelector(e).getBoundingClientRect(); const cs = e => getComputedStyle(document.querySelector(e));
+    const v = r('.hero-video'), p = r('.home-page'), brand = document.querySelector('.site-header .brand');
+    return { page: [p.top, p.width, p.height], video: [v.left, v.top, v.width, v.height], fit: cs('.hero-video').objectFit,
+      scrim: cs('.hero-scrim').backgroundImage, bodyBg: cs('body').backgroundColor,
+      header: { pos: cs('.site-header').position, bg: cs('.site-header').backgroundColor, border: cs('.site-header').borderBottomWidth, filter: cs('.site-header').backdropFilter, nav: cs('.site-header nav a').color },
+      brand: { label: brand.getAttribute('aria-label'), svg: !!brand.querySelector('svg.brand-mark'), svgW: brand.querySelector('svg')?.getBoundingClientRect().width, text: brand.innerText.trim(), color: getComputedStyle(brand).color },
+      titleColor: cs('.home-intro h1').color };
+  });
+  check(`${tag} cover: full-bleed, video covers the viewport edge to edge (object-fit cover)`, cover.page[0] === 0 && cover.page[1] >= width - 1 && cover.page[2] >= height && cover.video[0] <= 0 && cover.video[1] <= 0 && cover.video[0] + cover.video[2] >= width && cover.video[1] + cover.video[3] >= height && cover.fit === 'cover', `page ${cover.page.map(Math.round).join('x')}, video ${cover.video.map(Math.round).join('/')}`);
+  check(`${tag} cover: dark scrim 0.35 → 0.72 over the video, dark body, white title`, cover.scrim.includes('rgba(11, 15, 20, 0.35)') && cover.scrim.includes('rgba(11, 15, 20, 0.72)') && cover.bodyBg === 'rgb(11, 15, 20)' && cover.titleColor === 'rgb(255, 255, 255)', cover.bodyBg);
+  check(`${tag} cover: header floats (fixed, transparent, no border, no blur), nav muted white 0.68`, cover.header.pos === 'fixed' && cover.header.bg === 'rgba(0, 0, 0, 0)' && cover.header.border === '0px' && ['none', undefined].includes(cover.header.filter) && cover.header.nav === 'rgba(255, 255, 255, 0.68)', JSON.stringify(cover.header));
+  check(`${tag} brand: SVG emblem, aria-label, no text in the corner on #home`, cover.brand.svg && cover.brand.label === 'A City of Cities' && cover.brand.text === '' && Math.round(cover.brand.svgW) === 24, JSON.stringify(cover.brand));
   // WEB-05: the hero is a muted, looping, inline video with a poster; metadata loads and the file is served (200 or ranged 206).
   const heroState = await page.waitForFunction(() => document.querySelector('.hero-video')?.readyState >= 1, null, { timeout: 20000 })
     .then(() => page.evaluate(() => { const v = document.querySelector('.hero-video'); return { readyState: v.readyState, duration: v.duration, w: v.videoWidth, h: v.videoHeight }; }), () => ({ readyState: 0 }));
@@ -62,18 +76,23 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
   check(`${tag} hero: video readyState >= 1`, heroState.readyState >= 1, `readyState ${heroState.readyState}, ${heroState.duration?.toFixed?.(2)} s, ${heroState.w}x${heroState.h}`);
   const heroFetch = await page.evaluate(async () => { const r = await fetch(document.querySelector('.hero-video').currentSrc || document.querySelector('.hero-video').src, { method: 'HEAD' }); return { status: r.status, type: r.headers.get('content-type'), size: r.headers.get('content-length') }; });
   check(`${tag} hero: hero-loop.mp4 returns HTTP 200`, heroFetch.status === 200 && heroResponses.every(code => code === 200 || code === 206), `HEAD ${heroFetch.status} ${heroFetch.type} ${heroFetch.size} B; media requests ${heroResponses.join('/') || 'none'}`);
-  // Entrance animations settle, then the pointer tilt engages on desktop.
-  await page.waitForTimeout(1800);
+  // Entrance animations settle, then the backdrop drifts gently with the pointer on desktop.
+  await page.waitForTimeout(2000);
   if (width === 1440) {
-    const box = await page.locator('.home-preview').boundingBox();
-    await page.mouse.move(box.x + box.width * .8, box.y + box.height * .3);
-    await page.waitForTimeout(400);
-    const tilt = await page.evaluate(() => { const e = document.querySelector('.home-preview'); return { cls: e.classList.contains('is-tilting'), ry: e.style.getPropertyValue('--ry'), transform: getComputedStyle(e).transform }; });
-    check(`${tag} hero: pointer tilt + sheen engage on hover`, tilt.cls && parseFloat(tilt.ry) > 0 && tilt.transform !== 'none', `--ry ${tilt.ry}`);
-    await page.mouse.move(2, 2);
-    await page.waitForTimeout(800);
+    await page.mouse.move(width * .85, height * .3, { steps: 4 });
+    await page.waitForTimeout(500);
+    const drift = await page.evaluate(() => { const e = document.querySelector('.hero-backdrop'); return { cls: e.classList.contains('is-drifting'), dx: e.style.getPropertyValue('--dx') }; });
+    check(`${tag} cover: backdrop drifts with the pointer`, drift.cls && parseFloat(drift.dx) < 0, `--dx ${drift.dx}`);
+    await page.mouse.move(width / 2, height / 2, { steps: 4 });
+    // brand brightens on hover
+    const before = await page.evaluate(() => getComputedStyle(document.querySelector('.brand')).color);
+    await page.hover('.brand'); await page.waitForTimeout(350);
+    const after = await page.evaluate(() => getComputedStyle(document.querySelector('.brand')).color);
+    check(`${tag} cover: quiet brand brightens on hover`, before !== after && after === 'rgb(255, 255, 255)', `${before} → ${after}`);
+    await page.mouse.move(width / 2, height * .9);
+    await page.waitForTimeout(900);
   }
-  if (capture && width === 1440) await page.screenshot({ path: path.join(shots, 'web-05-hero-motion-after.png') });
+  if (capture && width === 1440) await page.screenshot({ path: path.join(shots, 'web-06-immersive-hero-after.png') });
   await page.click('.button-primary');
   await page.waitForTimeout(800);
   const frame = page.frameLocator('iframe.project-frame');
@@ -100,6 +119,8 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
   await page.waitForTimeout(500);
   const archive = await page.evaluate(() => ({ docs: [...document.querySelectorAll('.note-list li strong')].map(n => n.textContent), foldClosed: !document.querySelector('details.fold').open }));
   check(`${tag} archive: 5 documents, earlier work folded`, archive.docs.length === 5 && archive.foldClosed, archive.docs.join(' · '));
+  const inner = await page.evaluate(() => { const h = getComputedStyle(document.querySelector('.site-header')); return { pos: h.position, bg: h.backgroundColor, body: getComputedStyle(document.body).backgroundColor, word: getComputedStyle(document.querySelector('.brand-word')).display, bar: !document.querySelector('.page-bar').hidden }; });
+  check(`${tag} inner page: light surface, frosted sticky header, Back bar`, inner.pos === 'sticky' && inner.bg === 'rgba(250, 250, 250, 0.8)' && inner.body === 'rgb(250, 250, 250)' && inner.bar && (width === 1440 ? inner.word !== 'none' : inner.word === 'none'), JSON.stringify(inner));
   await page.click('.note-list a:has-text("Learning Journey")');
   await page.waitForFunction(() => document.querySelector('#fileRendered h1')?.textContent === 'Learning Journey', null, { timeout: 15000 });
   await page.waitForFunction(() => document.querySelector('.mermaid-diagram svg') || document.querySelector('.mermaid-error'), null, { timeout: 20000 }).catch(() => {});
@@ -193,16 +214,15 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
   if (frameErrors.length) console.log(`  note: ${frameErrors.length} console errors inside iframes: ${frameErrors.slice(0, 2).join(' | ')}`);
   await context.close();
 }
-// Reduced motion: no autoplay, no tilt, no entrance or glow animation; the poster stays.
+// Reduced motion: no autoplay, no drift, no entrance or cover animation; the poster stays.
 {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
   const page = await context.newPage();
   await page.goto(`${base}/#home`, { waitUntil: 'networkidle' });
-  const box = await page.locator('.home-preview').boundingBox();
-  await page.mouse.move(box.x + box.width * .8, box.y + box.height * .3);
+  await page.mouse.move(1200, 300, { steps: 4 });
   await page.waitForTimeout(400);
-  const calm = await page.evaluate(() => { const v = document.querySelector('.hero-video'); return { autoplay: v.autoplay, paused: v.paused, tilting: document.querySelector('.home-preview').classList.contains('is-tilting'), glow: getComputedStyle(document.querySelector('.hero-glow')).animationName, h1: getComputedStyle(document.querySelector('.home-intro h1')).animationName }; });
-  check('reduced motion: hero paused on poster, no tilt, no animations', !calm.autoplay && calm.paused && !calm.tilting && calm.glow === 'none' && calm.h1 === 'none', JSON.stringify(calm));
+  const calm = await page.evaluate(() => { const v = document.querySelector('.hero-video'); return { autoplay: v.autoplay, paused: v.paused, drifting: document.querySelector('.hero-backdrop').classList.contains('is-drifting'), cover: getComputedStyle(v).animationName, h1: getComputedStyle(document.querySelector('.home-intro h1')).animationName }; });
+  check('reduced motion: hero paused on poster, no drift, no animations', !calm.autoplay && calm.paused && !calm.drifting && calm.cover === 'none' && calm.h1 === 'none', JSON.stringify(calm));
   await context.close();
 }
 await browser.close();
