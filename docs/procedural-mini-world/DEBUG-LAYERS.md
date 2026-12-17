@@ -17,6 +17,12 @@
 
 ![REBOOT-01 Slope and Cliffs view showing green valleys, amber terraces and hatched steep ground](../assets/screenshots/procedural-mini-world/reboot-01-pwb-viz-slope-after.png)
 
+*Slope & Cliffs. Bands change at 12, 28 and 33 degrees.*
+
+![Manhattan and Venice sharing one lattice, with the Venice share of each commit listed in the trace](../assets/screenshots/procedural-mini-world/reboot-01-mixed-debug.png)
+
+*Seed 6202. No DNA Blend shader capture exists yet. This view reads the same local Venice share as text, from 0.00 to 1.00.*
+
 ## REBOOT-01 simulation overlays and traces
 
 | Layer | What to inspect | Values and interpretation |
@@ -29,9 +35,25 @@
 
 [Zoning rules](../../experiments/reboot-01/core/zoning.js) · [Flow, clock and controls](../../experiments/reboot-01/main.js) · [Agent simulation](../../experiments/reboot-01/agents.js) · [Wind and weather](../../experiments/reboot-01/wind.js) · [Trace overlay](../../experiments/reboot-01/debugOverlay.js)
 
-![Rain Squall with the Weather Debug legend and storm vectors visible](../assets/screenshots/procedural-mini-world/reboot-01-weather-debug-rain-after.png)
+![Weather Debug in Rain Squall, with the legend and storm vectors visible](../assets/screenshots/procedural-mini-world/reboot-01-weather-debug-rain-after.png)
 
-[Zones capture](../assets/screenshots/procedural-mini-world/reboot-01-g1-zones-overlay-debug.png) · [Agents and Debug Flow capture](../assets/screenshots/procedural-mini-world/reboot-01-g2-agents-and-debug-particles.png) · [Agent Vision capture](../assets/screenshots/procedural-mini-world/reboot-01-pwb-agents-vision-after.png) · [Growth Trace capture](../assets/screenshots/procedural-mini-world/reboot-01-debug-layer-after.png)
+*Weather Debug. Rain Squall preset with storm flow, shadow and precipitation cones.*
+
+![Zones overlay with commercial, mixed, residential and civic/green blocks around the Chicago core](../assets/screenshots/procedural-mini-world/reboot-01-g1-zones-overlay-debug.png)
+
+*Zones. Seed 6202, Chicago, Venice and Santorini, Balanced at 1.0x.*
+
+![Venice City View with agents, live telemetry and Debug Flow particles](../assets/screenshots/procedural-mini-world/reboot-01-g2-agents-and-debug-particles.png)
+
+*Agents and Debug Flow. Seed 6202, Chicago, Venice and Santorini, orbit 520 m, pitch -54.4 degrees.*
+
+![Agent Vision close-up with perception wedges coloured by yield cause, velocity arrows and the state legend](../assets/screenshots/procedural-mini-world/reboot-01-pwb-agents-vision-after.png)
+
+*Agent Vision. Seed 6202, Venice, time 0.25x, 270 m from the busiest agent cluster.*
+
+![Growth and Research Trace overlay showing the five-stage pipeline and the live commit trace](../assets/screenshots/procedural-mini-world/reboot-01-debug-layer-after.png)
+
+*Growth Trace. The overlay retains the 14 most recent entries.*
 
 ## Earlier diagnostic systems
 

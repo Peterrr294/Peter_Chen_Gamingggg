@@ -5559,3 +5559,16 @@ Starting from the 10 high-priority candidates, complete two-source verification,
 - **Open issues** — `scripts/verify-procedural-film.mjs` home-navigation checks still expect the pre-WEB-02 four-tab header and the old Files background colour; they were already stale before this task.
 - **Review status** — Pending review.
 - **Next single task** — Instructor review of the public final submission.
+
+### WEB-04 — Sticky Back bar and step-by-step screenshots in the core docs (2026-12-16)
+
+- **Question** — Does Back stay reachable while a reader scrolls a long document, and do the core docs show the real captures behind each step?
+- **Changes** — `web.css`: `.page-bar` is `position: sticky` at `top: var(--header)` (56 px) under the already sticky header, with a frosted `blur(12px)` background; `html` gets a matching `scroll-padding-top`. No ancestor sets `overflow` on document pages. `REBOOT-01-TECHNICAL-ARCHITECTURE.md`: 15 existing captures embedded across terrain, placement, network, zoning/slope, morphology, flora, agents, weather and variants; the Mermaid diagram is now one vertical spine with short labels. `LEARNING-JOURNEY.md`: 3 → 8 captures (05.1 chain, WORLD-04 terrain seam, 07.1 Invasion and Fusion, GROWTH-01C seam stall, REBOOT-01-M1 12-city world). `DEBUG-LAYERS.md`: 2 → 8 inline captures (Slope & Cliffs, DNA share trace, Weather Debug, Zones, Agents and Debug Flow, Agent Vision, Growth Trace). `scripts/verify-web-03.mjs`: sticky check after an 800 px scroll and an image-load check for the three docs.
+- **Seed / City DNA / key parameters** — All embedded captures are existing files; seeds and DNAs are recorded in each caption. After capture: seed 6202 doc page, 1440 × 900, scrolled 1,600 px. No generator changed.
+- **Entry point + verification method** — `node scripts/verify-markdown-links.mjs`, `npm run build`, `node scripts/verify-web-03.mjs` (headless Edge, `vite preview`, 1440 × 900 and 390 × 844).
+- **Result + checked data** — Links: 261 files, zero broken targets. Build succeeded. Edge 46/46: after `scrollTo(0, 800)` the header top is 0 and the Back bar top is 56 px at both widths, with Back on top of the hit test; architecture 15/15, Learning Journey 8/8 and Debug Layers 8/8 images load. Architecture Mermaid labels render at an effective 15 px (previously the wide left-to-right chart scaled down).
+- **Screenshots** — ![REBOOT-01 Technical Architecture scrolled 1,600 px with the header and Back bar pinned at the top](../assets/screenshots/procedural-mini-world/web-04-sticky-back-after.png)
+- **Confirmed** — Back stays pinned on long documents; every embedded image is a real capture from the archive.
+- **Open issues** — No DNA Blend shader capture exists; Debug Layers uses the Manhattan–Venice share trace instead and says so. **Pending verification:** a dedicated DNA Blend capture.
+- **Review status** — Pending review.
+- **Next single task** — Instructor review of the public final submission.

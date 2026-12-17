@@ -132,6 +132,30 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
   await direct.click('#backButton');
   await direct.waitForTimeout(500);
   check(`${tag} direct-open doc → Back falls back to #archive`, (await direct.evaluate(() => location.hash)) === '#archive' && direct.url().startsWith(base));
+  // 5b. Sticky bars: after scrolling a long doc by 800 px, the header and the Back bar stay pinned at the top.
+  await direct.goto(`${base}/#files?file=./docs/procedural-mini-world/REBOOT-01-TECHNICAL-ARCHITECTURE.md`, { waitUntil: 'networkidle' });
+  await direct.waitForFunction(() => document.querySelector('#fileRendered h1'), null, { timeout: 15000 });
+  await direct.evaluate(() => scrollTo(0, 800));
+  await direct.waitForTimeout(300);
+  const sticky = await direct.evaluate(() => {
+    const bar = document.querySelector('.page-bar').getBoundingClientRect();
+    const header = document.querySelector('.site-header').getBoundingClientRect();
+    const hit = document.elementFromPoint(bar.left + 20, bar.top + bar.height / 2);
+    return { scrollY, barTop: bar.top, headerTop: header.top, headerBottom: header.bottom, backOnTop: !!hit?.closest('.page-bar') };
+  });
+  check(`${tag} sticky: header and ← Back bar pinned after 800 px scroll`, sticky.scrollY >= 790 && sticky.headerTop === 0 && sticky.barTop >= 0 && sticky.barTop < 140 && Math.abs(sticky.barTop - sticky.headerBottom) < 1 && sticky.backOnTop,
+    `scrollY ${Math.round(sticky.scrollY)}, header top ${sticky.headerTop}, bar top ${sticky.barTop}`);
+
+  // 5c. Every screenshot in the three core docs loads.
+  for (const file of ['REBOOT-01-TECHNICAL-ARCHITECTURE.md', 'LEARNING-JOURNEY.md', 'DEBUG-LAYERS.md']) {
+    await direct.goto(`${base}/#files?file=./docs/procedural-mini-world/${file}`, { waitUntil: 'networkidle' });
+    await direct.waitForFunction(() => document.querySelector('#fileRendered h1'), null, { timeout: 15000 });
+    for (const image of await direct.locator('#fileRendered img').all()) await image.scrollIntoViewIfNeeded();
+    await direct.waitForFunction(() => [...document.querySelectorAll('#fileRendered img')].every(img => img.complete), null, { timeout: 20000 }).catch(() => {});
+    const widths = await direct.evaluate(() => [...document.querySelectorAll('#fileRendered img')].map(img => img.naturalWidth));
+    check(`${tag} ${file}: all ${widths.length} screenshots load`, widths.length > 0 && widths.every(w => w > 0), `${widths.filter(w => w > 0).length}/${widths.length} loaded`);
+  }
+
   // 6. Login: the auth button on an archive lab (Firebase) becomes ready, and Back falls back to #archive.
   const directErrors = [];
   direct.on('pageerror', error => directErrors.push(error.message));

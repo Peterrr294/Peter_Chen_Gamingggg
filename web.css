@@ -23,6 +23,7 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; min-height: 100dvh; background: var(--canvas); color: var(--ink); }
+html { scroll-padding-top: calc(var(--header) + var(--bar) + 8px); }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; }
 img { max-width: 100%; }
@@ -47,11 +48,14 @@ img { max-width: 100%; }
 .site-header nav a:hover { color: var(--ink); background: rgba(0, 0, 0, .04); }
 .site-header nav a[aria-current] { color: var(--ink); background: rgba(0, 0, 0, .06); }
 
-/* Page bar: Back on every page except the landing page. */
+/* Page bar: Back on every page except the landing page. Sticks directly under the sticky header while long docs scroll. */
 .page-bar {
+  position: sticky; top: var(--header); z-index: 9;
   display: flex; align-items: center; gap: 12px;
   height: var(--bar); padding: 0 16px;
-  background: var(--paper); border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, .85);
+  backdrop-filter: saturate(180%) blur(12px); -webkit-backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid var(--line);
   font-size: 13px; color: var(--ink-2);
 }
 #sectionTitle { min-width: 0; overflow: hidden; color: var(--ink); font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
