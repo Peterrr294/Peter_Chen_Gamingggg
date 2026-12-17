@@ -5507,3 +5507,20 @@ Starting from the 10 high-priority candidates, complete two-source verification,
 - **Open issues** — **Pending verification** of historic Terrain Seam model authorship and licences recorded as unresolved in the companion. Full-length human screening remains pending.
 - **Review status** — Pending review.
 - **Next single task** — Screen the published final masters.
+
+### REBOOT-01-ARCHIVE — Final review documentation and public entry points
+
+- **Date / Stage / Single question** — 2026-12-16 / REBOOT-01 final submission / Can a reviewer reach the film, playable world, research evidence and disclosures from the public submission?
+- **Reused files or functions** — Final Review Film Companion, REBOOT-01 technical architecture, archived experiment reports and runtime captures, the site’s Files & Notes reader, and the Firebase Hosting workflow.
+- **Changed files + commit or working-tree state** — Added the [submission links](../../SUBMISSION_LINKS.md), [learning journey](./LEARNING-JOURNEY.md) and [debug layers guide](./DEBUG-LAYERS.md). Updated both README tables of contents, the midterm access note, [attributions](../../ATTRIBUTIONS.md), and the Film, Play, Research and Archive routes.
+- **Seed / City DNA / key parameters** — The Research feature shows the REBOOT-01 shared-plan comparison on seed 6202 with Manhattan and Venice and a 40 m lattice. The guides record each historical experiment’s own parameters.
+- **Entry point + verification method** — Open the [site](https://gameeeee-zc626.web.app) and [repository](https://github.com/Peterrr294/Peter_Chen_Gamingggg). Run `node scripts/verify-markdown-links.mjs` and `npm run build`. Use the browser to exercise the review routes and their document targets.
+- **Result + checked data** — The Markdown checker scanned 261 files and found zero broken local targets. The Vite production build succeeded. Edge verified the review links, keyboard focus and layout at 1440, 1024, 768 and 390 px. The browser loaded all five linked documents, played the 210 s film at the final chapter, and loaded the REBOOT-01 canvas. The Research route features the capstone and retains the earlier research entries in the archive.
+- **Screenshots** — REBOOT-01-ARCHIVE at 1440 × 900. The Research page uses the SEG02 capture from seed 6202 with Manhattan and Venice on the shared plan.
+
+  ![Research page with the final review reading order and the REBOOT-01 shared-plan comparison](../assets/screenshots/procedural-mini-world/reboot-01-archive-research-after.png)
+
+- **Confirmed** — The final review documents connect design decisions to recorded experiments, working source and named assets.
+- **Open issues** — Historical model authorship and licences marked unresolved in the attribution register remain **Pending verification**.
+- **Review status** — Pending review.
+- **Next single task** — Instructor review of the public final submission.

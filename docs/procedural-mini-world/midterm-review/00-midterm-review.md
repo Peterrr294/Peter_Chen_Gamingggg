@@ -2,7 +2,7 @@
 
 *Architecture design course · midterm 2026-10-19 · reading time 5–8 minutes. Each section links to a longer chapter if you want more.*
 
-**Open:** [Live site → Mini World](https://gameeeee-zc626.web.app/#miniWorld) · [GitHub repository](https://github.com/Peterrr294/Peter_Chen_Gamingggg) (private, access by invitation) · [Project compass](../FINAL-EXPERIMENT-LOG.md) · [Knowledge base home](../README.md)
+**Open:** [Live site → Mini World](https://gameeeee-zc626.web.app/#miniWorld) · [GitHub repository](https://github.com/Peterrr294/Peter_Chen_Gamingggg) (invitation-only at midterm, public for final review) · [Project compass](../FINAL-EXPERIMENT-LOG.md) · [Knowledge base home](../README.md)
 
 **Full experiment archive (one page, every stage with its screenshots):** [Procedural Mini World — Experiment Archive](../04-experiments/EXP-Procedural-Mini-World/Procedural-Mini-World.md)
 

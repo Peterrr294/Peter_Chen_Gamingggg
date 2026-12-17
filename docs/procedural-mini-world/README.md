@@ -1,12 +1,22 @@
-# Procedural Mini World — Research, Experiments, and Midterm Review
+# A City of Cities — Final Review and Research Archive
+
+## Table of Contents (Ordered by Final Review Priority)
+
+1. **[Live Website](https://gameeeee-zc626.web.app)** · [Final Review Film (3:30)](https://gameeeee-zc626.web.app/#film) · [Interactive REBOOT-01](https://gameeeee-zc626.web.app/#play) · [Public GitHub repository](https://github.com/Peterrr294/Peter_Chen_Gamingggg) — Watch the final review, run the capstone, and browse its source and evidence.
+2. **[Learning Journey](./LEARNING-JOURNEY.md)** — Follow the experiments, failures and design decisions that led from terrain chunks to a shared city plan.
+3. **[Procedural Algorithms & Key Parameters](./REBOOT-01-TECHNICAL-ARCHITECTURE.md)** · [README summary](../../README.md#algorithms-used) — Read the generator stages, spatial controls and reproducible output variants.
+4. **[Debug Layers](./DEBUG-LAYERS.md)** — Read the shader, zoning, agent, weather, growth and historical diagnostic layers with runtime evidence.
+5. **[Non-Procedural / AI / Downloaded Assets Disclosure](../../ATTRIBUTIONS.md)** — Find the source, role and licence status of external work and presentation assets.
+6. **[Final Review Film Companion](./FINAL-REVIEW-COMPANION.md)** — Match the film’s chapters and timecodes to captures, methods and evidence.
+7. **[Full Experiment Index](./EXPERIMENT-INDEX.md)** · [Historical Log](./FINAL-EXPERIMENT-LOG.md) · [Midterm Review](./midterm-review/00-midterm-review.md) — Find the task and commit map, the full experiment record, and the October midterm baseline.
 
 The study notebook of the Procedural Mini World project. Each piece of work is recorded as **research question → hypothesis → experiment → evidence → result → limitation → review decision → next question**. The only authority for stage status is the project compass, [FINAL-EXPERIMENT-LOG.md §1–§5](./FINAL-EXPERIMENT-LOG.md); this page mirrors it and links to the evidence.
 
-The active capstone is [REBOOT-01](../../experiments/reboot-01/). Its [technical architecture](./REBOOT-01-TECHNICAL-ARCHITECTURE.md) documents the generators, controls and reproducible variants. [External assets and attributions](../../ATTRIBUTIONS.md)
+The final capstone is [REBOOT-01](../../experiments/reboot-01/). A shared spatial plan turns terrain constraints and overlapping City DNA fields into local development. The dated checkpoint and status table below preserve the research record through the G-series. [Learning Journey](./LEARNING-JOURNEY.md)
 
 ## 1. Project Question
 
-**Current (from 2026-10-28): A City of Cities — The Emergence of a Plural Urban World through Procedural Growth.**
+**Research framing introduced on 2026-10-28 · A City of Cities — The Emergence of a Plural Urban World through Procedural Growth**
 
 > How can distinct urban identities emerge, expand, and collectively form a world through procedural growth?
 
@@ -18,7 +28,7 @@ Six cities (Venice, Manhattan, Fez, Amsterdam, Lisbon, Chicago) grow as independ
 
 A city's identity is studied as **spatial relations** between terrain, water, streets, plots, and buildings, not as landmarks or a visual copy. The result is a controllable, reproducible, joinable set of rules, not a game. The seed gives reproducible variation inside the rules; the City DNA carries identity. → [Project Foundation](./01-foundation/project-foundation.md)
 
-## 2. Current Review Status
+## 2. Historical Review Status
 
 **Status words used on this page:**
 - **Implemented:** code exists and runs.
@@ -88,7 +98,7 @@ A passing build or verifier is never an *accepted* spatial result. **As of 2026-
 
 ## 3. Start Here
 
-0. **[A City of Cities — Research Compass](./A-City-of-Cities-Research-Compass.md).** The current research framing; read it before the older notes below, which describe the single-chunk chain and the static world. Current stage: [G03a Urban Territory](./A-City-of-Cities/G03a-Urban-Territory.md), after [G02 Procedural Urban Growth](./A-City-of-Cities/G02-Procedural-Urban-Growth.md) (after [G01 Multi-Origin Initialization](./A-City-of-Cities/G01-Multi-Origin-Initialization.md)).
+0. **[A City of Cities — Research Compass](./A-City-of-Cities-Research-Compass.md).** The G-series research framing connects [G01 Multi-Origin Initialization](./A-City-of-Cities/G01-Multi-Origin-Initialization.md), [G02 Procedural Urban Growth](./A-City-of-Cities/G02-Procedural-Urban-Growth.md) and [G03a Urban Territory](./A-City-of-Cities/G03a-Urban-Territory.md).
 0. **[Next session hand-off](./NEXT_SESSION.md).** Current stage, Git commit, public URL, saved World State, open problems, the next single task, and the local start commands. AI feedback on every part of the project: [Project Feedback](./PROJECT-FEEDBACK.md).
 1. **[Project compass](./FINAL-EXPERIMENT-LOG.md), §1 and §5.** Read this first: it defines the question, the stages, and what is in or out of scope right now.
 2. **[Terrain & Water](./03-generative-system/terrain-and-water.md) and [Terrain Analysis](./03-generative-system/terrain-analysis.md).** Everything starts from a city-neutral site, so understand the tile, the four landforms, and how the site is read.

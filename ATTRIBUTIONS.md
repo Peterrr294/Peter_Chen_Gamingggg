@@ -21,6 +21,38 @@ The 12 PNGs in [`experiments/reboot-01/assets/cards/`](./experiments/reboot-01/a
 
 The library also includes authored city descriptions and fixed landmark recipes for its 3D study previews. Those landmark accents use local code that assembles geometric primitives. Their role is illustrative. The capstone's procedural outputs are the terrain, network, parcels, buildings, flora and simulation produced by the runtime rules. [Preview source](./experiments/reboot-01/chunkPreview.js)
 
+The following external references, downloaded assets, AI cover illustrations and film production materials are disclosed as supporting material outside the graded procedural world output.
+
+### Terrain Seam models
+
+| File | Credit and licence | Use |
+| --- | --- | --- |
+| `tiny_tokyo.glb` | *Tiny Tokyo*, Maria Jeffina (roboschka), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Original Sketchfab model](https://sketchfab.com/3d-models/tiny-tokyo-3901104dc8104a348fd2625b58dd7d50) | Placed and uniformly scaled in the historical Japan zone. Appears in Part 02 of the film. |
+| `04.glb`, `05.glb`, `06.glb`, `07.glb`, `08.glb`, `09.glb`, `10.glb`, `11.glb` | Authorship and licence unresolved. | Japan zone building assets in the historical Terrain Seam experiment. |
+| `v_01.glb`, `v_02.glb` | Authorship and licence unresolved. | Venice zone models in the historical Terrain Seam experiment. |
+| `venice_building.glb` | Authorship and licence unresolved. | Listed in the original lab inventory. Use in the final film is unverified. |
+
+The unresolved entries carry no asserted reuse permission. [Terrain Seam placement and inventory](./docs/projects/flavor-clash/terrain-seam-building-scatter.md) · [Historical release asset register](./docs/procedural-mini-world/06-release/release-and-resources.md)
+
+### Final Review film and audio stems
+
+| Segment | Picture and presentation | Audio |
+| --- | --- | --- |
+| [SEG01 · Genesis](./scripts/video/seg01/README.md) | Live REBOOT-01 capture and authored titles. | Project-synthesized music and effects, including pad, sub, pulse, pluck, kick and percussion stems. No narration. [Synthesis source](./scripts/video/seg01/synth-audio.mjs) |
+| [SEG02 · Evolution Through Experimentation](./scripts/video/seg02/CREDITS.md) | Historical captures, annotated diagrams, Terrain Seam assets and live comparisons. | A project-synthesized **132 BPM D-minor** score and effects. Microsoft Zira Desktop supplies the English narration via Windows SAPI. [Music and effects](./scripts/video/seg02/synth-audio.mjs) · [Narration](./scripts/video/seg02/synth-vo.mjs) |
+| [SEG03 · A World in Motion](./scripts/video/seg03/CREDITS.md) | Live REBOOT-01 capture, time-compressed growth passages and authored overlays. | Music rearranges SEG02’s PCM score, effects use seeded synthesis, and English narration uses Microsoft Zira Desktop. [Stem assembly](./scripts/video/seg03/audio.mjs) |
+
+The music and effects are procedural audio made for presentation. The Microsoft Zira voice is external synthesized narration. The final assembly combines the preserved music, SFX and narration stems. [Film companion and assembly notes](./docs/procedural-mini-world/FINAL-REVIEW-COMPANION.md)
+
+### NYC spatial references
+
+These references inform the Manhattan spatial study and its rule hypotheses. The study records pending measurements separately from verified source characteristics. REBOOT-01 builds its island and geometry from the seed and City DNA rules.
+
+- **NYC Open Data Street Centerline** supplies street network and direction reference fields. [Dataset](https://data.cityofnewyork.us/City-Government/Centerline/3mf9-qshr)
+- **NYC Department of City Planning PLUTO and MapPLUTO** supply tax-lot attributes and Digital Tax Map geometry references for area, frontage and building intensity. [PLUTO 25v4 README](https://s-media.nyc.gov/agencies/dcp/assets/files/pdf/data-tools/bytes/pluto_readme.pdf) · [Data dictionary](https://s-media.nyc.gov/agencies/dcp/assets/files/pdf/data-tools/bytes/pluto_datadictionary.pdf)
+- **NYC Open Data Building Footprints** supplies footprint, ground elevation and roof height reference fields. [Dataset](https://data.cityofnewyork.us/City-Government/BUILDING/5zhs-2jue/about_data)
+- **NYC Coastal Zone Map, NYC Map Tiles and USGS 3DEP** provide waterfront, base mapping and elevation context. The Manhattan study also references the historical 1811 Commissioners’ Plan. [Full source register](./docs/procedural-mini-world/research/manhattan-spatial-study.md#4-source-register)
+
 ## Course and design influences
 
 - **Jose Sanchez and Cornell DESIGN 6197/4197, Procedural World Building, Fall 2026.** Course methods inform terrain constraints, world rules, scatter, agent behaviour and City DNA inheritance. The slope limit follows the Class 06 brief.

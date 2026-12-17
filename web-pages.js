@@ -59,9 +59,29 @@ const heading = (title, lead) => { const head = element('header', 'page-head'); 
 
 const nextLink = (href, text) => { const p = element('p', 'next-link'); p.append(link(href, text, 'more')); return p; };
 
+export function finalReviewLinks() {
+  const nav = element('nav', 'review-links');
+  nav.setAttribute('aria-label', 'Final review reading order');
+  const list = element('ol');
+  const entries = [
+    ['Learning Journey', record('LEARNING-JOURNEY.md')],
+    ['Procedural Algorithms & Parameters', record('REBOOT-01-TECHNICAL-ARCHITECTURE.md')],
+    ['Debug Layers', record('DEBUG-LAYERS.md')],
+    ['Non-Procedural & AI Disclosures', '#files?file=./ATTRIBUTIONS.md'],
+    ['Final Review Film Companion', record('FINAL-REVIEW-COMPANION.md')],
+  ];
+  for (const [label, href] of entries) {
+    const item = element('li');
+    item.append(link(href, label));
+    list.append(item);
+  }
+  nav.append(list);
+  return nav;
+}
+
 export function showFilm(content, images) {
   const page = element('section', 'web-page film-page');
-  page.append(heading('A City of Cities — Final Review', 'Is growth the same as evolution? Three parts in 3 minutes 30 seconds: Genesis, Evolution Through Experimentation, and A World in Motion. Every shot of the world is REBOOT-01 running live.'));
+  page.append(heading('A City of Cities — Final Review', 'Is growth the same as evolution? The 3:30 film follows the project from early terrain experiments to live development in REBOOT-01.'));
   const video = element('video', 'film-player');
   video.src = FINAL_FILM;
   video.controls = true;
@@ -80,8 +100,8 @@ export function showFilm(content, images) {
     chapters.append(item);
   });
   const more = element('p', 'links page-note');
-  more.append(link('#play', 'Play the world (REBOOT-01) →', 'more'), link(record('FINAL-REVIEW-COMPANION.md'), 'Companion report', 'more'), link(record('REBOOT-01-TECHNICAL-ARCHITECTURE.md'), 'Technical architecture', 'more'), link(FINAL_FILM, 'Download film (MP4)', 'more'), link(GITHUB, 'GitHub', 'more'));
-  page.append(video, chapters, more);
+  more.append(link('#play', 'Play the world (REBOOT-01) →', 'more'), link(GITHUB, 'Public GitHub repository', 'more'), link(FINAL_FILM, 'Download film (MP4)', 'more'));
+  page.append(video, chapters, more, finalReviewLinks());
   content.append(page);
   return () => { video.pause(); video.removeAttribute('src'); video.load(); };
 }
@@ -140,7 +160,23 @@ export function showCities(content, images) {
 
 export function showResearch(content, images) {
   const page = element('section', 'web-page');
-  page.append(heading('Research', 'How can distinct urban identities emerge, expand, and collectively form a world through procedural growth?'));
+  page.append(heading('Research', 'A City of Cities asks how distinct urban identities can emerge and develop on one shared spatial plan.'), finalReviewLinks());
+  const capstone = element('article', 'research-item');
+  const overview = element('div');
+  overview.append(
+    element('h2', '', 'REBOOT-01 · Shared spatial plan'),
+    element('p', '', 'A seeded island, a shared 40 m warped lattice and twelve City DNAs produce streets, canals and local building forms. Influence decays with distance from each origin. Development commits individual blocks and preserves the existing network around them.'),
+    element('p', '', 'On seed 6202, place Manhattan and Venice within overlapping influence and use DNA Blend to trace their transition. Then compare the streets and frontage parcels in City View. Archipelago saves each island’s seed and development history for replay.'),
+    nextLink('#play', 'Open the interactive capstone →'),
+  );
+  const world = element('img');
+  world.src = images[shot('seg02-revised-framework-after')];
+  world.alt = 'Manhattan’s grid and Venetian canals in a shared generated island';
+  world.loading = 'lazy';
+  capstone.append(overview, world);
+  page.append(capstone);
+  const archive = element('details', 'research-archive');
+  archive.append(element('summary', '', 'Earlier experiments · Terrain Seam through G03b'));
   const legend = element('ul', 'legend');
   for (const [status, note] of Object.entries(STATUS_NOTE)) {
     const item = element('li');
@@ -150,9 +186,7 @@ export function showResearch(content, images) {
   const accepted = element('li');
   accepted.append(element('span', 'tag tag-accepted', 'Accepted'), ' A recorded human review decision. No task has one yet.');
   legend.append(accepted);
-  page.append(legend);
-  const archive = element('details', 'research-archive');
-  archive.append(element('summary', '', 'Research Archive: World Grid, Terrain Seam, City Invasion & Fusion'));
+  archive.append(legend);
   for (const item of RESEARCH) {
     const row = element('article', 'research-item');
     const text = element('div');
@@ -169,15 +203,9 @@ export function showResearch(content, images) {
     image.alt = `${item.title}: real capture`;
     image.loading = 'lazy';
     row.append(text, image);
-    (item.status === 'Historical' ? archive : page).append(row);
+    archive.append(row);
   }
-  const planned = element('article', 'research-item planned-item');
-  const plannedText = element('div');
-  const plannedTitle = element('h2', '', 'Next research ');
-  plannedTitle.append(statusTag('Planned'));
-  plannedText.append(plannedTitle, element('p', 'question', 'Natural encounters in the grown world, and road-first growth inside the multi-city scheduler (proposed G02c, G03c). Not implemented.'));
-  planned.append(plannedText);
-  page.append(planned, archive);
+  page.append(archive);
   const more = element('p', 'links page-note');
   more.append(link(record('README.md'), 'Knowledge base', 'more'), link(record('FINAL-EXPERIMENT-LOG.md'), 'Compass and full log', 'more'), link(record('PROJECT-FEEDBACK.md'), 'AI feedback', 'more'), link(GITHUB, 'GitHub', 'more'));
   page.append(more);
@@ -186,7 +214,10 @@ export function showResearch(content, images) {
 
 export function showArchive(content, sections) {
   const page = element('section', 'web-page');
-  page.append(heading('Archive', 'Earlier course exercises and experiments. All of them still run, and their old links still work.'));
+  page.append(heading('Archive', 'Final review reading and earlier course experiments.'), finalReviewLinks());
+  const records = element('p', 'links');
+  records.append(link(record('EXPERIMENT-INDEX.md'), 'Experiment Index', 'more'), link(record('FINAL-EXPERIMENT-LOG.md'), 'Historical Log', 'more'), link(record('midterm-review/00-midterm-review.md'), 'Midterm Review', 'more'));
+  page.append(records);
   const grid = element('div', 'archive-grid');
   for (const [key, section] of Object.entries(sections)) {
     if (section.main || section.parent) continue;

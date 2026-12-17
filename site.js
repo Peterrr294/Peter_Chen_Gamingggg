@@ -1,5 +1,5 @@
 import { renderMarkdown } from './markdown-viewer.js';
-import { showArchive, showCities, showFilm, showProcess, showResearch } from './web-pages.js';
+import { finalReviewLinks, showArchive, showCities, showFilm, showProcess, showResearch } from './web-pages.js';
 
 // 每个栏目描述它的名称与页面位置；新增页面时先在这里登记。
 export const sections = {
@@ -80,6 +80,7 @@ function showProject(key, section, query = '') {
     }
     project.append(switcher);
   }
+  if (key === 'play') project.append(finalReviewLinks());
   const frame = document.createElement('iframe');
   frame.src = section.filmLink && query ? `${section.page}?${query}` : section.page;
   frame.title = section.title;
@@ -146,7 +147,7 @@ function showFiles(initialPath = './docs/README.md') {
   const select = library.querySelector('select');
   const markdownGroups = [
     ['START HERE', path => path === './README.md' || path === './docs/README.md' || path === './docs/ASSIGNMENT-1-CHECKLIST.md' || path.startsWith('./docs/_meta/')],
-    ['PROCEDURAL MINI WORLD / MIDTERM KNOWLEDGE BASE', path => path.startsWith('./docs/procedural-mini-world/')],
+    ['A CITY OF CITIES / FINAL REVIEW AND RESEARCH ARCHIVE', path => path.startsWith('./docs/procedural-mini-world/')],
     ['EXPLORATION MAPS', path => path === './docs/EXPLORATION-MAP.md'],
     ['PLAYABLE PROJECTS', path => path === './docs/projects/README.md' || path.startsWith('./docs/projects/starlight-run/') || path.startsWith('./docs/projects/flavor-clash/')],
     ['OPEN-SOURCE REFERENCES', path => path === './docs/OPEN_SOURCE_SOURCES.md'],

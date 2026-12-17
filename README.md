@@ -1,8 +1,18 @@
 # Procedural Mini World — A City of Cities
 
+## Table of Contents (Ordered by Final Review Priority)
+
+1. **[Live Website](https://gameeeee-zc626.web.app)** · [Final Review Film (3:30)](https://gameeeee-zc626.web.app/#film) · [Interactive REBOOT-01](https://gameeeee-zc626.web.app/#play) · [Public GitHub repository](https://github.com/Peterrr294/Peter_Chen_Gamingggg) — Watch the final review, run the capstone, and browse its source and evidence.
+2. **[Learning Journey](./docs/procedural-mini-world/LEARNING-JOURNEY.md)** — Follow the experiments, failures and design decisions that led from terrain chunks to a shared city plan.
+3. **[Procedural Algorithms & Key Parameters](./docs/procedural-mini-world/REBOOT-01-TECHNICAL-ARCHITECTURE.md)** · [README summary](#algorithms-used) — Read the generator stages, spatial controls and reproducible output variants.
+4. **[Debug Layers](./docs/procedural-mini-world/DEBUG-LAYERS.md)** — Read the shader, zoning, agent, weather, growth and historical diagnostic layers with runtime evidence.
+5. **[Non-Procedural / AI / Downloaded Assets Disclosure](./ATTRIBUTIONS.md)** — Find the source, role and licence status of external work and presentation assets.
+6. **[Final Review Film Companion](./docs/procedural-mini-world/FINAL-REVIEW-COMPANION.md)** — Match the film’s chapters and timecodes to captures, methods and evidence.
+7. **[Full Experiment Index](./docs/procedural-mini-world/EXPERIMENT-INDEX.md)** · [Historical Log](./docs/procedural-mini-world/FINAL-EXPERIMENT-LOG.md) · [Midterm Review](./docs/procedural-mini-world/midterm-review/00-midterm-review.md) — Find the task and commit map, the full experiment record, and the October midterm baseline.
+
 **REBOOT-01** is the active capstone for Cornell DESIGN 6197/4197, Procedural World Building. Found cities on a seeded island and grow them into a shared street and canal network. Local City DNA shapes the resulting neighbourhoods, from the first roads through to parcels, buildings and flora.
 
-[Capstone source](./experiments/reboot-01/) · [Run locally](#run-locally) · [Technical architecture](./docs/procedural-mini-world/REBOOT-01-TECHNICAL-ARCHITECTURE.md) · **[External assets and attributions](./ATTRIBUTIONS.md)** · [Historical exercises](#exercises)
+[Submission links](./SUBMISSION_LINKS.md) · [Capstone source](./experiments/reboot-01/) · [Run locally](#run-locally) · [Historical exercises](#exercises)
 
 ![Seed 6202 showing Manhattan and Chicago growing alongside the central mountain massif, with the Lab bar visible](./docs/assets/screenshots/procedural-mini-world/reboot-01-slope-gate-fix-after.png)
 
@@ -62,7 +72,7 @@ Main exercises in research order. The full list of ~40 recorded tasks is in the 
 
 Local only = not deployed. Start with `npm install` then `npm run dev` and open `http://localhost:5173` plus the path. Earlier Game Lab studies (Starlight Run, Cellular Noise, Voxel Terrain, Shader Basics, Flavor Clash) are listed in the [documentation catalog](./docs/README.md).
 
-## Learning Journey
+## Research Notes Behind the Learning Journey
 
 1. [Knowledge base home](./docs/procedural-mini-world/README.md): question, status words, and the research path diagrams that explain why each exercise led to the next.
 2. [System Architecture](./docs/procedural-mini-world/03-generative-system/system-architecture.md): the single-chunk chain everything else reuses.
