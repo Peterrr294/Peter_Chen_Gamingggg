@@ -1,6 +1,6 @@
 {
  "task": "REBOOT-01 Node verification",
- "testedAt": "2026-12-01T21:56:25.142Z",
+ "testedAt": "2026-12-17T06:18:07.487Z",
  "node": "v24.20.0",
  "checks": [
   {
@@ -135,9 +135,9 @@
     "cached": "32501c81",
     "mesh": {
      "n": 120,
-     "p50": 0.46,
-     "p95": 3.43,
-     "max": 8.09
+     "p50": 1.44,
+     "p95": 8.88,
+     "max": 12.79
     }
    }
   },
@@ -271,9 +271,9 @@
     "cached": "43297bad",
     "mesh": {
      "n": 120,
-     "p50": 0.51,
-     "p95": 3.66,
-     "max": 7.28
+     "p50": 1.17,
+     "p95": 5.64,
+     "max": 13.24
     }
    }
   },
@@ -396,9 +396,9 @@
     "cached": "954ed26a",
     "mesh": {
      "n": 120,
-     "p50": 0.17,
-     "p95": 1.87,
-     "max": 10.7
+     "p50": 0.57,
+     "p95": 6.28,
+     "max": 14.96
     }
    }
   },
@@ -425,7 +425,7 @@
  ],
  "seeds": {
   "6202": {
-   "initMs": 343.9,
+   "initMs": 398.1,
    "pair": {
     "m": [
      3,
@@ -438,23 +438,23 @@
     "sc": 111.86116015902537
    },
    "foundManhattan": {
-    "ms": 126,
-    "planMs": 45,
+    "ms": 140.6,
+    "planMs": 61.3,
     "blocks": 11
    },
    "foundVenice": {
-    "ms": 222,
-    "planMs": 94.8,
+    "ms": 236.1,
+    "planMs": 103,
     "blocks": 50
    },
    "growth": {
     "steps": 32,
-    "wallMs": 372,
+    "wallMs": 339,
     "developColdMs": {
      "n": 32,
-     "p50": 9.57,
-     "p95": 26.25,
-     "max": 27.18
+     "p50": 9.08,
+     "p95": 23.66,
+     "max": 31.02
     }
    },
    "connected": true,
@@ -701,25 +701,25 @@
     "junctionsManhattanMeetsVenice": 48,
     "blocksBoundedByBothSystems": 55
    },
-   "replayMs": 612,
+   "replayMs": 773,
    "developCachedMs": {
     "n": 32,
-    "p50": 0.29,
-    "p95": 0.68,
-    "max": 0.78
+    "p50": 0.3,
+    "p95": 1.05,
+    "max": 1.38
    },
    "cachedHitShare": 1,
    "meshMsPerBlock": {
     "n": 120,
-    "p50": 0.46,
-    "p95": 3.43,
-    "max": 8.09
+    "p50": 1.44,
+    "p95": 8.88,
+    "max": 12.79
    },
    "blockGenMs": {
     "n": 156,
-    "p50": 1.67,
-    "p95": 11.35,
-    "max": 25.22
+    "p50": 1.59,
+    "p95": 10.36,
+    "max": 22.51
    },
    "requestIndependence": {
     "block": 8331,
@@ -727,10 +727,10 @@
     "reachedFromManhattanSideAfter": 94,
     "reachedFromVeniceSideAfter": 109
    },
-   "heapMB": 57
+   "heapMB": 80
   },
   "6203": {
-   "initMs": 483.6,
+   "initMs": 354.7,
    "pair": {
     "m": [
      5,
@@ -743,23 +743,23 @@
     "sc": 111.86116015902537
    },
    "foundManhattan": {
-    "ms": 68.9,
-    "planMs": 24.7,
+    "ms": 42.6,
+    "planMs": 16.8,
     "blocks": 9
    },
    "foundVenice": {
-    "ms": 131.4,
-    "planMs": 64.5,
+    "ms": 101.1,
+    "planMs": 40.8,
     "blocks": 45
    },
    "growth": {
     "steps": 32,
-    "wallMs": 248,
+    "wallMs": 196,
     "developColdMs": {
      "n": 32,
-     "p50": 5.43,
-     "p95": 18.18,
-     "max": 27.91
+     "p50": 4.71,
+     "p95": 15.06,
+     "max": 18.17
     }
    },
    "connected": true,
@@ -873,30 +873,30 @@
     "junctionsManhattanMeetsVenice": 59,
     "blocksBoundedByBothSystems": 64
    },
-   "replayMs": 1336,
+   "replayMs": 703,
    "developCachedMs": {
     "n": 32,
-    "p50": 0.48,
-    "p95": 0.69,
-    "max": 0.75
+    "p50": 0.27,
+    "p95": 0.79,
+    "max": 0.97
    },
    "cachedHitShare": 1,
    "meshMsPerBlock": {
     "n": 120,
-    "p50": 0.51,
-    "p95": 3.66,
-    "max": 7.28
+    "p50": 1.17,
+    "p95": 5.64,
+    "max": 13.24
    },
    "blockGenMs": {
     "n": 173,
-    "p50": 0.69,
-    "p95": 5.84,
-    "max": 12.01
+    "p50": 0.59,
+    "p95": 5,
+    "max": 9.12
    },
-   "heapMB": 80
+   "heapMB": 99
   },
   "6204": {
-   "initMs": 380.7,
+   "initMs": 328.9,
    "pair": {
     "m": [
      4,
@@ -909,23 +909,23 @@
     "sc": 111.86116015902537
    },
    "foundManhattan": {
-    "ms": 53,
-    "planMs": 21.1,
+    "ms": 77.1,
+    "planMs": 27.9,
     "blocks": 11
    },
    "foundVenice": {
-    "ms": 99.1,
-    "planMs": 46.3,
+    "ms": 112.1,
+    "planMs": 55.3,
     "blocks": 65
    },
    "growth": {
     "steps": 32,
-    "wallMs": 205,
+    "wallMs": 202,
     "developColdMs": {
      "n": 32,
-     "p50": 6.17,
-     "p95": 14.08,
-     "max": 17.22
+     "p50": 5.41,
+     "p95": 17.26,
+     "max": 19.83
     }
    },
    "connected": true,
@@ -1040,27 +1040,27 @@
     "junctionsManhattanMeetsVenice": 85,
     "blocksBoundedByBothSystems": 92
    },
-   "replayMs": 695,
+   "replayMs": 666,
    "developCachedMs": {
     "n": 32,
     "p50": 0.34,
-    "p95": 1.11,
-    "max": 1.14
+    "p95": 0.93,
+    "max": 0.98
    },
    "cachedHitShare": 1,
    "meshMsPerBlock": {
     "n": 120,
-    "p50": 0.17,
-    "p95": 1.87,
-    "max": 10.7
+    "p50": 0.57,
+    "p95": 6.28,
+    "max": 14.96
    },
    "blockGenMs": {
     "n": 204,
-    "p50": 0.39,
-    "p95": 4.84,
-    "max": 7.73
+    "p50": 0.51,
+    "p95": 4.53,
+    "max": 9
    },
-   "heapMB": 100
+   "heapMB": 89
   }
  }
 }

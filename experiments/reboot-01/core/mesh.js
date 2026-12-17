@@ -3,6 +3,7 @@
 // roads extend -> block plate -> parcel lines -> footprints -> extrusion. The page adds the action's start time.
 import { ShapeUtils, Vector2 } from 'three';
 import { heightAt, wetAt, WATER_Y, shoreY } from './terrain.js';
+import { groundY, drapeTriangle } from './surface.js';
 import { C, walkOf, edgeCells, nodeSpokes } from './plan.js';
 import { getCityDNA, CITY_REGISTRY } from './cityRegistry.js';
 import { clamp, lerp, hash01, valueNoise, fbm, smoothstep } from './rng.js';
@@ -203,7 +204,7 @@ const FLOWERS = [[0.80, 0.22, 0.50], [0.93, 0.47, 0.18], [0.95, 0.80, 0.27]]; //
 
 function addTree(B, T, tree, delay) {
   const { x, z, r, h, style } = tree; const sp = treeSpecies(tree);
-  const y0 = heightAt(T, x, z);
+  const y0 = groundY(T, x, z); // ZFIGHT-01: the drawn ground, so the pit never sinks under the draped plate
   const [styleRgb] = sp === 'maple' ? MAPLE_CROWN : TREE_CROWNS[style] ?? TREE_CROWNS['grid-parks'];
   const foliage = SPECIES_RGB[sp] ?? styleRgb; const shaded = foliage.map(c => c * 0.8);
   // normals point away from `ref` (outward for solids, upward for blades); the material is double sided
@@ -634,7 +635,9 @@ function addRooftop(B, part, rgb, roof, capped, delay) {
 // bands around the footprint and its courtyards). Towers, crowns and overhanging eaved roofs get none.
 const BANDED = new Set(['paris', 'barcelona', 'chicago', 'amsterdam']);
 const CORNICE = { out: 0.38, drop: 0.6 }, PLINTH = { out: 0.22, rise: 0.95 };
-function addBands(B, part, wall, delay) {
+// ZFIGHT-01: a band edge whose outer strip lies inside a neighbouring part that reaches the band top (party wall at an
+// equal or taller neighbour) is skipped: its top strip was coplanar with the neighbour's roof and flickered.
+function addBands(B, part, wall, delay, others = []) {
   if (!BANDED.has(part.facadeDna ?? part.dominantDna) || part.role === 'tower' || part.role === 'crown' || part.roofType === 'eaved') return;
   const { y0, y1 } = part; if (y1 - y0 < 4) return;
   const stone = wall.map(c => Math.min(1, c * 1.12 + 0.05)), base = wall.map(c => c * 0.7);
@@ -644,6 +647,8 @@ function addBands(B, part, wall, delay) {
       const o = eaveOutline(pts, sign * out);
       for (let i = 0; i < pts.length; i++) {
         const j = (i + 1) % pts.length; const a = o[i], b = o[j], ia = pts[i], ib = pts[j];
+        const px = (a.x + b.x) / 2 * 0.5 + (ia.x + ib.x) / 2 * 0.5, pz = (a.y + b.y) / 2 * 0.5 + (ia.y + ib.y) / 2 * 0.5;
+        if (others.some(q => q !== part && q.y0 <= hi && q.y1 >= hi - 0.01 && inLoop(q.p, px, pz) && !q.holes.some(h => inLoop(h, px, pz)))) continue;
         // the band faces away from the building: from the facade edge toward its offset edge
         const l = Math.hypot(b.x - a.x, b.y - a.y) || 1; let nx = -(b.y - a.y) / l, nz = (b.x - a.x) / l;
         if (nx * (a.x + b.x - ia.x - ib.x) + nz * (a.y + b.y - ia.y - ib.y) < 0) { nx = -nx; nz = -nz; }
@@ -760,18 +765,23 @@ function addEmbankment(Pl, T, loop, d) {
   const n = loop.length / 2, y0 = WATER_Y - 0.5;
   for (let i = 0; i < n; i++) { const j = (i + 1) % n; const ax = loop[2 * i], az = loop[2 * i + 1], bx = loop[2 * j], bz = loop[2 * j + 1];
     if (Math.min(heightAt(T, ax, az), heightAt(T, bx, bz), heightAt(T, (ax + bx) / 2, (az + bz) / 2)) >= EMBANK_H) continue;
-    const ya = heightAt(T, ax, az) + 0.18, yb = heightAt(T, bx, bz) + 0.18;
+    const ya = groundY(T, ax, az) + 0.18, yb = groundY(T, bx, bz) + 0.18;
     const quad = (t0a, t0b, t1a, t1b, rgb) => { for (const [x, y, z] of [[ax, t0a, az], [bx, t0b, bz], [bx, t1b, bz], [ax, t0a, az], [bx, t1b, bz], [ax, t1a, az]]) Pl.push(x, y, z, ...rgb, d); };
     quad(y0, y0, ya - 0.25, yb - 0.25, EMBANK_RGB); quad(ya - 0.25, yb - 0.25, ya, yb, COPING); }
 }
+// ZFIGHT-01 ground layers above the drawn terrain (render-only): plate 0.18 m; park layers keep their generator order
+// (yOff 0.19..0.22 in 0.005 m steps, verified by verify-reboot-01-parks) but are drawn 2 cm apart (0.21..0.33 m, 1 cm off the 0.22 / 0.26 m tree-pit faces), so two
+// overlapping layers never fall inside one depth-buffer step at City / Explore distance.
+const PLATE_LIFT = 0.18;
+const parkLift = yOff => PLATE_LIFT + 0.03 + 0.02 * Math.round((Math.min(0.22, Math.max(0.19, yOff)) - 0.19) / 0.005);
 // buildings: [x, y, z, nx, ny, nz, r (+ 2 * rhythm on walls), g, b, y0, delay, uWall, wallLen, wallH]   plates: [x, y, z, r, g, b, delay]   lines: [x, y, z, delay]
 export function blockMesh(T, geo, t0 = 0) {
   const trees = geo.trees ?? [];
   const B = new BuildingBuffer(geo.parts.length, trees.length), Pl = new Buf(7), Ln = new Buf(4); const foot = [];
-  for (const pl of geo.plates) { const rgb = PLATE_RGB[geo.type] ?? PLATE_RGB.urban; const { pts, tris } = triangulate(pl.p, pl.holes); for (const tr of tris) for (const k of tr) { const v = pts[k]; Pl.push(v.x, heightAt(T, v.x, v.y) + 0.18, v.y, ...rgb, t0 + STAGE.plate); }
+  for (const pl of geo.plates) { const rgb = PLATE_RGB[geo.type] ?? PLATE_RGB.urban; const { pts, tris } = triangulate(pl.p, pl.holes); for (const tr of tris) drapeTriangle(T, [pts[tr[0]].x, pts[tr[0]].y], [pts[tr[1]].x, pts[tr[1]].y], [pts[tr[2]].x, pts[tr[2]].y], PLATE_LIFT, (x, y, z) => Pl.push(x, y, z, ...rgb, t0 + STAGE.plate));
     if (geo.type !== 'park') for (const loop of [pl.p, ...(pl.holes ?? [])]) addEmbankment(Pl, T, loop, t0 + STAGE.plate); }
-  if (geo.parkDesign?.length) for (const feat of geo.parkDesign) { const { pts, tris } = triangulate(feat.pts, []); for (const tr of tris) for (const k of tr) { const v = pts[k]; Pl.push(v.x, heightAt(T, v.x, v.y) + Math.min(0.22, Math.max(0.19, feat.yOff)), v.y, ...feat.rgb, t0 + STAGE.plate); } }
-  for (const p of geo.parcels) { const n = p.length / 2; for (let i = 0; i < n; i++) { const j = (i + 1) % n; const ax = p[2 * i], az = p[2 * i + 1], bx = p[2 * j], bz = p[2 * j + 1]; Ln.push(ax, heightAt(T, ax, az) + 0.32, az, t0 + STAGE.parcel, bx, heightAt(T, bx, bz) + 0.32, bz, t0 + STAGE.parcel); } }
+  if (geo.parkDesign?.length) for (const feat of geo.parkDesign) { const { pts, tris } = triangulate(feat.pts, []); const lift = parkLift(feat.yOff); for (const tr of tris) drapeTriangle(T, [pts[tr[0]].x, pts[tr[0]].y], [pts[tr[1]].x, pts[tr[1]].y], [pts[tr[2]].x, pts[tr[2]].y], lift, (x, y, z) => Pl.push(x, y, z, ...feat.rgb, t0 + STAGE.plate)); }
+  for (const p of geo.parcels) { const n = p.length / 2; for (let i = 0; i < n; i++) { const j = (i + 1) % n; const ax = p[2 * i], az = p[2 * i + 1], bx = p[2 * j], bz = p[2 * j + 1]; Ln.push(ax, groundY(T, ax, az) + 0.32, az, t0 + STAGE.parcel, bx, groundY(T, bx, bz) + 0.32, bz, t0 + STAGE.parcel); } }
   const parts = geo.parts;
   const stackBirth = new Map();
   const crownBases = new Set(parts.filter(q => q.role === 'crown').map(q => `${q.lot}:${q.y0.toFixed(3)}`));
@@ -795,7 +805,7 @@ export function blockMesh(T, geo, t0 = 0) {
     for (const loop of [part.p, ...part.holes]) { const n = loop.length / 2; for (let i = 0; i < n; i++) { const j = (i + 1) % n; const ax = loop[2 * i], az = loop[2 * i + 1], bx = loop[2 * j], bz = loop[2 * j + 1]; const dx = bx - ax, dz = bz - az; const l = Math.hypot(dx, dz) || 1; const nx = -dz / l, nz = dx / l;
       const wh = part.y1 - part.y0; const v = (x, y, z, u) => B.push(x, y, z, nx, 0, nz, wallRgb, part.y0, d, u, l, wh); v(ax, part.y0, az, 0); v(bx, part.y0, bz, l); v(bx, part.y1, bz, l); v(ax, part.y0, az, 0); v(bx, part.y1, bz, l); v(ax, part.y1, az, 0); } }
     addRoof(B, part, rgb, roof, d);
-    addBands(B, part, rgb, d);
+    addBands(B, part, rgb, d, parts);
     const top = addRooftop(B, part, rgb, roof, crownBases.has(`${part.lot}:${part.y1.toFixed(3)}`), d); if (top) rooftopTally[top]++;
     if (part.role !== 'tower' && part.role !== 'crown') foot.push(part.p.slice()); /* a copy: the original is committed geometry and must never be transferred away */
   });
@@ -803,7 +813,7 @@ export function blockMesh(T, geo, t0 = 0) {
   if (geo.parkProps?.length) {
     for (const pr of geo.parkProps) {
       if (pr.kind !== 'bench') continue;
-      const y = heightAt(T, pr.x, pr.z) + 0.21;
+      const y = groundY(T, pr.x, pr.z) + parkLift(0.19); // bench feet on the park base layer
       const ca = Math.cos(pr.rot), sa = Math.sin(pr.rot);
       const ax = pr.ux * ca + pr.vx * sa, az = pr.uz * ca + pr.vz * sa;
       const bx = -pr.ux * sa + pr.vx * ca, bz = -pr.uz * sa + pr.vz * ca;
@@ -826,7 +836,7 @@ export function blockMesh(T, geo, t0 = 0) {
     }
   }
   const civic = geo.civic === false ? null : civicSite(geo); // before the trees, so the tree slice of the buffer stays last; civic: false = a display copy whose plaza piece is replaced (chunk landmark)
-  if (civic) addCivicPiece(B, civic.kind, civic.x, civic.z, civic.s, heightAt(T, civic.x, civic.z), t0 + STAGE.footprint + 0.5);
+  if (civic) addCivicPiece(B, civic.kind, civic.x, civic.z, civic.s, groundY(T, civic.x, civic.z), t0 + STAGE.footprint + 0.5);
   trees.forEach((tree, idx) => {
     const d = t0 + STAGE.footprint + (idx / trees.length) * 0.45;
     addTree(B, T, tree, d + 0.15);

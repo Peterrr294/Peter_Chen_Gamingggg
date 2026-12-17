@@ -5588,3 +5588,64 @@ Starting from the 10 high-priority candidates, complete two-source verification,
 - **Open issues** — Autoplay on iOS Low Power Mode may stay on the poster (browser policy): **Pending verification** on a real device.
 - **Review status** — Pending review.
 - **Next single task** — Instructor review of the public final submission.
+
+### ZFIGHT-01 — Clipping and depth-fighting flicker in REBOOT-01, settled and during growth (2026-12-17)
+
+- **Question** — Why do surfaces clip and flicker in REBOOT-01 (World, City, Explore and the construction animation), and can every cause be removed without changing the World?
+- **Root causes found** —
+  1. **Depth precision:** fixed camera `near = 1 m`, `far = 40 km`. At World altitude (7 km) one depth step was about 3 m; at City range about 0.13 m, so the 1–20 cm ground layers fought.
+  2. **Block plates cut by terrain:** plates were a few flat triangles between polygon corners at `heightAt + 0.18 m`. The drawn terrain (6 m triangles of `shoreY`) rose through them on convex ground: 6.5% of the plate surface on seed 6202, up to 0.9 m.
+  3. **Road ribbons cut by terrain:** one flat quad per edge. Terrain came through on 0.05% of road surface (seed 6202, up to 0.61 m) and 0.74% (seed 6203, up to 1.66 m).
+  4. **World LOD:** the 18 m World terrain index rose above the 6 m surface that roads and plates rest on (plates 0.3–0.9% of their surface, up to 0.89 m).
+  5. **Growth animation:** the building shader mapped every vertex above `aY0 + 0.35` to exactly that plane at `k = 0`. For 0.3 s and more, every roof, parapet, cornice and rooftop piece of a new building lay on one plane and z-fought. Wall bottoms also floated 0.17 m above the plate once built.
+  6. **Park layers:** drawn 5 mm apart (0.19–0.22 m), which is below one depth step.
+  7. **Cornice bands on party walls:** the 0.38 m cornice top strip was coplanar with an equal-height neighbour's roof.
+  8. **Shadow shimmer:** the shadow frustum followed the camera target continuously, so shadow edges were re-sampled at sub-texel offsets while panning.
+  9. **Rise clipping:** when a world loads, the terrain rises from −18 m through already-committed roads, plates and buildings.
+  10. **Overlay holes:** frontier, zone and hover quads were draped only at their corners, so terrain bumps cut holes in them.
+- **Changes (render-only; no World signature input touched)** —
+  - New `experiments/reboot-01/core/surface.js`: `renderedY` gives the exact drawn terrain triangle height. `clipToRaster` / `drapeTriangle` clip a ground triangle against the raster's x, z and anti-diagonal lines, so each piece lies inside one terrain triangle and is lifted from `max(heightAt, renderedY)`.
+  - `core/mesh.js`: plates and park layers are draped. Park layers are drawn 2 cm apart (0.21–0.33 m) while keeping their generator `yOff`. Parcel lines, coping, tree pits, benches and civic bases use the same ground. Band edges along an equal or taller neighbour are skipped.
+  - `render.js`:
+    - The camera `near` plane follows the camera's height above ground (3%, 0.5–250 m).
+    - The shadow frustum snaps to whole light-space texels.
+    - Growth shader: `p.y = aY0 + min(h, 0.4) + max(h − 0.4, 0) · (0.05 + 0.95k)`. Faces never collapse onto one plane, and the settled geometry is exact.
+    - `carveRoadBed` lowers the three nodes of every drawn terrain triangle that overlaps a road triangle in plan to 0.1 m under it. The overlap uses a 2D separating-axis test. `clearWorld` restores the original heights.
+    - `lodSink` gives each World-LOD vertex a sink, so the 18 m mesh stays at or below the 6 m surface. Both meshes split cells on the same anti-diagonal.
+    - Committed geometry and scatter stay hidden until the island has risen.
+    - Overlay quads are draped and use a polygon offset.
+    - Four unguarded `toNonIndexed()` calls (the boat hull in `render.js`, the icosahedron in `wind.js`) raised console warnings; they are now guarded.
+  - New `scripts/capture-reboot-01-zfight.mjs`.
+- **Seed / City DNA / key parameters** — Seed 6202 (Node probe also 6203). Browser: Venice and Paris founded, 4 waves, then 1 wave frozen mid-growth. World hash `efd1454b` (124 blocks), identical before and after.
+- **Entry point + verification method** — `node scripts/verify-reboot-01.mjs`, `-parks`, `-g2`, `-h2`, `-m1`. `node scripts/capture-reboot-01-zfight.mjs after|before`: headless Edge, Vite, flicker metric. The renderer clock is frozen, the frame is re-rendered with the camera nudged 1–4 mm along its view axis, and pixels changing by more than 40/255 are counted. The before run uses the same script on the previous code. A temporary Node probe (removed) sampled every horizontal plate and road triangle against the drawn terrain.
+- **Result + checked data** —
+  - Node: 27/27 (`verify-reboot-01`), parks 3/3, g2 8/8, m1 8/8, h2 passes (0 carriageway penetrations, 0 clipped windows). All replay and hash checks are unchanged.
+  - Terrain within 5 cm of or above a surface (seeds 6202 / 6203), after the fix: plates 0 of 1.50 M / 1.55 M samples; roads 0 of 178 k / 176 k samples (6 m and 18 m meshes).
+  - Edge 5/5, 0 page, console or WebGL errors. Flicker pixels, worst of 4 nudges at 1600 × 720:
+
+    | View | Before | After |
+    | --- | --- | --- |
+    | World 7 km | 1244 | 37 |
+    | World oblique | 40 | 0 |
+    | City Venice | 77 | 9 |
+    | City Paris | 87 | 34 |
+    | Explore | 15 | 12 |
+    | Mid-growth | 61 | 25 |
+
+  - The remaining ≤ 37 px are antialiased silhouette edges.
+  - Camera `near`: World 210 m, City 7–17 m, Explore 0.5 m.
+  - In the frozen growth frame, 81% of the wave's building vertices are between `k = 0` and `1`, and 3.4% of pixels differ from the same view fully built.
+  - Plate triangle count grows about 42 × (seed 6202: 3,568 → 150,721).
+  - `npm run build` passes.
+- **Screenshots** — City view, seed 6202, Venice and Paris, Painterly:
+
+  ![REBOOT-01 Paris and Venice in City view after the depth and clipping fixes](../assets/screenshots/procedural-mini-world/reboot-01-zfight-fix-after.png)
+
+  Frozen mid-growth frame, same world, camera 420 m at −32°, clock = median building birth of the wave + 0.6 s:
+
+  ![REBOOT-01 mid-growth frame with buildings rising cleanly through the plates](../assets/screenshots/procedural-mini-world/reboot-01-growth-anim-clean.png)
+
+- **Confirmed** — Ground layers no longer interpenetrate the drawn terrain in City or World LOD. Growth frames never collapse faces onto one plane. World, City, Explore and growth flicker are reduced to the antialiasing noise floor. The World is unchanged.
+- **Open issues** — Harbour and island-infrastructure pieces on the 12 m coastal skirt were not probed numerically (visual check only). Road carving lowers terrain nodes up to one cell beside a narrow road on cross-slopes, which reads as a small cut bank. The flicker metric measures depth fighting under camera motion, not human perception: **Pending verification** by a reviewer on a real GPU and display.
+- **Review status** — Pending review.
+- **Next single task** — Instructor review of the public final submission.

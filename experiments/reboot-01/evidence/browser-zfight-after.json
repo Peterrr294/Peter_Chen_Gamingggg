@@ -1,0 +1,211 @@
+{
+ "task": "ZFIGHT-01",
+ "tag": "after",
+ "testedAt": "2026-12-17T06:30:01.076Z",
+ "seed": 6202,
+ "checks": [
+  {
+   "id": "the frozen growth frame really is mid-construction (>= 25% of the wave's building vertices between k = 0 and 1)",
+   "pass": true,
+   "detail": {
+    "added": 8,
+    "c": {
+     "x": 3323.399658203125,
+     "z": 1698.8223876953125
+    },
+    "vertices": 86676,
+    "birthRange": [
+     20.46980094909668,
+     22.077299118041992
+    ],
+    "frozenAt": 22.244800186157228,
+    "midRiseVertexShare": 0.797,
+    "vsSettled": 0.0341
+   }
+  },
+  {
+   "id": "the frozen frame differs visibly from the same view fully built (> 1.5% of pixels)",
+   "pass": true,
+   "detail": 0.0341
+  },
+  {
+   "id": "near plane follows camera height (World >= 100 m, City > 5 m, Explore <= 1 m)",
+   "pass": true,
+   "detail": {
+    "world": 209.965,
+    "worldOblique": 65.473,
+    "cityVenice": 16.596,
+    "cityParis": 10.491,
+    "explore": 0.5,
+    "growth": 6.916
+   }
+  },
+  {
+   "id": "flicker pixels < 0.05% of the frame in every view and mid-growth",
+   "pass": true,
+   "detail": {
+    "world": 37,
+    "worldOblique": 0,
+    "cityVenice": 9,
+    "cityParis": 34,
+    "explore": 12,
+    "growth": 25
+   }
+  },
+  {
+   "id": "0 page / console / WebGL errors",
+   "pass": true,
+   "detail": []
+  }
+ ],
+ "flicker": {
+  "world": {
+   "label": "world 7000 m",
+   "frame": [
+    1600,
+    720
+   ],
+   "near": 209.965,
+   "far": 40000,
+   "camY": 7002.2,
+   "flickerPxMean": 28.5,
+   "flickerPxWorst": 37,
+   "share": 0.000032,
+   "gl": 0
+  },
+  "worldOblique": {
+   "label": "world oblique 3800 m",
+   "frame": [
+    1600,
+    720
+   ],
+   "near": 65.473,
+   "far": 40000,
+   "camY": 2182.1,
+   "flickerPxMean": 0,
+   "flickerPxWorst": 0,
+   "share": 0,
+   "gl": 0
+  },
+  "cityVenice": {
+   "label": "city Venice 900 m",
+   "frame": [
+    1600,
+    720
+   ],
+   "near": 16.596,
+   "far": 40000,
+   "camY": 558,
+   "flickerPxMean": 5.75,
+   "flickerPxWorst": 9,
+   "share": 0.000008,
+   "gl": 0
+  },
+  "cityParis": {
+   "label": "city Paris 700 m",
+   "frame": [
+    1600,
+    720
+   ],
+   "near": 10.491,
+   "far": 40000,
+   "camY": 353.2,
+   "flickerPxMean": 22.75,
+   "flickerPxWorst": 34,
+   "share": 0.00003,
+   "gl": 0
+  },
+  "explore": {
+   "label": "explore street",
+   "frame": [
+    1600,
+    720
+   ],
+   "near": 0.5,
+   "far": 40000,
+   "camY": 4.5,
+   "flickerPxMean": 9,
+   "flickerPxWorst": 12,
+   "share": 0.00001,
+   "gl": 0
+  },
+  "growth": {
+   "label": "mid-growth (frozen)",
+   "frame": [
+    1600,
+    720
+   ],
+   "near": 6.916,
+   "far": 40000,
+   "camY": 232.4,
+   "flickerPxMean": 16.5,
+   "flickerPxWorst": 25,
+   "share": 0.000022,
+   "gl": 0
+  }
+ },
+ "world": {
+  "origins": [
+   "venice",
+   "paris"
+  ],
+  "blocks": 124,
+  "hash": "efd1454b"
+ },
+ "shots": [
+  {
+   "file": "reboot-01-zfight-fix-after.png",
+   "view": "city",
+   "dna": "paris",
+   "camera": {
+    "target": {
+     "gx": 13,
+     "gy": 8,
+     "x": 3456,
+     "z": 2176,
+     "land": 1,
+     "sc": 26.647846615620388
+    },
+    "yawRad": -0.4,
+    "pitchDeg": -30,
+    "dist": 700
+   }
+  },
+  {
+   "file": "reboot-01-growth-anim-clean.png",
+   "view": "city",
+   "frozenAt": 22.244800186157228,
+   "midRiseVertexShare": 0.797,
+   "camera": {
+    "target": {
+     "x": 3323.399658203125,
+     "z": 1698.8223876953125
+    },
+    "yawRad": 0.3,
+    "pitchDeg": -32,
+    "dist": 420
+   }
+  }
+ ],
+ "growth": {
+  "added": 8,
+  "c": {
+   "x": 3323.399658203125,
+   "z": 1698.8223876953125
+  },
+  "vertices": 86676,
+  "birthRange": [
+   20.46980094909668,
+   22.077299118041992
+  ],
+  "frozenAt": 22.244800186157228,
+  "midRiseVertexShare": 0.797,
+  "vsSettled": 0.0341
+ },
+ "gl": {
+  "error": 0,
+  "lost": false,
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+ },
+ "errors": []
+}

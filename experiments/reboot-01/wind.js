@@ -130,7 +130,7 @@ function buildCloudGeo() {
   ];
   const pos = [], nor = [];
   for (const [ox, oy, oz, sx, sy, sz] of puffs) {
-    const g = new THREE.IcosahedronGeometry(1, 1).toNonIndexed();
+    const g = new THREE.IcosahedronGeometry(1, 1); // polyhedra are already non-indexed (toNonIndexed only warned)
     const p = g.getAttribute('position'), n = g.getAttribute('normal');
     for (let i = 0; i < p.count; i++) {
       let x = p.getX(i) * sx + ox, y = p.getY(i) * sy + oy, z = p.getZ(i) * sz + oz;

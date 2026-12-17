@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { WORLD, shoreY, WATER_Y, islandSignedDist, islandHarbors, islandInfrastructure, terrainSample } from './core/terrain.js';
 import { INFLUENCE } from './core/plan.js';
+import { clipToRaster, renderedY } from './core/surface.js';
 import { WeatherSystem, weatherUniforms, WEATHER_SURFACE } from './wind.js';
 
 const DEG = Math.PI / 180; const clamp = (v, a, b) => Math.max(a, Math.min(b, v)); const ease = t => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
@@ -35,10 +36,14 @@ float shimmer(vec2 p){
   float phase = dot(p, vec2(0.18, 0.61)) + 1.7 * sin(dot(p, vec2(0.09, -0.14))) - uWaterTime * 0.95;
   return (smoothstep(0.35, 0.96, sin(phase)) - 0.18) * (1.0 - smoothstep(0.4, 2.0, fwidth(phase)));
 }`;
+// ZFIGHT-01 growth: everything above GROW_BASE (0.4 m, over the 0.18 m plate and 0.21-0.33 m park layers) rises from 5%
+// of its height to 100%, so roofs, parapets, cornices and rooftop pieces never collapse onto ONE plane (the old k = 0 frame
+// flattened every face of a building to aY0 + 0.35 and they z-fought for 0.3 s). Below GROW_BASE the geometry is exact, so
+// walls stand on (and slightly into) the plate instead of floating 0.17 m above it.
 const BUILDING_POSITION = `attribute float aY0; attribute float aBirth; uniform float uTime;
 vec3 buildingPosition(float t, float k) {
-  vec3 p = position;
-  p.y = aY0 + 0.35 + max(position.y - aY0 - 0.35, 0.0) * k;
+  vec3 p = position; float h = position.y - aY0;
+  p.y = aY0 + min(h, 0.4) + max(h - 0.4, 0.0) * (0.05 + 0.95 * k);
   return t < 0.0 ? vec3(p.x, aY0 - 90.0, p.z) : p;
 }`;
 const SKYV = `vec3(${SKY.r.toFixed(3)}, ${SKY.g.toFixed(3)}, ${SKY.b.toFixed(3)})`;
@@ -152,9 +157,14 @@ export function createSun(scene, resolution) {
   return sun;
 }
 
+// ZFIGHT-01: the shadow frustum follows the camera target in whole shadow-map texels (light-space x / y), so panning no
+// longer re-samples every shadow edge at a sub-texel offset (the shimmer / flicker of shadow borders while moving).
+const LIGHT_X = new THREE.Vector3(0, 1, 0).cross(SUN).normalize(), LIGHT_Y = SUN.clone().cross(LIGHT_X).normalize(); const _snap = new THREE.Vector3();
 export function aimSun(sun, target, halfSpan) {
   const { shadow } = sun;
   const camera = shadow.camera;
+  const texel = (2 * halfSpan) / shadow.mapSize.width; const ax = target.dot(LIGHT_X), ay = target.dot(LIGHT_Y);
+  target = _snap.copy(target).addScaledVector(LIGHT_X, Math.round(ax / texel) * texel - ax).addScaledVector(LIGHT_Y, Math.round(ay / texel) * texel - ay);
   if (camera.right === halfSpan && sun.target.position.equals(target)) return;
   sun.target.position.copy(target);
   sun.position.copy(target).addScaledVector(SUN, halfSpan + 280);
@@ -311,12 +321,13 @@ export const MAT = { // P1: exported so the card chunk preview reuses the same s
   // -18 m over 1.8 s (uIslandRise). Founding / development only plays a subtle, self-erasing survey pulse (aReveal): faint
   // fresh contours and a thin front line that exist only inside fully revealed triangles (vRev = 1), so the edge of a reveal
   // disc (aReveal 1e7 next door) never leaves a permanent ring or tint. Card preview keeps uIsland = 0 (survey curtain).
-  terrain: () => { const m = shadowReceiver(`attribute vec3 color; attribute float aReveal; attribute float aWet; attribute float aCoast; uniform float uTime; uniform float uIsland; uniform float uIslandRise; varying vec3 vC; varying vec3 vN; varying float vR; varying vec3 vW; varying float vD; varying float vWet; varying float vY; varying float vCoast; varying vec3 vNx; varying float vRev;
+  terrain: () => { const m = shadowReceiver(`attribute vec3 color; attribute float aReveal; attribute float aWet; attribute float aCoast; attribute float aLodSink; uniform float uLod; uniform float uTime; uniform float uIsland; uniform float uIslandRise; varying vec3 vC; varying vec3 vN; varying float vR; varying vec3 vW; varying float vD; varying float vWet; varying float vY; varying float vCoast; varying vec3 vNx; varying float vRev;
     void main(){ float k = smoothstep(aReveal, aReveal + 0.9, uTime); vec3 p = position; vec3 nn = normal; vCoast = 1e4; vRev = aReveal < 1e6 ? 1.0 : 0.0;
       if (uIsland > 0.5) { vCoast = aCoast; float r = clamp(uIslandRise, 0.0, 1.0); float easeRise = 1.0 - pow(1.0 - r, 3.0);
         float yS = mix(${WATER_Y.toFixed(2)}, position.y, smoothstep(-4.0, 4.0, aCoast)); // ground beyond the island shore is sea
         p.y = mix(-18.0, yS, easeRise); }
       else p.y = mix(-0.6, position.y, k);
+      p.y -= uLod * aLodSink; // ZFIGHT-01: World view's 18 m triangles drop to <= the 6 m surface roads and plates rest on
       vC = color; vWet = aWet; vN = nn; vNx = nn;
       vR = min(aReveal, uTime + 2.0); vW = position; vY = p.y; vec4 mv = modelViewMatrix * vec4(p, 1.0); vD = -mv.z; gl_Position = projectionMatrix * mv; }`,
     `${LIGHT} ${WEATHER_LIGHT} ${WATER} ${GRATICULE} ${VIZ} ${VIZ_TERRAIN} uniform float uGrid; uniform float uTime; uniform float uIsland; uniform float uIslandRise; varying vec3 vC; varying vec3 vN; varying float vR; varying vec3 vW; varying float vD; varying float vWet; varying float vY; varying float vCoast; varying vec3 vNx; varying float vRev;
@@ -390,7 +401,7 @@ export const MAT = { // P1: exported so the card chunk preview reuses the same s
       }
       c = mix(c, vec3(0.30, 0.34, 0.40), gridLine(vW.xz, 256.0, 1.0) * uGrid * 0.24);
       gl_FragColor = vec4(atmosphere(c, vec3(vW.x, vY, vW.z), vD), 1.0); }`, { side: THREE.FrontSide });
-    Object.assign(m.uniforms, { uIsland: { value: 0 }, uIslandRise: { value: 1 } }); return m; },
+    Object.assign(m.uniforms, { uIsland: { value: 0 }, uIslandRise: { value: 1 }, uLod: { value: 0 } }); m.defaultAttributeValues = { ...m.defaultAttributeValues, aLodSink: [0] }; return m; },
 };
 // Island coastline: core/terrain.js islandSignedDist is the single source; setTerrain uploads it per vertex as aCoast.
 
@@ -625,6 +636,7 @@ export class Scene3D {
       const a = j * n + i, b = a + wStep, e = a + n * wStep, f = e + wStep;
       idxWorld[qw] = a; idxWorld[qw + 1] = e; idxWorld[qw + 2] = b; idxWorld[qw + 3] = b; idxWorld[qw + 4] = e; idxWorld[qw + 5] = f; qw += 6;
     }
+    this._terrainLod = { n, wStep, wn }; this._terrainY0 = pos.slice(); // ZFIGHT-01: original heights (road-bed carving is undone by clearWorld)
     this._terrainIdxFull = new THREE.BufferAttribute(idx, 1);
     this._terrainIdxWorld = new THREE.BufferAttribute(idxWorld, 1);
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); const ra = new THREE.BufferAttribute(rev, 1); ra.setUsage(THREE.DynamicDrawUsage); g.setAttribute('aReveal', ra); g.setAttribute('aWet', new THREE.BufferAttribute(wet, 1)); g.setAttribute('aCoast', new THREE.BufferAttribute(coast, 1)); g.setIndex(this.mode === 'world' ? this._terrainIdxWorld : this._terrainIdxFull);
@@ -632,10 +644,50 @@ export class Scene3D {
     const nor = new Float32Array(N * 3); const hy = k => pos[k * 3 + 1];
     for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const k = j * n + i; const dx = (hy(i < n - 1 ? k + 1 : k) - hy(i > 0 ? k - 1 : k)) / ((i > 0 && i < n - 1 ? 2 : 1) * s), dz = (hy(j < n - 1 ? k + n : k) - hy(j > 0 ? k - n : k)) / ((j > 0 && j < n - 1 ? 2 : 1) * s); const l = Math.hypot(dx, 1, dz); nor[k * 3] = -dx / l; nor[k * 3 + 1] = 1 / l; nor[k * 3 + 2] = -dz / l; }
     g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
-    this.terrain = new THREE.Mesh(g, this.mats.terrain); this.terrain.frustumCulled = false; shadowMesh(this.terrain); this.scene.add(this.terrain);
+    g.setAttribute('aLodSink', new THREE.BufferAttribute(new Float32Array(N), 1).setUsage(THREE.DynamicDrawUsage));
+    this.terrain = new THREE.Mesh(g, this.mats.terrain); this.lodSink(0, 0, n - 1, n - 1); this.terrain.frustumCulled = false; shadowMesh(this.terrain); this.scene.add(this.terrain);
     if (this.skirt) { this.scene.remove(this.skirt); this.skirt.geometry.dispose(); } this.skirt = buildSkirt(seed, this.mats.terrain); shadowMesh(this.skirt); this.scene.add(this.skirt);
     this.setHarbors(seed);
     this.wind.setTerrain(T, seed, (x, z) => this.groundAt(x, z));
+  }
+  // ZFIGHT-01: per World-LOD vertex, how far its 18 m triangles rise above the 6 m surface inside the four coarse cells
+  // around it (+2 cm). Both meshes split cells on the same anti-diagonal, so every 6 m triangle lies in one 18 m triangle
+  // and the difference is linear on it: sinking each corner by its max keeps the World mesh <= the 6 m surface everywhere.
+  lodSink(i0, j0, i1, j1) {
+    const L = this._terrainLod; if (!L) return; const { n, wStep: w, wn } = L; const g = this.terrain.geometry; const pos = g.attributes.position.array, sink = g.attributes.aLodSink.array;
+    const y = (i, j) => pos[(j * n + i) * 3 + 1]; const c0 = Math.max(0, Math.floor(i0 / w) - 1), c1 = Math.min(wn - 1, Math.ceil(i1 / w) + 1), r0 = Math.max(0, Math.floor(j0 / w) - 1), r1 = Math.min(wn - 1, Math.ceil(j1 / w) + 1);
+    const cell = new Float32Array((c1 - c0 + 1) * (r1 - r0 + 1));
+    for (let cj = r0; cj <= r1; cj++) for (let ci = c0; ci <= c1; ci++) { const I = ci * w, J = cj * w; const a = y(I, J), b = y(I + w, J), e = y(I, J + w), f = y(I + w, J + w); let m = 0;
+      for (let dj = 0; dj <= w; dj++) for (let di = 0; di <= w; di++) { const u = di / w, t = dj / w; const c = u + t <= 1 ? a + (b - a) * u + (e - a) * t : f + (e - f) * (1 - u) + (b - f) * (1 - t); const d = c - y(I + di, J + dj); if (d > m) m = d; }
+      cell[(cj - r0) * (c1 - c0 + 1) + ci - c0] = m; }
+    for (let cj = r0 + (r0 > 0 ? 1 : 0); cj <= r1 + (r1 === wn - 1 ? 1 : 0); cj++) for (let ci = c0 + (c0 > 0 ? 1 : 0); ci <= c1 + (c1 === wn - 1 ? 1 : 0); ci++) { let m = 0;
+      for (const [x, z] of [[ci - 1, cj - 1], [ci, cj - 1], [ci - 1, cj], [ci, cj]]) if (x >= c0 && x <= c1 && z >= r0 && z <= r1) m = Math.max(m, cell[(z - r0) * (c1 - c0 + 1) + x - c0]);
+      sink[(cj * w) * n + ci * w] = m > 0 ? m + 0.02 : 0; }
+    g.attributes.aLodSink.needsUpdate = true;
+  }
+  // ZFIGHT-01 road bed: a road ribbon is one flat quad between its two nodes, so on convex ground the 6 m terrain rose up to
+  // 0.76 m through it. Every drawn terrain triangle that overlaps a near-horizontal road / pad / canal triangle in plan (2D
+  // separating-axis test) gets its three nodes lowered to 0.1 m under that road triangle's plane, so the drawn terrain is
+  // below the road everywhere under it (linear under linear). Render-only (groundAt and the World keep the true heights);
+  // clearWorld restores the original heights.
+  carveRoadBed(buf, stride = 8) {
+    if (!this.terrain || !this.T) return; const g = this.terrain.geometry, pos = g.attributes.position.array, n = this.T.n, s = this.T.step; let lo = [n, n], hi = [-1, -1];
+    const axes = t => [0, 1, 2].map(k => { const p = t[k], q = t[(k + 1) % 3]; return [q[1] - p[1], p[0] - q[0]]; });
+    const apart = (A, B) => { for (const [nx, nz] of [...axes(A), ...axes(B)]) { let a0 = Infinity, a1 = -Infinity, b0 = Infinity, b1 = -Infinity;
+      for (const p of A) { const d = p[0] * nx + p[1] * nz; a0 = Math.min(a0, d); a1 = Math.max(a1, d); } for (const p of B) { const d = p[0] * nx + p[1] * nz; b0 = Math.min(b0, d); b1 = Math.max(b1, d); }
+      if (a1 < b0 - 1e-6 || b1 < a0 - 1e-6) return true; } return false; };
+    for (let q = 0; q + 3 * stride <= buf.length; q += 3 * stride) {
+      const ax = buf[q], ay = buf[q + 1], az = buf[q + 2], bx = buf[q + stride], by = buf[q + stride + 1], bz = buf[q + stride + 2], cx = buf[q + 2 * stride], cy = buf[q + 2 * stride + 1], cz = buf[q + 2 * stride + 2];
+      const ux = bx - ax, uy = by - ay, uz = bz - az, vx = cx - ax, vy = cy - ay, vz = cz - az; const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; const nl = Math.hypot(nx, ny, nz);
+      if (nl < 1e-9 || Math.abs(ny) < 0.7 * nl) continue; const det = ux * vz - uz * vx; if (Math.abs(det) < 1e-9) continue;
+      const R = [[ax, az], [bx, bz], [cx, cz]];
+      const i0 = Math.max(0, Math.floor(Math.min(ax, bx, cx) / s)), i1 = Math.min(n - 2, Math.floor(Math.max(ax, bx, cx) / s)), j0 = Math.max(0, Math.floor(Math.min(az, bz, cz) / s)), j1 = Math.min(n - 2, Math.floor(Math.max(az, bz, cz) / s));
+      const lower = (i, j) => { const px = i * s - ax, pz = j * s - az; const l1 = (px * vz - pz * vx) / det, l2 = (ux * pz - uz * px) / det; const k = (j * n + i) * 3 + 1; const yp = ay + uy * l1 + vy * l2 - 0.1;
+        if (pos[k] > yp) { pos[k] = yp; if (i < lo[0]) lo[0] = i; if (j < lo[1]) lo[1] = j; if (i > hi[0]) hi[0] = i; if (j > hi[1]) hi[1] = j; } };
+      for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) for (const t of [[[i, j], [i, j + 1], [i + 1, j]], [[i + 1, j], [i, j + 1], [i + 1, j + 1]]]) // render.js cell split
+        if (!apart(R, t.map(([a, b]) => [a * s, b * s]))) for (const [a, b] of t) lower(a, b);
+    }
+    if (hi[0] < 0) return; g.attributes.position.needsUpdate = true; this.lodSink(lo[0], lo[1], hi[0], hi[1]); this.carved = true;
   }
   setHarbors(seed) {
     for (const c of [...this.harbors.children]) { c.traverse(o => { o.geometry?.dispose(); if (o.material && o.material !== this.mats.harbor) o.material.dispose(); }); this.harbors.remove(c); }
@@ -653,13 +705,16 @@ export class Scene3D {
     const hv = q => shoreY(w[q], h[q]); return (hv(k) * (1 - u) + hv(k + 1) * u) * (1 - v) + (hv(k + n) * (1 - u) + hv(k + n + 1) * u) * v; }
   // ---------- committed geometry ----------
   addBlock(b, birth) { this.pools.plate.append(b.plate, birth + b.offset); this.pools.line.append(b.lines, birth + b.offset); this.pools.building.append(b.b, birth + b.offset); this.sun.shadow.needsUpdate = true; }
-  addRoads(buf, birth) { this.pools.road.append(buf, birth); }
+  addRoads(buf, birth) { this.pools.road.append(buf, birth); this.carveRoadBed(buf); }
   setStreetFurniture(buf) { this.pools.furniture.clear(); this.pools.furniture.append(buf, -1); }
-  clearWorld() { for (const p of Object.values(this.pools)) p.clear(); this.overlay.clear(); this.ghost.clear(); this.markers.clear(); this.sun.shadow.needsUpdate = true; }
+  clearWorld() { if (this.carved && this.terrain) { const g = this.terrain.geometry; g.attributes.position.array.set(this._terrainY0); g.attributes.position.needsUpdate = true; this.lodSink(0, 0, this.T.n - 1, this.T.n - 1); this.carved = false; }
+    for (const p of Object.values(this.pools)) p.clear(); this.overlay.clear(); this.ghost.clear(); this.markers.clear(); this.sun.shadow.needsUpdate = true; }
   vertices() { return Object.fromEntries(Object.entries(this.pools).map(([k, p]) => [k, p.vertices])); }
   // ---------- overlays (rebuilt wholesale; small) ----------
   setOverlay(name, obj) { const old = this.overlay.getObjectByName(name); if (old) { this.overlay.remove(old); old.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); }); } if (obj) { obj.name = name; this.overlay.add(obj); } }
-  quadMesh(quads, color, alpha, lift = 0.6) { const p = []; for (const q of quads) for (let c = 0; c < q.length; c += 8) { const v = k => [q[c + 2 * k], this.groundAt(q[c + 2 * k], q[c + 2 * k + 1]) + lift, q[c + 2 * k + 1]]; for (const k of [0, 1, 2, 0, 2, 3]) p.push(...v(k)); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color, transparent: true, opacity: alpha, depthWrite: false, side: THREE.DoubleSide })); m.renderOrder = 2; m.frustumCulled = false; return m; }
+  // ZFIGHT-01: overlay quads are clipped to the drawn 6 m terrain triangles (core/surface.js) so ground bumps no longer cut holes in them
+  quadMesh(quads, color, alpha, lift = 0.6) { const p = []; const T = this.T; for (const q of quads) for (let c = 0; c < q.length; c += 8) { const P = k => [q[c + 2 * k], q[c + 2 * k + 1]];
+      for (const tri of [[P(0), P(1), P(2)], [P(0), P(2), P(3)]]) { if (!T) { for (const [x, z] of tri) p.push(x, this.groundAt(x, z) + lift, z); continue; } for (const [x, z] of clipToRaster(T, tri)) p.push(x, Math.max(renderedY(T, x, z), this.groundAt(x, z)) + lift, z); } } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color, transparent: true, opacity: alpha, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 })); m.renderOrder = 2; m.frustumCulled = false; return m; }
   // outer boundary of a set of cell quads (edges shared by two quads are interior and dropped) as a crisp ink line
   quadOutline(quads, color, alpha, lift = 0.9) { const e = new Map(); const key = (x, z) => `${Math.round(x * 10)},${Math.round(z * 10)}`;
     for (const q of quads) for (let c = 0; c < q.length; c += 8) for (let k = 0; k < 4; k++) { const a = c + 2 * k, b = c + 2 * ((k + 1) % 4); const ka = key(q[a], q[a + 1]), kb = key(q[b], q[b + 1]); const id = ka < kb ? ka + '|' + kb : kb + '|' + ka; const v = e.get(id); if (v) v.n++; else e.set(id, { n: 1, s: [q[a], q[a + 1], q[b], q[b + 1]] }); }
@@ -672,7 +727,11 @@ export class Scene3D {
   pin(x, z, color, h = 70) { const g = new THREE.CylinderGeometry(2.2, 2.2, h, 8); g.translate(0, h / 2, 0); const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color })); m.position.set(x, this.groundAt(x, z), z); const top = new THREE.Mesh(new THREE.SphereGeometry(9, 16, 12), new THREE.MeshBasicMaterial({ color })); top.position.set(x, this.groundAt(x, z) + h, z); const gr = new THREE.Group(); gr.add(m, top); return gr; }
   // ---------- camera ----------
   orbitPose(o) { const f = fwd(o.yaw, o.pitch); return { x: o.target.x - f.x * o.dist, y: o.target.y - f.y * o.dist, z: o.target.z - f.z * o.dist, yaw: o.yaw, pitch: o.pitch }; }
-  applyPose(p = this.pose) { this.camera.position.set(p.x, p.y, p.z); this.camera.rotation.set(p.pitch, -p.yaw, 0, 'YXZ'); this.camera.updateMatrixWorld(); this.syncViewLOD(); }
+  // ZFIGHT-01 depth precision: a fixed near = 1 m with far = 40 km left ~3 m depth steps at World altitude (7 km) and ~0.13 m
+  // at City range, so 0.01-0.2 m layers (terrain / plate / park / road / pad) fought. near follows the camera height above the
+  // ground (3%, 0.5..250 m): nothing can be closer than that, and the step at 7 km drops to ~1.4 cm, at 1.5 km to ~5 mm.
+  applyPose(p = this.pose) { const near = clamp(0.03 * (p.y - this.groundAt(p.x, p.z)), 0.5, 250); if (Math.abs(near - this.camera.near) > 1e-3 * near) { this.camera.near = near; this.camera.updateProjectionMatrix(); }
+    this.camera.position.set(p.x, p.y, p.z); this.camera.rotation.set(p.pitch, -p.yaw, 0, 'YXZ'); this.camera.updateMatrixWorld(); this.syncViewLOD(); }
   setOrbit(o, ms = 0, label = 'camera') { this.orbit = { target: o.target.clone ? o.target.clone() : new THREE.Vector3(o.target.x, o.target.y ?? 0, o.target.z), yaw: o.yaw, pitch: o.pitch, dist: o.dist }; this.orbit.target.y = this.groundAt(this.orbit.target.x, this.orbit.target.z); const to = this.orbitPose(this.orbit); if (ms) this.transition(to, ms, label); else { this.tween = null; this.pose = to; this.applyPose(); } }
   transition(to, ms, label) { this.tween = { from: { ...this.pose }, to, t0: performance.now(), ms, label, frames: [] }; }
   stepTween(now) { const tw = this.tween; if (!tw) return; const k = Math.min(1, (now - tw.t0) / tw.ms); const e = ease(k); const a = tw.from, b = tw.to; this.pose = { x: a.x + (b.x - a.x) * e, y: a.y + (b.y - a.y) * e, z: a.z + (b.z - a.z) * e, yaw: a.yaw + wrap(b.yaw - a.yaw) * e, pitch: a.pitch + (b.pitch - a.pitch) * e }; this.applyPose(); if (k >= 1) this.tween = null; }
@@ -697,6 +756,8 @@ export class Scene3D {
     const waterTime = this.reducedMotion.matches ? 0 : this.simClock ?? t; // PWB time control drives the water when set
     this.mats.terrain.uniforms.uWaterTime.value = this.mats.road.uniforms.uWaterTime.value = this.sea.mat.uniforms.uWaterTime.value = waterTime;
     this.mats.terrain.uniforms.uIslandRise.value = this.islandRise(t); this.harbors.visible = this.islandRise(t) > 0.95;
+    const risen = this.harbors.visible; for (const [k, p] of Object.entries(this.pools)) if (p.obj) p.obj.visible = risen && !(k === 'furniture' && this.mode === 'world');
+    if (risen !== this.risen) { this.risen = risen; if (this.scatter) { if (risen) this.syncViewLOD(true); else for (const M of this.scatter) M.visible = false; } } // ZFIGHT-01: committed roads / plates / buildings wait for the rising terrain instead of being crossed by it
     const target = this.mode === 'explore' ? this.walkSunTarget.set(this.pose.x, this.pose.y - 1.7, this.pose.z) : this.orbit.target;
     aimSun(this.sun, target, this.mode === 'world' ? 2400 : 650);
     if (this.shadowTime <= this.pools.building.lastBirth + 1.2) this.sun.shadow.needsUpdate = true;
@@ -774,18 +835,18 @@ export class Scene3D {
       const g = new THREE.BoxGeometry(w, h, l);
       if (rx) g.rotateX(rx);
       g.translate(x, y + h / 2, z);
-      return paint(g.toNonIndexed(), rgb);
+      return paint(g.index ? g.toNonIndexed() : g, rgb);
     };
     const cyl = (rt, rb, h, seg, x, y, z, rgb = [1, 1, 1], rx = 0, ry = 0, rz = 0) => {
       const g = new THREE.CylinderGeometry(rt, rb, h, seg);
       if (rx) g.rotateX(rx); if (ry) g.rotateY(ry); if (rz) g.rotateZ(rz);
       g.translate(x, y, z);
-      return paint(g.toNonIndexed(), rgb);
+      return paint(g.index ? g.toNonIndexed() : g, rgb);
     };
     const sph = (r, x, y, z, rgb = [1, 1, 1], sx = 1, sy = 1, sz = 1) => {
       const g = new THREE.SphereGeometry(r, 10, 8);
       g.scale(sx, sy, sz); g.translate(x, y, z);
-      return paint(g.toNonIndexed(), rgb);
+      return paint(g.index ? g.toNonIndexed() : g, rgb);
     };
     const merge = (...gs) => {
       const pos = [], nor = [], clr = [];
@@ -894,7 +955,7 @@ export class Scene3D {
 
     // boat: 5.4 m hull, beam 1.8 m, bow tapers over the front 1.5 m to a point at -2.7 m; canopy 1.2 x 1.4 x 0.7 m aft
     const hs = new THREE.Shape(); hs.moveTo(-0.9, 2.7); hs.lineTo(0.9, 2.7); hs.lineTo(0.9, -1.2); hs.lineTo(0, -2.7); hs.lineTo(-0.9, -1.2); hs.closePath();
-    const hull = paint(new THREE.ExtrudeGeometry(hs, { depth: 0.55, bevelEnabled: false }).rotateX(Math.PI / 2).translate(0, 0.55, 0).toNonIndexed(), [1, 1, 1]);
+    const hull = paint(new THREE.ExtrudeGeometry(hs, { depth: 0.55, bevelEnabled: false }).rotateX(Math.PI / 2).translate(0, 0.55, 0), [1, 1, 1]); // ExtrudeGeometry is already non-indexed
     const canopy = merge(box(1.3, 0.08, 2.0, 0, 1.2, 0.9), box(0.08, 0.65, 0.08, 0.6, 0.55, 0), box(0.08, 0.65, 0.08, -0.6, 0.55, 0), box(0.08, 0.65, 0.08, 0.6, 0.55, 1.8), box(0.08, 0.65, 0.08, -0.6, 0.55, 1.8), box(1.2, 0.35, 0.9, 0, 0.55, 1.2));
     const lit = this._agentMat ?? (this._agentMat = new THREE.MeshLambertMaterial({ color: 0xffffff, vertexColors: true }));
     // [geometry, mode, variant (-1 = all), fixed colour or null (= agent colour)]
@@ -1118,11 +1179,12 @@ export class Scene3D {
     this._lodMode = mode;
     if (mode === 'explore') this._lodCam = { x: cam.x, z: cam.z };
     // Toggle sub-pixel street furniture in World view to save GPU triangles
-    if (this.pools?.furniture?.obj) this.pools.furniture.obj.visible = mode !== 'world';
+    if (this.pools?.furniture?.obj) this.pools.furniture.obj.visible = mode !== 'world' && this.risen !== false;
     const isWorld = mode === 'world', isExplore = mode === 'explore';
     if (this.terrain?.geometry && this._terrainIdxFull && this._terrainIdxWorld) {
       const want = isWorld ? this._terrainIdxWorld : this._terrainIdxFull;
       if (this.terrain.geometry.getIndex() !== want) { this.terrain.geometry.setIndex(want); this.sun.shadow.needsUpdate = true; }
+      this.mats.terrain.uniforms.uLod.value = isWorld ? 1 : 0;
     }
     const sites = this._scatterSites, idx = this._scatterIdx;
     if (!sites || !idx) return;
@@ -1133,7 +1195,7 @@ export class Scene3D {
       M.geometry = isWorld ? u.gWorld : isExplore ? u.gExplore : u.gCity;
       M.castShadow = !isWorld && u.kind !== 2 && u.kind !== 8;
       // Hide sub-pixel ground clutter (rocks, bushes, reeds, grass) in World view
-      M.visible = isWorld ? (u.kind >= 3 && u.kind <= 7) : isExplore ? true : (u.kind !== 8);
+      M.visible = this.risen !== false && (isWorld ? (u.kind >= 3 && u.kind <= 7) : isExplore ? true : (u.kind !== 8));
       byKind[u.kind].push(k);
     }
     const n = new Array(this.scatter.length).fill(0);
