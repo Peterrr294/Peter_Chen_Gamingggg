@@ -59,20 +59,22 @@ const heading = (title, lead) => { const head = element('header', 'page-head'); 
 
 const nextLink = (href, text) => { const p = element('p', 'next-link'); p.append(link(href, text, 'more')); return p; };
 
-export function finalReviewLinks() {
-  const nav = element('nav', 'review-links');
+export function finalReviewLinks({ summaries = true } = {}) {
+  const nav = element('nav', summaries ? 'review-links detailed' : 'review-links');
   nav.setAttribute('aria-label', 'Final review reading order');
   const list = element('ol');
   const entries = [
-    ['Learning Journey', record('LEARNING-JOURNEY.md')],
-    ['Procedural Algorithms & Parameters', record('REBOOT-01-TECHNICAL-ARCHITECTURE.md')],
-    ['Debug Layers', record('DEBUG-LAYERS.md')],
-    ['Non-Procedural & AI Disclosures', '#files?file=./ATTRIBUTIONS.md'],
-    ['Final Review Film Companion', record('FINAL-REVIEW-COMPANION.md')],
+    ['Learning Journey', record('LEARNING-JOURNEY.md'), 'Where the project started, what it learned, what went wrong and where it ended up, with linked evidence.'],
+    ['Procedural Algorithms & Parameters', record('REBOOT-01-TECHNICAL-ARCHITECTURE.md'), 'Generator stages from terrain to flora, their key spatial parameters and the reproducible output variants.'],
+    ['Debug Layers', record('DEBUG-LAYERS.md'), 'Shader views and zoning, agent, weather and growth traces used to inspect the simulation, with runtime captures.'],
+    ['Non-Procedural & AI Disclosures', '#files?file=./ATTRIBUTIONS.md', 'Downloaded models, AI-generated card covers, AI coding assistance and narration, outside the graded procedural output.'],
+    ['Final Review Film Companion', record('FINAL-REVIEW-COMPANION.md'), 'The 3:30 film chapter by chapter, matched to timecodes, captures and methods.'],
   ];
-  for (const [label, href] of entries) {
+  for (const [label, href, summary] of entries) {
     const item = element('li');
-    item.append(link(href, label));
+    const anchor = link(href, label);
+    if (summaries) item.append(anchor, element('span', '', summary));
+    else { anchor.title = summary; item.append(anchor); }
     list.append(item);
   }
   nav.append(list);

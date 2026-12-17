@@ -65,6 +65,10 @@ body[data-main="on"] .project-frame { height: calc(100dvh - 57px); }
 .review-links a { display: inline-flex; min-height: 44px; align-items: center; color: var(--ink); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
 .review-links a:hover { text-decoration-thickness: 2px; }
 .review-links a:focus-visible { outline: 2px solid #2f5d7c; outline-offset: 2px; border-radius: 2px; }
+.review-links.detailed ol { flex: 1 1 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 6px 22px; padding-block: 10px 14px; }
+.review-links.detailed li { display: flex; flex-direction: column; }
+.review-links.detailed a { min-height: 32px; padding: 0; font-weight: 600; background: none; }
+.review-links.detailed span { color: var(--ink-2); font-size: 12px; line-height: 1.45; }
 .project-view > .review-links { margin: 0; padding-inline: clamp(16px, 3vw, 32px); }
 body[data-section="play"] .project-frame { height: calc(100dvh - 145px); }
 @media (max-width: 700px) {

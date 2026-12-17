@@ -80,7 +80,7 @@ function showProject(key, section, query = '') {
     }
     project.append(switcher);
   }
-  if (key === 'play') project.append(finalReviewLinks());
+  if (key === 'play') project.append(finalReviewLinks({ summaries: false }));
   const frame = document.createElement('iframe');
   frame.src = section.filmLink && query ? `${section.page}?${query}` : section.page;
   frame.title = section.title;
