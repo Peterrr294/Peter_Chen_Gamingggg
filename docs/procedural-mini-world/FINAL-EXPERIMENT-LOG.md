@@ -5524,3 +5524,20 @@ Starting from the 10 high-priority candidates, complete two-source verification,
 - **Open issues** — Historical model authorship and licences marked unresolved in the attribution register remain **Pending verification**.
 - **Review status** — Pending review.
 - **Next single task** — Instructor review of the public final submission.
+
+### WEB-02 — Game-first landing page and three-tab navigation
+
+- **Date / Stage / Single question** — 2026-12-16 / REBOOT-01 final submission / Does the first page explain the final game and lead a visitor into playing it, with no more than three navigation tabs?
+- **Reused files or functions** — `site.js` router and sections table, `web-pages.js` (`finalReviewLinks`, `showFilm`, archive cards), `web.css` visual system, existing REBOOT-01 runtime captures.
+- **Changed files + commit or working-tree state** — `index.html` (nav reduced to Play / Film / Archive; separate Archive link removed), `site.js` (new `#home` landing; old procedural film moved to `#tour`; `#home?stage=…` and `#home?city=…` redirect to `#tour`; tab highlight by `nav`), `web-pages.js` (`showHome`, consolidated `showArchive` with an "Earlier course experiments" section), `web.css`. Committed on `experiment/procedural-growing-world`.
+- **Seed / City DNA / key parameters** — Hero capture: seed 6202 with all twelve DNAs founded. No generator changed.
+- **Entry point + verification method** — <https://gameeeee-zc626.web.app>. `npm run build`, `node scripts/verify-markdown-links.mjs`, and a headless Edge check against `vite preview` at 1440 and 390 px.
+- **Result + checked data** — Build succeeded; 261 Markdown files, zero broken targets. Edge 40/40: 3 nav links; `#home` introduces REBOOT-01 with a three-step guide; Start Playing opens `#play` and renders the REBOOT-01 canvas; `#film`, `#archive` and nine legacy routes resolve with the correct active tab; zero horizontal overflow; zero console or page errors.
+- **Screenshots** — WEB-02 at 1440 × 900, seed 6202, twelve DNAs.
+
+  ![Landing page with the game introduction, Start Playing button and three-step guide](../assets/screenshots/procedural-mini-world/web-02-landing-home-after.png)
+
+- **Confirmed** — The landing page leads with the final game; earlier experiments stay reachable from Archive.
+- **Open issues** — None found in the checks above.
+- **Review status** — Pending review.
+- **Next single task** — Instructor review of the public final submission.

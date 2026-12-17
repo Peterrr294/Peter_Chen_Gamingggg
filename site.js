@@ -1,18 +1,21 @@
 import { renderMarkdown } from './markdown-viewer.js';
-import { finalReviewLinks, showArchive, showCities, showFilm, showProcess, showResearch } from './web-pages.js';
+import { finalReviewLinks, showArchive, showCities, showFilm, showHome, showProcess, showResearch } from './web-pages.js';
 
 // 每个栏目描述它的名称与页面位置；新增页面时先在这里登记。
 export const sections = {
-  // WEB-01 main structure (main: true). Everything else stays reachable at its old hash through the Archive.
-  home: { title: 'A CITY OF CITIES', page: './experiments/procedural-film/index.html', main: true, filmLink: true },
+  // Three top-level tabs: Play (#home landing, #play game), Film, Archive. nav names the tab a section highlights; every
+  // other section (legacy experiments, files) falls under Archive. Old hashes all still resolve.
+  home: { title: 'A CITY OF CITIES / REBOOT-01', main: true, nav: 'home' },
   // Final review: the 3:30 film (1080p web edition) and the playable REBOOT-01 world it was recorded from.
   film: { title: 'FINAL REVIEW FILM / 3:30', main: true },
-  play: { title: 'PLAYABLE WORLD / REBOOT-01', page: './experiments/reboot-01/index.html', main: true, keepBar: true },
+  play: { title: 'PLAYABLE WORLD / REBOOT-01', page: './experiments/reboot-01/index.html', main: true, keepBar: true, nav: 'home' },
+  archive: { title: 'ARCHIVE', main: true },
+  // WEB-01 pages, now reached from the Archive. #home?stage=… / #home?city=… links redirect to #tour.
+  tour: { title: 'PROCEDURAL FILM / WEB-01 GUIDED TOUR', page: './experiments/procedural-film/index.html', main: true, filmLink: true },
   process: { title: 'THE PROCESS', main: true },
   cities: { title: 'URBAN IDENTITIES', main: true },
   research: { title: 'RESEARCH', main: true },
-  archive: { title: 'ARCHIVE', main: true },
-  world: { title: 'EXPLORE THE WORLD / PROTOTYPE: SIX ORIGINS AND GROWTH', page: './experiments/city-of-cities/index.html', main: true, navKey: 'home', keepBar: true },
+  world: { title: 'EXPLORE THE WORLD / PROTOTYPE: SIX ORIGINS AND GROWTH', page: './experiments/city-of-cities/index.html', main: true, keepBar: true },
   miniWorld: { title: 'PROCEDURAL MINI WORLD / 3 × 3 WORLD GRID', navLabel: '3 × 3 WORLD GRID', page: './experiments/world-grid/index.html', description: 'Nine 1024 m chunks: seed terrain, City DNA per slot, roads, parcels, buildings, and harmonised seams.' },
   seedTerrain: { title: 'PROCEDURAL MINI WORLD / SINGLE CHUNK', navLabel: 'SINGLE CHUNK', page: './experiments/seed-terrain/index.html', description: 'One seed-terrain chunk through the full chain: terrain fields, City DNA match, network, blocks, parcels, buildings.', parent: 'miniWorld' },
   manhattanTerrain: { title: 'MANHATTAN TERRAIN / GREYBOX', page: './experiments/manhattan-terrain-greybox/index.html', description: 'Earlier seeded Manhattan terrain, water, slope, and buildability study.', parent: 'miniWorld' },
@@ -270,6 +273,8 @@ function navigate() {
   const queryStart = fragment.indexOf('?');
   const requested = (queryStart === -1 ? fragment : fragment.slice(0, queryStart)) || 'home';
   const query = new URLSearchParams(queryStart === -1 ? '' : fragment.slice(queryStart + 1));
+  // Links from before the landing page pointed #home?stage=… or #home?city=… at the WEB-01 film; send them to #tour.
+  if (requested === 'home' && queryStart !== -1) { location.replace('#tour' + fragment.slice(queryStart)); return; }
   const key = Object.hasOwn(sections, requested) ? requested : 'home';
   if (fragment === activeFragment && key === activeSection) return;
   activeFragment = fragment;
@@ -282,13 +287,13 @@ function navigate() {
   content.replaceChildren();
   title.textContent = section.title;
   document.title = key === 'home' ? 'A City of Cities' : `${section.title} — A City of Cities`;
-  const navKey = section.navKey ?? (section.main ? key : 'archive');
+  const navKey = section.nav ?? (key === 'film' ? 'film' : 'archive');
   document.body.dataset.section = key;
   document.body.dataset.main = section.main && !section.keepBar ? 'on' : 'off';
   document.body.dataset.auth = section.main ? 'off' : 'on';
   document.querySelector('.auth-panel').hidden = Boolean(section.main);
   if (!section.main) startAuth();
-  document.querySelectorAll('.site-header nav a, .site-header .archive-link').forEach(link => {
+  document.querySelectorAll('.site-header nav a').forEach(link => {
     if (link.hash === '#' + navKey) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });
@@ -296,7 +301,8 @@ function navigate() {
   if (section.page) {
     openPage.href = section.page;
     showProject(key, section, queryStart === -1 ? '' : fragment.slice(queryStart + 1));
-  } else if (key === 'film') cleanup = showFilm(content, documentImages);
+  } else if (key === 'home') showHome(content, documentImages);
+  else if (key === 'film') cleanup = showFilm(content, documentImages);
   else if (key === 'process') showProcess(content, documentImages);
   else if (key === 'cities') showCities(content, documentImages);
   else if (key === 'research') showResearch(content, documentImages);

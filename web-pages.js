@@ -18,15 +18,15 @@ const STATUS_NOTE = {
 };
 
 export const PROCESS = [
-  { title: 'Terrain', line: 'A city-neutral height field, water and slope.', image: 'web01-film-terrain-after', status: 'Verified', link: '#home?stage=1', action: 'Watch in the film' },
-  { title: 'Terrain Analysis', line: 'The site is read before any city exists.', image: 'web01-film-analysis-after', status: 'Verified', link: '#home?stage=2', action: 'Watch in the film' },
-  { title: 'Road Network', line: 'City DNA decides how streets grow on this site.', image: 'web01-film-roads-after', status: 'Verified', link: '#home?stage=3', action: 'Watch in the film' },
-  { title: 'Urban Blocks', line: 'Land enclosed by the finished roads.', image: 'web01-film-blocks-after', status: 'Verified', link: '#home?stage=4', action: 'Watch in the film' },
-  { title: 'Parcels', line: 'Blocks divide into lots that front a road.', image: 'web01-film-parcels-after', status: 'Verified', link: '#home?stage=5', action: 'Watch in the film' },
-  { title: 'Buildings', line: 'Volumes extrude from real footprints.', image: 'web01-film-buildings-after', status: 'Verified', link: '#home?stage=6', action: 'Watch in the film' },
-  { title: 'Six Urban Origins', line: 'Six cities placed by terrain suitability in one recorded world.', image: 'web01-film-origins-after', status: 'Verified', link: '#home?stage=7', action: 'Watch in the film' },
-  { title: 'Procedural Urban Growth', line: 'Thirty recorded growth steps, world seed 6201.', image: 'web01-film-growth-after', status: 'Prototype', link: '#home?stage=8', action: 'Watch in the film' },
-  { title: 'Urban Encounter', line: 'A controlled experiment: Chicago and Fez, placed by hand. Natural encounters are planned.', image: 'web01-film-encounter-after', status: 'Controlled Experiment', link: '#home?stage=9', action: 'Watch in the film' },
+  { title: 'Terrain', line: 'A city-neutral height field, water and slope.', image: 'web01-film-terrain-after', status: 'Verified', link: '#tour?stage=1', action: 'Watch in the film' },
+  { title: 'Terrain Analysis', line: 'The site is read before any city exists.', image: 'web01-film-analysis-after', status: 'Verified', link: '#tour?stage=2', action: 'Watch in the film' },
+  { title: 'Road Network', line: 'City DNA decides how streets grow on this site.', image: 'web01-film-roads-after', status: 'Verified', link: '#tour?stage=3', action: 'Watch in the film' },
+  { title: 'Urban Blocks', line: 'Land enclosed by the finished roads.', image: 'web01-film-blocks-after', status: 'Verified', link: '#tour?stage=4', action: 'Watch in the film' },
+  { title: 'Parcels', line: 'Blocks divide into lots that front a road.', image: 'web01-film-parcels-after', status: 'Verified', link: '#tour?stage=5', action: 'Watch in the film' },
+  { title: 'Buildings', line: 'Volumes extrude from real footprints.', image: 'web01-film-buildings-after', status: 'Verified', link: '#tour?stage=6', action: 'Watch in the film' },
+  { title: 'Six Urban Origins', line: 'Six cities placed by terrain suitability in one recorded world.', image: 'web01-film-origins-after', status: 'Verified', link: '#tour?stage=7', action: 'Watch in the film' },
+  { title: 'Procedural Urban Growth', line: 'Thirty recorded growth steps, world seed 6201.', image: 'web01-film-growth-after', status: 'Prototype', link: '#tour?stage=8', action: 'Watch in the film' },
+  { title: 'Urban Encounter', line: 'A controlled experiment: Chicago and Fez, placed by hand. Natural encounters are planned.', image: 'web01-film-encounter-after', status: 'Controlled Experiment', link: '#tour?stage=9', action: 'Watch in the film' },
 ];
 
 // Values: experiments/seed-terrain/evidence/city-dna-comparison.json (`suitable` terrain of each DNA, 06.1 run). scripts/verify-procedural-film.mjs checks them.
@@ -42,7 +42,7 @@ export const CITIES = [
 export const RESEARCH = [
   { method: 'Landform rules over seeded noise, then derived slope and masks. Analysis reads the fields only.', title: 'Terrain-first', tasks: '02.2–02.5', status: 'Verified', question: 'Can a site be generated and read before any city exists?', output: 'A 1024 m chunk with four landform algorithms, and height, water, slope and buildability fields.', image: 'web01-film-analysis-after', parameters: 'Seed, landform, variation, transition width 32–256 m.', measured: '12 of 12 landform and seed pairs reproducible.', limits: 'Thresholds are design assumptions.', links: [['Record', record('03-generative-system/terrain-and-water.md')], ['Open', '#seedTerrain']] },
   { method: 'Weighted terrain conditions per DNA; score = fit × evidence coverage.', title: 'City DNA', tasks: '02.6, 06.1', status: 'Verified', question: 'Can cities be chosen to fit a site, and differ only by their rules?', output: 'Six DNAs ranked by terrain fit, with a manual override.', image: '06-1-six-cities-shared-terrain', parameters: 'Street spacing, lot size, floors, match weights.', measured: '72 of 72 runs valid. The original three DNAs stayed bit-identical.', limits: 'Every number is an assumption. Chicago and Amsterdam never win auto-match. Terrain fit is not identity.', links: [['Record', record('03-generative-system/city-dna-matching.md')]] },
-  { method: 'Network strategy, availability field for blocks, frontage subdivision, per-parcel extrusion.', title: 'Independent City Generator', tasks: '03.1–05.1b', status: 'Verified', question: 'Does one chain turn a site and a DNA into streets, blocks, parcels and buildings?', output: 'The full single-chunk chain, watched in the film on this site.', image: '05-1-buildings-overall', parameters: 'City DNA rule tables, seed.', measured: '22 verifiers passed on 2026-10-19. Six film cities equal their 06.1 signatures.', limits: 'Heights are not measured. One tunnel defect is isolated, not fixed (mountain 7922, Chicago).', links: [['Record', record('03-generative-system/system-architecture.md')], ['Watch', '#home']] },
+  { method: 'Network strategy, availability field for blocks, frontage subdivision, per-parcel extrusion.', title: 'Independent City Generator', tasks: '03.1–05.1b', status: 'Verified', question: 'Does one chain turn a site and a DNA into streets, blocks, parcels and buildings?', output: 'The full single-chunk chain, watched in the film on this site.', image: '05-1-buildings-overall', parameters: 'City DNA rule tables, seed.', measured: '22 verifiers passed on 2026-10-19. Six film cities equal their 06.1 signatures.', limits: 'Heights are not measured. One tunnel defect is isolated, not fixed (mountain 7922, Chicago).', links: [['Record', record('03-generative-system/system-architecture.md')], ['Watch', '#tour']] },
   { method: 'Fixed layout of nine chunks with layered rebuilds.', title: 'World Grid', tasks: '06.2', status: 'Historical', question: 'Can nine preset chunks share one world?', output: 'A 3 × 3 world with one City ID per slot and layered rebuilds.', image: '06-2-world-grid-overall', parameters: 'World seed, City ID per slot.', measured: '12 of 12 shared edges stepped at first (5.2–296 m). One City ID change rebuilds one chunk.', limits: 'World size and city borders are fixed before any rule runs. This led to the growth research.', links: [['Record', record('03-generative-system/world-grid-and-seam.md')], ['Open', '#miniWorld']] },
   { method: 'Correction inside a transition band; edges classified by geometry, landform, water and transport.', title: 'Terrain Seam', tasks: '06.3a–06.3c', status: 'Historical', question: 'Can shared edges join without hiding what cannot join?', output: 'Band-only terrain correction, a road seam, and four separate statuses for every edge.', image: '06-3c-seam-classes-overall', parameters: 'Transition width 128 m, maximum slope 35°.', measured: 'World 6201: 4 of 12 edges joined in 06.3a; 7 of 12 resolved and 4 of 4 corners shared in 06.3a-R.', limits: 'Mountain edges stay reported escarpment candidates. Not applied to grown chunks.', links: [['Record', record('03-generative-system/world-grid-and-seam.md')]] },
   { method: 'Network switch per edge; parcel and building rules blended by an influence field.', title: 'City Invasion & Fusion', tasks: '07.1, 07.1a', status: 'Historical', question: 'Can one city\'s rules invade a neighbour and form a mixed boundary?', output: 'One source, one target, blended by an influence weight.', image: '07-1a-original-vs-fused-compare', parameters: 'Strength, radius, id mode.', measured: 'Unexplained changes at weight 0: 46 parcels with legacy ids, 0 with spatial ids (seed 6201).', limits: 'One boundary only. Not on the public site yet.', links: [['Record', record('03-generative-system/city-influence.md')]] },
@@ -137,7 +137,7 @@ export function showCities(content, images) {
   for (const city of CITIES) {
     const card = element('article', 'city-card');
     const picture = element('a', 'figure-link');
-    picture.href = `#home?city=${city.id}&t=51.99&cam=axon`;
+    picture.href = `#tour?city=${city.id}&t=51.99&cam=axon`;
     const image = element('img');
     image.src = images[shot(`web01-city-${city.id}-after`)];
     image.alt = `${city.name}: generated chunk, axonometric view`;
@@ -156,7 +156,7 @@ export function showCities(content, images) {
     grid.append(card);
   }
   page.append(grid);
-  page.append(element('p', 'note page-note', 'Measured from the 06.1 verifier. Heights and spacing are uncalibrated design assumptions, and growth behaviours are hypotheses in the growth rules. Whether a chunk reads as its city is an open review question.'), nextLink('#home?stage=8', 'Next: watch them grow →'), nextLink('#research', 'Or read the research and evidence →'));
+  page.append(element('p', 'note page-note', 'Measured from the 06.1 verifier. Heights and spacing are uncalibrated design assumptions, and growth behaviours are hypotheses in the growth rules. Whether a chunk reads as its city is an open review question.'), nextLink('#tour?stage=8', 'Next: watch them grow →'), nextLink('#research', 'Or read the research and evidence →'));
   content.append(page);
 }
 
@@ -215,20 +215,95 @@ export function showResearch(content, images) {
   content.append(page);
 }
 
+// Landing page: what the final game is, and one clear way into it. Every image is a real REBOOT-01 runtime capture.
+const PLAY_STEPS = [
+  ['Choose a seed, drag a city card', 'Pick a World Seed, then drag one of twelve City DNA cards onto the 18 × 18 island grid. A ghost preview shows where it will stand.', 'reboot-01-t2-gouache-cards-and-world'],
+  ['Double-click to found, then grow', 'Double-click the preview to found the city. Click warm frontier blocks, use Grow Wave, or let Auto-Grow spread it across terrain, slopes and water.', 'reboot-01-gameloop-after'],
+  ['Inspect and explore', 'Switch shaders (Painterly, DNA Blend, Zones, Debug Flow) to read the rules, then move from World to City to Explore and walk the streets.', 'reboot-01-explore-hero-trees-after'],
+];
+const DNA_NAMES = ['Manhattan', 'Chicago', 'Barcelona', 'Paris', 'Venice', 'Amsterdam', 'Santorini', 'Lisbon', 'Kyoto', 'Tokyo', 'Fez', 'Singapore'];
+
+export function showHome(content, images) {
+  const page = element('section', 'web-page home-page');
+  const hero = element('div', 'home-hero');
+  const intro = element('div', 'home-intro');
+  intro.append(
+    element('p', 'eyebrow', 'Final project · REBOOT-01 · plays in the browser'),
+    element('h1', '', 'A City of Cities'),
+    element('p', 'lead', 'A procedural world-building sandbox. Seed an island, plant up to twelve urban DNAs and watch their rules grow, meet and blend on one shared 40 m street-and-canal lattice — then explore the result from World to City to Street scale.'),
+  );
+  const actions = element('p', 'home-actions');
+  actions.append(link('#play', 'Start Playing (REBOOT-01) →', 'button-primary'), link('#film', 'Watch the 3:30 Final Film', 'button-secondary'));
+  const dna = element('p', 'home-dna');
+  dna.append(element('strong', '', 'Twelve City DNAs: '), DNA_NAMES.join(' · '));
+  intro.append(actions, dna);
+  const preview = link('#play', '', 'home-preview figure-link');
+  preview.setAttribute('aria-label', 'Start playing REBOOT-01');
+  const image = element('img');
+  image.src = images[shot('reboot-01-m2-12cities-simultaneous')];
+  image.alt = 'REBOOT-01 World View: twelve cities founded on one island of seed 6202, with a river and coast';
+  image.width = 1600;
+  image.height = 1000;
+  preview.append(image, element('span', 'caption', 'Live runtime capture · seed 6202 · all twelve DNAs founded'));
+  hero.append(intro, preview);
+  const guide = element('section', 'home-guide');
+  guide.setAttribute('aria-labelledby', 'howToPlay');
+  const guideTitle = element('h2', 'section-title', 'How to play in three steps');
+  guideTitle.id = 'howToPlay';
+  const steps = element('ol', 'home-steps');
+  PLAY_STEPS.forEach(([title, text, file], index) => {
+    const item = element('li', 'home-step');
+    const picture = element('img');
+    picture.src = images[shot(file)];
+    picture.alt = `Step ${index + 1}: ${title}`;
+    picture.loading = 'lazy';
+    item.append(picture, element('span', 'step-number', String(index + 1).padStart(2, '0')), element('h3', '', title), element('p', '', text));
+    steps.append(item);
+  });
+  const keys = element('p', 'note', 'Keys inside the game: 1 World · 2 City · 3 Explore · Z Zones · P Debug Flow · WASD walk in Explore · Esc back to City View. Best on a desktop browser.');
+  guide.append(guideTitle, steps, keys, nextLink('#play', 'Start Playing (REBOOT-01) →'));
+  const more = element('p', 'links page-note');
+  more.append(link('#archive', 'Documentation and archive', 'more'), link(GITHUB, 'Public GitHub repository', 'more'));
+  page.append(hero, guide, more);
+  content.append(page);
+}
+
+// One place for everything that is not the game or the film: the final review reading order first, earlier course work second.
+const EARLIER = [
+  ['#research', 'Research', 'Research question, the REBOOT-01 capstone and the earlier experiments Terrain Seam to G03b, with methods and status.'],
+  ['#process', 'The Process', 'One chunk from terrain to buildings: nine stages, each with a real capture.'],
+  ['#cities', 'Urban Identities', 'Six earlier City DNAs on the terrain each fits best, with measured values.'],
+  ['#tour', 'Procedural Film (WEB-01)', 'The earlier interactive film: one live chunk, then a recorded six-city world.'],
+  ['#world', 'Six Origins and Growth', 'The G-Series multi-origin growth prototype.'],
+  ['./exhibition/index.html', 'Exhibition', 'The exhibition edition of the project.'],
+  ['./experiments/procedural-film/index.html?presentation=1', 'Presentation', 'The WEB-01 film in presentation mode.'],
+  ['#files', 'Files & Notes', 'Every Markdown note and source file of the repository, rendered.'],
+];
+
 export function showArchive(content, sections) {
   const page = element('section', 'web-page');
-  page.append(heading('Archive', 'Final review reading and earlier course experiments.'), finalReviewLinks());
+  page.append(heading('Archive & Docs', 'Read the final review documents in order, then browse the earlier course experiments that led to REBOOT-01.'));
+  page.append(element('h2', 'section-title', 'Final review · reading order'), finalReviewLinks());
   const records = element('p', 'links');
   records.append(link(record('EXPERIMENT-INDEX.md'), 'Experiment Index', 'more'), link(record('FINAL-EXPERIMENT-LOG.md'), 'Historical Log', 'more'), link(record('midterm-review/00-midterm-review.md'), 'Midterm Review', 'more'));
   page.append(records);
-  const grid = element('div', 'archive-grid');
-  for (const [key, section] of Object.entries(sections)) {
-    if (section.main || section.parent) continue;
-    const card = link(`#${key}`, '', 'archive-card');
-    card.append(element('h2', '', section.title.split(' / ')[0]), element('p', '', section.description));
-    grid.append(card);
+  const earlier = element('section', 'archive-earlier');
+  earlier.append(element('h2', 'section-title', 'Earlier course experiments'));
+  const research = element('div', 'archive-grid');
+  for (const [href, title, text] of EARLIER) {
+    const card = link(href, '', 'archive-card');
+    card.append(element('h3', '', title), element('p', '', text));
+    research.append(card);
   }
-  page.append(grid);
+  const labs = element('div', 'archive-grid');
+  for (const [key, section] of Object.entries(sections)) {
+    if (section.main || section.parent || key === 'files') continue;
+    const card = link(`#${key}`, '', 'archive-card');
+    card.append(element('h3', '', section.title.split(' / ')[0]), element('p', '', section.description));
+    labs.append(card);
+  }
+  earlier.append(research, element('h3', 'subsection-title', 'Course labs and first experiments'), labs);
+  page.append(earlier);
   const more = element('p', 'links page-note');
   more.append(link(GITHUB, 'GitHub repository', 'more'));
   page.append(more);

@@ -34,9 +34,6 @@ body[data-section="files"] .library { max-width: 1280px; margin: auto; padding: 
 .site-header nav a[aria-current] { color: var(--ink); background: none; border-color: var(--ink); }
 .site-header { gap: 2px 16px; }
 .site-header nav { margin-left: auto; }
-.archive-link { padding: 8px 4px; color: var(--ink-2); border-bottom: 2px solid transparent; font-size: 12px; }
-.archive-link:hover { color: var(--ink); }
-.archive-link[aria-current] { color: var(--ink); border-color: var(--ink); }
 .next-link { margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 15px; }
 .auth-panel { position: absolute; top: 62px; right: 32px; z-index: 2; color: var(--ink-2); }
 .auth-panel button { color: var(--paper); background: var(--ink); border-color: var(--ink); }
@@ -115,11 +112,40 @@ body[data-section="play"] .project-frame { height: calc(100dvh - 145px); }
 .research-archive summary { padding: 16px 0; font-size: 16px; cursor: pointer; }
 .archive-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 28px; }
 .archive-card { display: block; padding: 16px 0; border-top: 1px solid var(--line); }
-.archive-card h2 { margin: 0 0 4px; font-size: 15px; }
+.archive-card h2, .archive-card h3 { margin: 0 0 4px; font-size: 15px; font-weight: 500; }
 .archive-card p { margin: 0; color: var(--ink-2); font-size: 13px; line-height: 1.45; }
-.archive-card:hover h2 { text-decoration: underline; text-underline-offset: 3px; }
+.archive-card:hover h2, .archive-card:hover h3 { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Landing page (#home): the final game first, one primary action, a three-step guide. */
+.home-page { padding-top: 40px; }
+.home-hero { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 48px; align-items: center; }
+.eyebrow { margin: 0 0 14px; color: var(--ink-2); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.home-intro h1 { margin: 0 0 16px; font-size: clamp(36px, 5vw, 60px); font-weight: 300; line-height: 1.05; letter-spacing: -.02em; }
+.home-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 20px; }
+.button-primary, .button-secondary { display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px; font-size: 15px; border: 1px solid var(--ink); }
+.button-primary { color: var(--paper); background: var(--ink); font-weight: 500; }
+.button-primary:hover { background: #3a3b40; }
+.button-secondary { color: var(--ink); background: transparent; }
+.button-secondary:hover { background: #e6e2d9; }
+.button-primary:focus-visible, .button-secondary:focus-visible { outline: 2px solid #2f5d7c; outline-offset: 2px; }
+.home-dna { margin: 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+.home-dna strong { color: var(--ink); font-weight: 500; }
+.home-preview img { border: 1px solid var(--line); }
+.caption { display: block; margin-top: 8px; color: var(--ink-2); font-size: 12px; }
+.section-title { margin: 0 0 4px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px !important; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.subsection-title { margin: 32px 0 10px; font-size: 14px; font-weight: 500; color: var(--ink-2); }
+.home-guide { margin-top: 64px; }
+.home-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 28px; margin: 20px 0 16px; padding: 0; list-style: none; }
+.home-step img { aspect-ratio: 16 / 10; object-fit: cover; object-position: center; border: 1px solid var(--line); }
+.step-number { display: block; margin-top: 14px; color: var(--ink-2); font-size: 12px; font-variant-numeric: tabular-nums; letter-spacing: .08em; }
+.home-step h3 { margin: 2px 0 6px; font-size: 18px; font-weight: 500; }
+.home-step p { margin: 0; color: var(--ink-2); font-size: 14px; line-height: 1.5; }
+.archive-earlier { margin-top: 48px; }
+.archive-earlier > .section-title { margin-bottom: 10px; }
 
 @media (max-width: 960px) {
+  .home-hero { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .home-steps { grid-template-columns: minmax(0, 1fr); }
   .process-grid, .city-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .research-item { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 }
