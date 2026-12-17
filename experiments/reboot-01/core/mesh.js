@@ -388,6 +388,7 @@ function clipFace(points, plane) {
 }
 
 // Offset adjacent edge lines by the same distance, keeping the original corners' joins.
+const EAVE_DROP = 0.22; // m: eaved soffit below the roof's eave line (WEB-07)
 function eaveOutline(points, overhang) {
   const winding = ShapeUtils.isClockWise(points) ? 1 : -1;
   const normals = points.map((a, i) => {
@@ -584,9 +585,13 @@ function addRoof(B, part, wall, color, delay) {
       if (hA > EPS) { rim(from, y1); rim(to, y1 + hB); rim(from, y1 + hA); }
     }
     if (outerEave) {
-      const soffit = p => B.push(p.x, y1, p.y, 0, -1, 0, color, y0, delay);
+      // WEB-07: the soffit hangs EAVE_DROP below the facets' eave line (it met them at y1 and depth-fought at World range);
+      // a tile-coloured fascia board closes the drop along the eave edge.
+      const ys = y1 - EAVE_DROP;
+      const soffit = p => B.push(p.x, ys, p.y, 0, -1, 0, color, y0, delay);
       soffit(a); soffit(points[i]); soffit(points[j]);
       soffit(a); soffit(points[j]); soffit(b);
+      rim(a, ys); rim(b, ys); rim(b, y1); rim(a, ys); rim(b, y1); rim(a, y1);
     }
   }
 }

@@ -1,5 +1,5 @@
-// WEB-05 / WEB-06: silent, seamless 1600x900 hero loop for the landing cover, cut from fresh pure-3D REBOOT-01 captures
-// of the fixed renderer (scripts/video/hero/capture-hero.mjs, seed 6202, cinema mode: no UI, no labels, no text overlay).
+// WEB-05 / WEB-06 / WEB-07: silent, seamless 3840x2160 hero loop for the landing cover, cut from frame-stepped pure-3D
+// REBOOT-01 captures (scripts/video/hero/capture-hero.mjs, seed 6202, cinema mode: no UI, no labels, no text overlay).
 // Usage: node scripts/video/hero/capture-hero.mjs && node scripts/video/hero/build-hero-loop.mjs   (frames: C:/rv/hero; HERO_SRC)
 import fs from 'node:fs';
 import path from 'node:path';
@@ -11,19 +11,19 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../.
 const SRC = path.join(process.env.HERO_SRC || 'C:/rv/hero', 'frames');
 const OUT = path.join(ROOT, 'docs/assets/videos/hero-loop.mp4');
 const POSTER = path.join(ROOT, 'docs/assets/screenshots/procedural-mini-world/web-05-hero-poster.jpg');
-const FPS = 30, W = 1600, H = 900, XF = 0.5; // crossfade seconds
+const FPS = 30, W = 3840, H = 2160, XF = 0.5; // crossfade seconds
 
-// [frames folder, first frame, last frame, speed]. Capture runs at ~27 fps (island fill ~10 fps), read as 30 fps. Story: the finished multi-city island (theme in the first second) ->
-// clouds over the empty island -> cities fill it -> Manhattan rises -> skyline sweep -> Venice canals -> crossfade back.
+// [frames folder, first frame, last frame, speed]. Frames are stepped at exactly 30 fps of page time, so every clip plays at
+// speed 1. Story: the finished five-city island orbit (theme in the first second) -> Manhattan rising -> low flyover across
+// the Manhattan towers and parks -> low glide over the Venice canals -> crossfade back to the island.
 const CLIPS = [
-  ['world', 0, 242, 3.1],
-  ['opening', 0, 119, 2.2],
-  ['island', 0, 708, 7.9],
-  ['man-grow', 0, 101, 2.0],
-  ['city-manhattan', 0, 140, 2.6],
-  ['city-venice', 0, 137, 2.55],
+  ['world', 0, 107, 1],
+  ['grow', 0, 95, 1],
+  ['manhattan', 0, 89, 1],
+  ['venice', 0, 89, 1],
 ];
 
+// CRF 20 alone gave 72.9 MB (54 Mbit/s) on this 4K content; the 36 Mbit/s cap keeps the file well under 60 MB (WEB-07).
 const ff = args => execFileSync(ffmpegPath(), ['-hide_banner', '-loglevel', 'error', '-y', ...args], { stdio: 'inherit' });
 const dur = ([, a, b, s]) => (b - a + 1) / FPS / s;
 
@@ -52,10 +52,10 @@ filters.push(`[v]trim=end=${(t - XF).toFixed(4)},setpts=PTS-STARTPTS[vout]`);
 
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
 ff([...inputs, '-filter_complex', filters.join(';'), '-map', '[vout]', '-an',
-  '-c:v', 'libx264', '-preset', 'slow', '-crf', '24', '-maxrate', '4M', '-bufsize', '8M', '-pix_fmt', 'yuv420p',
-  '-profile:v', 'high', '-g', String(FPS * 2), '-movflags', '+faststart', OUT]);
+  '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-maxrate', '36M', '-bufsize', '72M', '-pix_fmt', 'yuv420p',
+  '-profile:v', 'high', '-level:v', '5.1', '-g', String(FPS * 2), '-movflags', '+faststart', OUT]);
 // Poster: the loop's first frame (the finished multi-city island), so the swap from poster to video does not jump.
 const posterFrame = first[1] + Math.round(XF * first[3] * FPS);
 ff(['-framerate', String(FPS), '-start_number', String(posterFrame),'-i', path.join(SRC, 'world/%05d.jpg'), '-frames:v', '1',
-  '-vf', `scale=${W}:${H}:flags=lanczos`, '-q:v', '4', POSTER]);
+  '-vf', `scale=${W}:${H}:flags=lanczos`, '-q:v', '2', POSTER]);
 console.log(`hero-loop.mp4 ${(fs.statSync(OUT).size / 1e6).toFixed(2)} MB, ~${(t - XF).toFixed(2)} s; poster ${(fs.statSync(POSTER).size / 1e3).toFixed(0)} kB`);

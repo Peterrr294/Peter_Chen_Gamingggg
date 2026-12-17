@@ -287,7 +287,7 @@ export const MAT = { // P1: exported so the card chunk preview reuses the same s
       c += vec3(1.0, 0.78, 0.38) * poolWave * cityGlow * 0.16 * (1.0 - smoothstep(450.0, 1300.0, vD));
       if (uVizMode > 0.5) { vec3 g = vec3(0.80, 0.79, 0.76); vec4 d = dnaBlend(vP.xz); // PWB viz: block plates neutral, or tinted by the DNA field
         c = uVizMode > 3.5 ? shade(mix(g, d.rgb, 0.9 * smoothstep(0.0, 0.2, d.w)), up) : uVizMode > 2.5 ? vizNormal(up) : shade(g, up); }
-      gl_FragColor = vec4(atmosphere(c, vP, vD), 1.0); }`, { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }, 'vec3(0.0, 1.0, 0.0)'),
+      gl_FragColor = vec4(atmosphere(c, vP, vD), 1.0); }`, { polygonOffset: true, polygonOffsetFactor: 0, polygonOffsetUnits: -2 }, 'vec3(0.0, 1.0, 0.0)'), // WEB-07: units only (the -1 slope factor pulled plates metres forward at World range, tying them with pits, planters and wall bases)
   road: () => shadowReceiver(`attribute vec3 color; attribute float aBirth; attribute float aAlong; attribute float aCanalAcross; uniform float uTime; varying vec3 vC; varying float vA; varying float vT; varying float vD; varying float vM; varying vec3 vRoadP; varying float vCanalAcross;
     void main(){ vec3 p = position; vT = uTime - aBirth; if (vT < 0.0) p.y -= 90.0; vC = color; vRoadP = p; vCanalAcross = aCanalAcross; vM = step(1.5, aAlong); vA = aAlong - 2.0 * vM; vec4 mv = modelViewMatrix * vec4(p, 1.0); vD = -mv.z; gl_Position = projectionMatrix * mv; gl_Position.z -= vM * 1.5e-6 * gl_Position.w; }`,
     // L1: avenue markings (aAlong + 2) get a small depth bias over their ribbon and are dropped beyond city range

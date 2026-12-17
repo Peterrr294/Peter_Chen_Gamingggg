@@ -5666,3 +5666,51 @@ Starting from the 10 high-priority candidates, complete two-source verification,
 - **Open issues** — The two residual depth-fighting sources above are still in the renderer and therefore faintly in the Manhattan shots of the loop: **Pending verification** of a render-only fix (separate park cross paths from the meadow layer; roof detail precision at World distance). Autoplay under iOS Low Power Mode: **Pending verification** on a real device.
 - **Review status** — Pending review.
 - **Next single task** — Instructor review of the public final submission.
+
+### WEB-07 — True 4K hero loop with cinematic shots, and the two residual depth-fighting sources fixed (2026-12-17)
+
+- **Question** — Can the landing background be crisp 4K (3840 × 2160) with more dynamic shots, after removing the two residual depth-fighting sources WEB-06 left open?
+- **Root causes found** —
+  1. **Manhattan park cross paths:** pushed at `yOff 0.22`, the same park layer as the meadow, so both were drawn at the same lift and were coplanar.
+  2. **"Roof detail" at World range (Kyoto / Santorini):** a pool-toggle probe showed that hiding the plate pool cut the World-range flicker from 21 to 2 px (Kyoto) and from 139 to 2 px (Santorini). The cause was the plate material's `polygonOffsetFactor: -1`. At World range one pixel covers about 5 m of ground, so the slope term pulled plates metres toward the camera and tied them with low building-pool detail (wall bases, tree pits, planters). Kyoto eaved soffits also met their roof facets exactly at the eave line (a minor share).
+- **Changes (render-only; no World signature input touched)** —
+  - `core/blockGeometry.js`: grid-parks cross paths `0.22 → 0.23` (one park layer above the meadow); the pond rim and grove bed move `0.23 → 0.24`, so only the path-coloured plaza shares the path layer.
+  - `core/mesh.js`: eaved soffits hang `EAVE_DROP = 0.22 m` below the eave line, and a tile-coloured fascia closes the drop.
+  - `render.js`: plate material polygon offset `factor -1 / units -1` → `factor 0 / units -2`.
+  - `scripts/video/hero/capture-hero.mjs` (rewritten): a native 3840 × 2160 viewport (renderer pixel ratio 1, canvas verified 3840 × 2160). An init script puts `performance.now` and `requestAnimationFrame` on a controllable clock. Setup runs on the real clock. Each recorded frame then advances the page clock by exactly 1/30 s, runs one app frame (agents, clouds, water, growth shader) and reads the canvas (JPEG 0.95). The result has no dropped frames and no real-time speed-up.
+    - Founding pins are hidden while recording.
+    - Shots: `world` (five-city island orbit under the drifting cloud deck, 108 frames), `grow` (Manhattan, four waves landing mid-shot, clock × 1.35, 96 frames), `manhattan` (low flyover through the tower core, pitch −11° → −15°, 90 frames), `venice` (low glide over canals and bridges with boats, 90 frames).
+  - `build-hero-loop.mjs`: 3840 × 2160, all clips at speed 1, CRF 20 with a 36 Mbit/s cap (`-maxrate 36M -bufsize 72M`), `-level 5.1`, 4K poster at `-q:v 2`.
+  - `scripts/verify-web-03.mjs`: new check that the video is 3840 × 2160.
+- **Seed / City DNA / key parameters** — Seed 6202. Manhattan, Venice, Kyoto, Paris and Santorini (blocks 328 / 696 / 285 / 108 / 1,065; 2,482 in total). Painterly + Atmosphere + Agents, `weather=clear`.
+  - Video: 3840 × 2160, 30 fps, H.264 High, 10.80 s, 34.6 Mbit/s, 46.78 MB (46,781,824 B), silent, `+faststart`.
+  - CRF 20 alone gave 72.9 MB (54 Mbit/s), above the 60 MB limit, so the cap was added.
+  - Poster `web-05-hero-poster.jpg`: 3840 × 2160, 2.02 MB.
+- **Entry point + verification method** —
+  - `node scripts/verify-reboot-01.mjs`, `-parks`, `-g2`, `-m1`.
+  - The WEB-06 flicker probe at the same three hero poses, 1600 × 900 (frozen clock, camera nudged 1–4 mm, pixels changing > 40/255).
+  - `node scripts/video/hero/capture-hero.mjs`, then `build-hero-loop.mjs`.
+  - `node scripts/verify-markdown-links.mjs`, `npm run build`, `node scripts/verify-web-03.mjs http://localhost:4173` (`vite preview`).
+- **Result + checked data** —
+  - Node: 27/27, parks 3/3 (every `yOff` still in 0.19..0.22), g2 8/8, m1 8/8. Replay hashes are unchanged.
+  - Flicker, worst of 4 nudges at 1600 × 900, same poses as WEB-06:
+
+    | Pose | WEB-06 | After paths + soffit | After plate offset |
+    | --- | --- | --- | --- |
+    | World 6,300 m | 822 | 794 | 75 |
+    | Manhattan 640 m | 1,045 | 322 | 275 |
+    | Venice 520 m | 15 | 14 | 12 |
+
+  - The Manhattan mask no longer shows the park paths. The remaining dots are scattered far-field detail 1.5–3 km from the camera.
+  - 4K capture: 0 page errors. Flicker at the new end poses, 3840 × 2160: world 728 px (0.009%), Manhattan flyover 3,229 px (0.039%), Venice 108 px (0.001%).
+  - Links: 261 files, 0 broken. Build: 0 errors.
+  - Edge 67/67: the video plays at 3840 × 2160 (`readyState` 4, 10.80 s), HEAD 200 `video/mp4` 46,781,824 B, zero console errors at 1440 px and 390 px.
+  - Seam checked visually: the last frame returns to the opening island view.
+- **Screenshots** — Poster, the first loop frame (3840 × 2160, seed 6202, five cities, Painterly + Atmosphere):
+
+  ![4K hero poster: the five-city island under drifting clouds](../assets/screenshots/procedural-mini-world/web-05-hero-poster.jpg)
+
+- **Confirmed** — The hero loop is true 4K at 30 fps with smooth motion. Both residual depth-fighting sources from WEB-06 are removed, and the World pose flicker is down by 91%.
+- **Open issues** — The 46.8 MB file is about 9 × the WEB-06 loop, so first play on slow mobile links waits longer behind the poster; a lighter mobile source is **Pending verification**. The far-field flicker at the low Manhattan pose is at the depth-precision limit, not a coplanar pair. Perceived quality on a real 4K display: **Pending verification**.
+- **Review status** — Pending review.
+- **Next single task** — Instructor review of the public final submission.

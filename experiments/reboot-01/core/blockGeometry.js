@@ -565,15 +565,17 @@ function buildParkDesign(style, dna, T, world, block, out, planting, roads = [])
       // Winding oval promenade + cross paths + central plaza + pond with planted island
       push(poly(20, rx * 0.88, rz * 0.84), path, 0.21);
       push(poly(20, rx * 0.74, rz * 0.70), meadow, 0.22);
-      push(rect(-rx + 1.5, -1.35, rx - 1.5, 1.35), path, 0.22);
-      push(rect(-1.35, -rz + 1.5, 1.35, rz - 1.5), path, 0.22);
+      // WEB-07: cross paths sit one park layer above the meadow (they were coplanar with it at 0.22); the pond rim and
+      // grove bed move up one layer so nothing else shares the path layer (the plaza is path-coloured and may).
+      push(rect(-rx + 1.5, -1.35, rx - 1.5, 1.35), path, 0.23);
+      push(rect(-1.35, -rz + 1.5, 1.35, rz - 1.5), path, 0.23);
       const plazaR = Math.min(4.6, rx * 0.22, rz * 0.22);
       if (plazaR >= 2.2) push(poly(14, plazaR, plazaR), path, 0.23);
       const pondU = rx * 0.34, pondV = -rz * 0.22, pondRu = Math.min(6.2, rx * 0.28), pondRv = Math.min(4.2, rz * 0.24);
-      push(poly(14, pondRu + 1.0, pondRv + 1.0, pondU, pondV), rim, 0.23);
+      push(poly(14, pondRu + 1.0, pondRv + 1.0, pondU, pondV), rim, 0.24);
       push(poly(14, pondRu, pondRv, pondU, pondV), water, 0.25);
       if (pondRu > 3.5) push(poly(10, pondRu * 0.34, pondRv * 0.34, pondU - pondRu * 0.15, pondV), groveBed, 0.26);
-      push(poly(10, rx * 0.26, rz * 0.22, -rx * 0.36, rz * 0.28), groveBed, 0.23);
+      push(poly(10, rx * 0.26, rz * 0.22, -rx * 0.36, rz * 0.28), groveBed, 0.24);
       addProp('bench', -plazaR - 1.4, -2.2, Math.PI / 2); addProp('bench', plazaR + 1.4, 2.2, -Math.PI / 2);
       addProp('bench', pondU - pondRu - 1.5, pondV, Math.PI / 2);
       for (let u = -rx + 2.4; u <= rx - 2.4; u += 5.5) { plantAt(u, -rz + 1.5, true); plantAt(u, rz - 1.5, true); }

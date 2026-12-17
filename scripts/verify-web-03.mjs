@@ -74,6 +74,8 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
   const hv = home.heroVideo;
   check(`${tag} hero: <video> muted loop playsinline + poster, autoplay unless reduced motion`, hv && /hero-loop[^/]*\.mp4/.test(hv.src) && /web-05-hero-poster/.test(hv.poster) && hv.muted && hv.loop && hv.inline && !hv.controls && hv.autoplay === !home.reducedMotion, hv ? hv.src.split('/').pop() : 'no video');
   check(`${tag} hero: video readyState >= 1`, heroState.readyState >= 1, `readyState ${heroState.readyState}, ${heroState.duration?.toFixed?.(2)} s, ${heroState.w}x${heroState.h}`);
+  // WEB-07: the hero loop is true 4K
+  check(`${tag} hero: video is 3840 x 2160`, heroState.w === 3840 && heroState.h === 2160, `${heroState.w}x${heroState.h}`);
   const heroFetch = await page.evaluate(async () => { const r = await fetch(document.querySelector('.hero-video').currentSrc || document.querySelector('.hero-video').src, { method: 'HEAD' }); return { status: r.status, type: r.headers.get('content-type'), size: r.headers.get('content-length') }; });
   check(`${tag} hero: hero-loop.mp4 returns HTTP 200`, heroFetch.status === 200 && heroResponses.every(code => code === 200 || code === 206), `HEAD ${heroFetch.status} ${heroFetch.type} ${heroFetch.size} B; media requests ${heroResponses.join('/') || 'none'}`);
   // Entrance animations settle, then the backdrop drifts gently with the pointer on desktop.

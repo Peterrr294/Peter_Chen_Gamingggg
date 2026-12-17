@@ -1,7 +1,7 @@
 {
  "task": "REBOOT-01-G2 Node verification",
- "testedAt": "2026-12-17T06:19:43.018Z",
- "node": "v24.20.0",
+ "testedAt": "2026-12-17T21:11:55.401Z",
+ "node": "v24.19.0",
  "checks": [
   {
    "id": "g2-scatter-synthetic-gate",
@@ -133,8 +133,8 @@
    "text": "one AgentSystem.step stays below 1 ms (p95, Node)",
    "pass": true,
    "detail": {
-    "p50": 0.032,
-    "p95": 0.067,
+    "p50": 0.03,
+    "p95": 0.041,
     "n": 600
    }
   }
