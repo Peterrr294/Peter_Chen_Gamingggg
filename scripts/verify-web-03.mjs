@@ -1,4 +1,4 @@
-// WEB-03 flow check for the redesigned main site, against `vite preview` (or any base URL).
+// WEB-03 / WEB-05 flow check for the redesigned main site, against `vite preview` (or any base URL).
 // Walks Landing → Play → Back, Film (chapter jump) → Back, Archive → Learning Journey → Back, a direct-open fallback,
 // note-to-note Back, the Submission Links doc and the auth button on an archive lab, at 1440 px and 390 px.
 // Usage: node scripts/verify-web-03.mjs [baseUrl] [--capture]
@@ -34,6 +34,8 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
     (message.page() && message.location().url.includes('/experiments/') ? frameErrors : siteErrors).push(message.text());
   });
   page.on('pageerror', error => siteErrors.push(error.message));
+  const heroResponses = [];
+  page.on('response', response => { if (/hero-loop[^/]*\.mp4/.test(response.url())) heroResponses.push(response.status()); });
   const hash = () => page.evaluate(() => location.hash);
   const back = async () => { await page.click('#backButton'); await page.waitForTimeout(500); };
 
@@ -45,13 +47,33 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
     primary: document.querySelectorAll('.button-primary').length,
     nav: [...document.querySelectorAll('.site-header nav a')].map(a => a.textContent.trim()),
     barHidden: document.querySelector('.page-bar').hidden,
-    heroLoaded: document.querySelector('.home-preview img')?.naturalWidth > 0,
+    heroVideo: (() => { const v = document.querySelector('.home-preview video.hero-video'); return v && { src: v.currentSrc || v.src, poster: v.poster, muted: v.muted, loop: v.loop, inline: v.playsInline, autoplay: v.autoplay, controls: v.controls }; })(),
+    reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
     leadTop: document.querySelector('.button-primary').getBoundingClientRect().bottom,
   }));
   check(`${tag} home: title, one sentence, one primary CTA above the fold`, home.h1 === 'A City of Cities' && home.lead && home.primary === 1 && home.leadTop < height, `CTA bottom ${Math.round(home.leadTop)} px`);
   check(`${tag} home: 3 nav tabs`, home.nav.join() === 'Play,Film,Archive', home.nav.join(' · '));
-  check(`${tag} home: no page bar, hero image loaded`, home.barHidden && home.heroLoaded);
-  if (capture && width === 1440) await page.screenshot({ path: path.join(shots, 'web-03-linear-redesign-after.png') });
+  check(`${tag} home: no page bar`, home.barHidden);
+  // WEB-05: the hero is a muted, looping, inline video with a poster; metadata loads and the file is served (200 or ranged 206).
+  const heroState = await page.waitForFunction(() => document.querySelector('.hero-video')?.readyState >= 1, null, { timeout: 20000 })
+    .then(() => page.evaluate(() => { const v = document.querySelector('.hero-video'); return { readyState: v.readyState, duration: v.duration, w: v.videoWidth, h: v.videoHeight }; }), () => ({ readyState: 0 }));
+  const hv = home.heroVideo;
+  check(`${tag} hero: <video> muted loop playsinline + poster, autoplay unless reduced motion`, hv && /hero-loop[^/]*\.mp4/.test(hv.src) && /web-05-hero-poster/.test(hv.poster) && hv.muted && hv.loop && hv.inline && !hv.controls && hv.autoplay === !home.reducedMotion, hv ? hv.src.split('/').pop() : 'no video');
+  check(`${tag} hero: video readyState >= 1`, heroState.readyState >= 1, `readyState ${heroState.readyState}, ${heroState.duration?.toFixed?.(2)} s, ${heroState.w}x${heroState.h}`);
+  const heroFetch = await page.evaluate(async () => { const r = await fetch(document.querySelector('.hero-video').currentSrc || document.querySelector('.hero-video').src, { method: 'HEAD' }); return { status: r.status, type: r.headers.get('content-type'), size: r.headers.get('content-length') }; });
+  check(`${tag} hero: hero-loop.mp4 returns HTTP 200`, heroFetch.status === 200 && heroResponses.every(code => code === 200 || code === 206), `HEAD ${heroFetch.status} ${heroFetch.type} ${heroFetch.size} B; media requests ${heroResponses.join('/') || 'none'}`);
+  // Entrance animations settle, then the pointer tilt engages on desktop.
+  await page.waitForTimeout(1800);
+  if (width === 1440) {
+    const box = await page.locator('.home-preview').boundingBox();
+    await page.mouse.move(box.x + box.width * .8, box.y + box.height * .3);
+    await page.waitForTimeout(400);
+    const tilt = await page.evaluate(() => { const e = document.querySelector('.home-preview'); return { cls: e.classList.contains('is-tilting'), ry: e.style.getPropertyValue('--ry'), transform: getComputedStyle(e).transform }; });
+    check(`${tag} hero: pointer tilt + sheen engage on hover`, tilt.cls && parseFloat(tilt.ry) > 0 && tilt.transform !== 'none', `--ry ${tilt.ry}`);
+    await page.mouse.move(2, 2);
+    await page.waitForTimeout(800);
+  }
+  if (capture && width === 1440) await page.screenshot({ path: path.join(shots, 'web-05-hero-motion-after.png') });
   await page.click('.button-primary');
   await page.waitForTimeout(800);
   const frame = page.frameLocator('iframe.project-frame');
@@ -169,6 +191,18 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
 
   check(`${tag} main site: zero console errors`, !siteErrors.length, siteErrors.slice(0, 3).join(' | '));
   if (frameErrors.length) console.log(`  note: ${frameErrors.length} console errors inside iframes: ${frameErrors.slice(0, 2).join(' | ')}`);
+  await context.close();
+}
+// Reduced motion: no autoplay, no tilt, no entrance or glow animation; the poster stays.
+{
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  await page.goto(`${base}/#home`, { waitUntil: 'networkidle' });
+  const box = await page.locator('.home-preview').boundingBox();
+  await page.mouse.move(box.x + box.width * .8, box.y + box.height * .3);
+  await page.waitForTimeout(400);
+  const calm = await page.evaluate(() => { const v = document.querySelector('.hero-video'); return { autoplay: v.autoplay, paused: v.paused, tilting: document.querySelector('.home-preview').classList.contains('is-tilting'), glow: getComputedStyle(document.querySelector('.hero-glow')).animationName, h1: getComputedStyle(document.querySelector('.home-intro h1')).animationName }; });
+  check('reduced motion: hero paused on poster, no tilt, no animations', !calm.autoplay && calm.paused && !calm.tilting && calm.glow === 'none' && calm.h1 === 'none', JSON.stringify(calm));
   await context.close();
 }
 await browser.close();

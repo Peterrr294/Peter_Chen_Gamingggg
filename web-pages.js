@@ -1,6 +1,9 @@
 import { GROWTH_DNA } from './experiments/city-of-cities/growthDNA.js';
 // 1080p web edition of the 3:30 Final Review master (the >100 MB masters stay local and git-ignored).
 import FINAL_FILM from './docs/assets/videos/A_CITY_OF_CITIES_FINAL_REVIEW_WEB.mp4?url';
+// WEB-05 landing hero: an 11 s silent loop cut from pure-3D REBOOT-01 captures (scripts/video/hero/build-hero-loop.mjs).
+import HERO_LOOP from './docs/assets/videos/hero-loop.mp4?url';
+import HERO_POSTER from './docs/assets/screenshots/procedural-mini-world/web-05-hero-poster.jpg?url';
 
 // WEB-01 site pages around the film: The Process, Urban Identities, Research. Every number is copied from a verifier's evidence or the
 // compass log; every image is a real capture. Status words follow the compass: Verified is a data check, and no task is Accepted yet.
@@ -218,31 +221,78 @@ export function showResearch(content, images) {
   content.append(page);
 }
 
-// Landing page: what it is in one sentence, one action, one real REBOOT-01 capture.
-export function showHome(content, images) {
+// Landing page: the theme in one line, one action, and a living hero loop of the real REBOOT-01 world.
+const HERO_CITIES = ['Manhattan', 'Venice', 'Kyoto', 'Paris', 'Santorini'];
+const motionOK = () => !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Pointer-reactive tilt and light sheen on fine-pointer desktops; one rAF write per frame through CSS variables.
+function tiltFrame(target) {
+  if (!motionOK() || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  let frame = 0, x = .5, y = .5;
+  const apply = () => {
+    frame = 0;
+    target.style.setProperty('--rx', `${((.5 - y) * 6).toFixed(2)}deg`);
+    target.style.setProperty('--ry', `${((x - .5) * 8).toFixed(2)}deg`);
+    target.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
+    target.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
+  };
+  target.addEventListener('pointermove', event => {
+    const box = target.getBoundingClientRect();
+    x = (event.clientX - box.left) / box.width;
+    y = (event.clientY - box.top) / box.height;
+    target.classList.add('is-tilting');
+    if (!frame) frame = requestAnimationFrame(apply);
+  });
+  target.addEventListener('pointerleave', () => {
+    target.classList.remove('is-tilting');
+    x = y = .5;
+    if (!frame) frame = requestAnimationFrame(apply);
+  });
+}
+
+export function showHome(content) {
   const page = element('section', 'web-page home-page');
   const intro = element('div', 'home-intro');
+  const cities = element('p', 'hero-cities');
+  HERO_CITIES.forEach(name => cities.append(element('span', 'pill', name)));
+  cities.append(element('span', 'pill pill-quiet', '+7 more'));
   intro.append(
+    element('p', 'eyebrow', 'A procedural urban world'),
     element('h1', '', 'A City of Cities'),
-    element('p', 'lead', 'Plant real cities\u2019 street rules on one island and watch them grow into each other.'),
+    element('p', 'lead', 'Twelve urban identities grow, collide, and blend on one shared island.'),
+    cities,
   );
   const actions = element('p', 'home-actions');
   actions.append(link('#play', 'Play', 'button-primary'));
   const quiet = element('p', 'quiet-links');
   quiet.append(link('#film', 'Watch the 3:30 film'), link('#archive', 'Docs'));
   intro.append(actions, quiet);
+
+  const stage = element('div', 'hero-stage');
+  stage.append(element('div', 'hero-glow'));
   const preview = link('#play', '', 'home-preview');
   preview.setAttribute('aria-label', 'Play A City of Cities');
   preview.tabIndex = -1;
-  const image = element('img');
-  image.src = images[shot('reboot-01-m2-12cities-simultaneous')];
-  image.alt = 'Twelve generated cities on one island, seed 6202';
-  image.width = 1600;
-  image.height = 1000;
-  image.fetchPriority = 'high';
-  preview.append(image);
-  page.append(intro, preview);
+  const video = element('video', 'hero-video');
+  video.muted = true;
+  video.defaultMuted = true;
+  video.loop = true;
+  video.playsInline = true;
+  video.setAttribute('muted', '');
+  video.setAttribute('playsinline', '');
+  video.setAttribute('aria-label', 'Real REBOOT-01 captures, seed 6202: five cities grow and meet on one island');
+  video.poster = HERO_POSTER;
+  video.preload = 'auto';
+  video.width = 1600;
+  video.height = 900;
+  if (motionOK()) video.autoplay = true;
+  video.src = HERO_LOOP;
+  preview.append(video, element('span', 'hero-sheen'));
+  stage.append(preview);
+  page.append(intro, stage);
   content.append(page);
+  if (motionOK()) video.play?.().catch(() => {});
+  tiltFrame(preview);
 }
 
 // Everything that is not the game or the film. Five documents in view; all earlier work folds into one disclosure.

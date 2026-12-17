@@ -329,7 +329,7 @@ function navigate() {
   if (section.page) {
     openPage.href = section.page;
     showProject(key, section, queryStart === -1 ? '' : fragment.slice(queryStart + 1));
-  } else if (key === 'home') showHome(content, documentImages);
+  } else if (key === 'home') showHome(content);
   else if (key === 'film') cleanup = showFilm(content, documentImages);
   else if (key === 'process') showProcess(content, documentImages);
   else if (key === 'cities') showCities(content, documentImages);
