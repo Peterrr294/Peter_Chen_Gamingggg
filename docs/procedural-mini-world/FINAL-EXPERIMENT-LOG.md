@@ -5774,3 +5774,41 @@ Starting from the 10 high-priority candidates, complete two-source verification,
 - **Open issues** — The plans are schematic abstractions, not surveyed maps. Fez riad courts and Kyoto lot notches are still small marks at contact-sheet scale. Legibility is a visual judgement: **Pending verification** by the user.
 - **Review status** — Pending review.
 - **Next single task** — User review of the 12 PLAN-02 plans.
+
+### PLAN-03 — Standalone architectural plan style comparison
+
+- **Date / Stage / Single question** — 2026-12-17. REBOOT-01 review. How do four drawing styles communicate the same three city morphologies?
+- **Reused files or functions** — Reused the Playwright Canvas capture pattern from `scripts/capture-reboot-01-2d-plans.mjs` and the city structure cues from `experiments/reboot-01/planCartography.js`.
+- **Changed files + working-tree state** — Added `scripts/preview-plan-styles.mjs`, the evidence image, and this record. No experiment source edited or commit created.
+- **Seed / City DNA / key parameters** — Fixed schematic geometry and coordinate-based variation, with no user seed. Santorini, Venice, and Manhattan. Four style rows at 800 × 800 px per cell.
+- **Entry point + verification method** — Ran `node --check scripts/preview-plan-styles.mjs` and `node scripts/preview-plan-styles.mjs`. Inspected the rendered comparison sheet and compared SHA-256 hashes across two runs.
+- **Result + checked data** — Headless Edge rendered all 12 cells into a 2544 × 3749 px PNG at `C:\rv\plan-styles-compare.png`. The matching runs took 335 and 409 ms to draw before PNG encoding.
+- **Screenshots** — PLAN-03, fixed geometry, Santorini / Venice / Manhattan, 800 px cells.
+
+  ![Four architectural plan styles compared across Santorini, Venice, and Manhattan](../assets/screenshots/procedural-mini-world/plan-03-style-comparison-after.png)
+
+- **Confirmed** — The four rows show fine drafting linework, engraved figure-ground, directional relief, and selective structural diagrams using the same underlying layout per city.
+- **Open issues** — City plans are schematic, and the preferred visual style is pending user review.
+- **Review status** — Pending review.
+- **Next single task** — Review the four plan styles.
+
+### PLAN-04 — Colourful shaded relief architectural plans (Option C) for all 12 City DNAs (2026-12-17)
+
+- **Question** — The user chose Option C (Shaded Relief Architectural Plan) from PLAN-03. Can all 12 card plans adopt it with city-specific roof palettes and keep their structure legible?
+- **Reused files or functions** — PLAN-02 geometry in `experiments/reboot-01/planCartography.js` (every city layout, `rgrid`, `fabric`, `rivers`, frame). The palette and 45-degree shadow come from Option C in `scripts/preview-plan-styles.mjs`. Capture with `scripts/capture-reboot-01-2d-plans.mjs`.
+- **Changes** —
+  - `planCartography.js`: roofs now paint on two offscreen layers (low, tall). Every street, square, court, water body or park erases them, so each block casts its own shadow. The layers are composited last with a soft south-east (45-degree) shadow `rgba(30, 34, 38, 0.16-0.22)`; tall layers cast longer shadows. Labels and overlay lines are drawn after the composite.
+  - Shared palette: ground `#EFECE6`, water `#C6D6E2`, parks `#DCE5D5`. Per-city `STYLE` table sets roof palettes, park green, courtyard colour and shadow lengths: Manhattan glass grey, Chicago steel blue and stone (Loop as tall layer), Barcelona terracotta with green courts, Paris zinc slate and cream, Venice terracotta with a pale San Marco and three bridges, Amsterdam brick and slate, Santorini white roofs on four cliff terrace bands with a three-step Aegean depth and cobalt domes, Lisbon terracotta Alfama and cream Baixa, Kyoto charcoal roofs around moss courts, Tokyo silver and slate with an emerald palace garden, Fez mottled ochre with tiled riad courts and green-roofed Al-Qarawiyyin, Singapore green corridors and a glass-cyan CBD and Marina Bay Sands.
+  - `main.js`: modal footer now reads "Shaded relief plan".
+  - At most 3 labels per plan (unchanged). `drawCityPlan(cv, city)` interface unchanged.
+- **Seed / City DNA / key parameters** — Seed 6202 (app). Per-city RNG seeded from the city id. All 12 built-in DNAs. 1024 px canvas.
+- **Entry point + verification method** — `node scripts/capture-reboot-01-2d-plans.mjs` (modal mode, headless Edge), `node scripts/verify-reboot-01.mjs`, `npm run build`, `node scripts/verify-markdown-links.mjs`.
+- **Result + checked data** — The modal opened for all 12 cards; 0 console or page errors. verify-reboot-01: 27/27. Build succeeded. Each plan draws in about 6–80 ms (direct mode).
+- **Screenshots** — Contact sheet, seed 6202, all 12 City DNAs, PLAN-04 (same stable filename, overwritten; PLAN-02 version is in Git history at `f0aa956`):
+
+  ![The 12 City DNA 2D Plans as colourful shaded relief plans, opened from the card modal](../assets/screenshots/procedural-mini-world/reboot-01-2d-plans-12cities.png)
+
+- **Confirmed** — All 12 plans render in the real modal with per-block 45-degree shadows and each city's roof palette.
+- **Open issues** — Plans remain schematic abstractions. Whether the colour choices read well is a visual judgement: **Pending verification** by the user. `scripts/preview-plan-styles.mjs` is kept as the PLAN-03 style reference.
+- **Review status** — Pending review.
+- **Next single task** — User review of the 12 PLAN-04 plans.

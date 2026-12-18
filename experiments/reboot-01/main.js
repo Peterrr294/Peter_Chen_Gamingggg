@@ -436,7 +436,7 @@ function renderModal(city) {
     drawCityPlan(cv, city);
     vis.append(cv);
     const foot = document.createElement('div'); foot.className = 'modal-visual-foot';
-    foot.innerHTML = `<span>Figure-ground plan · procedural, no map tiles · 1024 px</span><span>${dnaTag(city.id)}</span>`;
+    foot.innerHTML = `<span>Shaded relief plan · procedural, no map tiles · 1024 px</span><span>${dnaTag(city.id)}</span>`;
     vis.append(foot);
   } else {
     vis.innerHTML = `<div class="chunk-frame"><div class="chunk-host"></div><output class="chunk-stage" aria-live="polite">Terrain</output></div>
