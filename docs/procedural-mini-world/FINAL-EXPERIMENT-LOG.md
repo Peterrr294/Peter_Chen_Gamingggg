@@ -5752,3 +5752,25 @@ Starting from the 10 high-priority candidates, complete two-source verification,
 - **Open issues** — The plans abstract real morphology at a schematic scale and are not surveyed maps. Whether each city is recognisable is a visual judgement for the reviewer: **Pending verification** by the user.
 - **Review status** — Pending review.
 - **Next single task** — User review of the 12 plans.
+
+### PLAN-02 — Strict Nolli figure-ground redesign of the 12 City DNA 2D Plans (2026-12-17)
+
+- **Question** — User feedback on PLAN-01: the plans still read like "a tangle of spaghetti". Can a strict architectural figure-ground (Nolli) representation make each city's structure legible at a glance?
+- **Changes** —
+  - `experiments/reboot-01/planCartography.js` was rewritten again; the interface `drawCityPlan(cv, city)` and its only caller `main.js` are unchanged.
+  - Strict palette: ground / public void `#F6F4EE`, built mass `#18191C`, water `#C8D6E2` with one slate edge line, parks `#E3EBE0`; Santorini bathymetry `#9EB5CA` to `#B9CAD8` and cobalt `#2563EB` dome accents only.
+  - Removed: cast shadows, block outlines, window dots, tree canopies, waterlining, hachures, curved jittered lanes, vignette and most labels.
+  - New kit: `rgrid` (rotated block grids with optional chamfer and inset courts), `fabric` (solid mass carved by a straight, lightly jittered street lattice with optional perimeter courts), `inset` (convex polygon inset for courts), and quay-void rivers so water always meets ground, never a cut block.
+  - Per city: Manhattan rotated avenue grid, Central Park void and Broadway cut (now drawn at 1.5x); Chicago Loop grid with alleys, Y-shaped river, Grant Park and lakefront; Barcelona chamfered octagon blocks with courts, Diagonal, Gran Via, Ciutat Vella and La Rambla (north arrow rotated 45 degrees because the plan is grid-up); Paris perimeter blocks with courts, four star squares, grands boulevards, Seine and the two islands; Venice dense mass, Canal Grande, rii, campi and Piazza San Marco; Amsterdam horseshoe canal rings with canal-house strips around garden bands, radial streets and the Amstel; Santorini stepped bathymetry, terraced cliff, rim rows cut by stair lanes, blue domes; Lisbon Baixa grid with courts, Praca do Comercio void, Alfama mesh, Castelo; Kyoto machiya blocks with inner courts, Kamo-gawa confluence, Gosho and Nijo-jo; Tokyo fine grain organised by the palace moat, radial and ring arterials and the Yamanote corridor; Fez walled medina with branching derbs, riad courts and Al-Qarawiyyin; Singapore CBD podium blocks, Marina Bay, Marina Bay Sands, Gardens by the Bay and green corridors.
+  - Labels: at most 3 per plan; frame reduced to one thin neatline, a simple north arrow, scale bar and cartouche.
+- **Seed / City DNA / key parameters** — Seed 6202 (app). Per-city RNG seeded from the city id. All 12 built-in DNAs. Manhattan span corrected to 4000 m for the 1.5x drawing.
+- **Entry point + verification method** — `node scripts/capture-reboot-01-2d-plans.mjs` (modal mode, headless Edge), `node scripts/verify-reboot-01.mjs`, `npm run build`, `node scripts/verify-markdown-links.mjs`.
+- **Result + checked data** — The modal opened for all 12 cards (1024 px canvas each); 0 console or page errors. verify-reboot-01: 27/27. Build succeeded. Each plan draws in about 2–45 ms.
+- **Screenshots** — Contact sheet, seed 6202, all 12 City DNAs, PLAN-02 (same stable filename as PLAN-01, now overwritten; the PLAN-01 version is in Git history at `cf98cdd`):
+
+  ![The 12 City DNA 2D Plans as strict figure-ground, opened from the card modal](../assets/screenshots/procedural-mini-world/reboot-01-2d-plans-12cities.png)
+
+- **Confirmed** — All 12 plans render in the real modal in the strict figure-ground palette with no shadows, outlines or scattered speckles.
+- **Open issues** — The plans are schematic abstractions, not surveyed maps. Fez riad courts and Kyoto lot notches are still small marks at contact-sheet scale. Legibility is a visual judgement: **Pending verification** by the user.
+- **Review status** — Pending review.
+- **Next single task** — User review of the 12 PLAN-02 plans.
