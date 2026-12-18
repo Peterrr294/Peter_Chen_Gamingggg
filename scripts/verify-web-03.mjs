@@ -120,9 +120,28 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
   await page.click('.site-header nav a[href="#archive"]');
   await page.waitForTimeout(500);
   const archive = await page.evaluate(() => ({ docs: [...document.querySelectorAll('.note-list li strong')].map(n => n.textContent), foldClosed: !document.querySelector('details.fold').open }));
-  check(`${tag} archive: 5 documents, earlier work folded`, archive.docs.length === 5 && archive.foldClosed, archive.docs.join(' · '));
+  check(`${tag} archive: 6 documents (Precedents & Methodology first), earlier work folded`, archive.docs.length === 6 && archive.docs[0] === 'Precedents & Methodology' && archive.foldClosed, archive.docs.join(' · '));
   const inner = await page.evaluate(() => { const h = getComputedStyle(document.querySelector('.site-header')); return { pos: h.position, bg: h.backgroundColor, body: getComputedStyle(document.body).backgroundColor, word: getComputedStyle(document.querySelector('.brand-word')).display, bar: !document.querySelector('.page-bar').hidden }; });
   check(`${tag} inner page: light surface, frosted sticky header, Back bar`, inner.pos === 'sticky' && inner.bg === 'rgba(250, 250, 250, 0.8)' && inner.body === 'rgb(250, 250, 250)' && inner.bar && (width === 1440 ? inner.word !== 'none' : inner.word === 'none'), JSON.stringify(inner));
+  // DOC-FINAL: Archive → Precedents & Methodology → Mermaid, every image, sticky ← Back after scrolling, Back → #archive.
+  await page.click('.note-list a:has-text("Precedents & Methodology")');
+  await page.waitForFunction(() => document.querySelector('#fileRendered h1')?.textContent === 'Precedents and Methodology', null, { timeout: 15000 });
+  await page.waitForFunction(() => document.querySelector('.mermaid-diagram svg') || document.querySelector('.mermaid-error'), null, { timeout: 20000 }).catch(() => {});
+  for (const image of await page.locator('#fileRendered img').all()) await image.scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => [...document.querySelectorAll('#fileRendered img')].every(img => img.complete), null, { timeout: 20000 }).catch(() => {});
+  const prec = await page.evaluate(() => {
+    scrollTo(0, 1600);
+    return { svg: !!document.querySelector('.mermaid-diagram svg'), err: !!document.querySelector('.mermaid-error'), widths: [...document.querySelectorAll('#fileRendered img')].map(img => img.naturalWidth), tables: document.querySelectorAll('#fileRendered table').length };
+  });
+  await page.waitForTimeout(300);
+  const precBar = await page.evaluate(() => { const bar = document.querySelector('.page-bar').getBoundingClientRect(); const hit = document.elementFromPoint(bar.left + 20, bar.top + bar.height / 2); return { scrollY, top: bar.top, onTop: !!hit?.closest('.page-bar') }; });
+  check(`${tag} precedents: Mermaid SVG rendered, ${prec.tables} tables`, prec.svg && !prec.err && prec.tables >= 3);
+  check(`${tag} precedents: all ${prec.widths.length} images naturalWidth > 0`, prec.widths.length >= 10 && prec.widths.every(w => w > 0), prec.widths.join('/'));
+  check(`${tag} precedents: sticky ← Back bar pinned after scrolling`, precBar.scrollY >= 1000 && precBar.top >= 0 && precBar.top < 140 && precBar.onTop, `scrollY ${Math.round(precBar.scrollY)}, bar top ${precBar.top}`);
+  if (capture && width === 1440) { await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(300); await page.screenshot({ path: path.join(shots, 'doc-final-precedents-after.png') }); }
+  await back();
+  check(`${tag} precedents → Back returns to #archive`, (await hash()) === '#archive' && await page.locator('.note-list').count() === 1, await hash());
+
   await page.click('.note-list a:has-text("Learning Journey")');
   await page.waitForFunction(() => document.querySelector('#fileRendered h1')?.textContent === 'Learning Journey', null, { timeout: 15000 });
   await page.waitForFunction(() => document.querySelector('.mermaid-diagram svg') || document.querySelector('.mermaid-error'), null, { timeout: 20000 }).catch(() => {});
@@ -191,8 +210,8 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
   check(`${tag} sticky: header and ← Back bar pinned after 800 px scroll`, sticky.scrollY >= 790 && sticky.headerTop === 0 && sticky.barTop >= 0 && sticky.barTop < 140 && Math.abs(sticky.barTop - sticky.headerBottom) < 1 && sticky.backOnTop,
     `scrollY ${Math.round(sticky.scrollY)}, header top ${sticky.headerTop}, bar top ${sticky.barTop}`);
 
-  // 5c. Every screenshot in the three core docs loads.
-  for (const file of ['REBOOT-01-TECHNICAL-ARCHITECTURE.md', 'LEARNING-JOURNEY.md', 'DEBUG-LAYERS.md']) {
+  // 5c. Every screenshot in the core docs loads.
+  for (const file of ['PRECEDENTS-AND-METHODOLOGY.md', 'REBOOT-01-TECHNICAL-ARCHITECTURE.md', 'LEARNING-JOURNEY.md', 'DEBUG-LAYERS.md']) {
     await direct.goto(`${base}/#files?file=./docs/procedural-mini-world/${file}`, { waitUntil: 'networkidle' });
     await direct.waitForFunction(() => document.querySelector('#fileRendered h1'), null, { timeout: 15000 });
     for (const image of await direct.locator('#fileRendered img').all()) await image.scrollIntoViewIfNeeded();

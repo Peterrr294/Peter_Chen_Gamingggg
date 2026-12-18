@@ -62,8 +62,9 @@ const heading = (title, lead) => { const head = element('header', 'page-head'); 
 
 const nextLink = (href, text) => { const p = element('p', 'next-link'); p.append(link(href, text, 'more')); return p; };
 
-// The five final review documents as one quiet list: a title and one line each.
+// The six final review documents as one quiet list: a title and one line each.
 export const REVIEW_DOCS = [
+  ['Precedents & Methodology', record('PRECEDENTS-AND-METHODOLOGY.md'), 'How precedents were critiqued and transformed, and each failure led to a pivot.'],
   ['Learning Journey', record('LEARNING-JOURNEY.md'), 'Where the project started, what it learned and where it ended up.'],
   ['Algorithms & Parameters', record('REBOOT-01-TECHNICAL-ARCHITECTURE.md'), 'Generator stages from terrain to flora and their key parameters.'],
   ['Debug Layers', record('DEBUG-LAYERS.md'), 'Shader, zoning, agent and growth views used to inspect the simulation.'],

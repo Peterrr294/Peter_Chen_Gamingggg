@@ -14,6 +14,17 @@ flowchart TD
     F --> G["Archipelago: archive and replay island histories"]
 ```
 
+## Failure → pivot summary
+
+| Failure (measured) | Diagnosis | Pivot |
+| --- | --- | --- |
+| Terrain Seam / World Grid: 12 / 12 edges stepped on seed 6201 (up to 296 m), and a 128 m blend band resolved only 4. | Separate chunks have no shared world terrain. A fixed 3 × 3 layout decides adjacency before the land does. | World-coordinated C¹ terrain (06.3a-R: steps 0, 7 / 12 resolved), then growth instead of preset slots. |
+| City Invasion 07.1: 8.8% of buildings with zero influence still changed. | Index-based ids and shared random streams shift with any upstream change. | Spatial ids and local random streams (07.1a): 0 unexplained changes. |
+| GROWTH-01C and CITY-03: aligned streets, but 328 seam lots only 7–8 m deep. Venice parcels covered 17% of block area. | Each chunk still owned its own clipping and parcelization. | Geometry policy for seam lots. Morphology moved toward a shared plan. |
+| FUSION-01: Manhattan could grow into a mixed chunk that refused Venice. | Origin-owned generation: the initiator, not the place, chose the rules. | Initiator-independent growth (hash `3dc20350`), then REBOOT-01's single shared 40 m lattice. |
+
+Precedents, the method loop and before/after evidence for each row: [Precedents & Methodology](./PRECEDENTS-AND-METHODOLOGY.md).
+
 ## Where I started · Terrain-first chunks
 
 The first runnable chain began with a seeded height field. It measured coast, wetness, ridges and buildable ground, then selected a City DNA to generate streets or canals, blocks, frontage parcels and extruded buildings. I could change the seed to produce a different site, or change the DNA to test a different spatial response on that site. Terrain Seam, a parallel lab, made the joint between two meshes explicit. Its downloaded building models gave the terrain a recognizable scale during inspection. [Terrain experiments](./04-experiments/terrain-experiments.md) · [Single-chunk system](./03-generative-system/system-architecture.md) · [Terrain Seam lab](../projects/flavor-clash/terrain-seam-building-scatter.md) · [Asset disclosure](../../ATTRIBUTIONS.md)

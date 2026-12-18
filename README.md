@@ -3,12 +3,13 @@
 ## Table of Contents (Ordered by Final Review Priority)
 
 1. **[Live Website](https://gameeeee-zc626.web.app)** · [Final Review Film (3:30)](https://gameeeee-zc626.web.app/#film) · [Interactive REBOOT-01](https://gameeeee-zc626.web.app/#play) · [Public GitHub repository](https://github.com/Peterrr294/Peter_Chen_Gamingggg) — Watch the final review, run the capstone, and browse its source and evidence.
-2. **[Learning Journey](./docs/procedural-mini-world/LEARNING-JOURNEY.md)** — Follow the experiments, failures and design decisions that led from terrain chunks to a shared city plan.
-3. **[Procedural Algorithms & Key Parameters](./docs/procedural-mini-world/REBOOT-01-TECHNICAL-ARCHITECTURE.md)** · [README summary](#algorithms-used) — Read the generator stages, spatial controls and reproducible output variants.
-4. **[Debug Layers](./docs/procedural-mini-world/DEBUG-LAYERS.md)** — Read the shader, zoning, agent, weather, growth and historical diagnostic layers with runtime evidence.
-5. **[Non-Procedural / AI / Downloaded Assets Disclosure](./ATTRIBUTIONS.md)** — Find the source, role and licence status of external work and presentation assets.
-6. **[Final Review Film Companion](./docs/procedural-mini-world/FINAL-REVIEW-COMPANION.md)** — Match the film’s chapters and timecodes to captures, methods and evidence.
-7. **[Full Experiment Index](./docs/procedural-mini-world/EXPERIMENT-INDEX.md)** · [Historical Log](./docs/procedural-mini-world/FINAL-EXPERIMENT-LOG.md) · [Midterm Review](./docs/procedural-mini-world/midterm-review/00-midterm-review.md) — Find the task and commit map, the full experiment record, and the October midterm baseline.
+2. **[Precedents & Methodology](./docs/procedural-mini-world/PRECEDENTS-AND-METHODOLOGY.md)** — See how Nolli, the Manhattan and Cerdà grids, city-builder games, Townscaper and Microscope were critiqued and transformed, and how each failure led to an architectural pivot.
+3. **[Learning Journey](./docs/procedural-mini-world/LEARNING-JOURNEY.md)** — Follow the experiments, failures and design decisions that led from terrain chunks to a shared city plan.
+4. **[Procedural Algorithms & Key Parameters](./docs/procedural-mini-world/REBOOT-01-TECHNICAL-ARCHITECTURE.md)** · [README summary](#algorithms-used) — Read the generator stages, spatial controls and reproducible output variants.
+5. **[Debug Layers](./docs/procedural-mini-world/DEBUG-LAYERS.md)** — Read the shader, zoning, agent, weather, growth and historical diagnostic layers with runtime evidence.
+6. **[Non-Procedural / AI / Downloaded Assets Disclosure](./ATTRIBUTIONS.md)** — Find the source, role and licence status of external work and presentation assets.
+7. **[Final Review Film Companion](./docs/procedural-mini-world/FINAL-REVIEW-COMPANION.md)** — Match the film’s chapters and timecodes to captures, methods and evidence.
+8. **[Full Experiment Index](./docs/procedural-mini-world/EXPERIMENT-INDEX.md)** · [Historical Log](./docs/procedural-mini-world/FINAL-EXPERIMENT-LOG.md) · [Midterm Review](./docs/procedural-mini-world/midterm-review/00-midterm-review.md) — Find the task and commit map, the full experiment record, and the October midterm baseline.
 
 **REBOOT-01** is the active capstone for Cornell DESIGN 6197/4197, Procedural World Building. Found cities on a seeded island and grow them into a shared street and canal network. Local City DNA shapes the resulting neighbourhoods, from the first roads through to parcels, buildings and flora.
 

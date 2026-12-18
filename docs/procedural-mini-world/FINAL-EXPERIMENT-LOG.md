@@ -5812,3 +5812,24 @@ Starting from the 10 high-priority candidates, complete two-source verification,
 - **Open issues** — Plans remain schematic abstractions. Whether the colour choices read well is a visual judgement: **Pending verification** by the user. `scripts/preview-plan-styles.mjs` is kept as the PLAN-03 style reference.
 - **Review status** — Pending review.
 - **Next single task** — User review of the 12 PLAN-04 plans.
+
+### DOC-FINAL — Precedents and methodology documentation for the final rubric (2026-12-18)
+
+- **Question** — The instructor rubric rated Use of Precedents, Transformation of Precedents, Documentation, Methodology and Visual Communication as Fair. Can one page, built only from recorded evidence, show how precedents were critiqued and transformed and how failures drove each architectural pivot?
+- **Reused files or functions** — Existing screenshots from 06.3a-R, 06.2, 07.1, GROWTH-01C, CITY-03C, FUSION-01 and REBOOT-01-SLOPE-GATE. Facts from this log, [REBOOT-01-TECHNICAL-ARCHITECTURE.md](./REBOOT-01-TECHNICAL-ARCHITECTURE.md), [ATTRIBUTIONS.md](../../ATTRIBUTIONS.md) and `INFLUENCE` in `experiments/reboot-01/core/plan.js`. Capture and check through `scripts/verify-web-03.mjs`.
+- **Changes** —
+  - New [PRECEDENTS-AND-METHODOLOGY.md](./PRECEDENTS-AND-METHODOLOGY.md). Part 1 covers five precedents (Nolli, the 1811 Manhattan grid and Cerdà's Eixample, SimCity and Cities: Skylines, Townscaper, Microscope and Alex McDowell), each with what it encodes, a critique, its REBOOT-01 transformation and where to check it. Part 2 has a Mermaid method loop (hypothesis → build → Node = browser verifier → diagnosis → pivot), a six-row failure → diagnosis → pivot table, and six before/after or single evidence images.
+  - [LEARNING-JOURNEY.md](./LEARNING-JOURNEY.md): a four-row Failure → pivot summary table below the opening diagram.
+  - The new page is second in the reading lists of `README.md`, [docs README](./README.md) and `SUBMISSION_LINKS.md`, and first in the site's `#archive` list (`REVIEW_DOCS` in `web-pages.js`, now six documents).
+  - `scripts/verify-web-03.mjs`: archive expects six documents with Precedents first. It opens the page from `#archive` and checks the Mermaid SVG, every image's `naturalWidth`, the sticky Back bar after a 1,600 px scroll and Back → `#archive`. The page joins the screenshot-load loop.
+- **Seed / City DNA / key parameters** — None new (text and site-navigation task). The images carry their recorded seeds: 6201 (06.2, 06.3a-R, 07.1) and 6202 (GROWTH-01C, CITY-03C, FUSION-01, REBOOT-01).
+- **Entry point + verification method** — `node scripts/verify-markdown-links.mjs`, `npm run build`, `vite preview` on port 4173, then `node scripts/verify-web-03.mjs http://localhost:4173 --capture` at 1440 px and 390 px.
+- **Result + checked data** — Links: 262 Markdown files, no broken targets. Build succeeded (existing chunk-size warning only). WEB-03: 77/77 checks pass, including 12/12 Precedents images loaded, Mermaid rendered, sticky Back and 0 site console errors at both widths. The first capture showed nested bold and italic printed as literal asterisks in the site viewer. The precedent names were reformatted and re-verified.
+- **Screenshots** — DOC-FINAL, 1440 × 900, `#files?file=./docs/procedural-mini-world/PRECEDENTS-AND-METHODOLOGY.md`, opened from `#archive`.
+
+  ![Precedents and Methodology page open in the site's document viewer with the precedent table](../assets/screenshots/procedural-mini-world/doc-final-precedents-after.png)
+
+- **Confirmed** — Every precedent transformation cites a recorded rule or result: slope gates 18° / 26° / 28° / 33°, influence `smoothstep(240 m, 1750 m, d)`, FUSION-01 hash `3dc20350`, and 07.1a with 0 unexplained changes.
+- **Open issues** — The Townscaper reference was not previously listed in ATTRIBUTIONS. The 12 plan cards are schematic, not exports of the live world, and the page says so. Whether the page closes the rubric gaps is the instructor's judgement: **Pending verification**.
+- **Review status** — Pending review.
+- **Next single task** — Instructor or user review of PRECEDENTS-AND-METHODOLOGY.md.

@@ -3,12 +3,13 @@
 ## Table of Contents (Ordered by Final Review Priority)
 
 1. **[Live Website](https://gameeeee-zc626.web.app)** · [Final Review Film (3:30)](https://gameeeee-zc626.web.app/#film) · [Interactive REBOOT-01](https://gameeeee-zc626.web.app/#play) · [Public GitHub repository](https://github.com/Peterrr294/Peter_Chen_Gamingggg) — Watch the final review, run the capstone, and browse its source and evidence.
-2. **[Learning Journey](./LEARNING-JOURNEY.md)** — Follow the experiments, failures and design decisions that led from terrain chunks to a shared city plan.
-3. **[Procedural Algorithms & Key Parameters](./REBOOT-01-TECHNICAL-ARCHITECTURE.md)** · [README summary](../../README.md#algorithms-used) — Read the generator stages, spatial controls and reproducible output variants.
-4. **[Debug Layers](./DEBUG-LAYERS.md)** — Read the shader, zoning, agent, weather, growth and historical diagnostic layers with runtime evidence.
-5. **[Non-Procedural / AI / Downloaded Assets Disclosure](../../ATTRIBUTIONS.md)** — Find the source, role and licence status of external work and presentation assets.
-6. **[Final Review Film Companion](./FINAL-REVIEW-COMPANION.md)** — Match the film’s chapters and timecodes to captures, methods and evidence.
-7. **[Full Experiment Index](./EXPERIMENT-INDEX.md)** · [Historical Log](./FINAL-EXPERIMENT-LOG.md) · [Midterm Review](./midterm-review/00-midterm-review.md) — Find the task and commit map, the full experiment record, and the October midterm baseline.
+2. **[Precedents & Methodology](./PRECEDENTS-AND-METHODOLOGY.md)** — See how Nolli, the Manhattan and Cerdà grids, city-builder games, Townscaper and Microscope were critiqued and transformed, and how each failure led to an architectural pivot.
+3. **[Learning Journey](./LEARNING-JOURNEY.md)** — Follow the experiments, failures and design decisions that led from terrain chunks to a shared city plan.
+4. **[Procedural Algorithms & Key Parameters](./REBOOT-01-TECHNICAL-ARCHITECTURE.md)** · [README summary](../../README.md#algorithms-used) — Read the generator stages, spatial controls and reproducible output variants.
+5. **[Debug Layers](./DEBUG-LAYERS.md)** — Read the shader, zoning, agent, weather, growth and historical diagnostic layers with runtime evidence.
+6. **[Non-Procedural / AI / Downloaded Assets Disclosure](../../ATTRIBUTIONS.md)** — Find the source, role and licence status of external work and presentation assets.
+7. **[Final Review Film Companion](./FINAL-REVIEW-COMPANION.md)** — Match the film’s chapters and timecodes to captures, methods and evidence.
+8. **[Full Experiment Index](./EXPERIMENT-INDEX.md)** · [Historical Log](./FINAL-EXPERIMENT-LOG.md) · [Midterm Review](./midterm-review/00-midterm-review.md) — Find the task and commit map, the full experiment record, and the October midterm baseline.
 
 The study notebook of the Procedural Mini World project. Each piece of work is recorded as **research question → hypothesis → experiment → evidence → result → limitation → review decision → next question**. The only authority for stage status is the project compass, [FINAL-EXPERIMENT-LOG.md §1–§5](./FINAL-EXPERIMENT-LOG.md); this page mirrors it and links to the evidence.
 
