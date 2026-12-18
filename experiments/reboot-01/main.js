@@ -429,11 +429,11 @@ function renderModal(city) {
   $('modalToChunk').setAttribute('aria-pressed', String(FLIP.mode === 'chunk'));
   const vis = $('modalVisual'); vis.innerHTML = '';
   if (FLIP.mode === 'plan') {
-    const cv = document.createElement('canvas'); cv.width = cv.height = 512; cv.className = 'plan-canvas';
+    const cv = document.createElement('canvas'); cv.width = cv.height = 1024; cv.className = 'plan-canvas';
     drawCityPlan(cv, city);
     vis.append(cv);
     const foot = document.createElement('div'); foot.className = 'modal-visual-foot';
-    foot.innerHTML = `<span>Stylized Satellite Cartography · 512 px</span><span>${dnaTag(city.id)}</span>`;
+    foot.innerHTML = `<span>Figure-ground plan · procedural, no map tiles · 1024 px</span><span>${dnaTag(city.id)}</span>`;
     vis.append(foot);
   } else {
     vis.innerHTML = `<div class="chunk-frame"><div class="chunk-host"></div><output class="chunk-stage" aria-live="polite">Terrain</output></div>

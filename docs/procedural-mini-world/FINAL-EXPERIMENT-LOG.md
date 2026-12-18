@@ -5714,3 +5714,41 @@ Starting from the 10 high-priority candidates, complete two-source verification,
 - **Open issues** — The 46.8 MB file is about 9 × the WEB-06 loop, so first play on slow mobile links waits longer behind the poster; a lighter mobile source is **Pending verification**. The far-field flicker at the low Manhattan pose is at the depth-precision limit, not a coplanar pair. Perceived quality on a real 4K display: **Pending verification**.
 - **Review status** — Pending review.
 - **Next single task** — Instructor review of the public final submission.
+
+### PLAN-01 — Readable figure-ground 2D Plans for all 12 City DNA cards (2026-12-17)
+
+- **Question** — The 2D Plan behind each city card was too crude (Santorini showed a random white polygon in the caldera). Can every card show a readable plan that is recognisable as its city?
+- **Changes** —
+  - `experiments/reboot-01/planCartography.js` was rewritten. The renderer is still `drawCityPlan(cv, city)` (`main.js` is its only caller); `chunkPreview.js` is unchanged.
+  - A shared cartographic kit draws on a 256-unit logical frame with north up. It provides:
+    - figure-ground masses with a fixed south-east cast shadow, and Nolli-style carved streets;
+    - waterlined coasts, and rivers drawn as cased centre-lines so forks join cleanly;
+    - parks with tree canopies, tree-lined boulevards and rail symbols;
+    - contour, hachure and bathymetry lines, and halo labels.
+  - A common frame adds a double neatline, a north arrow, a scale bar (each plan has its own metres-per-frame) and a cartouche with the city name and its morphology.
+  - Each of the 12 cities has its own plan:
+    - Manhattan: 29°-rotated Commissioners' Grid, Broadway diagonal with bowtie squares, Central Park, Greenwich Village, Hudson and East rivers, midtown towers.
+    - Chicago: Y-shaped river fork with bascule bridges, Loop blocks with alleys and the elevated Loop, Grant and Millennium Parks, Lake Shore Drive, Navy Pier, Willis Tower.
+    - Barcelona: chamfered Eixample blocks with inner courtyards, the Diagonal, Gran Via, Glòries, Sagrada Família, Ciutat Vella, La Rambla, Barceloneta.
+    - Paris: étoiles at Étoile, Nation, Italie and République, the grands boulevards, the Seine with Île de la Cité and Île Saint-Louis, perimeter blocks with light courts, Tuileries, Champ de Mars and Eiffel Tower, Luxembourg.
+    - Venice: fish-shaped island, reverse-S Canal Grande with the Rialto and Accademia bridges, a rii mesh, calli, campi, Piazza San Marco and the Basilica, Giudecca, Arsenale, railway causeway.
+    - Amsterdam: four canal rings, narrow canal houses back to back around garden strips, radial streets and bridges, Amstel, IJ and Centraal Station, Dam, Vondelpark.
+    - Santorini: concentric caldera with a depth gradient and soundings, banded volcanic cliff, whitewashed clusters on the rim and in cave houses, nine blue domes, the Karavolades zig-zag steps, old port, cable car, vineyards. There is no polygon in the water.
+    - Lisbon: Baixa grid, Praça do Comércio, Rossio, Alfama mesh under the Castelo with contours, Bairro Alto grid, Avenida da Liberdade, Tram 28, the Tagus.
+    - Kyoto: Heian-kyō grid of machiya blocks (narrow plots, moss-garden cores), Kamo-gawa with the Takano confluence, Gosho, Nijō-jō moats, Hongan-ji, Gion, Higashiyama.
+    - Tokyo: fine-grain patchwork fabric, Yamanote loop with stations, Imperial Palace moat, radial arterials, Meiji Jingu, pocket shrines with torii, Sumida-gawa, Tokyo Bay.
+    - Fez: walled medina with bastions and Bab Boujloud, souk spines, branching dead-end derbs, riad courts, Al-Qarawiyyin, Chouara tannery vats, Oued Fes.
+    - Singapore: Marina Bay, CBD podium-tower clusters, Marina Bay Sands, Gardens by the Bay, Singapore River, Fort Canning, Padang, tree-lined avenues, park connectors, two MRT-linked town centres.
+  - `main.js`: the plan canvas is now 1024 px (was 512), and the footer text changes to "Figure-ground plan · procedural, no map tiles".
+  - New script `scripts/capture-reboot-01-2d-plans.mjs`, which reuses the Playwright + Vite pattern on port 4547.
+- **Seed / City DNA / key parameters** — Seed 6202 (app). The plans use their own per-city RNG, seeded from the city id. All 12 built-in DNAs. Custom cities fall back to their template's plan. There are no external images; all plans are drawn by code.
+- **Entry point + verification method** — `node scripts/capture-reboot-01-2d-plans.mjs` (headless Edge). It opens REBOOT-01, single-clicks each of the 12 cards, waits for the 2D Plan modal, reads the canvas the modal drew and composes a 4 × 3 contact sheet. Also `node scripts/verify-reboot-01.mjs`, `npm run build` and `node scripts/verify-markdown-links.mjs`.
+- **Result + checked data** — The modal opened for all 12 cards, each with a 1024 px canvas. 0 console or page errors. verify-reboot-01: 27/27. Build: 0 errors. Each plan draws in about 5–55 ms.
+- **Screenshots** — Contact sheet, seed 6202, all 12 City DNAs, PLAN-01:
+
+  ![The 12 City DNA 2D Plans as opened from the card modal](../assets/screenshots/procedural-mini-world/reboot-01-2d-plans-12cities.png)
+
+- **Confirmed** — All 12 plans render in the real modal and show each city's identifying morphology.
+- **Open issues** — The plans abstract real morphology at a schematic scale and are not surveyed maps. Whether each city is recognisable is a visual judgement for the reviewer: **Pending verification** by the user.
+- **Review status** — Pending review.
+- **Next single task** — User review of the 12 plans.
