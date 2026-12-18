@@ -351,6 +351,7 @@ function drawCardArt(cv, city) {
 const preview = new ChunkPreview(); const FLIP = { dna: null, mode: null, fresh: false };
 const CLICK_MS = 220; let cardClickT = null; let cardDragEndT = -1e9;
 const CARD_ILLUSTRATIONS = new Set(['manhattan', 'chicago', 'venice', 'amsterdam', 'paris', 'barcelona', 'lisbon', 'santorini', 'tokyo', 'kyoto', 'fez', 'singapore']);
+const CARD_ART = import.meta.glob('./assets/cards/*.png', { eager: true, query: '?url', import: 'default' });
 const cardPrints = new Map();
 function cardPrint(city) {
   let print = cardPrints.get(city.id);
@@ -375,8 +376,10 @@ function cardCover(city) {
   if (cover) { const img = document.createElement('img'); img.src = cover; img.alt = ''; img.draggable = false; img.className = 'card-cover-painted'; img.addEventListener('error', () => img.replaceWith(cardPrint(city)), { once: true }); return img; }
   if (city.image) { const img = document.createElement('img'); img.src = city.image; img.alt = ''; img.draggable = false; img.addEventListener('error', () => img.replaceWith(cardPrint(city)), { once: true }); return img; }
   if (!CARD_ILLUSTRATIONS.has(city.id)) return cardPrint(city);
+  const artUrl = CARD_ART[`./assets/cards/${city.id}.png`];
+  if (!artUrl) return cardPrint(city);
   const img = document.createElement('img');
-  img.src = `./assets/cards/${city.id}.png`;
+  img.src = artUrl;
   img.alt = '';
   img.draggable = false;
   img.addEventListener('error', () => img.replaceWith(cardPrint(city)), { once: true });
